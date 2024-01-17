@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/CrazyPC.iml" filepath="$PROJECT_DIR$/.idea/modules/CrazyPC.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/CrazyPC.main.iml" filepath="$PROJECT_DIR$/.idea/modules/CrazyPC.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/CrazyPC.test.iml" filepath="$PROJECT_DIR$/.idea/modules/CrazyPC.test.iml" />
+    </modules>
+  </component>
+</project>

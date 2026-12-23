@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:enet_mast",
+  "environment": "minecraft:default",
+  "structure": "crazypc:test_area",
+  "max_ticks": 400
+}

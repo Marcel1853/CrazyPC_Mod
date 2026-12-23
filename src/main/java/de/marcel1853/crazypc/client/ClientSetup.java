@@ -1,0 +1,87 @@
+package de.marcel1853.crazypc.client;
+
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.block.MonitorBlockEntity;
+import de.marcel1853.crazypc.computer.Terminal;
+import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.core.init.ModMenus;
+import de.marcel1853.crazypc.network.FsResponsePayload;
+import de.marcel1853.crazypc.network.MonitorPayload;
+import de.marcel1853.crazypc.network.KeyboardPayload;
+import de.marcel1853.crazypc.network.TerminalPayload;
+import io.netty.buffer.Unpooled;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.FriendlyByteBuf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/** Alles, was nur auf dem Client läuft: Bildschirme, Renderer und Paket-Empfang. */
+@Mod(value = CrazyPC.MODID, dist = Dist.CLIENT)
+public final class ClientSetup {
+    public ClientSetup(IEventBus modBus) {
+        modBus.addListener(ClientSetup::registerScreens);
+        modBus.addListener(ClientSetup::registerRenderers);
+        modBus.addListener(ClientSetup::registerPayloads);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
+                de.marcel1853.crazypc.client.music.RadioPlayer.tick());
+        MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
+                {
+                    de.marcel1853.crazypc.client.music.RadioPlayer.reset();
+                    de.marcel1853.crazypc.client.os.Recent.clear();
+                });   // eigene Musik beim Verlassen stoppen
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "conduit"), ConduitModel.Unbaked.CODEC));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "server_rack"), ServerRackModel.Unbaked.CODEC));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "monitor"), MonitorModel.Unbaked.CODEC));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "multi_drive"), MultiDriveModel.Unbaked.CODEC));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "storage"), StorageModel.Unbaked.CODEC));
+    }
+
+    private static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.COMPUTER.get(), ComputerPartsScreen::new);
+        event.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
+        event.register(ModMenus.STORAGE.get(), StorageScreen::new);
+        event.register(ModMenus.SERVER_CONSOLE.get(), ServerConsoleScreen::new);
+        event.register(ModMenus.RADIO.get(), RadioScreen::new);
+        event.register(ModMenus.NET_DEVICE.get(), NetDeviceScreen::new);
+    }
+
+    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
+    }
+
+    private static void registerPayloads(RegisterClientPayloadHandlersEvent event) {
+        event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
+        event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
+        event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
+        event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
+        event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
+        event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));
+        event.register(FsResponsePayload.TYPE, (p, ctx) -> {
+            if (Minecraft.getInstance().gui.screen() instanceof FileReceiver r) r.receiveFile(p);
+        });
+    }
+
+    private static void handleMonitor(MonitorPayload p, IPayloadContext ctx) {
+        var level = Minecraft.getInstance().level;
+        if (level == null || !level.isLoaded(p.pos())) return;
+        if (!(level.getBlockEntity(p.pos()) instanceof MonitorBlockEntity m) || !m.isOrigin()) return;
+        if (m.terminal == null) m.terminal = new Terminal(1, 1, m.isAdvanced());
+        de.marcel1853.crazypc.block.MonitorSync.apply(m.terminal, p.term());
+    }
+
+    /** Für Bildschirme, die Dateien vom Computer laden (CrazyOS-Desktop). */
+    public interface FileReceiver {
+        void receiveFile(FsResponsePayload payload);
+    }
+}

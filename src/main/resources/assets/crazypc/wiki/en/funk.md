@@ -1,0 +1,58 @@
+# Ender Net (Radio)
+With the Ender Net computers send each other messages **without cables** – over long distances and even into other dimensions. Every radio device needs [power](strom), e.g. via a [power cable](stromnetz).
+
+## The devices
+| Device | Range | Power | Relay |
+|---|---|---|---|
+| Radio modem | 64 blocks | 5 FE/t | no |
+| Radio antenna | 256 blocks | 20 FE/t | yes |
+| Radio mast | 384 + 128 per lattice part | 40 + 10 per lattice part | yes |
+| Ender transmitter | all ender transmitters, locally 128 | 200 FE/t | yes |
+
+@items crazypc:radio_modem crazypc:radio_antenna crazypc:radio_mast crazypc:ender_transmitter
+
+**The sender's range counts**: an antenna reaches everything within 256 blocks – even a small radio modem that only transmits 64 blocks itself.
+
+## Connecting a computer
+Place the radio device right next to the computer or connect it with a [network cable](leitungen). Then in your program:
+```lua
+enet.open()
+enet.broadcast("Hello!")
+```
+More under [enet – Radio Messages](enet).
+
+## Relaying
+Radio antenna, radio mast and ender transmitter **forward messages by themselves**. With several antennas you cover great distances. A computer attached to the device can control this:
+```lua
+local ant = peripheral.find("radio_antenna")
+ant.setRelay(false)                     -- stop forwarding
+ant.setProtocols({"storage", "chat"})   -- only these protocols (nil = all)
+ant.setPassword("secret")               -- only messages with this key
+```
+The sender sets the key with `enet.setKey("secret")`. The settings stay stored in the device.
+
+## Sending music
+A computer can also send music through the same devices, see [music](music), or pictures and data, see [broadcast](broadcast). This costs every device involved an extra 1 FE/t per 16 blocks of range.
+
+## Radio mast
+The mast consists of the **base** at the bottom, **0 to 16 lattice parts** and the **top**. Without a top it doesn't transmit. Every lattice part adds 128 blocks of range – with 16 parts it's 2,432 blocks. The lattice parts alternate red and white by themselves, and you can climb up the ladder.
+
+@items crazypc:radio_mast crazypc:radio_mast_segment crazypc:radio_mast_top
+
+## Ender transmitter
+Ender transmitters reach all other ender transmitters: free in the same dimension, in other dimensions for **fuel**. Right-click with the item to refill, sneak + right-click takes everything out again.
+
+| Target dimension | Fuel |
+|---|---|
+| Nether | 1 blaze rod for 16 messages |
+| End | 1 ender pearl for 16 messages |
+| Overworld and others | 1 ender pearl for 8 messages |
+
+> Tip: Data packs can change this – one file per dimension in `data/<name>/crazypc/enet_fuel/`, e.g. `{"dimension": "minecraft:the_nether", "item": "minecraft:blaze_rod", "count": 1, "messages": 16}`. `"dimension": "*"` applies to all other dimensions, `"count": 0` makes them free.
+
+## Chunks and mailbox
+Radio mast and ender transmitter **keep their chunk loaded** while they run (costs 25 FE/t extra). Per player this works for at most 4 devices; the configuration (`enet.chunkLoading`, `enet.chunkLimit`) can change that.
+
+If the receiver can't be reached right now (chunk not loaded, computer off), the **last mast or ender transmitter** on the way keeps the message: up to 64 messages for 5 minutes. As soon as the receiver is back, it arrives.
+
+> Note: This only applies to `enet.send` to a specific computer, not to `broadcast`. When the server restarts, the mailbox is empty.

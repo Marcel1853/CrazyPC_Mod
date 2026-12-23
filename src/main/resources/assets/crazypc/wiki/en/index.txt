@@ -1,0 +1,56 @@
+// Order and categories of the in-game wiki (English). Page ids are the same as in the German wiki.
+// Format: "## Category" and "page | Title | icon item" (content in page.md)
+## Getting Started
+start | Welcome | crazypc:manual
+erster_computer | Your First Computer | crazypc:computer
+strom | Power | crazypc:creative_energy
+generator | Coal Generator | crazypc:generator
+hitze | Heat and Cooling | crazypc:fan
+## Blocks
+computer | Computer | crazypc:computer
+monitor | Monitors | crazypc:advanced_monitor
+tastatur | Keyboard | crazypc:keyboard
+laufwerk | Drive and Media | crazypc:disk_drive
+lautsprecher | Speaker | crazypc:speaker
+radio | Radio | crazypc:radio
+kreativ | Creative Energy Source | crazypc:creative_energy
+bauformen | All-in-One and Tower | crazypc:tower
+mehrfachlaufwerke | Floppy Array and USB Hub | crazypc:floppy_array
+subwoofer | Subwoofer | crazypc:subwoofer
+## Components
+cpu | Processor (CPU) | crazypc:cpu_2
+ram | Memory (RAM) | crazypc:ram_2
+speicher | Storage Drives | crazypc:ssd
+gpu | Graphics Card (GPU) | crazypc:gpu_2
+soundkarte | Sound Card | crazypc:sound_card_2
+kuehlung | Fans and Heatsinks | crazypc:heatsink
+## Network and Servers
+leitungen | Laying Conduits | crazypc:network_cable_lime
+netzwerk | Network | crazypc:network_cable_red
+netzwerkgeraete | Switch, Router, Bridge, Storage | crazypc:network_switch
+server | Server Rack | crazypc:server_rack
+serverkonsole | Server Console | crazypc:server_console
+wasserkuehlung | Water Cooling | crazypc:pump
+stromnetz | Power Cable and Power Cell | crazypc:power_cell
+wassertank | Water Tank | crazypc:tank
+funk | Ender Net (Radio) | crazypc:radio_antenna
+chunk_anker | Chunk Anchor and Data Bunker | crazypc:chunk_anchor
+## CrazyOS
+crazyos | Desktop and Apps | crazypc:computer
+blueprint | Blueprint Editor | crazypc:cpu_3
+programme | Terminal Commands | crazypc:keyboard
+## Programming
+lua | Lua in 5 Minutes | crazypc:manual
+term | term – Screen | crazypc:monitor
+fs | fs – Files | crazypc:usb_stick_2
+ereignisse | Events | crazypc:keyboard
+peripherie | Peripherals | crazypc:speaker
+network | network – Messages | crazypc:network_cable_blue
+enet | enet – Radio Messages | crazypc:radio_modem
+broadcast | broadcast – Pictures and data | crazypc:radio_antenna
+redstone | Redstone | minecraft:redstone
+hw | hw – Hardware | crazypc:ram_1
+grafik | gpu – Pixel Graphics | crazypc:gpu_3
+ui | ui – Buttons and knobs | crazypc:advanced_monitor
+music | music – Music | crazypc:sound_card_3
+autostart | Autostart | crazypc:floppy_disk

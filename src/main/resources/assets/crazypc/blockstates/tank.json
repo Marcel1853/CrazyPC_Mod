@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "type": "crazypc:storage",
+      "prefix": "tank_v2",
+      "tank": true
+    }
+  }
+}

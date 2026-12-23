@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bezel": "crazypc:block/advanced_monitor_v2_bezel",
+    "screen": "crazypc:block/advanced_monitor_v2_screen",
+    "plain": "crazypc:block/advanced_monitor_v2_plain",
+    "hump": "crazypc:block/advanced_monitor_v2_hump",
+    "back": "crazypc:block/advanced_monitor_v2_back",
+    "led": "crazypc:block/advanced_monitor_v2_led",
+    "wall": "crazypc:block/advanced_monitor_v2_wall",
+    "cable": "crazypc:block/advanced_monitor_v2_cable",
+    "junction": "crazypc:block/advanced_monitor_v2_junction",
+    "particle": "crazypc:block/advanced_monitor_v2_bezel"
+  },
+  "elements": [
+    {
+      "from": [
+        1.75,
+        0.3,
+        -0.01
+      ],
+      "to": [
+        2.5,
+        0.7,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            13.5,
+            15.3,
+            14.25,
+            15.7
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

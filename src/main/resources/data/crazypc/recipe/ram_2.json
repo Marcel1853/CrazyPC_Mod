@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "R": "minecraft:redstone",
+    "M": "crazypc:ram_1",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "RMR",
+    "GGG"
+  ],
+  "result": {
+    "id": "crazypc:ram_2"
+  }
+}

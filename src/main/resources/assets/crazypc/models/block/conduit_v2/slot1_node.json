@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "h": "crazypc:block/conduit_v2_glass_h",
+    "v": "crazypc:block/conduit_v2_glass_v",
+    "end": "crazypc:block/conduit_v2_glass_end",
+    "ring": "crazypc:block/conduit_v2_ring",
+    "node": "crazypc:block/conduit_v2_node",
+    "plate": "crazypc:block/conduit_v2_plate",
+    "particle": "crazypc:block/conduit_v2_glass_h"
+  },
+  "elements": [
+    {
+      "from": [
+        8.15,
+        5.65,
+        5.65
+      ],
+      "to": [
+        10.35,
+        7.85,
+        7.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#node"
+        },
+        "south": {
+          "texture": "#node"
+        },
+        "east": {
+          "texture": "#node"
+        },
+        "west": {
+          "texture": "#node"
+        },
+        "up": {
+          "texture": "#node"
+        },
+        "down": {
+          "texture": "#node"
+        }
+      }
+    }
+  ]
+}

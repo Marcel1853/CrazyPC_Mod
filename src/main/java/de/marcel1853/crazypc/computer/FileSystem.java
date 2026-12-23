@@ -1,0 +1,243 @@
+package de.marcel1853.crazypc.computer;
+
+import de.marcel1853.crazypc.lua.LuaError;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Virtuelles Dateisystem eines Computers mit Einhängepunkten:
+ * "" = Festplatte, "rom" = Betriebssystem (nur lesen), "disk", "disk2" … = Disketten.
+ * Dateiinhalte sind Lua-Strings (ein Zeichen = ein Byte, ISO-8859-1).
+ */
+public final class FileSystem {
+
+    public interface Mount {
+        boolean exists(String path);
+
+        boolean isDir(String path);
+
+        List<String> list(String path);
+
+        String read(String path);
+
+        long size(String path);
+
+        boolean isReadOnly();
+
+        /** Echte Datei auf der Platte des Servers (für Musik); null = gibt es nicht (ROM). */
+        default java.nio.file.@org.jspecify.annotations.Nullable Path realPath(String path) {
+            return null;
+        }
+
+        default void write(String path, String content, boolean append) {
+            throw new LuaError("/" + path + ": Zugriff verweigert");
+        }
+
+        default void makeDir(String path) {
+            throw new LuaError("/" + path + ": Zugriff verweigert");
+        }
+
+        default void delete(String path) {
+            throw new LuaError("/" + path + ": Zugriff verweigert");
+        }
+
+        default long freeSpace() {
+            return 0;
+        }
+
+        default long capacity() {
+            return 0;
+        }
+    }
+
+    private final Map<String, Mount> mounts = new ConcurrentHashMap<>();
+
+    public void mount(String name, Mount m) {
+        mounts.put(name, m);
+    }
+
+    public void unmount(String name) {
+        mounts.remove(name);
+    }
+
+    public boolean isMounted(String name) {
+        return mounts.containsKey(name);
+    }
+
+    // ------------------------------------------------------------------
+    // Pfade
+    // ------------------------------------------------------------------
+
+    /** Normalisiert einen Pfad ("a/../b/./c" → "b/c"); verhindert Ausbruch über "..". */
+    public static String sanitize(String path) {
+        path = path.replace('\\', '/');
+        List<String> parts = new ArrayList<>();
+        for (String p : path.split("/")) {
+            if (p.isEmpty() || p.equals(".")) continue;
+            if (p.equals("..")) {
+                if (!parts.isEmpty()) parts.removeLast();
+                continue;
+            }
+            StringBuilder clean = new StringBuilder();
+            for (char c : p.toCharArray()) {
+                if (c < 32 || "\"*:<>?|".indexOf(c) >= 0) continue;
+                clean.append(c);
+            }
+            if (!clean.isEmpty()) parts.add(clean.toString());
+        }
+        return String.join("/", parts);
+    }
+
+    public static String getName(String path) {
+        path = sanitize(path);
+        int i = path.lastIndexOf('/');
+        return path.isEmpty() ? "root" : path.substring(i + 1);
+    }
+
+    public static String getDir(String path) {
+        path = sanitize(path);
+        int i = path.lastIndexOf('/');
+        return i < 0 ? "" : path.substring(0, i);
+    }
+
+    public static String combine(String a, String b) {
+        return sanitize(a + "/" + b);
+    }
+
+    private record Resolved(String mountName, Mount mount, String sub) {
+    }
+
+    private Resolved resolve(String path) {
+        path = sanitize(path);
+        String best = "";
+        for (String name : mounts.keySet()) {
+            if (name.isEmpty()) continue;
+            if ((path.equals(name) || path.startsWith(name + "/")) && name.length() > best.length()) best = name;
+        }
+        Mount m = mounts.get(best);
+        if (m == null) throw new LuaError("/" + path + ": Kein Datenträger");
+        String sub = best.isEmpty() ? path : path.substring(best.length()).replaceFirst("^/", "");
+        return new Resolved(best, m, sub);
+    }
+
+    // ------------------------------------------------------------------
+    // Operationen
+    // ------------------------------------------------------------------
+
+    public boolean exists(String path) {
+        path = sanitize(path);
+        if (path.isEmpty() || mounts.containsKey(path)) return true;
+        Resolved r = resolve(path);
+        return r.mount.exists(r.sub);
+    }
+
+    public boolean isDir(String path) {
+        path = sanitize(path);
+        if (path.isEmpty() || mounts.containsKey(path)) return true;
+        Resolved r = resolve(path);
+        return r.mount.isDir(r.sub);
+    }
+
+    public boolean isReadOnly(String path) {
+        Resolved r = resolve(path);
+        return r.mount.isReadOnly();
+    }
+
+    public String getDrive(String path) {
+        path = sanitize(path);
+        if (!exists(path)) return null;
+        Resolved r = resolve(path);
+        return r.mountName.isEmpty() ? "hdd" : r.mountName;
+    }
+
+    public List<String> list(String path) {
+        path = sanitize(path);
+        Resolved r = resolve(path);
+        if (!r.mount.isDir(r.sub)) throw new LuaError("/" + path + ": Kein Verzeichnis");
+        List<String> out = new ArrayList<>(r.mount.list(r.sub));
+        // Einhängepunkte direkt unterhalb anzeigen
+        for (String name : mounts.keySet()) {
+            if (name.isEmpty()) continue;
+            String parent = getDir(name);
+            if (parent.equals(path) && !out.contains(getName(name))) out.add(getName(name));
+        }
+        Collections.sort(out);
+        return out;
+    }
+
+    public String read(String path) {
+        Resolved r = resolve(path);
+        if (!r.mount.exists(r.sub) || r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + ": Datei nicht gefunden");
+        return r.mount.read(r.sub);
+    }
+
+    /** Echte Datei hinter einem Lua-Pfad oder null. */
+    public java.nio.file.@org.jspecify.annotations.Nullable Path realPath(String path) {
+        Resolved r = resolve(path);
+        return r.mount.realPath(r.sub);
+    }
+
+    public long size(String path) {
+        Resolved r = resolve(path);
+        if (!r.mount.exists(r.sub)) throw new LuaError("/" + sanitize(path) + ": Datei nicht gefunden");
+        return r.mount.size(r.sub);
+    }
+
+    public void write(String path, String content, boolean append) {
+        Resolved r = resolve(path);
+        if (r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + ": Ist ein Verzeichnis");
+        String dir = getDir(r.sub);
+        if (!dir.isEmpty() && !r.mount.isDir(dir)) r.mount.makeDir(dir);
+        r.mount.write(r.sub, content, append);
+    }
+
+    public void makeDir(String path) {
+        Resolved r = resolve(path);
+        if (r.mount.exists(r.sub) && !r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + ": Datei existiert bereits");
+        r.mount.makeDir(r.sub);
+    }
+
+    public void delete(String path) {
+        path = sanitize(path);
+        if (path.isEmpty() || mounts.containsKey(path)) throw new LuaError("/" + path + ": Zugriff verweigert");
+        Resolved r = resolve(path);
+        if (r.mount.exists(r.sub)) r.mount.delete(r.sub);
+    }
+
+    public void copy(String from, String to) {
+        from = sanitize(from);
+        to = sanitize(to);
+        if (!exists(from)) throw new LuaError("/" + from + ": Datei nicht gefunden");
+        if (exists(to)) throw new LuaError("/" + to + ": Datei existiert bereits");
+        if (to.equals(from) || to.startsWith(from + "/")) throw new LuaError("Kann nicht in sich selbst kopieren");
+        copyRec(from, to);
+    }
+
+    private void copyRec(String from, String to) {
+        if (isDir(from)) {
+            makeDir(to);
+            for (String child : list(from)) copyRec(from + "/" + child, to + "/" + child);
+        } else {
+            write(to, read(from), false);
+        }
+    }
+
+    public void move(String from, String to) {
+        copy(from, to);
+        delete(from);
+    }
+
+    public long freeSpace(String path) {
+        Resolved r = resolve(path);
+        return r.mount.freeSpace();
+    }
+
+    public long capacity(String path) {
+        Resolved r = resolve(path);
+        return r.mount.capacity();
+    }
+}

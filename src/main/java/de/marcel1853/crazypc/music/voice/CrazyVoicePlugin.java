@@ -1,0 +1,34 @@
+package de.marcel1853.crazypc.music.voice;
+
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.music.VoiceBridge;
+import de.maxhenkel.voicechat.api.ForgeVoicechatPlugin;
+import de.maxhenkel.voicechat.api.VoicechatPlugin;
+import de.maxhenkel.voicechat.api.VoicechatServerApi;
+import de.maxhenkel.voicechat.api.events.EventRegistration;
+import de.maxhenkel.voicechat.api.events.VoicechatServerStartedEvent;
+import de.maxhenkel.voicechat.api.events.VoicechatServerStoppedEvent;
+
+/** Wird von Simple Voice Chat gefunden und geladen (nur wenn die Mod installiert ist). */
+@ForgeVoicechatPlugin
+public class CrazyVoicePlugin implements VoicechatPlugin {
+    public static final String CATEGORY = "crazypc_radio";
+
+    @Override
+    public String getPluginId() {
+        return CrazyPC.MODID;
+    }
+
+    @Override
+    public void registerEvents(EventRegistration events) {
+        events.registerEvent(VoicechatServerStartedEvent.class, e -> {
+            VoicechatServerApi api = e.getVoicechat();
+            api.registerVolumeCategory(api.volumeCategoryBuilder().setId(CATEGORY).setName("Radio (CrazyPC)")
+                    .setNameTranslationKey("voicechat.crazypc.radio").setDescription("Musik aus CrazyPC-Radios")
+                    .setDescriptionTranslationKey("voicechat.crazypc.radio.description").build());
+            VoiceBridge.set(new VoiceRadio(api));
+            CrazyPC.LOGGER.info("Simple Voice Chat gefunden: Radio-Musik läuft über den Voice-Chat");
+        });
+        events.registerEvent(VoicechatServerStoppedEvent.class, e -> VoiceBridge.set(null));
+    }
+}

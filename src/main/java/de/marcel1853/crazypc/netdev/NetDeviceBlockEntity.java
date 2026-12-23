@@ -1,0 +1,117 @@
+package de.marcel1853.crazypc.netdev;
+
+import de.marcel1853.crazypc.computer.Peripheral;
+import de.marcel1853.crazypc.computer.PeripheralProvider;
+import de.marcel1853.crazypc.conduit.WiredNetworks;
+import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
+
+/** Block-Entity eines einzeln stehenden Netzwerkgeräts; die Logik steckt in {@link NetDevice}. */
+public class NetDeviceBlockEntity extends BlockEntity implements NetDevice.Owner, WiredNetworks.NetDeviceHolder, PeripheralProvider {
+    private final NetDevice device;
+
+    public NetDeviceBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.NET_DEVICE.get(), pos, state);
+        device = new NetDevice(state.getBlock() instanceof NetDeviceBlock b ? b.kind : NetDeviceKind.SWITCH, this);
+    }
+
+    public NetDevice device() {
+        return device;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, NetDeviceBlockEntity be) {
+        if ((level.getGameTime() + pos.asLong()) % 20 != 0) return;
+        boolean on = be.device.working();
+        if (state.getValue(NetDeviceBlock.ON) != on) level.setBlock(pos, state.setValue(NetDeviceBlock.ON, on), Block.UPDATE_CLIENTS);
+    }
+
+    @Override
+    public @Nullable Level netLevel() {
+        return level;
+    }
+
+    @Override
+    public BlockPos netPos() {
+        return worldPosition;
+    }
+
+    @Override
+    public List<BlockPos> netConnectors() {
+        return List.of(worldPosition);
+    }
+
+    @Override
+    public void netChanged() {
+        setChanged();
+    }
+
+    @Override
+    public List<NetDevice> netDevices() {
+        return List.of(device);
+    }
+
+    @Override
+    public @Nullable Peripheral getPeripheral(Direction side) {
+        return device;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        device.start();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        device.stop();
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput out) {
+        super.saveAdditional(out);
+        device.save(out);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput in) {
+        super.loadAdditional(in);
+        device.load(in);
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        device.read(components);
+        WiredNetworks.invalidate();
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        components.set(ModComponents.NET_CONFIG.get(), device.itemConfig());
+        components.set(DataComponents.CONTAINER, device.diskContents());
+    }
+
+    /** Nach dem Abbauen stehen Einstellungen und Festplatten schon im Item. */
+    @Override
+    @Deprecated
+    public void removeComponentsFromTag(ValueOutput out) {
+        out.discard("Config");
+        out.discard("Items");
+    }
+}

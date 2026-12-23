@@ -1,0 +1,387 @@
+package de.marcel1853.crazypc.client.os;
+
+import de.marcel1853.crazypc.client.ClientComputer;
+import de.marcel1853.crazypc.client.ClientSetup;
+import de.marcel1853.crazypc.client.FlatButton;
+import de.marcel1853.crazypc.client.Theme;
+import de.marcel1853.crazypc.config.OsSettings;
+import de.marcel1853.crazypc.network.ComputerActionPayload;
+import de.marcel1853.crazypc.network.FsRequestPayload;
+import de.marcel1853.crazypc.network.FsResponsePayload;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+
+/**
+ * CrazyOS: der Bildschirm eines Computers. Hält die Apps, Dialoge und Meldungen; wie alles angeordnet ist,
+ * bestimmt die gewählte Oberfläche (Shell), umschaltbar in der App „Einstellungen“.
+ */
+public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
+    private static final int MIN_W = 480, MIN_H = 286, MARGIN = 6;
+    /** Fenstergröße in Design-Pixeln: füllt den Bildschirm bis auf einen schmalen Rand (mindestens MIN_W × MIN_H). */
+    private int W = MIN_W, H = MIN_H;
+
+    public final ClientComputer computer;
+    final FsCache cache = new FsCache(this);
+    final TerminalApp terminal = new TerminalApp(this);
+    final EditorApp editor = new EditorApp(this);
+    final FilesApp files = new FilesApp(this);
+    final SystemApp system = new SystemApp(this);
+    final BlueprintApp blueprint = new BlueprintApp(this);
+    final WikiApp wiki = new WikiApp(this);
+    final SettingsApp settings = new SettingsApp(this);
+    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, wiki, settings);
+    final DeviceList devices = new DeviceList(this);
+    private Shell shell;
+
+    private final Map<Integer, Consumer<FsResponsePayload>> pending = new HashMap<>();
+    private int nextReq = 1;
+    private Dialog dialog;
+    private String toast;
+    private int toastColor;
+    private long toastUntil;
+    private boolean wasRunning;
+
+    final FlatButton restart, power;
+    private final FlatButton turnOn;
+    private float scale = 1;
+    private List<net.minecraft.util.FormattedCharSequence> tooltipLines;
+    private int tooltipX, tooltipY;
+    private int left, top;
+    private int dragButton = -1;
+
+    public DesktopScreen(ClientComputer computer) {
+        super(Component.translatable("container.crazypc.computer"));
+        this.computer = computer;
+        restart = new FlatButton("Neustart", Theme.ACCENT, false, () -> send(ComputerActionPayload.REBOOT));
+        power = new FlatButton("Aus", Theme.BAD, false, () -> send(ComputerActionPayload.SHUTDOWN));
+        turnOn = new FlatButton("Einschalten", Theme.OK, true, () -> send(ComputerActionPayload.TURN_ON));
+    }
+
+    // ==================================================================
+    // Schnittstelle für die Apps
+    // ==================================================================
+
+    Font font() {
+        return font;
+    }
+
+    void send(int action) {
+        ClientPacketDistributor.sendToServer(ComputerActionPayload.simple(computer.pos, computer.slot, action));
+    }
+
+    void send(int action, int a, int b, int c, String text) {
+        ClientPacketDistributor.sendToServer(new ComputerActionPayload(computer.pos, computer.slot, action, a, b, c, text));
+    }
+
+    void request(int op, String path, String arg, Consumer<FsResponsePayload> callback) {
+        int req = nextReq++;
+        pending.put(req, callback);
+        ClientPacketDistributor.sendToServer(new FsRequestPayload(computer.pos, computer.slot, req, op, path, arg));
+    }
+
+    @Override
+    public void receiveFile(FsResponsePayload p) {
+        if (!computer.is(p.pos(), p.slot())) return;
+        Consumer<FsResponsePayload> cb = pending.remove(p.req());
+        if (cb != null) cb.accept(p);
+    }
+
+    void show(OsApp app) {
+        shell.show(app);
+    }
+
+    void openFile(String path) {
+        Recent.add(computer, path);
+        if (path.endsWith(".bp")) {
+            show(blueprint);
+            blueprint.open(path);
+            return;
+        }
+        show(editor);
+        editor.open(path);
+    }
+
+    /** Startet ein Programm in der Shell und zeigt das Terminal. */
+    void run(String path) {
+        if (path.endsWith(".bp")) path = path.substring(0, path.length() - 3) + ".lua";
+        send(ComputerActionPayload.RUN, 0, 0, 0, "/" + path);
+        show(terminal);
+    }
+
+    /** Tooltip an einer Position in Design-Pixeln (wird auf Bildschirmpixel umgerechnet). */
+    void tooltip(String text, int mx, int my) {
+        List<net.minecraft.util.FormattedCharSequence> lines = new java.util.ArrayList<>();
+        for (String l : text.split("\n")) lines.add(Component.literal(l).getVisualOrderText());
+        tooltipLines = lines;
+        tooltipX = (int) (mx * scale);
+        tooltipY = (int) (my * scale);
+    }
+
+    void toast(String text, int color) {
+        toast = text;
+        toastColor = color;
+        toastUntil = Util.getMillis() + 2500;
+    }
+
+    void prompt(String title, String initial, Consumer<String> onOk) {
+        dialog = Dialog.prompt(title, initial, onOk);
+    }
+
+    /** Eingabe ohne Dateinamen-Beschränkung (Werte, Code). */
+    void promptText(String title, String initial, Consumer<String> onOk) {
+        dialog = Dialog.text(title, initial, onOk);
+    }
+
+    void confirm(String title, String message, String okLabel, Runnable onOk) {
+        dialog = Dialog.confirm(title, message, okLabel, onOk);
+    }
+
+    String clipboard() {
+        String s = minecraft.keyboardHandler.getClipboard();
+        return s == null ? "" : s;
+    }
+
+    void setClipboard(String s) {
+        minecraft.keyboardHandler.setClipboard(s);
+    }
+
+    // ==================================================================
+    // Aufbau
+    // ==================================================================
+
+    @Override
+    protected void init() {
+        if (shell == null) shell = create();
+        OsSettings.Style style = OsSettings.style();
+        if (style == OsSettings.Style.KLASSISCH) {
+            W = Math.max(MIN_W, width - 2 * MARGIN);
+            H = Math.max(MIN_H, height - 2 * MARGIN);
+            scale = Math.min(1f, Math.min((width - 8) / (float) W, (height - 8) / (float) H));
+            left = (int) ((width / scale - W) / 2);
+            top = (int) ((height / scale - H) / 2);
+        } else {
+            scale = style == OsSettings.Style.STARTSEITE ? 1 : fineScale();
+            scale = Math.min(scale, Math.min(width / (float) MIN_W, height / (float) MIN_H));
+            W = (int) Math.ceil(width / scale);
+            H = (int) Math.ceil(height / scale);
+            left = top = 0;
+        }
+        shell.layout(left, top, W, H);
+        minecraft.onTextInputFocusChange(this, true);
+    }
+
+    /** Feinere Zeichenstufe für mehrere Fenster: mindestens 480 Pixel Höhe, immer ganze Bildschirmpixel (bleibt scharf). */
+    private float fineScale() {
+        int gui = minecraft.getWindow().getGuiScale(), n = gui;
+        while (n > 1 && height * gui / n < 480) n--;
+        return n / (float) gui;
+    }
+
+    private Shell create() {
+        return switch (OsSettings.style()) {
+            case SCHREIBTISCH -> new DeskShell(this);
+            case STARTSEITE -> new HomeShell(this);
+            case KOMMANDOZENTRALE -> new CommandShell(this);
+            case KLASSISCH -> new ClassicShell(this);
+        };
+    }
+
+    /** Nach einer Änderung in den Einstellungen: Oberfläche neu aufbauen, Einstellungen bleiben offen. */
+    void restyle() {
+        shell.close();
+        shell = null;
+        init();
+        shell.show(settings);
+    }
+
+    @Override
+    public void tick() {
+        boolean running = computer.isRunning();
+        if (running && !wasRunning) cache.refreshAll();
+        wasRunning = running;
+        for (OsApp app : apps) app.tick();
+        devices.tick(running && shell.showsDevices());
+    }
+
+    // ==================================================================
+    // Zeichnen
+    // ==================================================================
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        int mx = (int) (mouseX / scale), my = (int) (mouseY / scale);
+        if (dialog != null) mx = my = -1000;
+        boolean mono = OsSettings.style() == OsSettings.Style.KOMMANDOZENTRALE;
+        if (mono) Palette.mono(OsSettings.glow().color);
+        try {
+            draw(g, mouseX, mouseY, mx, my);
+        } finally {
+            if (mono) Palette.reset();
+        }
+        if (tooltipLines != null) {
+            g.setTooltipForNextFrame(font, tooltipLines, tooltipX, tooltipY);
+            tooltipLines = null;
+        }
+    }
+
+    private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, int mx, int my) {
+        g.pose().pushMatrix();
+        g.pose().scale(scale, scale);
+        shell.render(g, mx, my);
+        g.nextStratum();
+        drawToast(g);
+        if (dialog != null) {
+            if (dialog.closed) dialog = null;
+            else dialog.render(g, font, (int) (width / scale), (int) (height / scale), (int) (mouseX / scale), (int) (mouseY / scale));
+        }
+        g.pose().popMatrix();
+    }
+
+    /** Name des Computers, ohne Label seine Bauform. */
+    String computerName() {
+        return !computer.label.isEmpty() ? computer.label : minecraft.level == null ? "Computer" : minecraft.level.getBlockState(computer.pos).getBlock().getName().getString();
+    }
+
+    int stateColor() {
+        return switch (computer.state) {
+            case ClientComputer.RUNNING -> Theme.OK;
+            case ClientComputer.CRASHED -> Theme.BAD;
+            default -> Theme.MUTED;
+        };
+    }
+
+    /** Uhrzeit der Welt, z. B. „14:32“. */
+    String clock() {
+        long t = minecraft.level == null ? 0 : Math.floorMod(minecraft.level.getOverworldClockTime() + 6000, 24000L);
+        return String.format("%02d:%02d", t / 1000, t % 1000 * 60 / 1000);
+    }
+
+    long day() {
+        return minecraft.level == null ? 0 : minecraft.level.getOverworldClockTime() / 24000;
+    }
+
+    String playerName() {
+        return minecraft.getUser().getName();
+    }
+
+    void drawPowerOff(GuiGraphicsExtractor g, int cx, int cy, int mx, int my) {
+        boolean crashed = computer.state == ClientComputer.CRASHED;
+        // Ring mit Ein-Symbol
+        int r = 16;
+        for (int yy = -r; yy <= r; yy++) {
+            for (int xx = -r; xx <= r; xx++) {
+                double d = Math.sqrt(xx * xx + yy * yy);
+                if (d <= r && d > r - 2.2 && !(yy < -4 && Math.abs(xx) < 5)) g.fill(cx + xx, cy - 30 + yy, cx + xx + 1, cy - 29 + yy, Theme.ACCENT);
+            }
+        }
+        g.fill(cx - 1, cy - 30 - r + 1, cx + 1, cy - 30, Theme.ACCENT);
+        g.centeredText(font, crashed ? "Der Computer ist abgestürzt" : "Der Computer ist aus", cx, cy - 2, Theme.TEXT);
+        g.centeredText(font, "Teile einbauen: Schleichen + Rechtsklick auf den Computer", cx, cy + 10, Theme.MUTED);
+        turnOn.at(cx - 40, cy + 26, 80, 18);
+        turnOn.draw(g, font, mx, my);
+    }
+
+    private void drawToast(GuiGraphicsExtractor g) {
+        if (toast == null || Util.getMillis() > toastUntil) return;
+        int tw = font.width(toast) + 18;
+        int x = left + W - tw - 8, y = top + H - 26;
+        Theme.card(g, x, y, tw, 18, 4, Theme.PANEL_LIGHT, Theme.BORDER);
+        g.fill(x + 1, y + 4, x + 3, y + 14, toastColor);
+        g.text(font, toast, x + 10, y + 5, Theme.TEXT, false);
+    }
+
+    // ==================================================================
+    // Eingabe
+    // ==================================================================
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        double mx = e.x() / scale, my = e.y() / scale;
+        if (dialog != null) return dialog.mouseClicked(mx, my);
+        if (computer.state == ClientComputer.OFF) {
+            turnOn.click(mx, my);
+            return true;
+        }
+        dragButton = e.button();
+        shell.mouseClicked(mx, my, e.button(), doubleClick);
+        return true;
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent e) {
+        dragButton = -1;
+        if (dialog == null && computer.state != ClientComputer.OFF) shell.mouseReleased(e.x() / scale, e.y() / scale, e.button());
+        return true;
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+        if (dialog == null && dragButton >= 0 && computer.state != ClientComputer.OFF) shell.mouseDragged(e.x() / scale, e.y() / scale, e.button());
+        return true;
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        if (dialog == null && computer.state != ClientComputer.OFF) shell.mouseScrolled(x / scale, y / scale, sy);
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent e) {
+        if (dialog != null) return dialog.keyPressed(e);
+        if (e.isEscape()) {
+            if (shell.focused() == wiki && wiki.keyPressed(e)) return true; // Esc leert zuerst die Wiki-Suche
+            return super.keyPressed(e);
+        }
+        if (computer.state == ClientComputer.OFF) return true;
+        if (!shell.keyPressed(e) && shell.focused() != null) shell.focused().keyPressed(e);
+        return true;
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent e) {
+        if (dialog == null && shell.focused() != null) shell.focused().keyReleased(e);
+        return true;
+    }
+
+    @Override
+    public boolean charTyped(CharacterEvent e) {
+        if (dialog != null) return dialog.charTyped(e);
+        if (computer.state != ClientComputer.OFF && !shell.charTyped(e.codepointAsString()) && shell.focused() != null) shell.focused().charTyped(e);
+        return true;
+    }
+
+    @Override
+    public void onClose() {
+        if (editor.hasUnsaved() || blueprint.hasUnsaved()) {
+            confirm("Ungespeicherte Änderungen", "Ohne Speichern schließen?", "Schließen", super::onClose);
+            return;
+        }
+        super.onClose();
+    }
+
+    @Override
+    public void removed() {
+        if (shell != null) shell.close();
+        minecraft.onTextInputFocusChange(this, false);
+        send(ComputerActionPayload.CLOSE);
+        if (ClientComputer.current() == computer) ClientComputer.clear();
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}

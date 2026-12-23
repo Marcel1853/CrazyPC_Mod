@@ -1,0 +1,113 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bezel": "crazypc:block/advanced_monitor_v2_bezel",
+    "screen": "crazypc:block/advanced_monitor_v2_screen",
+    "plain": "crazypc:block/advanced_monitor_v2_plain",
+    "hump": "crazypc:block/advanced_monitor_v2_hump",
+    "back": "crazypc:block/advanced_monitor_v2_back",
+    "led": "crazypc:block/advanced_monitor_v2_led",
+    "wall": "crazypc:block/advanced_monitor_v2_wall",
+    "cable": "crazypc:block/advanced_monitor_v2_cable",
+    "junction": "crazypc:block/advanced_monitor_v2_junction",
+    "particle": "crazypc:block/advanced_monitor_v2_bezel"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0,
+        4
+      ],
+      "to": [
+        11.5,
+        0.75,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plain"
+        },
+        "south": {
+          "texture": "#plain"
+        },
+        "east": {
+          "texture": "#plain"
+        },
+        "west": {
+          "texture": "#plain"
+        },
+        "up": {
+          "texture": "#plain"
+        },
+        "down": {
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0.75,
+        5
+      ],
+      "to": [
+        10.5,
+        1.25,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bezel"
+        },
+        "south": {
+          "texture": "#bezel"
+        },
+        "east": {
+          "texture": "#bezel"
+        },
+        "west": {
+          "texture": "#bezel"
+        },
+        "up": {
+          "texture": "#bezel"
+        },
+        "down": {
+          "texture": "#bezel"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1.25,
+        8
+      ],
+      "to": [
+        9,
+        9,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bezel"
+        },
+        "south": {
+          "texture": "#bezel"
+        },
+        "east": {
+          "texture": "#bezel"
+        },
+        "west": {
+          "texture": "#bezel"
+        },
+        "up": {
+          "texture": "#bezel"
+        },
+        "down": {
+          "texture": "#bezel"
+        }
+      }
+    }
+  ]
+}

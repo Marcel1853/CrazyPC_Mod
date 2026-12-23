@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "Q": "minecraft:quartz",
+    "D": "crazypc:disk_drive",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "QDQ",
+    "IRI"
+  ],
+  "result": {
+    "id": "crazypc:usb_hub"
+  }
+}

@@ -1,0 +1,307 @@
+package de.marcel1853.crazypc.gametest;
+
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.block.ComputerBlockEntity;
+import de.marcel1853.crazypc.block.DiskDriveBlockEntity;
+import de.marcel1853.crazypc.block.MonitorBlockEntity;
+import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.core.init.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+import java.util.function.Consumer;
+
+/** Automatische Spieltests für Computer, Peripherie, Strom und Hitze. */
+@EventBusSubscriber(modid = CrazyPC.MODID)
+public final class CrazyGameTests {
+    private CrazyGameTests() {
+    }
+
+    private static final BlockPos PC = new BlockPos(2, 1, 2);
+
+    @SubscribeEvent
+    static void register(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, r -> {
+            add(r, "computer_lua", CrazyGameTests::computerLua);
+            add(r, "monitor", CrazyGameTests::monitor);
+            add(r, "monitor_verbund", CrazyGameTests::monitorVerbund);
+            add(r, "laufwerk", CrazyGameTests::laufwerk);
+            add(r, "usb_stick", DriveTests::usbStick);
+            add(r, "diskette_voll", DriveTests::disketteVoll);
+            add(r, "gpu_ohne", GpuTests::ohneGpu);
+            add(r, "gpu_zeichnen", GpuTests::zeichnen);
+            add(r, "gpu_monitore", GpuTests::monitore);
+            add(r, "gpu_textgroesse", GpuTests::textgroesse);
+            add(r, "gpu_auslastung", GpuTests::auslastung);
+            add(r, "gpu_demo", GpuTests::demo);
+            add(r, "lautsprecher", CrazyGameTests::lautsprecher);
+            add(r, "redstone", CrazyGameTests::redstone);
+            add(r, "strom_fehlt", EnergyHeatTests::stromFehlt);
+            add(r, "strom_kreativ", EnergyHeatTests::stromKreativ);
+            add(r, "strom_leer", EnergyHeatTests::stromLeer);
+            add(r, "hitze_sperre", EnergyHeatTests::hitzeSperre);
+            add(r, "hitze_kuehlung", EnergyHeatTests::hitzeKuehlung);
+            add(r, "hitze_durchbrennen", EnergyHeatTests::hitzeDurchbrennen);
+            add(r, "netz_nachricht", NetTests::nachricht);
+            add(r, "netz_farben", NetTests::farben);
+            add(r, "wasserkuehlung", NetTests::wasserkuehlung);
+            add(r, "kuehlfluessigkeit", StorageTests::kuehlfluessigkeit);
+            add(r, "server_rack", NetTests::serverRack);
+            add(r, "serverwand", WallTests::serverwand);
+            add(r, "server_konsole", WallTests::serverKonsole);
+            add(r, "holo_konsole", WallTests::holoKonsole);
+            add(r, "stromkabel", StorageTests::stromkabel);
+            add(r, "powercell", StorageTests::powercell);
+            add(r, "wassertank", StorageTests::wassertank);
+            add(r, "enet_funk", EnetTests::funk);
+            add(r, "enet_reichweite", EnetTests::reichweite);
+            add(r, "enet_mast", EnetTests::mast);
+            add(r, "enet_treibstoff", EnetTests::treibstoff);
+            add(r, "chunk_anker", BunkerTests::chunkAnker);
+            add(r, "chunk_anker_ohne_strom", BunkerTests::chunkAnkerOhneStrom);
+            add(r, "datenbunker", BunkerTests::datenbunker);
+            add(r, "generator_kohle", GeneratorTests::kohle);
+            add(r, "generator_abgabe", GeneratorTests::abgabe);
+            add(r, "generator_voll", GeneratorTests::voll);
+            add(r, "monitor_einzeln", CrazyGameTests::monitorEinzeln);
+            add(r, "musik_radio", MusicTests::musik);
+            add(r, "musik_voice", MusicTests::voice);
+            add(r, "leitung_plaetze", NetTests::plaetze);
+            add(r, "soundkarte_lua", SoundCardTests::lua);
+            add(r, "soundkarte_voice", SoundCardTests::voice);
+            add(r, "musik_funk", BroadcastTests::funk);
+            add(r, "musik_relais", BroadcastTests::relais);
+            add(r, "daten_funk", BroadcastTests::daten);
+            add(r, "daten_rauschen", BroadcastTests::rauschen);
+            add(r, "ui_touch", UiTests::touch);
+            add(r, "ui_teile", UiTests::teile);
+            add(r, "ui_klang", UiTests::klang);
+        add(r, "ui_blueprint", UiBlueprintTests::blueprint);
+        add(r, "programm_beute", ProgramMediaTests::beute);
+        add(r, "programm_medium", ProgramMediaTests::benutzen);
+        add(r, "programm_scherze", ProgramMediaTests::scherze);
+        add(r, "leistung", LoadTest::run);
+        add(r, "leistung_wand", WallLoadTest::run);
+        add(r, "monitor_sync", MonitorSyncTests::sync);
+        add(r, "netz_switch", NetDeviceTests::schalter);
+        add(r, "netz_router", NetDeviceTests::router);
+        add(r, "netz_bruecke", NetDeviceTests::bruecke);
+        add(r, "netz_speicher", NetDeviceTests::speicher);
+        add(r, "netz_rack", NetDeviceTests::rack);
+        add(r, "netz_item", NetDeviceTests::item);
+        add(r, "os_geraete", OsTests::geraete);
+        });
+    }
+
+    private static void add(RegisterEvent.RegisterHelper<Consumer<GameTestHelper>> r, String name, Consumer<GameTestHelper> test) {
+        r.register(Identifier.fromNamespaceAndPath(CrazyPC.MODID, name), test);
+    }
+
+    /** Startet den Computer nach ein paar Ticks (Monitore müssen sich erst zusammensetzen). */
+    static void bootLater(GameTestHelper h, ComputerBlockEntity be) {
+        h.runAfterDelay(5, () -> be.getComputer().turnOn());
+    }
+
+    // ==================================================================
+    // Lua-Interpreter und Betriebssystem
+    // ==================================================================
+
+    static void computerLua(GameTestHelper h) {
+        int drive = 9001;
+        ComputerBlockEntity be = TestRig.computer(h, PC, drive);
+        TestRig.power(h, PC);
+        TestRig.writeFile(h, drive, "helfer.lua", "local M = {}\nfunction M.doppelt(x) return x * 2 end\nreturn M\n");
+        TestRig.script(h, drive, """
+                check("Rechnen", function() assert(2 + 3 * 4 == 14) assert(7 // 2 == 3) assert(7 % 3 == 1) assert(2 ^ 10 == 1024) end)
+                check("Texte", function()
+                  assert(("abc"):upper() == "ABC") assert(#"Hallo" == 5) assert(string.rep("x", 3) == "xxx")
+                  assert(string.format("%d-%s", 4, "a") == "4-a") assert(("a,b"):find(",") == 2)
+                  assert(("Größe"):len() > 0)
+                end)
+                check("Tabellen", function()
+                  local t = {3, 1, 2} table.sort(t) assert(t[1] == 1 and t[3] == 3)
+                  table.insert(t, 9) assert(#t == 4) assert(table.concat(t, ",") == "1,2,3,9")
+                  local n = 0 for k, v in pairs({a = 1, b = 2}) do n = n + v end assert(n == 3)
+                end)
+                check("Funktionen", function()
+                  local function fak(n) if n <= 1 then return 1 end return n * fak(n - 1) end
+                  assert(fak(10) == 3628800)
+                  local function multi() return 1, 2, 3 end local a, b, c = multi() assert(c == 3)
+                  assert(select("#", multi()) == 3)
+                end)
+                check("Koroutinen", function()
+                  local co = coroutine.create(function(a) local b = coroutine.yield(a + 1) return b * 2 end)
+                  local _, x = coroutine.resume(co, 1) assert(x == 2)
+                  local _, y = coroutine.resume(co, 5) assert(y == 10)
+                end)
+                check("Fehler", function()
+                  local ok, err = pcall(error, "kaputt") assert(not ok and tostring(err):find("kaputt"))
+                end)
+                check("Dateien", function()
+                  local f = fs.open("probe.txt", "w") f.write("Zeile eins") f.close()
+                  assert(fs.exists("probe.txt"))
+                  local r = fs.open("probe.txt", "r") local inhalt = r.readAll() r.close()
+                  assert(inhalt == "Zeile eins", inhalt)
+                  fs.makeDir("ordner") assert(fs.isDir("ordner"))
+                  fs.delete("probe.txt") assert(not fs.exists("probe.txt"))
+                end)
+                check("require", function() local m = require("helfer") assert(m.doppelt(21) == 42) end)
+                check("Timer", function()
+                  local id = os.startTimer(0.1)
+                  repeat local ev, got = os.pullEvent("timer") until got == id
+                end)
+                check("Hardware", function() assert(os.getComputerID() ~= nil) end)
+                """);
+        bootLater(h, be);
+        TestRig.succeedWhenScriptPassed(h, drive, be);
+    }
+
+    // ==================================================================
+    // Monitore
+    // ==================================================================
+
+    static void monitor(GameTestHelper h) {
+        int drive = 9002;
+        ComputerBlockEntity be = TestRig.computer(h, PC, drive);
+        TestRig.power(h, PC);
+        h.setBlock(PC.east(), ModBlocks.MONITOR.get());
+        TestRig.script(h, drive, """
+                check("Monitor finden", function() assert(peripheral.find("monitor"), "kein Monitor") end)
+                check("Textgröße", function()
+                  local m = peripheral.find("monitor")
+                  local w1 = m.getSize() m.setTextScale(2)
+                  assert(m.getTextScale() == 2) assert(m.getSize() < w1, "Breite unverändert")
+                end)
+                check("Monitor schreiben", function()
+                  local m = peripheral.find("monitor")
+                  m.clear() m.setCursorPos(1, 1) m.write("Hallo")
+                end)
+                """);
+        bootLater(h, be);
+        h.succeedWhen(() -> {
+            String res = TestRig.readFile(h, drive, "ergebnis.txt");
+            if (res == null || !res.contains("FERTIG")) throw h.assertionException(Component.literal("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal)));
+            if (res.contains("FEHLER")) throw h.assertionException(Component.literal(res));
+            MonitorBlockEntity mon = h.getBlockEntity(PC.east(), MonitorBlockEntity.class);
+            if (mon.terminal == null || !TestRig.screenContains(mon.terminal, "Hallo")) {
+                throw h.assertionException(Component.literal("Text fehlt auf dem Monitor"));
+            }
+        });
+    }
+
+    static void monitorVerbund(GameTestHelper h) {
+        BlockPos start = new BlockPos(1, 1, 4);
+        for (int i = 0; i < 3; i++) {
+            h.setBlock(start.east(i), ModBlocks.ADVANCED_EXPANDABLE_MONITOR.get());
+            h.setBlock(start.east(i).above(), ModBlocks.ADVANCED_EXPANDABLE_MONITOR.get());
+        }
+        h.succeedWhen(() -> {
+            MonitorBlockEntity any = h.getBlockEntity(start, MonitorBlockEntity.class);
+            MonitorBlockEntity origin = any.getOrigin();
+            if (origin == null) throw h.assertionException(Component.literal("Kein Ursprung gefunden"));
+            if (origin.width != 3 || origin.height != 2) {
+                throw h.assertionException(Component.literal("Verbund ist " + origin.width + "×" + origin.height + " statt 3×2"));
+            }
+            // Farbe gibt es erst mit einem Computer mit Grafikkarte (siehe gpu_monitore)
+            if (origin.terminal == null || !origin.isAdvanced()) throw h.assertionException(Component.literal("Erweiterter Monitor ohne Bildschirm"));
+        });
+    }
+
+    /** Einfache Monitore wachsen nicht zusammen. */
+    static void monitorEinzeln(GameTestHelper h) {
+        BlockPos start = new BlockPos(1, 1, 4);
+        h.setBlock(start, ModBlocks.MONITOR.get());
+        h.setBlock(start.east(), ModBlocks.MONITOR.get());
+        h.runAfterDelay(5, () -> {
+            for (BlockPos p : new BlockPos[]{start, start.east()}) {
+                MonitorBlockEntity m = h.getBlockEntity(p, MonitorBlockEntity.class);
+                h.assertTrue(m.width == 1 && m.height == 1 && m.isOrigin(), "Monitor nicht einzeln: " + m.width + "×" + m.height);
+            }
+            h.succeed();
+        });
+    }
+
+    // ==================================================================
+    // Laufwerk, Lautsprecher, Redstone
+    // ==================================================================
+
+    static void laufwerk(GameTestHelper h) {
+        int drive = 9003, floppy = 9103;
+        ComputerBlockEntity be = TestRig.computer(h, PC, drive);
+        TestRig.power(h, PC);
+        h.setBlock(PC.east(), ModBlocks.DISK_DRIVE.get());
+        ItemStack disk = new ItemStack(ModItems.FLOPPY_DISK.get());
+        disk.set(ModComponents.DRIVE_ID.get(), floppy);
+        h.getBlockEntity(PC.east(), DiskDriveBlockEntity.class).insert(disk);
+        TestRig.script(h, drive, """
+                check("Diskette erkannt", function()
+                  local d = peripheral.find("drive") assert(d, "kein Laufwerk")
+                  assert(d.isDiskPresent()) assert(d.getDiskID() == 9103)
+                end)
+                check("Auf Diskette schreiben", function()
+                  local p = peripheral.find("drive").getMountPath() assert(p, "nicht eingehängt")
+                  local f = fs.open(p .. "/hallo.txt", "w") f.write("von der Diskette") f.close()
+                end)
+                check("Name setzen", function()
+                  local d = peripheral.find("drive") d.setDiskLabel("Backup") assert(d.getDiskLabel() == "Backup")
+                end)
+                """);
+        bootLater(h, be);
+        h.succeedWhen(() -> {
+            String res = TestRig.readFile(h, drive, "ergebnis.txt");
+            if (res == null || !res.contains("FERTIG")) throw h.assertionException(Component.literal("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal)));
+            if (res.contains("FEHLER")) throw h.assertionException(Component.literal(res));
+            if (!"von der Diskette".equals(TestRig.readFile(h, floppy, "hallo.txt"))) {
+                throw h.assertionException(Component.literal("Datei fehlt auf der Diskette"));
+            }
+        });
+    }
+
+    static void lautsprecher(GameTestHelper h) {
+        int drive = 9004;
+        ComputerBlockEntity be = TestRig.computer(h, PC, drive);
+        TestRig.power(h, PC);
+        h.setBlock(PC.east(), ModBlocks.SPEAKER.get());
+        TestRig.script(h, drive, """
+                check("Lautsprecher finden", function() assert(peripheral.find("speaker"), "kein Lautsprecher") end)
+                check("Note spielen", function() assert(peripheral.find("speaker").playNote("harp", 1, 12) == true) end)
+                check("Sound spielen", function() assert(peripheral.find("speaker").playSound("minecraft:block.note_block.bell") == true) end)
+                check("Falsches Instrument", function()
+                  local ok = pcall(peripheral.find("speaker").playNote, "quatsch") assert(not ok)
+                end)
+                check("Begrenzung pro Tick", function()
+                  local s, blocked = peripheral.find("speaker"), false
+                  for i = 1, 30 do if not s.playNote("bass") then blocked = true end end
+                  assert(blocked, "keine Begrenzung")
+                end)
+                """);
+        bootLater(h, be);
+        TestRig.succeedWhenScriptPassed(h, drive, be);
+    }
+
+    static void redstone(GameTestHelper h) {
+        int drive = 9005;
+        ComputerBlockEntity be = TestRig.computer(h, PC, drive);
+        TestRig.power(h, PC);
+        h.setBlock(PC.above(), Blocks.REDSTONE_LAMP);
+        TestRig.script(h, drive, """
+                check("Ausgang setzen", function() redstone.setOutput("top", true) end)
+                """);
+        bootLater(h, be);
+        h.succeedWhen(() -> {
+            if (!h.getBlockState(PC.above()).getValue(RedstoneLampBlock.LIT)) {
+                throw h.assertionException(Component.literal("Lampe leuchtet nicht. Bildschirm: " + TestRig.screen(be.getComputer().terminal)));
+            }
+        });
+    }
+}

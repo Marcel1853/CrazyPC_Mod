@@ -1,0 +1,31 @@
+# Ereignisse
+Programme warten oft darauf, dass etwas passiert: ein Tastendruck, ein Redstone-Signal, ein Klick auf den Monitor. Dafür gibt es `os.pullEvent()`.
+
+```lua
+while true do
+  local ereignis, a, b, c = os.pullEvent()
+  print(ereignis, a, b, c)
+end
+```
+Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
+
+## Alle Ereignisse
+| Ereignis | Wann |
+|---|---|
+| `key`, `key_up`, `char`, `paste` | Tastatur |
+| `mouse_click`, `mouse_up`, `mouse_drag` | Maus im Terminal – mit Taste, x, y, Pixel-x, Pixel-y und Spieler |
+| `mouse_scroll` | Mausrad – mit Richtung (-1 hoch, 1 runter), sonst wie oben |
+| `monitor_touch`, `monitor_drag`, `monitor_up` | Berühren, Ziehen, Loslassen auf einem erweiterten [Monitor](monitor) – mit Seite, x, y, Pixel-x, Pixel-y und Spieler |
+| `monitor_scroll` | Schleichen + Mausrad auf dem Monitor – mit Seite, Richtung, sonst wie oben |
+| `monitor_resize` | ein Monitor hat seine Größe geändert |
+| `timer` | ein Wecker aus `os.startTimer(sekunden)` ist abgelaufen |
+| `redstone` | ein [Redstone](redstone)-Eingang hat sich geändert |
+| `peripheral`, `peripheral_detach` | ein Gerät wurde angeschlossen oder entfernt |
+| `disk`, `disk_eject` | Medium im [Laufwerk](laufwerk) eingesteckt oder ausgeworfen |
+| `overheat` | der Computer ist zu heiß – siehe [Hitze](hitze) |
+| `network_message` | eine [Nachricht](network) ist angekommen – mit Absender, Nachricht und Protokoll |
+| `enet_message` | eine [Funknachricht](enet) ist angekommen – mit Absender, Nachricht und Protokoll |
+| `broadcast_message` | eine [Sendung](broadcast) ist angekommen – mit Frequenz, Daten, Signal und Absender |
+| `music_end` | ein Lied ist zu Ende – mit dem Dateinamen, siehe [music](music) |
+| `music_signal` | beim Empfang hat das Lied gewechselt – mit Frequenz und Titel (`nil` = kein Sender), siehe [music](music) |
+| `terminate` | jemand hat Strg+T gedrückt |

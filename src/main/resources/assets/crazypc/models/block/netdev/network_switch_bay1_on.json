@@ -1,0 +1,184 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "crazypc:block/netdev_switch",
+    "top": "crazypc:block/netdev_switch_top",
+    "side": "crazypc:block/netdev_side",
+    "inner": "crazypc:block/server_rack_v2_inner",
+    "post": "crazypc:block/server_rack_v2_post",
+    "led": "crazypc:block/netdev_led_switch",
+    "dark": "crazypc:block/netdev_dark",
+    "particle": "crazypc:block/netdev_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1.25,
+        8.25,
+        0.4
+      ],
+      "to": [
+        14.75,
+        11.25,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            11,
+            13.5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        12.25,
+        10.25,
+        0.35000000000000003
+      ],
+      "to": [
+        12.75,
+        10.75,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        10.25,
+        10.25,
+        0.35000000000000003
+      ],
+      "to": [
+        10.75,
+        10.75,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        8.25,
+        10.25,
+        0.35000000000000003
+      ],
+      "to": [
+        8.75,
+        10.75,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        6.25,
+        10.25,
+        0.35000000000000003
+      ],
+      "to": [
+        6.75,
+        10.75,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        4.25,
+        10.25,
+        0.35000000000000003
+      ],
+      "to": [
+        4.75,
+        10.75,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

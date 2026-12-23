@@ -1,0 +1,320 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "floppy"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/floppy"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "usb_1"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "usb_2"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "usb_3"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "none"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_busy"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "floppy"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/floppy",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "usb_1"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "usb_2"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "usb_3"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "none"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_busy",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "floppy"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/floppy",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "usb_1"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "usb_2"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "usb_3"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "none"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_busy",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "floppy"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/floppy",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "usb_1"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "usb_2"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "usb_3"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/usb_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "none"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "media": "floppy|usb_1|usb_2|usb_3",
+        "busy": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/led_busy",
+        "y": 270
+      }
+    }
+  ]
+}

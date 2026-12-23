@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "crazypc:block/drive_v2_front",
+    "parts": "crazypc:block/drive_v2_parts",
+    "array": "crazypc:block/drive_v2_array",
+    "hub": "crazypc:block/drive_v2_hub",
+    "particle": "crazypc:block/drive_v2_front"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        5.25,
+        -1.5
+      ],
+      "to": [
+        12.5,
+        5.85,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

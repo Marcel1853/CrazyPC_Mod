@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "crazypc:block/console_v2/kvm"
+  }
+}

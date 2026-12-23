@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:programm_medium",
+  "environment": "minecraft:default",
+  "structure": "crazypc:test_area",
+  "max_ticks": 700
+}

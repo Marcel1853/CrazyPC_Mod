@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "crazypc:block/drive_v2_front",
+    "parts": "crazypc:block/drive_v2_parts",
+    "array": "crazypc:block/drive_v2_array",
+    "hub": "crazypc:block/drive_v2_hub",
+    "particle": "crazypc:block/drive_v2_front"
+  },
+  "elements": [
+    {
+      "from": [
+        2.75,
+        5.0,
+        0.45
+      ],
+      "to": [
+        3.5,
+        6.0,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            13,
+            0,
+            14,
+            0.5
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

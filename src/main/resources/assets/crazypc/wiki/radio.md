@@ -1,0 +1,49 @@
+# Radio
+Musik für deine Basis: Das Radio spielt Schallplatten und deine eigene Musik als MP3, OGG oder WAV.
+
+@items crazypc:radio
+
+Rechtsklick öffnet das Radio-Fenster. Oben steht das laufende Lied (beim Empfang auch die Frequenz), darunter liegt der Platz für eine Schallplatte oder einen USB-Stick.
+
+## Woher kommt die Musik?
+| Im Platz | Das Radio spielt |
+|---|---|
+| Schallplatte | die Platte, immer wieder von vorn |
+| USB-Stick | alle Lieder auf dem Stick, eins nach dem anderen |
+| nichts | den Musikordner der Welt |
+
+**Musikordner:** Kopiere deine Dateien in den Ordner `crazypc/musik` im Weltordner (im Einzelspieler `saves/<Welt>/crazypc/musik`). Das Radio findet sie nach einer Sekunde, Unterordner gehen auch.
+
+**USB-Stick:** Ein Stick hat seinen eigenen Ordner `crazypc/drives/<Nummer>` im Weltordner. Die Nummer steht im Tooltip des Sticks.
+
+Mitspieler bekommen die Lieder automatisch vom Server, beim ersten Mal kurz verzögert. Sie werden im Ordner `crazypc_musik_cache` gespeichert und danach nicht mehr übertragen. Eine Datei darf höchstens 40 MB groß sein.
+
+## Mit Simple Voice Chat
+Ist die Mod **Simple Voice Chat** auf Server und Client installiert, läuft deine eigene Musik über den Voice-Chat: Alle hören dieselbe Stelle, und es muss nichts heruntergeladen werden. Die Lautstärke stellst du dann im Voice-Chat-Menü unter „Radio (CrazyPC)“ ein. Wer Simple Voice Chat nicht hat oder es stummschaltet, hört die Musik wie gewohnt über den Download.
+
+> Auf einem reinen Server (ohne Einzelspieler) gehen über den Voice-Chat nur MP3 und WAV; OGG-Lieder laufen dort über den Download.
+
+## Funk empfangen
+Mit dem rechten Knopf wechselst du zwischen **Abspielen** (eigene Musik) und **Empfang**. Im Empfang stellst du mit **−** und **+** eine Frequenz von 1 bis 99 ein, oder mit dem Mausrad über der Anzeige (mit Umschalt in Zehnerschritten). Das Radio spielt dann mit, was ein Computer auf dieser Frequenz sendet.
+
+Das Radio selbst kann nicht senden: Dafür brauchst du einen [Computer mit Soundkarte und Funkgerät](music).
+
+## Mit Lua steuern
+```lua
+local r = peripheral.find("radio")
+for i, titel in ipairs(r.list()) do print(i, titel) end
+r.select(2)            -- Lied 2 abspielen
+print(r.getState().title)
+```
+
+| Funktion | Bedeutung |
+|---|---|
+| `play()` / `stop()` | Wiedergabe an oder aus |
+| `next()` / `previous()` | nächstes / voriges Lied |
+| `select(n)` | Lied Nummer n aus `list()` spielen |
+| `list()` | Titel aller Lieder der Quelle |
+| `getState()` | Tabelle mit `playing`, `title`, `frequency`, `mode`, `source`, `track`, bei eigenen Liedern auch `position` und `length` in Sekunden |
+| `setFrequency(f)` / `getFrequency()` | Frequenz 1–99 |
+| `setMode("play"/"receive")` | eigene Musik oder Empfang |
+
+> Die Lautstärke regelst du in den Minecraft-Einstellungen unter „Musikblöcke“.

@@ -1,0 +1,51 @@
+# Switch, Router, Wireless Bridge and Network Storage
+These four devices turn single cables into a real network. Right-click opens the window.
+
+@items crazypc:network_switch crazypc:network_router crazypc:network_bridge crazypc:network_storage
+
+## Block or rack module
+You can simply place each device – or click a [server rack](server) with it to insert it as a module. All cables attached to the rack then count. Settings and drives stay in the item when you break or remove it.
+
+## Switch
+Different cable colors are normally separate. A switch joins all colors attached to it into one network. In the window you turn each color on and off.
+
+## Router
+A router connects two networks that should stay separate. Put each cable color on **side A** or **side B** and decide what may pass:
+
+| Rule | Allows |
+|---|---|
+| Messages (Nachrichten) | computers find each other and send messages |
+| Devices (Geräte) | use monitors, drives and speakers of the other side, control servers with the [server console](serverkonsole) |
+| Storage (Speicher) | network storage of the other side appears as a folder |
+
+> Note: A new router lets nothing through until you have assigned the cables. After that only messages are allowed at first.
+
+## Wireless Bridge
+Two bridges connect two cable networks without a cable in between, up to 128 blocks apart in the same dimension. Give both the same code (1 to 9999). Equal cable colors find each other. If each side has only one cable, the color does not matter.
+
+> Warning: A code belongs to exactly two bridges. If a third one in range uses it, all of them are disconnected.
+
+## Network Storage
+Insert up to four [drives](speicher). All computers in the network see them together as **one** folder, for example `/nas_0` – also in the Files app. Each file lies on one drive entirely: if you remove a drive, only its files are missing.
+
+```lua
+local f = fs.open("/nas_0/note.txt", "w")
+f.write("Everyone can read this")
+f.close()
+```
+
+## Control with Lua
+In the network the devices are called `switch_0`, `router_0`, `bridge_0` and `nas_0`. Colors use their names from the game, such as `red` or `lime`.
+
+| Device | Methods |
+|---|---|
+| all | `isWorking()` |
+| Switch | `getPorts()`, `setPort(color, on)` |
+| Router | `getPorts()`, `setPort(color, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", allowed)` |
+| Bridge | `getCode()`, `setCode(code)`, `getDistance()` |
+| Storage | `getMountPath()`, `getFreeSpace()`, `getCapacity()` |
+
+```lua
+local sw = peripheral.find("network_switch")
+sw.setPort("red", false)   -- turn off the red cable
+```

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "R": "minecraft:end_rod",
+    "E": "minecraft:ender_eye",
+    "P": "minecraft:purpur_block",
+    "A": "crazypc:radio_antenna",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "RER",
+    "PAP",
+    "OOO"
+  ],
+  "result": {
+    "id": "crazypc:ender_transmitter"
+  }
+}

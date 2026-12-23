@@ -1,0 +1,293 @@
+-- CrazyPC BIOS: grundlegende Funktionen, dann Start der Shell.
+
+local nativePull = os.pullEventRaw
+
+function os.pullEventRaw(filter)
+  while true do
+    local ev
+    if coroutine.isyieldable() then
+      ev = table.pack(coroutine.yield(filter))
+    else
+      ev = table.pack(nativePull())
+    end
+    if filter == nil or ev[1] == filter then return table.unpack(ev, 1, ev.n) end
+  end
+end
+
+function os.pullEvent(filter)
+  while true do
+    local ev = table.pack(os.pullEventRaw())
+    if ev[1] == "terminate" then error("Abgebrochen", 0) end
+    if filter == nil or ev[1] == filter then return table.unpack(ev, 1, ev.n) end
+  end
+end
+
+function os.version() return "CrazyOS 1.0" end
+
+function sleep(seconds)
+  local id = os.startTimer(seconds or 0)
+  repeat local _, t = os.pullEvent("timer") until t == id
+end
+os.sleep = sleep
+
+-- ---------------------------------------------------------------
+-- Terminal mit Umleitung (z. B. auf einen Monitor)
+-- ---------------------------------------------------------------
+local native = term
+local current = native
+term = {}
+function term.native() return native end
+function term.current() return current end
+function term.redirect(target)
+  if type(target) ~= "table" then error("term.redirect: Tabelle erwartet", 2) end
+  local old = current
+  current = target
+  return old
+end
+setmetatable(term, {__index = function(_, k)
+  local f = current[k]
+  if f == nil then return nil end
+  return function(...) return current[k](...) end
+end})
+
+-- ---------------------------------------------------------------
+-- Ausgabe
+-- ---------------------------------------------------------------
+function write(text)
+  text = tostring(text)
+  local w, h = term.getSize()
+  local x, y = term.getCursorPos()
+  local lines = 0
+  local function newline()
+    if y + 1 <= h then
+      term.setCursorPos(1, y + 1)
+    else
+      term.scroll(1)
+      term.setCursorPos(1, h)
+    end
+    x, y = term.getCursorPos()
+    lines = lines + 1
+  end
+  while #text > 0 do
+    local ws = text:match("^[ \t]+")
+    if ws then
+      term.write(ws); x = x + #ws
+      text = text:sub(#ws + 1)
+    elseif text:sub(1, 1) == "\n" then
+      newline()
+      text = text:sub(2)
+    else
+      local word = text:match("^[^ \t\n]+")
+      text = text:sub(#word + 1)
+      if #word > w then
+        while #word > 0 do
+          local space = w - x + 1
+          if space <= 0 then newline(); space = w end
+          term.write(word:sub(1, space)); x = x + math.min(space, #word)
+          word = word:sub(space + 1)
+        end
+      else
+        if x + #word - 1 > w then newline() end
+        term.write(word); x = x + #word
+      end
+    end
+  end
+  return lines
+end
+
+function print(...)
+  local parts = {}
+  for i = 1, select("#", ...) do parts[i] = tostring(select(i, ...)) end
+  local n = write(table.concat(parts, "\t") .. "\n")
+  return n
+end
+
+function printError(...)
+  local old = term.getTextColor()
+  if term.isColor() then term.setTextColor(colors.red) end
+  print(...)
+  term.setTextColor(old)
+end
+
+-- Zeile einlesen (mit Verlauf, Einfügen, Cursorbewegung).
+-- acceptRun: Startbefehle aus dem Editor („Ausführen“) als Eingabe übernehmen (nur die Shell)
+function read(replaceChar, history, _, default, acceptRun)
+  term.setCursorBlink(true)
+  local line = default or ""
+  local pos = #line
+  local histIndex
+  local w = term.getSize()
+  local sx, sy = term.getCursorPos()
+
+  local function redraw(clear)
+    local scroll = math.max(0, sx + pos - w)
+    term.setCursorPos(sx, sy)
+    local shown = line:sub(scroll + 1, scroll + w - sx + 1)
+    if replaceChar then shown = string.rep(replaceChar, #shown) end
+    term.write(shown)
+    if clear then term.write(string.rep(" ", w - sx - #shown + 1)) end
+    term.setCursorPos(sx + pos - scroll, sy)
+  end
+
+  while true do
+    local ev, p1 = os.pullEvent()
+    if ev == "char" then
+      line = line:sub(1, pos) .. p1 .. line:sub(pos + 1)
+      pos = pos + 1
+      redraw()
+    elseif ev == "paste" then
+      line = line:sub(1, pos) .. p1 .. line:sub(pos + 1)
+      pos = pos + #p1
+      redraw()
+    elseif ev == "key" then
+      if p1 == keys.enter or p1 == keys.numPadEnter then break
+      elseif p1 == keys.left then if pos > 0 then pos = pos - 1; redraw() end
+      elseif p1 == keys.right then if pos < #line then pos = pos + 1; redraw() end
+      elseif p1 == keys.home then pos = 0; redraw()
+      elseif p1 == keys["end"] then pos = #line; redraw()
+      elseif p1 == keys.backspace then
+        if pos > 0 then line = line:sub(1, pos - 1) .. line:sub(pos + 1); pos = pos - 1; redraw(true) end
+      elseif p1 == keys.delete then
+        if pos < #line then line = line:sub(1, pos) .. line:sub(pos + 2); redraw(true) end
+      elseif (p1 == keys.up or p1 == keys.down) and history and #history > 0 then
+        if p1 == keys.up then
+          histIndex = histIndex and math.max(1, histIndex - 1) or #history
+        else
+          histIndex = histIndex and histIndex + 1 or nil
+          if histIndex and histIndex > #history then histIndex = nil end
+        end
+        line = histIndex and history[histIndex] or ""
+        pos = #line
+        redraw(true)
+      end
+    elseif ev == "term_resize" then
+      w = term.getSize()
+      redraw(true)
+    elseif ev == "crazyos_run" and acceptRun and type(p1) == "string" then
+      line = p1
+      pos = #line
+      redraw(true)
+      break
+    end
+  end
+  term.setCursorBlink(false)
+  local _, cy = term.getCursorPos()
+  local _, h = term.getSize()
+  if cy >= h then term.scroll(1); term.setCursorPos(1, h) else term.setCursorPos(1, cy + 1) end
+  return line
+end
+
+-- ---------------------------------------------------------------
+-- Laden und Ausführen
+-- ---------------------------------------------------------------
+function loadfile(path, env)
+  if not fs.exists(path) or fs.isDir(path) then return nil, "Datei nicht gefunden: " .. path end
+  local h = fs.open(path, "r")
+  local src = h.readAll() or ""
+  h.close()
+  return load(src, "@" .. fs.getName(path), "t", env or _G)
+end
+
+function dofile(path)
+  local f, err = loadfile(path)
+  if not f then error(err, 2) end
+  return f()
+end
+
+function os.run(env, path, ...)
+  setmetatable(env, {__index = _G})
+  local f, err = loadfile(path, env)
+  if not f then printError(err); return false end
+  -- jedes Programm lädt seine Module frisch (geänderte Dateien wirken sofort)
+  local outerLoaded = package and package.loaded
+  if package then package.loaded = {} end
+  local ok, e = pcall(f, ...)
+  if package then package.loaded = outerLoaded end
+  if not ok then
+    if e and e ~= "" then printError(e) end
+    return false
+  end
+  return true
+end
+
+function os.loadAPI(path)
+  local name = fs.getName(path):gsub("%.lua$", "")
+  local env = setmetatable({}, {__index = _G})
+  local f, err = loadfile(path, env)
+  if not f then printError(err); return false end
+  local ok, e = pcall(f)
+  if not ok then printError(e); return false end
+  local api = {}
+  for k, v in pairs(env) do api[k] = v end
+  _G[name] = api
+  return true
+end
+
+-- Module: require("name") sucht name.lua im aktuellen Ordner, in /, in /lib und in /rom/lib.
+-- Gibt ein Modul nichts zurück, liefert require seine globalen Werte als Tabelle (wie os.loadAPI).
+-- Während des Ladens ist package.requiring gesetzt – Blueprints starten dann ihre Ereignisschleife nicht.
+package = {loaded = {}, path = {"%s.lua", "%s", "lib/%s.lua", "lib/%s", "rom/lib/%s.lua"}}
+local LOADING = {}
+
+function require(name)
+  if type(name) ~= "string" then error("require: Modulname muss Text sein", 2) end
+  local cached = package.loaded[name]
+  if cached == LOADING then error("require: '" .. name .. "' lädt sich selbst (Kreis)", 2) end
+  if cached ~= nil then return cached end
+  local rel = (name:gsub("%.lua$", ""):gsub("%.", "/"))
+  local bases = {""}
+  if shell and shell.dir and shell.dir() ~= "" then table.insert(bases, 1, shell.dir() .. "/") end
+  for _, base in ipairs(bases) do
+    for _, pattern in ipairs(package.path) do
+      local path = base .. pattern:format(rel)
+      if fs.exists(path) and not fs.isDir(path) then
+        local env = setmetatable({}, {__index = _G})
+        local f, err = loadfile(path, env)
+        if not f then error(err, 2) end
+        package.loaded[name] = LOADING
+        local previous = package.requiring
+        package.requiring = name
+        local ok, result = pcall(f, name, path)
+        package.requiring = previous
+        if not ok then
+          package.loaded[name] = nil
+          error(result, 2)
+        end
+        if result == nil then
+          result = {}
+          for k, v in pairs(env) do result[k] = v end
+        end
+        package.loaded[name] = result
+        return result
+      end
+    end
+  end
+  error("require: Modul '" .. name .. "' nicht gefunden (gesucht in ./, / und /lib)", 2)
+end
+
+-- Peripherie-Hilfen
+function peripheral.find(kind, filter)
+  local found = {}
+  for _, side in ipairs(peripheral.getNames()) do
+    if peripheral.getType(side) == kind then
+      local p = peripheral.wrap(side)
+      if not filter or filter(side, p) then found[#found + 1] = p end
+    end
+  end
+  return table.unpack(found)
+end
+
+-- Standard-APIs aus /rom/apis laden
+for _, file in ipairs(fs.list("rom/apis")) do
+  local f, err = loadfile("rom/apis/" .. file, _G)
+  if f then f() else printError(err) end
+end
+
+-- Shell starten
+term.setTextColor(colors.white)
+term.setBackgroundColor(colors.black)
+term.clear()
+term.setCursorPos(1, 1)
+local ok, err = pcall(function() os.run({}, "rom/programs/shell.lua") end)
+if not ok then printError(err); sleep(3) end
+os.shutdown()

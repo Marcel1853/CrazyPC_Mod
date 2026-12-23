@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "C": "crazypc:computer",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "GDG",
+    "GCG",
+    "GRG"
+  ],
+  "result": {
+    "id": "crazypc:advanced_computer"
+  }
+}

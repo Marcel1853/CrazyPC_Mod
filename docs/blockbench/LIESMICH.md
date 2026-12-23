@@ -1,0 +1,18 @@
+# Blockbench-Dateien
+
+Entwürfe und alle Modelle des neuen Designs als Blockbench-Projekte (`.bbmodel`, Texturen eingebettet).
+
+- `<familie>_v2.bbmodel` – alle Modellteile einer Gerätefamilie nebeneinander (aus `models/block/<familie>_v2/`),
+  `audio_energie_v2` = Lautsprecher, Subwoofer, Kreativ-Energie
+- `chunk_anker_entwurf.bbmodel` – Chunk-Anker aus und an
+- `funk_entwurf.bbmodel` – ursprünglicher Entwurf der Funkgeräte (aus Blockbenchs Sicherung)
+- `monitor_eigener_entwurf.bbmodel`, `item_overview.png` – von Marcel gespeichert
+- `kohlegenerator_entwurf.bbmodel` – Kohlegenerator aus und an
+- `datenbunker_entwurf.bbmodel` – Datenbunker mit allen Ebenen (Gruppen `oben`, `ebene1` … zum Ausblenden)
+
+Die Quelle der Wahrheit sind die Python-Skripte in `tools/assets/` (`design_*.py`) – sie erzeugen Modelle und Texturen.
+Änderungen in Blockbench müssen dort nachgezogen werden, sonst überschreibt der nächste Lauf sie.
+`tools/assets/to_bbmodel.py` schreibt Modelle ohne Blockbench als `.bbmodel`, `preview_model.py` rendert eine Vorschau.
+
+Hinweis: Blockbench (Flatpak) darf nicht direkt ins Projekt schreiben – erst nach `~/Dokumente` speichern, dann hierher
+verschieben.

@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "frame": "crazypc:block/tank_v2_frame",
+    "glass": "crazypc:block/tank_v2_glass",
+    "plate": "crazypc:block/tank_v2_plate",
+    "water": "crazypc:block/tank_v2_water",
+    "surface": "crazypc:block/tank_v2_surface",
+    "coolant": "crazypc:block/tank_v2_coolant",
+    "coolant_surface": "crazypc:block/tank_v2_coolant_surface",
+    "particle": "crazypc:block/tank_v2_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#water"
+        },
+        "south": {
+          "texture": "#water"
+        },
+        "west": {
+          "texture": "#water"
+        },
+        "east": {
+          "texture": "#water"
+        },
+        "up": {
+          "texture": "#surface"
+        }
+      }
+    }
+  ]
+}

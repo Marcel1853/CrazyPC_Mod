@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,on=false": {
+      "model": "crazypc:block/netdev/network_storage"
+    },
+    "facing=north,on=true": {
+      "model": "crazypc:block/netdev/network_storage_on"
+    },
+    "facing=east,on=false": {
+      "model": "crazypc:block/netdev/network_storage",
+      "y": 90
+    },
+    "facing=east,on=true": {
+      "model": "crazypc:block/netdev/network_storage_on",
+      "y": 90
+    },
+    "facing=south,on=false": {
+      "model": "crazypc:block/netdev/network_storage",
+      "y": 180
+    },
+    "facing=south,on=true": {
+      "model": "crazypc:block/netdev/network_storage_on",
+      "y": 180
+    },
+    "facing=west,on=false": {
+      "model": "crazypc:block/netdev/network_storage",
+      "y": 270
+    },
+    "facing=west,on=true": {
+      "model": "crazypc:block/netdev/network_storage_on",
+      "y": 270
+    }
+  }
+}

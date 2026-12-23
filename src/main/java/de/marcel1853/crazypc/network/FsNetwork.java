@@ -1,0 +1,95 @@
+package de.marcel1853.crazypc.network;
+
+import de.marcel1853.crazypc.block.ComputerUnit;
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.FileSystem;
+import de.marcel1853.crazypc.computer.NodeScanner;
+import de.marcel1853.crazypc.lua.LuaError;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Führt Dateioperationen der CrazyOS-Apps auf dem Dateisystem des Computers aus. */
+public final class FsNetwork {
+    private FsNetwork() {
+    }
+
+    static void handle(FsRequestPayload p, IPayloadContext ctx) {
+        if (!(ctx.player() instanceof ServerPlayer player)) return;
+        ComputerUnit be = ModNetwork.find(player, p.pos(), p.slot());
+        if (be == null || !be.isViewer(player)) return;
+        Computer c = be.getComputer();
+        FileSystem fs = c.fileSystem();
+        String path = FileSystem.sanitize(p.path());
+        if (!c.isOn() || fs == null) {
+            reply(player, p, path, false, "Der Computer ist aus.", List.of());
+            return;
+        }
+        try {
+            switch (p.op()) {
+                case FsRequestPayload.LIST -> reply(player, p, path, true, "", list(fs, path));
+                case FsRequestPayload.READ -> {
+                    if (!fs.exists(path) || fs.isDir(path)) throw new LuaError("Datei nicht gefunden: " + path);
+                    String text = fs.read(path);
+                    if (text.length() > ModNetwork.MAX_FILE) throw new LuaError("Datei ist zu groß für den Editor");
+                    reply(player, p, path, true, text, List.of());
+                }
+                case FsRequestPayload.WRITE -> {
+                    fs.write(path, p.arg(), false);
+                    c.queueEvent("file_saved", path);
+                    reply(player, p, path, true, "", List.of());
+                }
+                case FsRequestPayload.MKDIR -> {
+                    fs.makeDir(path);
+                    reply(player, p, path, true, "", List.of());
+                }
+                case FsRequestPayload.DELETE -> {
+                    if (path.isEmpty() || fs.isReadOnly(path)) throw new LuaError("Kann nicht gelöscht werden");
+                    fs.delete(path);
+                    reply(player, p, path, true, "", List.of());
+                }
+                case FsRequestPayload.MOVE, FsRequestPayload.COPY -> {
+                    String to = FileSystem.sanitize(p.arg());
+                    if (fs.exists(to)) throw new LuaError("Ziel existiert schon: " + to);
+                    if (p.op() == FsRequestPayload.MOVE) fs.move(path, to);
+                    else fs.copy(path, to);
+                    reply(player, p, to, true, "", List.of());
+                }
+                case FsRequestPayload.NODES -> reply(player, p, path, true, "", NodeScanner.scan(fs));
+                case FsRequestPayload.DEVICES -> reply(player, p, path, true, "", devices(c));
+                default -> reply(player, p, path, false, "Unbekannte Operation", List.of());
+            }
+        } catch (LuaError e) {
+            reply(player, p, path, false, e.getMessage(), List.of());
+        }
+    }
+
+    /** Angeschlossene Geräte, nach Namen sortiert (höchstens 200). */
+    public static List<String> devices(Computer c) {
+        List<String> out = new ArrayList<>();
+        c.getPeripherals().forEach((name, p) -> out.add(name + "|" + p.getPeripheralType()));
+        out.sort(null);
+        return out.size() > 200 ? List.copyOf(out.subList(0, 200)) : out;
+    }
+
+    private static List<String> list(FileSystem fs, String path) {
+        if (!fs.isDir(path)) throw new LuaError("Kein Ordner: " + path);
+        List<String> out = new ArrayList<>();
+        for (String name : fs.list(path)) {
+            String full = FileSystem.combine(path, name);
+            String ro = fs.isReadOnly(full) ? "r" : "";
+            if (fs.isDir(full)) out.add(ro + "d:" + name);
+            else out.add(ro + "f:" + name + ":" + fs.size(full));
+            if (out.size() >= 1000) break;
+        }
+        return out;
+    }
+
+    private static void reply(ServerPlayer player, FsRequestPayload p, String path, boolean ok, String text, List<String> entries) {
+        String t = text == null ? "" : text;
+        PacketDistributor.sendToPlayer(player, new FsResponsePayload(p.pos(), p.slot(), p.req(), p.op(), path, ok, t, entries));
+    }
+}

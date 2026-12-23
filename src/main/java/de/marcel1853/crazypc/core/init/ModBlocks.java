@@ -1,0 +1,123 @@
+package de.marcel1853.crazypc.core.init;
+
+import de.marcel1853.crazypc.block.PumpBlock;
+import de.marcel1853.crazypc.block.RadiatorBlock;
+import de.marcel1853.crazypc.block.ServerRackBlock;
+import de.marcel1853.crazypc.conduit.ConduitBlock;
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.block.ComputerBlock;
+import de.marcel1853.crazypc.block.CreativeEnergyBlock;
+import de.marcel1853.crazypc.block.DiskDriveBlock;
+import de.marcel1853.crazypc.block.KeyboardBlock;
+import de.marcel1853.crazypc.block.MonitorBlock;
+import de.marcel1853.crazypc.block.SpeakerBlock;
+import de.marcel1853.crazypc.block.SubwooferBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import de.marcel1853.crazypc.enet.MastPartBlock;
+import de.marcel1853.crazypc.enet.RadioBlock;
+import de.marcel1853.crazypc.enet.RadioKind;
+
+public final class ModBlocks {
+    private ModBlocks() {
+    }
+
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CrazyPC.MODID);
+
+    private static BlockBehaviour.Properties machine(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.STONE).strength(2.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+                .noOcclusion(); // 3D-Modelle füllen den Block nicht ganz aus
+    }
+
+    public static final DeferredBlock<ComputerBlock> COMPUTER =
+            BLOCKS.registerBlock("computer", p -> new ComputerBlock(p, ComputerBlock.Kind.AIO), ModBlocks::machine);
+    public static final DeferredBlock<ComputerBlock> ADVANCED_COMPUTER =
+            BLOCKS.registerBlock("advanced_computer", p -> new ComputerBlock(p, ComputerBlock.Kind.ADVANCED), ModBlocks::machine);
+    public static final DeferredBlock<ComputerBlock> TOWER =
+            BLOCKS.registerBlock("tower", p -> new ComputerBlock(p, ComputerBlock.Kind.TOWER), ModBlocks::machine);
+    public static final DeferredBlock<MonitorBlock> MONITOR =
+            BLOCKS.registerBlock("monitor", p -> new MonitorBlock(p, false), ModBlocks::machine);
+    public static final DeferredBlock<MonitorBlock> ADVANCED_MONITOR =
+            BLOCKS.registerBlock("advanced_monitor", p -> new MonitorBlock(p, true), ModBlocks::machine);
+    /** Erweiterbare Monitore: wachsen mit Nachbarn gleicher Art zu einem großen Bildschirm zusammen. */
+    public static final DeferredBlock<MonitorBlock> EXPANDABLE_MONITOR =
+            BLOCKS.registerBlock("expandable_monitor", p -> new MonitorBlock(p, false, true), ModBlocks::machine);
+    public static final DeferredBlock<MonitorBlock> ADVANCED_EXPANDABLE_MONITOR =
+            BLOCKS.registerBlock("advanced_expandable_monitor", p -> new MonitorBlock(p, true, true), ModBlocks::machine);
+    public static final DeferredBlock<KeyboardBlock> KEYBOARD =
+            BLOCKS.registerBlock("keyboard", KeyboardBlock::new, p -> p.mapColor(MapColor.STONE).strength(0.8f).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredBlock<DiskDriveBlock> DISK_DRIVE =
+            BLOCKS.registerBlock("disk_drive", DiskDriveBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.block.MultiDriveBlock> FLOPPY_ARRAY =
+            BLOCKS.registerBlock("floppy_array", p -> new de.marcel1853.crazypc.block.MultiDriveBlock(p,
+                    de.marcel1853.crazypc.block.MultiDriveBlock.Kind.ARRAY), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.block.MultiDriveBlock> USB_HUB =
+            BLOCKS.registerBlock("usb_hub", p -> new de.marcel1853.crazypc.block.MultiDriveBlock(p,
+                    de.marcel1853.crazypc.block.MultiDriveBlock.Kind.HUB), ModBlocks::machine);
+    public static final DeferredBlock<SpeakerBlock> SPEAKER =
+            BLOCKS.registerBlock("speaker", SpeakerBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<SubwooferBlock> SUBWOOFER =
+            BLOCKS.registerBlock("subwoofer", SubwooferBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<CreativeEnergyBlock> CREATIVE_ENERGY =
+            BLOCKS.registerBlock("creative_energy", CreativeEnergyBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_PURPLE).strength(-1.0f, 3600000.0f).sound(SoundType.METAL).noLootTable().noOcclusion());
+    public static final DeferredBlock<de.marcel1853.crazypc.block.ServerConsoleBlock> SERVER_CONSOLE =
+            BLOCKS.registerBlock("server_console", p -> new de.marcel1853.crazypc.block.ServerConsoleBlock(p, false), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.block.ServerConsoleBlock> HOLO_CONSOLE =
+            BLOCKS.registerBlock("holo_console", p -> new de.marcel1853.crazypc.block.ServerConsoleBlock(p, true), p -> machine(p).lightLevel(s -> 7));
+    public static final DeferredBlock<de.marcel1853.crazypc.music.MusicRadioBlock> RADIO =
+            BLOCKS.registerBlock("radio", de.marcel1853.crazypc.music.MusicRadioBlock::new,
+                    p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.music.MusicRadioBlock.LIT) ? 5 : 0));
+    public static final DeferredBlock<ServerRackBlock> SERVER_RACK =
+            BLOCKS.registerBlock("server_rack", ServerRackBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<PumpBlock> PUMP =
+            BLOCKS.registerBlock("pump", PumpBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<RadiatorBlock> RADIATOR =
+            BLOCKS.registerBlock("radiator", RadiatorBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.block.StorageBlock> TANK =
+            BLOCKS.registerBlock("tank", p -> new de.marcel1853.crazypc.block.StorageBlock(p,
+                    de.marcel1853.crazypc.block.StorageBlock.Kind.TANK), p -> machine(p).sound(SoundType.GLASS));
+    public static final DeferredBlock<de.marcel1853.crazypc.block.StorageBlock> POWER_CELL =
+            BLOCKS.registerBlock("power_cell", p -> new de.marcel1853.crazypc.block.StorageBlock(p,
+                    de.marcel1853.crazypc.block.StorageBlock.Kind.POWER_CELL), ModBlocks::machine);
+    // Ender-Netz (Funk)
+    public static final DeferredBlock<RadioBlock> RADIO_MODEM =
+            BLOCKS.registerBlock("radio_modem", p -> new RadioBlock(p, RadioKind.MODEM), ModBlocks::machine);
+    public static final DeferredBlock<RadioBlock> RADIO_ANTENNA =
+            BLOCKS.registerBlock("radio_antenna", p -> new RadioBlock(p, RadioKind.ANTENNA), ModBlocks::machine);
+    public static final DeferredBlock<RadioBlock> RADIO_MAST =
+            BLOCKS.registerBlock("radio_mast", p -> new RadioBlock(p, RadioKind.MAST), p -> machine(p).strength(3.0f, 8.0f));
+    public static final DeferredBlock<MastPartBlock> RADIO_MAST_SEGMENT =
+            BLOCKS.registerBlock("radio_mast_segment", p -> new MastPartBlock(p, false), ModBlocks::machine);
+    public static final DeferredBlock<MastPartBlock> RADIO_MAST_TOP =
+            BLOCKS.registerBlock("radio_mast_top", p -> new MastPartBlock(p, true), p -> machine(p).lightLevel(s -> 6));
+    public static final DeferredBlock<RadioBlock> ENDER_TRANSMITTER =
+            BLOCKS.registerBlock("ender_transmitter", p -> new RadioBlock(p, RadioKind.ENDER),
+                    p -> machine(p).mapColor(MapColor.COLOR_BLACK).strength(25.0f, 1200.0f).sound(SoundType.STONE)
+                            .lightLevel(s -> s.getValue(RadioBlock.ON) ? 9 : 2));
+    // Netzwerkgeräte (dasselbe Item passt auch als Einschub ins Server-Rack)
+    public static final DeferredBlock<de.marcel1853.crazypc.netdev.NetDeviceBlock> NETWORK_SWITCH =
+            BLOCKS.registerBlock("network_switch", p -> new de.marcel1853.crazypc.netdev.NetDeviceBlock(p, de.marcel1853.crazypc.netdev.NetDeviceKind.SWITCH), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.netdev.NetDeviceBlock> NETWORK_ROUTER =
+            BLOCKS.registerBlock("network_router", p -> new de.marcel1853.crazypc.netdev.NetDeviceBlock(p, de.marcel1853.crazypc.netdev.NetDeviceKind.ROUTER), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.netdev.NetDeviceBlock> NETWORK_BRIDGE =
+            BLOCKS.registerBlock("network_bridge", p -> new de.marcel1853.crazypc.netdev.NetDeviceBlock(p, de.marcel1853.crazypc.netdev.NetDeviceKind.BRIDGE), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.netdev.NetDeviceBlock> NETWORK_STORAGE =
+            BLOCKS.registerBlock("network_storage", p -> new de.marcel1853.crazypc.netdev.NetDeviceBlock(p, de.marcel1853.crazypc.netdev.NetDeviceKind.STORAGE), ModBlocks::machine);
+    /** Kohlegenerator: verbrennt Brennstoff, erzeugt FE. */
+    public static final DeferredBlock<de.marcel1853.crazypc.block.GeneratorBlock> GENERATOR =
+            BLOCKS.registerBlock("generator", de.marcel1853.crazypc.block.GeneratorBlock::new,
+                    p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.block.GeneratorBlock.ON) ? 11 : 0));
+    /** Chunk-Anker: nicht herstellbar, nur Beute im Datenbunker. */
+    public static final DeferredBlock<de.marcel1853.crazypc.block.ChunkAnchorBlock> CHUNK_ANCHOR =
+            BLOCKS.registerBlock("chunk_anchor", de.marcel1853.crazypc.block.ChunkAnchorBlock::new,
+                    p -> machine(p).strength(20.0f, 1200.0f).lightLevel(s -> s.getValue(de.marcel1853.crazypc.block.ChunkAnchorBlock.ON) ? 10 : 2));
+    /** Leitungsbündel – wird nur über die Leitungs-Items gesetzt, hat kein eigenes Item. */
+    public static final DeferredBlock<ConduitBlock> CONDUIT =
+            BLOCKS.registerBlock("conduit", ConduitBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(0.6f).sound(SoundType.COPPER).noOcclusion().noLootTable().dynamicShape());
+}

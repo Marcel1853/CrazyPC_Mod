@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "crazypc:block/radiator_v2/off"
+    }
+  }
+}

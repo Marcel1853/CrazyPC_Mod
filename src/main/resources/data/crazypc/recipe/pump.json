@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:bucket",
+    "X": "minecraft:piston",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "CBC",
+    "CXC",
+    "CRC"
+  ],
+  "result": {
+    "id": "crazypc:pump"
+  }
+}

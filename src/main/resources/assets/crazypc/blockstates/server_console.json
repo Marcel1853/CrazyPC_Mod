@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazypc:block/console_v2/kvm"
+    },
+    "facing=east": {
+      "model": "crazypc:block/console_v2/kvm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazypc:block/console_v2/kvm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazypc:block/console_v2/kvm",
+      "y": 270
+    }
+  }
+}

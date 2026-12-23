@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:glass_pane",
+    "H": "crazypc:heatsink"
+  },
+  "pattern": [
+    "CPC",
+    "CHC"
+  ],
+  "result": {
+    "id": "crazypc:water_block"
+  }
+}

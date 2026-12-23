@@ -1,0 +1,239 @@
+package de.marcel1853.crazypc.conduit;
+
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.Peripheral;
+import de.marcel1853.crazypc.computer.PeripheralProvider;
+import de.marcel1853.crazypc.netdev.NetDevice;
+import de.marcel1853.crazypc.netdev.NetDeviceKind;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+/**
+ * Findet heraus, was über Leitungen verbunden ist. Ein Netz ist alles, was über Leitungen derselben Art
+ * (gleiche Kabelfarbe bzw. Wasser) zusammenhängt. Ergebnisse werden zwischengespeichert, bis sich irgendwo
+ * eine Leitung oder ein Nachbar einer Leitung ändert ({@link #invalidate()}). Nur auf dem Server-Thread benutzen.
+ */
+public final class WiredNetworks {
+    private WiredNetworks() {
+    }
+
+    /** Größtes Netz, das durchsucht wird (Schutz vor riesigen Leitungsfeldern). */
+    public static final int MAX_CONDUITS = 4096;
+
+    private static final AtomicLong VERSION = new AtomicLong(1);
+
+    public static long version() {
+        return VERSION.get();
+    }
+
+    public static void invalidate() {
+        VERSION.incrementAndGet();
+    }
+
+    /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke). */
+    record Net(Set<BlockPos> devices, int conduits, long leader) {
+        // Netze vergleichen sich über ihre Identität – sonst würde jedes Mal die ganze Geräteliste verglichen
+        @Override
+        public boolean equals(Object o) {
+            return this == o;
+        }
+
+        @Override
+        public int hashCode() {
+            return System.identityHashCode(this);
+        }
+    }
+
+    private static long cacheVersion = -1;
+    private static final Map<Level, Map<Long, Net[]>> CACHE = new WeakHashMap<>();
+
+    static Net net(Level level, BlockPos start, int type) {
+        if (cacheVersion != version()) {
+            CACHE.clear();
+            cacheVersion = version();
+        }
+        Map<Long, Net[]> byPos = CACHE.computeIfAbsent(level, l -> new HashMap<>());
+        Net[] known = byPos.get(start.asLong());
+        if (known != null && known[type] != null) return known[type];
+
+        Set<BlockPos> devices = new LinkedHashSet<>();
+        List<Long> members = new ArrayList<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        Set<Long> seen = new java.util.HashSet<>();
+        queue.add(start);
+        seen.add(start.asLong());
+        while (!queue.isEmpty() && members.size() < MAX_CONDUITS) {
+            BlockPos p = queue.poll();
+            if (!(level.getBlockEntity(p) instanceof ConduitBlockEntity c) || !c.has(type)) continue;
+            members.add(p.asLong());
+            for (Direction d : Direction.values()) {
+                BlockPos n = p.relative(d);
+                if (!level.isLoaded(n)) continue;
+                BlockEntity be = level.getBlockEntity(n);
+                if (be instanceof ConduitBlockEntity o) {
+                    if (o.has(type) && seen.add(n.asLong())) queue.add(n);
+                } else if (c.isFaceEnabled(d) && ConduitGeometry.deviceAccepts(type, level.getBlockState(n))) {
+                    devices.add(n.immutable());
+                }
+            }
+        }
+        Net net = new Net(devices, members.size(), members.isEmpty() ? start.asLong() : members.get(0));
+        for (long m : members) byPos.computeIfAbsent(m, k -> new Net[ConduitTypes.COUNT])[type] = net;
+        return net;
+    }
+
+    /** Alle Geräte, die ein Gerät an {@code pos} über Netzwerkkabel (water = false) bzw. Wasserleitungen erreicht. */
+    public static Set<BlockPos> reachable(Level level, BlockPos pos, boolean water) {
+        Set<BlockPos> out = new LinkedHashSet<>();
+        if (water) {
+            for (Direction d : Direction.values()) {
+                BlockPos n = pos.relative(d);
+                if (level.getBlockEntity(n) instanceof ConduitBlockEntity c && c.isFaceEnabled(d.getOpposite())
+                        && c.has(ConduitTypes.WATER)) out.addAll(net(level, n, ConduitTypes.WATER).devices());
+            }
+        } else {
+            explore(level, List.of(pos)).forEach((p, perms) -> {
+                if ((perms & DEVICES) != 0) out.add(p);
+            });
+        }
+        out.remove(pos);
+        return out;
+    }
+
+    // ------------------------------------------------------------------ Über Switch, Router und Funkbrücke hinweg
+
+    /** Was ein Weg durchlässt – ein Router kann das einschränken. */
+    public static final int MESSAGES = 1, DEVICES = 2, STORAGE = 4, ALL = 7;
+
+    /** Ein angeschlossenes Kabelnetz mit seiner Farbe. */
+    public record Port(int color, Object net) {
+    }
+
+    /** Blöcke mit Netzwerkgeräten (eigener Block oder Server-Rack). */
+    public interface NetDeviceHolder {
+        List<NetDevice> netDevices();
+    }
+
+    /** Alle Kabelnetze, die an den Blöcken {@code at} hängen. */
+    public static List<Port> ports(Level level, Iterable<BlockPos> at) {
+        Set<Port> out = new LinkedHashSet<>();
+        for (BlockPos pos : at) {
+            for (Direction d : Direction.values()) {
+                BlockPos n = pos.relative(d);
+                if (!level.isLoaded(n) || !(level.getBlockEntity(n) instanceof ConduitBlockEntity c) || !c.isFaceEnabled(d.getOpposite())) continue;
+                for (int t = 0; t < 16; t++) if (c.has(t)) out.add(new Port(t, net(level, n, t)));
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    /**
+     * Alles, was man von den Blöcken {@code from} aus über Kabel erreicht, mit den Rechten des besten Wegs. Netzwerkgeräte
+     * unterwegs verbinden weitere Netze; jedes Netz wird höchstens einmal je neuem Recht besucht, Schleifen sind harmlos.
+     */
+    public static Map<BlockPos, Integer> explore(Level level, List<BlockPos> from) {
+        Map<BlockPos, Integer> out = new LinkedHashMap<>();
+        Map<Object, Integer> seen = new java.util.IdentityHashMap<>();
+        ArrayDeque<Port> queue = new ArrayDeque<>();
+        java.util.function.BiConsumer<Port, Integer> offer = (p, perms) -> {
+            int old = seen.getOrDefault(p.net(), 0);
+            if ((old | perms) == old) return;
+            seen.put(p.net(), old | perms);
+            queue.add(p);
+        };
+        java.util.function.BiConsumer<BlockPos, Integer> visit = (p, perms) -> out.merge(p, perms, (a, b) -> a | b);
+        for (Port p : ports(level, from)) offer.accept(p, ALL);
+        // Einschübe erreichen eine Funkbrücke im selben Rack auch ohne Kabel
+        if (level.getBlockEntity(from.get(0)) instanceof ComputerContainer && level.getBlockEntity(from.get(0)) instanceof NetDeviceHolder h) {
+            for (NetDevice d : h.netDevices()) d.route(-1, ALL, offer, visit);
+        }
+        while (!queue.isEmpty()) {
+            Port p = queue.poll();
+            int perms = seen.get(p.net());
+            for (BlockPos at : ((Net) p.net()).devices()) {
+                visit.accept(at, perms);
+                if (level.getBlockEntity(at) instanceof NetDeviceHolder h) {
+                    for (NetDevice d : h.netDevices()) d.route(p.color(), perms, offer, visit);
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Hängt an {@code pos} überhaupt ein Netzwerkkabel? */
+    public static boolean hasNetworkCable(Level level, BlockPos pos) {
+        for (Direction d : Direction.values()) {
+            if (level.getBlockEntity(pos.relative(d)) instanceof ConduitBlockEntity c && c.isFaceEnabled(d.getOpposite())
+                    && (c.types() & 0xFFFF) != 0) return true;
+        }
+        return false;
+    }
+
+    /** Was ein Computer über das Netzwerk sieht: Geräte (nach Netzwerkname) und andere Computer. */
+    public record View(Map<String, Peripheral> peripherals, List<Computer> computers, boolean connected) {
+        public static final View EMPTY = new View(Map.of(), List.of(), false);
+    }
+
+    public static View view(Level level, BlockPos pos, @Nullable Computer self) {
+        // Serverwand: ein Kabel an irgendeinem Rack der Wand gilt für alle
+        List<BlockPos> from = level.getBlockEntity(pos) instanceof ComputerContainer own ? own.connectors(pos) : List.of(pos);
+        boolean cable = false;
+        for (BlockPos f : from) cable |= hasNetworkCable(level, f);
+        // Blades im selben Rack sind immer miteinander verbunden (gemeinsame Rückwand)
+        List<Computer> inside = level.getBlockEntity(pos) instanceof ComputerContainer own ? own.networkComputers() : List.of();
+        List<NetDevice> own = level.getBlockEntity(pos) instanceof NetDeviceHolder holder ? holder.netDevices() : List.of();
+        if (!cable && inside.size() <= 1 && own.isEmpty()) return View.EMPTY;
+        Map<String, Peripheral> peripherals = new LinkedHashMap<>();
+        Set<Computer> computers = new LinkedHashSet<>();   // Computer vergleichen sich über ihre Identität
+        Set<Object> done = new java.util.HashSet<>();
+        for (NetDevice d : own) peripherals.put(d.networkName(), d);
+        Map<BlockPos, Integer> reach = explore(level, from);
+        for (Map.Entry<BlockPos, Integer> e : reach.entrySet()) {
+            BlockPos p = e.getKey();
+            if (from.contains(p)) continue;   // sich selbst sieht man nicht als Nachbarn
+            int perms = e.getValue();
+            BlockEntity be = level.getBlockEntity(p);
+            if ((perms & MESSAGES) != 0 && be instanceof ComputerContainer cc) {
+                if (done.add(cc.connectors(p).get(0))) computers.addAll(cc.networkComputers());   // jede Wand nur einmal
+            }
+            if (be instanceof NetDeviceHolder h) {
+                for (NetDevice d : h.netDevices()) {
+                    if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) peripherals.putIfAbsent(d.networkName(), d);
+                }
+            } else if ((perms & DEVICES) != 0 && be instanceof PeripheralProvider pp) {
+                Peripheral per = pp.getPeripheral(Direction.UP);
+                String name = per == null ? null : per.networkName();
+                if (name != null) peripherals.putIfAbsent(name, per);
+            }
+        }
+        if (self != null) {
+            computers.addAll(inside);
+            computers.remove(self);
+        }
+        return new View(peripherals, List.copyOf(computers), cable || !reach.isEmpty());
+    }
+
+    /** Für Blöcke mit Computern (Computerblock, Server-Rack): die Computer, die man über das Netzwerk erreicht. */
+    public interface ComputerContainer {
+        List<Computer> networkComputers();
+
+        /** Blöcke, an denen ein Kabel für diese Computer gilt (Serverwand: alle Racks). */
+        default List<BlockPos> connectors(BlockPos self) {
+            return List.of(self);
+        }
+    }
+}

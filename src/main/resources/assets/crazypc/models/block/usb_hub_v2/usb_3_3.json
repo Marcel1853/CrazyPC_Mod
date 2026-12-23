@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "crazypc:block/drive_v2_front",
+    "parts": "crazypc:block/drive_v2_parts",
+    "array": "crazypc:block/drive_v2_array",
+    "hub": "crazypc:block/drive_v2_hub",
+    "particle": "crazypc:block/drive_v2_front"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        0.95,
+        1
+      ],
+      "to": [
+        5.5,
+        2.25,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.85,
+        1.25,
+        3.9
+      ],
+      "to": [
+        5.15,
+        1.95,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            4,
+            12,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            4,
+            12,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            4,
+            12,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            4,
+            12,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            4,
+            12,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            4,
+            12,
+            6
+          ]
+        }
+      }
+    }
+  ]
+}

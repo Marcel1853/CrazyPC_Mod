@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "red=false": {
+      "model": "crazypc:block/radio_v2/mast_segment"
+    },
+    "red=true": {
+      "model": "crazypc:block/radio_v2/mast_segment_red"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+package de.marcel1853.crazypc.client.os;
+
+import de.marcel1853.crazypc.network.FsRequestPayload;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/** Angeschlossene Geräte des Computers; wird nur abgefragt, solange eine Oberfläche sie zeigt. */
+final class DeviceList {
+    record Device(String name, String type) {
+        String label() {
+            return LABELS.getOrDefault(type, type);
+        }
+    }
+
+    private static final Map<String, String> LABELS = Map.ofEntries(Map.entry("drive", "Laufwerk"), Map.entry("drive_slot", "Laufwerk"),
+            Map.entry("drive_array", "Disketten-Array"), Map.entry("usb_hub", "USB-Hub"), Map.entry("monitor", "Monitor"), Map.entry("radio", "Radio"),
+            Map.entry("speaker", "Lautsprecher"), Map.entry("subwoofer", "Subwoofer"), Map.entry("server_console", "Server-Konsole"),
+            Map.entry("network_switch", "Switch"), Map.entry("network_router", "Router"),
+            Map.entry("network_bridge", "Funkbrücke"), Map.entry("network_storage", "Netzwerkspeicher"),
+            Map.entry("radio_modem", "Funkmodul"), Map.entry("radio_antenna", "Funkantenne"), Map.entry("radio_mast", "Sendemast"),
+            Map.entry("ender_transmitter", "Ender-Sender"));
+
+    private final DesktopScreen os;
+    private List<Device> devices = List.of();
+    private int wait;
+
+    DeviceList(DesktopScreen os) {
+        this.os = os;
+    }
+
+    List<Device> get() {
+        return devices;
+    }
+
+    /** Jeden Tick; fragt höchstens alle 3 Sekunden nach. */
+    void tick(boolean wanted) {
+        if (wait > 0) wait--;
+        if (!wanted || wait > 0) return;
+        wait = 60;
+        os.request(FsRequestPayload.DEVICES, "", "", r -> {
+            List<Device> out = new ArrayList<>();
+            for (String s : r.entries()) {
+                int i = s.lastIndexOf('|');
+                if (i > 0) out.add(new Device(s.substring(0, i), s.substring(i + 1)));
+            }
+            devices = out;
+        });
+    }
+}

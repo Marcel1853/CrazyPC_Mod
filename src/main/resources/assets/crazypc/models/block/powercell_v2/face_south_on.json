@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "frame": "crazypc:block/powercell_v2_frame",
+    "face": "crazypc:block/powercell_v2_face",
+    "face_on": "crazypc:block/powercell_v2_face_on",
+    "plate": "crazypc:block/powercell_v2_plate",
+    "particle": "crazypc:block/powercell_v2_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15.25
+      ],
+      "to": [
+        16,
+        16,
+        16.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face_on",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#face_on",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#face_on",
+          "uv": [
+            0,
+            0,
+            0.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#face_on",
+          "uv": [
+            15.25,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#face_on",
+          "uv": [
+            0,
+            15.25,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#face_on",
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+package de.marcel1853.crazypc.core.init;
+
+import de.marcel1853.crazypc.conduit.ConduitItem;
+import de.marcel1853.crazypc.conduit.ConduitTypes;
+import de.marcel1853.crazypc.item.ServerBladeItem;
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.computer.PartKind;
+import de.marcel1853.crazypc.item.Media;
+import de.marcel1853.crazypc.item.ManualItem;
+import de.marcel1853.crazypc.item.MediaItem;
+import de.marcel1853.crazypc.item.PartItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
+
+public final class ModItems {
+    private ModItems() {
+    }
+
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CrazyPC.MODID);
+
+    public static final DeferredItem<Item> SILBER = ITEMS.registerSimpleItem("silber");
+
+    /** Alle Computerteile, je PartKind ein Item (z. B. crazypc:cpu_1, crazypc:nvme). */
+    public static final Map<PartKind, DeferredItem<PartItem>> PARTS = new EnumMap<>(PartKind.class);
+
+    static {
+        for (PartKind k : PartKind.values()) {
+            PARTS.put(k, ITEMS.registerItem(k.name().toLowerCase(Locale.ROOT), p -> new PartItem(k, p),
+                    p -> p.stacksTo(16).rarity(k.tier >= 3 ? Rarity.RARE : k.tier == 2 ? Rarity.UNCOMMON : Rarity.COMMON)));
+        }
+    }
+
+    /** Kühlflüssigkeit: in den Wassertank füllen; eine Pumpe daran kühlt stärker. */
+    public static final DeferredItem<Item> COOLANT = ITEMS.registerItem("coolant", Item::new, p -> p.stacksTo(16));
+    public static final DeferredItem<ManualItem> MANUAL = ITEMS.registerItem("manual", ManualItem::new, p -> p.stacksTo(1));
+    public static final DeferredItem<MediaItem> FLOPPY_DISK = ITEMS.registerItem("floppy_disk", p -> new MediaItem(p, Media.FLOPPY), p -> p.stacksTo(1));
+    public static final DeferredItem<MediaItem> USB_STICK_1 = ITEMS.registerItem("usb_stick_1", p -> new MediaItem(p, Media.USB_1), p -> p.stacksTo(1));
+    public static final DeferredItem<MediaItem> USB_STICK_2 = ITEMS.registerItem("usb_stick_2", p -> new MediaItem(p, Media.USB_2), p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<MediaItem> USB_STICK_3 = ITEMS.registerItem("usb_stick_3", p -> new MediaItem(p, Media.USB_3), p -> p.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> BROKEN_PART = ITEMS.registerSimpleItem("broken_part");
+    public static final DeferredItem<de.marcel1853.crazypc.item.MonitorStandItem> MONITOR_STAND =
+            ITEMS.registerItem("monitor_stand", de.marcel1853.crazypc.item.MonitorStandItem::new);
+
+    public static final DeferredItem<BlockItem> COMPUTER = ITEMS.registerSimpleBlockItem(ModBlocks.COMPUTER);
+    public static final DeferredItem<BlockItem> ADVANCED_COMPUTER = ITEMS.registerSimpleBlockItem(ModBlocks.ADVANCED_COMPUTER,
+            p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> TOWER = ITEMS.registerSimpleBlockItem(ModBlocks.TOWER);
+    public static final DeferredItem<BlockItem> MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.MONITOR);
+    public static final DeferredItem<BlockItem> ADVANCED_MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.ADVANCED_MONITOR);
+    public static final DeferredItem<BlockItem> EXPANDABLE_MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.EXPANDABLE_MONITOR);
+    public static final DeferredItem<BlockItem> ADVANCED_EXPANDABLE_MONITOR =
+            ITEMS.registerSimpleBlockItem(ModBlocks.ADVANCED_EXPANDABLE_MONITOR);
+    public static final DeferredItem<BlockItem> KEYBOARD = ITEMS.registerSimpleBlockItem(ModBlocks.KEYBOARD);
+    public static final DeferredItem<BlockItem> DISK_DRIVE = ITEMS.registerSimpleBlockItem(ModBlocks.DISK_DRIVE);
+    public static final DeferredItem<BlockItem> FLOPPY_ARRAY = ITEMS.registerSimpleBlockItem(ModBlocks.FLOPPY_ARRAY,
+            p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> USB_HUB = ITEMS.registerSimpleBlockItem(ModBlocks.USB_HUB,
+            p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.SPEAKER);
+    public static final DeferredItem<BlockItem> SUBWOOFER = ITEMS.registerSimpleBlockItem(ModBlocks.SUBWOOFER);
+    public static final DeferredItem<BlockItem> SERVER_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.SERVER_CONSOLE);
+    public static final DeferredItem<BlockItem> HOLO_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_CONSOLE);
+    public static final DeferredItem<BlockItem> RADIO = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
+    public static final DeferredItem<BlockItem> SERVER_RACK = ITEMS.registerSimpleBlockItem(ModBlocks.SERVER_RACK);
+    public static final DeferredItem<ServerBladeItem> SERVER_BLADE = ITEMS.registerItem("server_blade", ServerBladeItem::new, p -> p.stacksTo(1));
+    // Netzwerkgeräte: hinstellen oder ins Server-Rack stecken
+    public static final DeferredItem<BlockItem> NETWORK_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_SWITCH, p -> p.stacksTo(16));
+    public static final DeferredItem<BlockItem> NETWORK_ROUTER = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_ROUTER, p -> p.stacksTo(16));
+    public static final DeferredItem<BlockItem> NETWORK_BRIDGE = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_BRIDGE, p -> p.stacksTo(16));
+    public static final DeferredItem<BlockItem> NETWORK_STORAGE = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_STORAGE, p -> p.stacksTo(16));
+    public static final DeferredItem<BlockItem> PUMP = ITEMS.registerSimpleBlockItem(ModBlocks.PUMP);
+    public static final DeferredItem<BlockItem> RADIATOR = ITEMS.registerSimpleBlockItem(ModBlocks.RADIATOR);
+    public static final DeferredItem<BlockItem> TANK = ITEMS.registerSimpleBlockItem(ModBlocks.TANK);
+    public static final DeferredItem<BlockItem> POWER_CELL = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_CELL,
+            p -> p.rarity(Rarity.UNCOMMON));
+
+    public static final DeferredItem<BlockItem> RADIO_MODEM = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO_MODEM);
+    public static final DeferredItem<BlockItem> RADIO_ANTENNA = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO_ANTENNA,
+            p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> RADIO_MAST = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO_MAST,
+            p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> RADIO_MAST_SEGMENT = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO_MAST_SEGMENT);
+    public static final DeferredItem<BlockItem> RADIO_MAST_TOP = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO_MAST_TOP,
+            p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> ENDER_TRANSMITTER = ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_TRANSMITTER,
+            p -> p.rarity(Rarity.EPIC));
+
+    public static final DeferredItem<BlockItem> GENERATOR = ITEMS.registerSimpleBlockItem(ModBlocks.GENERATOR);
+    public static final DeferredItem<BlockItem> CHUNK_ANCHOR = ITEMS.registerSimpleBlockItem(ModBlocks.CHUNK_ANCHOR,
+            p -> p.rarity(Rarity.EPIC));
+
+    /** Leitungen: 0–15 Netzwerkkabel je Farbe, 16 Wasserleitung, 17 Stromkabel (siehe ConduitTypes). */
+    public static final Map<Integer, DeferredItem<ConduitItem>> CONDUITS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (int t : new int[]{16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}) {
+            CONDUITS.put(t, ITEMS.registerItem(ConduitTypes.itemName(t), p -> new ConduitItem(p, t)));
+        }
+    }
+
+    public static final DeferredItem<BlockItem> CREATIVE_ENERGY = ITEMS.registerSimpleBlockItem(ModBlocks.CREATIVE_ENERGY,
+            p -> p.rarity(Rarity.EPIC));
+}

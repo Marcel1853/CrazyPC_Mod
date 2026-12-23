@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "h": "crazypc:block/conduit_v2_water_h",
+    "v": "crazypc:block/conduit_v2_water_v",
+    "end": "crazypc:block/conduit_v2_water_end",
+    "particle": "crazypc:block/conduit_v2_water_h"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8.5,
+        8.5
+      ],
+      "to": [
+        8.5,
+        10.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#h",
+          "uv": [
+            0,
+            7.25,
+            8.5,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#h",
+          "uv": [
+            0,
+            7.25,
+            8.5,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#end",
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ]
+        },
+        "west": {
+          "texture": "#end",
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ]
+        },
+        "up": {
+          "texture": "#h",
+          "uv": [
+            0,
+            7.25,
+            8.5,
+            8.75
+          ]
+        },
+        "down": {
+          "texture": "#h",
+          "uv": [
+            0,
+            7.25,
+            8.5,
+            8.75
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

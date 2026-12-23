@@ -1,0 +1,201 @@
+"""Erzeugt Blockzustände, Modelle, Item-Definitionen, Loot-Tabellen und Tags.
+Aufruf: python3 gen_json.py <src/main/resources>"""
+import json, os, sys
+
+RES = sys.argv[1]
+NS = "crazypc"
+A = os.path.join(RES, "assets", NS)
+D = os.path.join(RES, "data", NS)
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def b(name):
+    return f"{NS}:block/{name}"
+
+
+ROT = {"north": 0, "east": 90, "south": 180, "west": 270}
+
+
+def facing_variants(model_for):
+    """model_for(extra) -> Modell; liefert Varianten für alle vier Richtungen."""
+    out = {}
+    for facing, y in ROT.items():
+        for key, model in model_for():
+            v = {"model": model}
+            if y:
+                v["y"] = y
+            out[f"facing={facing}{key}"] = v
+    return {"variants": out}
+
+
+def orientable(name, front, side, top):
+    write(f"{A}/models/block/{name}.json", {
+        "parent": "minecraft:block/orientable",
+        "textures": {"front": b(front), "side": b(side), "top": b(top)}})
+
+
+# ---------------- 3D-Modelle (Computer, Monitore, Laufwerk, Lautsprecher, Kreativ-Energie) ----------------
+import models3d
+for name, m in models3d.all_models().items():
+    write(f"{A}/models/block/{name}.json", m)
+# Neues Design (Entwürfe aus tools/assets/design_*.py, Modelle unter models/block/<name>_v2/)
+write(f"{A}/blockstates/computer.json", facing_variants(
+    lambda: [(",on=false", b("computer_v2/off")), (",on=true", b("computer_v2/on"))]))
+write(f"{A}/blockstates/advanced_computer.json", facing_variants(
+    lambda: [(",on=false", b("computer_v2/advanced_off")), (",on=true", b("computer_v2/advanced_on"))]))
+write(f"{A}/blockstates/tower.json", facing_variants(
+    lambda: [(",on=false", b("computer_v2/tower_off")), (",on=true", b("computer_v2/tower_on"))]))
+# Monitore: eigenes Modell in Java (MonitorModel) – setzt Rahmen, Glas und Rückseite je nach Lage im Verbund zusammen
+# erweiterbare Monitore nutzen dieselben Teile wie die einfachen gleicher Stufe
+for name, prefix in (("monitor", "monitor_v2"), ("advanced_monitor", "advanced_monitor_v2"),
+                     ("expandable_monitor", "monitor_v2"), ("advanced_expandable_monitor", "advanced_monitor_v2")):
+    out = {}
+    for facing, y in ROT.items():
+        v = {"type": f"{NS}:monitor", "prefix": prefix}
+        if y:
+            v["y"] = y
+        out[f"facing={facing}"] = v
+    write(f"{A}/blockstates/{name}.json", {"variants": out})
+write(f"{A}/blockstates/speaker.json", facing_variants(lambda: [("", b("speaker_v2"))]))
+write(f"{A}/blockstates/subwoofer.json", facing_variants(lambda: [("", b("subwoofer_v2"))]))
+write(f"{A}/blockstates/server_console.json", facing_variants(lambda: [("", b("console_v2/kvm"))]))
+write(f"{A}/blockstates/holo_console.json", facing_variants(lambda: [("", b("console_v2/holo"))]))
+write(f"{A}/blockstates/radio.json", facing_variants(lambda: [(",lit=false", b("music_radio/off")), (",lit=true", b("music_radio/on"))]))
+write(f"{A}/blockstates/disk_drive.json", models3d.drive_blockstate(ROT, "disk_drive_v2/"))
+# Disketten-Array und USB-Hub: eigenes Modell in Java (MultiDriveModel) – Gehäuse + Medium und LED je Schacht
+for name, prefix, slots in (("floppy_array", "floppy_array_v2", 5), ("usb_hub", "usb_hub_v2", 4)):
+    out = {}
+    for facing, y in ROT.items():
+        v = {"type": f"{NS}:multi_drive", "prefix": prefix, "slots": slots}
+        if y:
+            v["y"] = y
+        out[f"facing={facing}"] = v
+    write(f"{A}/blockstates/{name}.json", {"variants": out})
+
+# ---------------- Tastatur mit Maus ----------------
+write(f"{A}/blockstates/keyboard.json", facing_variants(lambda: [("", b("keyboard_v2/off"))]))
+
+write(f"{A}/blockstates/creative_energy.json", {"variants": {"": {"model": b("creative_energy_v2")}}})
+# Wassertank und Powercell: eigenes Modell in Java (StorageModel) – Wände nur außen, Inhalt je Block
+write(f"{A}/blockstates/tank.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "tank_v2", "tank": True}}})
+write(f"{A}/blockstates/power_cell.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "powercell_v2"}}})
+# Einzelblock für die Item-Ansicht: alle Wände und Kanten
+for name, prefix, on in (("tank", "tank_v2", ""), ("power_cell", "powercell_v2", "_on")):
+    parts = []
+    for side in ("north", "south", "west", "east", "down", "up"):
+        suffix = on if side not in ("down", "up") else ""
+        parts.append(json.load(open(f"{A}/models/block/{prefix}/face_{side}{suffix}.json"))["elements"])
+    for e in ("north_west", "north_east", "south_west", "south_east", "north_down", "north_up", "south_down",
+              "south_up", "west_down", "west_up", "east_down", "east_up"):
+        parts.append(json.load(open(f"{A}/models/block/{prefix}/edge_{e}.json"))["elements"])
+    if name == "tank":
+        parts.append(json.load(open(f"{A}/models/block/{prefix}/water_10.json"))["elements"])
+    tex = {}
+    for f in ("face_north" + on, "face_up", "edge_north_west") + (("water_10",) if name == "tank" else ()):
+        tex.update(json.load(open(f"{A}/models/block/{prefix}/{f}.json"))["textures"])
+    write(f"{A}/models/block/{prefix}/item.json", {"parent": "minecraft:block/block", "textures": tex,
+                                                   "elements": [el for p in parts for el in p]})
+
+# ---------------- Netzwerk, Server, Wasserkühlung ----------------
+import models_net
+for name, m in models_net.all_models().items():
+    write(f"{A}/models/block/{name}.json", m)
+write(f"{A}/blockstates/server_rack.json", models_net.rack_blockstate(ROT))
+write(f"{A}/blockstates/pump.json", facing_variants(
+    lambda: [(",running=false", b("pump_v2/off")), (",running=true", b("pump_v2/on"))]))
+write(f"{A}/blockstates/radiator.json", {"variants": {"": {"model": b("radiator_v2/off")}}})
+# Leitungsbündel: eigenes Modell in Java (ConduitModel), setzt sich aus dem Inhalt zusammen
+write(f"{A}/blockstates/conduit.json", {"variants": {"": {"type": f"{NS}:conduit"}}})
+
+DYES = {"white": 0xF9FFFE, "orange": 0xF9801D, "magenta": 0xC74EBD, "light_blue": 0x3AB3DA, "yellow": 0xFED83D,
+        "lime": 0x80C71F, "pink": 0xF38BAA, "gray": 0x474F52, "light_gray": 0x9D9D97, "cyan": 0x169C9C,
+        "purple": 0x8932B8, "blue": 0x3C44AA, "brown": 0x835432, "green": 0x5E7C16, "red": 0xB02E26, "black": 0x1D1D21}
+write(f"{A}/models/item/network_cable.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/v2/network_cable"}})
+# Ender-Netz: Funkmodul, Funkantenne, Ender-Sender (an/aus), Sendemast aus Sockel, Gitterteilen (rot/weiß) und Spitze
+for name, model in (("radio_modem", "modem"), ("radio_antenna", "antenna"), ("ender_transmitter", "ender")):
+    write(f"{A}/blockstates/{name}.json", facing_variants(
+        lambda model=model: [(",on=false", b(f"radio_v2/{model}")), (",on=true", b(f"radio_v2/{model}_on"))]))
+write(f"{A}/blockstates/radio_mast.json", facing_variants(
+    lambda: [(",on=false", b("radio_v2/mast_base")), (",on=true", b("radio_v2/mast_base"))]))
+write(f"{A}/blockstates/chunk_anchor.json", facing_variants(
+    lambda: [(",on=false", b("chunkloader_v2/anchor")), (",on=true", b("chunkloader_v2/anchor_on"))]))
+write(f"{A}/blockstates/generator.json", facing_variants(
+    lambda: [(",on=false", b("generator_v2/off")), (",on=true", b("generator_v2/on"))]))
+write(f"{A}/blockstates/radio_mast_segment.json", {"variants": {
+    "red=false": {"model": b("radio_v2/mast_segment")}, "red=true": {"model": b("radio_v2/mast_segment_red")}}})
+write(f"{A}/blockstates/radio_mast_top.json", {"variants": {
+    "red=false": {"model": b("radio_v2/mast_top")}, "red=true": {"model": b("radio_v2/mast_top")}}})
+
+for dye, rgb in DYES.items():
+    write(f"{A}/items/network_cable_{dye}.json", {"model": {
+        "type": "minecraft:model", "model": f"{NS}:item/network_cable",
+        "tints": [{"type": "minecraft:constant", "value": rgb}]}})
+
+BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
+          "server_rack", "pump", "radiator", "tank", "power_cell",
+          "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
+ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
+         "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part",
+         "server_blade", "water_pipe", "power_cable", "water_block", "monitor_stand"]
+
+# ---------------- Item-Definitionen ----------------
+BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "computer_v2/advanced_off",
+                    "tower": "computer_v2/tower_off", "monitor": "monitor_v2/single",
+                    "advanced_monitor": "advanced_monitor_v2/single",
+                    "expandable_monitor": "monitor_v2/single", "advanced_expandable_monitor": "advanced_monitor_v2/single",
+                    "keyboard": "keyboard_v2/off",
+                    "disk_drive": "disk_drive_v2/base", "floppy_array": "floppy_array_v2/base",
+                    "usb_hub": "usb_hub_v2/base", "speaker": "speaker_v2", "subwoofer": "subwoofer_v2", "creative_energy": "creative_energy_v2",
+                    "server_rack": "server_rack_v2/single", "pump": "pump_v2/off", "radiator": "radiator_v2/off",
+                    "tank": "tank_v2/item", "power_cell": "powercell_v2/item",
+                    "radio_modem": "radio_v2/modem", "radio_antenna": "radio_v2/antenna", "radio_mast": "radio_v2/mast_base",
+                    "radio_mast_segment": "radio_v2/mast_segment_red", "radio_mast_top": "radio_v2/mast_top",
+                    "ender_transmitter": "radio_v2/ender_on", "chunk_anchor": "chunkloader_v2/anchor_on",
+                    "generator": "generator_v2/off", "server_console": "console_v2/kvm", "holo_console": "console_v2/holo", "radio": "music_radio/off"}
+for name in BLOCKS:
+    write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": b(BLOCK_ITEM_MODEL[name])}})
+for name in ITEMS:
+    write(f"{A}/models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/v2/{name}"}})
+    write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})
+
+# ---------------- Loot-Tabellen (Kreativ-Energie hat keine) ----------------
+for name in BLOCKS:
+    if name == "creative_energy":
+        continue
+    write(f"{D}/loot_table/blocks/{name}.json", {
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1,
+            "condition": {"type": "minecraft:survives_explosion"},
+            "entries": [{
+                "type": "minecraft:item", "name": f"{NS}:{name}",
+                "modifier": {"type": "minecraft:copy_components", "include": ["minecraft:custom_name"], "source": "block_entity"}}]}],
+        "random_sequence": f"{NS}:blocks/{name}"})
+
+# ---------------- Tags ----------------
+write(os.path.join(RES, "data", "minecraft", "tags", "block", "mineable", "pickaxe.json"),
+      {"values": [f"{NS}:{n}" for n in BLOCKS if n != "creative_energy"] + [f"{NS}:conduit"]})
+
+print("JSON fertig")
+
+# ---------------- Texturbereiche begrenzen ----------------
+# Teile, die über den Block hinausragen, bekämen sonst Texturbereiche außerhalb der Textur (Modell lässt sich nicht backen)
+import glob as _glob
+from model_kit import clamp_uv
+for _path in _glob.glob(f"{A}/models/block/**/*.json", recursive=True):
+    with open(_path, encoding="utf-8") as _f:
+        _m = json.load(_f)
+    if not _m.get("elements"):
+        continue
+    _before = json.dumps(_m["elements"])
+    for _e in _m["elements"]:
+        clamp_uv(_e)
+    if json.dumps(_m["elements"]) != _before:
+        with open(_path, "w", encoding="utf-8") as _f:
+            json.dump(_m, _f, indent=2)

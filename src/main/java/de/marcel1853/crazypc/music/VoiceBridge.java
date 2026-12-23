@@ -1,0 +1,63 @@
+package de.marcel1853.crazypc.music;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
+
+/**
+ * Optionale Verbindung zu Simple Voice Chat. Ist die Mod da, setzt deren Plugin ({@code music.voice}) beim Serverstart
+ * {@link #impl}; dann laufen Lieder als Sprachkanal an Radio und Boxen. Spieler ohne Voice-Chat bekommen weiter die Datei.
+ */
+public final class VoiceBridge {
+    private VoiceBridge() {
+    }
+
+    public interface Impl {
+        /** Hört dieser Spieler Voice-Chat (installiert, verbunden, nicht stumm)? */
+        boolean hears(ServerPlayer player);
+
+        /** Startet das Lied an allen spots ab offsetMs (bass 0 = normal, 1–3 = Subwoofer); false = geht nicht (z. B. OGG auf reinem Server). */
+        boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs, int bass);
+
+        void stop(SoundGroup owner);
+
+        /** Ist jemand mit Voice-Chat höchstens range Blöcke von einer der Stellen entfernt? */
+        default boolean near(ServerLevel level, List<BlockPos> spots, int range) {
+            for (ServerPlayer p : level.players()) {
+                for (BlockPos s : spots) {
+                    if (p.distanceToSqr(s.getX() + 0.5, s.getY() + 0.5, s.getZ() + 0.5) <= (double) range * range && hears(p)) return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    static volatile @Nullable Impl impl;
+
+    public static void set(@Nullable Impl i) {
+        impl = i;
+    }
+
+    static boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs, int bass) {
+        Impl i = impl;
+        return i != null && i.start(owner, level, spots, track, offsetMs, bass);
+    }
+
+    static void stop(SoundGroup owner) {
+        Impl i = impl;
+        if (i != null) i.stop(owner);
+    }
+
+    static boolean near(ServerLevel level, List<BlockPos> spots, int range) {
+        Impl i = impl;
+        return i != null && i.near(level, spots, range);
+    }
+
+    static boolean hears(ServerPlayer p) {
+        Impl i = impl;
+        return i != null && i.hears(p);
+    }
+}

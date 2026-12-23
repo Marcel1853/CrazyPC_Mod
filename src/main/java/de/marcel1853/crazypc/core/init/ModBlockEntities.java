@@ -1,0 +1,69 @@
+package de.marcel1853.crazypc.core.init;
+
+import de.marcel1853.crazypc.block.PumpBlockEntity;
+import de.marcel1853.crazypc.block.ServerRackBlockEntity;
+import de.marcel1853.crazypc.conduit.ConduitBlockEntity;
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.block.ComputerBlockEntity;
+import de.marcel1853.crazypc.block.CreativeEnergyBlockEntity;
+import de.marcel1853.crazypc.block.DiskDriveBlockEntity;
+import de.marcel1853.crazypc.block.MonitorBlockEntity;
+import de.marcel1853.crazypc.block.SpeakerBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlockEntities {
+    private ModBlockEntities() {
+    }
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CrazyPC.MODID);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ComputerBlockEntity>> COMPUTER =
+            BLOCK_ENTITIES.register("computer", () -> new BlockEntityType<>(ComputerBlockEntity::new,
+                    ModBlocks.COMPUTER.get(), ModBlocks.ADVANCED_COMPUTER.get(), ModBlocks.TOWER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MonitorBlockEntity>> MONITOR =
+            BLOCK_ENTITIES.register("monitor", () -> new BlockEntityType<>(MonitorBlockEntity::new,
+                    ModBlocks.MONITOR.get(), ModBlocks.ADVANCED_MONITOR.get(), ModBlocks.EXPANDABLE_MONITOR.get(),
+                    ModBlocks.ADVANCED_EXPANDABLE_MONITOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DiskDriveBlockEntity>> DISK_DRIVE =
+            BLOCK_ENTITIES.register("disk_drive", () -> new BlockEntityType<>(DiskDriveBlockEntity::new, ModBlocks.DISK_DRIVE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.MultiDriveBlockEntity>> MULTI_DRIVE =
+            BLOCK_ENTITIES.register("multi_drive", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.MultiDriveBlockEntity::new,
+                    ModBlocks.FLOPPY_ARRAY.get(), ModBlocks.USB_HUB.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpeakerBlockEntity>> SPEAKER =
+            BLOCK_ENTITIES.register("speaker", () -> new BlockEntityType<>(SpeakerBlockEntity::new, ModBlocks.SPEAKER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.SubwooferBlockEntity>> SUBWOOFER =
+            BLOCK_ENTITIES.register("subwoofer", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.SubwooferBlockEntity::new, ModBlocks.SUBWOOFER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyBlockEntity>> CREATIVE_ENERGY =
+            BLOCK_ENTITIES.register("creative_energy", () -> new BlockEntityType<>(CreativeEnergyBlockEntity::new, ModBlocks.CREATIVE_ENERGY.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ServerConsoleBlockEntity>> SERVER_CONSOLE =
+            BLOCK_ENTITIES.register("server_console", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.ServerConsoleBlockEntity::new,
+                    ModBlocks.SERVER_CONSOLE.get(), ModBlocks.HOLO_CONSOLE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.music.MusicRadioBlockEntity>> MUSIC_RADIO =
+            BLOCK_ENTITIES.register("music_radio", () -> new BlockEntityType<>(de.marcel1853.crazypc.music.MusicRadioBlockEntity::new, ModBlocks.RADIO.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServerRackBlockEntity>> SERVER_RACK =
+            BLOCK_ENTITIES.register("server_rack", () -> new BlockEntityType<>(ServerRackBlockEntity::new, ModBlocks.SERVER_RACK.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.netdev.NetDeviceBlockEntity>> NET_DEVICE =
+            BLOCK_ENTITIES.register("net_device", () -> new BlockEntityType<>(de.marcel1853.crazypc.netdev.NetDeviceBlockEntity::new, ModBlocks.NETWORK_SWITCH.get(),
+                    ModBlocks.NETWORK_ROUTER.get(), ModBlocks.NETWORK_BRIDGE.get(), ModBlocks.NETWORK_STORAGE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpBlockEntity>> PUMP =
+            BLOCK_ENTITIES.register("pump", () -> new BlockEntityType<>(PumpBlockEntity::new, ModBlocks.PUMP.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.TankBlockEntity>> TANK =
+            BLOCK_ENTITIES.register("tank", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.TankBlockEntity::new, ModBlocks.TANK.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.PowerCellBlockEntity>> POWER_CELL =
+            BLOCK_ENTITIES.register("power_cell", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.PowerCellBlockEntity::new, ModBlocks.POWER_CELL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.enet.RadioBlockEntity>> RADIO =
+            BLOCK_ENTITIES.register("radio", () -> new BlockEntityType<>(de.marcel1853.crazypc.enet.RadioBlockEntity::new,
+                    ModBlocks.RADIO_MODEM.get(), ModBlocks.RADIO_ANTENNA.get(), ModBlocks.RADIO_MAST.get(), ModBlocks.ENDER_TRANSMITTER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.GeneratorBlockEntity>> GENERATOR =
+            BLOCK_ENTITIES.register("generator", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.GeneratorBlockEntity::new,
+                    ModBlocks.GENERATOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ChunkAnchorBlockEntity>> CHUNK_ANCHOR =
+            BLOCK_ENTITIES.register("chunk_anchor", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.ChunkAnchorBlockEntity::new,
+                    ModBlocks.CHUNK_ANCHOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConduitBlockEntity>> CONDUIT =
+            BLOCK_ENTITIES.register("conduit", () -> new BlockEntityType<>(ConduitBlockEntity::new, ModBlocks.CONDUIT.get()));
+}

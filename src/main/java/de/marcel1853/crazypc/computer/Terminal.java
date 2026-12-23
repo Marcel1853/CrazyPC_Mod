@@ -1,0 +1,377 @@
+package de.marcel1853.crazypc.computer;
+
+import net.minecraft.network.FriendlyByteBuf;
+
+import java.util.Arrays;
+
+/**
+ * Textbildschirm mit 16 Farben. Thread-sicher (synchronized), weil der Lua-Thread schreibt
+ * und der Server-Thread zum Synchronisieren liest.
+ */
+public final class Terminal {
+    /** Standardpalette (ARGB), Index 0 = weiß … 15 = schwarz, wie colors.* in Lua (2^index). */
+    public static final int[] PALETTE = {
+            0xFFF0F0F0, 0xFFF2B233, 0xFFE57FD8, 0xFF99B2F2, 0xFFDEDE6C, 0xFF7FCC19, 0xFFF2B2CC, 0xFF4C4C4C,
+            0xFF999999, 0xFF4C99B2, 0xFFB266E5, 0xFF3366CC, 0xFF7F664C, 0xFF57A64E, 0xFFCC4C4C, 0xFF111111
+    };
+    public static final int WHITE = 0, BLACK = 15;
+
+    private int width, height;
+    private char[][] text;
+    private byte[][] fg, bg;
+    private int cursorX, cursorY;
+    private boolean cursorBlink;
+    private int curFg = WHITE, curBg = BLACK;
+    private boolean color;
+    private boolean dirty = true;
+    private int version;
+    /** Pixelebene der Grafikkarte (nur wenn ein Programm Pixel zeichnet). */
+    private PixelBuffer pixels;
+
+    public Terminal(int width, int height, boolean color) {
+        this.color = color;
+        resize(width, height);
+    }
+
+    public synchronized void resize(int w, int h) {
+        w = Math.max(1, w);
+        h = Math.max(1, h);
+        char[][] oldText = text;
+        byte[][] oldFg = fg, oldBg = bg;
+        int oldH = height, oldW = width;
+        width = w;
+        height = h;
+        text = new char[h][w];
+        fg = new byte[h][w];
+        bg = new byte[h][w];
+        for (int y = 0; y < h; y++) {
+            Arrays.fill(text[y], ' ');
+            Arrays.fill(fg[y], (byte) WHITE);
+            Arrays.fill(bg[y], (byte) BLACK);
+            if (oldText != null && y < oldH) {
+                int n = Math.min(w, oldW);
+                System.arraycopy(oldText[y], 0, text[y], 0, n);
+                System.arraycopy(oldFg[y], 0, fg[y], 0, n);
+                System.arraycopy(oldBg[y], 0, bg[y], 0, n);
+            }
+        }
+        if (pixels != null) pixels.setCells(w, h, pixels.cellW(), pixels.cellH());
+        touch();
+    }
+
+    public synchronized int getWidth() {
+        return width;
+    }
+
+    public synchronized int getHeight() {
+        return height;
+    }
+
+    public synchronized boolean isColor() {
+        return color;
+    }
+
+    public synchronized void setColor(boolean color) {
+        this.color = color;
+        touch();
+    }
+
+    public synchronized void write(String s) {
+        int x = cursorX, y = cursorY;
+        if (y >= 0 && y < height) {
+            for (int i = 0; i < s.length(); i++) {
+                int px = x + i;
+                if (px < 0) continue;
+                if (px >= width) break;
+                char c = s.charAt(i);
+                if (c == '\t') c = ' ';
+                if (c < 32) c = '?';
+                text[y][px] = c;
+                fg[y][px] = (byte) curFg;
+                bg[y][px] = (byte) curBg;
+            }
+        }
+        cursorX = x + s.length();
+        touch();
+    }
+
+    /** Schreibt Text mit Farben pro Zeichen (Hex-Ziffern 0–f wie bei CC). */
+    public synchronized void blit(String s, String fgs, String bgs) {
+        int x = cursorX, y = cursorY;
+        if (y >= 0 && y < height) {
+            for (int i = 0; i < s.length(); i++) {
+                int px = x + i;
+                if (px < 0) continue;
+                if (px >= width) break;
+                char c = s.charAt(i);
+                text[y][px] = c < 32 ? '?' : c;
+                fg[y][px] = (byte) hexColor(fgs.charAt(i), curFg);
+                bg[y][px] = (byte) hexColor(bgs.charAt(i), curBg);
+            }
+        }
+        cursorX = x + s.length();
+        touch();
+    }
+
+    private static int hexColor(char c, int def) {
+        int d = Character.digit(c, 16);
+        return d < 0 ? def : d;
+    }
+
+    public synchronized void clear() {
+        for (int y = 0; y < height; y++) clearRow(y);
+        touch();
+    }
+
+    public synchronized void clearLine() {
+        if (cursorY >= 0 && cursorY < height) clearRow(cursorY);
+        touch();
+    }
+
+    private void clearRow(int y) {
+        Arrays.fill(text[y], ' ');
+        Arrays.fill(fg[y], (byte) curFg);
+        Arrays.fill(bg[y], (byte) curBg);
+    }
+
+    public synchronized void scroll(int n) {
+        if (n == 0) return;
+        char[][] nt = new char[height][];
+        byte[][] nf = new byte[height][], nb = new byte[height][];
+        for (int y = 0; y < height; y++) {
+            int src = y + n;
+            if (src >= 0 && src < height) {
+                nt[y] = text[src];
+                nf[y] = fg[src];
+                nb[y] = bg[src];
+            } else {
+                nt[y] = new char[width];
+                nf[y] = new byte[width];
+                nb[y] = new byte[width];
+                Arrays.fill(nt[y], ' ');
+                Arrays.fill(nf[y], (byte) curFg);
+                Arrays.fill(nb[y], (byte) curBg);
+            }
+        }
+        text = nt;
+        fg = nf;
+        bg = nb;
+        touch();
+    }
+
+    public synchronized void setCursorPos(int x, int y) {
+        cursorX = x;
+        cursorY = y;
+        touch();
+    }
+
+    public synchronized int getCursorX() {
+        return cursorX;
+    }
+
+    public synchronized int getCursorY() {
+        return cursorY;
+    }
+
+    public synchronized void setCursorBlink(boolean b) {
+        cursorBlink = b;
+        touch();
+    }
+
+    public synchronized boolean getCursorBlink() {
+        return cursorBlink;
+    }
+
+    public synchronized void setTextColor(int c) {
+        curFg = c & 15;
+    }
+
+    public synchronized void setBackgroundColor(int c) {
+        curBg = c & 15;
+    }
+
+    public synchronized int getTextColor() {
+        return curFg;
+    }
+
+    public synchronized int getBackgroundColor() {
+        return curBg;
+    }
+
+    public synchronized String getLine(int y) {
+        return y >= 0 && y < height ? new String(text[y]) : null;
+    }
+
+    /** Pixelebene (oder null). */
+    public synchronized PixelBuffer getPixels() {
+        return pixels;
+    }
+
+    /** Pixelebene mit gegebener Pixelzahl pro Zelle einschalten bzw. anpassen. */
+    public synchronized PixelBuffer enablePixels(int cellW, int cellH) {
+        if (pixels == null) pixels = new PixelBuffer(width, height, cellW, cellH);
+        else pixels.setCells(width, height, cellW, cellH);
+        touch();
+        return pixels;
+    }
+
+    public synchronized void disablePixels() {
+        if (pixels == null) return;
+        pixels = null;
+        touch();
+    }
+
+    public synchronized void reset() {
+        pixels = null;
+        curFg = WHITE;
+        curBg = BLACK;
+        cursorX = 0;
+        cursorY = 0;
+        cursorBlink = false;
+        clear();
+    }
+
+    /** Liefert und löscht das Änderungs-Flag. */
+    private void touch() {
+        dirty = true;
+        version++;
+    }
+
+    /** Ändert sich bei jeder Änderung (Client: Text neu vorbereiten). */
+    public synchronized int version() {
+        return version;
+    }
+
+    public synchronized boolean pollDirty() {
+        boolean d = dirty;
+        dirty = false;
+        return d;
+    }
+
+    public synchronized void markDirty() {
+        touch();
+    }
+
+    // ---------------- Lesen für die Anzeige ----------------
+
+    public synchronized char charAt(int x, int y) {
+        return text[y][x];
+    }
+
+    public synchronized int fgAt(int x, int y) {
+        return fg[y][x];
+    }
+
+    public synchronized int bgAt(int x, int y) {
+        return bg[y][x];
+    }
+
+    /** Farbe für die Anzeige; Graustufen, wenn der Bildschirm keine Farben kann. */
+    public static int displayColor(int index, boolean color) {
+        if (color) return PALETTE[index & 15];
+        int argb = PALETTE[index & 15];
+        int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+        int lum = (r * 3 + g * 6 + b) / 10;
+        int v = lum > 200 ? 0xF0 : lum > 128 ? 0x99 : lum > 60 ? 0x4C : 0x11;
+        return 0xFF000000 | (v << 16) | (v << 8) | v;
+    }
+
+    // ---------------- Serialisierung ----------------
+
+    /** Alles: Text und Pixelebene. */
+    public synchronized void write(FriendlyByteBuf buf) {
+        writeText(buf);
+        buf.writeBoolean(pixels != null);
+        if (pixels != null) pixels.write(buf);
+    }
+
+    public synchronized void read(FriendlyByteBuf buf) {
+        readText(buf);
+        if (buf.readBoolean()) {
+            if (pixels == null) pixels = new PixelBuffer(1, 1, 1, 1);
+            pixels.read(buf);
+        } else {
+            pixels = null;
+        }
+    }
+
+    public synchronized void writeText(FriendlyByteBuf buf) {
+        buf.writeVarInt(width);
+        buf.writeVarInt(height);
+        buf.writeVarInt(cursorX + 1);
+        buf.writeVarInt(cursorY + 1);
+        buf.writeBoolean(cursorBlink);
+        buf.writeBoolean(color);
+        buf.writeByte(curFg);
+        for (int y = 0; y < height; y++) {
+            buf.writeUtf(new String(text[y]), 4096);
+            byte[] colors = new byte[width];
+            for (int x = 0; x < width; x++) colors[x] = (byte) ((fg[y][x] << 4) | (bg[y][x] & 15));
+            buf.writeByteArray(colors);
+        }
+    }
+
+    public synchronized void readText(FriendlyByteBuf buf) {
+        int w = buf.readVarInt(), h = buf.readVarInt();
+        if (w != width || h != height || text == null) {
+            width = w;
+            height = h;
+            text = new char[h][w];
+            fg = new byte[h][w];
+            bg = new byte[h][w];
+        }
+        cursorX = buf.readVarInt() - 1;
+        cursorY = buf.readVarInt() - 1;
+        cursorBlink = buf.readBoolean();
+        color = buf.readBoolean();
+        curFg = buf.readByte();
+        for (int y = 0; y < h; y++) {
+            String line = buf.readUtf(4096);
+            byte[] colors = buf.readByteArray(4096);
+            for (int x = 0; x < w; x++) {
+                text[y][x] = x < line.length() ? line.charAt(x) : ' ';
+                int c = x < colors.length ? colors[x] & 0xFF : 0x0F;
+                fg[y][x] = (byte) (c >> 4);
+                bg[y][x] = (byte) (c & 15);
+            }
+        }
+        touch();
+    }
+
+    /** Kompakte Textform für NBT (Zeilen + Farben als Hex). */
+    public synchronized String toSaveString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(width).append(',').append(height).append(',').append(color ? 1 : 0).append('\n');
+        for (int y = 0; y < height; y++) {
+            sb.append(text[y]).append('\n');
+            for (int x = 0; x < width; x++) sb.append(Character.forDigit(fg[y][x], 16)).append(Character.forDigit(bg[y][x], 16));
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+
+    public synchronized void fromSaveString(String s) {
+        try {
+            String[] lines = s.split("\n", -1);
+            String[] head = lines[0].split(",");
+            int w = Integer.parseInt(head[0]), h = Integer.parseInt(head[1]);
+            color = head[2].equals("1");
+            width = w;
+            height = h;
+            text = new char[h][w];
+            fg = new byte[h][w];
+            bg = new byte[h][w];
+            for (int y = 0; y < h; y++) {
+                String t = lines[1 + y * 2], c = lines[2 + y * 2];
+                for (int x = 0; x < w; x++) {
+                    text[y][x] = x < t.length() ? t.charAt(x) : ' ';
+                    fg[y][x] = (byte) Character.digit(c.charAt(x * 2), 16);
+                    bg[y][x] = (byte) Character.digit(c.charAt(x * 2 + 1), 16);
+                }
+            }
+            touch();
+        } catch (RuntimeException e) {
+            resize(width, height);
+        }
+    }
+}

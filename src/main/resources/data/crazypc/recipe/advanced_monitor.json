@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "P": "minecraft:glass_pane",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "GGG",
+    "GPG",
+    "GRG"
+  ],
+  "result": {
+    "id": "crazypc:advanced_monitor"
+  }
+}

@@ -1,0 +1,51 @@
+package de.marcel1853.crazypc.computer;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Wo ein {@link Computer} „wohnt“: ein Computerblock oder ein Einschub (Blade) im Server-Rack.
+ * Der Computer greift nur über diese Schnittstelle auf Welt, Strom und Teile zu.
+ */
+public interface ComputerHost {
+    @Nullable Level getLevel();
+
+    BlockPos getBlockPos();
+
+    Direction getFacing();
+
+    int getComputerId();
+
+    @Nullable String getLabel();
+
+    void setLabel(@Nullable String label);
+
+    Hardware readHardware();
+
+    boolean hasEnergyFor(double perTick);
+
+    boolean isOverheated();
+
+    void onComputerStateChanged();
+
+    void playSound(SoundEvent sound);
+
+    void notifyRedstoneChanged();
+
+    double getTemperature();
+
+    int getEnergyStored();
+
+    int getEnergyCapacity();
+
+    double getEnergyUsage();
+
+    /** -1 = eigener Computerblock, 0–3 = Einschub im Server-Rack. */
+    int hostSlot();
+
+    /** Nur Computerblöcke haben Seiten mit Redstone und direkt angrenzender Peripherie. */
+    boolean hasSides();
+}

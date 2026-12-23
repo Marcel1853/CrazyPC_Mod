@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazypc:block/keyboard_v2/off"
+    },
+    "facing=east": {
+      "model": "crazypc:block/keyboard_v2/off",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazypc:block/keyboard_v2/off",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazypc:block/keyboard_v2/off",
+      "y": 270
+    }
+  }
+}

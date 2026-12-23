@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "R": "minecraft:redstone",
+    "Q": "minecraft:quartz"
+  },
+  "pattern": [
+    " N ",
+    "RQR",
+    " R "
+  ],
+  "result": {
+    "id": "crazypc:usb_stick_1"
+  }
+}

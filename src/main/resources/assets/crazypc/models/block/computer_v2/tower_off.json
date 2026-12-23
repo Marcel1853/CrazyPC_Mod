@@ -1,0 +1,627 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "case": "crazypc:block/computer_v2_case",
+    "pcb": "crazypc:block/computer_v2_pcb",
+    "fins": "crazypc:block/computer_v2_fins",
+    "ram": "crazypc:block/computer_v2_ram",
+    "shroud": "crazypc:block/computer_v2_shroud",
+    "vent": "crazypc:block/computer_v2_vent",
+    "glow": "crazypc:block/computer_v2_glow",
+    "mesh": "crazypc:block/computer_v2_mesh",
+    "button": "crazypc:block/computer_v2_button",
+    "gpu": "crazypc:block/computer_v2_gpu",
+    "fan": "crazypc:block/computer_v2_fan",
+    "particle": "crazypc:block/computer_v2_case"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0.5,
+        0.5
+      ],
+      "to": [
+        15,
+        1.5,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14.5,
+        0.5
+      ],
+      "to": [
+        15,
+        15.5,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#vent",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1.5,
+        14.5
+      ],
+      "to": [
+        15,
+        14.5,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#vent",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1.5,
+        0.5
+      ],
+      "to": [
+        2,
+        14.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        1.5,
+        0.5
+      ],
+      "to": [
+        15,
+        14.5,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        1.5,
+        13.5
+      ],
+      "to": [
+        15,
+        14.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1.5,
+        0.25
+      ],
+      "to": [
+        14,
+        14.5,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mesh",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        6.75,
+        2.25,
+        -0.25
+      ],
+      "to": [
+        9.25,
+        4.75,
+        0.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#button",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#case",
+          "uv": [
+            6.75,
+            11.25,
+            9.25,
+            13.75
+          ]
+        },
+        "east": {
+          "texture": "#case",
+          "uv": [
+            15.75,
+            11.25,
+            16,
+            13.75
+          ]
+        },
+        "west": {
+          "texture": "#case",
+          "uv": [
+            0,
+            11.25,
+            0.25,
+            13.75
+          ]
+        },
+        "up": {
+          "texture": "#case",
+          "uv": [
+            6.75,
+            0,
+            9.25,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#case",
+          "uv": [
+            6.75,
+            15.75,
+            9.25,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        1.5
+      ],
+      "to": [
+        2.5,
+        14.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pcb"
+        },
+        "south": {
+          "texture": "#pcb"
+        },
+        "east": {
+          "texture": "#pcb",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#pcb"
+        },
+        "up": {
+          "texture": "#pcb"
+        },
+        "down": {
+          "texture": "#pcb"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1.5,
+        1.5
+      ],
+      "to": [
+        14,
+        4,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#shroud",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        9.5,
+        5.5
+      ],
+      "to": [
+        8,
+        13.25,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fins"
+        },
+        "south": {
+          "texture": "#fins"
+        },
+        "east": {
+          "texture": "#fins"
+        },
+        "west": {
+          "texture": "#fins"
+        },
+        "up": {
+          "texture": "#fins"
+        },
+        "down": {
+          "texture": "#fins"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        9.25,
+        5.25
+      ],
+      "to": [
+        8.75,
+        13.5,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#fan",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        8.75,
+        10.5
+      ],
+      "to": [
+        5.5,
+        13.75,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ram"
+        },
+        "south": {
+          "texture": "#ram"
+        },
+        "east": {
+          "texture": "#ram",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#ram"
+        },
+        "up": {
+          "texture": "#ram"
+        },
+        "down": {
+          "texture": "#ram"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        8.75,
+        11.75
+      ],
+      "to": [
+        5.5,
+        13.75,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ram"
+        },
+        "south": {
+          "texture": "#ram"
+        },
+        "east": {
+          "texture": "#ram",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#ram"
+        },
+        "up": {
+          "texture": "#ram"
+        },
+        "down": {
+          "texture": "#ram"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        5.25,
+        2.5
+      ],
+      "to": [
+        11,
+        7.25,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gpu"
+        },
+        "south": {
+          "texture": "#gpu"
+        },
+        "east": {
+          "texture": "#gpu",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gpu"
+        },
+        "up": {
+          "texture": "#gpu"
+        },
+        "down": {
+          "texture": "#gpu"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        9,
+        13.5
+      ],
+      "to": [
+        7,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fan",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#case"
+        },
+        "down": {
+          "texture": "#case"
+        }
+      }
+    }
+  ]
+}

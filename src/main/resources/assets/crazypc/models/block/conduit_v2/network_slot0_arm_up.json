@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "h": "crazypc:block/conduit_v2_network_h",
+    "v": "crazypc:block/conduit_v2_network_v",
+    "end": "crazypc:block/conduit_v2_network_end",
+    "particle": "crazypc:block/conduit_v2_network_h"
+  },
+  "elements": [
+    {
+      "from": [
+        8.9,
+        9.6,
+        8.9
+      ],
+      "to": [
+        9.6,
+        16,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#v",
+          "uv": [
+            7.65,
+            0,
+            8.35,
+            6.4
+          ]
+        },
+        "south": {
+          "texture": "#v",
+          "uv": [
+            7.65,
+            0,
+            8.35,
+            6.4
+          ]
+        },
+        "east": {
+          "texture": "#v",
+          "uv": [
+            7.65,
+            0,
+            8.35,
+            6.4
+          ]
+        },
+        "west": {
+          "texture": "#v",
+          "uv": [
+            7.65,
+            0,
+            8.35,
+            6.4
+          ]
+        },
+        "up": {
+          "texture": "#end",
+          "uv": [
+            7.65,
+            7.65,
+            8.35,
+            8.35
+          ]
+        },
+        "down": {
+          "texture": "#end",
+          "uv": [
+            7.65,
+            7.65,
+            8.35,
+            8.35
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

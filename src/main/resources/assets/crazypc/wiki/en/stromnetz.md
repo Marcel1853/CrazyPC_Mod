@@ -1,0 +1,17 @@
+# Power Cable and Power Cell
+With **power cables** you bring power (FE) to your devices without them standing right at the source. Power cables are glass tubes with a glowing conductor and run in a bundle like all [conduits](leitungen).
+
+@items crazypc:power_cable crazypc:power_cell
+
+## How power flows
+1. **Producers** (e.g. the [Coal Generator](generator) or the [Creative Energy Source](kreativ)) feed power into the network.
+2. **Consumers** – computer, server rack, pump – get it first.
+3. If that isn't enough, the **power cells** help out.
+4. Whatever is left charges the power cells.
+
+A cable network handles at most **20,000 FE per tick**.
+
+## Power cell
+A power cell stores **500,000 FE**. If you place several next to or on top of each other, they merge into one big battery – up to **10 × 10 × 10** blocks. The windows light up from bottom to top as far as the battery is charged.
+
+- **Right-click** opens the window: charge of the whole battery, charging or discharging per tick, and size.

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#crazypc:network_cables",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "id": "crazypc:network_cable_pink"
+  }
+}

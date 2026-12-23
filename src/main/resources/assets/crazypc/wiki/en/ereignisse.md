@@ -1,0 +1,31 @@
+# Events
+Programs often wait for something to happen: a key press, a redstone signal, a click on the monitor. That's what `os.pullEvent()` is for.
+
+```lua
+while true do
+  local event, a, b, c = os.pullEvent()
+  print(event, a, b, c)
+end
+```
+With a name it waits for a specific one: `os.pullEvent("key")`.
+
+## All events
+| Event | When |
+|---|---|
+| `key`, `key_up`, `char`, `paste` | keyboard |
+| `mouse_click`, `mouse_up`, `mouse_drag` | mouse in the terminal – with button, x, y, pixel x, pixel y and player |
+| `mouse_scroll` | mouse wheel – with direction (-1 up, 1 down), otherwise as above |
+| `monitor_touch`, `monitor_drag`, `monitor_up` | touch, drag, release on an advanced [monitor](monitor) – with side, x, y, pixel x, pixel y and player |
+| `monitor_scroll` | sneak + mouse wheel on the monitor – with side, direction, otherwise as above |
+| `monitor_resize` | a monitor changed its size |
+| `timer` | a timer from `os.startTimer(seconds)` has run out |
+| `redstone` | a [redstone](redstone) input changed |
+| `peripheral`, `peripheral_detach` | a device was attached or removed |
+| `disk`, `disk_eject` | medium inserted into or ejected from the [drive](laufwerk) |
+| `overheat` | the computer is too hot – see [Heat](hitze) |
+| `network_message` | a [message](network) arrived – with sender, message and protocol |
+| `enet_message` | a [radio message](enet) arrived – with sender, message and protocol |
+| `broadcast_message` | a [broadcast](broadcast) arrived – with frequency, data, signal and sender |
+| `music_end` | a song has ended – with the file name, see [music](music) |
+| `music_signal` | the song changed while receiving – with frequency and title (`nil` = no station), see [music](music) |
+| `terminate` | someone pressed Ctrl+T |

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "S": "crazypc:ssd",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "GDG",
+    "SRS"
+  ],
+  "result": {
+    "id": "crazypc:nvme"
+  }
+}

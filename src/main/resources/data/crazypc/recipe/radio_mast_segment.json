@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "minecraft:iron_bars",
+    "L": "minecraft:ladder"
+  },
+  "pattern": [
+    "B B",
+    "BLB",
+    "B B"
+  ],
+  "result": {
+    "id": "crazypc:radio_mast_segment",
+    "count": 4
+  }
+}

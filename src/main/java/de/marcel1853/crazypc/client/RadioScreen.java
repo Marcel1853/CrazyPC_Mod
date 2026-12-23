@@ -1,0 +1,136 @@
+package de.marcel1853.crazypc.client;
+
+import de.marcel1853.crazypc.menu.RadioMenu;
+import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+
+/** Radio-Fenster im CrazyOS-Stil: Anzeige mit Frequenz und Lied, Platz für Platte/Stick, Bedienknöpfe. */
+public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
+    private static final int AMBER = 0xFFFFB347, DISPLAY = 0xFF10161C;
+    private static final int BTN_Y = 76, BTN_H = 14;
+    /** Knöpfe: x, Breite, Menü-Knopfnummer (-1 = Wiedergabe umschalten). */
+    private static final int[][] BUTTONS = {{8, 20, RadioMenu.PREV}, {30, 24, -1}, {56, 20, RadioMenu.NEXT},
+            {86, 14, RadioMenu.FREQ_DOWN}, {102, 14, RadioMenu.FREQ_UP}, {118, 50, RadioMenu.MODE}};
+
+    public RadioScreen(RadioMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 176, 190);   // Beschriftung „Inventar“ liegt so unter der Knopfreihe
+    }
+
+    /** Frequenz gibt es nur beim Empfang, Vor/Zurück nur bei eigener Quelle. */
+    private boolean shown(int button) {
+        return switch (button) {
+            case RadioMenu.FREQ_DOWN, RadioMenu.FREQ_UP -> menu.receiving();
+            case RadioMenu.PREV, RadioMenu.NEXT -> !menu.receiving();
+            default -> true;
+        };
+    }
+
+    private String titleNow() {
+        return minecraft.level != null && minecraft.level.getBlockEntity(menu.pos) instanceof MusicRadioBlockEntity be ? be.shownTitle : "";
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractBackground(g, mouseX, mouseY, a);
+        int x = leftPos, y = topPos;
+        Theme.window(g, x, y, imageWidth, imageHeight);
+        Theme.card(g, x + 8, y + 20, 160, 30, 3, DISPLAY, Theme.BORDER);   // Anzeige
+        if (menu.playing()) g.fill(x + 10, y + 46, x + 166, y + 47, Theme.alpha(AMBER, 0x60));
+        Theme.card(g, x + RadioMenu.SLOT_X - 1, y + RadioMenu.SLOT_Y - 1, 18, 18, 3, Theme.SLOT,
+                menu.getSlot(0).getItem().isEmpty() ? Theme.BORDER : AMBER);
+        int rx = mouseX - x, ry = mouseY - y;
+        for (int[] b : BUTTONS) {
+            if (!shown(b[2])) continue;
+            boolean hover = rx >= b[0] && rx < b[0] + b[1] && ry >= BTN_Y && ry < BTN_Y + BTN_H;
+            boolean active = b[2] == RadioMenu.MODE && menu.receiving() || b[2] == -1 && menu.wantPlay();
+            Theme.card(g, x + b[0], y + BTN_Y, b[1], BTN_H, 3, hover ? Theme.PANEL_LIGHT : Theme.SLOT, active ? AMBER : Theme.BORDER);
+        }
+        g.fill(x + 8, y + 92, x + imageWidth - 8, y + 93, Theme.BORDER);
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) Theme.card(g, x + 7 + col * 18, y + 107 + row * 18, 18, 18, 3, Theme.SLOT, Theme.BORDER);
+        }
+        for (int col = 0; col < 9; col++) Theme.card(g, x + 7 + col * 18, y + 165, 18, 18, 3, Theme.SLOT, Theme.BORDER);
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
+        g.text(font, title, 8, 7, Theme.TEXT, false);
+        String state = menu.playing() ? (menu.receiving() ? "empfängt" : "spielt") : "still";
+        int sw = font.width(state);
+        Theme.dot(g, imageWidth - 14 - sw, 10, menu.playing() ? Theme.OK : Theme.MUTED);
+        g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
+        // Anzeige: Frequenz groß, darunter Lied
+        String freq = menu.receiving() ? "FM " + menu.frequency() : "Eigene Musik";
+        g.text(font, freq, 13, 25, AMBER, false);
+        if (menu.receiving()) g.text(font, "Empfang", 13 + font.width(freq) + 6, 25, Theme.MUTED, false);
+        String t = titleNow();
+        if (t.isEmpty()) t = menu.receiving() ? "kein Sender auf dieser Frequenz" : "–";
+        g.text(font, clip(t, 150), 13, 37, menu.playing() ? Theme.TEXT : Theme.MUTED, false);
+        // Quelle neben dem Platz
+        String src = menu.receiving() ? "Funkempfang" : switch (menu.source()) {
+            case 1 -> "Schallplatte";
+            case 2 -> "USB-Stick";
+            default -> "Musikordner der Welt";
+        };
+        g.text(font, src, 40, 55, Theme.TEXT, false);
+        String info = menu.receiving() ? "gesendet von Computern" : menu.source() == 1 ? "läuft in Schleife"
+                : menu.count() == 0 ? "keine Lieder (mp3, ogg, wav)" : "Lied " + (menu.index() + 1) + " von " + menu.count();
+        g.text(font, info, 40, 65, Theme.MUTED, false);
+        String[] labels = {"<<", menu.wantPlay() ? "■" : "▶", ">>", "-", "+", menu.receiving() ? "Empfang" : "Abspielen"};
+        for (int i = 0; i < BUTTONS.length; i++) {
+            int[] b = BUTTONS[i];
+            if (!shown(b[2])) continue;
+            g.text(font, labels[i], b[0] + (b[1] - font.width(labels[i])) / 2, BTN_Y + 3, Theme.TEXT, false);
+        }
+        g.text(font, playerInventoryTitle, 8, 96, Theme.MUTED, false);
+    }
+
+    private String clip(String s, int width) {
+        if (font.width(s) <= width) return s;
+        while (!s.isEmpty() && font.width(s + "…") > width) s = s.substring(0, s.length() - 1);
+        return s + "…";
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractRenderState(g, mouseX, mouseY, a);
+        int rx = mouseX - leftPos, ry = mouseY - topPos;
+        String tip = null;
+        if (ry >= BTN_Y && ry < BTN_Y + BTN_H) {
+            if (menu.receiving() && rx >= 86 && rx < 116) tip = "Frequenz ändern (oder Mausrad über der Anzeige)";
+            else if (rx >= 118 && rx < 168) tip = "Abspielen: Schallplatte, USB-Stick oder Musikordner. Empfang: spielt mit, was ein Computer auf der Frequenz sendet.";
+        }
+        if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
+        extractTooltip(g, mouseX, mouseY);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        int rx = (int) e.x() - leftPos, ry = (int) e.y() - topPos;
+        if (ry >= BTN_Y && ry < BTN_Y + BTN_H) {
+            for (int[] b : BUTTONS) {
+                if (rx < b[0] || rx >= b[0] + b[1] || !shown(b[2])) continue;
+                int id = b[2] == -1 ? (menu.wantPlay() ? RadioMenu.STOP : RadioMenu.PLAY) : b[2];
+                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+                return true;
+            }
+        }
+        return super.mouseClicked(e, doubleClick);
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        int rx = (int) x - leftPos, ry = (int) y - topPos;
+        if (sy != 0 && menu.receiving() && rx >= 8 && rx < 168 && ry >= 20 && ry < 50 && minecraft.gameMode != null) {
+            boolean big = minecraft.hasShiftDown();
+            int id = sy > 0 ? (big ? RadioMenu.FREQ_UP10 : RadioMenu.FREQ_UP) : (big ? RadioMenu.FREQ_DOWN10 : RadioMenu.FREQ_DOWN);
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+            return true;
+        }
+        return super.mouseScrolled(x, y, sx, sy);
+    }
+}

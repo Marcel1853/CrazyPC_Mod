@@ -1,0 +1,18 @@
+# hw – Hardware
+Mit `hw` fragt ein Programm ab, wie es dem Computer gerade geht – perfekt für eigene Statusanzeigen.
+
+```lua
+print(("CPU %d %%, %.1f °C"):format(hw.getCpuUsage() * 100, hw.getTemperature()))
+print(("Strom: %d / %d FE"):format(hw.getEnergy(), hw.getEnergyCapacity()))
+```
+
+## Alle Funktionen
+| Funktion | Liefert |
+|---|---|
+| `getCpuUsage()`, `getCpuSpeed()` | Auslastung (0–1) und Tempo |
+| `getRamUsed()`, `getRamTotal()`, `getRamUsage()` | Arbeitsspeicher |
+| `getStorageType()` | `"hdd"`, `"ssd"` oder `"nvme"` |
+| `getTemperature()`, `getMaxTemperature()` | Temperatur in °C |
+| `getEnergy()`, `getEnergyCapacity()`, `getEnergyUsage()` | Strom |
+| `isHeatEnabled()`, `isEnergyEnabled()` | sind Hitze und Strom eingeschaltet? |
+| `getParts()` | Tabelle mit allen eingebauten Teilen |

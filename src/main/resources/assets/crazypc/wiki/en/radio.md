@@ -1,0 +1,49 @@
+# Radio
+Music for your base: the radio plays music discs and your own music as MP3, OGG or WAV.
+
+@items crazypc:radio
+
+Right-click opens the radio window. The top shows the current song (and the frequency while receiving); below is the slot for a music disc or a USB stick.
+
+## Where does the music come from?
+| In the slot | The radio plays |
+|---|---|
+| Music disc | the disc, over and over |
+| USB stick | every song on the stick, one after another |
+| nothing | the world's music folder |
+
+**Music folder:** Copy your files into the folder `crazypc/musik` inside the world folder (in single player `saves/<world>/crazypc/musik`). The radio picks them up within a second; subfolders work too.
+
+**USB stick:** Each stick has its own folder `crazypc/drives/<number>` inside the world folder. The number is shown in the stick's tooltip.
+
+Other players receive the songs from the server automatically, with a short delay the first time. They are stored in the folder `crazypc_musik_cache` and not transferred again. A file may be at most 40 MB.
+
+## With Simple Voice Chat
+If the mod **Simple Voice Chat** is installed on the server and the client, your own music plays through the voice chat: everyone hears the same moment and nothing has to be downloaded. You then set the volume in the voice chat menu under "Radio (CrazyPC)". Players without Simple Voice Chat, or with it muted, hear the music through the download as usual.
+
+> On a dedicated server (not single player) only MP3 and WAV go through the voice chat; OGG songs use the download there.
+
+## Receiving broadcasts
+The button on the right switches between **playing** your own music ("Abspielen") and **receiving** ("Empfang"). While receiving, set a frequency from 1 to 99 with the **−** and **+** buttons, or with the mouse wheel over the display (hold Shift for steps of ten). The radio then plays along with whatever a computer sends on that frequency.
+
+The radio itself cannot send: for that you need a [computer with a sound card and a radio device](music).
+
+## Control with Lua
+```lua
+local r = peripheral.find("radio")
+for i, title in ipairs(r.list()) do print(i, title) end
+r.select(2)            -- play song 2
+print(r.getState().title)
+```
+
+| Function | Meaning |
+|---|---|
+| `play()` / `stop()` | playback on or off |
+| `next()` / `previous()` | next / previous song |
+| `select(n)` | play song number n from `list()` |
+| `list()` | titles of all songs in the source |
+| `getState()` | table with `playing`, `title`, `frequency`, `mode`, `source`, `track`, and for your own songs also `position` and `length` in seconds |
+| `setFrequency(f)` / `getFrequency()` | frequency 1–99 |
+| `setMode("play"/"receive")` | own music or receive |
+
+> Set the volume in Minecraft's settings under "Jukebox/Note Blocks".

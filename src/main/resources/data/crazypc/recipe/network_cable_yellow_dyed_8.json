@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": "#crazypc:network_cables",
+    "D": "minecraft:yellow_dye"
+  },
+  "pattern": [
+    "NNN",
+    "NDN",
+    "NNN"
+  ],
+  "result": {
+    "id": "crazypc:network_cable_yellow",
+    "count": 8
+  }
+}

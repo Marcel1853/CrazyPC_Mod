@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "type": "crazypc:monitor",
+      "prefix": "monitor_v2"
+    },
+    "facing=east": {
+      "type": "crazypc:monitor",
+      "prefix": "monitor_v2",
+      "y": 90
+    },
+    "facing=south": {
+      "type": "crazypc:monitor",
+      "prefix": "monitor_v2",
+      "y": 180
+    },
+    "facing=west": {
+      "type": "crazypc:monitor",
+      "prefix": "monitor_v2",
+      "y": 270
+    }
+  }
+}

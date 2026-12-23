@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "R": "minecraft:redstone",
+    "Q": "minecraft:quartz",
+    "C": "crazypc:cpu_1",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "RQR",
+    "QCQ",
+    "RGR"
+  ],
+  "result": {
+    "id": "crazypc:cpu_2"
+  }
+}

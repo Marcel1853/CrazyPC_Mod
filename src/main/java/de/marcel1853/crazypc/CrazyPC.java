@@ -1,25 +1,78 @@
 package de.marcel1853.crazypc;
 
 import com.mojang.logging.LogUtils;
-import de.marcel1853.crazypc.core.init.ItemInit;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.config.CrazyConfig;
+import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.core.init.ModItems;
+import de.marcel1853.crazypc.core.init.ModMenus;
+import de.marcel1853.crazypc.core.init.ModSounds;
+import de.marcel1853.crazypc.core.init.ModTabs;
+import de.marcel1853.crazypc.network.ModNetwork;
+import de.marcel1853.crazypc.block.ComputerBlock;
+import de.marcel1853.crazypc.block.ServerRackBlock;
+import net.minecraft.util.TriState;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler;
 import org.slf4j.Logger;
 
 @Mod(CrazyPC.MODID)
 public class CrazyPC {
 
     public static final String MODID = "crazypc";
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
 
-    public CrazyPC() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public CrazyPC(IEventBus modEventBus, ModContainer container) {
+        ModBlocks.BLOCKS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModComponents.COMPONENTS.register(modEventBus);
+        ModSounds.SOUNDS.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
+        ModTabs.TABS.register(modEventBus);
 
-        ItemInit.register(modEventBus);
+        modEventBus.addListener(ModNetwork::register);
+        modEventBus.addListener(CrazyPC::registerCapabilities);
+        modEventBus.addListener(de.marcel1853.crazypc.enet.EnetChunks::register);
+        NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.enet.EnetFuel::register);
+        container.registerConfig(ModConfig.Type.SYNCED, CrazyConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, de.marcel1853.crazypc.config.OsSettings.SPEC);
 
-        MinecraftForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> Computer.killAll());
+        NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
+        NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
     }
 
+    /**
+     * Schleichen + Rechtsklick mit Item in der Hand überspringt in Minecraft die Block-Benutzung.
+     * Bei Computer und Server-Rack soll sich das Teile-Fenster trotzdem öffnen (z. B. mit einer Grafikkarte in der Hand).
+     */
+    private static void sneakUse(PlayerInteractEvent.RightClickBlock event) {
+        if (!event.getEntity().isSecondaryUseActive()) return;
+        Block b = event.getLevel().getBlockState(event.getPos()).getBlock();
+        if (b instanceof ComputerBlock || b instanceof ServerRackBlock) event.setUseBlock(TriState.TRUE);
+    }
+
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.COMPUTER.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_RACK.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.RADIO.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
+                (be, side) -> InfiniteEnergyHandler.INSTANCE);
+    }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "Q": "minecraft:quartz",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "NQN",
+    "RRR",
+    "NQN"
+  ],
+  "result": {
+    "id": "crazypc:ssd"
+  }
+}

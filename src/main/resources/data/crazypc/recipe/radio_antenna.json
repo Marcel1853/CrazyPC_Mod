@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:lightning_rod",
+    "M": "crazypc:radio_modem",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "CLC",
+    "CMC",
+    "IGI"
+  ],
+  "result": {
+    "id": "crazypc:radio_antenna"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "computer_start": {
+    "subtitle": "subtitles.crazypc.computer_start",
+    "sounds": [
+      "crazypc:computer_start"
+    ]
+  },
+  "computer_shutdown": {
+    "subtitle": "subtitles.crazypc.computer_shutdown",
+    "sounds": [
+      "crazypc:computer_shutdown"
+    ]
+  },
+  "disk_insert": {
+    "subtitle": "subtitles.crazypc.disk_insert",
+    "sounds": [
+      "crazypc:disk_insert"
+    ]
+  },
+  "disk_eject": {
+    "subtitle": "subtitles.crazypc.disk_eject",
+    "sounds": [
+      "crazypc:disk_eject"
+    ]
+  },
+  "beep": {
+    "subtitle": "subtitles.crazypc.beep",
+    "sounds": [
+      "crazypc:beep"
+    ]
+  },
+  "overheat_warning": {
+    "subtitle": "subtitles.crazypc.overheat_warning",
+    "sounds": [
+      "crazypc:overheat_warning"
+    ]
+  },
+  "part_burnout": {
+    "subtitle": "subtitles.crazypc.part_burnout",
+    "sounds": [
+      "crazypc:part_burnout"
+    ]
+  },
+  "radio_stream": {
+    "subtitle": "subtitles.crazypc.radio_stream",
+    "sounds": [
+      {
+        "name": "crazypc:beep",
+        "stream": true,
+        "attenuation_distance": 48
+      }
+    ]
+  }
+}

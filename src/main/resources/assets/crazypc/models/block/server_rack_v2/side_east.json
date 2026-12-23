@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "crazypc:block/server_rack_v2_side",
+    "post": "crazypc:block/server_rack_v2_post",
+    "top": "crazypc:block/server_rack_v2_top",
+    "back": "crazypc:block/server_rack_v2_back",
+    "inner": "crazypc:block/server_rack_v2_inner",
+    "blue": "crazypc:block/server_rack_v2_blue",
+    "red": "crazypc:block/server_rack_v2_red",
+    "particle": "crazypc:block/server_rack_v2_side"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

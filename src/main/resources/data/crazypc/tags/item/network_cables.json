@@ -1,0 +1,20 @@
+{
+  "values": [
+    "crazypc:network_cable_white",
+    "crazypc:network_cable_orange",
+    "crazypc:network_cable_magenta",
+    "crazypc:network_cable_light_blue",
+    "crazypc:network_cable_yellow",
+    "crazypc:network_cable_lime",
+    "crazypc:network_cable_pink",
+    "crazypc:network_cable_gray",
+    "crazypc:network_cable_light_gray",
+    "crazypc:network_cable_cyan",
+    "crazypc:network_cable_purple",
+    "crazypc:network_cable_blue",
+    "crazypc:network_cable_brown",
+    "crazypc:network_cable_green",
+    "crazypc:network_cable_red",
+    "crazypc:network_cable_black"
+  ]
+}

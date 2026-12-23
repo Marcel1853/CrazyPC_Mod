@@ -1,0 +1,193 @@
+package de.marcel1853.crazypc.computer;
+
+import de.marcel1853.crazypc.lua.LuaError;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+/** Ein Ordner auf der echten Festplatte (im Weltordner), mit Größenbegrenzung. */
+public final class DirMount implements FileSystem.Mount {
+    private final Path root;
+    private final long capacity;
+    private long used = -1;
+    private boolean readOnly;
+    /** Wird bei jedem Lese-/Schreibzugriff aufgerufen (z. B. Zugriffs-LED am Laufwerk); läuft im Computer-Thread. */
+    private final Runnable onAccess;
+
+    public DirMount(Path root, long capacity) {
+        this(root, capacity, () -> { });
+    }
+
+    public DirMount(Path root, long capacity, Runnable onAccess) {
+        this.root = root;
+        this.capacity = capacity;
+        this.onAccess = onAccess;
+    }
+
+    /** Nur lesen, z. B. der Musikordner der Welt; legt den Ordner an, damit man ihn findet. */
+    public static DirMount readOnly(Path root) {
+        try {
+            Files.createDirectories(root);
+        } catch (IOException ignored) {
+        }
+        DirMount m = new DirMount(root, 0);
+        m.readOnly = true;
+        return m;
+    }
+
+    @Override
+    public Path realPath(String path) {
+        return real(path);
+    }
+
+    private void checkWrite(String path) {
+        if (readOnly) throw new LuaError("/" + path + ": Nur lesbar");
+    }
+
+    private Path real(String path) {
+        Path p = root.resolve(path).normalize();
+        if (!p.startsWith(root)) throw new LuaError("Ungültiger Pfad");
+        return p;
+    }
+
+    private synchronized long used() {
+        if (used < 0) {
+            used = 0;
+            if (Files.isDirectory(root)) {
+                try (Stream<Path> s = Files.walk(root)) {
+                    used = s.filter(Files::isRegularFile).mapToLong(p -> {
+                        try {
+                            return Files.size(p);
+                        } catch (IOException e) {
+                            return 0;
+                        }
+                    }).sum();
+                } catch (IOException e) {
+                    used = 0;
+                }
+            }
+        }
+        return used;
+    }
+
+    @Override
+    public boolean exists(String path) {
+        return path.isEmpty() || Files.exists(real(path));
+    }
+
+    @Override
+    public boolean isDir(String path) {
+        return path.isEmpty() || Files.isDirectory(real(path));
+    }
+
+    @Override
+    public List<String> list(String path) {
+        Path p = real(path);
+        List<String> out = new ArrayList<>();
+        if (!Files.isDirectory(p)) return out;
+        try (Stream<Path> s = Files.list(p)) {
+            s.forEach(c -> out.add(c.getFileName().toString()));
+        } catch (IOException e) {
+            throw new LuaError("Lesefehler");
+        }
+        return out;
+    }
+
+    @Override
+    public String read(String path) {
+        onAccess.run();
+        try {
+            return decode(Files.readAllBytes(real(path)));
+        } catch (IOException e) {
+            throw new LuaError("/" + path + ": Lesefehler");
+        }
+    }
+
+    /** Dateien sind UTF-8; ältere Dateien (Latin-1) werden weiterhin richtig gelesen. */
+    static String decode(byte[] bytes) {
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                    .decode(java.nio.ByteBuffer.wrap(bytes)).toString();
+        } catch (java.nio.charset.CharacterCodingException e) {
+            return new String(bytes, StandardCharsets.ISO_8859_1);
+        }
+    }
+
+    @Override
+    public long size(String path) {
+        try {
+            Path p = real(path);
+            return Files.isDirectory(p) ? 0 : Files.size(p);
+        } catch (IOException e) {
+            return 0;
+        }
+    }
+
+    @Override
+    public boolean isReadOnly() {
+        return readOnly;
+    }
+
+    @Override
+    public synchronized void write(String path, String content, boolean append) {
+        checkWrite(path);
+        onAccess.run();
+        Path p = real(path);
+        byte[] data = content.getBytes(StandardCharsets.UTF_8);
+        long old = Files.exists(p) ? size(path) : 0;
+        long newSize = append ? old + data.length : data.length;
+        if (used() - old + newSize > capacity) throw new LuaError("Nicht genug Speicherplatz");
+        try {
+            Files.createDirectories(p.getParent());
+            if (append) {
+                Files.write(p, data, java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            } else {
+                Files.write(p, data);
+            }
+            used = used() - old + newSize;
+        } catch (IOException e) {
+            throw new LuaError("/" + path + ": Schreibfehler");
+        }
+    }
+
+    @Override
+    public void makeDir(String path) {
+        checkWrite(path);
+        try {
+            Files.createDirectories(real(path));
+        } catch (IOException e) {
+            throw new LuaError("/" + path + ": Schreibfehler");
+        }
+    }
+
+    @Override
+    public synchronized void delete(String path) {
+        checkWrite(path);
+        onAccess.run();
+        Path p = real(path);
+        if (p.equals(root)) throw new LuaError("Zugriff verweigert");
+        try (Stream<Path> s = Files.walk(p)) {
+            for (Path c : s.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(c);
+        } catch (IOException e) {
+            throw new LuaError("/" + path + ": Löschen fehlgeschlagen");
+        }
+        used = -1;
+    }
+
+    @Override
+    public long freeSpace() {
+        return Math.max(0, capacity - used());
+    }
+
+    @Override
+    public long capacity() {
+        return capacity;
+    }
+}

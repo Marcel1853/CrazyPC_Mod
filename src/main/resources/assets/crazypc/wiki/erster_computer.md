@@ -1,0 +1,29 @@
+# Der erste Computer
+Von der Werkbank zum ersten eigenen Programm – das dauert keine zehn Minuten.
+
+1. **Computer bauen.** Du brauchst Eisen, eine Glasscheibe und Redstone. Stell ihn irgendwo hin, wo du ihn gut erreichst.
+2. **Teile einsetzen.** Schleichen + Rechtsklick öffnet das Teile-Fenster. Ohne Prozessor, Arbeitsspeicher und Festplatte startet der Computer nicht.
+3. **Strom anschließen.** Jede Energiequelle mit FE oder RF passt. Im Kreativmodus reicht die [Kreativ-Energiequelle](kreativ) direkt daneben.
+4. **Einschalten.** Ein Rechtsklick öffnet CrazyOS. Ist der Computer noch aus, klickst du auf „Einschalten“.
+5. **Losschreiben.** Im Terminal tippst du `edit hallo.lua` – und schon kann es losgehen.
+
+## Diese Teile brauchst du mindestens
+@items crazypc:cpu_1 crazypc:ram_1 crazypc:ssd
+
+Eine [Grafikkarte](gpu) ist nicht nötig. Sie bringt aber Farben und Pixelgrafik mit – spätestens bei Spielen willst du eine haben.
+
+## Dein erstes Programm
+Schreib im Editor diese Zeilen:
+```lua
+local name = "Steve"
+print("Hallo " .. name .. "!")
+print("Heute ist Tag " .. os.day())
+```
+Speichern mit **Strg+S**, dann im Terminal einfach `hallo` eintippen:
+```shell
+hallo
+```
+
+> Tipp: Wenn ein Programm hängt, bricht **Strg+T** es ab.
+
+Wie es weitergeht, erfährst du in [Lua in 5 Minuten](lua).

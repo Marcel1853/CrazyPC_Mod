@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "crazypc:block/netdev_bridge",
+    "top": "crazypc:block/netdev_bridge_top",
+    "side": "crazypc:block/netdev_side",
+    "inner": "crazypc:block/server_rack_v2_inner",
+    "post": "crazypc:block/server_rack_v2_post",
+    "led": "crazypc:block/netdev_led_bridge",
+    "dark": "crazypc:block/netdev_dark",
+    "particle": "crazypc:block/netdev_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1.25,
+        1.25,
+        0.4
+      ],
+      "to": [
+        14.75,
+        4.25,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            11,
+            13.5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        10.25,
+        2.75,
+        0.35000000000000003
+      ],
+      "to": [
+        10.75,
+        3.25,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        5.25,
+        2.75,
+        0.35000000000000003
+      ],
+      "to": [
+        5.75,
+        3.25,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

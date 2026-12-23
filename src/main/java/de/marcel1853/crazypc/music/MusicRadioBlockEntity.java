@@ -1,0 +1,303 @@
+package de.marcel1853.crazypc.music;
+
+import de.marcel1853.crazypc.computer.Ids;
+import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.item.MediaItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.JukeboxPlayable;
+import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.item.JukeboxSongPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
+
+/**
+ * Radio: spielt eine Schallplatte, die Lieder eines USB-Sticks oder den Musikordner der Welt (crazypc/musik).
+ * Auf Empfang gestellt, spielt es mit, was ein Computer auf der Frequenz (1–99) sendet ({@link MusicBroadcast}).
+ * Eigene Lieder gehen über {@link SoundGroup} an die Spieler in Hörweite.
+ */
+public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.crazypc.computer.PeripheralProvider {
+    public static final int MIN_FREQ = MusicBroadcast.MIN_FREQ, MAX_FREQ = MusicBroadcast.MAX_FREQ;
+    public static final int SOURCE = 0, RECEIVE = 1, HEAR = 48;   // HEAR wie attenuation_distance von radio_stream
+
+    public final SimpleContainer slot = new SimpleContainer(1) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            onSlotChanged();
+        }
+    };
+    final JukeboxSongPlayer disc = new JukeboxSongPlayer(this::setChanged, getBlockPos());
+    private final SoundGroup sound = new SoundGroup(0, new Tone());
+    private final RadioPeripheral peripheral = new RadioPeripheral(this);
+    int frequency = MIN_FREQ, mode = SOURCE, index;
+    boolean wantPlay = true;
+    MusicFiles.@Nullable Track current;
+    long trackStart;
+    private int tick;
+    public String shownTitle = "";   // auf dem Client: laufendes Lied fürs Fenster
+    private @Nullable List<MusicFiles.Track> cached;
+    private long cachedAt;
+
+    public MusicRadioBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.MUSIC_RADIO.get(), pos, state);
+    }
+
+    // ---------------- Quelle und Liste ----------------
+
+    /** 0 = Musikordner, 1 = Schallplatte, 2 = USB-Stick. */
+    public int sourceKind() {
+        ItemStack s = slot.getItem(0);
+        if (s.has(DataComponents.JUKEBOX_PLAYABLE)) return 1;
+        return s.getItem() instanceof MediaItem m && m.media.name().startsWith("USB") ? 2 : 0;
+    }
+
+    /** Liederliste der Quelle; höchstens einmal pro Sekunde neu eingelesen. */
+    public List<MusicFiles.Track> playlist() {
+        if (level == null) return List.of();
+        if (cached == null || level.getGameTime() - cachedAt >= 20 || level.getGameTime() < cachedAt) {
+            cached = readPlaylist();
+            cachedAt = level.getGameTime();
+        }
+        return cached;
+    }
+
+    private List<MusicFiles.Track> readPlaylist() {
+        if (!(level instanceof ServerLevel sl)) return List.of();
+        int kind = sourceKind();
+        if (kind == 1) return List.of();
+        if (kind == 2) {
+            Integer id = slot.getItem(0).get(ModComponents.DRIVE_ID.get());
+            return id == null ? List.of() : MusicFiles.list(Ids.driveDir(sl.getServer(), id));
+        }
+        return MusicFiles.list(Ids.baseDir(sl.getServer()).resolve("musik"));
+    }
+
+    public boolean isPlaying() {
+        return disc.isPlaying() || current != null;
+    }
+
+    public String title() {
+        if (current != null) return current.title();
+        JukeboxSong s = disc.getSong();
+        return s == null ? "" : s.description().getString();
+    }
+
+    // ---------------- Steuerung ----------------
+
+    public void play() {
+        wantPlay = true;
+        if (mode == SOURCE) startSource(index);
+        setChanged();
+    }
+
+    public void stop() {
+        wantPlay = false;
+        silence();
+        setChanged();
+    }
+
+    public void skip(int delta) {
+        List<MusicFiles.Track> list = playlist();
+        if (list.isEmpty() || mode != SOURCE) return;
+        index = Math.floorMod(index + delta, list.size());
+        if (wantPlay) startSource(index);
+        setChanged();
+    }
+
+    public void setFrequency(int f) {
+        frequency = Math.max(MIN_FREQ, Math.min(MAX_FREQ, f));
+        if (mode == RECEIVE) silence();
+        setChanged();
+    }
+
+    public void setMode(int m) {
+        if (m == mode) return;
+        mode = m == RECEIVE ? RECEIVE : SOURCE;
+        silence();
+        if (mode == SOURCE && wantPlay) startSource(index);
+        setChanged();
+    }
+
+    private void onSlotChanged() {
+        if (level == null || level.isClientSide()) return;
+        cached = null;
+        index = 0;
+        if (mode == SOURCE) {
+            silence();
+            if (wantPlay) startSource(0);
+        }
+    }
+
+    private void silence() {
+        if (level == null) return;
+        disc.stop(level, getBlockState());
+        current = null;
+        sound.stop();
+        updateLit();
+    }
+
+    /** Eigene Quelle starten: Platte oder Lied Nummer i der Liste. */
+    void startSource(int i) {
+        if (level == null || level.isClientSide()) return;
+        silence();
+        ItemStack s = slot.getItem(0);
+        JukeboxPlayable p = s.get(DataComponents.JUKEBOX_PLAYABLE);
+        if (p != null) {
+            disc.play(level, p.song());
+        } else {
+            List<MusicFiles.Track> list = playlist();
+            if (list.isEmpty()) return;
+            index = Math.floorMod(i, list.size());
+            startTrack(list.get(index), level.getGameTime());
+        }
+        updateLit();
+    }
+
+    void startTrack(MusicFiles.Track t, long start) {
+        current = t;
+        trackStart = start;
+        if (level instanceof ServerLevel sl) sound.play(sl, List.of(worldPosition), t, start);
+        updateLit();
+    }
+
+    private void updateLit() {
+        if (level == null) return;
+        boolean on = isPlaying();
+        String t = title();
+        if (!t.equals(shownTitle)) {
+            shownTitle = t;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+        BlockState st = getBlockState();
+        if (st.hasProperty(MusicRadioBlock.LIT) && st.getValue(MusicRadioBlock.LIT) != on) {
+            level.setBlock(worldPosition, st.setValue(MusicRadioBlock.LIT, on), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    // ---------------- Tick ----------------
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, MusicRadioBlockEntity be) {
+        be.disc.tick(level, state);
+        if (be.tick++ % 20 != 0) return;
+        if (be.mode == RECEIVE) be.receive();
+        else if (be.current != null && level.getGameTime() - be.trackStart > be.current.durationMs() / 50 + 20) be.skip(1);
+        else if (be.wantPlay && !be.isPlaying() && be.tick > 21) be.startSource(be.index);   // nach dem Laden / Liedende der Platte
+        be.sound.update();
+        be.updateLit();
+    }
+
+    /** Empfang: dasselbe spielen wie die nächste Sendung eines Computers auf der Frequenz. */
+    private void receive() {
+        MusicBroadcast.Station s = wantPlay && level instanceof ServerLevel sl ? MusicBroadcast.at(sl, worldPosition, frequency) : null;
+        if (s == null) {
+            if (isPlaying()) silence();
+        } else if (current == null || !current.key().equals(s.track().key()) || trackStart != s.start()) {
+            startTrack(s.track(), s.start());
+        }
+    }
+
+    // ---------------- Lebenszyklus ----------------
+
+    @Override
+    public de.marcel1853.crazypc.computer.Peripheral getPeripheral(net.minecraft.core.Direction side) {
+        return peripheral;
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && !level.isClientSide()) {
+            current = null;
+            sound.stop();
+        }
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level != null) {
+            disc.stop(level, state);
+            Containers.dropContents(level, pos, slot);
+        }
+        super.preRemoveSideEffects(pos, state);
+    }
+
+    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl. */
+    public net.minecraft.world.inventory.ContainerData menuData() {
+        return new net.minecraft.world.inventory.ContainerData() {
+            @Override
+            public int get(int i) {
+                return switch (i) {
+                    case 0 -> frequency;
+                    case 1 -> mode;
+                    case 2 -> isPlaying() ? 1 : 0;
+                    case 3 -> sourceKind();
+                    case 4 -> index;
+                    case 5 -> sourceKind() == 1 ? 1 : playlist().size();
+                    default -> wantPlay ? 1 : 0;
+                };
+            }
+
+            @Override
+            public void set(int i, int v) {
+            }
+
+            @Override
+            public int getCount() {
+                return 7;
+            }
+        };
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput out) {
+        super.saveAdditional(out);
+        out.putInt("Frequency", frequency);
+        out.putInt("Mode", mode);
+        out.putInt("Index", index);
+        out.putBoolean("Play", wantPlay);
+        peripheral.netName.save(out);
+        if (!slot.getItem(0).isEmpty()) out.store("Item", ItemStack.CODEC, slot.getItem(0));
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput in) {
+        super.loadAdditional(in);
+        frequency = in.getIntOr("Frequency", MIN_FREQ);
+        mode = in.getIntOr("Mode", SOURCE);
+        index = in.getIntOr("Index", 0);
+        wantPlay = in.getBooleanOr("Play", true);
+        peripheral.netName.load(in);
+        slot.setItem(0, in.read("Item", ItemStack.CODEC).orElse(ItemStack.EMPTY));
+        shownTitle = in.getStringOr("Title", "");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putString("Title", shownTitle);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+}

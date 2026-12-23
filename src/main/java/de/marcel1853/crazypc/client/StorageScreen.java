@@ -1,0 +1,87 @@
+package de.marcel1853.crazypc.client;
+
+import de.marcel1853.crazypc.menu.StorageMenu;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+
+import java.util.Locale;
+
+/** Fenster für Powercell und Wassertank im CrazyOS-Stil: großer Füllbalken, Inhalt, Fluss und Größe des Multiblocks. */
+public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
+    private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, POWER = 0xFF3DDC97;
+    private static final int BAR_X = 8, BAR_Y = 22, BAR_W = 160, BAR_H = 20;
+
+    public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 176, 104);
+    }
+
+    private double fill() {
+        return Math.min(1, menu.amount() / (double) menu.capacity());
+    }
+
+    private int color() {
+        return !menu.tank() ? POWER : menu.coolant() ? COOLANT : WATER;
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractBackground(g, mouseX, mouseY, a);
+        int x = leftPos, y = topPos;
+        Theme.window(g, x, y, imageWidth, imageHeight);
+        Theme.card(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H, 3, Theme.SLOT, Theme.BORDER);
+        int w = (int) Math.round((BAR_W - 4) * fill());
+        if (w > 0) {
+            Theme.round(g, x + BAR_X + 2, y + BAR_Y + 2, w, BAR_H - 4, 2, color());
+            g.fill(x + BAR_X + 2, y + BAR_Y + 2, x + BAR_X + 2 + w, y + BAR_Y + 4, Theme.alpha(0xFFFFFFFF, 0x30));   // Glanz
+        }
+        for (int i = 1; i < 4; i++) {   // Viertel-Marken
+            int mx = x + BAR_X + 2 + (BAR_W - 4) * i / 4;
+            g.fill(mx, y + BAR_Y + BAR_H - 5, mx + 1, y + BAR_Y + BAR_H - 2, Theme.alpha(0xFFFFFFFF, 0x50));
+        }
+        g.fill(x + 8, y + 48, x + imageWidth - 8, y + 49, Theme.BORDER);
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
+        g.text(font, title, 8, 7, Theme.TEXT, false);
+        long amount = menu.amount(), cap = menu.capacity(), flow = menu.flow();
+        String state;
+        int stateColor;
+        if (amount <= 0) { state = "leer"; stateColor = Theme.MUTED; }
+        else if (amount >= cap) { state = "voll"; stateColor = Theme.ACCENT; }
+        else if (menu.tank()) { state = menu.coolant() ? "Kühlflüssigkeit" : "Wasser"; stateColor = color(); }
+        else if (flow > 0) { state = "lädt"; stateColor = Theme.OK; }
+        else if (flow < 0) { state = "entlädt"; stateColor = Theme.WARN; }
+        else { state = "bereit"; stateColor = Theme.MUTED; }
+        int sw = font.width(state);
+        Theme.dot(g, imageWidth - 14 - sw, 10, stateColor);
+        g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
+
+        String pct = Math.round(fill() * 100) + " %";
+        g.centeredText(font, pct, BAR_X + BAR_W / 2, BAR_Y + 6, Theme.TEXT);
+
+        String unit = menu.tank() ? " Eimer" : " FE";
+        String now = menu.tank() ? buckets(amount) + " / " + num(cap / 1000) : num(amount) + " / " + num(cap);
+        g.text(font, now + unit, 8, 54, Theme.TEXT, false);
+
+        String flowText = flow == 0 ? "±0" : (flow > 0 ? "+" : "−") + num(Math.abs(flow));
+        String flowLabel = (flow < 0 ? "Entnahme " : "Zufluss ") + flowText + (menu.tank() ? " mB/t" : " FE/t");
+        g.text(font, flowLabel, 8, 66, flow > 0 ? Theme.OK : flow < 0 ? Theme.WARN : Theme.MUTED, false);
+
+        String size = menu.blocks() == 1 ? "1 Block" : menu.blocks() + " Blöcke · " + menu.size();
+        g.text(font, size, 8, 78, Theme.MUTED, false);
+        String hint = !menu.tank() ? "Je Block bis 10.000 FE/t"
+                : amount <= 0 ? "Füllen: Eimer anklicken" : menu.coolant() ? "Pumpe kühlt 50 % stärker" : "Leerer Eimer: Wasser raus";
+        g.text(font, hint, 8, 90, Theme.MUTED, false);
+    }
+
+    private static String num(long v) {
+        return String.format(Locale.ROOT, "%,d", v).replace(',', '.');
+    }
+
+    private static String buckets(long millis) {
+        return String.format(Locale.GERMANY, "%,.1f", millis / 1000.0);
+    }
+}

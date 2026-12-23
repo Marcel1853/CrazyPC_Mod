@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "crazypc:radio_antenna",
+    "R": "minecraft:redstone_block",
+    "C": "minecraft:white_concrete"
+  },
+  "pattern": [
+    "IAI",
+    "CRC",
+    "CCC"
+  ],
+  "result": {
+    "id": "crazypc:radio_mast"
+  }
+}

@@ -83,6 +83,8 @@ public final class ComputerUnit implements ComputerHost {
     double envCooling, envHeat, ambient = ComputerHeat.AMBIENT, waterCooling;
     int tickCount;
     private boolean firstTick = true;
+    /** Ticks bis zum Wiedereinschalten nach dem Laden: erst müssen Monitorverbund und Leitungen stehen. */
+    private int resumeIn;
     boolean statsDirty = true;
     private PartKind @Nullable [] lastCoreParts;
 
@@ -312,7 +314,9 @@ public final class ComputerUnit implements ComputerHost {
         if (firstTick) {
             firstTick = false;
             lastCoreParts = coreParts();
-            if (wasOn) c.turnOn();
+            if (wasOn) resumeIn = 10;
+        } else if (resumeIn > 0 && --resumeIn == 0 && !c.isOn()) {
+            c.turnOn();
         }
         tickCount++;
 
@@ -320,7 +324,7 @@ public final class ComputerUnit implements ComputerHost {
         ComputerPower.tickEnergy(this, c);
         ComputerPower.tickHeat(this, level, c);
 
-        boolean on = c.isOn();
+        boolean on = isOn();
         if (wasOn != on) {
             wasOn = on;
             owner.markDirty();
@@ -358,7 +362,7 @@ public final class ComputerUnit implements ComputerHost {
     }
 
     public boolean isOn() {
-        return computer != null ? computer.isOn() : wasOn;
+        return computer != null ? computer.isOn() || resumeIn > 0 : wasOn;
     }
 
     public void save(ValueOutput out) {

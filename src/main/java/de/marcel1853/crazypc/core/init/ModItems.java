@@ -75,6 +75,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> NETWORK_ROUTER = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_ROUTER, p -> p.stacksTo(16));
     public static final DeferredItem<BlockItem> NETWORK_BRIDGE = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_BRIDGE, p -> p.stacksTo(16));
     public static final DeferredItem<BlockItem> NETWORK_STORAGE = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_STORAGE, p -> p.stacksTo(16));
+    public static final DeferredItem<BlockItem> ADAPTER = ITEMS.registerSimpleBlockItem(ModBlocks.ADAPTER);
     public static final DeferredItem<BlockItem> PUMP = ITEMS.registerSimpleBlockItem(ModBlocks.PUMP);
     public static final DeferredItem<BlockItem> RADIATOR = ITEMS.registerSimpleBlockItem(ModBlocks.RADIATOR);
     public static final DeferredItem<BlockItem> TANK = ITEMS.registerSimpleBlockItem(ModBlocks.TANK);

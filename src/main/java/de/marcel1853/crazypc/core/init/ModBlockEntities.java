@@ -49,6 +49,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.netdev.NetDeviceBlockEntity>> NET_DEVICE =
             BLOCK_ENTITIES.register("net_device", () -> new BlockEntityType<>(de.marcel1853.crazypc.netdev.NetDeviceBlockEntity::new, ModBlocks.NETWORK_SWITCH.get(),
                     ModBlocks.NETWORK_ROUTER.get(), ModBlocks.NETWORK_BRIDGE.get(), ModBlocks.NETWORK_STORAGE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.world.AdapterBlockEntity>> ADAPTER =
+            BLOCK_ENTITIES.register("adapter", () -> new BlockEntityType<>(de.marcel1853.crazypc.world.AdapterBlockEntity::new, ModBlocks.ADAPTER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpBlockEntity>> PUMP =
             BLOCK_ENTITIES.register("pump", () -> new BlockEntityType<>(PumpBlockEntity::new, ModBlocks.PUMP.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.TankBlockEntity>> TANK =

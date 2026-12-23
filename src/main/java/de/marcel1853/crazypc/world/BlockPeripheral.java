@@ -1,0 +1,174 @@
+package de.marcel1853.crazypc.world;
+
+import de.marcel1853.crazypc.api.ApiPeripheral;
+import de.marcel1853.crazypc.api.CrazyPcApi;
+import de.marcel1853.crazypc.block.StorageBlockEntity;
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.Peripheral;
+import de.marcel1853.crazypc.conduit.ConduitBlockEntity;
+import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.lua.LuaTable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.BlockCapability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import org.jspecify.annotations.Nullable;
+
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * Beliebiger Block als Peripherie: Kisten, Öfen, Tanks, Stromspeicher, Schilder … auch aus anderen Mods, solange sie
+ * die üblichen NeoForge-Schnittstellen haben. Alle Zugriffe auf die Welt laufen auf dem Server-Thread.
+ */
+public final class BlockPeripheral implements Peripheral {
+    /** Zusätzliche Typen für peripheral.find / hasType. */
+    public static final String INVENTORY = "inventory", FLUID = "fluid_storage", ENERGY = "energy_storage", SIGN = "sign", BLOCK = "block";
+
+    /** Je Block nur ein Objekt, damit Computer erkennen, dass noch dasselbe Gerät dasteht (nur Server-Thread). */
+    private record Spot(BlockPos pos, Direction side) {
+    }
+
+    private static final Map<Level, Map<Spot, WeakReference<BlockPeripheral>>> KNOWN = new WeakHashMap<>();
+
+    private final WeakReference<Level> level;
+    private final BlockPos pos;
+    private final Direction side;
+    private final Block block;
+    private final List<String> types;
+    /** Eigene Befehle einer anderen Mod, sonst null. */
+    private final @Nullable ApiPeripheral api;
+
+    private BlockPeripheral(Level level, BlockPos pos, Direction side, Block block, List<String> types, @Nullable ApiPeripheral api) {
+        this.level = new WeakReference<>(level);
+        this.pos = pos;
+        this.side = side;
+        this.block = block;
+        this.types = types;
+        this.api = api;
+    }
+
+    /**
+     * Der Block an {@code pos} als Peripherie, von {@code side} aus gesehen. Ohne {@code any} nur, wenn es etwas zu holen
+     * gibt (Inventar, Tank, Strom, Schild, Komparator-Signal) – sonst wäre auch die Erde unter dem Computer ein Gerät.
+     */
+    public static @Nullable BlockPeripheral at(Level level, BlockPos pos, Direction side, boolean any) {
+        if (!level.isLoaded(pos)) return null;
+        BlockState state = level.getBlockState(pos);
+        if (state.isAir() || level.getBlockEntity(pos) instanceof ConduitBlockEntity) return null;
+        List<String> types = new ArrayList<>();
+        if (find(level, pos, side, Capabilities.Item.BLOCK) != null) types.add(INVENTORY);
+        StorageBlockEntity own = level.getBlockEntity(pos) instanceof StorageBlockEntity s ? s : null;
+        if (own != null && own.snapshot().tank() || find(level, pos, side, Capabilities.Fluid.BLOCK) != null) types.add(FLUID);
+        if (own != null && !own.snapshot().tank() || find(level, pos, side, Capabilities.Energy.BLOCK) != null) types.add(ENERGY);
+        if (level.getBlockEntity(pos) instanceof SignBlockEntity) types.add(SIGN);
+        ApiPeripheral api = find(level, pos, side, CrazyPcApi.PERIPHERAL);
+        if (types.isEmpty() && api == null && !any && !state.hasAnalogOutputSignal()) return null;
+        types.add(BLOCK);
+        if (api != null) types.addAll(api.extraTypes());
+        Spot spot = new Spot(pos.immutable(), side);
+        Map<Spot, WeakReference<BlockPeripheral>> map = KNOWN.computeIfAbsent(level, l -> new HashMap<>());
+        if (map.size() > 256) map.values().removeIf(r -> r.get() == null);
+        WeakReference<BlockPeripheral> ref = map.get(spot);
+        BlockPeripheral old = ref == null ? null : ref.get();
+        if (old != null && old.block == state.getBlock() && old.types.equals(types) && old.api == api) return old;
+        BlockPeripheral now = new BlockPeripheral(level, spot.pos, side, state.getBlock(), types, api);
+        map.put(spot, new WeakReference<>(now));
+        return now;
+    }
+
+    /** Erst der ganze Block (Ofen: alle drei Plätze), sonst die Seite, an der wir sitzen. */
+    private static <T> @Nullable T find(Level level, BlockPos pos, Direction side, BlockCapability<T, @Nullable Direction> cap) {
+        T all = level.getCapability(cap, pos, null);
+        return all != null ? all : level.getCapability(cap, pos, side);
+    }
+
+    Level level() {
+        Level l = level.get();
+        if (l == null || !l.isLoaded(pos) || l.getBlockState(pos).getBlock() != block) throw new LuaError("Der Block ist nicht mehr da");
+        return l;
+    }
+
+    BlockPos pos() {
+        return pos;
+    }
+
+    boolean has(String type) {
+        return types.contains(type);
+    }
+
+    ResourceHandler<ItemResource> items() {
+        return need(find(level(), pos, side, Capabilities.Item.BLOCK), "kein Inventar");
+    }
+
+    ResourceHandler<FluidResource> fluids() {
+        return need(find(level(), pos, side, Capabilities.Fluid.BLOCK), "keinen Tank, aus dem Computer pumpen können");
+    }
+
+    EnergyHandler energy() {
+        return need(find(level(), pos, side, Capabilities.Energy.BLOCK), "keinen Strom");
+    }
+
+    /** Powercell und Wassertank dieser Mod: Werte des ganzen Multiblocks. */
+    StorageBlockEntity.@Nullable Snapshot storage() {
+        return level().getBlockEntity(pos) instanceof StorageBlockEntity s ? s.snapshot() : null;
+    }
+
+    private <T> T need(@Nullable T v, String what) {
+        if (v == null) throw new LuaError(getPeripheralType() + " hat " + what);
+        return v;
+    }
+
+    /** Kurzname für den Netzwerknamen: "chest", bei anderen Mods mit Mod-Name ("ae2_drive"). */
+    public String shortName() {
+        if (api != null) return api.type().replaceAll("[^A-Za-z0-9_]", "_");
+        Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+        String path = id.getPath().replace('/', '_');
+        return id.getNamespace().equals("minecraft") ? path : id.getNamespace() + "_" + path;
+    }
+
+    @Override
+    public String getPeripheralType() {
+        return api != null ? api.type() : blockId();
+    }
+
+    String blockId() {
+        return BuiltInRegistries.BLOCK.getKey(block).toString();
+    }
+
+    @Override
+    public List<String> extraTypes() {
+        return types;
+    }
+
+    @Override
+    public LuaTable createMethods(Computer computer, String name) {
+        LuaTable m = BlockMethods.create(this, computer);
+        if (api != null) api.methods(new ApiBridge.Methods(m, computer, new ApiBridge.Access(computer, name)));
+        return m;
+    }
+
+    @Override
+    public void attach(Computer computer, String name) {
+        if (api != null) api.attach(new ApiBridge.Access(computer, name));
+    }
+
+    @Override
+    public void detach(Computer computer, String name) {
+        if (api != null) api.detach(new ApiBridge.Access(computer, name));
+    }
+}

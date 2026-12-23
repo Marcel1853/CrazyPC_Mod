@@ -27,6 +27,7 @@ public final class NodeLibrary {
         actions();
         UiNodes.add(this);
         data();
+        BlockNodes.add(this);
         lua();
     }
 

@@ -128,6 +128,11 @@ public final class WiredNetworks {
         List<NetDevice> netDevices();
     }
 
+    /** Blöcke, die gleich mehrere Geräte ins Netz bringen (Adapter: sich selbst und den Block davor). */
+    public interface MultiPeripheral {
+        Map<String, Peripheral> netPeripherals();
+    }
+
     /** Alle Kabelnetze, die an den Blöcken {@code at} hängen. */
     public static List<Port> ports(Level level, Iterable<BlockPos> at) {
         Set<Port> out = new LinkedHashSet<>();
@@ -214,6 +219,8 @@ public final class WiredNetworks {
                 for (NetDevice d : h.netDevices()) {
                     if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) peripherals.putIfAbsent(d.networkName(), d);
                 }
+            } else if ((perms & DEVICES) != 0 && be instanceof MultiPeripheral mp) {
+                mp.netPeripherals().forEach(peripherals::putIfAbsent);
             } else if ((perms & DEVICES) != 0 && be instanceof PeripheralProvider pp) {
                 Peripheral per = pp.getPeripheral(Direction.UP);
                 String name = per == null ? null : per.networkName();

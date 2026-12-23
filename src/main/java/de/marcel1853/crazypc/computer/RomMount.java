@@ -7,13 +7,13 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.TreeMap;
+import java.util.concurrent.ConcurrentSkipListMap;
 
 /** Betriebssystem-Dateien aus der Mod-Jar (Liste in index.txt). */
 public final class RomMount implements FileSystem.Mount {
     private static final String BASE = "/data/crazypc/lua/rom/";
     private static volatile RomMount instance;
-    private final TreeMap<String, String> files = new TreeMap<>();
+    private final ConcurrentSkipListMap<String, String> files = new ConcurrentSkipListMap<>();
 
     private RomMount() {
         try (InputStream in = RomMount.class.getResourceAsStream(BASE + "index.txt")) {
@@ -27,6 +27,11 @@ public final class RomMount implements FileSystem.Mount {
             }
         } catch (IOException ignored) {
         }
+    }
+
+    /** Zusätzliche Datei einer anderen Mod; false, wenn es sie schon gibt. */
+    public boolean add(String path, String text) {
+        return files.putIfAbsent(path, text) == null;
     }
 
     public static RomMount get() {

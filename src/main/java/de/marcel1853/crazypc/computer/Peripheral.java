@@ -6,6 +6,11 @@ import de.marcel1853.crazypc.lua.LuaTable;
 public interface Peripheral {
     String getPeripheralType();
 
+    /** Weitere Typen, unter denen peripheral.find das Gerät findet (z. B. "inventory"). */
+    default java.util.List<String> extraTypes() {
+        return java.util.List.of();
+    }
+
     /** Erzeugt die Lua-Methoden; Aufrufe laufen auf dem Lua-Thread. */
     LuaTable createMethods(Computer computer, String side);
 

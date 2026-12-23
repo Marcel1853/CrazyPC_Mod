@@ -140,6 +140,8 @@ public abstract class ComputerIO {
                 Peripheral now = null;
                 if (level.getBlockEntity(host.getBlockPos().relative(d)) instanceof PeripheralProvider pp) {
                     now = pp.getPeripheral(d.getOpposite());
+                } else {   // Kiste, Tank, Stromspeicher … auch aus anderen Mods
+                    now = de.marcel1853.crazypc.world.BlockPeripheral.at(level, host.getBlockPos().relative(d), d.getOpposite(), false);
                 }
                 setPeripheral(SIDES[i], now, fireEvents);
             }

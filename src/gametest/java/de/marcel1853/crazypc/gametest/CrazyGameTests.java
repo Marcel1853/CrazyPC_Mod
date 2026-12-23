@@ -45,6 +45,10 @@ public final class CrazyGameTests {
             add(r, "gpu_auslastung", GpuTests::auslastung);
             add(r, "gpu_demo", GpuTests::demo);
             add(r, "lautsprecher", CrazyGameTests::lautsprecher);
+            add(r, "welt_auslesen", WorldTests::auslesen);
+            add(r, "welt_adapter", WorldTests::adapter);
+            add(r, "mod_api", WorldTests::modApi);
+            add(r, "start_mit_monitor", WorldTests::startMitMonitor);
             add(r, "redstone", CrazyGameTests::redstone);
             add(r, "strom_fehlt", EnergyHeatTests::stromFehlt);
             add(r, "strom_kreativ", EnergyHeatTests::stromKreativ);

@@ -391,6 +391,25 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [x] Fenster auch als Blueprint-Baustein (`ui_window`, Feld „Im Fenster“ bei allen Bausteinen; Lua: `open()`, `set()`, `hidden`)
 - [ ] Mit mehreren Spielern gleichzeitig ausprobieren
 
+## Blöcke auslesen und Mod-API (Marcel, 23.12.)
+- [x] Kisten, Öfen, Tanks, Stromspeicher, Schilder und Komparator-Werte direkt am Computer lesen, Gegenstände und Flüssigkeit
+      bewegen – über die NeoForge-Capabilities, also auch bei anderen Mods (`world/BlockPeripheral`, `BlockMethods`)
+- [x] Adapter am Netzwerkkabel: liest jeden Block vor dem Messkopf, Redstone ein und aus an allen Seiten
+- [x] Blueprint-Bausteine dazu (`BlockNodes`)
+- [x] Mod-API im Paket `api` (`CrazyPcApi`): eigene Befehle für Blöcke, Lua-Bibliotheken, Programme
+- [ ] Rezept für den Adapter (mit Marcel)
+- [ ] Wiki dazu kommt später auf GitHub, nicht jetzt (Marcel)
+- [ ] Mit einer echten fremden Mod im Spiel ausprobieren
+- [x] Erster Zwischenstand auf GitHub: privates Repository `CrazyPC_Mod`, Branch `entwicklung`
+
+## Testpaket und Testbench (Marcel, 23.12.)
+- [x] Prism-Instanz „CrazyPC Testpaket 0.1.0“ und Pack-Datei (`.mrpack`) für einen zweiten Spieler
+- [x] Testserver auf demselben Stand, Online-Modus und Whitelist an, JEI und Jade auch auf dem Server
+- [x] Testbench am Welt-Spawn (`tools/testbench/world` in den Weltordner kopieren, dann `/function testbench:bau`):
+      Touch, Fässer und Redstone, zwei Computer im Netz, Klavier, Wand mit allen Teilen
+- [x] Fehler behoben: Nach dem Laden der Welt startete ein Computer, bevor sein Monitorverbund stand („Monitor nicht bereit“)
+- [ ] Zu zweit testen
+
 ## Ingame-Wiki
 - [~] Handbuch-Item „CrazyPC-Handbuch“ (Buch + Redstone, Rechtsklick öffnet das Wiki) und CrazyOS-App „Wiki“
 - [~] 32 Seiten in 6 Kategorien (neu: „Netzwerk und Server“ mit Leitungen, Netzwerk, Server-Rack, Wasserkühlung; dazu `network`) (`assets/crazypc/wiki/`, Index in `index.txt`, Markdown-Auswahl mit Links und Item-Bildern)

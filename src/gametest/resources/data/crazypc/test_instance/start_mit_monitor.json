@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:start_mit_monitor",
+  "environment": "minecraft:default",
+  "structure": "crazypc:test_area",
+  "max_ticks": 700
+}

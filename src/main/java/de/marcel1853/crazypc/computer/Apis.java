@@ -36,6 +36,7 @@ public final class Apis {
         G.put("music", MusicApi.create(c));
         G.put("broadcast", de.marcel1853.crazypc.enet.BroadcastApi.create(c));
         G.put("enet", de.marcel1853.crazypc.enet.EnetApi.create(c));
+        de.marcel1853.crazypc.world.ApiBridge.addLibraries(G, c);
     }
 
     // ==================================================================
@@ -210,6 +211,11 @@ public final class Apis {
         reg(api, "getType", (s, a) -> {
             Peripheral p = c.getPeripheral(checkString(a, 0, "getType"));
             return ret(p == null ? null : p.getPeripheralType());
+        });
+        reg(api, "hasType", (s, a) -> {
+            Peripheral p = c.getPeripheral(checkString(a, 0, "hasType"));
+            String type = checkString(a, 1, "hasType");
+            return ret(p == null ? null : (Object) (p.getPeripheralType().equals(type) || p.extraTypes().contains(type)));
         });
         reg(api, "wrap", (s, a) -> {
             String side = checkString(a, 0, "wrap");

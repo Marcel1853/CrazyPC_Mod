@@ -33,6 +33,7 @@
     "crazypc:network_switch",
     "crazypc:network_router",
     "crazypc:network_bridge",
-    "crazypc:network_storage"
+    "crazypc:network_storage",
+    "crazypc:adapter"
   ]
 }

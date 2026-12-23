@@ -269,7 +269,7 @@ end
 function peripheral.find(kind, filter)
   local found = {}
   for _, side in ipairs(peripheral.getNames()) do
-    if peripheral.getType(side) == kind then
+    if peripheral.hasType(side, kind) then
       local p = peripheral.wrap(side)
       if not filter or filter(side, p) then found[#found + 1] = p end
     end

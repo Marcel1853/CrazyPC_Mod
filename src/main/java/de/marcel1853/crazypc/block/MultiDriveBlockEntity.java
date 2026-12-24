@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.block;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.computer.Attachments;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -35,8 +36,6 @@ import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Disketten-Array (5 Schächte) und USB-Hub (4 Buchsen): jeder Schacht wird als eigene Disk eingehängt. Lua-Methoden
@@ -47,7 +46,7 @@ public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProv
     public static final ModelProperty<Integer> LOOK = new ModelProperty<>();
 
     private final MediaSlot[] slots;
-    private final Map<Computer, String> attached = new ConcurrentHashMap<>();
+    private final Attachments attached = new Attachments();
     private final NetName netName = new NetName();
     private int look;
 
@@ -76,10 +75,8 @@ public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProv
         slots[slot].put(sl, stack);
         changed();
         level.playSound(null, worldPosition, ModSounds.DISK_INSERT.get(), SoundSource.BLOCKS, 0.8f, 1.0f);
-        for (Map.Entry<Computer, String> e : attached.entrySet()) {
-            slots[slot].mountOn(e.getKey(), sl);
-            e.getKey().queueEvent("disk", e.getValue(), (double) (slot + 1));
-        }
+        for (Computer c : attached.keySet()) slots[slot].mountOn(c, sl);
+        attached.eachName((c, name) -> c.queueEvent("disk", name, (double) (slot + 1)));
         return true;
     }
 
@@ -87,10 +84,8 @@ public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProv
     public void eject(int slot) {
         MediaSlot s = slots[slot];
         if (s.isEmpty() || level == null) return;
-        for (Map.Entry<Computer, String> e : attached.entrySet()) {
-            e.getKey().unmountDisk(s);
-            e.getKey().queueEvent("disk_eject", e.getValue(), (double) (slot + 1));
-        }
+        for (Computer c : attached.keySet()) c.unmountDisk(s);
+        attached.eachName((c, name) -> c.queueEvent("disk_eject", name, (double) (slot + 1)));
         Direction front = getBlockState().getValue(FacingEntityBlock.FACING);
         BlockPos out = worldPosition.relative(front);
         Containers.dropItemStack(level, out.getX() + 0.5, out.getY() + 0.3, out.getZ() + 0.5, s.take());
@@ -150,14 +145,12 @@ public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProv
 
     @Override
     public void attach(Computer c, String side) {
-        attached.put(c, side);
-        if (level instanceof ServerLevel sl) for (MediaSlot s : slots) s.mountOn(c, sl);
+        if (attached.add(c, side) && level instanceof ServerLevel sl) for (MediaSlot s : slots) s.mountOn(c, sl);
     }
 
     @Override
     public void detach(Computer c, String side) {
-        attached.remove(c);
-        for (MediaSlot s : slots) c.unmountDisk(s);
+        if (attached.remove(c, side)) for (MediaSlot s : slots) c.unmountDisk(s);
     }
 
     private MediaSlot slotArg(Object[] a, String fn) throws LuaError {

@@ -187,13 +187,34 @@ final class WorldTests {
         h.setBlock(one, ModBlocks.ADAPTER.get().defaultBlockState().setValue(AdapterBlock.FACING, Direction.EAST));
         h.setBlock(two, ModBlocks.ADAPTER.get().defaultBlockState().setValue(AdapterBlock.FACING, Direction.UP));
         h.setBlock(two.above(), Blocks.OAK_SIGN);
+        BlockPos three = cable.north();
+        h.setBlock(three, ModBlocks.ADAPTER.get().defaultBlockState().setValue(AdapterBlock.FACING, Direction.NORTH));
+        for (BlockPos p : new BlockPos[]{three.north(), PC.west()}) h.setBlock(p, Blocks.BARREL);
+        fill(h, three.north(), 0, Items.DIAMOND, 7);
+        fill(h, PC.west(), 0, Items.DIAMOND, 5);
         h.setBlock(one.south(), Blocks.REDSTONE_LAMP);
         TestRig.script(h, 9812, """
-                check("Netz", function() sleep(1) assert(select("#", peripheral.find("adapter")) == 2) end)
+                check("Netz", function() sleep(1) assert(select("#", peripheral.find("adapter")) == 3) end)
+                check("Items nicht durchs Kabel", function()
+                  local nah = peripheral.wrap(peripheral.hasType("left", "inventory") and "left" or "right")
+                  local fern
+                  for _, n in ipairs(peripheral.getNames()) do if n:find("^barrel_") then fern = n end end
+                  assert(peripheral.call(fern, "list")[1].count == 7, "lesen geht weiter")
+                  local ok, e = pcall(nah.pushItems, fern, 1) assert(not ok and e:find("Netzwerkkabel"), tostring(e))
+                  assert(not pcall(nah.pullItems, fern, 1) and not pcall(peripheral.call, fern, "pushItems", fern, 1))
+                  assert(nah.list()[1].count == 5 and peripheral.call(fern, "list")[1].count == 7)
+                end)
                 local kessel, schild = peripheral.find("fluid_storage"), peripheral.find("sign")
                 check("Kessel", function()
                   assert(kessel.tanks()[1].name == "minecraft:water" and kessel.tanks()[1].amount == 1000)
                   assert(kessel.getBlock().state.level == 3)
+                end)
+                check("Flüssigkeit nicht durchs Kabel", function()
+                  local name
+                  for _, n in ipairs(peripheral.getNames()) do if peripheral.hasType(n, "fluid_storage") then name = n end end
+                  local ok, e = pcall(kessel.pushFluid, name, 1000)
+                  assert(not ok and e:find("Netzwerkkabel"), tostring(e))
+                  assert(not pcall(kessel.pullFluid, name) and kessel.tanks()[1].amount == 1000)
                 end)
                 check("Schild", function()
                   assert(schild.setSignText("Hallo", "Grüße"))

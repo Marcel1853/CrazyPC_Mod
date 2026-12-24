@@ -21,7 +21,7 @@ EN = {
     "Motiv antippen, Bild unten herausnehmen": "Tap a picture, take it out of the printer", "Drucker 2 (Fax)": "Printer 2 (fax)", "Telefon 1": "Phone 1", "Telefon 2": "Phone 2", "Spieler-Lager": "Player locker",
     "Erst im Lager dein Inventar freigeben": "First share your inventory in the locker", "Papier und Farben": "Paper and dyes", "Messen und Schalten": "Measuring and switching", "Wetterstation": "Weather station",
     "Liest die Sensor-Station aus": "Reads the sensor station", "Stromanzeige": "Power display", "Liest den Stromzähler aus und schaltet ihn": "Reads and switches the power meter", "Verbraucher 1": "Consumer 1", "Verbraucher 2": "Consumer 2",
-    "Fässer und Redstone": "Barrels and redstone", "Items schieben, Lampe schalten, Hebel umlegen": "Move items, switch the lamp, flip the lever", "Eisenbahn": "Railroad", "Leitstelle": "Control center",
+    "Fässer und Redstone": "Barrels and redstone", "Items per Item-Pipe und Mini-PC schieben, Lampe schalten": "Move items with item conduit and mini PC, switch the lamp", "Eisenbahn": "Railroad", "Leitstelle": "Control center",
     "Weiche stellen, Abfahrt geben, Runden zählen": "Set the switch, give departure, count laps", "Hinten: zwei Gleise mit Weiche   ·   Vorne: Bahnhof mit Halteschiene und Signal": "Back: two tracks with a switch   ·   Front: station with stop rail and signal",
     "Schienen": "Rails", "Rundfahrt": "Round trip", "Computer und Bildschirme": "Computers and screens", "Geräte": "Devices", "Netzwerk und Funk": "Network and radio", "Sendemast": "Radio mast tower", "Strom": "Power",
     "Kohle": "Coal", "Große Powercell (2×3)": "Large power cell (2×3)", "Solarfeld (4×4) lädt eine Powercell": "Solar field (4×4) charging a power cell", "Wasser und Kühlung": "Water and cooling",
@@ -119,6 +119,9 @@ def vorfuehrung(x, z, programm, titel, hilfe, neben=None, nbt="", gpu=2):
     text(x + 1.5, Y + 3.25, z + .6, hilfe, .7)
 
 
+ITEM_SLOT = 3        # fester Platz der Item-Pipe im Leitungsblock (ConduitGeometry.fixedSlot)
+
+
 def kabel(x0, x1, z, art=1 << 14, y=Y):
     for x in range(x0, x1 + 1):
         put(x, y, z, "conduit", "", "{Types:%d}" % art)
@@ -206,11 +209,15 @@ put(x + 9, Y, z - 1, "creative_energy")
 kabel(x + 9, x + 17, z + 1, 1 << 17)
 geraet(x + 13, z, "ender_transmitter", st="", label="Verbraucher 1")
 geraet(x + 17, z, "holo_console", label="Verbraucher 2", hoch=2)
-vorfuehrung(x + 21, z, "faesser", "Fässer und Redstone", "Items schieben, Lampe schalten, Hebel umlegen")
-kabel(x + 21, x + 29, z - 1)
-for d, b in ((25, "minecraft:barrel[facing=up]"), (27, "minecraft:barrel[facing=up]"), (29, "minecraft:redstone_lamp")):
-    put(x + d, Y, z + 1, b)
-    put(x + d, Y, z, "adapter", S)
+vorfuehrung(x + 21, z, "faesser", "Fässer und Redstone", "Items per Item-Pipe und Mini-PC schieben, Lampe schalten")
+kabel(x + 21, x + 29, z - 1, 1 << 5)       # Limette: Rot läge auf dem Platz der Item-Pipe
+for d in (25, 27):
+    put(x + d, Y, z + 1, "minecraft:barrel[facing=up]")
+put(x + 29, Y, z + 1, "minecraft:redstone_lamp")
+put(x + 29, Y, z, "adapter", S)
+put(x + 27, Y, z, "conduit", "", "{Types:%d}" % (1 << 18))
+put(x + 26, Y, z, "conduit", "", "{Types:%d}" % (1 << 18))
+put(x + 25, Y, z, "conduit", "", '{Types:%d,PipeManual:1b,Connectors:[{At:%d,Items:[{Slot:9b,id:"crazypc:pipe_computer",count:1}]}]}' % (1 << 18 | 1 << 5, ITEM_SLOT * 6 + 3))
 o.append(f"item replace block {at(x + 25, Y, z + 1)} container.0 with minecraft:diamond 64")
 put(x + 30, Y, z, "minecraft:smooth_stone")
 put(x + 30, Y + 1, z, "minecraft:lever", "[face=floor,facing=south]")
@@ -242,7 +249,7 @@ for b in range(N - 1, Q):
     put(W + 15, Y - 2, b, "conduit", "", "{Types:16384}")
 put(W + 15, Y - 1, Q - 1, "conduit", "", "{Types:16384}")
 put(W + 15, Y, Q - 1, "conduit", "", "{Types:16384}")
-put(W + 14, Y, Q - 1, "rail_signal", "[facing=west]")
+put(W + 16, Y, Q - 1, "rail_signal", "[facing=west]")      # in Fahrtrichtung hinter der Halteschiene
 o.append(f'summon minecart {at(W + 6.5, Y + .1, Q + .5)} {{{TAG},Motion:[0.4d,0d,0d],CustomName:{{translate:"{tr("Rundfahrt")}"}}}}')
 text(W + 12, Y + 1.1, N + 2.5, "Hinten: zwei Gleise mit Weiche   ·   Vorne: Bahnhof mit Halteschiene und Signal", .8)
 fass(x + 2, z, "Schienen", ["crazypc:rail_switch 8", "crazypc:rail_sensor 8", "crazypc:rail_stop 8", "crazypc:rail_signal 8", "minecraft:rail 64", "minecraft:powered_rail 32", "minecraft:minecart 1", "minecraft:redstone_torch 16"])

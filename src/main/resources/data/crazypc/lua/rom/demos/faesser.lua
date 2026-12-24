@@ -1,4 +1,4 @@
--- Fässer und Redstone: schiebt Items zwischen zwei Fässern, schaltet eine Lampe und liest einen Hebel. Alles über Adapter.
+-- Fässer und Redstone: Der Mini-PC in der Item-Pipe schickt Items von Fass zu Fass, der Adapter schaltet eine Lampe und liest einen Hebel.
 local tr = os.translate
 local ui = require("ui")
 local mon = peripheral.wrap("top")
@@ -10,31 +10,21 @@ end
 local app = ui.new("top")
 local W, H = app.w, app.h
 
--- Zwei Fässer, Lampe und Hebel hängen über Adapter am Netzwerkkabel
+-- Beide Fässer hängen an der Item-Pipe, Lampe und Hebel an einem Adapter
 sleep(1)
-local faesser = {}
-for _, name in ipairs(peripheral.getNames()) do
-  if name:find("^barrel_") then faesser[#faesser + 1] = name end
+local pipe, lampe = peripheral.find("item_pipe"), peripheral.find("adapter")
+while not (pipe and lampe) do
+  sleep(1)
+  pipe, lampe = peripheral.find("item_pipe"), peripheral.find("adapter")
 end
-table.sort(faesser)
-local links, rechts = faesser[1], faesser[2]
-local lampe = peripheral.find("adapter", function(_, a) return (a.getBlockName() or ""):find("redstone_lamp") end)
-if not (links and rechts and lampe) then error(tr("Adapter nicht gefunden"), 0) end
-
-local function zaehle(name)
-  local n = 0
-  for _, e in pairs(peripheral.call(name, "list")) do n = n + e.count end
-  return n
-end
-local function schiebe(von, nach)
-  local slot = next(peripheral.call(von, "list"))
-  if slot then peripheral.call(von, "pushItems", nach, slot, 8) end
-end
+pipe.setAuto(false)                -- nur auf Befehl arbeiten
+local links, rechts = "barrel_1", "barrel_2"
+local function schiebe(von, nach) pipe.move(von, nach, "*", 8) end
 app:label{x = 2, y = 2, w = W - 2, text = tr("Fässer und Redstone"), align = "center"}
 local stand = app:label{x = 2, y = 4, w = W - 2, text = "", align = "center"}
 local hebel = app:label{x = 2, y = H - 1, w = W - 2, text = "", align = "center"}
 local function zeige()
-  stand:set{text = tr("links ") .. zaehle(links) .. tr("  |  rechts ") .. zaehle(rechts)}
+  stand:set{text = tr("links ") .. math.floor(pipe.count("*", links)) .. tr("  |  rechts ") .. math.floor(pipe.count("*", rechts))}
   hebel:set{text = tr("Hebel: ") .. (lampe.getInput() and tr("AN") or tr("aus"))}
 end
 local b = math.floor((W - 5) / 2)

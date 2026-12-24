@@ -27,7 +27,7 @@ public class RailSwitch extends StationBlockEntity {
     protected void use(ServerPlayer p) {
     }
 
-    boolean branch() {
+    public boolean branch() {
         return getBlockState().getValue(RailSwitchBlock.BRANCH);
     }
 

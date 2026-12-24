@@ -95,9 +95,9 @@ public final class BlockMethods {
             }
             return ret(t);
         });
-        // pushItems(ziel, vonPlatz, höchstens, nachPlatz) und pullItems(quelle, …) – geben die bewegte Anzahl zurück
-        main(m, c, "pushItems", a -> ret((double) move(b, place(c, a, "pushItems"), a, "pushItems")));
-        main(m, c, "pullItems", a -> ret((double) move(place(c, a, "pullItems"), b, a, "pullItems")));
+        // pushItems(ziel, vonPlatz, höchstens, nachPlatz) und pullItems(quelle, …) – geben die bewegte Anzahl zurück; nur zwischen Blöcken direkt am Computer
+        main(m, c, "pushItems", a -> ret((double) move(c, b, place(c, a, "pushItems"), a, "pushItems")));
+        main(m, c, "pullItems", a -> ret((double) move(c, place(c, a, "pullItems"), b, a, "pullItems")));
     }
 
     /** Inhalt je Platz: {name, count}. */
@@ -129,7 +129,14 @@ public final class BlockMethods {
         throw new LuaError(c.getPeripheral(name) == null ? tr("Kein Gerät „") + name + "“" : tr("„") + name + tr("“ ist kein Block mit Inventar oder Tank"));
     }
 
-    private static int move(ItemPlace from, ItemPlace to, Object[] a, String fn) {
+    /** Steht das Gerät direkt am Computer? Durchs Netzwerkkabel wandern weder Items noch Flüssigkeiten, dafür gibt es Item-Pipe und Wasserleitung. */
+    private static boolean beside(Computer c, ItemPlace p) {
+        net.minecraft.core.BlockPos pos = p instanceof BlockPeripheral b ? b.pos() : ((net.minecraft.world.level.block.entity.BlockEntity) p).getBlockPos();
+        return c.host.hasSides() && c.host.getBlockPos().distManhattan(pos) == 1;
+    }
+
+    private static int move(Computer c, ItemPlace from, ItemPlace to, Object[] a, String fn) {
+        if (!beside(c, from) || !beside(c, to)) throw new LuaError(tr("Items gehen nicht durchs Netzwerkkabel. Nimm eine Item-Pipe mit Mini-PC (Wiki: Automatisches Lager)"));
         ResourceHandler<ItemResource> src = from.items(), dst = to.items();
         int slot = slot(src, checkInt(a, 1, fn));
         int limit = optInt(a, 2, fn, Integer.MAX_VALUE);
@@ -175,9 +182,9 @@ public final class BlockMethods {
             }
             return ret(t);
         });
-        // pushFluid(ziel, höchstens mB, flüssigkeit) und pullFluid(quelle, …) – geben die bewegte Menge zurück
-        main(m, c, "pushFluid", a -> ret((double) pump(b, other(c, a, "pushFluid"), a, "pushFluid")));
-        main(m, c, "pullFluid", a -> ret((double) pump(other(c, a, "pullFluid"), b, a, "pullFluid")));
+        // pushFluid(ziel, höchstens mB, flüssigkeit) und pullFluid(quelle, …) – geben die bewegte Menge zurück; nur zwischen Blöcken direkt am Computer
+        main(m, c, "pushFluid", a -> ret((double) pump(c, b, other(c, a, "pushFluid"), a, "pushFluid")));
+        main(m, c, "pullFluid", a -> ret((double) pump(c, other(c, a, "pullFluid"), b, a, "pullFluid")));
     }
 
     private static LuaTable tank(String name, long amount, long capacity) {
@@ -188,7 +195,8 @@ public final class BlockMethods {
         return t;
     }
 
-    private static int pump(BlockPeripheral from, BlockPeripheral to, Object[] a, String fn) {
+    private static int pump(Computer c, BlockPeripheral from, BlockPeripheral to, Object[] a, String fn) {
+        if (!beside(c, from) || !beside(c, to)) throw new LuaError(tr("Flüssigkeiten gehen nicht durchs Netzwerkkabel. Nimm eine Wasserleitung"));
         int limit = optInt(a, 1, fn, Integer.MAX_VALUE);
         String want = optString(a, 2, fn, null);
         ResourceHandler<FluidResource> src = from.fluids(), dst = to.fluids();

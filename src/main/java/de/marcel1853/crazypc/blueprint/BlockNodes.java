@@ -22,12 +22,14 @@ final class BlockNodes {
                 .expr((c, n, o) -> "(function(k, item) local s = 0 if k then for _, e in pairs(k.list()) do if item == \"\" or e.name == item "
                         + "or e.name == \"minecraft:\" .. item then s = s + e.count end end end return s end)("
                         + device(c, n, "kiste", "inventory") + ", " + c.in(n, "item") + ")");
-        lib.def("ac_inv_move", "Gegenstände bewegen", Category.ACTION, "Bewegt Gegenstände von einer Kiste in eine andere (Gerätenamen, z. B. left oder chest_0)")
+        lib.def("ac_inv_move", "Gegenstände bewegen", Category.ACTION, "Bewegt Gegenstände durch die Item-Pipe mit Mini-PC (z. B. von chest_1 nach chest_2) oder zwischen Kisten direkt am Computer (left, right)")
                 .execIn().in("von", "Von", PinType.TEXT, "left").in("nach", "Nach", PinType.TEXT, "right")
                 .in("item", "Gegenstand", PinType.TEXT, "").in("anzahl", "Höchstens", PinType.NUMBER, "64")
                 .execOut("then", "").out("bewegt", "Bewegt", PinType.NUMBER)
                 .gen((c, n) -> {
-                    c.line(c.var(n, "bewegt") + " = (function(von, nach, item, max) local s, k = 0, peripheral.wrap(von) if not k or not k.list then return 0 end "
+                    c.line(c.var(n, "bewegt") + " = (function(von, nach, item, max) if not peripheral.isPresent(von) or not ({left=1,right=1,top=1,bottom=1,front=1,back=1})[von] then "
+                            + "local p = peripheral.find(\"item_pipe\") return p and p.move(von, nach, item == \"\" and \"*\" or item, max) or 0 end "
+                            + "local s, k = 0, peripheral.wrap(von) if not k or not k.list then return 0 end "
                             + "for i, e in pairs(k.list()) do if s >= max then break end if item == \"\" or e.name == item or e.name == \"minecraft:\" .. item then "
                             + "s = s + k.pushItems(nach, i, max - s) end end return s end)(" + c.in(n, "von") + ", " + c.in(n, "nach") + ", "
                             + c.in(n, "item") + ", " + c.in(n, "anzahl") + ")");

@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.block;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.computer.Apis;
+import de.marcel1853.crazypc.computer.Attachments;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.Gpu;
 import de.marcel1853.crazypc.computer.PixelBuffer;
@@ -42,9 +43,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Monitor (normal = Graustufen, erweitert = Farben + Touch). Benachbarte Monitore gleicher Art
@@ -66,7 +65,7 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
     public int xIndex, yIndex, width = 1, height = 1;
     public double textScale = 1.0;
     public @Nullable Terminal terminal; // nur im Ursprung
-    private final Map<Computer, String> attached = new ConcurrentHashMap<>();
+    private final Attachments attached = new Attachments();
     private int syncCooldown;
     private boolean needsReform = true;
 
@@ -192,7 +191,7 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
             terminal = null;
         }
         if (changed) {
-            for (Map.Entry<Computer, String> e : attached.entrySet()) e.getKey().queueEvent("monitor_resize", e.getValue());
+            attached.eachName((c, name) -> c.queueEvent("monitor_resize", name));
             if (!isOrigin()) attached.clear();
         }
         setChanged();
@@ -240,7 +239,7 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
 
     /** Alle angeschlossenen Computer mit der Seite, an der sie diesen Monitor sehen. */
     void eachComputer(java.util.function.BiConsumer<Computer, String> action) {
-        attached.forEach(action);
+        attached.eachName(action);
     }
 
     public Set<Computer> getAttachedComputers() {
@@ -276,13 +275,13 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
 
     @Override
     public void attach(Computer computer, String side) {
-        attached.put(computer, side);
+        attached.add(computer, side);
         updateColor();
     }
 
     @Override
     public void detach(Computer computer, String side) {
-        attached.remove(computer);
+        attached.remove(computer, side);
         updateColor();
     }
 

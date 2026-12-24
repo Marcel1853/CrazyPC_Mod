@@ -77,7 +77,11 @@ public final class PipeController implements Peripheral {
     private Map<String, Place> places() {
         ServerLevel level = level();
         Map<String, Place> out = new TreeMap<>();
-        for (WiredNetworks.Link l : WiredNetworks.net(level, be.getBlockPos(), ConduitTypes.ITEMS).links()) {
+        List<WiredNetworks.Link> links = new ArrayList<>(WiredNetworks.net(level, be.getBlockPos(), ConduitTypes.ITEMS).links());
+        // Neue Behälter vom Mini-PC aus durchzählen: der nächste bekommt die kleinste Nummer
+        if (links.stream().anyMatch(l -> !names.containsKey(l.pos().asLong())))
+            links.sort(java.util.Comparator.comparingDouble((WiredNetworks.Link l) -> l.pos().distSqr(be.getBlockPos())).thenComparing(WiredNetworks.Link::pos));
+        for (WiredNetworks.Link l : links) {
             ConnectorSettings set = l.active(level);
             ResourceHandler<ItemResource> h = set == null ? null : level.getCapability(Capabilities.Item.BLOCK, l.pos(), l.side());
             if (h == null || out.size() >= MAX_PLACES) continue;

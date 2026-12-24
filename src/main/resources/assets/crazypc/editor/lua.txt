@@ -372,12 +372,12 @@ ejectDisk()||auswerfen|eject
 size()||Anzahl der Plätze|number of slots
 list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
 getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
-pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items in ein anderes Inventar schieben|move items to another inventory
-pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items aus einem anderen Inventar holen|get items from another inventory
+pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items verschieben, nur zwischen Blöcken direkt am Computer (sonst Item-Pipe)|move items, only between blocks right next to the computer (otherwise item conduit)
+pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items holen, nur zwischen Blöcken direkt am Computer (sonst Item-Pipe)|get items, only between blocks right next to the computer (otherwise item conduit)
 [@crazypc:tank]
 tanks()||Inhalt: {name, amount, capacity}|content: {name, amount, capacity}
-pushFluid(ziel, menge)|pushFluid(target, amount)|Flüssigkeit in einen anderen Tank pumpen|pump fluid to another tank
-pullFluid(quelle, menge)|pullFluid(source, amount)|Flüssigkeit aus einem anderen Tank holen|get fluid from another tank
+pushFluid(ziel, menge)|pushFluid(target, amount)|Flüssigkeit umpumpen, nur zwischen Blöcken direkt am Computer (sonst Wasserleitung)|pump fluid, only between blocks right next to the computer (otherwise water conduit)
+pullFluid(quelle, menge)|pullFluid(source, amount)|Flüssigkeit holen, nur zwischen Blöcken direkt am Computer (sonst Wasserleitung)|get fluid, only between blocks right next to the computer (otherwise water conduit)
 getBlock()||Name und Zustand des Blocks|name and state of the block
 getComparator()||Signal eines Komparators|signal of a comparator
 [@crazypc:creative_energy]
@@ -453,8 +453,8 @@ isEnabled()||lässt er Strom durch?|does it let power through?
 size()||Anzahl der Plätze|number of slots
 list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
 getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
-pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items in ein anderes Inventar schieben|move items to another inventory
-pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items aus einem anderen Inventar holen|get items from another inventory
+pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items verschieben, nur zwischen Blöcken direkt am Computer (sonst Item-Pipe)|move items, only between blocks right next to the computer (otherwise item conduit)
+pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items holen, nur zwischen Blöcken direkt am Computer (sonst Item-Pipe)|get items, only between blocks right next to the computer (otherwise item conduit)
 getOwner()||Name des Besitzers|name of the owner
 isAvailable()||ist das Inventar freigegeben und der Besitzer da?|is the inventory shared and the owner nearby?
 listPlayer()||Inventar des Besitzers|inventory of the owner
@@ -485,8 +485,8 @@ getState()||"idle", "printing", "no_paper", "no_ink" (dazu die fehlende Farbe) o
 size()||Anzahl der Plätze|number of slots
 list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
 getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
-pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items in ein anderes Inventar schieben|move items to another inventory
-pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items aus einem anderen Inventar holen|get items from another inventory
+pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items verschieben, nur zwischen Blöcken direkt am Computer (sonst Item-Pipe)|move items, only between blocks right next to the computer (otherwise item conduit)
+pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items holen, nur zwischen Blöcken direkt am Computer (sonst Item-Pipe)|get items, only between blocks right next to the computer (otherwise item conduit)
 [@phone]
 getNumber()||eigene Nummer|own number
 getState()||"idle", "dialing", "ringing" oder "talking"|"idle", "dialing", "ringing" or "talking"

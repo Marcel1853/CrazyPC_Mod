@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.world;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.computer.Attachments;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -23,7 +24,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicIntegerArray;
 
 import static de.marcel1853.crazypc.lua.Args.*;
@@ -37,7 +37,7 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
     private boolean first = true;
     /** Beim Messen schweigt der eigene Ausgang, sonst käme er über feste Blöcke als Eingang zurück. */
     private boolean measuring;
-    private final Map<Computer, String> attached = new ConcurrentHashMap<>();
+    private final Attachments attached = new Attachments();
     private @Nullable Block front;
 
     public AdapterBlockEntity(BlockPos pos, BlockState state) {
@@ -90,7 +90,7 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
         if (changed) {
             updateLamp();
             // wie am Computer selbst, dazu der Name des Adapters
-            attached.forEach((c, name) -> c.queueEvent("redstone", name));
+            attached.eachName((c, name) -> c.queueEvent("redstone", name));
         }
         Block now = level.getBlockState(worldPosition.relative(facing())).getBlock();
         if (now != front) {
@@ -166,7 +166,7 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
 
     @Override
     public void attach(Computer c, String name) {
-        attached.put(c, name);
+        attached.add(c, name);
     }
 
     @Override

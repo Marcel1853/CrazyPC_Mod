@@ -400,22 +400,23 @@ setblock ~-17 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
 setblock ~-16 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
 setblock ~-16 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
 summon text_display ~-16.5 ~3.75 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.barrels_and_redstone",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
-summon text_display ~-16.5 ~3.25 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.move_items_switch_the_lamp_flip_the_leve",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
-setblock ~-18 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-17 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-16 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-15 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-14 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-13 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-12 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-11 ~ ~-43 crazypc:conduit{Types:16384}
-setblock ~-10 ~ ~-43 crazypc:conduit{Types:16384}
+summon text_display ~-16.5 ~3.25 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.move_items_with_item_conduit_and_mini_pc",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-18 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-17 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-16 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-15 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-14 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-13 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-12 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-11 ~ ~-43 crazypc:conduit{Types:32}
+setblock ~-10 ~ ~-43 crazypc:conduit{Types:32}
 setblock ~-14 ~ ~-41 minecraft:barrel[facing=up]
-setblock ~-14 ~ ~-42 crazypc:adapter[facing=south]
 setblock ~-12 ~ ~-41 minecraft:barrel[facing=up]
-setblock ~-12 ~ ~-42 crazypc:adapter[facing=south]
 setblock ~-10 ~ ~-41 minecraft:redstone_lamp
 setblock ~-10 ~ ~-42 crazypc:adapter[facing=south]
+setblock ~-12 ~ ~-42 crazypc:conduit{Types:262144}
+setblock ~-13 ~ ~-42 crazypc:conduit{Types:262144}
+setblock ~-14 ~ ~-42 crazypc:conduit{Types:262176,PipeManual:1b,Connectors:[{At:21,Items:[{Slot:9b,id:"crazypc:pipe_computer",count:1}]}]}
 item replace block ~-14 ~ ~-41 container.0 with minecraft:diamond 64
 setblock ~-9 ~ ~-42 minecraft:smooth_stone
 setblock ~-9 ~1 ~-42 minecraft:lever[face=floor,facing=south]
@@ -570,7 +571,7 @@ setblock ~26 ~-2 ~-39 crazypc:conduit{Types:16384}
 setblock ~26 ~-2 ~-38 crazypc:conduit{Types:16384}
 setblock ~26 ~-1 ~-38 crazypc:conduit{Types:16384}
 setblock ~26 ~ ~-38 crazypc:conduit{Types:16384}
-setblock ~25 ~ ~-38 crazypc:rail_signal[facing=west]
+setblock ~27 ~ ~-38 crazypc:rail_signal[facing=west]
 summon minecart ~17.5 ~0.1 ~-36.5 {Tags:["crazypc_showcase"],Motion:[0.4d,0d,0d],CustomName:{translate:"showcase.crazypc.round_trip"}}
 summon text_display ~23 ~1.1 ~-38.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.back_two_tracks_with_a_switch_front_stat",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
 setblock ~7 ~ ~-42 minecraft:barrel[facing=up]

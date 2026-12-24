@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.station;
 
+import de.marcel1853.crazypc.computer.Attachments;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -17,15 +18,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /** Gemeinsames aller Stationen: Netzwerkname, Besitzer, angeschlossene Computer und das Lämpchen. */
 public abstract class StationBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
     private final NetName netName = new NetName();
     private final String type;
     /** Computer → Name, unter dem er dieses Gerät kennt. */
-    protected final Map<Computer, String> computers = new ConcurrentHashMap<>();
+    protected final Attachments computers = new Attachments();
     private PlayerRef owner = PlayerRef.NONE;
 
     protected StationBlockEntity(BlockEntityType<?> be, String type, BlockPos pos, BlockState state) {
@@ -96,7 +95,7 @@ public abstract class StationBlockEntity extends BlockEntity implements Peripher
 
     @Override
     public void attach(Computer c, String name) {
-        computers.put(c, name);
+        computers.add(c, name);
     }
 
     @Override

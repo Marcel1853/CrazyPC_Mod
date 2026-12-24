@@ -144,6 +144,11 @@ banner()
 -- Autostart
 for _, s in ipairs({"startup.lua", "startup", "disk/startup.lua", "disk/startup"}) do
   if fs.exists(s) and not fs.isDir(s) then
+    if term.isColor() then term.setTextColor(colors.lime) end
+    print(tr("Autostart läuft: ") .. s)
+    if term.isColor() then term.setTextColor(colors.gray) end
+    print(tr("Strg+T beendet das Programm."))
+    term.setTextColor(colors.white)
     shell.run(s)
     break
   end

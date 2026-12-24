@@ -10,6 +10,10 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 
 - [x] Oberfläche „Schreibtisch“: offene Fenster galten für alle Computer gemeinsam, jetzt merkt sie sich jeder PC einzeln
 - [x] Programme brachen mit „Zeitüberschreitung“ ab, wenn das Gebiet ruhte, während sie auf ein Gerät warteten; jetzt laufen sie weiter
+- [x] Bildschirm, der oben auf dem Computer steht und zugleich an einer Leitung hängt, reagierte nicht auf Antippen; auch Laufwerke und Adapter melden sich jetzt unter jedem Namen (`Attachments`)
+- [x] Shell zeigt, welches Autostart-Programm läuft; die Eisenbahn-Leitstelle schreibt mit
+- [x] Ausstellung: Signal steht hinter der Halteschiene; Fässer nutzen Item-Pipe und Mini-PC statt des Netzwerkkabels
+- [x] Items wandern nicht mehr durchs Netzwerkkabel: `pushItems`/`pullItems` nur noch zwischen Blöcken direkt am Computer, sonst Item-Pipe mit Mini-PC (auch der Baustein „Gegenstände bewegen“); ebenso Flüssigkeiten mit `pushFluid`/`pullFluid`
 
 ## Keycard, Nummernpad und Fassaden (24.12.2026)
 

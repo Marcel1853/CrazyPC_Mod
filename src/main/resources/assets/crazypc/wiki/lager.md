@@ -9,7 +9,7 @@ Ein Computer sortiert deine Kisten, findet jedes Item wieder und legt es dir sog
 3. Klick dort mit dem Schraubenschlüssel auf einen Anschluss der Itemleitung und steck den **Mini-PC** in den Upgrade-Platz. Steht dort *Mini-PC bereit*, ist er verbunden.
 4. Stell die Anschlüsse aller Kisten auf **Einfügen und Entnehmen**.
 
-Ein Mini-PC reicht für die ganze Itemleitung. Der Computer sieht sie als Gerät `item_pipe`.
+Ein Mini-PC reicht für die ganze Itemleitung. Der Computer sieht sie als Gerät `item_pipe`. Die Behälter heißen `chest_1`, `chest_2` …, gezählt vom Mini-PC aus: Der nächste ist Nummer 1.
 
 | Funktion | Wirkung |
 |---|---|
@@ -26,6 +26,8 @@ Ein Mini-PC reicht für die ganze Itemleitung. Der Computer sieht sie als Gerät
 - Als Item gehen auch Gruppen wie `"#c:ores"`.
 - Filter, Redstone und Einfügen/Entnehmen der Anschlüsse gelten weiter.
 - Pro halbe Sekunde verlassen bis zu **64 Items** einen Behälter. Ein Leitungs-Upgrade an seinem Anschluss macht daraus 256, 1024 oder 4096.
+
+Durchs Netzwerkkabel selbst wandern keine Items, es überträgt nur Daten und Befehle. `pushItems` und `pullItems` gehen deshalb nur zwischen Kisten, die direkt am Computer stehen. Für Flüssigkeiten (`pushFluid`, `pullFluid`) gilt dasselbe, dafür gibt es die Wasserleitung.
 
 ## Das Spieler-Lager
 Es hat 27 Plätze und tauscht Items mit deinem Inventar. Öffne es und schalte **Mein Inventar freigeben** ein. Das kann nur, wer es aufgestellt hat, und du musst in der Nähe sein.

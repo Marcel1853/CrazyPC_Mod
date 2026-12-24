@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.computer.Attachments;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.DirMount;
 import de.marcel1853.crazypc.computer.Ids;
@@ -30,15 +31,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /** Laufwerk: hängt die eingesteckte Diskette bzw. den USB-Stick als /disk ein. */
 public class DiskDriveBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
     private ItemStack disk = ItemStack.EMPTY;
     private volatile int diskId = -1;
     private volatile @Nullable String diskLabel;
-    private final Map<Computer, String> attached = new ConcurrentHashMap<>();
+    private final Attachments attached = new Attachments();
     /** Von Computer-Threads gesetzt, wenn auf das Medium zugegriffen wird. */
     private volatile boolean accessed;
     private volatile Media mediaInfo = Media.NONE;
@@ -61,19 +60,15 @@ public class DiskDriveBlockEntity extends BlockEntity implements PeripheralProvi
         setChanged();
         updateState(media(), false);
         level.playSound(null, worldPosition, ModSounds.DISK_INSERT.get(), SoundSource.BLOCKS, 0.8f, 1.0f);
-        for (Map.Entry<Computer, String> e : attached.entrySet()) {
-            mountOn(e.getKey());
-            e.getKey().queueEvent("disk", e.getValue());
-        }
+        attached.keySet().forEach(this::mountOn);
+        attached.eachName((c, name) -> c.queueEvent("disk", name));
     }
 
     /** Wirft die Diskette aus (Server-Thread). */
     public void eject() {
         if (!hasDisk() || level == null) return;
-        for (Map.Entry<Computer, String> e : attached.entrySet()) {
-            e.getKey().unmountDisk(this);
-            e.getKey().queueEvent("disk_eject", e.getValue());
-        }
+        for (Computer c : attached.keySet()) c.unmountDisk(this);
+        attached.eachName((c, name) -> c.queueEvent("disk_eject", name));
         Direction front = getBlockState().getValue(FacingEntityBlock.FACING);
         BlockPos out = worldPosition.relative(front);
         Containers.dropItemStack(level, out.getX() + 0.5, out.getY() + 0.3, out.getZ() + 0.5, disk);
@@ -149,14 +144,12 @@ public class DiskDriveBlockEntity extends BlockEntity implements PeripheralProvi
 
     @Override
     public void attach(Computer c, String side) {
-        attached.put(c, side);
-        if (hasDisk()) mountOn(c);
+        if (attached.add(c, side) && hasDisk()) mountOn(c);
     }
 
     @Override
     public void detach(Computer c, String side) {
-        attached.remove(c);
-        c.unmountDisk(this);
+        if (attached.remove(c, side)) c.unmountDisk(this);
     }
 
     @Override

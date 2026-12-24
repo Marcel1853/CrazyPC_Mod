@@ -49,6 +49,18 @@ public abstract class StationBlockEntity extends BlockEntity implements Peripher
         setChanged();
     }
 
+    /** Nummern der angeschlossenen Computer für die Fenster, laufende zuerst. */
+    protected String computerNames() {
+        return computers.keySet().stream().sorted(java.util.Comparator.comparing((Computer c) -> !c.isOn()).thenComparing(Computer::getId))
+                .map(c -> "#" + c.getId()).distinct().limit(6).collect(java.util.stream.Collectors.joining(", "));
+    }
+
+    /** Zeile „Computer“: wer ist angeschlossen? */
+    protected void computerRow(DevicePanel.Rows r) {
+        if (computers.isEmpty()) r.word("Verbundener Computer", "keiner");
+        else r.info("Verbundener Computer", computerNames());
+    }
+
     protected ServerLevel server() {
         return (ServerLevel) level;
     }

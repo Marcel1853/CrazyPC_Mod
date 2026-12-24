@@ -9,9 +9,10 @@ import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.music.MusicFiles;
+import de.marcel1853.crazypc.station.DeviceMenu;
+import de.marcel1853.crazypc.station.DevicePanel;
 import de.marcel1853.crazypc.station.StationBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -24,13 +25,14 @@ import java.util.concurrent.atomic.AtomicLong;
  * Rechen-Beschleuniger: Prüfsummen, Verschlüsseln, Packen und Ton umwandeln – Aufgaben, die in Lua viel zu lange dauern.
  * Gerechnet wird auf dem Thread des Computers, der Server wartet nie darauf.
  */
-public class Accelerator extends StationBlockEntity {
+public class Accelerator extends StationBlockEntity implements DevicePanel {
     /** Längster Text je Aufruf (Zeichen). */
     static final int MAX_TEXT = 2 << 20;
 
     private final AtomicInteger working = new AtomicInteger();
     private final AtomicLong jobs = new AtomicLong();
     private volatile boolean flash;
+    private volatile String last = "";
     private int lampLeft;
 
     public Accelerator(BlockPos pos, BlockState state) {
@@ -48,8 +50,49 @@ public class Accelerator extends StationBlockEntity {
 
     @Override
     protected void use(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.accelerator", jobs.get()));
+        DeviceMenu.open(p, this);
     }
+
+    private static final int TEXT = 1, KEY = 2, ENCRYPT = 3, DECRYPT = 4, OUT = 5;
+
+    @Override
+    public String wikiPage() {
+        return "beschleuniger";
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.text("Rechnet für deinen Computer, was in Lua zu lange dauert: Verschlüsseln, Prüfsummen, Packen und Musik verkleinern. Hier kannst du es ausprobieren.");
+        r.info("Aufgaben erledigt", String.valueOf(jobs.get()));
+        r.info("Zuletzt", last.isEmpty() ? "–" : last);
+        computerRow(r);
+        r.openInput(TEXT, "Text", menu.memory.getOrDefault(TEXT, "")).openInput(KEY, "Schlüssel", menu.memory.getOrDefault(KEY, ""));
+        r.button(ENCRYPT, "Verschlüsseln", true).button(DECRYPT, "Entschlüsseln", true);
+        r.result("Ergebnis", menu.memory.getOrDefault(OUT, ""));
+    }
+
+    /** Ausprobieren im Fenster: höchstens zweimal je Sekunde, damit niemand den Server damit bremst. */
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        if (id == TEXT || id == KEY) {
+            menu.memory.put(id, value);
+            return;
+        }
+        long now = server().getGameTime();
+        if (now < nextTry) return;
+        nextTry = now + 10;
+        String text = menu.memory.getOrDefault(TEXT, ""), key = menu.memory.getOrDefault(KEY, "");
+        try {
+            menu.memory.put(OUT, id == ENCRYPT ? Crunch.encrypt(text, key) : Crunch.decrypt(text, key));
+            jobs.incrementAndGet();
+            flash = true;
+            last = id == ENCRYPT ? "encrypt" : "decrypt";
+        } catch (Exception e) {
+            menu.memory.put(OUT, id == DECRYPT && !key.isEmpty() ? "Falscher Schlüssel oder veränderte Daten" : "Schlüssel fehlt");
+        }
+    }
+
+    private long nextTry;
 
     @Override
     public double busPower() {
@@ -67,6 +110,7 @@ public class Accelerator extends StationBlockEntity {
             for (Object o : a) if (o instanceof String t && t.length() > MAX_TEXT) throw new LuaError(name + tr(": Text zu lang"));
             working.incrementAndGet();
             flash = true;
+            last = name;
             try {
                 Object[] out = body.run(a);
                 for (Object o : out) if (o instanceof String t) s.checkStringLength(t.length());

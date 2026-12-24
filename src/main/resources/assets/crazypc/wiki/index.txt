@@ -49,6 +49,7 @@ drucker | Drucker und Fax | crazypc:printer
 telefon | Telefon | crazypc:phone
 tablet | Tablet | crazypc:tablet
 beschleuniger | Rechen-Beschleuniger | crazypc:accelerator
+eisenbahn | Eisenbahn | crazypc:rail_signal
 powah | Kraftwerke (Mod Powah) | crazypc:power_cell
 ## CrazyOS
 crazyos | Desktop und Apps | crazypc:computer

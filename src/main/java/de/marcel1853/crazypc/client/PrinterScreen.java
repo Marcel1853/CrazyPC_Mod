@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.client;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.print.Fax;
 import de.marcel1853.crazypc.print.Printer;
 import de.marcel1853.crazypc.print.PrinterMenu;
@@ -12,10 +13,11 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.DyeColor;
 
 /** Fenster des Druckers: Vorräte links, fertige Seiten oben, darunter Kopieren und Faxen. */
 public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
-    private static final int W = 176, FIELD_X = 98, ROW_Y = 79, ROW_H = 18;
+    private static final int W = 176, FIELD_X = 98, INK_X = 28, INK_Y = 48, ROW_Y = 79, ROW_H = 18;
     private String number = "";
     private final FlatButton copy = new FlatButton(tr("Kopie"), Theme.ACCENT, false, () -> press(PrinterMenu.COPY));
     private final FlatButton send = new FlatButton(tr("Faxen"), Theme.OK, false, this::fax);
@@ -46,8 +48,12 @@ public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
             Theme.card(g, x + slot.x - 1, y + slot.y - 1, 18, 18, 3, Theme.SLOT, own ? Theme.alpha(Theme.ACCENT, 0x66) : Theme.BORDER);
         }
         g.text(font, tr("Papier"), x + 28, y + 30, Theme.MUTED, false);
-        g.text(font, tr("Tinte"), x + 28, y + 48, Theme.MUTED, false);
-        Theme.bar(g, x + 28, y + 59, 60, 4, menu.ink() / (double) Printer.PAGES_PER_INK, menu.ink() > 0 ? Theme.ACCENT : Theme.BAD);
+        for (int i = 1; i < 16; i++) {   // ein Tank je Farbe
+            int tx = x + INK_X + (i - 1) * 4, n = menu.ink(i), fill = n == 0 ? 0 : Math.clamp((int) Math.round(Math.sqrt(n / 128.0) * 16), 1, 16);
+            int color = i == 15 ? 0xFF4A5264 : 0xFF000000 | Terminal.PALETTE[i];
+            g.fill(tx, y + INK_Y, tx + 3, y + INK_Y + 16, menu.missing() == i ? Theme.alpha(Theme.BAD, 0x88) : Theme.alpha(color, 0x38));   // leer = blass
+            g.fill(tx, y + INK_Y + 16 - fill, tx + 3, y + INK_Y + 16, color);
+        }
         g.fill(x + 8, y + 71, x + W - 8, y + 72, Theme.BORDER);
 
         boolean page = !menu.slots.get(Printer.SCAN).getItem().isEmpty();
@@ -84,11 +90,15 @@ public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
         };
     }
 
+    private static String color(int id) {
+        return Component.translatable("color.minecraft." + DyeColor.byId(id).getName()).getString();
+    }
+
     private String state() {
         return switch (menu.state()) {
             case Printer.PRINTING -> tr("druckt … ") + menu.waiting();
             case Printer.NO_PAPER -> tr("Papier fehlt");
-            case Printer.NO_INK -> tr("Tinte fehlt");
+            case Printer.NO_INK -> menu.missing() < 1 ? tr("Tinte fehlt") : color(menu.missing()) + tr(" fehlt");
             case Printer.FULL -> tr("Ausgabe voll");
             default -> tr("bereit");
         };
@@ -102,11 +112,13 @@ public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
         else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < Printer.OUT) {
             tip = switch (hoveredSlot.index) {
                 case Printer.PAPER -> tr("Papier");
-                case Printer.INK -> tr("Tinte: Tintenbeutel oder Farbstoff, reicht für 8 Seiten");
+                case Printer.INK -> tr("Tinte: Farbstoff in jeder Farbe oder Tintenbeutel, einer reicht für 8 Seiten. Weiß ist das Papier.");
                 default -> tr("Scanner: Ausdruck zum Kopieren oder Faxen");
             };
         }
-        if (tip != null) g.setTooltipForNextFrame(font, Component.literal(tip), mouseX, mouseY);
+        int ink = Math.floorDiv(mouseX - leftPos - INK_X, 4) + 1;
+        if (ink >= 1 && ink < 16 && mouseY >= topPos + INK_Y && mouseY < topPos + INK_Y + 16) tip = color(ink) + ": " + menu.ink(ink) + tr(" Seiten");
+        if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
     }
 
     @Override

@@ -26,6 +26,14 @@ public class WikiScreen extends Screen {
         Minecraft.getInstance().gui.setScreen(new WikiScreen());
     }
 
+    /** Öffnet gleich diese Seite. */
+    public static void open(String page) {
+        WikiPages.reload();
+        WikiScreen s = new WikiScreen();
+        Minecraft.getInstance().gui.setScreen(s);
+        s.view.open(page);
+    }
+
     @Override
     protected void init() {
         winW = Math.min(width - 16, 560);

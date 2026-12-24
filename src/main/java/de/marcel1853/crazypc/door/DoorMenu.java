@@ -17,6 +17,8 @@ public class DoorMenu extends AbstractContainerMenu {
     final BlockPos pos;   // auf dem Client unbekannt, dort zählt nur die Fensternummer
     private final @Nullable ServerPlayer player;   // nur auf dem Server
     private int tick;
+    /** Code eingegeben: Geht die Tür auf, schließt sich das Fenster. */
+    boolean typed;
 
     public DoorMenu(int id, Inventory inv) {
         this(id, BlockPos.ZERO, null);
@@ -40,6 +42,10 @@ public class DoorMenu extends AbstractContainerMenu {
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
+        if (typed && player != null && player.level().getBlockEntity(pos) instanceof DoorLock be && be.isOpen()) {
+            player.closeContainer();
+            return;
+        }
         if (player != null && tick++ % 10 == 0 && player.level().getBlockEntity(pos) instanceof DoorLock be && player.connection.hasChannel(DoorStatePayload.TYPE)) {
             PacketDistributor.sendToPlayer(player, DoorStatePayload.of(player, be, containerId));
         }

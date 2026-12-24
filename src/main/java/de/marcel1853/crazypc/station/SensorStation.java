@@ -11,7 +11,6 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
@@ -38,7 +37,7 @@ import java.util.function.Predicate;
  * Sensor-Station: Wetter, Zeit, Mond, Biom und Licht, Spieler und Tiere im Umkreis, dazu die Suche nach Blöcken.
  * Eine Suche zieht {@link #SCAN_TIME} Ticks lang deutlich mehr Strom; so lange ist keine zweite möglich.
  */
-public class SensorStation extends StationBlockEntity {
+public class SensorStation extends StationBlockEntity implements DevicePanel {
     public static final int MAX_SCAN = 10, SCAN_TIME = 60, MAX_RESULTS = 256, MAX_ENTITIES = 100;
     private static final double USAGE = 3;
 
@@ -62,7 +61,33 @@ public class SensorStation extends StationBlockEntity {
 
     @Override
     protected void use(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.sensor_station", networkName(), Math.min(watch, CrazyConfig.stationRange())));
+        DeviceMenu.open(p, this);
+    }
+
+    @Override
+    public String wikiPage() {
+        return "sensorstation";
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.text("Misst Wetter, Zeit und Licht und meldet deinem Computer, wer kommt und geht. Auf Befehl sucht sie Tiere, Monster und Erze.");
+        long t = Math.floorMod(server().getOverworldClockTime() + 6000, 24000L);
+        r.info("Uhrzeit", String.format("%02d:%02d", t / 1000, t % 1000 * 60 / 1000));
+        r.word("Wetter", server().isThundering() ? "Gewitter" : server().isRaining() ? "Regen" : "klar");
+        r.info("Biom", server().getBiome(worldPosition).unwrapKey().map(k -> k.identifier().getPath()).orElse("?"));
+        r.info("Licht", server().getMaxLocalRawBrightness(worldPosition.above()) + " / 15");
+        r.step(1, "Umkreis für Spieler", Math.min(watch, CrazyConfig.stationRange()) + " m");
+        List<ServerPlayer> near = players(Math.min(watch, CrazyConfig.stationRange()));
+        if (near.isEmpty()) r.word("Spieler im Umkreis", "niemand");
+        else r.info("Spieler im Umkreis", near.stream().map(ServerPlayer::getScoreboardName).collect(java.util.stream.Collectors.joining(", ")));
+        computerRow(r);
+    }
+
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        watch = Math.clamp(Math.min(watch, CrazyConfig.stationRange()) + stepOf(value), 1, Math.max(1, CrazyConfig.stationRange()));
+        setChanged();
     }
 
     /** Jede Sekunde: Wer ist gekommen, wer gegangen? Nur wenn ein Computer zuhört. */

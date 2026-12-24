@@ -14,14 +14,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Nummernpad: Der Code bleibt auf dem Server. Nach drei falschen Versuchen sperrt es sich, jedes Mal doppelt so lange. */
+/** Nummernpad: meldet den Code dem Computer. Lehnt der dreimal ab, sperrt es sich, jedes Mal doppelt so lange. */
 public class Keypad extends DoorLock {
     public static final int MIN = 3, MAX = 8;
     private static final int TRIES = 3, LOCK = 15 * 20, MAX_LOCK = 240 * 20;
 
     private String code = "";
     private int wrong;
-    private long lockedUntil;
+    private long lockedUntil, nextTry;
 
     public Keypad(BlockPos pos, BlockState state) {
         super(ModBlockEntities.KEYPAD.get(), "keypad", pos, state);
@@ -49,25 +49,33 @@ public class Keypad extends DoorLock {
         return true;
     }
 
-    /** Ein Spieler hat einen Code eingegeben; true = richtig. Programme erfahren die Ziffern nur, wenn sie selbst entscheiden. */
-    boolean enter(ServerPlayer p, String typed) {
-        if (!valid(typed) || waiting() > 0 || !hasCode() && !manual()) return false;
-        boolean ok = typed.equals(code);
-        event("keypad", manual() ? typed : "", p.getScoreboardName(), ok);
-        if (ok) {
-            wrong = 0;
-            grant();
-            return true;
-        }
-        if (++wrong % TRIES == 0) lockedUntil = server().getGameTime() + Math.min(MAX_LOCK, (long) LOCK << Math.min(8, wrong / TRIES - 1));
-        refuse();
-        return false;
+    /** Ein Spieler hat einen Code eingegeben; ob er mit dem eingestellten übereinstimmt, steht im Ereignis. */
+    void enter(ServerPlayer p, String typed) {
+        long now = server().getGameTime();
+        if (!valid(typed) || waiting() > 0 || now < nextTry) return;
+        nextTry = now + 10;   // das Programm soll erst antworten, sonst ließe sich schnell durchprobieren
+        visit(p, "");
+        report(p, "keypad", typed, p.getScoreboardName(), typed.equals(code), DEVICE);
+    }
+
+    @Override
+    void deny() {
+        if (online() && ++wrong % TRIES == 0) lockedUntil = server().getGameTime() + Math.min(MAX_LOCK, (long) LOCK << Math.min(8, wrong / TRIES - 1));
+        super.deny();
+    }
+
+    @Override
+    void open(int sec) {
+        wrong = 0;
+        super.open(sec);
     }
 
     @Override
     protected void use(ServerPlayer p) {
-        if (!manages(p) && isGuest(p)) grant();
-        else DoorMenu.open(p, this);
+        if (!manages(p) && isGuest(p)) {
+            visit(p, "");
+            report(p, "keypad", "", p.getScoreboardName(), true, DEVICE);
+        } else DoorMenu.open(p, this);
     }
 
     @Override

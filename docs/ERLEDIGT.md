@@ -535,6 +535,21 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [~] Englische Seiten (22.12.): `wiki/en/` mit eigenem Index, gleiche Seiten-IDs; bei nicht-deutscher Spielsprache
       geladen (fehlende Seite → deutsch). Oberflächentexte der Wiki in den lang-Dateien. `check_wiki.py` prüft beide Sprachen
 
+## Rückmeldung zu den neuen Geräten (Marcel, 24.12.)
+- [x] Fenster für Chat-Gerät, Sensor-Station, Stromzähler (Verlauf der letzten Minute) und Rechen-Beschleuniger (Ausprobieren), aus einem Baukasten (`DevicePanel`)
+- [x] Fragezeichen im Fenster erklärt das Gerät und öffnet die Seite im Handbuch, auch beim Spieler-Lager
+- [x] Kartenleser und Nummernpad steuert immer der Computer, mitgeliefertes Programm `tuer`; ohne laufenden Computer bleibt die Tür zu
+- [x] Keycard an einen Spieler binden (Schleichen + Rechtsklick); das Fenster zeigt, wem welche Karte gehört und wer zuletzt da war
+- [x] Drucker mit Tinte in jeder Farbe; fehlende Farben mischt er aus Schwarz, Rot, Gelb und Blau
+- [x] Hinweise an der Maus: Strom-Werte bei Blöcken, Kurzbeschreibung mit gehaltener Strg-Taste
+- [x] Spieltests `geraete_fenster`, `drucker_farben`; `tuer_*` auf die neue Steuerung umgestellt
+
+## Eisenbahn, Stufe 1 und 2 (Marcel, 24.12.)
+- [x] Weiche `crazypc:rail_switch`: von Hand, mit Redstone, Lua oder Blueprint; verriegelt, solange eine Lore darauf ist
+- [x] Gleismelder `crazypc:rail_sensor`: meldet und zählt Loren mit Name, Art, Richtung und Tempo
+- [x] Signal `crazypc:rail_signal`: automatisch, rot oder grün; hält Loren bei Rot an und lässt sie bei Grün weiterfahren
+- [x] Normale Minecraft-Schienen und Loren bleiben unverändert
+
 ## Bürogeräte, Tablet und Unicode (Marcel, 24.12.)
 - [x] Drucker `crazypc:printer`: druckt Text und Bilder, Kopierer; Ausdruck in den Rahmen oder direkt an die Wand
 - [x] Fax mit eigener Nummer über Kabel oder Funk, Befehle `drucken` und `faxen`

@@ -40,6 +40,9 @@ public final class ModMenus {
             MENUS.register("security_block", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.security.SecurityMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.station.LockerMenu>> LOCKER =
             MENUS.register("player_locker", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.station.LockerMenu(id, inv)));
+    /** Einfache Gerätefenster: Chat-Gerät, Sensor-Station, Stromzähler, Rechen-Beschleuniger. */
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.station.DeviceMenu>> DEVICE =
+            MENUS.register("device", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.station.DeviceMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.print.PrinterMenu>> PRINTER =
             MENUS.register("printer", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.print.PrinterMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.phone.PhoneMenu>> PHONE =

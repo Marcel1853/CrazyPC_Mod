@@ -53,6 +53,7 @@ The address can be a Pastebin code, a GitHub page or simply `user/project/file.l
 | `grafik [side]` | small demo of the [graphics card](gpu) |
 | `musik [file]` | music player, needs a [sound card](soundkarte) |
 | `tv senden <frequency>` / `tv <frequency>` | send and watch moving pictures by radio, see [broadcast](broadcast) |
+| `tuer [autostart]` | controls card readers and keypads, see [Keycard and Keypad](tueren) |
 | `drucken <file> [copies]`, `faxen <number> <file>` | prints or faxes a file, see [Printer and Fax](drucker) |
 | `lua` | Lua to try out, `exit()` quits |
 | `help [topic]` | quick help |

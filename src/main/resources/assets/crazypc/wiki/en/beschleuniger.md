@@ -4,7 +4,7 @@ Does heavy computing for which a Lua program would take far too long.
 @items crazypc:accelerator
 
 ## Setup
-Place it next to the computer or connect it with a [network cable](leitungen). Right-click shows how many jobs it has done.
+Place it next to the computer or connect it with a [network cable](leitungen). Right-click opens the window: it shows the jobs done, and you can encrypt and decrypt a text there yourself.
 
 ## Encrypting and checking
 | Function | Effect |

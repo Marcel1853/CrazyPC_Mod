@@ -8,7 +8,7 @@ Der Strom läuft in Richtung der **grünen Pfeile**: hinten beim gelben Anschlus
 1. Stell den Zähler zwischen zwei [Stromleitungen](stromnetz). Beide dürfen sich sonst nirgends berühren.
 2. Verbinde ihn mit dem Computer: direkt daneben oder mit einem Netzwerkkabel.
 
-Rechtsklick zeigt den Durchfluss. Ein Gerät direkt vor dem grünen Anschluss bekommt seinen Strom auch ohne Leitung. Höchstens laufen **60.000 FE/t** hindurch.
+Rechtsklick öffnet das Fenster: Verlauf der letzten Minute, gezählter Strom, Schalter und Grenze. Ein Gerät direkt vor dem grünen Anschluss bekommt seinen Strom auch ohne Leitung. Höchstens laufen **60.000 FE/t** hindurch.
 
 ## Befehle
 | Funktion | Wirkung |

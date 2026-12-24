@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 /** Fenster des Spieler-Lagers im CrazyOS-Stil: Ablage und Schalter für die Freigabe. */
 public class LockerScreen extends AbstractContainerScreen<LockerMenu> {
+    private final HelpButton help = new HelpButton();
     private static final int BX = 8, BY = 22, BW = 160, BH = 18;
 
     public LockerScreen(LockerMenu menu, Inventory inventory, Component title) {
@@ -51,12 +52,14 @@ public class LockerScreen extends AbstractContainerScreen<LockerMenu> {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractRenderState(g, mouseX, mouseY, a);
+        help.draw(g, font, leftPos + 12 + font.width(title), topPos + 6, mouseX, mouseY, tr("Ablage zwischen Computer und dir: Gibst du dein Inventar frei, legt dir ein Programm Items aus der Ablage hinein oder räumt sie heraus, solange du in der Nähe bist. So bringt dir dein Lager auf Befehl, was du brauchst."));
         if (over(mouseX, mouseY)) g.setTooltipForNextFrame(font, Component.literal(menu.mine() ? tr("Computer dürfen dann Items in dein Inventar legen und herausholen")
                 : tr("Nur der Besitzer kann sein Inventar freigeben")), mouseX, mouseY);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        if (help.click(e.x(), e.y(), "lager")) return true;
         if (!menu.mine() || !over(e.x(), e.y())) return super.mouseClicked(e, doubleClick);
         if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LockerMenu.TOGGLE);
         return true;

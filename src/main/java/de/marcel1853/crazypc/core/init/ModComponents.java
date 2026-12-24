@@ -48,6 +48,10 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CARD_ID =
             COMPONENTS.registerComponentType("card_id", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Wem eine Keycard gehört; ohne Eintrag passt sie jedem. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.security.PlayerRef>> CARD_OWNER =
+            COMPONENTS.registerComponentType("card_owner", b -> b.persistent(de.marcel1853.crazypc.security.PlayerRef.CODEC).networkSynchronized(de.marcel1853.crazypc.security.PlayerRef.STREAM_CODEC));
+
     /** Mit welchem Computer ein Tablet gekoppelt ist. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.tablet.TabletLink>> TABLET =
             COMPONENTS.registerComponentType("tablet", b -> b.persistent(de.marcel1853.crazypc.tablet.TabletLink.CODEC).networkSynchronized(de.marcel1853.crazypc.tablet.TabletLink.STREAM_CODEC));

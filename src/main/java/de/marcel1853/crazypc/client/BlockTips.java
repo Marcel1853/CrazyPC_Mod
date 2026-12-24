@@ -1,0 +1,94 @@
+package de.marcel1853.crazypc.client;
+
+import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.block.*;
+import de.marcel1853.crazypc.enet.RadioKind;
+import de.marcel1853.crazypc.machine.MachineBlockEntity;
+import de.marcel1853.crazypc.machine.MachineKind;
+import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
+import de.marcel1853.crazypc.netdev.NetDeviceBlockEntity;
+import de.marcel1853.crazypc.netdev.NetDeviceKind;
+import de.marcel1853.crazypc.security.SecurityBlockEntity;
+import de.marcel1853.crazypc.station.PowerMeter;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** Hinweise an der Maus: Strom-Werte der Blöcke und mit gehaltener Strg-Taste eine Kurzbeschreibung. */
+final class BlockTips {
+    private BlockTips() {
+    }
+
+    private static final int WIDTH = 210;
+    private static final Map<String, List<Component>> POWER = new HashMap<>();
+
+    /** Speicher, Eingang, Ausgang, Erzeugung und Verbrauch; 0 = steht nicht da. */
+    private static void put(String id, int store, int in, int out, int make, String use) {
+        List<Component> l = new ArrayList<>();
+        if (store > 0) l.add(line("store", number(store)));
+        if (make > 0) l.add(line("make", number(make)));
+        if (in > 0) l.add(line("in", number(in)));
+        if (out > 0) l.add(line("out", number(out)));
+        if (!use.isEmpty()) l.add(line("use", use));
+        POWER.put(id, l);
+    }
+
+    private static String number(int n) {
+        return String.format(Locale.GERMAN, "%,d", n);
+    }
+
+    private static Component line(String key, Object... args) {
+        return Component.translatable("tooltip.crazypc.power_" + key, args).withStyle(ChatFormatting.GRAY);
+    }
+
+    static {
+        put("power_cell", PowerCellBlockEntity.CAPACITY, PowerCellBlockEntity.RATE, PowerCellBlockEntity.RATE, 0, "");
+        put("solar_panel", SolarPanelBlockEntity.CAPACITY, 0, SolarPanelBlockEntity.OUTPUT, SolarPanelBlockEntity.PER_PANEL, "");
+        put("generator", GeneratorBlockEntity.CAPACITY, 0, GeneratorBlockEntity.OUTPUT, GeneratorBlockEntity.RATE, "");
+        for (MachineKind k : MachineKind.values()) put(k.getSerializedName(), MachineBlockEntity.CAPACITY, MachineBlockEntity.INPUT, 0, 0, number(k.usage));
+        for (String s : List.of("computer", "advanced_computer", "tower")) put(s, ComputerBlockEntity.ENERGY_CAPACITY, 2_000, 0, 0, "");
+        put("server_rack", ServerRackBlockEntity.ENERGY_CAPACITY, 8_000, 0, 0, "");
+        put("pump", PumpBlockEntity.ENERGY_CAPACITY, 1_000, 0, 0, number(PumpBlockEntity.FE_PER_TICK));
+        put("server_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_BASIC));
+        put("holo_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_HOLO));
+        put("chunk_anchor", ChunkAnchorBlockEntity.CAPACITY, ChunkAnchorBlockEntity.CAPACITY / 20, 0, 0, "");
+        POWER.get("chunk_anchor").add(line("chunk", ChunkAnchorBlockEntity.PER_CHUNK));
+        put("security_block", SecurityBlockEntity.CAPACITY, SecurityBlockEntity.CAPACITY / 4, 0, 0, number(SecurityBlockEntity.USAGE));
+        put("radio", MusicRadioBlockEntity.CAPACITY, 0, 0, 0, number(MusicRadioBlockEntity.USE));
+        for (NetDeviceKind k : NetDeviceKind.values()) put(k.type, NetDeviceBlockEntity.CAPACITY, NetDeviceBlockEntity.CAPACITY / 4, 0, 0, number(k.usage));
+        for (RadioKind k : RadioKind.values()) put(k.type, k.capacity(), k.capacity() / 20, 0, 0, number(k.drain));
+        put("power_meter", 0, PowerMeter.MAX, PowerMeter.MAX, 0, "");
+        // Diese Geräte bekommen ihren Strom vom angeschlossenen Computer
+        Map.of("chat_station", "2", "sensor_station", "3", "player_locker", "1", "printer", "1–8", "accelerator", "2–40", "card_reader", "1", "keypad", "1")
+                .forEach((id, use) -> POWER.put(id, new ArrayList<>(List.of(line("bus", use)))));
+    }
+
+    static void add(ItemTooltipEvent e) {
+        var id = BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem());
+        if (!id.getNamespace().equals(CrazyPC.MODID)) return;
+        List<Component> tip = e.getToolTip();
+        int at = Math.min(1, tip.size());
+        String key = "desc.crazypc." + id.getPath();
+        if (Language.getInstance().has(key)) {
+            Minecraft mc = Minecraft.getInstance();
+            if (!mc.hasControlDown()) tip.add(at, Component.translatable("tooltip.crazypc.more").withStyle(ChatFormatting.DARK_GRAY));
+            else {
+                int i = at;
+                for (var l : mc.font.getSplitter().splitLines(I18n.get(key), WIDTH, Style.EMPTY)) tip.add(i++, Component.literal(l.getString()).withStyle(ChatFormatting.AQUA));
+            }
+        }
+        List<Component> power = POWER.get(id.getPath());
+        if (power != null) tip.addAll(at, power);
+    }
+}

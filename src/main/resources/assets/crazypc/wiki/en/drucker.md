@@ -4,7 +4,7 @@ Prints text and images on paper. Put the printout into an item frame or stick it
 @items crazypc:printer crazypc:printout
 
 ## Printing
-Insert **paper** and **ink**: ink sacs or dye, one lasts for 8 pages. Connect the printer to the computer, right next to it or with a [network cable](leitungen). Hoppers and item pipes can fill it too.
+Insert **paper** and **dye**. Every color has its own tank, one dye lasts for 8 pages. Ink sacs count as black, white is the paper. Connect the printer to the computer, right next to it or with a [network cable](leitungen). Hoppers and item pipes can fill it too.
 
 | Command | Effect |
 |---|---|
@@ -12,6 +12,8 @@ Insert **paper** and **ink**: ink sacs or dye, one lasts for 8 pages. Connect th
 | `faxen <number> <file>` | sends it to another printer |
 
 You draw images in the [Paint](malen) app, which also has a print button.
+
+A page needs every color that appears on it. If one is missing, the printer mixes it: **black, red, yellow and blue** make every other color. Point at a tank in the window to see how much is left.
 
 ## Hanging it up
 Right-click a wall with the printout to stick it there. Another right-click turns it, hitting it takes it down. It also fits into an item frame.
@@ -37,6 +39,7 @@ p.fax(101, "Please refill coal")
 | `printScreen([title, copies])` | what your program has drawn with [gpu](grafik) |
 | `fax(number[, text, title])` | send a fax, without text the sheet in the scanner |
 | `copy([count])` | copy the sheet in the scanner |
-| `getPaper()`, `getInk()`, `getQueue()`, `getState()`, `getNumber()` | supplies, queue, state, fax number |
+| `getInk([color])` | pages per color, e.g. `getInk(colors.red)` |
+| `getPaper()`, `getQueue()`, `getState()`, `getNumber()` | supplies, queue, state, fax number |
 
 When everything is printed, the event `printed` arrives. When a fax arrives, it reports `fax` with number and title.

@@ -9,6 +9,7 @@ import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.world.BlockMethods;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -59,9 +60,18 @@ final class PrinterMethods {
         BlockMethods.main(m, c, "copy", a -> ret(p.add(scanned(p), optInt(a, 0, "copy", 1))));
         BlockMethods.main(m, c, "getNumber", a -> ret((double) p.number()));
         BlockMethods.main(m, c, "getPaper", a -> ret((double) p.paper()));
-        BlockMethods.main(m, c, "getInk", a -> ret((double) (p.ink() + p.box.getItem(Printer.INK).getCount() * Printer.PAGES_PER_INK)));
+        BlockMethods.main(m, c, "getInk", a -> {
+            if (arg(a, 0) != null) {
+                int bit = checkInt(a, 0, "getInk");
+                if (bit <= 0 || bit > 32768 || Integer.bitCount(bit) != 1) throw new LuaError(tr("Farbe erwartet, z. B. colors.red"));
+                return ret((double) p.ink.level[Integer.numberOfTrailingZeros(bit)]);
+            }
+            LuaTable t = new LuaTable();
+            for (DyeColor d : DyeColor.VALUES) if (d != DyeColor.WHITE) t.put(d.getName(), (double) p.ink.level[d.getId()]);
+            return ret(t);
+        });
         BlockMethods.main(m, c, "getQueue", a -> ret((double) p.waiting()));
-        BlockMethods.main(m, c, "getState", a -> ret(Printer.STATES[p.state()]));
+        BlockMethods.main(m, c, "getState", a -> p.state() == Printer.NO_INK ? ret("no_ink", DyeColor.byId(p.missing()).getName()) : ret(Printer.STATES[p.state()]));
         return m;
     }
 

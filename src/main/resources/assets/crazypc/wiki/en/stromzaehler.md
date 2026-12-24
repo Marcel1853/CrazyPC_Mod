@@ -8,7 +8,7 @@ Power runs in the direction of the **green arrows**: in at the yellow connector 
 1. Place the meter between two [power conduits](stromnetz). They must not touch each other anywhere else.
 2. Connect it to the computer: right next to it or with a network cable.
 
-Right-click shows the flow. A device directly in front of the green connector gets its power without a conduit, too. At most **60,000 FE/t** run through.
+Right-click opens the window: the last minute as a graph, counted power, switch and limit. A device directly in front of the green connector gets its power without a conduit, too. At most **60,000 FE/t** run through.
 
 ## Commands
 | Function | Effect |

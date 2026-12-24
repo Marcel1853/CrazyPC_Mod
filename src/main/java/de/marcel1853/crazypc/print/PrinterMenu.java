@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public class PrinterMenu extends AbstractContainerMenu {
     public static final int COPY = 0, FAXES = 1, SEND = 1000;
     public static final int INV_Y = 122, OUT_X = 62, OUT_Y = 26;
-    private static final int STATE = 0, INK = 1, NUMBER = 2, FLAGS = 3, WAITING = 4, MESSAGE = 5, DATA = 6;
+    private static final int STATE = 0, MISSING = 1, NUMBER = 2, FLAGS = 3, WAITING = 4, MESSAGE = 5, INKS = 6, DATA = INKS + PrintInk.COLORS;
 
     private final Container box;
     private final ContainerData data;
@@ -45,7 +45,13 @@ public class PrinterMenu extends AbstractContainerMenu {
         return new Slot(box, index, x, y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return Printer.fits(index, stack);
+                if (printer != null) return printer.fits(index, stack);
+                return switch (index) {   // Client: grobe Vorauswahl, der Server entscheidet
+                    case Printer.PAPER -> stack.is(net.minecraft.world.item.Items.PAPER);
+                    case Printer.INK -> PrintInk.color(stack) != null && PrintInk.color(stack) != net.minecraft.world.item.DyeColor.WHITE;
+                    case Printer.SCAN -> stack.is(de.marcel1853.crazypc.core.init.ModItems.PRINTOUT.get());
+                    default -> false;
+                };
             }
         };
     }
@@ -57,11 +63,12 @@ public class PrinterMenu extends AbstractContainerMenu {
             public int get(int i) {
                 return switch (i) {
                     case STATE -> p.state();
-                    case INK -> p.ink();
+                    case MISSING -> p.missing();
                     case NUMBER -> p.number();
                     case FLAGS -> (p.faxes() ? 1 : 0) | (mine ? 2 : 0);
                     case WAITING -> p.waiting();
-                    default -> p.message;
+                    case MESSAGE -> p.message;
+                    default -> p.ink.level[i - INKS];
                 };
             }
 
@@ -81,8 +88,14 @@ public class PrinterMenu extends AbstractContainerMenu {
         return data.get(STATE);
     }
 
-    public int ink() {
-        return data.get(INK);
+    /** Fehlende Farbe oder −1. */
+    public int missing() {
+        return data.get(MISSING);
+    }
+
+    /** Seiten, für die der Tank dieser Farbe reicht. */
+    public int ink(int color) {
+        return data.get(INKS + color);
     }
 
     public int number() {

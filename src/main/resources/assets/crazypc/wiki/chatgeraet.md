@@ -4,7 +4,7 @@ Dein Computer liest mit, was Spieler in der Nähe schreiben, und antwortet im Ch
 @items crazypc:chat_station
 
 ## Aufstellen
-Stell es neben den Computer oder verbinde es mit einem [Netzwerkkabel](leitungen). Rechtsklick zeigt den Namen und wie weit es hört: **64 Blöcke**. Ein Serverbesitzer kann das ändern.
+Stell es neben den Computer oder verbinde es mit einem [Netzwerkkabel](leitungen). Rechtsklick öffnet das Fenster: Dort stellst du den Namen und das Geheimzeichen ein und schickst eine Testnachricht. Es hört **64 Blöcke** weit. Ein Serverbesitzer kann das ändern.
 
 ## Befehle
 | Funktion | Wirkung |

@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
@@ -88,7 +87,10 @@ public class Printer extends StationBlockEntity implements ItemPlace {
     private final ResourceHandler<ItemResource> items = new WorldlyContainerWrapper(box, Direction.DOWN);
     /** Wartende Ausdrucke; die Stückzahl ist die Zahl der Kopien. */
     private final List<ItemStack> jobs = new ArrayList<>();
-    private int ink, progress, number = -1;
+    final PrintInk ink = new PrintInk();
+    /** Farben des nächsten Auftrags, −1 = noch nicht nachgesehen. */
+    private int needs = -1;
+    private int progress, number = -1;
     private boolean faxes = true;
     /** Ergebnis der letzten Aktion im Fenster (siehe Fax). */
     int message;
@@ -97,10 +99,10 @@ public class Printer extends StationBlockEntity implements ItemPlace {
         super(ModBlockEntities.PRINTER.get(), "printer", pos, state);
     }
 
-    static boolean fits(int slot, ItemStack s) {
+    boolean fits(int slot, ItemStack s) {
         return switch (slot) {
             case PAPER -> s.is(Items.PAPER);
-            case INK -> s.is(Tags.Items.DYES) || s.is(Items.INK_SAC) || s.is(Items.GLOW_INK_SAC);
+            case INK -> ink.accepts(s);
             case SCAN -> s.is(ModItems.PRINTOUT.get());
             default -> false;
         };
@@ -117,8 +119,11 @@ public class Printer extends StationBlockEntity implements ItemPlace {
         return number;
     }
 
-    public int ink() {
-        return ink;
+    /** Farbe, die für den nächsten Auftrag fehlt, sonst −1. */
+    public int missing() {
+        if (jobs.isEmpty()) return -1;
+        if (needs < 0) needs = PrintInk.needs(level, jobs.getFirst());
+        return ink.missing(needs, false);
     }
 
     public boolean faxes() {
@@ -145,7 +150,7 @@ public class Printer extends StationBlockEntity implements ItemPlace {
         if (progress > 0) return PRINTING;
         if (jobs.isEmpty()) return IDLE;
         if (box.getItem(PAPER).isEmpty()) return NO_PAPER;
-        if (ink == 0 && box.getItem(INK).isEmpty()) return NO_INK;
+        if (missing() >= 0) return NO_INK;
         return target(jobs.getFirst()) < 0 ? FULL : PRINTING;
     }
 
@@ -179,14 +184,15 @@ public class Printer extends StationBlockEntity implements ItemPlace {
             if (--progress == 0) finish();
             return;
         }
+        ItemStack dye = box.getItem(INK);
+        if (ink.accepts(dye)) {
+            ink.fill(dye);
+            box.setItem(INK, ItemStack.EMPTY);
+        }
         boolean go = !jobs.isEmpty() && state() == PRINTING;
         setLamp(go);
         if (!go) return;
-        if (ink == 0) {
-            box.removeItem(INK, 1);
-            ink = PAGES_PER_INK;
-        }
-        ink--;
+        ink.missing(needs, true);
         box.removeItem(PAPER, 1);
         progress = PRINT_TICKS;
         setChanged();
@@ -204,7 +210,10 @@ public class Printer extends StationBlockEntity implements ItemPlace {
             box.getItem(slot).grow(1);
         }
         job.shrink(1);
-        if (job.isEmpty()) jobs.removeFirst();
+        if (job.isEmpty()) {
+            jobs.removeFirst();
+            needs = -1;
+        }
         box.setChanged();
         if (jobs.isEmpty()) event("printed");
     }
@@ -243,7 +252,13 @@ public class Printer extends StationBlockEntity implements ItemPlace {
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (level != null) Containers.dropContents(level, pos, box);
+        if (level != null) {
+            Containers.dropContents(level, pos, box);
+            for (int i = 0; i < PrintInk.COLORS; i++) {   // volle Farbstoffe kommen zurück
+                int n = ink.level[i] / PAGES_PER_INK;
+                if (n > 0) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.byId(i)), n));
+            }
+        }
         super.preRemoveSideEffects(pos, state);
     }
 
@@ -252,7 +267,7 @@ public class Printer extends StationBlockEntity implements ItemPlace {
         super.saveAdditional(out);
         ContainerHelper.saveAllItems(out, box.getItems());
         out.store("Jobs", ItemStack.CODEC.listOf(), List.copyOf(jobs));
-        out.putInt("Ink", ink);
+        out.putIntArray("Inks", ink.level);
         out.putInt("Progress", progress);
         out.putInt("Number", number);
         out.putBoolean("Faxes", faxes);
@@ -265,7 +280,10 @@ public class Printer extends StationBlockEntity implements ItemPlace {
         ContainerHelper.loadAllItems(in, box.getItems());
         jobs.clear();
         in.read("Jobs", ItemStack.CODEC.listOf()).ifPresent(jobs::addAll);
-        ink = in.getIntOr("Ink", 0);
+        needs = -1;
+        java.util.Arrays.fill(ink.level, 0);
+        ink.level[15] = in.getIntOr("Ink", 0);   // frühere Fassung kannte nur Schwarz
+        in.getIntArray("Inks").ifPresent(a -> System.arraycopy(a, 0, ink.level, 0, Math.min(a.length, PrintInk.COLORS)));
         progress = in.getIntOr("Progress", 0);
         number = in.getIntOr("Number", -1);
         faxes = in.getBooleanOr("Faxes", true);

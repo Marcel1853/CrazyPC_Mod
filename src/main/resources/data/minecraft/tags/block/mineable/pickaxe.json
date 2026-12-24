@@ -53,6 +53,9 @@
     "crazypc:keypad",
     "crazypc:printer",
     "crazypc:phone",
-    "crazypc:accelerator"
+    "crazypc:accelerator",
+    "crazypc:rail_switch",
+    "crazypc:rail_sensor",
+    "crazypc:rail_signal"
   ]
 }

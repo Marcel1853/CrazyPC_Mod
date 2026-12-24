@@ -33,7 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Jede Nachricht trägt den Namen des Geräts, beim Zeigen darauf auch den Besitzer – so kann sich niemand als jemand
  * anderes ausgeben. Ein Gerät darf kurz hintereinander nur wenige Nachrichten schicken.
  */
-public class ChatStation extends StationBlockEntity {
+public class ChatStation extends StationBlockEntity implements DevicePanel {
     public static final int MAX_TEXT = 256, MAX_TITLE = 32;
     /** So viele Nachrichten auf einmal, danach kommt jede Sekunde eine dazu. An alle: höchstens eine alle 5 Sekunden, für den ganzen Server. */
     private static final int BURST = 5, REFILL = 20, ALL_WAIT = 100;
@@ -98,7 +98,34 @@ public class ChatStation extends StationBlockEntity {
 
     @Override
     protected void use(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.chat_station", label(), CrazyConfig.stationRange()));
+        DeviceMenu.open(p, this);
+    }
+
+    @Override
+    public String wikiPage() {
+        return "chatgeraet";
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.text("Dein Computer schreibt damit in den Chat und hört, was Spieler in der Nähe schreiben.");
+        r.input(1, "Name im Chat", label());
+        r.input(2, "Geheimzeichen", menu.mayEdit(this) ? prefix : prefix.isEmpty() ? "" : "•••");
+        r.text("Fängt deine Nachricht mit dem Geheimzeichen an, z. B. !, liest sie nur dein Computer.");
+        r.info("Hört im Umkreis von", CrazyConfig.stationRange() + " m");
+        computerRow(r);
+        r.button(3, "Testnachricht senden", false);
+    }
+
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        if (id == 1) name = value.equals(networkName()) ? "" : clean(value, 20);
+        else if (id == 2 && value.strip().length() <= 8 && !value.startsWith("/")) prefix = value.strip();
+        else if (id == 3 && spend()) {
+            Component msg = message("Hallo!");
+            for (ServerPlayer q : server().players()) if (Nearby.near(worldPosition, q, CrazyConfig.stationRange())) q.sendSystemMessage(msg);
+        }
+        setChanged();
     }
 
     private String label() {

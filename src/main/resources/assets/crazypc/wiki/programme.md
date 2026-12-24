@@ -53,6 +53,7 @@ Als Adresse geht ein Pastebin-Code, eine GitHub-Seite oder kurz `nutzer/projekt/
 | `grafik [seite]` | kleine Vorführung der [Grafikkarte](gpu) |
 | `musik [datei]` | Musik-Player, braucht eine [Soundkarte](soundkarte) |
 | `tv senden <frequenz>` / `tv <frequenz>` | bewegte Bilder über Funk senden und ansehen, siehe [broadcast](broadcast) |
+| `tuer [autostart]` | steuert Kartenleser und Nummernpad, siehe [Keycard und Nummernpad](tueren) |
 | `drucken <datei> [kopien]`, `faxen <nummer> <datei>` | druckt oder faxt eine Datei, siehe [Drucker und Fax](drucker) |
 | `lua` | Lua zum Ausprobieren, `exit()` beendet |
 | `help [thema]` | Kurzhilfe |

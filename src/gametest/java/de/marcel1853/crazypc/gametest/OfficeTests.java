@@ -55,6 +55,7 @@ final class OfficeTests {
         Printer p = device(h, pos, ModBlocks.PRINTER.get(), Printer.class);
         p.box.setItem(Printer.PAPER, new ItemStack(Items.PAPER, 16));
         p.box.setItem(Printer.INK, new ItemStack(Items.INK_SAC, 2));
+        h.runAfterDelay(5, () -> p.box.setItem(Printer.INK, new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.RED), 2)));
         return p;
     }
 

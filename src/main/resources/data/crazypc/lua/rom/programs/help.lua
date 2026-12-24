@@ -31,6 +31,7 @@ local topics = {
   laufwerk = "Laufwerk: Diskette (128 KB) oder USB-Stick (512 KB / 2 MB / 8 MB) einstecken, erscheint als /disk. "
     .. "Neue Festplatte: ins Laufwerk stecken, 'clone' kopiert alles hinüber, dann einbauen. "
     .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
+  tuer = "Türen: 'tuer' steuert Kartenleser und Nummernpad, 'tuer autostart' startet es mit dem Computer. Ausführlich: Wiki 'Keycard und Nummernpad'.",
   drucker = "Drucker: 'drucken <datei> [kopien]' druckt Text oder Bilder (.img aus der App Malen), 'faxen <nummer> <datei>' schickt sie an einen anderen Drucker. "
     .. "Lua: p = peripheral.find('printer'); p.printText(text[, titel]), p.fax(nummer, text). Ausführlich: Wiki 'Drucker und Fax'.",
   netzwerk = "Netzwerk: Netzwerkleitungen verlegen (bis 4 Leitungen pro Block), gleiche Farbe = gleiches Netz. Geräte an der Leitung "
@@ -77,6 +78,7 @@ if os.getLanguage() == "en" then
     drive = "Drive: insert a floppy disk (128 KB) or USB stick (512 KB / 2 MB / 8 MB), it appears as /disk. "
       .. "New hard drive: put it into the drive, 'clone' copies everything, then install it. "
       .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
+    tuer = "Doors: 'tuer' controls card readers and keypads, 'tuer autostart' starts it with the computer. More: wiki 'Keycard and Keypad'.",
     printer = "Printer: 'drucken <file> [copies]' prints text or images (.img from the Paint app), 'faxen <number> <file>' sends them to another printer. "
       .. "Lua: p = peripheral.find('printer'); p.printText(text[, title]), p.fax(number, text). More: wiki 'Printer and Fax'.",
     network = "Network: lay network conduits (up to 4 conduits per block), same color = same network. Devices on the conduit "

@@ -10,11 +10,11 @@ final class OfficeNodes {
     private OfficeNodes() {
     }
 
-    private interface Call {
+    interface Call {
         String lua(LuaCompiler.Ctx c, Node n);
     }
 
-    private static void action(NodeDef d, String type, Call call) {
+    static void action(NodeDef d, String type, Call call) {
         d.execOut("then", "").gen((c, n) -> {
             c.line("do local d = " + device(c, n, "geraet", type) + " if d then " + call.lua(c, n) + " end end");
             c.flow(n, "then");

@@ -3,6 +3,8 @@ Wetter, Tageszeit, Spieler, Tiere und Erze: Die Station sagt deinem Computer, wa
 
 @items crazypc:sensor_station
 
+Rechtsklick öffnet das Fenster: Es zeigt die Messwerte, dort stellst du auch den Umkreis für Spieler ein.
+
 ## Wetter und Umgebung
 | Funktion | Ergebnis |
 |---|---|

@@ -84,6 +84,11 @@ public final class CrazyGameTests {
             add(r, "telefon_spieler", OfficeTests::telefon);
             add(r, "tablet", OfficeTests::tablet);
             add(r, "ton_umwandeln", OfficeTests::ton);
+            add(r, "eisenbahn_weiche", RailTests::weiche);
+            add(r, "eisenbahn_melder", RailTests::melder);
+            add(r, "eisenbahn_signal", RailTests::signal);
+            add(r, "drucker_farben", PanelTests::farben);
+            add(r, "geraete_fenster", PanelTests::fenster);
             add(r, "tuer_karte", DoorTests::karte);
             add(r, "fassade", FacadeTests::fassade);
             add(r, "tuer_code", DoorTests::code);

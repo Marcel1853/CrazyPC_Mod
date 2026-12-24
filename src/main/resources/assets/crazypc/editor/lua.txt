@@ -404,11 +404,9 @@ open(sekunden)|open(seconds)|Tür öffnen, ohne Zahl so lange wie eingestellt|op
 close()||Tür schließen|close the door
 deny()||rot leuchten und brummen|light up red and buzz
 isOpen()||ist die Tür offen?|is the door open?
-setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis zum nächsten Mal|how long it stays open, 0 = until the next time
+setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis close()|how long it stays open, 0 = until close()
 getTime()||so lange bleibt sie offen|how long it stays open
-setManual(an)|setManual(on)|true = nur melden, dein Programm entscheidet|true = only report, your program decides
-isManual()||entscheidet das Programm?|does the program decide?
-getCards()||angelernte Karten: {id, name}|learned cards: {id, name}
+getCards()||angelernte Karten: {id, name, player}, player = gebunden an|learned cards: {id, name, player}, player = bound to
 addCard(nummer, name)|addCard(id, name)|Karte erlauben|allow a card
 removeCard(nummer)|removeCard(id)|Karte sperren|block a card
 [@keypad]
@@ -416,10 +414,8 @@ open(sekunden)|open(seconds)|Tür öffnen, ohne Zahl so lange wie eingestellt|op
 close()||Tür schließen|close the door
 deny()||rot leuchten und brummen|light up red and buzz
 isOpen()||ist die Tür offen?|is the door open?
-setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis zum nächsten Mal|how long it stays open, 0 = until the next time
+setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis close()|how long it stays open, 0 = until close()
 getTime()||so lange bleibt sie offen|how long it stays open
-setManual(an)|setManual(on)|true = nur melden, dein Programm entscheidet|true = only report, your program decides
-isManual()||entscheidet das Programm?|does the program decide?
 setCode(code)||neuer Code, 3 bis 8 Ziffern als Text|new code, 3 to 8 digits as text
 hasCode()||ist ein Code festgelegt?|is a code set?
 [@chat_station]
@@ -483,9 +479,9 @@ fax(nummer, text, titel)|fax(number, text, title)|faxen; ohne Text das Blatt im 
 copy(anzahl)|copy(count)|Blatt im Scanner kopieren|copy the sheet in the scanner
 getNumber()||eigene Faxnummer|own fax number
 getPaper()||Blätter im Fach|sheets in the tray
-getInk()||so viele Seiten reicht die Tinte|the ink lasts for this many pages
+getInk(farbe)|getInk(color)|Seiten, für die eine Farbe reicht; ohne Angabe alle als Tabelle|pages a color lasts for; without a color a table of all
 getQueue()||Seiten, die noch gedruckt werden|pages still to be printed
-getState()||"idle", "printing", "no_paper", "no_ink" oder "full"|"idle", "printing", "no_paper", "no_ink" or "full"
+getState()||"idle", "printing", "no_paper", "no_ink" (dazu die fehlende Farbe) oder "full"|"idle", "printing", "no_paper", "no_ink" (plus the missing color) or "full"
 size()||Anzahl der Plätze|number of slots
 list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
 getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
@@ -512,6 +508,23 @@ decompress(text)||gepackten Text entpacken|unpack a packed text
 random(von, bis)|random(from, to)|echte Zufallszahl|true random number
 token(bytes)||zufälliger Schlüssel als Text|random key as text
 convertAudio(von, nach, abtastrate, bits)|convertAudio(from, to, rate, bits)|Musik in eine kleine WAV umwandeln|convert music into a small WAV
+[@rail_switch]
+setBranch(ja)|setBranch(yes)|true = Abzweig, false = geradeaus; liefert false, solange eine Lore darauf steht|true = branch, false = straight; returns false while a minecart is on it
+toggle()||umstellen|change over
+isBranch()||steht sie auf dem Abzweig?|is it set to the branch?
+isOccupied()||steht eine Lore darauf?|is a minecart on it?
+[@rail_sensor]
+getCarts()||Loren auf der Schiene: id, name, kind, direction, speed, player, items|minecarts on the rail: id, name, kind, direction, speed, player, items
+isOccupied()||steht eine Lore darauf?|is a minecart on it?
+getCount()||wie viele Loren schon vorbeikamen|how many minecarts have passed
+resetCount()||Zähler auf 0|reset the counter
+[@rail_signal]
+setMode(modus)|setMode(mode)|"auto", "red" oder "green"|"auto", "red" or "green"
+getMode()||eingestellter Modus|current mode
+isGreen()||ist es grün?|is it green?
+isOccupied()||ist eine Lore im Abschnitt?|is a minecart in the section?
+isWaiting()||wartet eine Lore vor dem Signal?|is a minecart waiting at the signal?
+getLength()||Länge des Abschnitts in Schienen|length of the section in rails
 [event]
 key||Taste gedrückt: Nummer|key pressed: number
 key_up||Taste losgelassen|key released
@@ -535,13 +548,17 @@ enet_message||Funknachricht: Absender, Text|radio message: sender, text
 broadcast_message||Sendung empfangen|broadcast received
 music_end||Lied ist zu Ende|song has ended
 chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device
-keycard||Karte gelesen: Nummer, Name, Spieler, bekannt, Gerät|card read: id, name, player, known, device
+keycard||Karte gelesen: Nummer, Name, Spieler, bekannt, Gerät, gebunden an ("" = niemand)|card read: id, name, player, known, device, bound to ("" = nobody)
 keypad||Code eingegeben: Code, Spieler, richtig, Gerät|code entered: code, player, correct, device
 printed||Drucker ist fertig: Gerät|printer is done: device
 fax||Fax angekommen: Nummer, Titel, Gerät|fax received: number, title, device
 phone_ring||Telefon klingelt: Nummer, Name, Gerät|phone rings: number, name, device
 phone_message||Text am Telefon: Text, Name, Gerät|text on the phone: text, name, device
 phone_end||Gespräch zu Ende: Gerät|call ended: device
+rail_cart||Lore am Gleismelder: Kennung, Name, Art, Richtung, Tempo, Gerät|minecart at the track sensor: id, name, kind, direction, speed, device
+rail_cart_left||Lore ist weitergefahren: Kennung, Name, Gerät|minecart has moved on: id, name, device
+rail_switch||Weiche umgestellt: Abzweig?, Gerät|switch changed: branch?, device
+rail_signal||Signal hat gewechselt: grün?, Gerät|signal changed: green?, device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device
 player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

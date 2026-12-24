@@ -145,6 +145,16 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> ACCELERATOR =
             BLOCKS.registerBlock("accelerator", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.accel.Accelerator::new, false), p -> machine(p));
 
+    /** Eisenbahn: Weiche, Gleismelder und Signal. */
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailSwitchBlock> RAIL_SWITCH = BLOCKS.registerBlock("rail_switch", de.marcel1853.crazypc.rail.RailSwitchBlock::new, ModBlocks::rail);
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailSensorBlock> RAIL_SENSOR = BLOCKS.registerBlock("rail_sensor", de.marcel1853.crazypc.rail.RailSensorBlock::new, ModBlocks::rail);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> RAIL_SIGNAL =
+            BLOCKS.registerBlock("rail_signal", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.rail.RailSignal::new, false), p -> machine(p).lightLevel(s -> 4));
+
+    private static BlockBehaviour.Properties rail(BlockBehaviour.Properties p) {
+        return p.noCollision().strength(0.7f).sound(SoundType.METAL);
+    }
+
     /** Türschlösser: Kartenleser und Nummernpad, so schwer abzubauen wie der Sicherheitsblock. */
     public static final DeferredBlock<de.marcel1853.crazypc.door.DoorLockBlock> CARD_READER =
             BLOCKS.registerBlock("card_reader", p -> new de.marcel1853.crazypc.door.DoorLockBlock(p, de.marcel1853.crazypc.door.CardReader::new), p -> machine(p).strength(10.0f, 1200.0f));

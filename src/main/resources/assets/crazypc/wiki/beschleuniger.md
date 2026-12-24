@@ -4,7 +4,7 @@ Erledigt schwere Rechenarbeit, für die ein Lua-Programm viel zu lange braucht.
 @items crazypc:accelerator
 
 ## Aufstellen
-Neben den Computer stellen oder mit einem [Netzwerkkabel](leitungen) verbinden. Rechtsklick zeigt, wie viele Aufgaben er schon erledigt hat.
+Neben den Computer stellen oder mit einem [Netzwerkkabel](leitungen) verbinden. Rechtsklick öffnet das Fenster: Es zeigt die erledigten Aufgaben, und du kannst dort selbst einen Text verschlüsseln und entschlüsseln.
 
 ## Verschlüsseln und prüfen
 | Funktion | Wirkung |

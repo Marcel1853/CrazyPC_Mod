@@ -185,6 +185,10 @@ shaped("phone", ["ENE", "KHK", "E1E"])
 shaped("accelerator", ["HDH", "W2W", "PKP"])
 shaped("tablet", ["EgE", "WHW", "EQE"], Q="radio_modem")
 
+shaped("rail_switch", ["KpK", "TRT", "P1P"], T=M + "rail")
+shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
+shaped("rail_signal", ["PgP", "WHW", " I "])
+
 # ================ Leitungen ================
 shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)
 shaped("power_cable", ["UUU", "CRC", "UUU"], 8)

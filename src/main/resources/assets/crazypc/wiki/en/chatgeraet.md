@@ -4,7 +4,7 @@ Your computer reads what players nearby write and answers in the chat.
 @items crazypc:chat_station
 
 ## Setup
-Place it next to the computer or connect it with a [network cable](leitungen). Right-click shows its name and how far it hears: **64 blocks**. A server owner can change that.
+Place it next to the computer or connect it with a [network cable](leitungen). Right-click opens the window: set the name and the secret prefix there and send a test message. It hears **64 blocks** far. A server owner can change that.
 
 ## Commands
 | Function | Effect |

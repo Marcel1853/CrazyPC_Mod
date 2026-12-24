@@ -25,7 +25,10 @@ public record DoorActionPayload(int action, int value, String text) implements C
     public static void apply(ServerPlayer sp, DoorActionPayload p) {
         if (!(sp.containerMenu instanceof DoorMenu menu) || !menu.stillValid(sp) || !(sp.level().getBlockEntity(menu.pos) instanceof DoorLock be)) return;
         if (p.action() == CODE) {
-            if (be instanceof Keypad k && k.enter(sp, p.text())) sp.closeContainer();
+            if (be instanceof Keypad k) {
+                k.enter(sp, p.text());
+                menu.typed = true;
+            }
         } else if (be.manages(sp)) {
             switch (p.action()) {
                 case NEW_CODE -> {
@@ -33,7 +36,7 @@ public record DoorActionPayload(int action, int value, String text) implements C
                 }
                 case TIME -> be.setSeconds(p.value());
                 case GUESTS -> be.toggleGuests();
-                case COUPLE -> be.toggleCoupling();
+                case COUPLE -> be.recouple();
                 case REMOVE -> {
                     if (be instanceof CardReader r) r.remove(p.value());
                 }

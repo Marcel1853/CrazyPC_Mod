@@ -4,7 +4,7 @@ Druckt Texte und Bilder auf Papier. Den Ausdruck hängst du in einen Rahmen oder
 @items crazypc:printer crazypc:printout
 
 ## Drucken
-Leg **Papier** und **Tinte** ein: Tintenbeutel oder Farbstoff, eins reicht für 8 Seiten. Verbinde den Drucker mit dem Computer, direkt daneben oder mit einem [Netzwerkkabel](leitungen). Trichter und Item-Pipe füllen ihn auch.
+Leg **Papier** und **Farbstoff** ein. Jede Farbe hat ihren eigenen Tank, ein Farbstoff reicht für 8 Seiten. Tintenbeutel gehen als Schwarz, Weiß ist das Papier. Verbinde den Drucker mit dem Computer, direkt daneben oder mit einem [Netzwerkkabel](leitungen). Trichter und Item-Pipe füllen ihn auch.
 
 | Befehl | Wirkung |
 |---|---|
@@ -12,6 +12,8 @@ Leg **Papier** und **Tinte** ein: Tintenbeutel oder Farbstoff, eins reicht für 
 | `faxen <nummer> <datei>` | schickt es an einen anderen Drucker |
 
 Bilder malst du in der App [Malen](malen), dort gibt es auch einen Knopf zum Drucken.
+
+Eine Seite braucht jede Farbe, die auf ihr vorkommt. Fehlt eine, mischt der Drucker sie: Aus **Schwarz, Rot, Gelb und Blau** entsteht jede andere. Zeig im Fenster auf einen Tank, um den Vorrat zu sehen.
 
 ## Aufhängen
 Rechtsklick mit dem Ausdruck an eine Wand klebt ihn dort fest. Noch ein Rechtsklick dreht ihn, ein Schlag nimmt ihn wieder ab. In einen Rahmen passt er auch.
@@ -37,6 +39,7 @@ p.fax(101, "Bitte Kohle nachlegen")
 | `printScreen([titel, kopien])` | was dein Programm mit [gpu](grafik) gemalt hat |
 | `fax(nummer[, text, titel])` | faxen, ohne Text das Blatt im Scanner |
 | `copy([anzahl])` | Blatt im Scanner kopieren |
-| `getPaper()`, `getInk()`, `getQueue()`, `getState()`, `getNumber()` | Vorräte, Warteschlange, Zustand, Faxnummer |
+| `getInk([farbe])` | Seiten je Farbe, z. B. `getInk(colors.red)` |
+| `getPaper()`, `getQueue()`, `getState()`, `getNumber()` | Vorräte, Warteschlange, Zustand, Faxnummer |
 
 Ist alles gedruckt, kommt das Ereignis `printed`. Kommt ein Fax an, meldet er `fax` mit Nummer und Titel.

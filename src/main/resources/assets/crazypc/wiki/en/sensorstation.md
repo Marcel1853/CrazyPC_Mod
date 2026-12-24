@@ -3,6 +3,8 @@ Weather, time of day, players, animals and ores: the station tells your computer
 
 @items crazypc:sensor_station
 
+Right-click opens the window: it shows the readings, and you set the range for players there.
+
 ## Weather and surroundings
 | Function | Result |
 |---|---|

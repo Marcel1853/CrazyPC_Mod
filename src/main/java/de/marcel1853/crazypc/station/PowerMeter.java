@@ -10,7 +10,6 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -25,7 +24,7 @@ import org.jspecify.annotations.Nullable;
  * Stromzähler: Strom geht hinten hinein und vorn hinaus, nie zurück. Der Eingangspuffer füllt jeden Tick den Ausgang bis
  * zur Grenze auf – mehr kann also nicht hindurch, und was am Ausgang fehlt, ist der Durchfluss.
  */
-public class PowerMeter extends StationBlockEntity {
+public class PowerMeter extends StationBlockEntity implements DevicePanel {
     /** Mehr schafft auch die schnellste Stromleitung nicht. */
     public static final int MAX = 60_000;
     private static final int PERIOD = 20;
@@ -48,6 +47,8 @@ public class PowerMeter extends StationBlockEntity {
     private int filled;
     private long total, period;
     private double flow;
+    /** Durchfluss der letzten Minute, je Sekunde ein Wert. */
+    private final java.util.ArrayDeque<Integer> history = new java.util.ArrayDeque<>();
 
     public PowerMeter(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POWER_METER.get(), "power_meter", pos, state);
@@ -75,6 +76,8 @@ public class PowerMeter extends StationBlockEntity {
         if (server().getGameTime() % PERIOD != 0) return;
         flow = period / (double) PERIOD;
         period = 0;
+        history.addLast((int) Math.round(flow));
+        if (history.size() > 60) history.removeFirst();
         setLamp(flow > 0);
     }
 
@@ -89,9 +92,37 @@ public class PowerMeter extends StationBlockEntity {
 
     @Override
     protected void use(ServerPlayer p) {
-        Component max = !enabled ? Component.translatable("message.crazypc.meter_off") : limit >= MAX ? Component.translatable("message.crazypc.meter_free")
-                : Component.translatable("message.crazypc.meter_limit", limit);
-        p.sendOverlayMessage(Component.translatable("message.crazypc.power_meter", Math.round(flow), max));
+        DeviceMenu.open(p, this);
+    }
+
+    private static String number(long n) {
+        return String.format(java.util.Locale.GERMAN, "%,d", n);
+    }
+
+    @Override
+    public String wikiPage() {
+        return "stromzaehler";
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.graph("Letzte Minute", java.util.List.copyOf(history), history.stream().mapToInt(Integer::intValue).max().orElse(0));
+        r.info("Durchfluss", number(Math.round(flow)) + " FE/t");
+        r.info("Gezählt", number(total) + " FE");
+        r.toggle(1, "Strom durchlassen", enabled);
+        r.input(2, "Grenze in FE/t", limit >= MAX ? "" : String.valueOf(limit));
+        r.button(3, "Zähler auf 0", false);
+        computerRow(r);
+        r.text("Verbinde ihn mit einer Netzwerkleitung, dann liest ihn dein Computer aus. Leere Grenze heißt: alles darf durch.");
+    }
+
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        if (id == 1) enabled = !enabled;
+        else if (id == 2 && value.isBlank()) limit = MAX;
+        else if (id == 2 && value.strip().matches("\\d{1,9}")) limit = Math.min(MAX, Integer.parseInt(value.strip()));
+        else if (id == 3) total = 0;
+        setChanged();
     }
 
     @Override

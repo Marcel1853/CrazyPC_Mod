@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": "crazypc:microchip",
+    "I": "minecraft:iron_ingot",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PgP",
+    "WHW",
+    " I "
+  ],
+  "result": {
+    "id": "crazypc:rail_signal"
+  }
+}

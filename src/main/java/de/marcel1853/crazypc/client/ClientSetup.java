@@ -55,6 +55,7 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent e) ->
                 de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeMap()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlockTips::add);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -90,6 +91,7 @@ public final class ClientSetup {
         event.register(ModMenus.DOOR.get(), DoorScreen::new);
         event.register(ModMenus.PRINTER.get(), PrinterScreen::new);
         event.register(ModMenus.PHONE.get(), PhoneScreen::new);
+        event.register(ModMenus.DEVICE.get(), DeviceScreen::new);
         event.register(ModMenus.CONDUIT.get(), ConduitScreen::new);
     }
 
@@ -107,6 +109,7 @@ public final class ClientSetup {
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
         event.register(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, (p, ctx) -> PhoneScreen.receive(p));
+        event.register(de.marcel1853.crazypc.station.DevicePanel.State.TYPE, (p, ctx) -> DeviceScreen.receive(p));
         event.register(de.marcel1853.crazypc.door.DoorStatePayload.TYPE, (p, ctx) -> DoorScreen.receive(p));
         event.register(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, (p, ctx) -> SecurityScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));

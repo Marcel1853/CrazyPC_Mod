@@ -91,6 +91,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("phone", () -> new BlockEntityType<>(de.marcel1853.crazypc.phone.Phone::new, ModBlocks.PHONE.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.accel.Accelerator>> ACCELERATOR =
             BLOCK_ENTITIES.register("accelerator", () -> new BlockEntityType<>(de.marcel1853.crazypc.accel.Accelerator::new, ModBlocks.ACCELERATOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSwitch>> RAIL_SWITCH =
+            BLOCK_ENTITIES.register("rail_switch", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSwitch::new, ModBlocks.RAIL_SWITCH.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSensor>> RAIL_SENSOR =
+            BLOCK_ENTITIES.register("rail_sensor", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSensor::new, ModBlocks.RAIL_SENSOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSignal>> RAIL_SIGNAL =
+            BLOCK_ENTITIES.register("rail_signal", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSignal::new, ModBlocks.RAIL_SIGNAL.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.CardReader>> CARD_READER =
             BLOCK_ENTITIES.register("card_reader", () -> new BlockEntityType<>(de.marcel1853.crazypc.door.CardReader::new, ModBlocks.CARD_READER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.Keypad>> KEYPAD =

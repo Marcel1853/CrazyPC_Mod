@@ -3,7 +3,10 @@ package de.marcel1853.crazypc.block;
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.item.ServerBladeItem;
+import de.marcel1853.crazypc.netdev.BridgeAccess;
+import de.marcel1853.crazypc.netdev.NetDevice;
 import de.marcel1853.crazypc.netdev.NetDeviceBlock;
+import de.marcel1853.crazypc.netdev.NetDeviceKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -96,6 +99,13 @@ public class ServerRackBlock extends FacingEntityBlock implements ConduitTarget 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
+        if (stack.is(net.minecraft.world.item.Items.DIAMOND) && level.getBlockEntity(pos) instanceof ServerRackBlockEntity rack) {   // Funkbrücke privat machen
+            NetDevice d = rack.device(bayAt(hit, pos));
+            if (d != null && d.kind == NetDeviceKind.BRIDGE) {
+                if (player instanceof ServerPlayer sp) BridgeAccess.lock(d, sp, stack);
+                return InteractionResult.SUCCESS;
+            }
+        }
         if (!(stack.getItem() instanceof ServerBladeItem) && NetDeviceBlock.kindOf(stack) == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!(level.getBlockEntity(pos) instanceof ServerRackBlockEntity be)) return InteractionResult.PASS;
         int bay = bayAt(hit, pos);
@@ -108,7 +118,10 @@ public class ServerRackBlock extends FacingEntityBlock implements ConduitTarget 
             ItemStack one = stack.copyWithCount(1);
             // Mit Inhalt auch im Kreativmodus verbrauchen, sonst gäbe es dieselbe Festplatte zweimal
             boolean used = !player.isCreative() || !one.getComponentsPatch().isEmpty();
-            if (be.insert(bay, one) && used) stack.shrink(1);
+            if (be.insert(bay, one)) {
+                if (used) stack.shrink(1);
+                if (player instanceof ServerPlayer sp && be.device(bay) != null) BridgeAccess.own(be.device(bay), sp);
+            }
             level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.7f, 1.3f);
         }
         return InteractionResult.SUCCESS;

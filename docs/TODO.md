@@ -7,34 +7,24 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Neue Ideen (Marcel, 24.12.)
 
-- [ ] **Redstone-Leitung** wie bei Ender IO: eigene Leitung im Bündel, die ein Redstone-Signal weiterleitet
-- [ ] **Oberflächen von CrazyOS freispielen:** Am Anfang gibt es nur „Klassisch“, die anderen stellt man erst her
-  - Gedachte Reihenfolge: Klassisch → Startseite → Schreibtisch → Kommandozentrale (darf auch anders sein)
-  - Jede Oberfläche steckt auf einem Datenträger, z. B. einem USB-Stick, den man zur nächsten Stufe weiterbaut
-  - Man soll sie miteinander kombinieren können, bis man alle zusammen hat
-  - Möglich: Jede Oberfläche bringt eigene Funktionen mit, die erst mit ihrem Datenträger freigeschaltet werden
-  - Noch zu klären: Gilt das Freischalten je Computer oder je Spieler? Welche Funktionen gehören zu welcher Oberfläche?
-    Was passiert mit Computern, die heute schon eine andere Oberfläche zeigen?
-- [ ] **Programme aus dem Internet laden** wie bei CC:Tweaked: Code von anderen über Pastebin und GitHub holen
-  - Herunterladen (Import) ist das Ziel; Hochladen ist nicht nötig
-  - Noch zu klären: nur Pastebin und GitHub erlauben oder jede Adresse; in der Konfiguration abschaltbar; Größe begrenzen,
-    keine Zugriffe ins Heimnetz des Servers
-- [ ] **Netzwerke absichern:** Die Funkbrücke verbindet heute jeden, der ihren vierstelligen Code kennt oder errät
-  - Weg 1: Neu gesetzt ist sie öffentlich, Rechtsklick mit z. B. einem Diamanten macht sie privat
-  - Weg 2: eigener **Sicherheitsblock**, der das ganze Netz regelt: Spieler hinzufügen, sperren und wieder hinauswerfen
-  - Beides lässt sich verbinden (Diamant = nur Besitzer, Sicherheitsblock = Liste mit Rechten)
-  - Noch zu klären: Schützt der Block nur Funkverbindungen oder auch Kabel, Computer und Fenster im Netz? Was gilt, wenn
-    jemand den Block abbaut, ihm der Strom fehlt oder zwei davon in einem Netz stehen?
 - [ ] **Eigene Maschinen und Erze** (Erze werden in der Welt erzeugt) – Grundlage für die Rezepte unten
+
+## Veröffentlichung 0.0.1
+
+- [ ] Modrinth: Regeln verbieten Projekte, die überwiegend aus KI-Inhalten bestehen – Marcel entscheidet, ob und wie er dort anfragt
+- [ ] Mod-Seiten-Bild ohne KI (für Modrinth Pflicht); `docs/veroeffentlichung/logo_400.png` ist von Claude gemacht
+- [ ] Mit zwei echten Spielern auf einem Server testen (Sicherheitsblock, private Funkbrücke, gemeinsamer Computer)
+- [ ] Import einmal mit echter Datei von GitHub und Pastebin testen
 
 ## Rezepte (Marcels Ideen, erst nach den Maschinen und Erzen)
 
 - [ ] Wandmonitor und Erweiterter Wandmonitor
 - [ ] Musik-Radio, Soundkarten I–III
-- [ ] Switch, Router, Funkbrücke, Netzwerkspeicher
+- [ ] Switch, Router, Funkbrücke, Netzwerkspeicher, Sicherheitsblock
+- [ ] Oberflächen-Sticks: Startseite → Schreibtisch → Kommandozentrale
 - [ ] Server-Konsole und Holo-Steuertisch
 - [ ] Adapter
-- [ ] Schraubenschlüssel, Itemleitung, Leitungs-Upgrades I–III, Farbadapter
+- [ ] Schraubenschlüssel, Itemleitung, Redstoneleitung, Leitungs-Upgrades I–III, Farbadapter
 - [ ] Kohlegenerator (Rezept vorläufig)
 
 ## Im Spiel ansehen

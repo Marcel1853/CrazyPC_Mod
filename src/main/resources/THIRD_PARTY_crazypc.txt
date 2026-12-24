@@ -1,0 +1,7 @@
+CrazyPC contains the following third-party library, unmodified, as a separate jar file (META-INF/jarjar):
+
+JLayer 1.0.1.4 (com.googlecode.soundlibs:jlayer) - MP3 decoder by JavaZOOM
+License: GNU Lesser General Public License (LGPL)
+Source:  https://github.com/pdudits/soundlibs - http://www.javazoom.net/javalayer/javalayer.html
+
+You may replace this jar with your own compatible version.

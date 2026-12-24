@@ -1,7 +1,7 @@
 # Switch, Router, Funkbrücke und Netzwerkspeicher
 Mit diesen vier Geräten wird aus einzelnen Netzwerkleitungen ein richtiges Netzwerk. Rechtsklick öffnet das Fenster.
 
-@items crazypc:network_switch crazypc:network_router crazypc:network_bridge crazypc:network_storage
+@items crazypc:network_switch crazypc:network_router crazypc:network_bridge crazypc:network_storage crazypc:security_block
 
 ## Block oder Einschub
 Du kannst jedes Gerät einfach hinstellen – oder damit auf ein [Server-Rack](server) klicken, dann steckt es als Einschub im Rack. Dort gelten alle Leitungen, die am Rack hängen. Einstellungen und Festplatten bleiben beim Abbauen und Herausnehmen im Item.
@@ -11,6 +11,7 @@ Du kannst jedes Gerät einfach hinstellen – oder damit auf ein [Server-Rack](s
 |---|---|
 | Switch | 5 FE/t |
 | Router | 10 FE/t |
+| Sicherheitsblock | 5 FE/t |
 | Funkbrücke, Netzwerkspeicher | keiner |
 
 Schließe den Block an eine [Stromleitung](stromnetz) an; im Server-Rack kommt der Strom aus dem Rack. Ohne Strom leiten Switch und Router nichts weiter. Jedes Netz für sich läuft weiter. Nur die Farbe wechseln geht auch ohne Strom mit dem [Farbadapter](netzwerk).
@@ -34,6 +35,21 @@ Zwei Funkbrücken verbinden zwei Netze ohne Leitung dazwischen, bis 128 Blöcke 
 
 > Achtung: Ein Code gehört genau zwei Brücken. Benutzt ihn in Reichweite noch eine dritte, sind alle getrennt.
 
+**Privat machen:** Eine neue Funkbrücke ist öffentlich – wer den Code kennt, kann sich verbinden. Rechtsklick mit einem **Diamanten** macht sie privat (auch im Fenster möglich). Dann koppelt sie nur noch mit Brücken, die du selbst gesetzt hast, und nur du öffnest und baust sie ab. Machst du sie wieder öffentlich, kommt der Diamant zurück.
+
+## Sicherheitsblock
+Der Sicherheitsblock regelt, wer die Geräte in seinem Netz benutzen darf: Computer, Racks, Konsolen, Monitore und Netzwerkgeräte. Schließe ihn an eine Netzwerkleitung und an Strom an. Er gehört dem, der ihn setzt.
+
+- Im Fenster **erlaubst** oder **sperrst** du Spieler. Neue Spieler müssen dafür online sein. Das × nimmt sie wieder von der Liste.
+- Die Regel darüber gilt für alle anderen: **Nur erlaubte Spieler** oder **Alle dürfen, außer Gesperrte**.
+- Wer gesperrt wird, fliegt sofort aus einem offenen Computer.
+- Geschützte Geräte können Fremde auch nicht abbauen.
+- Funkbrücken im Netz koppeln nur mit Brücken von Spielern, die hinein dürfen.
+
+Ohne Strom kommt nur noch der Besitzer hinein. Stehen mehrere Sicherheitsblöcke im Netz, hat der älteste das Sagen. Operatoren kommen immer hinein.
+
+> Hinweis: Geschützt ist nur, was über Leitungen am Sicherheitsblock hängt. Leitungen selbst kann jeder abbauen – verlege sie am besten in der Wand. Netze hinter einer Funkbrücke brauchen einen eigenen Sicherheitsblock.
+
 ## Netzwerkspeicher
 Setze bis zu vier [Festplatten](speicher) ein. Alle Computer im Netz sehen sie zusammen als **einen** Ordner, zum Beispiel `/nas_0` – auch in der App Dateien. Jede Datei liegt ganz auf einer Platte: Nimmst du eine heraus, fehlen nur deren Dateien.
 
@@ -48,11 +64,12 @@ Die Geräte heißen im Netz `switch_0`, `router_0`, `bridge_0` und `nas_0`. Farb
 
 | Gerät | Methoden |
 |---|---|
-| alle | `isWorking()`, `isPowered()` |
+| die vier Netzwerkgeräte | `isWorking()`, `isPowered()` |
 | Switch | `getPorts()`, `setPort(farbe, an)` |
 | Router | `getPorts()`, `setPort(farbe, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", erlaubt)` |
 | Funkbrücke | `getCode()`, `setCode(code)`, `getDistance()` |
 | Netzwerkspeicher | `getMountPath()`, `getFreeSpace()`, `getCapacity()` |
+| Sicherheitsblock | `isAllowed(name)`, `getPlayers()`, `getOwner()`, `isOpen()`, `isPowered()` (nur lesen) |
 
 ```lua
 local sw = peripheral.find("network_switch")

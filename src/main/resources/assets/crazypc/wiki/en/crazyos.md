@@ -13,7 +13,14 @@ CrazyOS is your computer's interface. You choose how it looks.
 | Settings (Einstellungen) | choose interface, wallpaper and color |
 
 ## Four interfaces
-Pick the look in the **settings** app. It only applies to you, on every computer.
+@items crazypc:interface_stick_1 crazypc:interface_stick_2 crazypc:interface_stick_3
+
+A new computer only knows **Classic**. The other interfaces come with an **interface stick**: right-click the computer, the blade in the rack or a connected monitor with it. The stick is not used up and works for any number of computers.
+
+- **Combine:** pick up a stick in your inventory and right-click it on another one. One stick then has the interfaces of both.
+- If you break a computer, the installation is gone. Blades keep it.
+
+Then choose the look under **Settings**. It only applies to you. If a computer does not have your interface, you see the highest one installed there.
 
 | Interface | What it is like |
 |---|---|

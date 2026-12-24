@@ -13,6 +13,7 @@ import de.marcel1853.crazypc.conduit.WiredNetworks.Port;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.item.PartItem;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.security.PlayerRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.DataComponentGetter;
@@ -96,6 +97,10 @@ public final class NetDevice implements Peripheral {
         config = c;
         WiredNetworks.invalidate();
         owner.netChanged();
+    }
+
+    public Owner owner() {
+        return owner;
     }
 
     public PoolMount pool() {
@@ -187,26 +192,31 @@ public final class NetDevice implements Peripheral {
 
     /** Gegenstück der Funkbrücke; null, wenn keines da ist oder der Code in Reichweite mehrfach vergeben wurde. */
     public @Nullable NetDevice partner() {
-        List<NetDevice> mine = sameCode();
+        List<NetDevice> mine = sameCode(true);
         if (mine.size() != 1) return null;
-        return mine.get(0).sameCode().size() == 1 ? mine.get(0) : null;
+        List<NetDevice> theirs = mine.get(0).sameCode(true);
+        return theirs.size() == 1 && theirs.get(0) == this ? mine.get(0) : null;
     }
 
-    private List<NetDevice> sameCode() {
+    /** Brücken mit demselben Code in Reichweite: die, mit denen gekoppelt werden darf, oder (accepted = false) die gesperrten. */
+    private List<NetDevice> sameCode(boolean accepted) {
         List<NetDevice> out = new ArrayList<>();
         if (!active || config.code() == 0) return out;
         for (NetDevice d : BRIDGES) {
             if (d != this && d.active && d.config.code() == config.code() && d.owner.netLevel() == owner.netLevel()
-                    && d.owner.netPos().distSqr(owner.netPos()) <= (double) BRIDGE_RANGE * BRIDGE_RANGE) out.add(d);
+                    && d.owner.netPos().distSqr(owner.netPos()) <= (double) BRIDGE_RANGE * BRIDGE_RANGE
+                    && BridgeAccess.accepts(this, d) == accepted) out.add(d);
         }
-        return out;
+        // Eine private Verbindung geht vor: Fremde mit demselben Code stören sie nicht
+        List<NetDevice> safe = out.size() < 2 ? List.of() : out.stream().filter(d -> config.locked() || d.config.locked()).toList();
+        return safe.isEmpty() ? out : safe;
     }
 
-    /** Entfernung zum Gegenstück, −1 = keines, −2 = Code mehrfach vergeben. */
+    /** Entfernung zum Gegenstück, −1 = keines, −2 = Code mehrfach vergeben, −3 = Gegenstück gesperrt. */
     public int distance() {
         NetDevice p = partner();
         if (p != null) return (int) Math.round(Math.sqrt(p.owner.netPos().distSqr(owner.netPos())));
-        return sameCode().isEmpty() ? -1 : -2;
+        return !sameCode(true).isEmpty() ? -2 : sameCode(false).isEmpty() ? -1 : -3;
     }
 
     /** Angeschlossene Kabelfarben als Bitmaske. */
@@ -317,6 +327,7 @@ public final class NetDevice implements Peripheral {
 
     /** Nur geänderte Einstellungen ans Item, damit neue Geräte weiter stapeln. */
     public @Nullable NetConfig itemConfig() {
-        return config.equals(NetConfig.initial(kind)) ? null : config;
+        NetConfig c = config.withOwner(PlayerRef.NONE);   // den Besitzer bestimmt, wer das Gerät neu setzt
+        return c.equals(NetConfig.initial(kind)) ? null : c;
     }
 }

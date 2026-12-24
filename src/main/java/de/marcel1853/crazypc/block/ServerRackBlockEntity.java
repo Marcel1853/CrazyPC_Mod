@@ -1,6 +1,7 @@
 package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
@@ -89,9 +90,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         return -1;
     }
 
-    // ==================================================================
-    // Einschübe einsetzen und herausnehmen
-    // ==================================================================
+    // ------------------------------------------------------------------ Einschübe einsetzen und herausnehmen
 
     /** Setzt einen Einschub (Teile, ID und Name aus dem Item) oder ein Netzwerkgerät ein. */
     public boolean insert(int bay, ItemStack blade) {
@@ -106,6 +105,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         for (int i = 0; i < list.size(); i++) u.getParts().setItem(i, list.get(i));
         Integer id = blade.get(ModComponents.BLADE_ID.get());
         if (id != null) u.setComputerId(id);
+        u.interfaces = blade.getOrDefault(ModComponents.INTERFACES.get(), id == null ? 0 : Interfaces.ALL);   // Einschübe von früher: alle
         String label = blade.get(ModComponents.BLADE_LABEL.get());
         if (label != null) u.setLabel(label);
         units[bay] = u;
@@ -136,7 +136,10 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         List<ItemStack> parts = new ArrayList<>();
         for (int i = 0; i < u.getParts().getContainerSize(); i++) parts.add(u.getParts().getItem(i).copy());
         stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(parts));
-        if (u.getComputerId() >= 0) stack.set(ModComponents.BLADE_ID.get(), u.getComputerId());
+        if (u.getComputerId() >= 0) {
+            stack.set(ModComponents.BLADE_ID.get(), u.getComputerId());
+            stack.set(ModComponents.INTERFACES.get(), u.interfaces);
+        }
         if (u.getLabel() != null) stack.set(ModComponents.BLADE_LABEL.get(), u.getLabel());
         bayChanged(bay);
         return stack;
@@ -173,9 +176,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         if (!player.getInventory().add(stack) && level != null) Block.popResource(level, worldPosition, stack);
     }
 
-    // ==================================================================
-    // ComputerUnit.Owner
-    // ==================================================================
+    // ------------------------------------------------------------------ ComputerUnit.Owner
 
     @Override
     public @Nullable Level ownerLevel() {
@@ -209,9 +210,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         refreshLook();
     }
 
-    // ==================================================================
-    // Anblick (eingebaute Teile) an die Clients
-    // ==================================================================
+    // ------------------------------------------------------------------ Anblick (eingebaute Teile) an die Clients
 
     private int[] computeLook() {
         int[] out = new int[BAYS];
@@ -321,9 +320,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         return out;
     }
 
-    // ==================================================================
-    // Tick, Lebenszyklus, Speichern
-    // ==================================================================
+    // ------------------------------------------------------------------ Tick, Lebenszyklus, Speichern
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ServerRackBlockEntity be) {
         for (ComputerUnit u : be.units) if (u != null) u.tick((ServerLevel) level);

@@ -31,13 +31,10 @@ public class ConduitBlockEntity extends BlockEntity {
     public static final ModelProperty<Integer> CONTENT = new ModelProperty<>();
     /** Für das Modell: Belegung der vier Plätze (je 5 Bit: Art + 1, 0 = frei). */
     public static final ModelProperty<Integer> SLOTS = new ModelProperty<>();
-
     /** Für das Modell: Sperren an den Anschlüssen (siehe {@link ConduitGeometry#blocked}). */
     public static final ModelProperty<Long> BLOCKED = new ModelProperty<>();
-
-    /** Für das Modell: Seiten mit Inventar (Bits 0–5) bzw. Tank (Bits 6–11) daneben. */
+    /** Für das Modell: Seiten mit Inventar (Bits 0–5), Tank (Bits 6–11) und von Hand angeschlossenem Redstone (Bits 12–17). */
     public static final ModelProperty<Integer> HANDLER_SIDES = new ModelProperty<>();
-
     /** Für das Modell: Farbadapter, siehe {@link Adapters}. */
     public static final ModelProperty<Long> ADAPTERS = new ModelProperty<>();
 
@@ -49,6 +46,10 @@ public class ConduitBlockEntity extends BlockEntity {
     /** Einstellungen je Platz · 6 + Seite, nur wenn etwas eingestellt ist. */
     private final Map<Integer, ConnectorSettings> settings = new HashMap<>();
     private boolean signal;
+    private int signalPower;
+    /** Nur Server: zuletzt berechnetes Redstone-Netz, und ob ein Nachbar sich seitdem gemeldet hat. */
+    WiredNetworks.@Nullable Net redstoneNet;
+    boolean redstoneDirty;
     /** Im Kreativmodus abgebaut: nichts fallen lassen. */
     boolean noDrops;
 
@@ -105,6 +106,7 @@ public class ConduitBlockEntity extends BlockEntity {
 
     public boolean remove(int type) {
         if (!has(type)) return false;
+        if (type == ConduitTypes.REDSTONE) silence();
         for (Direction d : Direction.values()) if (Adapters.own(adapters, d) == type) removeAdapter(d, true);
         types &= ~(1 << type);
         int s = slotOf(type);
@@ -118,31 +120,7 @@ public class ConduitBlockEntity extends BlockEntity {
         return true;
     }
 
-    /**
-     * Plätze aus älteren Welten auf die festen Plätze bringen. Liegen dort zwei Netzwerkkabel derselben Farbgruppe
-     * im selben Block, bekommt das zweite den nächsten freien Platz (und an der Blockgrenze ein Kupplungsstück).
-     */
-    private void fixSlots() {
-        int fixed = 0;
-        int[] ordered = ConduitTypes.ordered(types);
-        java.util.List<Integer> rest = new java.util.ArrayList<>();
-        for (int t : ordered) {
-            int s = ConduitGeometry.fixedSlot(t);
-            if (ConduitGeometry.slotType(fixed, s) < 0) fixed = ConduitGeometry.withSlot(fixed, s, t);
-            else rest.add(t);
-        }
-        for (int t : rest) {
-            for (int s = 0; s < ConduitTypes.MAX_PER_BLOCK; s++) {
-                if (ConduitGeometry.slotType(fixed, s) < 0) {
-                    fixed = ConduitGeometry.withSlot(fixed, s, t);
-                    break;
-                }
-            }
-        }
-        slots = fixed;
-    }
-
-    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung). */
+    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung), dazu Redstone von Hand (Bits 12–17). */
     public int handlerSides() {
         return sides;
     }
@@ -153,9 +131,10 @@ public class ConduitBlockEntity extends BlockEntity {
         for (Direction d : Direction.values()) {
             BlockPos n = worldPosition.relative(d);
             if (!sl.isLoaded(n)) {   // nicht geladen: Stand behalten
-                found |= sides & (1 | 1 << 6) << d.ordinal();
+                found |= sides & (1 | 1 << 6 | 1 << 12) << d.ordinal();
                 continue;
             }
+            if (has(ConduitTypes.REDSTONE) && !sl.isEmptyBlock(n)) found |= sides & 1 << d.ordinal() + 12;
             Direction to = d.getOpposite();
             if (has(ConduitTypes.ITEMS) && sl.getCapability(Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
             if (has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
@@ -174,6 +153,45 @@ public class ConduitBlockEntity extends BlockEntity {
     /** Nimmt der Nachbar an Seite d diese Leitung an (auch wenn sie dort abgeklemmt ist)? */
     public boolean accepted(int type, Direction d) {
         return level != null && ConduitGeometry.accepts(type, level.getBlockState(worldPosition.relative(d)), sides, d);
+    }
+
+    // ------------------------------------------------------------------ Redstone
+
+    /** Signal (0–15), das die Redstone-Leitung hier führt. */
+    public int signalPower() {
+        return signalPower;
+    }
+
+    /** Setzt das Signal; true, wenn es sich geändert hat. */
+    boolean setSignalPower(int power) {
+        if (power == signalPower) return false;
+        signalPower = power;
+        setChanged();
+        checkSignal();
+        return true;
+    }
+
+    /** Leitung kommt weg: Signal abschalten und die Nachbarn wecken. */
+    private void silence() {
+        if (signalPower == 0) return;
+        signalPower = 0;
+        if (level instanceof ServerLevel sl) RedstoneNetworks.wakeAll(sl, this);
+    }
+
+    /** Lässt sich die Redstone-Leitung an Seite d von Hand anschließen (Block, der nicht von selbst mit Redstone arbeitet)? */
+    boolean canAttachRedstone(Direction d) {
+        return level != null && has(ConduitTypes.REDSTONE) && !accepted(ConduitTypes.REDSTONE, d) && beside(d) == null
+                && !level.isEmptyBlock(worldPosition.relative(d));
+    }
+
+    public void attachRedstone(Direction d) {
+        if (canAttachRedstone(d)) sides |= 1 << d.ordinal() + 12;
+        changed();
+    }
+
+    /** Liegt am Leitungsblock ein Signal an – von einem Nachbarn oder von der Redstone-Leitung im selben Bündel? */
+    static boolean powered(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof ConduitBlockEntity c && c.signalPower > 0 || level.hasNeighborSignal(pos);
     }
 
     // ------------------------------------------------------------------ Farbadapter
@@ -238,7 +256,7 @@ public class ConduitBlockEntity extends BlockEntity {
     /** Server: Hat sich das Redstone-Signal geändert und hört ein Anschluss darauf, gelten die Netze nicht mehr. */
     void checkSignal() {
         if (level == null || settings.isEmpty()) return;
-        boolean now = level.hasNeighborSignal(worldPosition);
+        boolean now = powered(level, worldPosition);
         if (now == signal) return;
         signal = now;
         if (settings.values().stream().anyMatch(s -> s.redstone != ConnectorSettings.Redstone.ALWAYS)) WiredNetworks.invalidate();
@@ -265,10 +283,10 @@ public class ConduitBlockEntity extends BlockEntity {
 
     /** Anschluss der Leitung an Seite d einstellen: Summe aus NO_INSERT und NO_EXTRACT, 0 = alles erlaubt. */
     public void setBlocked(int type, Direction d, int value) {
-        int slot = slotOf(type);
-        if (slot < 0) return;
-        blocked = ConduitGeometry.withBlocked(blocked, slot, d, value & ConduitGeometry.OFF);
+        if (!has(type)) return;
+        blocked = ConduitGeometry.withBlocked(blocked, slotOf(type), d, value & ConduitGeometry.OFF);
         changed();
+        if (type == ConduitTypes.REDSTONE && level instanceof ServerLevel sl) RedstoneNetworks.wake(sl, worldPosition, d);
     }
 
     private void changed() {
@@ -283,9 +301,10 @@ public class ConduitBlockEntity extends BlockEntity {
     }
 
     /** Strom, Items und Flüssigkeiten im Netz verteilen (rechnet nur auf dem ersten Bündel). */
-    public static void serverTick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, ConduitBlockEntity be) {
+    public static void serverTick(Level level, BlockPos pos, BlockState state, ConduitBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
         if (be.has(ConduitTypes.POWER)) PowerNetworks.tick(sl, pos);
+        if (be.has(ConduitTypes.REDSTONE)) RedstoneNetworks.tick(sl, pos, be);
         be.checkSignal();
         boolean items = be.has(ConduitTypes.ITEMS), water = be.has(ConduitTypes.WATER);
         if (!items && !water) return;
@@ -296,7 +315,19 @@ public class ConduitBlockEntity extends BlockEntity {
     }
 
     @Override
+    public void onLoad() {   // kommt ein Nachbarchunk dazu, geht das Netz dort weiter
+        super.onLoad();
+        if (level instanceof ServerLevel) WiredNetworks.invalidate();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        if (level instanceof ServerLevel) WiredNetworks.invalidate();
+    }
+
+    @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        silence();
         if (level != null && !noDrops) {
             for (int t : ConduitTypes.ordered(types)) {
                 Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(t).get()));
@@ -320,6 +351,7 @@ public class ConduitBlockEntity extends BlockEntity {
         out.putInt("Types", types);
         out.putLong("Blocked", blocked);
         out.putInt("Slots", slots);
+        if (signalPower != 0) out.putInt("Signal", signalPower);
         if (sides != 0) out.putInt("ItemSides", sides);
         if (adapters != 0) out.putLong("Adapters", adapters);
         settings.values().removeIf(ConnectorSettings::isDefault);
@@ -340,21 +372,17 @@ public class ConduitBlockEntity extends BlockEntity {
         types = in.getIntOr("Types", 0);
         slots = in.getIntOr("Slots", 0);
         sides = in.getIntOr("ItemSides", 0);
-        fixSlots();
+        signalPower = in.getIntOr("Signal", 0);
+        slots = ConduitGeometry.fixedSlots(types);
         blocked = in.getLongOr("Blocked", 0);
         adapters = in.getLongOr("Adapters", 0);
         settings.clear();
         for (ValueInput i : in.childrenListOrEmpty("Connectors")) settings.put(i.getIntOr("At", 0), ConnectorSettings.load(i));
-        int disabled = in.getIntOr("Disabled", 0);   // Stand bis 0.1.0: ganze Seiten abgeklemmt
-        for (Direction d : Direction.values()) {
-            if ((disabled & 1 << d.ordinal()) == 0) continue;
-            for (int s = 0; s < ConduitTypes.MAX_PER_BLOCK; s++) blocked = ConduitGeometry.withBlocked(blocked, s, d, ConduitGeometry.OFF);
-        }
+        blocked = ConduitGeometry.withDisabled(blocked, in.getIntOr("Disabled", 0));   // Stand bis 0.1.0: ganze Seiten abgeklemmt
         if (level != null && level.isClientSide() && (oldTypes != types || oldBlocked != blocked || oldSlots != slots || oldSides != sides
                 || oldAdapters != adapters)) {
             requestModelDataUpdate();
-            BlockState s = getBlockState();
-            level.sendBlockUpdated(worldPosition, s, s, Block.UPDATE_CLIENTS);
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }
 

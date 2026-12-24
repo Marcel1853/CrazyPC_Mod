@@ -40,6 +40,11 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         List<Button> out = new ArrayList<>();
         int now = menu.selected(), type = menu.type(now), off = menu.blocked(now);
         if (type < 0) return out;
+        if (type == ConduitTypes.REDSTONE) {
+            out.add(new Button(ConduitMenu.INSERT, 8, 36, 168, 18, null, tr("Signal ausgeben"), (off & ConduitGeometry.NO_INSERT) == 0, tr("Leitung → Gerät")));
+            out.add(new Button(ConduitMenu.EXTRACT, 8, 56, 168, 18, null, tr("Signal aufnehmen"), (off & ConduitGeometry.NO_EXTRACT) == 0, tr("Gerät → Leitung")));
+            return out;
+        }
         if (menu.directional(now)) {
             out.add(new Button(ConduitMenu.INSERT, 8, 36, 168, 18, null, tr("Einfügen"), (off & ConduitGeometry.NO_INSERT) == 0, tr("Leitung → Gerät")));
             out.add(new Button(ConduitMenu.EXTRACT, 8, 56, 168, 18, null, tr("Entnehmen"), (off & ConduitGeometry.NO_EXTRACT) == 0, tr("Gerät → Leitung")));
@@ -135,8 +140,10 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         int now = menu.selected(), type = menu.type(now), off = menu.blocked(now);
         if (type < 0) return;
         g.text(font, icon(type).getHoverName(), 8, 22, Theme.MUTED, false);
-        boolean closed = off == ConduitGeometry.OFF;
+        boolean closed = off == ConduitGeometry.OFF, redstone = type == ConduitTypes.REDSTONE;
+        if (redstone) g.text(font, tr("Signalstärke: ") + menu.signal(), 8, 82, menu.signal() > 0 ? Theme.TEXT : Theme.MUTED, false);
         String state = closed ? tr("getrennt") : !menu.directional(now) ? "" : off == 0 ? tr("beides")
+                : redstone ? off == ConduitGeometry.NO_INSERT ? tr("nur aufnehmen") : tr("nur ausgeben")
                 : off == ConduitGeometry.NO_INSERT ? tr("nur Entnehmen") : tr("nur Einfügen");
         g.text(font, state, imageWidth - 8 - font.width(state), 22, closed ? Theme.BAD : Theme.WARN, false);
     }

@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Fenster eines Geräteanschlusses (wie bei Ender IO): ein Reiter je Leitung. Strom, Items und Wasser am Tank haben Einfügen
- * und Entnehmen, Netzwerk und Kühlkreislauf nur verbunden oder getrennt. Redstone gibt es überall, Verteilung, Filter und
+ * und Entnehmen, Netzwerk und Kühlkreislauf nur verbunden oder getrennt. Redstone gibt es überall außer an der Redstone-Leitung selbst, Verteilung, Filter und
  * Upgrade bei Items und Wasser.
  */
 public class ConduitMenu extends AbstractContainerMenu {
@@ -54,11 +54,11 @@ public class ConduitMenu extends AbstractContainerMenu {
                 if (i == 4) return selected;
                 if (i == 5) {
                     ConnectorSettings s = be.settings(selected, side);
-                    return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0);
+                    return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0) | be.signalPower() << 6;
                 }
                 int type = ConduitGeometry.slotType(be.slots(), i);
                 if (type < 0 || !be.accepted(type, side)) return 0;
-                boolean directional = type == ConduitTypes.POWER || type == ConduitTypes.ITEMS || type == ConduitTypes.WATER && be.tankAt(side);
+                boolean directional = type == ConduitTypes.POWER || type == ConduitTypes.ITEMS || type == ConduitTypes.REDSTONE || type == ConduitTypes.WATER && be.tankAt(side);
                 return type + 1 | ConduitGeometry.blocked(be.blocked(), i, side) << 5 | (directional ? 128 : 0);
             }
 
@@ -162,6 +162,11 @@ public class ConduitMenu extends AbstractContainerMenu {
         return filters(selectedType()) && directional(selected());
     }
 
+    /** Signal, das die Redstone-Leitung gerade führt. */
+    public int signal() {
+        return data.get(5) >> 6 & 15;
+    }
+
     public Redstone redstone() {
         return Redstone.values()[Math.min(2, data.get(5) & 3)];
     }
@@ -197,6 +202,7 @@ public class ConduitMenu extends AbstractContainerMenu {
             });
             return true;
         }
+        if (type == ConduitTypes.REDSTONE) return false;   // ihr eigenes Signal kann sie nicht schalten
         if (action != REDSTONE && !(filters(type) && directional(slot))) return false;
         ConnectorSettings s = conduit.editSettings(type, side);
         switch (action) {

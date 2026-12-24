@@ -1,0 +1,50 @@
+<!-- Text für die Mod-Seite: erst Englisch (Pflicht auf beiden Seiten), dann Deutsch.
+Kurzbeschreibung: Build real computers from parts and program them in Lua or with visual blueprints. -->
+
+# CrazyPC
+
+Put a processor, memory, a drive and a graphics card into a case, connect power and switch it on. Your computer starts CrazyOS, where you write Lua programs or click them together from blueprint nodes.
+
+## What you can do
+- **Computers and servers:** all-in-ones, towers and server racks with exchangeable parts. They need energy (FE), get warm and need cooling, by air or water.
+- **CrazyOS:** editor, files, terminal, system monitor, blueprint editor and an in-game wiki. Choose from four interfaces; new computers start with the classic one, interface sticks add the others.
+- **Monitors:** place monitors side by side to form large touch screens.
+- **Networks:** colored network conduits, switch, router, wireless bridge, network storage and radio between dimensions.
+- **Conduits:** network, energy, water, item and redstone conduits share one block.
+- **Security:** make wireless bridges private, or decide with a security block who may use the devices in your network.
+- **Music and radio:** sound cards, speakers and radio broadcasts. Simple Voice Chat is supported but not required.
+
+## Good to know
+- This is an **alpha version**. Back up your world.
+- **Some blocks and items have no crafting recipe yet** and are only available in creative mode, for example the network devices, the wrench and the interface sticks. Recipes, machines and ores are planned.
+- Two or more players on one server have only been tested automatically so far.
+- **Internet access:** computers can download text files when a player asks for it (`import`, `pastebin`, `wget`, `http.get`). Only Pastebin and GitHub are allowed by default, over https and read-only. CrazyPC adds no telemetry. Server owners can turn this off or change the list in the config.
+- **AI disclosure:** large parts of the code, textures, models and texts were created with AI assistance (Claude), directed and tested by the author.
+- Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.
+
+Requires Minecraft 26.3 and NeoForge 26.3.0.113 or newer, on client and server.
+
+---
+
+# CrazyPC auf Deutsch
+
+Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schließe Strom an und schalte ein. Dein Computer startet CrazyOS. Dort schreibst du Programme in Lua oder klickst sie aus Blueprint-Bausteinen zusammen.
+
+## Das kannst du machen
+- **Computer und Server:** All-in-Ones, Tower und Server-Racks mit austauschbaren Teilen. Sie brauchen Strom (FE), werden warm und brauchen Kühlung mit Luft oder Wasser.
+- **CrazyOS:** Editor, Dateien, Terminal, Systemmonitor, Blueprint-Editor und ein Wiki im Spiel. Es gibt vier Oberflächen; neue Computer beginnen mit der klassischen, Oberflächen-Sticks bringen die anderen.
+- **Monitore:** nebeneinander gesetzt werden sie zu großen Touch-Bildschirmen.
+- **Netzwerke:** farbige Netzwerkleitungen, Switch, Router, Funkbrücke, Netzwerkspeicher und Funk zwischen den Dimensionen.
+- **Leitungen:** Netzwerk, Strom, Wasser, Items und Redstone teilen sich einen Block.
+- **Sicherheit:** Funkbrücken privat machen oder mit dem Sicherheitsblock festlegen, wer die Geräte im Netz benutzen darf.
+- **Musik und Radio:** Soundkarten, Lautsprecher und Sendungen. Simple Voice Chat wird unterstützt, ist aber nicht nötig.
+
+## Gut zu wissen
+- Das ist eine **Alpha-Version**. Sichere deine Welt vorher.
+- **Einige Blöcke und Items haben noch kein Rezept** und sind nur im Kreativmodus zu haben, zum Beispiel die Netzwerkgeräte, der Schraubenschlüssel und die Oberflächen-Sticks. Rezepte, Maschinen und Erze sind geplant.
+- Mehrere Spieler auf einem Server sind bisher nur automatisch getestet.
+- **Internet:** Computer können Textdateien laden, wenn ein Spieler das auslöst (`import`, `pastebin`, `wget`, `http.get`). Erlaubt sind ab Werk nur Pastebin und GitHub, über https und nur lesend. CrazyPC sendet keine Nutzungsdaten. Serverbetreiber können das abschalten oder die Liste ändern.
+- **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI-Hilfe (Claude) entstanden, angeleitet und getestet vom Autor.
+- Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.
+
+Benötigt Minecraft 26.3 und NeoForge 26.3.0.113 oder neuer, auf Client und Server.

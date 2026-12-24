@@ -19,13 +19,14 @@ final class FilesApp extends OsApp {
     private String dir = "";
     private FsCache.Entry selected;
     private int scroll;
-    private final FlatButton up, newFolder, newFile, open, run, rename, delete;
+    private final FlatButton up, load, newFolder, newFile, open, run, rename, delete;
     private final List<int[]> crumbs = new ArrayList<>(); // x, Breite je Pfadteil
     private final List<String> crumbPaths = new ArrayList<>();
 
     FilesApp(DesktopScreen os) {
         super(os);
         up = new FlatButton("↑", Theme.ACCENT, false, () -> navigate(FsCache.parent(dir)));
+        load = new FlatButton(tr("Importieren"), Theme.ACCENT, false, this::importFile);
         newFolder = new FlatButton(tr("Neuer Ordner"), Theme.ACCENT, false, this::createFolder);
         newFile = new FlatButton(tr("Neue Datei"), Theme.ACCENT, true, this::createFile);
         open = new FlatButton(tr("Öffnen"), Theme.ACCENT, true, () -> activate(selected));
@@ -89,6 +90,19 @@ final class FilesApp extends OsApp {
     private void createFile() {
         String d = dir;
         os.prompt(tr("Neue Datei in /") + d, tr("programm.lua"), name -> fsOp(FsRequestPayload.WRITE, FsCache.join(d, name), "", null));
+    }
+
+    /** Programm von Pastebin oder GitHub in den offenen Ordner holen. */
+    private void importFile() {
+        String d = dir;
+        os.promptText(tr("Pastebin-Code oder GitHub-Adresse"), "", address -> {
+            if (address.isBlank()) return;
+            os.toast(tr("Lade …"), Theme.ACCENT);
+            os.request(FsRequestPayload.IMPORT, d, address, r -> {
+                os.toast(r.ok() ? tr("Gespeichert: ") + "/" + r.path() : r.text(), r.ok() ? Theme.OK : Theme.BAD);
+                os.cache.refresh(d);
+            });
+        });
     }
 
     private void renameSelected() {
@@ -181,6 +195,9 @@ final class FilesApp extends OsApp {
         newFolder.at(newFile.x - fw - 4, y + 5, fw, 14);
         newFile.draw(g, font(), mx, my);
         newFolder.draw(g, font(), mx, my);
+        int lw = FlatButton.widthFor(font(), load.label);
+        load.at(newFolder.x - lw - 4, y + 5, lw, 14);
+        load.draw(g, font(), mx, my);
     }
 
     private void drawRow(GuiGraphicsExtractor g, FsCache.Entry e, int ry, int cName, int cSize, int cType, int mx, int my, int top, int bottom) {
@@ -226,7 +243,7 @@ final class FilesApp extends OsApp {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button, boolean doubleClick) {
-        for (FlatButton b : new FlatButton[]{up, newFolder, newFile, open, run, rename, delete}) if (b.click(mx, my)) return true;
+        for (FlatButton b : new FlatButton[]{up, load, newFolder, newFile, open, run, rename, delete}) if (b.click(mx, my)) return true;
         for (int i = 0; i < crumbs.size() - 1; i++) {
             int[] c = crumbs.get(i);
             if (in(mx, my, c[0], y + 5, c[1], 14)) {

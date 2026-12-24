@@ -16,3 +16,4 @@ Die Quelle der Wahrheit sind die Python-Skripte in `tools/assets/` (`design_*.py
 
 Hinweis: Blockbench (Flatpak) darf nicht direkt ins Projekt schreiben – erst nach `~/Dokumente` speichern, dann hierher
 verschieben.
+- `sicherheitsblock.bbmodel` – Sicherheitsblock aus und an

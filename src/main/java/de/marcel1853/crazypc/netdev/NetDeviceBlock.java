@@ -5,9 +5,12 @@ import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -55,6 +58,21 @@ public class NetDeviceBlock extends FacingEntityBlock implements ConduitTarget {
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.NET_DEVICE.get(), NetDeviceBlockEntity::serverTick);
+    }
+
+    /** Wer eine Funkbrücke setzt, dem gehört sie. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, by, stack);
+        if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof NetDeviceBlockEntity be) BridgeAccess.own(be.device(), p);
+    }
+
+    /** Ein Diamant macht die Funkbrücke privat. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (kind != NetDeviceKind.BRIDGE || !stack.is(Items.DIAMOND)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (player instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof NetDeviceBlockEntity be) BridgeAccess.lock(be.device(), p, stack);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

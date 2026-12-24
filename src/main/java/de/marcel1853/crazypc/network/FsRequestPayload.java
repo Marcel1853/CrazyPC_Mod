@@ -15,7 +15,9 @@ import net.minecraft.resources.Identifier;
 public record FsRequestPayload(BlockPos pos, int slot, int req, int op, String path, String arg) implements CustomPacketPayload {
     public static final int LIST = 0, READ = 1, WRITE = 2, MKDIR = 3, DELETE = 4, MOVE = 5, COPY = 6, NODES = 7,
             /** Angeschlossene Geräte: Einträge „name|art“. */
-            DEVICES = 8;
+            DEVICES = 8,
+            /** Programm aus dem Internet holen: path = Ordner, arg = Adresse. */
+            IMPORT = 9;
 
     public static final Type<FsRequestPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "fs_request"));
     public static final StreamCodec<ByteBuf, FsRequestPayload> CODEC = StreamCodec.composite(

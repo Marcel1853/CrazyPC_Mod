@@ -1,6 +1,8 @@
 package de.marcel1853.crazypc.netdev;
 
 import de.marcel1853.crazypc.core.init.ModMenus;
+import de.marcel1853.crazypc.security.PlayerRef;
+import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -21,11 +23,12 @@ import java.util.function.BooleanSupplier;
 
 /** Fenster eines Netzwerkgeräts (Block oder Einschub). Nur der Netzwerkspeicher hat Plätze. */
 public class NetDeviceMenu extends AbstractContainerMenu {
-    /** Knöpfe: 0–15 Kabelfarbe weiterschalten, ab RULE die drei Regeln, ab CODE ±1/10/100/1000, EJECT = herausnehmen. */
-    public static final int RULE = 16, CODE = 20, EJECT = 40;
+    /** Knöpfe: 0–15 Kabelfarbe weiterschalten, ab RULE die drei Regeln, ab CODE ±1/10/100/1000, EJECT = herausnehmen,
+     *  LOCK = Funkbrücke privat/öffentlich. */
+    public static final int RULE = 16, CODE = 20, EJECT = 40, LOCK = 41;
     public static final int[] STEPS = {1, 10, 100, 1000};
     public static final int DISK_X = 26, DISK_Y = 50, INV_Y = 108;
-    private static final int DATA = 10;
+    private static final int DATA = 11;
 
     public final NetDeviceKind kind;
     /** Einschub im Rack oder −1 (Block). */
@@ -71,6 +74,10 @@ public class NetDeviceMenu extends AbstractContainerMenu {
     }
 
     public static void open(ServerPlayer player, NetDevice d, BlockPos pos, int bay, BooleanSupplier valid, Runnable eject) {
+        if (!BridgeAccess.mayUse(d, player)) {
+            Security.deny(player);
+            return;
+        }
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> new NetDeviceMenu(id, inv, d.kind, pos, bay, d, valid, eject),
                 Component.translatable("block.crazypc." + d.kind.type)), buf -> {
             buf.writeEnum(d.kind);
@@ -114,6 +121,7 @@ public class NetDeviceMenu extends AbstractContainerMenu {
                 case 6 -> distance;
                 case 7 -> used;
                 case 8 -> total;
+                case 10 -> c.locked() ? 1 : 0;
                 default -> d.isPowered() ? 1 : 0;
             };
         }
@@ -133,7 +141,7 @@ public class NetDeviceMenu extends AbstractContainerMenu {
     }
 
     public NetConfig config() {
-        return new NetConfig(data.get(1) & 0xFFFF, data.get(2) & 0xFFFF, data.get(3), data.get(4), 0);
+        return new NetConfig(data.get(1) & 0xFFFF, data.get(2) & 0xFFFF, data.get(3), data.get(4), 0, data.get(10) != 0, PlayerRef.NONE);
     }
 
     public boolean working() {
@@ -144,7 +152,7 @@ public class NetDeviceMenu extends AbstractContainerMenu {
         return data.get(9) != 0;
     }
 
-    /** Funkbrücke: Entfernung, −1 = kein Gegenstück, −2 = Code mehrfach vergeben. */
+    /** Funkbrücke: Entfernung, −1 = kein Gegenstück, −2 = Code mehrfach vergeben, −3 = Gegenstück gesperrt. */
     public int distance() {
         return (short) data.get(6);
     }
@@ -168,6 +176,8 @@ public class NetDeviceMenu extends AbstractContainerMenu {
         else if (id >= CODE && id < CODE + 8 && kind == NetDeviceKind.BRIDGE) {
             int step = STEPS[(id - CODE) / 2];
             device.setConfig(c.withCode(c.code() + ((id - CODE) % 2 == 0 ? step : -step)));
+        } else if (id == LOCK && kind == NetDeviceKind.BRIDGE && player instanceof ServerPlayer sp) {
+            BridgeAccess.toggle(device, sp);
         } else if (id == EJECT && bay >= 0) {
             player.closeContainer();
             eject.run();

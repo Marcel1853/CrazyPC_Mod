@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.client.os;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.client.Theme;
+import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.config.OsSettings;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
@@ -60,14 +61,17 @@ final class SettingsApp extends OsApp {
     public void render(GuiGraphicsExtractor g, int mx, int my) {
         g.fill(x, y, x + w - 1, y + h - 1, CodeView.BG);
         g.text(font(), tr("Oberfläche"), x + PAD, y + 12, Theme.TEXT, false);
-        g.text(font(), tr("gilt nur für dich, auf allen Computern"), x + PAD + font().width(tr("Oberfläche")) + 8, y + 12, Theme.MUTED, false);
+        g.text(font(), tr("gilt nur für dich, soweit installiert"), x + PAD + font().width(tr("Oberfläche")) + 8, y + 12, Theme.MUTED, false);
         int cw = cellW(), ph = previewH();
         OsSettings.Style[] styles = OsSettings.Style.values();
         for (int i = 0; i < styles.length; i++) {
             int cx = cellX(i), cy = rowY(0) - 10;
-            frame(g, cx, cy, cw, ph, styles[i] == OsSettings.style(), in(mx, my, cx, cy, cw, ph + 14));
+            boolean there = Interfaces.has(os.computer.interfaces, styles[i]), hover = in(mx, my, cx, cy, cw, ph + 14);
+            frame(g, cx, cy, cw, ph, styles[i] == os.style(), hover);
             preview(g, styles[i], cx, cy, cw, ph);
-            label(g, tr(styles[i].title), cx, cy + ph + 5, cw, styles[i] == OsSettings.style());
+            if (!there) lock(g, cx, cy, cw, ph);
+            label(g, tr(styles[i].title), cx, cy + ph + 5, cw, styles[i] == os.style());
+            if (!there && hover) os.tooltip(tr("Nicht installiert: Klicke den Computer mit dem Oberflächen-Stick an."), mx, my);
         }
         g.text(font(), tr("Hintergrundbild vom Schreibtisch"), x + PAD, rowY(1) - 14, Theme.TEXT, false);
         OsSettings.Wallpaper[] walls = OsSettings.Wallpaper.values();
@@ -97,6 +101,17 @@ final class SettingsApp extends OsApp {
     private static void frame(GuiGraphicsExtractor g, int cx, int cy, int cw, int ch, boolean on, boolean hover) {
         if (on || hover) g.fill(cx - 2, cy - 2, cx + cw + 2, cy + ch + 2, on ? Theme.ACCENT : Theme.MUTED);
         g.fill(cx - 1, cy - 1, cx + cw + 1, cy + ch + 1, CodeView.BG);
+    }
+
+    /** Fehlende Oberfläche: abgedunkelt mit Vorhängeschloss. */
+    private static void lock(GuiGraphicsExtractor g, int cx, int cy, int cw, int ch) {
+        g.fill(cx, cy, cx + cw, cy + ch, 0xB0101318);
+        int x = cx + cw / 2 - 5, y = cy + ch / 2 - 1;
+        g.fill(x + 2, y - 6, x + 8, y - 5, 0xFFD5DBE6);
+        g.fill(x + 1, y - 5, x + 2, y, 0xFFD5DBE6);
+        g.fill(x + 8, y - 5, x + 9, y, 0xFFD5DBE6);
+        g.fill(x, y, x + 10, y + 7, 0xFFD5DBE6);
+        g.fill(x + 4, y + 2, x + 6, y + 5, 0xFF101318);
     }
 
     /** Kleines Abbild einer Oberfläche. */
@@ -150,7 +165,7 @@ final class SettingsApp extends OsApp {
     public boolean mouseClicked(double mx, double my, int button, boolean doubleClick) {
         for (int i = 0; i < 4; i++) {
             if (in(mx, my, cellX(i), rowY(0) - 10, cellW(), previewH() + 14)) {
-                if (OsSettings.style() == OsSettings.Style.values()[i]) return true;
+                if (os.style() == OsSettings.Style.values()[i] || !Interfaces.has(os.computer.interfaces, OsSettings.Style.values()[i])) return true;
                 OsSettings.style(OsSettings.Style.values()[i]);
                 os.restyle();
                 return true;

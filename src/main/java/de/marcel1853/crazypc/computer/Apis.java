@@ -35,6 +35,7 @@ public final class Apis {
         G.put("hw", hwApi(c));
         G.put("gpu", GpuApi.create(c));
         G.put("network", NetworkApi.create(c));
+        G.put("http", HttpApi.create(c));
         G.put("music", MusicApi.create(c));
         G.put("broadcast", de.marcel1853.crazypc.enet.BroadcastApi.create(c));
         G.put("enet", de.marcel1853.crazypc.enet.EnetApi.create(c));

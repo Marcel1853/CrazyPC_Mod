@@ -5,7 +5,7 @@ plugins {
 
 version = mod_version
 group = mod_group_id
-base { archivesName = mod_id }
+base { archivesName = "${mod_id}-${minecraft_version}" }   // ergibt crazypc-26.3-0.0.1.jar
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // Automatische Spieltests (src/gametest), landen nicht in der fertigen Mod-Datei
@@ -57,6 +57,7 @@ var metadata = tasks.register('generateModMetadata', ProcessResources) {
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license,
             mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description
     ]
+    filteringCharset = 'UTF-8'
     inputs.properties props
     expand props
     from 'src/main/templates'
@@ -94,6 +95,8 @@ tasks.register('deploy') {
         if (!mods.isDirectory()) throw new GradleException("Profilordner nicht gefunden: ${mods}")
         var jar = tasks.named('jar').get().archiveFile.get().asFile
         var tmp = new File(mods, '.crazypc.tmp')
+        // Ältere Fassungen entfernen, sonst lädt das Spiel die Mod doppelt
+        mods.listFiles().findAll { it.name ==~ /crazypc-.*\.jar/ && it.name != jar.name }.each { it.delete() }
         java.nio.file.Files.copy(jar.toPath(), tmp.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         java.nio.file.Files.move(tmp.toPath(), new File(mods, jar.name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         println "Mod kopiert nach ${mods}/${jar.name} – Spiel neu starten, damit sie geladen wird."

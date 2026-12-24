@@ -74,5 +74,8 @@ final class BlockNodes {
         lib.def("da_anchor", "Chunk-Anker lesen", Category.DATA, "Läuft der Chunk-Anker? Anker leer = erster gefundener")
                 .in("geraet", "Chunk-Anker", PinType.TEXT, "").out("laeuft", "Läuft", PinType.BOOL)
                 .expr((c, n, o) -> "(function(a) return a ~= nil and a.isActive() end)(" + device(c, n, "geraet", "chunk_anchor") + ")");
+        lib.def("da_security", "Spieler darf ins Netz?", Category.DATA, "Lässt der Sicherheitsblock diesen Spieler ins Netz? Sicherheitsblock leer = erster gefundener")
+                .in("geraet", "Sicherheitsblock", PinType.TEXT, "").in("spieler", "Spieler", PinType.TEXT, "").out("darf", "Darf", PinType.BOOL)
+                .expr((c, n, o) -> "(function(a, p) return a ~= nil and a.isAllowed(p) end)(" + device(c, n, "geraet", "security_block") + ", " + c.in(n, "spieler") + ")");
     }
 }

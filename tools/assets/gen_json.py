@@ -144,7 +144,7 @@ write(f"{A}/models/item/conduit.json", {
         {"from": [-2, 5, 5], "to": [4, 11, 11], "faces": line_faces(DASH_UV, DOT_UV)},
         {"from": [12, 5, 5], "to": [18, 11, 11], "faces": line_faces(DASH_UV, DOT_UV)},
         {"from": [3.5, 3.5, 3.5], "to": [12.5, 12.5, 12.5], "faces": line_faces(CUBE_UV, CUBE_UV)}]})
-for name in ["water_pipe", "power_cable", "item_pipe"] + [f"network_cable_{dye}" for dye in DYES]:
+for name in ["water_pipe", "power_cable", "item_pipe", "redstone_conduit"] + [f"network_cable_{dye}" for dye in DYES]:
     write(f"{A}/models/item/{name}.json", {"parent": f"{NS}:item/conduit", "textures": {
         "line": f"{NS}:block/conduit_v3/{name}", "particle": f"{NS}:block/conduit_v3/{name}"}})
     write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})
@@ -171,7 +171,8 @@ BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
 ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part",
-         "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3"]
+         "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3",
+         "interface_stick_1", "interface_stick_2", "interface_stick_3"]
 
 # ---------------- Item-Definitionen ----------------
 BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "computer_v2/advanced_off",
@@ -208,8 +209,10 @@ for name in BLOCKS:
         "random_sequence": f"{NS}:blocks/{name}"})
 
 # ---------------- Tags ----------------
-write(os.path.join(RES, "data", "minecraft", "tags", "block", "mineable", "pickaxe.json"),
-      {"values": [f"{NS}:{n}" for n in BLOCKS if n != "creative_energy"] + [f"{NS}:conduit"]})
+# Andere Skripte (design_netdev.py, design_security.py …) tragen ihre Blöcke selbst ein – die bleiben stehen
+PICK = os.path.join(RES, "data", "minecraft", "tags", "block", "mineable", "pickaxe.json")
+have = json.load(open(PICK, encoding="utf-8"))["values"] if os.path.exists(PICK) else []
+write(PICK, {"values": have + [v for v in [f"{NS}:{n}" for n in BLOCKS if n != "creative_energy"] + [f"{NS}:conduit"] if v not in have]})
 
 print("JSON fertig")
 

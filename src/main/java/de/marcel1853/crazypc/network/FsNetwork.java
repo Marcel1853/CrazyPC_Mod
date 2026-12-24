@@ -6,6 +6,7 @@ import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.FileSystem;
 import de.marcel1853.crazypc.computer.NodeScanner;
+import de.marcel1853.crazypc.computer.WebAccess;
 import de.marcel1853.crazypc.lua.LuaError;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -66,11 +67,35 @@ public final class FsNetwork {
                 }
                 case FsRequestPayload.NODES -> reply(player, p, path, true, "", NodeScanner.scan(fs));
                 case FsRequestPayload.DEVICES -> reply(player, p, path, true, "", devices(c));
+                case FsRequestPayload.IMPORT -> download(p, player, c, path);
                 default -> reply(player, p, path, false, tr("Unbekannte Operation"), List.of());
             }
         } catch (LuaError e) {
             reply(player, p, path, false, e.getMessage(), List.of());
         }
+    }
+
+    /** Lädt im Hintergrund; gespeichert wird erst wieder auf dem Server-Thread. */
+    private static void download(FsRequestPayload p, ServerPlayer player, Computer c, String dir) {
+        WebAccess.Source src = WebAccess.resolve(p.arg());
+        WebAccess.check(src.uri());
+        String target = FileSystem.combine(dir, src.name());
+        if (c.fileSystem().exists(target)) throw new LuaError(tr("Gibt es schon: ") + "/" + target);
+        WebAccess.download(src, (text, error) -> {
+            java.util.function.Supplier<String> lang = de.marcel1853.crazypc.Lang.current();
+            player.level().getServer().execute(() -> de.marcel1853.crazypc.Lang.with(lang, () -> {
+                String problem = error;
+                try {
+                    FileSystem fs = c.fileSystem();
+                    if (problem == null && (!c.isOn() || fs == null)) problem = tr("Der Computer ist aus.");
+                    if (problem == null && fs.exists(target)) problem = tr("Gibt es schon: ") + "/" + target;
+                    if (problem == null) fs.write(target, text, false);
+                } catch (LuaError e) {
+                    problem = e.getMessage();
+                }
+                reply(player, p, target, problem == null, problem == null ? "" : problem, List.of());
+            }));
+        });
     }
 
     /** Angeschlossene Geräte, nach Namen sortiert (höchstens 200). */

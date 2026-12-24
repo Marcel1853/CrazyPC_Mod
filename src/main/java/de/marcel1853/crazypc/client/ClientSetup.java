@@ -56,6 +56,7 @@ public final class ClientSetup {
         event.register(ModMenus.SERVER_CONSOLE.get(), ServerConsoleScreen::new);
         event.register(ModMenus.RADIO.get(), RadioScreen::new);
         event.register(ModMenus.NET_DEVICE.get(), NetDeviceScreen::new);
+        event.register(ModMenus.SECURITY.get(), SecurityScreen::new);
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
         event.register(ModMenus.CONDUIT.get(), ConduitScreen::new);
     }
@@ -68,6 +69,7 @@ public final class ClientSetup {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
+        event.register(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, (p, ctx) -> SecurityScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
         event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));

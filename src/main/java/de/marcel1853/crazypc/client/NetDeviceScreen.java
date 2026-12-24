@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Fenster für Switch, Router, Funkbrücke und Netzwerkspeicher im CrazyOS-Stil. */
 public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
-    private static final int GRID_X = 8, GRID_Y = 36, CELL = 20, RULES_Y = 94, CODE_Y = 40;
+    private static final int GRID_X = 8, GRID_Y = 36, CELL = 20, RULES_Y = 94, CODE_Y = 40, LOCK_Y = 100;
     private static final int[] SIDE_COLOR = {Theme.MUTED, Theme.ACCENT, Theme.VIOLET};
     private static final String[] RULES = {"Nachrichten", "Geräte", "Speicher"};
     private static final int[] RULE_X = {8, 74, 118, 170}, RULE_W = {64, 42, 50};
@@ -25,7 +25,7 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
         super(menu, inventory, title, 176, switch (menu.kind) {
             case SWITCH -> 104;
             case ROUTER -> 128;
-            case BRIDGE -> 104;
+            case BRIDGE -> 124;
             case STORAGE -> 190;
         });
     }
@@ -49,6 +49,7 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
             if (y >= CODE_Y - 12 && y < CODE_Y) return NetDeviceMenu.CODE + digit * 2;
             if (y >= CODE_Y + 20 && y < CODE_Y + 32) return NetDeviceMenu.CODE + digit * 2 + 1;
         }
+        if (menu.kind == NetDeviceKind.BRIDGE && x >= 8 && x < 168 && y >= LOCK_Y && y < LOCK_Y + 16) return NetDeviceMenu.LOCK;
         return -1;
     }
 
@@ -72,6 +73,8 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
                 }
             }
             case BRIDGE -> {
+                boolean locked = menu.config().locked();
+                Theme.card(g, x + 8, y + LOCK_Y, 160, 16, 3, hover == NetDeviceMenu.LOCK ? Theme.PANEL_LIGHT : Theme.SLOT, locked ? Theme.OK : Theme.BORDER);
                 for (int i = 0; i < 4; i++) {
                     int dx = x + 48 + i * 20, up = NetDeviceMenu.CODE + (3 - i) * 2;
                     Theme.card(g, dx + 1, y + CODE_Y, 18, 18, 3, Theme.SLOT, menu.working() ? Theme.OK : Theme.BORDER);
@@ -143,12 +146,14 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
             case BRIDGE -> {
                 String code = String.format("%04d", c.code());
                 for (int i = 0; i < 4; i++) g.centeredText(font, code.substring(i, i + 1), 58 + i * 20, CODE_Y + 5, c.code() == 0 ? Theme.MUTED : Theme.TEXT);
-                String info = c.code() == 0 ? tr("Beiden Geräten denselben Code geben") : switch (menu.distance()) {
+                String info = c.code() == 0 ? tr("Beiden denselben Code geben") : switch (menu.distance()) {
                     case -1 -> tr("Kein Gegenstück bis ") + NetDevice.BRIDGE_RANGE + tr(" Blöcke");
                     case -2 -> tr("Code ist mehrfach vergeben");
+                    case -3 -> tr("Gegenstück ist gesperrt");
                     default -> tr("Gegenstück in ") + menu.distance() + tr(" Blöcken");
                 };
-                g.centeredText(font, info, 88, 84, menu.working() ? Theme.OK : menu.distance() == -2 ? Theme.WARN : Theme.MUTED);
+                g.centeredText(font, info, 88, 84, menu.working() ? Theme.OK : menu.distance() <= -2 ? Theme.WARN : Theme.MUTED);
+                g.centeredText(font, c.locked() ? tr("Privat – nur deine Brücken") : tr("Öffentlich – privat machen"), 88, LOCK_Y + 4, c.locked() ? Theme.OK : Theme.TEXT);
             }
             case STORAGE -> {
                 String text = menu.total() == 0 ? tr("Festplatten einsetzen") : size(menu.used()) + tr(" von ") + size(menu.total()) + tr(" belegt");
@@ -166,6 +171,10 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
 
     private @Nullable Component tip(int button) {
         if (button == NetDeviceMenu.EJECT) return Component.literal(tr("Einschub herausnehmen"));
+        if (button == NetDeviceMenu.LOCK) {
+            return Component.literal(menu.config().locked() ? tr("Wieder öffentlich machen: Der Diamant kommt zurück.")
+                    : tr("Kostet einen Diamanten. Danach koppeln nur noch Brücken, die du selbst gesetzt hast."));
+        }
         if (button >= 0 && button < 16) {
             NetConfig c = menu.config();
             String state = menu.kind == NetDeviceKind.SWITCH ? c.on(button) ? tr("an") : tr("aus") : new String[]{tr("aus"), tr("Seite A"), tr("Seite B")}[c.side(button)];

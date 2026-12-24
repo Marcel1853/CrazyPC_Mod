@@ -66,6 +66,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ChunkAnchorBlockEntity>> CHUNK_ANCHOR =
             BLOCK_ENTITIES.register("chunk_anchor", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.ChunkAnchorBlockEntity::new,
                     ModBlocks.CHUNK_ANCHOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.security.SecurityBlockEntity>> SECURITY =
+            BLOCK_ENTITIES.register("security_block", () -> new BlockEntityType<>(de.marcel1853.crazypc.security.SecurityBlockEntity::new,
+                    ModBlocks.SECURITY_BLOCK.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConduitBlockEntity>> CONDUIT =
             BLOCK_ENTITIES.register("conduit", () -> new BlockEntityType<>(ConduitBlockEntity::new, ModBlocks.CONDUIT.get()));
 }

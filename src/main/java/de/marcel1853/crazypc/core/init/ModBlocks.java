@@ -118,6 +118,10 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.block.ChunkAnchorBlock> CHUNK_ANCHOR =
             BLOCKS.registerBlock("chunk_anchor", de.marcel1853.crazypc.block.ChunkAnchorBlock::new,
                     p -> machine(p).strength(20.0f, 1200.0f).lightLevel(s -> s.getValue(de.marcel1853.crazypc.block.ChunkAnchorBlock.ON) ? 10 : 2));
+    /** Sicherheitsblock: regelt, wer die Geräte in seinem Netz benutzen darf. */
+    public static final DeferredBlock<de.marcel1853.crazypc.security.SecurityBlock> SECURITY_BLOCK =
+            BLOCKS.registerBlock("security_block", de.marcel1853.crazypc.security.SecurityBlock::new,
+                    p -> machine(p).strength(10.0f, 1200.0f).lightLevel(s -> s.getValue(de.marcel1853.crazypc.security.SecurityBlock.ON) ? 5 : 0));
     /** Leitungsbündel – wird nur über die Leitungs-Items gesetzt, hat kein eigenes Item. */
     public static final DeferredBlock<ConduitBlock> CONDUIT =
             BLOCKS.registerBlock("conduit", ConduitBlock::new,

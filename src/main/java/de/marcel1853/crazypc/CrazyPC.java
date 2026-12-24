@@ -50,6 +50,7 @@ public class CrazyPC {
         container.registerConfig(ModConfig.Type.CLIENT, de.marcel1853.crazypc.config.OsSettings.SPEC);
 
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> Computer.killAll());
+        de.marcel1853.crazypc.security.Security.register();
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
     }
@@ -74,6 +75,7 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_CONSOLE.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.NET_DEVICE.get(), (be, side) -> be.device().kind.usage > 0 ? be.energy : null);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SECURITY.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);

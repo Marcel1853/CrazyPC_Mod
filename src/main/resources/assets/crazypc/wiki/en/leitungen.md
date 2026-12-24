@@ -1,7 +1,7 @@
 # Laying Conduits
-You lay water, power, items and network like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are dark tubes with a stripe: blue for water, orange for power, teal for items, and the conduit color for network.
+You lay water, power, items, redstone and network like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are dark tubes with a stripe: blue for water, orange for power, teal for items, red slashes for redstone, and the conduit color for network.
 
-@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:wrench crazypc:conduit_upgrade_1
+@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:redstone_conduit crazypc:wrench crazypc:conduit_upgrade_1
 
 ## How it works
 1. Take a conduit in your hand and click a block. A conduit bundle appears there.
@@ -12,7 +12,7 @@ You lay water, power, items and network like in Ender IO: several lines share on
 ## The fixed places
 | Place | Line |
 |---|---|
-| 1 | Water conduit |
+| 1 | Water conduit **or** redstone conduit |
 | 2 | Power conduit |
 | 3 | Network conduit white, orange, magenta, light blue, yellow, lime, pink, grey |
 | 4 | Network conduit light grey, cyan, purple, blue, brown, green, red, black **or** the item conduit |
@@ -32,13 +32,14 @@ Right-click a connector with the **wrench** (or an empty hand) to open its windo
 | Line | Switches |
 |---|---|
 | Power conduit, item conduit, water conduit at a tank | **Insert** (into the device) and **extract** (out of the device) |
+| Redstone conduit | **Send signal** (to the device) and **read signal** (from the device) |
 | Network conduit, water conduit at pump, radiator, computer | **Connected** on or off |
 
 The arrow on the box shows the direction. With both switches off, the line is disconnected from this device.
 
 | Setting | Effect |
 |---|---|
-| **Redstone** (every line) | *always on*, only *with signal* or only *without signal*. The signal has to reach the conduit block with this connector. |
+| **Redstone** (every line except the redstone conduit) | *always on*, only *with signal* or only *without signal*. The signal has to reach the conduit block with this connector, from outside or through the redstone conduit in the same block. |
 | **Distribution** (items, water) | which target comes first when extracting: *in turn*, *nearest*, *farthest* or *random* |
 | **Filter** (items, water) | up to 9 items; *only these* or *all except*. For water, click with a full bucket. The item is not used up. |
 | **Upgrade** (items, water) | conduit upgrade I, II or III at the extracting connector: 4, 16 or 64 times the amount |
@@ -56,12 +57,19 @@ A connector set to both makes the chest a buffer: it takes what fits nowhere els
 ## Pumping from tank to tank
 Connect both tanks with the water conduit and set the connector at the full tank to **extract only**. Then **1 bucket per second** flows into the other tanks, including tanks and machines from other mods. If every connector is set to both, nothing flows – so a cooling loop is left alone.
 
+## Passing on redstone
+The **redstone conduit** carries a signal any distance without losing strength. The strongest signal going in anywhere applies to the whole network. It connects by itself to levers, dust, lamps, doors, pistons, computers and other redstone blocks.
+- For other blocks, such as stone or machines from other mods, click the side of the block next to the conduit with the **wrench**.
+- Dust and ordinary blocks pass their signal to the conduit 1 weaker. This keeps it from feeding itself.
+- If it shares a block with other lines, its signal switches their connectors set to *with signal* or *without signal*.
+
 ## Which lines are there?
 | Line | Purpose |
 |---|---|
 | Network conduit (16 colors) | connects computers, servers and devices – see [Network](netzwerk) |
 | Water conduit | connects pump, radiator, water block and tank – see [Water Cooling](wasserkuehlung) |
 | Item conduit | brings items from chest to chest or machine |
+| Redstone conduit | brings a redstone signal to lamps, doors, computers and machines |
 | Power conduit | brings power to computers, racks and pumps – see [Power Conduit](stromnetz) |
 
 You recolor conduits with dye: one conduit and one dye, or eight conduits around one dye.

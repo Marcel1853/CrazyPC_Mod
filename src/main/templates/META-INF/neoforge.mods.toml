@@ -5,6 +5,8 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
+logoFile="crazypc_logo.png"
+logoBlur=false
 description='''${mod_description}'''
 
 [[dependencies.${mod_id}]]
@@ -17,4 +19,11 @@ side="BOTH"
 modId="minecraft"
 type="required"
 versionRange="[${minecraft_version}]"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="voicechat"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
 side="BOTH"

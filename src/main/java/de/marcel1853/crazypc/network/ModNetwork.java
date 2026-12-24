@@ -28,12 +28,15 @@ public final class ModNetwork {
         r.playToClient(FsResponsePayload.TYPE, FsResponsePayload.CODEC);
         r.playToClient(KeyboardPayload.TYPE, KeyboardPayload.CODEC);
         r.playToClient(ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
+        r.playToClient(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, de.marcel1853.crazypc.security.SecurityListPayload.CODEC);
         r.playToClient(RadioPayload.TYPE, RadioPayload.CODEC);
         r.playToClient(TrackDataPayload.TYPE, TrackDataPayload.CODEC);
         // Client → Server
         r.playToServer(ComputerActionPayload.TYPE, ComputerActionPayload.CODEC, ModNetwork::handleAction);
         r.playToServer(MonitorInputPayload.TYPE, MonitorInputPayload.CODEC, MonitorInputPayload::handle);
         r.playToServer(ConsoleActionPayload.TYPE, ConsoleActionPayload.CODEC, ConsoleActionPayload::handle);
+        r.playToServer(de.marcel1853.crazypc.security.SecurityActionPayload.TYPE, de.marcel1853.crazypc.security.SecurityActionPayload.CODEC,
+                de.marcel1853.crazypc.security.SecurityActionPayload::handle);
         r.playToServer(FsRequestPayload.TYPE, FsRequestPayload.CODEC, FsNetwork::handle);
         r.playToServer(TrackRequestPayload.TYPE, TrackRequestPayload.CODEC, TrackRequestPayload::handle);
     }

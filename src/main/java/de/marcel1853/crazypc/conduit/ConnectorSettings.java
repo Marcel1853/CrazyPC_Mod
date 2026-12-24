@@ -38,7 +38,7 @@ public final class ConnectorSettings {
 
     /** Arbeitet der Anschluss gerade (Redstone am Leitungsblock)? */
     boolean active(Level level, BlockPos conduit) {
-        return redstone == Redstone.ALWAYS || level.hasNeighborSignal(conduit) == (redstone == Redstone.WITH_SIGNAL);
+        return redstone == Redstone.ALWAYS || ConduitBlockEntity.powered(level, conduit) == (redstone == Redstone.WITH_SIGNAL);
     }
 
     /** Vielfaches der Grundmenge: 1, 4, 16 oder 64. */

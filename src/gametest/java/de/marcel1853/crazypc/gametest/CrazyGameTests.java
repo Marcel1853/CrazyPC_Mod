@@ -88,6 +88,16 @@ public final class CrazyGameTests {
             add(r, "anschluss_redstone", ConnectorTests::redstone);
             add(r, "sprache", OsTests::sprache);
             add(r, "farbadapter", ConnectorTests::adapter);
+            add(r, "internet", WebTests::internet);
+            add(r, "oberflaechen", InterfaceTests::sticks);
+            add(r, "bruecke_privat", SecurityTests::privat);
+            add(r, "sicherheitsblock", SecurityTests::liste);
+            add(r, "sicherheit_fremd", SecurityTests::fremd);
+            add(r, "sicherheit_funk", SecurityTests::funk);
+            add(r, "redstone_leitung", RedstoneConduitTests::leitung);
+            add(r, "redstone_staub", RedstoneConduitTests::staub);
+            add(r, "redstone_stein", RedstoneConduitTests::stein);
+            add(r, "redstone_computer", RedstoneConduitTests::computer);
             add(r, "anschluss_filter", ConnectorTests::filter);
             add(r, "datenbunker", BunkerTests::datenbunker);
             add(r, "generator_kohle", GeneratorTests::kohle);

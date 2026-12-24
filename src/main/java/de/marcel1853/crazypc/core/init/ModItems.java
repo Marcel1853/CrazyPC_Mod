@@ -69,6 +69,11 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> HOLO_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_CONSOLE);
     public static final DeferredItem<BlockItem> RADIO = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<BlockItem> SERVER_RACK = ITEMS.registerSimpleBlockItem(ModBlocks.SERVER_RACK);
+    /** Oberflächen-Sticks: Startseite, Schreibtisch, Kommandozentrale. */
+    public static final java.util.List<DeferredItem<de.marcel1853.crazypc.item.InterfaceItem>> INTERFACE_STICKS = java.util.stream.IntStream.range(0, 3)
+            .mapToObj(i -> ITEMS.registerItem("interface_stick_" + (i + 1), de.marcel1853.crazypc.item.InterfaceItem::new,
+                    p -> p.stacksTo(1).rarity(i == 2 ? Rarity.RARE : i == 1 ? Rarity.UNCOMMON : Rarity.COMMON)
+                            .component(ModComponents.INTERFACES.get(), 1 << i))).toList();
     public static final DeferredItem<ServerBladeItem> SERVER_BLADE = ITEMS.registerItem("server_blade", ServerBladeItem::new, p -> p.stacksTo(1));
     // Netzwerkgeräte: hinstellen oder ins Server-Rack stecken
     public static final DeferredItem<BlockItem> NETWORK_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_SWITCH, p -> p.stacksTo(16));
@@ -97,6 +102,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CHUNK_ANCHOR = ITEMS.registerSimpleBlockItem(ModBlocks.CHUNK_ANCHOR,
             p -> p.rarity(Rarity.EPIC));
 
+    public static final DeferredItem<BlockItem> SECURITY_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.SECURITY_BLOCK,
+            p -> p.rarity(Rarity.UNCOMMON));
+
     /** Schraubenschlüssel: Anschlüsse der Leitungen einstellen, Leitungen einzeln abbauen. */
     public static final DeferredItem<de.marcel1853.crazypc.conduit.WrenchItem> WRENCH =
             ITEMS.registerItem("wrench", de.marcel1853.crazypc.conduit.WrenchItem::new, p -> p.stacksTo(1));
@@ -110,11 +118,11 @@ public final class ModItems {
             .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
                     p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();
 
-    /** Leitungen: 0–15 Netzwerkkabel je Farbe, 16 Wasserleitung, 17 Stromkabel (siehe ConduitTypes). */
+    /** Leitungen: 0–15 Netzwerkkabel je Farbe, 16 Wasserleitung, 17 Stromkabel, 18 Items, 19 Redstone (siehe ConduitTypes). */
     public static final Map<Integer, DeferredItem<ConduitItem>> CONDUITS = new java.util.LinkedHashMap<>();
 
     static {
-        for (int t : new int[]{16, 17, 18, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}) {
+        for (int t : new int[]{16, 17, 18, 19, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}) {
             CONDUITS.put(t, ITEMS.registerItem(ConduitTypes.itemName(t), p -> new ConduitItem(p, t)));
         }
     }

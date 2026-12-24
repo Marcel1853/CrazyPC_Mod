@@ -22,7 +22,7 @@ final class DeviceList {
             Map.entry("network_switch", "Switch"), Map.entry("network_router", "Router"),
             Map.entry("network_bridge", "Funkbrücke"), Map.entry("network_storage", "Netzwerkspeicher"),
             Map.entry("radio_modem", "Funkmodul"), Map.entry("adapter", "Adapter"), Map.entry("chunk_anchor", "Chunk-Anker"), Map.entry("radio_antenna", "Funkantenne"), Map.entry("radio_mast", "Sendemast"),
-            Map.entry("ender_transmitter", "Ender-Sender"));
+            Map.entry("ender_transmitter", "Ender-Sender"), Map.entry("security_block", "Sicherheitsblock"));
 
     private final DesktopScreen os;
     private List<Device> devices = List.of();

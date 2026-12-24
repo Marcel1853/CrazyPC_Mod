@@ -63,7 +63,7 @@ public final class WiredNetworks {
     }
 
     /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke) mit den Rechten ihrer Anschlüsse. */
-    record Net(Map<BlockPos, Integer> access, List<Link> links, List<Join> joins, int conduits, long leader) {
+    record Net(Map<BlockPos, Integer> access, List<Link> links, List<Join> joins, long[] members, long leader) {
         Set<BlockPos> devices() {
             return access.keySet();
         }
@@ -119,7 +119,7 @@ public final class WiredNetworks {
                 }
             }
         }
-        Net net = new Net(devices, links, joins, members.size(), members.isEmpty() ? start.asLong() : members.get(0));
+        Net net = new Net(devices, links, joins, members.stream().mapToLong(Long::longValue).toArray(), members.isEmpty() ? start.asLong() : members.get(0));
         for (long m : members) byPos.computeIfAbsent(m, k -> new Net[ConduitTypes.COUNT])[type] = net;
         return net;
     }
@@ -207,6 +207,11 @@ public final class WiredNetworks {
      * unterwegs verbinden weitere Netze; jedes Netz wird höchstens einmal je neuem Recht besucht, Schleifen sind harmlos.
      */
     public static Map<BlockPos, Integer> explore(Level level, List<BlockPos> from) {
+        return explore(level, from, true);
+    }
+
+    /** wireless = false: Funkbrücken bleiben außen vor (für den Sicherheitsblock). */
+    public static Map<BlockPos, Integer> explore(Level level, List<BlockPos> from, boolean wireless) {
         Map<BlockPos, Integer> out = new LinkedHashMap<>();
         Map<Object, Integer> seen = new HashMap<>();   // Schlüssel: Net (vergleicht sich über die Identität) oder Hub
         ArrayDeque<Port> queue = new ArrayDeque<>();
@@ -230,7 +235,7 @@ public final class WiredNetworks {
         if (joinsHub(first)) for (BlockPos hub : hubsBeside(level, from)) enter.accept(hub, ALL);
         // Einschübe erreichen eine Funkbrücke im selben Rack auch ohne Kabel
         if (first instanceof ComputerContainer && first instanceof NetDeviceHolder h) {
-            for (NetDevice d : h.netDevices()) d.route(-1, ALL, offer, far);
+            for (NetDevice d : h.netDevices()) if (wireless || d.kind != NetDeviceKind.BRIDGE) d.route(-1, ALL, offer, far);
         }
         while (!queue.isEmpty()) {
             Port p = queue.poll();
@@ -248,7 +253,7 @@ public final class WiredNetworks {
                     BlockEntity be = level.getBlockEntity(n);
                     if (!joinsHub(be)) continue;
                     visit.accept(n, perms);
-                    if (be instanceof NetDeviceHolder h) for (NetDevice d : h.netDevices()) d.route(-1, perms, offer, far);
+                    if (be instanceof NetDeviceHolder h) for (NetDevice d : h.netDevices()) if (wireless || d.kind != NetDeviceKind.BRIDGE) d.route(-1, perms, offer, far);
                 }
                 continue;
             }
@@ -257,7 +262,7 @@ public final class WiredNetworks {
                 visit.accept(at, perms);
                 if (isHub(level, at)) offer.accept(new Port(p.color(), new Hub(at, p.color())), perms);
                 if (level.getBlockEntity(at) instanceof NetDeviceHolder h) {
-                    for (NetDevice d : h.netDevices()) d.route(p.color(), perms, offer, far);
+                    for (NetDevice d : h.netDevices()) if (wireless || d.kind != NetDeviceKind.BRIDGE) d.route(p.color(), perms, offer, far);
                 }
             }
         }

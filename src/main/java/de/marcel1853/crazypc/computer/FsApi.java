@@ -83,40 +83,7 @@ final class FsApi {
         boolean[] closed = {false};
         switch (mode.replace("b", "")) {
             case "r" -> {
-                String content = fs.read(path);
-                int[] pos = {0};
-                reg(h, "readAll", (s, a) -> {
-                    if (closed[0]) throw new LuaError("attempt to use a closed file");
-                    if (pos[0] >= content.length()) return ret((Object) null);
-                    String r = content.substring(pos[0]);
-                    pos[0] = content.length();
-                    return ret(r);
-                });
-                reg(h, "readLine", (s, a) -> {
-                    if (closed[0]) throw new LuaError("attempt to use a closed file");
-                    if (pos[0] >= content.length()) return ret((Object) null);
-                    int nl = content.indexOf('\n', pos[0]);
-                    boolean keep = optBoolean(a, 0, false);
-                    String line;
-                    if (nl < 0) {
-                        line = content.substring(pos[0]);
-                        pos[0] = content.length();
-                    } else {
-                        line = content.substring(pos[0], keep ? nl + 1 : nl);
-                        pos[0] = nl + 1;
-                    }
-                    if (!keep && line.endsWith("\r")) line = line.substring(0, line.length() - 1);
-                    return ret(line);
-                });
-                reg(h, "read", (s, a) -> {
-                    if (closed[0]) throw new LuaError("attempt to use a closed file");
-                    if (pos[0] >= content.length()) return ret((Object) null);
-                    int n = optInt(a, 0, "read", 1);
-                    int end = Math.min(content.length(), pos[0] + Math.max(1, n));
-                    String r = content.substring(pos[0], end);
-                    pos[0] = end;
-                    return ret(r);
-                });
+                return reader(fs.read(path));
             }
             case "w", "a" -> {
                 if (fs.isReadOnly(path)) throw new LuaError("/" + FileSystem.sanitize(path) + tr(": Zugriff verweigert"));
@@ -156,6 +123,45 @@ final class FsApi {
             }
             default -> throw new LuaError(tr("Ungültiger Modus: ") + mode);
         }
+    }
+
+    /** Lesegriff für einen Text (Datei oder Internet): readAll, readLine, read, close. */
+    static LuaTable reader(String content) {
+        LuaTable h = new LuaTable();
+        boolean[] closed = {false};
+        int[] pos = {0};
+        reg(h, "readAll", (s, a) -> {
+            if (closed[0]) throw new LuaError("attempt to use a closed file");
+            if (pos[0] >= content.length()) return ret((Object) null);
+            String r = content.substring(pos[0]);
+            pos[0] = content.length();
+            return ret(r);
+        });
+        reg(h, "readLine", (s, a) -> {
+            if (closed[0]) throw new LuaError("attempt to use a closed file");
+            if (pos[0] >= content.length()) return ret((Object) null);
+            int nl = content.indexOf('\n', pos[0]);
+            boolean keep = optBoolean(a, 0, false);
+            String line;
+            if (nl < 0) {
+                line = content.substring(pos[0]);
+                pos[0] = content.length();
+            } else {
+                line = content.substring(pos[0], keep ? nl + 1 : nl);
+                pos[0] = nl + 1;
+            }
+            if (!keep && line.endsWith("\r")) line = line.substring(0, line.length() - 1);
+            return ret(line);
+        });
+        reg(h, "read", (s, a) -> {
+            if (closed[0]) throw new LuaError("attempt to use a closed file");
+            if (pos[0] >= content.length()) return ret((Object) null);
+            int n = optInt(a, 0, "read", 1);
+            int end = Math.min(content.length(), pos[0] + Math.max(1, n));
+            String r = content.substring(pos[0], end);
+            pos[0] = end;
+            return ret(r);
+        });
         reg(h, "close", (s, a) -> {
             closed[0] = true;
             return Lua.NONE;

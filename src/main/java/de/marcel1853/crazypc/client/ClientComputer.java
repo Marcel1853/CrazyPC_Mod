@@ -25,6 +25,8 @@ public final class ClientComputer {
     public int energy, capacity;
     public boolean heatEnabled, energyEnabled;
     public String label = "";
+    /** Installierte Oberflächen (siehe Interfaces). */
+    public int interfaces;
 
     private ClientComputer(BlockPos pos, int slot) {
         this.pos = pos;
@@ -73,6 +75,7 @@ public final class ClientComputer {
             heatEnabled = s.get(7) != 0;
             energyEnabled = s.get(8) != 0;
         }
+        if (s.size() >= 10) interfaces = s.get(9);
         label = p.label();
     }
 

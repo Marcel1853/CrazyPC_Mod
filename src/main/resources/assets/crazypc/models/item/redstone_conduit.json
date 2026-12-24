@@ -1,0 +1,7 @@
+{
+  "parent": "crazypc:item/conduit",
+  "textures": {
+    "line": "crazypc:block/conduit_v3/redstone_conduit",
+    "particle": "crazypc:block/conduit_v3/redstone_conduit"
+  }
+}

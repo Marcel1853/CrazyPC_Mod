@@ -49,6 +49,15 @@ public final class ConduitGeometry {
         return blocked & ~(3L << shift) | (long) value << shift;
     }
 
+    /** Sperrt alle Plätze an den Seiten in sides (Bits 0–5). */
+    static long withDisabled(long blocked, int sides) {
+        for (Direction d : Direction.values()) {
+            if ((sides & 1 << d.ordinal()) == 0) continue;
+            for (int s = 0; s < ConduitTypes.MAX_PER_BLOCK; s++) blocked = withBlocked(blocked, s, d, OFF);
+        }
+        return blocked;
+    }
+
     /** Mittelpunkt (x, y, z in 0–16) von Platz 0–3. */
     public static float[] point(int slot) {
         return SLOT_POINTS[slot];
@@ -57,12 +66,36 @@ public final class ConduitGeometry {
     /**
      * Fester Platz jeder Leitungsart – überall gleich, darum laufen Strecken, Ecken und Abzweige immer gerade weiter:
      * Wasser 0, Strom 1, Netzwerk Weiß bis Grau (Farbe 0–7) 2, Hellgrau bis Schwarz (Farbe 8–15) 3.
-     * Die Item-Pipe teilt sich Platz 3 mit der zweiten Farbgruppe – mehr als vier Leitungen passen nicht nebeneinander.
+     * Die Item-Pipe teilt sich Platz 3 mit der zweiten Farbgruppe, Redstone Platz 0 mit dem Wasser – mehr als vier Leitungen passen nicht nebeneinander.
      */
     public static int fixedSlot(int type) {
-        if (type == ConduitTypes.WATER) return 0;
+        if (type == ConduitTypes.WATER || type == ConduitTypes.REDSTONE) return 0;
         if (type == ConduitTypes.POWER) return 1;
         return type < 8 ? 2 : 3;
+    }
+
+    /**
+     * Plätze aus älteren Welten auf die festen Plätze bringen. Liegen dort zwei Netzwerkkabel derselben Farbgruppe
+     * im selben Block, bekommt das zweite den nächsten freien Platz (und an der Blockgrenze ein Kupplungsstück).
+     */
+    static int fixedSlots(int types) {
+        int fixed = 0;
+        int[] ordered = ConduitTypes.ordered(types);
+        List<Integer> rest = new ArrayList<>();
+        for (int t : ordered) {
+            int s = fixedSlot(t);
+            if (slotType(fixed, s) < 0) fixed = withSlot(fixed, s, t);
+            else rest.add(t);
+        }
+        for (int t : rest) {
+            for (int s = 0; s < ConduitTypes.MAX_PER_BLOCK; s++) {
+                if (slotType(fixed, s) < 0) {
+                    fixed = withSlot(fixed, s, t);
+                    break;
+                }
+            }
+        }
+        return fixed;
     }
 
     /** Art auf Platz slot oder −1 (Plätze gepackt: je 5 Bit, Art + 1). */
@@ -86,7 +119,7 @@ public final class ConduitGeometry {
 
         BlockState state(Direction d);
 
-        /** Seiten mit Inventar oder Tank – die kennt nur der Server: {@link ConduitBlockEntity#handlerSides}. */
+        /** Seiten mit Inventar, Tank oder von Hand angeschlossenem Redstone – die kennt nur der Server: {@link ConduitBlockEntity#handlerSides}. */
         int handlerSides();
 
         /** Farbadapter des Bündels, siehe {@link Adapters}. */
@@ -96,11 +129,13 @@ public final class ConduitGeometry {
     /** Wie {@link #deviceAccepts}, dazu alles mit Inventar (Item-Pipe) oder Tank (Wasserleitung), auch aus anderen Mods. */
     static boolean accepts(int type, BlockState state, int sides, Direction d) {
         if (type == ConduitTypes.ITEMS) return (sides & 1 << d.ordinal()) != 0;
+        if (type == ConduitTypes.REDSTONE && (sides & 1 << d.ordinal() + 12) != 0 && !state.isAir()) return true;   // von Hand angeschlossen
         return type == ConduitTypes.WATER && (sides & 1 << d.ordinal() + 6) != 0 || deviceAccepts(type, state);
     }
 
     /** Verbindet sich eine Leitung dieser Art mit dem Gerät (Block) daneben? */
     public static boolean deviceAccepts(int type, BlockState state) {
+        if (type == ConduitTypes.REDSTONE) return RedstoneNetworks.usesRedstone(state);
         if (!(state.getBlock() instanceof ConduitTarget t)) return false;
         if (type == ConduitTypes.ITEMS) return false;   // hängt am Inventar, nicht am Block
         if (type == ConduitTypes.POWER) return t.connectsPower(state);

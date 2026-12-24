@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.ComputerHeat;
 import de.marcel1853.crazypc.computer.ComputerHost;
 import de.marcel1853.crazypc.computer.Hardware;
+import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.computer.Ids;
 import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.config.CrazyConfig;
@@ -77,6 +78,8 @@ public final class ComputerUnit implements ComputerHost {
 
     int computerId = -1;
     private @Nullable String label;
+    /** Installierte Oberflächen von CrazyOS (siehe Interfaces). */
+    public int interfaces;
     boolean wasOn;
     double temperature = ComputerHeat.AMBIENT;
     double energyUsage, energyDebt;
@@ -108,9 +111,7 @@ public final class ComputerUnit implements ComputerHost {
         };
     }
 
-    // ==================================================================
-    // ComputerHost
-    // ==================================================================
+    // ------------------------------------------------------------------ ComputerHost
 
     public Computer getComputer() {
         if (computer == null) computer = new Computer(this);
@@ -222,9 +223,7 @@ public final class ComputerUnit implements ComputerHost {
         return computer == null ? 0 : computer.getOutputTowards(towards);
     }
 
-    // ==================================================================
-    // Teile
-    // ==================================================================
+    // ------------------------------------------------------------------ Teile
 
     @Nullable PartKind kindIn(int index) {
         if (index >= parts.getContainerSize()) return null;
@@ -275,11 +274,10 @@ public final class ComputerUnit implements ComputerHost {
         lastCoreParts = now;
     }
 
-    // ==================================================================
-    // Bedienung
-    // ==================================================================
+    // ------------------------------------------------------------------ Bedienung
 
     public void openTerminal(ServerPlayer player) {
+        if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
         Computer c = getComputer();
         c.language = player.clientInformation().language();
         if (!c.isOn()) c.turnOn();
@@ -289,6 +287,7 @@ public final class ComputerUnit implements ComputerHost {
 
     /** Tippmodus (Tastatur): Tasten gehen an den Computer, ohne Fenster – das Bild sieht man auf dem Monitor. */
     public void openTyping(ServerPlayer player) {
+        if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
         getComputer().language = player.clientInformation().language();
         if (!getComputer().isOn()) getComputer().turnOn();
         viewers.add(player.getUUID());
@@ -303,9 +302,7 @@ public final class ComputerUnit implements ComputerHost {
         return viewers.contains(player.getUUID());
     }
 
-    // ==================================================================
-    // Tick (Server-Thread)
-    // ==================================================================
+    // ------------------------------------------------------------------ Tick (Server-Thread)
 
     public void tick(ServerLevel level) {
         Computer c = getComputer();
@@ -352,9 +349,7 @@ public final class ComputerUnit implements ComputerHost {
         statsDirty = false;
     }
 
-    // ==================================================================
-    // Lebenszyklus und Speichern
-    // ==================================================================
+    // ------------------------------------------------------------------ Lebenszyklus und Speichern
 
     /** Block entladen: nur den Lua-Thread beenden, der Zustand bleibt gespeichert. */
     public void unload() {
@@ -376,6 +371,7 @@ public final class ComputerUnit implements ComputerHost {
         if (label != null) out.putString("Label", label);
         if (getComputer().language != null) out.putString("Language", getComputer().language);
         out.putBoolean("On", isOn());
+        out.putInt("Interfaces", interfaces);
         out.putDouble("Temperature", temperature);
         ValueOutput.TypedOutputList<ItemStack> list = out.list("Parts", ItemStack.OPTIONAL_CODEC);
         for (int i = 0; i < parts.getContainerSize(); i++) list.add(parts.getItem(i));
@@ -386,6 +382,7 @@ public final class ComputerUnit implements ComputerHost {
         label = in.getString("Label").orElse(null);
         getComputer().language = in.getString("Language").orElse(null);
         wasOn = in.getBooleanOr("On", false);
+        interfaces = in.getIntOr("Interfaces", in.getInt("ComputerId").isPresent() ? Interfaces.ALL : 0);   // Computer von früher behalten alle Oberflächen
         temperature = in.getDoubleOr("Temperature", ComputerHeat.AMBIENT);
         int i = 0;
         for (ItemStack s : in.listOrEmpty("Parts", ItemStack.OPTIONAL_CODEC)) {

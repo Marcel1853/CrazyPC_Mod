@@ -10,6 +10,17 @@ These programs come with every computer. Just type the name and press Enter.
 | `cat <file>` | shows a file's content |
 | `edit <file>` | opens the editor |
 
+## From the internet
+| Command | Effect |
+|---|---|
+| `import <address> [file]` | loads a program from Pastebin or GitHub and saves it |
+| `import run <address>` | starts it right away without saving |
+| `pastebin get <code> [file]`, `pastebin run <code>`, `wget <address> [file]` | as in CC:Tweaked |
+
+The address can be a Pastebin code, a GitHub page or simply `user/project/file.lua`. In the **Files** app the **Import** button does the same. Lua has `http.get(address)`; it returns a handle with `readAll()` and `readLine()`, or `nil` and the reason.
+
+> Note: Programs from others only run on your computer in the game, but can change files there. Programs that need parts of CC:Tweaked that don't exist here won't run. Whoever runs the server sets the allowed sites in the configuration.
+
 ## System
 | Command | Effect |
 |---|---|

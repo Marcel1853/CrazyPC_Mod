@@ -82,6 +82,31 @@ def usb(tier):
     return img2
 
 
+def interface_stick(tier):
+    """Oberflächen-Stick: breiter USB-Stick mit kleinem Bildschirm, der die Oberfläche zeigt."""
+    ramp = (GREEN, BLUE, VIOLET)[tier - 1]
+    img = new()
+    rect(img, 12, 2, 19, 7, ALU[3]); bevel(img, 12, 2, 19, 7, ALU)                      # Stecker
+    rect(img, 14, 4, 14, 5, GRAPHITE[0]); rect(img, 17, 4, 17, 5, GRAPHITE[0])
+    rect(img, 7, 8, 24, 28, GRAPHITE[3]); bevel(img, 7, 8, 24, 28, GRAPHITE)
+    rect(img, 9, 11, 22, 22, GRAPHITE[0])                                              # Bildschirm
+    if tier == 1:                                                                      # Kacheln
+        for i in range(6):
+            x, y = 10 + i % 3 * 4, 12 + i // 3 * 5
+            rect(img, x, y, x + 3 - (i % 3 == 2), y + 3, ramp[4 if i in (0, 4) else 2])
+    elif tier == 2:                                                                    # zwei Fenster und Leiste
+        rect(img, 10, 12, 17, 17, ramp[1]); rect(img, 10, 12, 17, 12, ramp[4])
+        rect(img, 14, 14, 21, 19, ramp[2]); rect(img, 14, 14, 21, 14, ramp[5]); rect(img, 12, 21, 19, 21, ramp[3])
+    else:                                                                              # vier Bereiche mit Verlauf
+        for x0, y0, x1, y1 in ((10, 12, 17, 17), (19, 12, 21, 17), (10, 19, 17, 21), (19, 19, 21, 21)):
+            rect(img, x0, y0, x1, y1, ramp[1]); rect(img, x0, y0, x1, y0, ramp[4])
+        for x, y in ((11, 16), (12, 15), (13, 16), (14, 14), (15, 15), (16, 14)):
+            px(img, x, y, ramp[5])
+    for i in range(3):                                                                 # Stufe
+        rect(img, 11 + i * 4, 25, 12 + i * 4, 26, ramp[4] if i < tier else GRAPHITE[1])
+    return outline(img)
+
+
 def silver():
     img = new()
     for y in range(11, 23):
@@ -166,6 +191,7 @@ for t in (1, 2, 3):
     ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)
     ITEMS[f"sound_card_{t}"] = sound_card(t)
+    ITEMS[f"interface_stick_{t}"] = interface_stick(t)
 for name, img in ITEMS.items():
     save(img, name)
 print(len(ITEMS), "Item-Entwürfe fertig")

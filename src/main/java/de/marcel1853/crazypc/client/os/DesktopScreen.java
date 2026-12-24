@@ -6,6 +6,7 @@ import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.ClientSetup;
 import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
+import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.config.OsSettings;
 import de.marcel1853.crazypc.network.ComputerActionPayload;
 import de.marcel1853.crazypc.network.FsRequestPayload;
@@ -46,6 +47,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, wiki, settings);
     final DeviceList devices = new DeviceList(this);
     private Shell shell;
+    private OsSettings.Style shown;
 
     private final Map<Integer, Consumer<FsResponsePayload>> pending = new HashMap<>();
     private int nextReq = 1;
@@ -71,9 +73,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         turnOn = new FlatButton(tr("Einschalten"), Theme.OK, true, () -> send(ComputerActionPayload.TURN_ON));
     }
 
-    // ==================================================================
-    // Schnittstelle für die Apps
-    // ==================================================================
+    // ------------------------------------------------------------------ Schnittstelle für die Apps
 
     Font font() {
         return font;
@@ -159,14 +159,12 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         minecraft.keyboardHandler.setClipboard(s);
     }
 
-    // ==================================================================
-    // Aufbau
-    // ==================================================================
+    // ------------------------------------------------------------------ Aufbau
 
     @Override
     protected void init() {
         if (shell == null) shell = create();
-        OsSettings.Style style = OsSettings.style();
+        OsSettings.Style style = shown = style();
         if (style == OsSettings.Style.KLASSISCH) {
             W = Math.max(MIN_W, width - 2 * MARGIN);
             H = Math.max(MIN_H, height - 2 * MARGIN);
@@ -191,8 +189,13 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         return n / (float) gui;
     }
 
+    /** Gewünschte Oberfläche – oder die höchste, die auf diesem Computer installiert ist. */
+    OsSettings.Style style() {
+        return Interfaces.best(computer.interfaces, OsSettings.style());
+    }
+
     private Shell create() {
-        return switch (OsSettings.style()) {
+        return switch (style()) {
             case SCHREIBTISCH -> new DeskShell(this);
             case STARTSEITE -> new HomeShell(this);
             case KOMMANDOZENTRALE -> new CommandShell(this);
@@ -202,14 +205,19 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
 
     /** Nach einer Änderung in den Einstellungen: Oberfläche neu aufbauen, Einstellungen bleiben offen. */
     void restyle() {
+        rebuild();
+        shell.show(settings);
+    }
+
+    private void rebuild() {
         shell.close();
         shell = null;
         init();
-        shell.show(settings);
     }
 
     @Override
     public void tick() {
+        if (shell != null && shown != style()) rebuild();   // Oberfläche wurde gerade installiert
         boolean running = computer.isRunning();
         if (running && !wasRunning) cache.refreshAll();
         wasRunning = running;
@@ -217,15 +225,13 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         devices.tick(running && shell.showsDevices());
     }
 
-    // ==================================================================
-    // Zeichnen
-    // ==================================================================
+    // ------------------------------------------------------------------ Zeichnen
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         int mx = (int) (mouseX / scale), my = (int) (mouseY / scale);
         if (dialog != null) mx = my = -1000;
-        boolean mono = OsSettings.style() == OsSettings.Style.KOMMANDOZENTRALE;
+        boolean mono = shown == OsSettings.Style.KOMMANDOZENTRALE;
         if (mono) Palette.mono(OsSettings.glow().color);
         try {
             draw(g, mouseX, mouseY, mx, my);
@@ -304,9 +310,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         g.text(font, toast, x + 10, y + 5, Theme.TEXT, false);
     }
 
-    // ==================================================================
-    // Eingabe
-    // ==================================================================
+    // ------------------------------------------------------------------ Eingabe
 
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {

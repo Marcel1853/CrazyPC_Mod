@@ -96,7 +96,31 @@ public class ConduitBlock extends BaseEntityBlock {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
                                    net.minecraft.world.level.redstone.@Nullable Orientation orientation, boolean movedByPiston) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) be.checkSignal();
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) {
+            be.redstoneDirty = true;
+            be.checkSignal();
+        }
+    }
+
+    // Redstone-Leitung: gibt ihr Signal weich und stark ab, wie Computer auch
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
+        return direction != null && level.getBlockEntity(pos) instanceof ConduitBlockEntity be && be.has(ConduitTypes.REDSTONE);
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return RedstoneNetworks.output(level, pos, direction.getOpposite());
+    }
+
+    @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return getSignal(state, level, pos, direction);
     }
 
     @Override
@@ -115,9 +139,24 @@ public class ConduitBlock extends BaseEntityBlock {
         Vec3 local = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
         Direction face = ConduitGeometry.faceNear(local.x, local.y, local.z);
         if (face == null) face = hit.getDirection();
-        if (ConduitMenu.lines(be, face).length == 0) return InteractionResult.PASS;   // kein Gerät an dieser Seite
+        boolean none = ConduitMenu.lines(be, face).length == 0;
+        // Schraubenschlüssel auf die Redstone-Leitung: auch an Blöcke anschließen, die sie nicht von selbst erkennt
+        if (!held.isEmpty() && (none || aimed(level, pos, player) == ConduitTypes.REDSTONE)) {
+            if (attachRedstone(level, be, face, player)) return InteractionResult.SUCCESS;
+            // Der Block liegt meist hinter der Leitung, seine Seite sieht man nicht
+            if (none && attachRedstone(level, be, hit.getDirection().getOpposite(), player)) return InteractionResult.SUCCESS;
+        }
+        if (none) return InteractionResult.PASS;   // kein Gerät an dieser Seite
         if (player instanceof ServerPlayer sp) ConduitMenu.open(sp, be, face, aimed(level, pos, player));
         return InteractionResult.SUCCESS;
+    }
+
+    /** Schließt die Redstone-Leitung an Seite d von Hand an; false, wenn das dort nicht geht. */
+    static boolean attachRedstone(Level level, ConduitBlockEntity be, Direction d, Player player) {
+        if (!be.canAttachRedstone(d)) return false;
+        if (!level.isClientSide()) be.attachRedstone(d);
+        level.playSound(player, be.getBlockPos(), net.minecraft.sounds.SoundEvents.COPPER_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.1f);
+        return true;
     }
 
     /** Mittlere Maustaste: die Leitung, auf die der Spieler zielt (das Bündel selbst hat kein Item). */

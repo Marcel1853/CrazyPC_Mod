@@ -9,7 +9,9 @@ local topics = {
   hardware = "Teile: Schleichen + Rechtsklick auf den Computer. CPU = Tempo, RAM = Speichergrenzen, "
     .. "HDD/SSD/NVMe = Speicher, GPU = Farben + Pixelgrafik (optional). Lüfter/Kühlkörper/Wasserkühler gegen Hitze. "
     .. "'hw watch' zeigt die Auslastung.",
-  apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, colors, keys, textutils, parallel, shell.",
+  apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, http, colors, keys, textutils, parallel, shell.",
+  internet = "Programme von anderen: 'import <adresse> [datei]' oder 'import run <adresse>'. Adresse: Pastebin-Code, GitHub-Seite "
+    .. "oder nutzer/projekt/datei.lua. Auch 'pastebin get/run <code>' und 'wget <adresse>'. Lua: h = http.get(adresse); h.readAll().",
   monitor = "Monitor: 'monitor <seite> <programm>' oder peripheral.wrap(<seite>). Erweiterter Monitor: Farbe + Touch "
     .. "(monitor_touch) – Farbe nur mit Grafikkarte. Monitore gleichzeitig: ohne GPU 1, GPU 1/2/3: 2/4/8.",
   gpu = "Grafikkarte (Lua 'gpu', Koordinaten ab 1): getTier, getResolution, clear([farbe]), setPixel(x,y,farbe), "
@@ -50,7 +52,9 @@ if os.getLanguage() == "en" then
     hardware = "Parts: sneak + right-click the computer. CPU = speed, RAM = memory limits, "
       .. "HDD/SSD/NVMe = storage, GPU = colors + pixel graphics (optional). Fan/heatsink/water block against heat. "
       .. "'hw watch' shows the load.",
-    apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, colors, keys, textutils, parallel, shell.",
+    apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, http, colors, keys, textutils, parallel, shell.",
+    internet = "Programs from others: 'import <address> [file]' or 'import run <address>'. Address: Pastebin code, GitHub page "
+      .. "or user/project/file.lua. Also 'pastebin get/run <code>' and 'wget <address>'. Lua: h = http.get(address); h.readAll().",
     monitor = "Monitor: 'monitor <side> <program>' or peripheral.wrap(<side>). Advanced monitor: color + touch "
       .. "(monitor_touch) – color only with a graphics card. Monitors at once: 1 without GPU, GPU 1/2/3: 2/4/8.",
     gpu = "Graphics card (Lua 'gpu', coordinates start at 1): getTier, getResolution, clear([color]), setPixel(x,y,color), "

@@ -63,6 +63,11 @@ public final class Lang {
         return german() ? Locale.GERMANY : Locale.US;
     }
 
+    /** Sprache, die hier gerade gilt (null = die des Spiels) – zum Weitergeben an einen anderen Thread. */
+    public static Supplier<String> current() {
+        return CURRENT.get();
+    }
+
     /** Ab jetzt gilt in diesem Thread diese Sprache (für den Lua-Thread eines Computers). */
     public static void enter(Supplier<String> language) {
         CURRENT.set(language);

@@ -2,6 +2,8 @@ package de.marcel1853.crazypc.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.List;
+
 /** Einstellungen (Datei: config/crazypc-synced.toml, pro Welt überschreibbar in syncedconfig/). */
 public final class CrazyConfig {
     private CrazyConfig() {
@@ -10,9 +12,14 @@ public final class CrazyConfig {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue HEAT;
     private static final ModConfigSpec.BooleanValue ENERGY;
+    private static final ModConfigSpec.BooleanValue INTERFACES;
     private static final ModConfigSpec.BooleanValue PART_DAMAGE;
     private static final ModConfigSpec.BooleanValue ENET_CHUNKS;
     private static final ModConfigSpec.IntValue ENET_CHUNK_LIMIT;
+    private static final ModConfigSpec.BooleanValue INTERNET;
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> INTERNET_HOSTS;
+    private static final ModConfigSpec.IntValue INTERNET_SIZE;
+    private static final List<String> DEFAULT_HOSTS = List.of("pastebin.com", "raw.githubusercontent.com", "gist.githubusercontent.com");
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -20,12 +27,20 @@ public final class CrazyConfig {
         HEAT = b.comment("Computer werden bei Last warm und brauchen Kühlung.", "Computers heat up under load and need cooling.").define("heatEnabled", true);
         PART_DAMAGE = b.comment("Bei Überhitzung gehen Teile kaputt (nur wenn heatEnabled = true).", "Parts break when overheated (only if heatEnabled = true).").define("partDamage", true);
         ENERGY = b.comment("Computer brauchen Energie (FE/RF).", "Computers need energy (FE/RF).").define("energyEnabled", true);
+        INTERFACES = b.comment("Neue Computer haben nur die klassische Oberfläche; weitere kommen mit den Oberflächen-Sticks.", "New computers only have the classic interface; interface sticks add more.")
+                .define("unlockInterfaces", true);
         b.pop();
         b.comment("Ender-Netz (Funk) / Ender net (radio)").push("enet");
         ENET_CHUNKS = b.comment("Sendemast und Ender-Sender halten ihren Chunk geladen, solange sie Strom haben.", "Radio masts and ender transmitters keep their chunk loaded while powered.")
                 .define("chunkLoading", true);
         ENET_CHUNK_LIMIT = b.comment("Höchstens so viele Funkgeräte pro Spieler halten ihren Chunk geladen.", "At most this many radio devices per player keep their chunk loaded.")
                 .defineInRange("chunkLimit", 4, 0, 1000);
+        b.pop();
+        b.comment("Programme aus dem Internet laden (nur lesen, nur https) / Load programs from the internet (read only, https only)").push("internet");
+        INTERNET = b.comment("Computer dürfen Dateien herunterladen.", "Computers may download files.").define("enabled", true);
+        INTERNET_HOSTS = b.comment("Nur von diesen Seiten. Adressen im Heimnetz sind immer gesperrt.", "Only from these sites. Addresses in the local network are always blocked.")
+                .defineListAllowEmpty("allowedHosts", DEFAULT_HOSTS, () -> "", o -> o instanceof String);
+        INTERNET_SIZE = b.comment("Größte Datei in KB.", "Largest file in KB.").defineInRange("maxKilobytes", 512, 1, 8192);
         b.pop();
         SPEC = b.build();
     }
@@ -46,12 +61,30 @@ public final class CrazyConfig {
         return get(PART_DAMAGE, true);
     }
 
+    public static boolean interfacesLocked() {
+        return get(INTERFACES, true);
+    }
+
     public static boolean energyEnabled() {
         return get(ENERGY, true);
     }
 
     public static boolean enetChunkLoading() {
         return get(ENET_CHUNKS, true);
+    }
+
+    public static boolean internetEnabled() {
+        return get(INTERNET, true);
+    }
+
+    /** Erlaubte Seiten in Kleinbuchstaben. */
+    public static List<String> internetHosts() {
+        List<? extends String> l = SPEC.isLoaded() ? INTERNET_HOSTS.get() : DEFAULT_HOSTS;
+        return l.stream().map(h -> h.strip().toLowerCase(java.util.Locale.ROOT)).filter(h -> !h.isEmpty()).toList();
+    }
+
+    public static int internetMaxKilobytes() {
+        return SPEC.isLoaded() ? INTERNET_SIZE.get() : 512;
     }
 
     public static int enetChunkLimit() {

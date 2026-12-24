@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Server → Client: Bildschirminhalt und Werte eines Computers (slot: -1 = Computerblock, 0–3 = Einschub im Server-Rack).
- * stats = [Zustand, Temperatur·10, CPU‰, RAM‰, Energie, Kapazität, Verbrauch·10, Hitze an, Energie an]
+ * stats = [Zustand, Temperatur·10, CPU‰, RAM‰, Energie, Kapazität, Verbrauch·10, Hitze an, Energie an, Oberflächen]
  */
 public record TerminalPayload(BlockPos pos, int slot, boolean open, byte[] term, List<Integer> stats, String label) implements CustomPacketPayload {
     public static final Type<TerminalPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "terminal"));

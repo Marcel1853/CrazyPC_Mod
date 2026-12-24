@@ -13,6 +13,25 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
       folgen der Spielsprache, ein Computer der Sprache dessen, der ihn zuletzt geöffnet hat (`Lang`, `texts/en.json`,
       in Lua `os.translate` und `os.getLanguage`). Test `sprache`, Prüfung `tools/assets/check_lang.py`
 
+- [~] Redstoneleitung `crazypc:redstone_conduit` (Marcel, 24.12.): trägt das stärkste Signal (0–15) durchs ganze Netz, je Anschluss
+      ausgeben/aufnehmen, teilt sich Platz 1 mit dem Wasser, schaltet auch die Redstone-Einstellung der anderen Leitungen im
+      Bündel. Schraubenschlüssel schließt sie an fremde Blöcke an. Staub und feste Blöcke kommen um 1 schwächer an, damit
+      nichts hängen bleibt (`RedstoneNetworks`). Tests `redstone_leitung`, `_staub`, `_stein`, `_computer`
+- [x] Leitungsnetze werden neu gesucht, wenn ein Chunk mit Leitungen geladen oder entladen wird
+
+- [~] Programme aus dem Internet laden: `import`, `pastebin`, `wget`, `http.get`, Knopf „Importieren“, zwei Blueprint-Bausteine.
+      Nur https, erlaubte Seiten und Größe in der Konfiguration, Heimnetz gesperrt (`WebAccess`). Test `internet` mit
+      nachgemachtem Internet; ein echter Download steht aus
+- [x] Funkbrücke privat machen: Diamant oder Knopf im Fenster, koppelt dann nur mit eigenen Brücken (`BridgeAccess`). Test `bruecke_privat`
+- [~] Sicherheitsblock `crazypc:security_block`: Spieler erlauben, sperren, entfernen; schützt Benutzen und Abbauen aller Geräte
+      im Leitungsnetz, nicht über Funk hinweg. Ohne Strom nur der Besitzer, der älteste Block im Netz gilt, Operatoren
+      immer. Tests `sicherheitsblock`, `sicherheit_fremd`, `sicherheit_funk`. Blockbench `sicherheitsblock.bbmodel`
+- [x] Oberflächen freispielen: neue Computer nur mit „Klassisch“, drei Oberflächen-Sticks installieren die anderen je Computer
+      (bleiben erhalten, lassen sich zusammenlegen). Computer von früher behalten alle. Abschaltbar mit `unlockInterfaces`.
+      Test `oberflaechen`
+- [x] Behoben: Redstoneleitung unter Signal gab es nicht weiter, wenn man sie erst danach anschloss (Test `redstone_stein`)
+- [x] Version 0.0.1, Logo, Lizenzhinweise, Texte und englische Screenshots in `docs/veroeffentlichung/`
+
 ## Grundlagen
 
 - [x] Projekt von Forge 1.20.1 auf MC 26.3 / NeoForge 26.3.0.113 umgestellt (Java 25, ModDevGradle)

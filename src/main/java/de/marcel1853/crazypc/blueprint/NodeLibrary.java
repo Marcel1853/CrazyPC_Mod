@@ -28,6 +28,7 @@ public final class NodeLibrary {
         UiNodes.add(this);
         data();
         BlockNodes.add(this);
+        WebNodes.add(this);
         lua();
     }
 

@@ -2,7 +2,6 @@ package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.item.Media;
-import de.marcel1853.crazypc.item.MediaItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -52,7 +51,7 @@ public class DiskDriveBlock extends FacingEntityBlock implements de.marcel1853.c
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof MediaItem)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (Media.of(stack) == Media.NONE) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DiskDriveBlockEntity be && !be.hasDisk()) {
             be.insert(stack);
             if (!player.getAbilities().instabuild) stack.shrink(1);

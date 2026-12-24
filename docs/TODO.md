@@ -38,6 +38,10 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [ ] Ohne Voice-Chat hört ein Spieler höchstens die 4 nächsten Boxen + 2 Subwoofer (Minecraft: 8 Ströme)
 - [ ] Mouckivile Voice ersetzt Simple Voice Chat – nicht beide gleichzeitig aktivieren
 
+## Ideen von Marcel
+
+Drucker, Fax, Telefon, Tablet, Keycard, Unicode und mehr stehen in [IDEEN.md](IDEEN.md).
+
 ## Später
 
 - [ ] Wiki auf GitHub

@@ -19,7 +19,7 @@ final class FilesApp extends OsApp {
     private String dir = "";
     private FsCache.Entry selected;
     private int scroll;
-    private final FlatButton up, load, newFolder, newFile, open, run, rename, delete;
+    private final FlatButton up, load, newFolder, newFile, open, run, rename, delete, toDisk, fromDisk;
     private final List<int[]> crumbs = new ArrayList<>(); // x, Breite je Pfadteil
     private final List<String> crumbPaths = new ArrayList<>();
 
@@ -32,6 +32,8 @@ final class FilesApp extends OsApp {
         open = new FlatButton(tr("Öffnen"), Theme.ACCENT, true, () -> activate(selected));
         run = new FlatButton(tr("Ausführen"), Theme.OK, false, () -> os.run(selected.path()));
         rename = new FlatButton(tr("Umbenennen"), Theme.ACCENT, false, this::renameSelected);
+        toDisk = new FlatButton(tr("Alles hierher kopieren"), Theme.ACCENT, false, () -> transfer("", selected.path()));
+        fromDisk = new FlatButton(tr("Auf den Computer"), Theme.ACCENT, false, () -> transfer(selected.path(), ""));
         delete = new FlatButton(tr("Löschen"), Theme.BAD, false, this::deleteSelected);
     }
 
@@ -118,6 +120,21 @@ final class FilesApp extends OsApp {
                 () -> fsOp(FsRequestPayload.DELETE, e.path(), "", tr("Gelöscht")));
     }
 
+    /** Ordner eines Mediums im Laufwerk: disk, disk2 … */
+    private static boolean isMedium(FsCache.Entry e) {
+        return e != null && e.dir() && e.path().matches("disk\\d*");
+    }
+
+    /** Umzug auf eine neue Festplatte oder von ihr: alle Dateien auf einmal. */
+    private void transfer(String from, String to) {
+        String title = to.isEmpty() ? tr("Alles auf den Computer kopieren?") : tr("Alles nach /") + to + tr(" kopieren?");
+        os.ask(title, tr("Dateien, die es dort schon gibt, bleiben unverändert."), tr("Kopieren"), () -> os.request(FsRequestPayload.TRANSFER, from, to, r -> {
+            String[] n = r.text().split("\\|");
+            os.toast(!r.ok() ? r.text() : n[0] + (n[0].equals("1") ? tr(" Datei kopiert") : tr(" Dateien kopiert")) + (n[1].equals("0") ? "" : ", " + n[1] + tr(" gab es schon")), r.ok() ? Theme.OK : Theme.BAD);
+            os.cache.refresh(dir);
+        }));
+    }
+
     private void fsOp(int op, String path, String arg, String okMsg) {
         String d = dir;
         os.request(op, path, arg, r -> {
@@ -136,7 +153,7 @@ final class FilesApp extends OsApp {
         drawToolbar(g, mx, my);
         int ly = y + TOOL;
         g.fill(x, ly, x + w - 1, ly + HEAD, Theme.PANEL);
-        int cName = x + 12, cSize = x + w - 150, cType = x + w - 90;
+        int cName = x + 12, cSize = x + w - 170, cType = x + w - 110;
         g.text(font(), "Name", cName + 16, ly + 3, Theme.MUTED, false);
         g.text(font(), tr("Größe"), cSize, ly + 3, Theme.MUTED, false);
         g.text(font(), tr("Typ"), cType, ly + 3, Theme.MUTED, false);
@@ -227,9 +244,10 @@ final class FilesApp extends OsApp {
         FsCache.Entry e = selected;
         open.visible = e != null;
         run.visible = e != null && !e.dir() && e.name().endsWith(".lua");
-        rename.visible = delete.visible = e != null && !e.readOnly();
+        toDisk.visible = fromDisk.visible = isMedium(e);
+        rename.visible = delete.visible = e != null && !e.readOnly() && !isMedium(e);
         int bx = x + w - 8;
-        for (FlatButton b : new FlatButton[]{delete, rename, run, open}) {
+        for (FlatButton b : new FlatButton[]{delete, rename, run, toDisk, fromDisk, open}) {
             if (!b.visible) continue;
             int bw = FlatButton.widthFor(font(), b.label);
             bx -= bw;
@@ -243,7 +261,7 @@ final class FilesApp extends OsApp {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button, boolean doubleClick) {
-        for (FlatButton b : new FlatButton[]{up, load, newFolder, newFile, open, run, rename, delete}) if (b.click(mx, my)) return true;
+        for (FlatButton b : new FlatButton[]{up, load, newFolder, newFile, open, run, rename, delete, toDisk, fromDisk}) if (b.click(mx, my)) return true;
         for (int i = 0; i < crumbs.size() - 1; i++) {
             int[] c = crumbs.get(i);
             if (in(mx, my, c[0], y + 5, c[1], 14)) {

@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 /** Kleines Dialogfenster über dem Desktop: Texteingabe (prompt) oder Bestätigung (confirm). */
 final class Dialog {
-    private static final int W = 220, H = 78;
+    private static final int MIN_W = 220, H = 78;
 
     private final String title, message;
     private final boolean input;
@@ -29,7 +29,7 @@ final class Dialog {
     private String text;
     private int cursor;
     boolean closed;
-    private int x, y;
+    private int x, y, w = MIN_W;
 
     private Dialog(String title, String message, String initial, boolean input, boolean danger, String okLabel, Consumer<String> onOk) {
         this.title = title;
@@ -58,6 +58,11 @@ final class Dialog {
         return new Dialog(title, message, "", false, true, okLabel, s -> onOk.run());
     }
 
+    /** Bestätigung, bei der nichts verloren geht: blauer statt roter Knopf. */
+    static Dialog ask(String title, String message, String okLabel, Runnable onOk) {
+        return new Dialog(title, message, "", false, false, okLabel, s -> onOk.run());
+    }
+
     private void submit() {
         if (input && !free && text.isBlank()) return;
         closed = true;
@@ -66,16 +71,17 @@ final class Dialog {
 
     void render(GuiGraphicsExtractor g, Font font, int sw, int sh, int mx, int my) {
         g.fill(0, 0, sw, sh, 0x88000000);
-        x = (sw - W) / 2;
+        w = Math.min(sw - 8, Math.max(MIN_W, 20 + Math.max(font.width(title), message == null ? 0 : font.width(message))));
+        x = (sw - w) / 2;
         y = (sh - H) / 2;
-        Theme.window(g, x, y, W, H);
+        Theme.window(g, x, y, w, H);
         g.text(font, title, x + 10, y + 9, Theme.TEXT, false);
         if (input) {
-            Theme.card(g, x + 10, y + 24, W - 20, 16, 3, Theme.SLOT, Theme.ACCENT);
-            g.enableScissor(x + 12, y + 24, x + W - 12, y + 40);
+            Theme.card(g, x + 10, y + 24, w - 20, 16, 3, Theme.SLOT, Theme.ACCENT);
+            g.enableScissor(x + 12, y + 24, x + w - 12, y + 40);
             String shown = text;
             int tw = font.width(shown.substring(0, cursor));
-            int off = Math.max(0, tw - (W - 34));
+            int off = Math.max(0, tw - (w - 34));
             if (replaceAll) g.fill(x + 14 - off, y + 27, x + 16 - off + font.width(shown), y + 37, Theme.alpha(Theme.ACCENT, 0x55));
             g.text(font, shown, x + 15 - off, y + 28, Theme.TEXT, false);
             if ((Util.getMillis() / 500) % 2 == 0) g.fill(x + 15 - off + tw, y + 27, x + 16 - off + tw, y + 37, Theme.ACCENT);
@@ -84,8 +90,8 @@ final class Dialog {
             g.text(font, message, x + 10, y + 28, Theme.MUTED, false);
         }
         int bw = FlatButton.widthFor(font, ok.label), cw = FlatButton.widthFor(font, cancel.label);
-        ok.at(x + W - 10 - bw, y + H - 24, bw, 15);
-        cancel.at(x + W - 14 - bw - cw, y + H - 24, cw, 15);
+        ok.at(x + w - 10 - bw, y + H - 24, bw, 15);
+        cancel.at(x + w - 14 - bw - cw, y + H - 24, cw, 15);
         ok.draw(g, font, mx, my);
         cancel.draw(g, font, mx, my);
     }

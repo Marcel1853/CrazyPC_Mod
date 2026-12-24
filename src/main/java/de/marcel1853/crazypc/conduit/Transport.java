@@ -36,6 +36,7 @@ public final class Transport {
     }
 
     static void items(ServerLevel level, BlockPos pos) {
+        if (level.getGameTime() % INTERVAL != 0 || !PipeController.auto(level, WiredNetworks.net(level, pos, ConduitTypes.ITEMS))) return;
         run(level, pos, ConduitTypes.ITEMS, ITEMS, l -> level.getCapability(Capabilities.Item.BLOCK, l.pos(), l.side()), Transport::moveItems);
     }
 

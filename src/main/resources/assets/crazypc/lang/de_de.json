@@ -267,5 +267,17 @@
   "crazypc.configuration.wallpaper": "Hintergrundbild",
   "crazypc.configuration.wallpaper.tooltip": "Hintergrundbild des Schreibtischs",
   "crazypc.configuration.glow": "Leuchtfarbe",
-  "crazypc.configuration.glow.tooltip": "Farbe der Kommandozentrale"
+  "crazypc.configuration.glow.tooltip": "Farbe der Kommandozentrale",
+  "block.crazypc.chat_station": "Chat-Gerät",
+  "block.crazypc.sensor_station": "Sensor-Station",
+  "block.crazypc.power_meter": "Stromzähler",
+  "block.crazypc.player_locker": "Spieler-Lager",
+  "item.crazypc.pipe_computer": "Mini-PC für Item-Pipes",
+  "message.crazypc.chat_station": "%s hört Spieler im Umkreis von %s Blöcken",
+  "message.crazypc.chat_from": "Chat-Gerät von %s bei %s, %s, %s",
+  "message.crazypc.sensor_station": "%s meldet Spieler im Umkreis von %s Blöcken",
+  "message.crazypc.power_meter": "Durchfluss: %s FE/t · %s",
+  "message.crazypc.meter_off": "abgeschaltet",
+  "message.crazypc.meter_free": "ohne Grenze",
+  "message.crazypc.meter_limit": "Grenze %s FE/t"
 }

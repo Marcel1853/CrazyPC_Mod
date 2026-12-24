@@ -17,6 +17,11 @@ public interface ConduitTarget {
         return false;
     }
 
+    /** Strom nur an bestimmten Seiten? Dann zählt dort der Stromanschluss des Blocks wie bei anderen Mods. */
+    default boolean sidedPower() {
+        return false;
+    }
+
     /** Leitet das Gerät das Netzwerk weiter: Kabel gleicher Farbe hindurch und direkt an Nachbarn (Server-Konsole)? */
     default boolean passesNetwork(BlockState state) {
         return false;

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "T": "minecraft:chest",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PTP",
+    "g1g",
+    "PHP"
+  ],
+  "result": {
+    "id": "crazypc:player_locker"
+  }
+}

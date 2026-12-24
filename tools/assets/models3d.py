@@ -144,9 +144,10 @@ def drive_blockstate(rot, prefix="disk_drive_"):
         add(prefix + "floppy", {"media": "floppy"})
         for t in (1, 2, 3):
             add(f"{prefix}usb_{t}", {"media": f"usb_{t}"})
+        add(prefix + "hdd", {"media": "hdd|ssd|nvme"})
         add(prefix + "led_off", {"media": "none"})
-        add(prefix + "led_on", {"media": "floppy|usb_1|usb_2|usb_3", "busy": "false"})
-        add(prefix + "led_busy", {"media": "floppy|usb_1|usb_2|usb_3", "busy": "true"})
+        add(prefix + "led_on", {"media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme", "busy": "false"})
+        add(prefix + "led_busy", {"media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme", "busy": "true"})
     return {"multipart": parts}
 
 

@@ -19,6 +19,7 @@ Instead of `"w"` (overwrite) there is `"a"` to append.
 | `list(path)` | content of a folder |
 | `exists(path)`, `isDir(path)` | does it exist, is it a folder? |
 | `makeDir`, `delete`, `copy`, `move` | create, delete, copy, move |
+| `transfer(from, to)` | all files to another drive, see [Hard Drives](speicher) |
 | `getSize(path)`, `getFreeSpace(path)` | size and free space |
 | `combine(a, b)`, `getName(path)` | build and split paths |
 

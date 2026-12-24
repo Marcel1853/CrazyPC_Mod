@@ -39,6 +39,12 @@ stromnetz | Stromleitung und Powercell | crazypc:power_cell
 wassertank | Wassertank | crazypc:tank
 funk | Ender-Netz (Funk) | crazypc:radio_antenna
 chunk_anker | Chunk-Anker und Datenbunker | crazypc:chunk_anchor
+## Geräte für Computer
+chatgeraet | Chat-Gerät | crazypc:chat_station
+sensorstation | Sensor-Station | crazypc:sensor_station
+stromzaehler | Stromzähler | crazypc:power_meter
+lager | Automatisches Lager | crazypc:player_locker
+powah | Kraftwerke (Mod Powah) | crazypc:power_cell
 ## CrazyOS
 crazyos | Desktop und Apps | crazypc:computer
 blueprint | Blueprint-Editor | crazypc:cpu_3

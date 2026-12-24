@@ -54,6 +54,7 @@ public class CrazyPC {
 
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> Computer.killAll());
         de.marcel1853.crazypc.security.Security.register();
+        de.marcel1853.crazypc.station.ChatStation.register();
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.machine.MachineRecipes::sync);
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
@@ -85,6 +86,8 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SOLAR_PANEL.get(), (be, side) -> be.array);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_METER.get(), (be, side) -> be.energy(side));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PLAYER_LOCKER.get(), (be, side) -> be.items);
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);

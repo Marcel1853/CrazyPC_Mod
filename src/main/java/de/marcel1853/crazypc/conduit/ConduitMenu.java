@@ -32,7 +32,7 @@ public class ConduitMenu extends AbstractContainerMenu {
     public static final int INSERT = 0, EXTRACT = 1, CONNECT = 2, REDSTONE = 3, SPREAD = 4, DENY = 5, EXACT = 6, SELECT = 7;
     /** Lage der Plätze im Fenster. */
     public static final int FILTER_X = 12, FILTER_Y = 119, UPGRADE_X = 158, UPGRADE_Y = 99, INV_X = 12, INV_Y = 144;
-    /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5 | Richtung &lt;&lt; 7, dann der offene Reiter, seine Einstellungen und das Tempo des Stromnetzes. */
+    /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5 | Richtung &lt;&lt; 7, dann der offene Reiter, seine Einstellungen und das Tempo des Stromnetzes bzw. der Stand des Mini-PCs. */
     private static final int DATA = 7;
 
     private final ContainerData data;
@@ -57,6 +57,7 @@ public class ConduitMenu extends AbstractContainerMenu {
                     ConnectorSettings s = be.settings(selected, side);
                     return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0) | be.signalPower() << 6;
                 }
+                if (i == 6 && selectedType() == ConduitTypes.ITEMS) return be.hasController() ? be.hasNetwork() ? 2 : 1 : 0;
                 if (i == 6) return selectedType() == ConduitTypes.POWER && be.getLevel() instanceof ServerLevel sl ? PowerNetworks.limit(sl, be.getBlockPos()) / 100 : 0;
                 int type = ConduitGeometry.slotType(be.slots(), i);
                 if (type < 0 || !be.accepted(type, side)) return 0;
@@ -78,7 +79,7 @@ public class ConduitMenu extends AbstractContainerMenu {
         addSlot(new Slot(box, ConnectorSettings.UPGRADE, UPGRADE_X, UPGRADE_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return isActive() && ConnectorSettings.tier(stack) > 0;
+                return isActive() && ConnectorSettings.upgradeItem(selectedType(), stack);
             }
 
             @Override
@@ -169,6 +170,11 @@ public class ConduitMenu extends AbstractContainerMenu {
         return data.get(6) * 100;
     }
 
+    /** Mini-PC in diesem Leitungsblock: 0 = keiner, 1 = Netzwerkkabel fehlt, 2 = bereit. */
+    public int controller() {
+        return selectedType() == ConduitTypes.ITEMS ? data.get(6) : 0;
+    }
+
     /** Zeigt der offene Reiter Verteilung und Filter? */
     public boolean hasFilter() {
         return filters(selectedType()) && directional(selected());
@@ -256,7 +262,7 @@ public class ConduitMenu extends AbstractContainerMenu {
         if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasUpgrade()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         int first = ConnectorSettings.SIZE;
-        if (index == ConnectorSettings.UPGRADE || ConnectorSettings.tier(stack) > 0) {
+        if (index == ConnectorSettings.UPGRADE || ConnectorSettings.upgradeItem(selectedType(), stack)) {
             boolean moved = index == ConnectorSettings.UPGRADE ? moveItemStackTo(stack, first, slots.size(), true)
                     : moveItemStackTo(stack, ConnectorSettings.UPGRADE, first, false);
             if (moved && stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);

@@ -35,6 +35,15 @@ public final class FileSystem {
             return null;
         }
 
+        /** Unveränderter Inhalt für Kopien (Musik ist kein Text); null = nur als Text lesbar. */
+        default byte @org.jspecify.annotations.Nullable [] readBytes(String path) {
+            return null;
+        }
+
+        default void writeBytes(String path, byte[] data) {
+            throw new LuaError("/" + path + tr(": Zugriff verweigert"));
+        }
+
         default void write(String path, String content, boolean append) {
             throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         }
@@ -224,7 +233,53 @@ public final class FileSystem {
             makeDir(to);
             for (String child : list(from)) copyRec(from + "/" + child, to + "/" + child);
         } else {
-            write(to, read(from), false);
+            Resolved a = resolve(from);
+            copyFile(a.mount, a.sub, to);
+        }
+    }
+
+    /** Ergebnis eines Umzugs: kopierte Dateien und solche, die es am Ziel schon gab. */
+    public record Transfer(int copied, int skipped) {
+    }
+
+    /**
+     * Umzug: alle Dateien eines Datenträgers auf einen anderen, z. B. von der alten Festplatte auf die neue im Laufwerk.
+     * Was dort schon liegt, bleibt unverändert; reicht der Platz nicht, wird gar nichts kopiert.
+     */
+    public Transfer transfer(String from, String to) {
+        from = sanitize(from);
+        to = sanitize(to);
+        Resolved a = resolve(from), b = resolve(to);
+        if (!isDir(from) || !isDir(to)) throw new LuaError("/" + (isDir(from) ? to : from) + tr(": Kein Verzeichnis"));
+        if (a.mount == b.mount) throw new LuaError(tr("Beides liegt auf demselben Datenträger"));
+        if (b.mount.isReadOnly()) throw new LuaError("/" + to + tr(": Nur lesbar"));
+        List<String> files = new ArrayList<>();
+        collect(a.mount, a.sub, "", files);
+        int all = files.size();
+        String base = b.sub;
+        files.removeIf(f -> b.mount.exists(sanitize(base + "/" + f)));
+        long need = files.stream().mapToLong(f -> a.mount.size(sanitize(a.sub + "/" + f))).sum(), free = b.mount.freeSpace();
+        if (need > free) throw new LuaError(tr("Zu wenig Platz: es fehlen ") + (need - free + 1023) / 1024 + " KB");
+        for (String f : files) copyFile(a.mount, sanitize(a.sub + "/" + f), to + "/" + f);
+        return new Transfer(files.size(), all - files.size());
+    }
+
+    private void copyFile(Mount from, String path, String to) {
+        byte[] data = from.readBytes(path);
+        if (data == null) {
+            write(to, from.read(path), false);
+            return;
+        }
+        Resolved r = resolve(to);
+        r.mount.writeBytes(r.sub, data);
+    }
+
+    /** Nur dieser Datenträger, keine anderen, die darin eingehängt sind. */
+    private static void collect(Mount m, String root, String dir, List<String> out) {
+        for (String name : m.list(sanitize(root + "/" + dir))) {
+            String path = dir.isEmpty() ? name : dir + "/" + name;
+            if (m.isDir(sanitize(root + "/" + path))) collect(m, root, path, out);
+            else out.add(path);
         }
     }
 

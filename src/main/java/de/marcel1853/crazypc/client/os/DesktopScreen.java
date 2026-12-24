@@ -146,6 +146,11 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         dialog = Dialog.text(title, initial, onOk);
     }
 
+    /** Nachfrage ohne Gefahr. */
+    void ask(String title, String message, String okLabel, Runnable onOk) {
+        dialog = Dialog.ask(title, message, okLabel, onOk);
+    }
+
     void confirm(String title, String message, String okLabel, Runnable onOk) {
         dialog = Dialog.confirm(title, message, okLabel, onOk);
     }

@@ -47,7 +47,7 @@ public class ConduitBlock extends BaseEntityBlock {
     public <T extends BlockEntity> net.minecraft.world.level.block.entity.@Nullable BlockEntityTicker<T> getTicker(
             Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return level.isClientSide() ? null : createTickerHelper(type,
-                de.marcel1853.crazypc.core.init.ModBlockEntities.CONDUIT.get(), ConduitBlockEntity::serverTick);
+                de.marcel1853.crazypc.core.init.ModBlockEntities.CONDUIT.get(), ConduitTicker::tick);
     }
 
     /** Arme und Anschlussplatten aus der Welt berechnen. */

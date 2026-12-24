@@ -12,4 +12,11 @@ The storage drive holds all of your computer's files – programs, notes, save g
 
 > Tip: The files stay on the part. If you put the drive into another computer, you take everything with you.
 
+## Moving to a new drive
+1. Place a [disk drive](laufwerk) next to the computer and insert the **new** hard drive with a right-click.
+2. Type `clone` in the terminal. Or click the folder `disk` in the app **Files** and then **Copy everything here**.
+3. Switch off the computer, install the new drive and switch it on again.
+
+The old drive stays as it is. If the new one doesn't have enough space, nothing is copied and you are told how much is missing. That happens easily from HDD to SSD, because the SSD is smaller. You can also move from a floppy disk this way: `clone /disk /`.
+
 For exchanging data in between there are also [floppy disks and USB sticks](laufwerk).

@@ -19,6 +19,7 @@ Beim Tippen steht der passende Vorschlag **grau** hinter dem Cursor: zuerst Befe
 |---|---|
 | `ls` | zeigt, was im Ordner liegt |
 | `cd <ordner>` | wechselt den Ordner |
+| `clone` | alles auf eine neue Festplatte kopieren – siehe [Festplatten](speicher) |
 | `mkdir`, `cp`, `mv`, `rm` | Ordner anlegen, kopieren, verschieben, löschen |
 | `cat <datei>` | zeigt den Inhalt einer Datei |
 | `edit <datei>` | öffnet den Editor |

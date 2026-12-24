@@ -13,7 +13,7 @@ Several media at once: [Floppy Array and USB Hub](mehrfachlaufwerke).
 | USB stick, tier 2 | 2 MB |
 | USB stick, tier 3 | 8 MB |
 
-Every bigger USB stick is crafted from the smaller one.
+Every bigger USB stick is crafted from the smaller one. **HDD, SSD and NVMe** fit in as well – that's how you [move to a new drive](speicher).
 
 ## Usage
 - **Right-click** with the medium in hand to insert it; with an empty hand you eject it.
@@ -24,7 +24,7 @@ Every bigger USB stick is crafted from the smaller one.
 ## In Lua
 ```lua
 local d = peripheral.find("drive")
-print(d.getMediaType())   -- "floppy" or "usb"
+print(d.getMediaType())   -- "floppy", "usb", "hdd" …
 print(d.getCapacity())    -- size in bytes
 d.setDiskLabel("Games")
 d.ejectDisk()

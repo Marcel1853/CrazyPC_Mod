@@ -54,6 +54,11 @@ final class FsApi {
             c.fileSystem().copy(checkString(a, 0, "copy"), checkString(a, 1, "copy"));
             return Lua.NONE;
         });
+        reg(api, "transfer", (s, a) -> {
+            c.diskAccess(s);
+            FileSystem.Transfer t = c.fileSystem().transfer(checkString(a, 0, "transfer"), checkString(a, 1, "transfer"));
+            return ret((double) t.copied(), (double) t.skipped());
+        });
         reg(api, "move", (s, a) -> {
             c.diskAccess(s);
             c.fileSystem().move(checkString(a, 0, "move"), checkString(a, 1, "move"));

@@ -19,6 +19,7 @@ Statt `"w"` (überschreiben) gibt es `"a"` zum Anhängen.
 | `list(pfad)` | Inhalt eines Ordners |
 | `exists(pfad)`, `isDir(pfad)` | gibt es das, ist es ein Ordner? |
 | `makeDir`, `delete`, `copy`, `move` | anlegen, löschen, kopieren, verschieben |
+| `transfer(von, nach)` | alle Dateien auf einen anderen Datenträger, siehe [Festplatten](speicher) |
 | `getSize(pfad)`, `getFreeSpace(pfad)` | Größe und freier Platz |
 | `combine(a, b)`, `getName(pfad)` | Pfade bauen und zerlegen |
 

@@ -12,7 +12,7 @@ final class BlockNodes {
     }
 
     /** Lua-Ausdruck für ein Gerät: der angegebene Name, sonst das erste passende. */
-    private static String device(LuaCompiler.Ctx c, Node n, String pin, String type) {
+    static String device(LuaCompiler.Ctx c, Node n, String pin, String type) {
         return "(function(n) if n and n ~= \"\" then return peripheral.wrap(n) end return (peripheral.find(" + str(type) + ")) end)(" + c.in(n, pin) + ")";
     }
 

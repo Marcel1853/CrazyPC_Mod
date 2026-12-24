@@ -77,6 +77,14 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.security.SecurityBlockEntity>> SECURITY =
             BLOCK_ENTITIES.register("security_block", () -> new BlockEntityType<>(de.marcel1853.crazypc.security.SecurityBlockEntity::new,
                     ModBlocks.SECURITY_BLOCK.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.ChatStation>> CHAT_STATION =
+            BLOCK_ENTITIES.register("chat_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.ChatStation::new, ModBlocks.CHAT_STATION.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.SensorStation>> SENSOR_STATION =
+            BLOCK_ENTITIES.register("sensor_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.SensorStation::new, ModBlocks.SENSOR_STATION.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PowerMeter>> POWER_METER =
+            BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PlayerLocker>> PLAYER_LOCKER =
+            BLOCK_ENTITIES.register("player_locker", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PlayerLocker::new, ModBlocks.PLAYER_LOCKER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConduitBlockEntity>> CONDUIT =
             BLOCK_ENTITIES.register("conduit", () -> new BlockEntityType<>(ConduitBlockEntity::new, ModBlocks.CONDUIT.get()));
 }

@@ -29,6 +29,7 @@ local topics = {
   tv = "Bilder und Daten über Funk: 'tv senden <frequenz> [datei]' und 'tv <frequenz> [monitor]'. Lua: broadcast.send(frequenz, daten), "
     .. "broadcast.receive(frequenz[, sek]) -> daten, qualität; broadcast.open/close(frequenz); Ereignis 'broadcast_message'.",
   laufwerk = "Laufwerk: Diskette (128 KB) oder USB-Stick (512 KB / 2 MB / 8 MB) einstecken, erscheint als /disk. "
+    .. "Neue Festplatte: ins Laufwerk stecken, 'clone' kopiert alles hinüber, dann einbauen. "
     .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
   netzwerk = "Netzwerk: Netzwerkleitungen verlegen (bis 4 Leitungen pro Block), gleiche Farbe = gleiches Netz. Geräte an der Leitung "
     .. "heißen z. B. monitor_0 (peripheral.getNames). Nachrichten: network.send(id, nachricht[, protokoll]), "
@@ -72,6 +73,7 @@ if os.getLanguage() == "en" then
     tv = "Pictures and data by radio: 'tv send <frequency> [file]' and 'tv <frequency> [monitor]'. Lua: broadcast.send(frequency, data), "
       .. "broadcast.receive(frequency[, sec]) -> data, quality; broadcast.open/close(frequency); event 'broadcast_message'.",
     drive = "Drive: insert a floppy disk (128 KB) or USB stick (512 KB / 2 MB / 8 MB), it appears as /disk. "
+      .. "New hard drive: put it into the drive, 'clone' copies everything, then install it. "
       .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
     network = "Network: lay network conduits (up to 4 conduits per block), same color = same network. Devices on the conduit "
       .. "are called e.g. monitor_0 (peripheral.getNames). Messages: network.send(id, message[, protocol]), "

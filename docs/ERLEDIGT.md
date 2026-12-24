@@ -6,6 +6,18 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Geräte für Computer und Umzug auf eine neue Festplatte (24.12.2026)
+
+- [x] Chat-Gerät: Chat im Umkreis mitlesen, antworten, Hinweis einblenden, geheime Befehle des Besitzers; Bremse gegen Spam
+- [x] Sensor-Station: Wetter, Zeit, Biom, Licht, Spieler, Tiere, Monster, Suche nach Erzen; Ereignisse, wenn Spieler kommen und gehen
+- [x] Stromzähler: Durchfluss messen, zählen, begrenzen, abschalten
+- [x] Spieler-Lager: Items zwischen Lager und Inventar tauschen, nur nach Freigabe durch den Besitzer
+- [x] Mini-PC im Upgrade-Platz der Item-Pipe: Computer steuern Item-Pipes, automatisches Lager mit Beispielprogramm im Wiki
+- [x] Kraftwerke der Mod Powah auslesen und schalten (Öfen, Magmator, Solar, Thermo mit der echten Mod getestet; Reaktor noch offen)
+- [x] Umzug: Laufwerk nimmt HDD, SSD und NVMe, `clone` und Knopf in der Dateien-App kopieren alles
+- [x] Kopieren verändert Musikdateien nicht mehr (auch `cp`)
+- [x] Bausteine im Blueprint, Vorschläge im Editor, Rezepte, Wiki auf Deutsch und Englisch, 7 neue Spieltests
+
 ## Neu am 24.12.2026
 Im Spiel angesehen, Spieltests bestanden, verteilt auf Server, Prism und Modpack:
 - [x] Leitungs-Upgrade I–III auch am Stromanschluss: ganzes Netz 30/40/60 k FE/t, Powercell-Batterie 15/20/30 k (`PowerNetworks.speed`).

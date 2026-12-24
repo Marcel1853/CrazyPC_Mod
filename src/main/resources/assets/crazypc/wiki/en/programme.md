@@ -19,6 +19,7 @@ While you type, the matching suggestion appears in **gray** behind the cursor: f
 |---|---|
 | `ls` | shows what's in the folder |
 | `cd <folder>` | changes the folder |
+| `clone` | copy everything to a new drive – see [Hard Drives](speicher) |
 | `mkdir`, `cp`, `mv`, `rm` | create, copy, move, delete |
 | `cat <file>` | shows a file's content |
 | `edit <file>` | opens the editor |

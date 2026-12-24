@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:hopper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:pipe_computer",
+    "count": 1
+  },
+  "time": 160
+}

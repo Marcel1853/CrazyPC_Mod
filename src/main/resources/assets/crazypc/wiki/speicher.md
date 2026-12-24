@@ -12,4 +12,11 @@ Auf der Festplatte liegen alle Dateien deines Computers – Programme, Notizen, 
 
 > Tipp: Die Dateien bleiben auf dem Bauteil. Baust du die Festplatte in einen anderen Computer, nimmst du alles mit.
 
+## Umzug auf eine neue Festplatte
+1. Stell ein [Laufwerk](laufwerk) neben den Computer und steck die **neue** Festplatte mit Rechtsklick hinein.
+2. Tippe im Terminal `clone`. Oder klick in der App **Dateien** auf den Ordner `disk` und dann auf **Alles hierher kopieren**.
+3. Schalte den Computer aus, bau die neue Festplatte ein und schalte ihn wieder an.
+
+Die alte Festplatte bleibt, wie sie ist. Reicht der Platz auf der neuen nicht, wird nichts kopiert, und du erfährst, wie viel fehlt. Das passiert leicht von HDD zu SSD, denn die SSD ist kleiner. So ziehst du auch von einer Diskette um: `clone /disk /`.
+
 Für den Austausch zwischendurch gibt es außerdem [Disketten und USB-Sticks](laufwerk).

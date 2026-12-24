@@ -62,8 +62,8 @@ public final class WiredNetworks {
     record Join(BlockPos pos, int type) {
     }
 
-    /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke) mit den Rechten ihrer Anschlüsse. */
-    record Net(Map<BlockPos, Integer> access, List<Link> links, List<Join> joins, long[] members, long leader) {
+    /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke) mit den Rechten ihrer Anschlüsse; controllers = Leitungsblöcke mit Mini-PC. */
+    record Net(Map<BlockPos, Integer> access, List<Link> links, List<Join> joins, List<BlockPos> controllers, long[] members, long leader) {
         Set<BlockPos> devices() {
             return access.keySet();
         }
@@ -95,6 +95,7 @@ public final class WiredNetworks {
         Map<BlockPos, Integer> devices = new LinkedHashMap<>();
         List<Link> links = new ArrayList<>();
         List<Join> joins = new ArrayList<>();
+        List<BlockPos> controllers = new ArrayList<>();
         List<Long> members = new ArrayList<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         Set<Long> seen = new java.util.HashSet<>();
@@ -104,6 +105,7 @@ public final class WiredNetworks {
             BlockPos p = queue.poll();
             if (!(level.getBlockEntity(p) instanceof ConduitBlockEntity c) || !c.has(type)) continue;
             members.add(p.asLong());
+            if (c.hasController()) controllers.add(p.immutable());
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
                 if (!level.isLoaded(n)) continue;
@@ -119,7 +121,7 @@ public final class WiredNetworks {
                 }
             }
         }
-        Net net = new Net(devices, links, joins, members.stream().mapToLong(Long::longValue).toArray(), members.isEmpty() ? start.asLong() : members.get(0));
+        Net net = new Net(devices, links, joins, controllers, members.stream().mapToLong(Long::longValue).toArray(), members.isEmpty() ? start.asLong() : members.get(0));
         for (long m : members) byPos.computeIfAbsent(m, k -> new Net[ConduitTypes.COUNT])[type] = net;
         return net;
     }
@@ -258,6 +260,7 @@ public final class WiredNetworks {
                 continue;
             }
             for (Join j : ((Net) p.net()).joins()) offer.accept(new Port(j.type(), net(level, j.pos(), j.type())), perms);
+            for (BlockPos at : ((Net) p.net()).controllers()) visit.accept(at, perms);
             for (BlockPos at : ((Net) p.net()).devices()) {
                 visit.accept(at, perms);
                 if (isHub(level, at)) offer.accept(new Port(p.color(), new Hub(at, p.color())), perms);
@@ -310,6 +313,8 @@ public final class WiredNetworks {
                 for (NetDevice d : h.netDevices()) {
                     if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) peripherals.putIfAbsent(d.networkName(), d);
                 }
+            } else if ((perms & DEVICES) != 0 && be instanceof ConduitBlockEntity cb && PipeController.of(cb) != null) {
+                peripherals.putIfAbsent(cb.pipes.networkName(), cb.pipes);
             } else if ((perms & DEVICES) != 0 && be instanceof MultiPeripheral mp) {
                 mp.netPeripherals().forEach(peripherals::putIfAbsent);
             } else if ((perms & DEVICES) != 0 && be instanceof PeripheralProvider pp) {

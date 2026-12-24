@@ -104,6 +104,11 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SECURITY_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.SECURITY_BLOCK,
             p -> p.rarity(Rarity.UNCOMMON));
 
+    public static final DeferredItem<BlockItem> CHAT_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.CHAT_STATION);
+    public static final DeferredItem<BlockItem> SENSOR_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.SENSOR_STATION);
+    public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);
+    public static final DeferredItem<BlockItem> PLAYER_LOCKER = ITEMS.registerSimpleBlockItem(ModBlocks.PLAYER_LOCKER);
+
     /** Schraubenschlüssel: Anschlüsse der Leitungen einstellen, Leitungen einzeln abbauen. */
     public static final DeferredItem<de.marcel1853.crazypc.conduit.WrenchItem> WRENCH =
             ITEMS.registerItem("wrench", de.marcel1853.crazypc.conduit.WrenchItem::new, p -> p.stacksTo(1));
@@ -116,6 +121,9 @@ public final class ModItems {
     public static final java.util.List<DeferredItem<Item>> CONDUIT_UPGRADES = java.util.stream.IntStream.rangeClosed(1, 3)
             .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
                     p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();
+
+    /** Mini-PC: steckt im Upgrade-Platz einer Item-Pipe und lässt Computer die Pipe steuern. */
+    public static final DeferredItem<Item> PIPE_COMPUTER = ITEMS.registerItem("pipe_computer", Item::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));
 
     /** Leitungen: 0–15 Netzwerkkabel je Farbe, 16 Wasserleitung, 17 Stromkabel, 18 Items, 19 Redstone (siehe ConduitTypes). */
     public static final Map<Integer, DeferredItem<ConduitItem>> CONDUITS = new java.util.LinkedHashMap<>();

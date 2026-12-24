@@ -82,6 +82,7 @@ public final class ClientSetup {
         event.register(ModMenus.NET_DEVICE.get(), NetDeviceScreen::new);
         event.register(ModMenus.SECURITY.get(), SecurityScreen::new);
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
+        event.register(ModMenus.LOCKER.get(), LockerScreen::new);
         event.register(ModMenus.CONDUIT.get(), ConduitScreen::new);
     }
 
@@ -92,6 +93,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
     }
 
+    private static final net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId TOAST = new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(8000L);
+
     private static void registerPayloads(RegisterClientPayloadHandlersEvent event) {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
@@ -100,6 +103,8 @@ public final class ClientSetup {
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
         event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));
+        event.register(de.marcel1853.crazypc.station.ToastPayload.TYPE, (p, ctx) -> net.minecraft.client.gui.components.toasts.SystemToast.add(
+                Minecraft.getInstance().gui.toastManager(), TOAST, net.minecraft.network.chat.Component.literal(p.title()), net.minecraft.network.chat.Component.literal(p.text())));
         event.register(FsResponsePayload.TYPE, (p, ctx) -> {
             if (Minecraft.getInstance().gui.screen() instanceof FileReceiver r) r.receiveFile(p);
         });

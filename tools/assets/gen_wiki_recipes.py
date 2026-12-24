@@ -14,7 +14,7 @@ TAGS = {"#c:raw_materials/iron": ("Roheisen", "Raw Iron"), "#c:raw_materials/cop
         "minecraft:coal": ("Kohle", "Coal"), "minecraft:charcoal": ("Holzkohle", "Charcoal"), "minecraft:quartz": ("Netherquarz", "Nether Quartz"),
         "minecraft:iron_ingot": ("Eisenbarren", "Iron Ingot"), "minecraft:copper_ingot": ("Kupferbarren", "Copper Ingot"), "minecraft:gold_ingot": ("Goldbarren", "Gold Ingot"),
         "minecraft:gold_nugget": ("Goldklumpen", "Gold Nugget"), "minecraft:diamond": ("Diamant", "Diamond"), "minecraft:redstone": ("Redstone-Staub", "Redstone Dust"),
-        "#crazypc:rubber_logs": ("Gummibaumstamm (jede Art)", "Rubberwood Log (any kind)"), "minecraft:note_block": ("Notenblock", "Note Block")}
+        "#crazypc:rubber_logs": ("Gummibaumstamm (jede Art)", "Rubberwood Log (any kind)"), "minecraft:note_block": ("Notenblock", "Note Block"), "minecraft:hopper": ("Trichter", "Hopper")}
 recipes = {}
 for p in sorted(glob.glob(os.path.join(sys.argv[1], "data/crazypc/recipe/*.json"))):
     r = json.load(open(p, encoding="utf-8"))

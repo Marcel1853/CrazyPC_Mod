@@ -26,12 +26,12 @@ import java.util.function.Supplier;
 import static de.marcel1853.crazypc.lua.Args.*;
 
 /** Lua-Methoden von {@link BlockPeripheral}; Namen wie bei CC: Tweaked, damit bekannte Programme laufen. */
-final class BlockMethods {
+public final class BlockMethods {
     private BlockMethods() {
     }
 
     /** Registriert eine Methode, die ganz auf dem Server-Thread läuft. */
-    private static void main(LuaTable t, Computer c, String name, java.util.function.Function<Object[], Object[]> body) {
+    public static void main(LuaTable t, Computer c, String name, java.util.function.Function<Object[], Object[]> body) {
         t.put(name, LuaFunction.of(name, (s, a) -> c.callMain((Supplier<Object[]>) () -> body.apply(a))));
     }
 
@@ -44,6 +44,7 @@ final class BlockMethods {
             return ret(st.hasAnalogOutputSignal() ? (double) st.getAnalogOutputSignal(l, b.pos(), net.minecraft.core.Direction.NORTH) : 0.0);
         });
         if (b.has(BlockPeripheral.INVENTORY)) inventory(m, b, c);
+        if (b.has("power_plant")) Powah.add(m, b, c);
         if (b.has(BlockPeripheral.FLUID)) tanks(m, b, c);
         if (b.has(BlockPeripheral.ENERGY)) {
             main(m, c, "getEnergy", a -> {
@@ -77,14 +78,9 @@ final class BlockMethods {
 
     // ------------------------------------------------------------------ Inventar
 
-    private static void inventory(LuaTable m, BlockPeripheral b, Computer c) {
+    public static void inventory(LuaTable m, ItemPlace b, Computer c) {
         main(m, c, "size", a -> ret((double) b.items().size()));
-        main(m, c, "list", a -> {
-            ResourceHandler<ItemResource> h = b.items();
-            LuaTable t = new LuaTable();
-            for (int i = 0; i < h.size(); i++) if (h.getAmountAsLong(i) > 0) t.set(i + 1, entry(h, i));
-            return ret(t);
-        });
+        main(m, c, "list", a -> ret(list(b.items())));
         main(m, c, "getItemDetail", a -> {
             ResourceHandler<ItemResource> h = b.items();
             int slot = slot(h, checkInt(a, 0, "getItemDetail"));
@@ -100,8 +96,15 @@ final class BlockMethods {
             return ret(t);
         });
         // pushItems(ziel, vonPlatz, höchstens, nachPlatz) und pullItems(quelle, …) – geben die bewegte Anzahl zurück
-        main(m, c, "pushItems", a -> ret((double) move(b, other(c, a, "pushItems"), a, "pushItems")));
-        main(m, c, "pullItems", a -> ret((double) move(other(c, a, "pullItems"), b, a, "pullItems")));
+        main(m, c, "pushItems", a -> ret((double) move(b, place(c, a, "pushItems"), a, "pushItems")));
+        main(m, c, "pullItems", a -> ret((double) move(place(c, a, "pullItems"), b, a, "pullItems")));
+    }
+
+    /** Inhalt je Platz: {name, count}. */
+    public static LuaTable list(ResourceHandler<ItemResource> h) {
+        LuaTable t = new LuaTable();
+        for (int i = 0; i < h.size(); i++) if (h.getAmountAsLong(i) > 0) t.set(i + 1, entry(h, i));
+        return t;
     }
 
     private static LuaTable entry(ResourceHandler<ItemResource> h, int slot) {
@@ -111,9 +114,13 @@ final class BlockMethods {
         return t;
     }
 
-    private static int slot(ResourceHandler<?> h, int lua) {
+    public static int slot(ResourceHandler<?> h, int lua) {
         if (lua < 1 || lua > h.size()) throw new LuaError(tr("Platz ") + lua + tr(" gibt es nicht (1 bis ") + h.size() + ")");
         return lua - 1;
+    }
+
+    private static ItemPlace place(Computer c, Object[] a, String fn) {
+        return c.getPeripheral(checkString(a, 0, fn)) instanceof ItemPlace p ? p : other(c, a, fn);
     }
 
     private static BlockPeripheral other(Computer c, Object[] a, String fn) {
@@ -122,11 +129,16 @@ final class BlockMethods {
         throw new LuaError(c.getPeripheral(name) == null ? tr("Kein Gerät „") + name + "“" : tr("„") + name + tr("“ ist kein Block mit Inventar oder Tank"));
     }
 
-    private static int move(BlockPeripheral from, BlockPeripheral to, Object[] a, String fn) {
+    private static int move(ItemPlace from, ItemPlace to, Object[] a, String fn) {
         ResourceHandler<ItemResource> src = from.items(), dst = to.items();
         int slot = slot(src, checkInt(a, 1, fn));
         int limit = optInt(a, 2, fn, Integer.MAX_VALUE);
         int target = a.length > 3 && a[3] != null ? slot(dst, checkInt(a, 3, fn)) : -1;
+        return moveSlot(src, slot, dst, target, limit);
+    }
+
+    /** Bewegt einen Platz ganz oder teilweise; target = −1: wo gerade Platz ist. */
+    public static int moveSlot(ResourceHandler<ItemResource> src, int slot, ResourceHandler<ItemResource> dst, int target, int limit) {
         ItemResource item = src.getResource(slot);
         int max = (int) Math.min(limit, src.getAmountAsLong(slot));
         if (item.isEmpty() || max <= 0) return 0;

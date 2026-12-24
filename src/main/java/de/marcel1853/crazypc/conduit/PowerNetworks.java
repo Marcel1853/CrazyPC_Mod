@@ -54,7 +54,7 @@ public final class PowerNetworks {
         Map<Access, Integer> access = new LinkedHashMap<>();   // nur Anschlüsse, die Redstone gerade erlaubt
         for (WiredNetworks.Link l : net.links()) {
             if (l.active(level) == null) continue;
-            boolean own = level.getBlockState(l.pos()).getBlock() instanceof ConduitTarget;
+            boolean own = level.getBlockState(l.pos()).getBlock() instanceof ConduitTarget t && !t.sidedPower();
             access.merge(new Access(l.pos(), own ? null : l.side()), l.rights(), (a, b) -> a | b);
         }
         int speed = speed(level, net);
@@ -87,7 +87,7 @@ public final class PowerNetworks {
     /** Stromanschluss eines Blocks aus einer anderen Mod an dieser Seite, sonst null. Eigene Blöcke regeln das über {@link ConduitTarget}. */
     static @Nullable EnergyHandler foreign(ServerLevel level, BlockPos pos, Direction side) {
         Block b = level.getBlockState(pos).getBlock();
-        return b instanceof ConduitTarget || b instanceof ConduitBlock ? null : level.getCapability(Capabilities.Energy.BLOCK, pos, side);
+        return b instanceof ConduitTarget t && !t.sidedPower() || b instanceof ConduitBlock ? null : level.getCapability(Capabilities.Energy.BLOCK, pos, side);
     }
 
     /** Batterie einer anderen Mod: nimmt Strom an und gibt ihn wieder her, egal wie voll sie gerade ist. */

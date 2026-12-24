@@ -71,6 +71,13 @@ public final class CrazyGameTests {
             add(r, "pumpe_pumpt", ForeignTests::pumpe);
             add(r, "shell_vorschlaege", ShellTests::vorschlaege);
             add(r, "editor_vorschlaege", EditorTests::vorschlaege);
+            add(r, "stationen_befehle", StationTests::befehle);
+            add(r, "chat_geraet", StationTests::chat);
+            add(r, "stromzaehler", StationTests::stromzaehler);
+            add(r, "spieler_lager", StationTests::spielerLager);
+            add(r, "item_pipe_computer", StationTests::itemPipe);
+            add(r, "festplatte_umzug", StationTests::umzug);
+            add(r, "powah_kraftwerke", StationTests::powah);
             add(r, "solar", SolarTests::solar);
             add(r, "geraete_strom", SolarTests::geraeteStrom);
             add(r, "anzeigen", SolarTests::anzeigen);

@@ -126,6 +126,15 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.security.SecurityBlock> SECURITY_BLOCK =
             BLOCKS.registerBlock("security_block", de.marcel1853.crazypc.security.SecurityBlock::new,
                     p -> machine(p).strength(10.0f, 1200.0f).lightLevel(s -> s.getValue(de.marcel1853.crazypc.security.SecurityBlock.ON) ? 5 : 0));
+    /** Chat-Gerät, Sensor-Station, Stromzähler und Spieler-Lager. */
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> CHAT_STATION =
+            BLOCKS.registerBlock("chat_station", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.ChatStation::new, false), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> SENSOR_STATION =
+            BLOCKS.registerBlock("sensor_station", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.SensorStation::new, false), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> POWER_METER =
+            BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> PLAYER_LOCKER =
+            BLOCKS.registerBlock("player_locker", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PlayerLocker::new, false), ModBlocks::machine);
     /** Leitungsbündel – wird nur über die Leitungs-Items gesetzt, hat kein eigenes Item. */
     public static final DeferredBlock<ConduitBlock> CONDUIT =
             BLOCKS.registerBlock("conduit", ConduitBlock::new,

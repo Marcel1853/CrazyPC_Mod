@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "H": "crazypc:microchip",
+    "L": "minecraft:lightning_rod",
+    "P": "#c:plates/iron",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    " L ",
+    "gHg",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:sensor_station"
+  }
+}

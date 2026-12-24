@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PgP",
+    "WHW",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:power_meter"
+  }
+}

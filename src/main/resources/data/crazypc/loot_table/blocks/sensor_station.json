@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:sensor_station"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "crazypc:blocks/sensor_station"
+}

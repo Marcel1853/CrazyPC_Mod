@@ -10,7 +10,6 @@ import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.core.init.ModSounds;
 import de.marcel1853.crazypc.item.Media;
-import de.marcel1853.crazypc.item.MediaItem;
 import de.marcel1853.crazypc.lua.Args;
 import de.marcel1853.crazypc.lua.Lua;
 import de.marcel1853.crazypc.lua.LuaFunction;
@@ -100,7 +99,7 @@ public class DiskDriveBlockEntity extends BlockEntity implements PeripheralProvi
 
     /** Was gerade steckt. */
     public Media media() {
-        return disk.getItem() instanceof MediaItem m ? m.media : Media.NONE;
+        return Media.of(disk);
     }
 
     private void updateState(Media media, boolean busy) {

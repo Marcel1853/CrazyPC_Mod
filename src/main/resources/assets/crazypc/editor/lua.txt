@@ -68,6 +68,7 @@ isReadOnly(pfad)|isReadOnly(path)|ist es schreibgeschützt?|is it read-only?
 makeDir(pfad)|makeDir(path)|Ordner anlegen|create a folder
 delete(pfad)|delete(path)|löschen|delete
 copy(von, nach)|copy(from, to)|kopieren|copy
+transfer(von, nach)|transfer(from, to)|alle Dateien auf einen anderen Datenträger; liefert kopiert, übersprungen|all files to another drive; returns copied, skipped
 move(von, nach)|move(from, to)|verschieben oder umbenennen|move or rename
 combine(ordner, name)|combine(folder, name)|Pfad zusammensetzen|join a path
 getName(pfad)|getName(path)|Dateiname ohne Ordner|file name without folder
@@ -351,7 +352,7 @@ getMountPath()||Ordner des Mediums, z. B. "disk"|folder of the medium, e.g. "dis
 getDiskLabel()||Name des Mediums|name of the medium
 setDiskLabel(name)||Medium benennen|name the medium
 getDiskID()||Nummer des Mediums|number of the medium
-getMediaType()||"floppy" oder "usb"|"floppy" or "usb"
+getMediaType()||"floppy", "usb", "hdd", "ssd" oder "nvme"|"floppy", "usb", "hdd", "ssd" or "nvme"
 getCapacity()||Größe in Byte|size in bytes
 ejectDisk()||auswerfen|eject
 [@inventory]
@@ -385,6 +386,58 @@ isEnabled()||ist er eingeschaltet?|is it switched on?
 isActive()||hält er gerade Chunks geladen?|is it keeping chunks loaded?
 getStatus()||Zustand als Text|state as text
 getEnergy()||gespeicherter Strom in FE|stored energy in FE
+[@chat_station]
+say(text, umkreis)|say(text, range)|an alle Spieler in der Nähe schreiben|write to all players nearby
+sayAll(text)||an alle auf dem Server, höchstens alle 5 Sekunden|to everyone on the server, at most every 5 seconds
+tell(spieler, text)|tell(player, text)|nur einem Spieler schreiben|write to one player only
+toast(spieler, titel, text)|toast(player, title, text)|Hinweis oben rechts einblenden|show a notice at the top right
+setName(name)||Name vor den Nachrichten|name in front of the messages
+getName()||Name vor den Nachrichten|name in front of the messages
+setSecretPrefix(zeichen)|setSecretPrefix(prefix)|deine Nachrichten mit diesem Anfang sieht nur der Computer|only the computer sees your messages starting with this
+getRange()||so weit hört das Gerät, in Blöcken|how far the device hears, in blocks
+[@sensor_station]
+getWeather()||"clear", "rain" oder "thunder"|"clear", "rain" or "thunder"
+getTime()||Tageszeit, 0 bis 23999|time of day, 0 to 23999
+isDay()||ist es hell draußen?|is it bright outside?
+getMoon()||Mondphase: Name und Nummer|moon phase: name and number
+getBiome()||Biom, z. B. "minecraft:plains"|biome, e.g. "minecraft:plains"
+getDimension()||Welt, z. B. "minecraft:overworld"|world, e.g. "minecraft:overworld"
+getLight()||Licht von Lampen und vom Himmel|light from lamps and from the sky
+getPlayers(umkreis)|getPlayers(range)|Spieler: {name, x, y, z, distance}|players: {name, x, y, z, distance}
+getEntities(umkreis, art)|getEntities(range, kind)|"animal", "monster", "item" oder ein Name|"animal", "monster", "item" or a name
+setWatchRange(umkreis)|setWatchRange(range)|Umkreis für player_enter und player_leave|range for player_enter and player_leave
+getWatchRange()||Umkreis für player_enter und player_leave|range for player_enter and player_leave
+scan(umkreis, block)|scan(range, block)|Blöcke suchen, bis 10 weit, z. B. "#c:ores"|search blocks, up to 10 away, e.g. "#c:ores"
+isScanning()||läuft noch eine Suche?|is a search still running?
+[@power_meter]
+getFlow()||Durchfluss in FE/t|flow in FE/t
+getTotal()||gezählter Strom in FE|counted power in FE
+resetTotal()||Zähler auf 0 stellen|set the counter to 0
+getLimit()||Grenze in FE/t, nil = keine|limit in FE/t, nil = none
+setLimit(menge)|setLimit(amount)|Grenze in FE/t, nil = keine|limit in FE/t, nil = none
+setEnabled(an)|setEnabled(on)|Strom durchlassen oder sperren|let power through or block it
+isEnabled()||lässt er Strom durch?|does it let power through?
+[@player_locker]
+size()||Anzahl der Plätze|number of slots
+list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
+getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
+pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items in ein anderes Inventar schieben|move items to another inventory
+pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items aus einem anderen Inventar holen|get items from another inventory
+getOwner()||Name des Besitzers|name of the owner
+isAvailable()||ist das Inventar freigegeben und der Besitzer da?|is the inventory shared and the owner nearby?
+listPlayer()||Inventar des Besitzers|inventory of the owner
+give(item, anzahl)|give(item, count)|vom Lager ins Inventar|from the locker to the inventory
+take(item, anzahl)|take(item, count)|vom Inventar ins Lager|from the inventory to the locker
+[@item_pipe]
+getPlaces()||Behälter an der Pipe: {name, block, size, insert, extract}|containers at the pipe: {name, block, size, insert, extract}
+setName(behälter, name)|setName(container, name)|Behälter umbenennen|rename a container
+list(behälter)|list(container)|Inhalt: {name, count} je Platz|content: {name, count} per slot
+getItems()||alles zusammen: {[item] = Anzahl}|everything together: {[item] = count}
+count(item, behälter)|count(item, container)|Items zählen|count items
+find(item)||wo liegt es? {[Behälter] = Anzahl}|where is it? {[container] = count}
+move(von, nach, item, anzahl)|move(from, to, item, count)|Items verschicken, "*" = egal|send items, "*" = any
+setAuto(an)|setAuto(on)|Pipe auch von selbst arbeiten lassen|let the pipe also work on its own
+isAuto()||arbeitet die Pipe auch von selbst?|does the pipe also work on its own?
 [event]
 key||Taste gedrückt: Nummer|key pressed: number
 key_up||Taste losgelassen|key released
@@ -407,4 +460,7 @@ network_message||Netzwerknachricht: Absender, Text|network message: sender, text
 enet_message||Funknachricht: Absender, Text|radio message: sender, text
 broadcast_message||Sendung empfangen|broadcast received
 music_end||Lied ist zu Ende|song has ended
+chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device
+player_enter||Spieler kommt: Name, Gerät|player comes: name, device
+player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

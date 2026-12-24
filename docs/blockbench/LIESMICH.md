@@ -24,3 +24,4 @@ verschieben.
 - `solarpanel.bbmodel` – Solarpanel (Einzelblock), gebaut von `design_solar.py`
 - `teile.bbmodel` – alle Rohstoffe und Zwischenteile im Minecraft-Stil (Roherze, Stäube, Platten, Granulat, Kleinteile …), ebenfalls Quelle der
   Wahrheit für `design_resources.py`
+- `stationen.bbmodel` – Chat-Gerät, Sensor-Station, Stromzähler, Spieler-Lager (`design_stations.py`) und die Festplatte im Laufwerk (`design_drive.py`)

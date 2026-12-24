@@ -267,5 +267,17 @@
   "crazypc.configuration.wallpaper": "Wallpaper",
   "crazypc.configuration.wallpaper.tooltip": "Desktop wallpaper",
   "crazypc.configuration.glow": "Glow color",
-  "crazypc.configuration.glow.tooltip": "Color of the command center"
+  "crazypc.configuration.glow.tooltip": "Color of the command center",
+  "block.crazypc.chat_station": "Chat Device",
+  "block.crazypc.sensor_station": "Sensor Station",
+  "block.crazypc.power_meter": "Power Meter",
+  "block.crazypc.player_locker": "Player Locker",
+  "item.crazypc.pipe_computer": "Item Pipe Mini PC",
+  "message.crazypc.chat_station": "%s hears players within %s blocks",
+  "message.crazypc.chat_from": "Chat device of %s at %s, %s, %s",
+  "message.crazypc.sensor_station": "%s reports players within %s blocks",
+  "message.crazypc.power_meter": "Flow: %s FE/t · %s",
+  "message.crazypc.meter_off": "switched off",
+  "message.crazypc.meter_free": "no limit",
+  "message.crazypc.meter_limit": "limit %s FE/t"
 }

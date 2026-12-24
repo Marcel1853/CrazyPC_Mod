@@ -44,6 +44,10 @@
     "crazypc:press",
     "crazypc:assembler",
     "crazypc:extractor",
-    "crazypc:solar_panel"
+    "crazypc:solar_panel",
+    "crazypc:chat_station",
+    "crazypc:sensor_station",
+    "crazypc:power_meter",
+    "crazypc:player_locker"
   ]
 }

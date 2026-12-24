@@ -28,4 +28,6 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `broadcast_message` | eine [Sendung](broadcast) ist angekommen – mit Frequenz, Daten, Signal und Absender |
 | `music_end` | ein Lied ist zu Ende – mit dem Dateinamen, siehe [music](music) |
 | `music_signal` | beim Empfang hat das Lied gewechselt – mit Frequenz und Titel (`nil` = kein Sender), siehe [music](music) |
+| `chat` | ein Spieler hat in der Nähe geschrieben – mit Spieler, Text und ob es geheim war, siehe [Chat-Gerät](chatgeraet) |
+| `player_enter`, `player_leave` | ein Spieler kommt oder geht – siehe [Sensor-Station](sensorstation) |
 | `terminate` | jemand hat Strg+T gedrückt |

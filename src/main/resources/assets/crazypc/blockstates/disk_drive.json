@@ -47,6 +47,15 @@
     {
       "when": {
         "facing": "north",
+        "media": "hdd|ssd|nvme"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/hdd"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
         "media": "none"
       },
       "apply": {
@@ -56,7 +65,7 @@
     {
       "when": {
         "facing": "north",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "false"
       },
       "apply": {
@@ -66,7 +75,7 @@
     {
       "when": {
         "facing": "north",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "true"
       },
       "apply": {
@@ -125,6 +134,16 @@
     {
       "when": {
         "facing": "east",
+        "media": "hdd|ssd|nvme"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/hdd",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
         "media": "none"
       },
       "apply": {
@@ -135,7 +154,7 @@
     {
       "when": {
         "facing": "east",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "false"
       },
       "apply": {
@@ -146,7 +165,7 @@
     {
       "when": {
         "facing": "east",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "true"
       },
       "apply": {
@@ -206,6 +225,16 @@
     {
       "when": {
         "facing": "south",
+        "media": "hdd|ssd|nvme"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/hdd",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
         "media": "none"
       },
       "apply": {
@@ -216,7 +245,7 @@
     {
       "when": {
         "facing": "south",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "false"
       },
       "apply": {
@@ -227,7 +256,7 @@
     {
       "when": {
         "facing": "south",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "true"
       },
       "apply": {
@@ -287,6 +316,16 @@
     {
       "when": {
         "facing": "west",
+        "media": "hdd|ssd|nvme"
+      },
+      "apply": {
+        "model": "crazypc:block/disk_drive_v2/hdd",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
         "media": "none"
       },
       "apply": {
@@ -297,7 +336,7 @@
     {
       "when": {
         "facing": "west",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "false"
       },
       "apply": {
@@ -308,7 +347,7 @@
     {
       "when": {
         "facing": "west",
-        "media": "floppy|usb_1|usb_2|usb_3",
+        "media": "floppy|usb_1|usb_2|usb_3|hdd|ssd|nvme",
         "busy": "true"
       },
       "apply": {

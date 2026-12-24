@@ -19,6 +19,8 @@ public final class CrazyConfig {
     private static final ModConfigSpec.BooleanValue INTERNET;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> INTERNET_HOSTS;
     private static final ModConfigSpec.IntValue INTERNET_SIZE;
+    private static final ModConfigSpec.IntValue STATION_RANGE;
+    private static final ModConfigSpec.BooleanValue STATION_BROADCAST;
     private static final List<String> DEFAULT_HOSTS = List.of("pastebin.com", "raw.githubusercontent.com", "gist.githubusercontent.com");
 
     static {
@@ -41,6 +43,10 @@ public final class CrazyConfig {
         INTERNET_HOSTS = b.comment("Nur von diesen Seiten. Adressen im Heimnetz sind immer gesperrt.", "Only from these sites. Addresses in the local network are always blocked.")
                 .defineListAllowEmpty("allowedHosts", DEFAULT_HOSTS, () -> "", o -> o instanceof String);
         INTERNET_SIZE = b.comment("Größte Datei in KB.", "Largest file in KB.").defineInRange("maxKilobytes", 512, 1, 8192);
+        b.pop();
+        b.comment("Chat-Gerät, Sensor-Station und Spieler-Lager / Chat device, sensor station and player locker").push("stations");
+        STATION_RANGE = b.comment("So weit hören und sehen die Geräte Spieler, in Blöcken.", "How far the devices hear and see players, in blocks.").defineInRange("range", 64, 1, 512);
+        STATION_BROADCAST = b.comment("Chat-Geräte dürfen Nachrichten an alle Spieler schicken.", "Chat devices may send messages to all players.").define("broadcast", true);
         b.pop();
         SPEC = b.build();
     }
@@ -85,6 +91,14 @@ public final class CrazyConfig {
 
     public static int internetMaxKilobytes() {
         return SPEC.isLoaded() ? INTERNET_SIZE.get() : 512;
+    }
+
+    public static int stationRange() {
+        return SPEC.isLoaded() ? STATION_RANGE.get() : 64;
+    }
+
+    public static boolean stationBroadcast() {
+        return get(STATION_BROADCAST, true);
     }
 
     public static int enetChunkLimit() {

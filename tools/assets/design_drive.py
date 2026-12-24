@@ -54,6 +54,12 @@ def parts():
         rect(img, 0, y + 3, 15, y + 3, ramp[1])
         for i in range(tier):
             px(img, 12 - i * 2, y + 1, ramp[5])
+    # Festplatte von oben: Metallgehäuse, runder Plattenbereich, Etikett, Schrauben
+    rect(img, 0, 20, 15, 31, ALU[2]); rect(img, 0, 16, 15, 31, ALU[2]); bevel(img, 0, 16, 15, 31, ALU)
+    rect(img, 4, 18, 11, 23, ALU[3]); rect(img, 3, 19, 12, 22, ALU[3]); rect(img, 6, 20, 9, 21, ALU[1])
+    rect(img, 3, 25, 12, 29, (230, 232, 238)); rect(img, 4, 26, 10, 26, BLUE[3]); rect(img, 4, 28, 8, 28, (160, 166, 178))
+    for x, y in ((1, 17), (13, 17), (1, 29), (13, 29)):
+        screw(img, x, y)
     rect(img, 16, 8, 23, 11, ALU[3]); rect(img, 17, 9, 22, 10, ALU[1])       # Stecker
     px(img, 24, 0, GRAPHITE[3]); px(img, 25, 0, GRAPHITE[3])                # LED aus
     px(img, 26, 0, GREEN[4]); px(img, 27, 0, GREEN[4])                      # LED an
@@ -78,6 +84,10 @@ def models():
             box((2.25, 2.35, -3.5), (4.25, 3.65, -0.5), "#parts", uv=[0, y, 8, y + 2]),
             box((2.6, 2.6, -0.5), (3.9, 3.4, 0.6), "#parts", uv=[8, 4, 12, 6]),
         ])
+    # Festplatte zum Umziehen: liegt in einer flachen Wanne auf dem Deckel, Kabel nach hinten
+    write_model(RES, "disk_drive_v2/hdd", t, [
+        box((3.5, 7.75, 3.5), (12.5, 8.25, 12.5), "#front", uv=list(case)), box((4, 8.25, 4), (12, 9.75, 12), "#parts", uv=[0, 8, 8, 16]),
+        box((7, 8.5, 12), (9, 9.25, 13.5), "#front", uv=[0, 8, 2, 9]), box((7.25, 7.75, 13), (8.75, 8.5, 13.5), "#front", uv=[0, 8, 2, 9])])
     for i, state in enumerate(("off", "on", "busy")):
         u = 12 + i
         write_model(RES, f"disk_drive_v2/led_{state}", t, [

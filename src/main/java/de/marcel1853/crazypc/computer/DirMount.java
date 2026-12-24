@@ -110,6 +110,16 @@ public final class DirMount implements FileSystem.Mount {
         }
     }
 
+    @Override
+    public byte[] readBytes(String path) {
+        onAccess.run();
+        try {
+            return Files.readAllBytes(real(path));
+        } catch (IOException e) {
+            throw new LuaError("/" + path + tr(": Lesefehler"));
+        }
+    }
+
     /** Dateien sind UTF-8; ältere Dateien (Latin-1) werden weiterhin richtig gelesen. */
     static String decode(byte[] bytes) {
         try {
@@ -138,11 +148,19 @@ public final class DirMount implements FileSystem.Mount {
     }
 
     @Override
-    public synchronized void write(String path, String content, boolean append) {
+    public void write(String path, String content, boolean append) {
+        write(path, content.getBytes(StandardCharsets.UTF_8), append);
+    }
+
+    @Override
+    public void writeBytes(String path, byte[] data) {
+        write(path, data, false);
+    }
+
+    private synchronized void write(String path, byte[] data, boolean append) {
         checkWrite(path);
         onAccess.run();
         Path p = real(path);
-        byte[] data = content.getBytes(StandardCharsets.UTF_8);
         long old = Files.exists(p) ? size(path) : 0;
         long newSize = append ? old + data.length : data.length;
         if (used() - old + newSize > capacity) throw new LuaError(tr("Nicht genug Speicherplatz"));

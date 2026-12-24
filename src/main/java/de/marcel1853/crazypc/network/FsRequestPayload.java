@@ -17,7 +17,9 @@ public record FsRequestPayload(BlockPos pos, int slot, int req, int op, String p
             /** Angeschlossene Geräte: Einträge „name|art“. */
             DEVICES = 8,
             /** Programm aus dem Internet holen: path = Ordner, arg = Adresse. */
-            IMPORT = 9;
+            IMPORT = 9,
+            /** Umzug: alles von path auf den Datenträger arg; Antworttext „kopiert|übersprungen“. */
+            TRANSFER = 10;
 
     public static final Type<FsRequestPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "fs_request"));
     public static final StreamCodec<ByteBuf, FsRequestPayload> CODEC = StreamCodec.composite(

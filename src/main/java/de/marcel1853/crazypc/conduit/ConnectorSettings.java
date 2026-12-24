@@ -50,6 +50,16 @@ public final class ConnectorSettings {
         return tier(items.get(UPGRADE));
     }
 
+    /** Steckt statt eines Upgrades ein Mini-PC im Platz? */
+    boolean controller() {
+        return items.get(UPGRADE).is(ModItems.PIPE_COMPUTER.get());
+    }
+
+    /** Passt das Item in den Upgrade-Platz dieser Leitung? Der Mini-PC nur bei Items. */
+    public static boolean upgradeItem(int type, ItemStack stack) {
+        return tier(stack) > 0 || type == ConduitTypes.ITEMS && stack.is(ModItems.PIPE_COMPUTER.get());
+    }
+
     /** Stufe des Upgrades 1–3, 0 = keines. */
     public static int tier(ItemStack stack) {
         for (int i = 0; i < ModItems.CONDUIT_UPGRADES.size(); i++) if (stack.is(ModItems.CONDUIT_UPGRADES.get(i).get())) return i + 1;

@@ -45,6 +45,8 @@ public class ConduitBlockEntity extends BlockEntity {
     private long adapters;
     /** Einstellungen je Platz · 6 + Seite, nur wenn etwas eingestellt ist. */
     private final Map<Integer, ConnectorSettings> settings = new HashMap<>();
+    /** Steuert die Item-Pipe, solange ein Mini-PC steckt ({@link #hasController}). */
+    final PipeController pipes = new PipeController(this);
     private boolean signal;
     private int signalPower;
     /** Nur Server: zuletzt berechnetes Redstone-Netz, und ob ein Nachbar sich seitdem gemeldet hat. */
@@ -244,6 +246,16 @@ public class ConduitBlockEntity extends BlockEntity {
         return settings.getOrDefault(slot * 6 + d.ordinal(), ConnectorSettings.DEFAULT);
     }
 
+    /** Steckt an einem Anschluss der Item-Pipe ein Mini-PC? */
+    boolean hasController() {
+        return has(ConduitTypes.ITEMS) && settings.values().stream().anyMatch(ConnectorSettings::controller);
+    }
+
+    /** Läuft ein Netzwerkkabel durch diesen Leitungsblock? */
+    boolean hasNetwork() {
+        return (types & 0xFFFF) != 0;
+    }
+
     /** Zum Ändern, danach {@link #settingsChanged()} aufrufen. */
     public ConnectorSettings editSettings(int type, Direction d) {
         return settings.computeIfAbsent(slotOf(type) * 6 + d.ordinal(), k -> new ConnectorSettings());
@@ -301,18 +313,6 @@ public class ConduitBlockEntity extends BlockEntity {
         }
     }
 
-    /** Strom, Items und Flüssigkeiten im Netz verteilen (rechnet nur auf dem ersten Bündel). */
-    public static void serverTick(Level level, BlockPos pos, BlockState state, ConduitBlockEntity be) {
-        if (!(level instanceof ServerLevel sl)) return;
-        if (be.has(ConduitTypes.POWER)) PowerNetworks.tick(sl, pos);
-        if (be.has(ConduitTypes.REDSTONE)) RedstoneNetworks.tick(sl, pos, be);
-        be.checkSignal();
-        // Anschlüsse anderer Mods können auch ohne Blockänderung kommen und gehen: einmal pro Sekunde nachsehen
-        if ((sl.getGameTime() + pos.asLong()) % 20 == 0) be.refreshSides();
-        if (be.has(ConduitTypes.ITEMS)) Transport.items(sl, pos);
-        if (be.has(ConduitTypes.WATER)) Transport.fluids(sl, pos);
-    }
-
     @Override
     public void onLoad() {   // kommt ein Nachbarchunk dazu, geht das Netz dort weiter
         super.onLoad();
@@ -354,6 +354,7 @@ public class ConduitBlockEntity extends BlockEntity {
         if (sides != 0) out.putInt("ItemSides", sides);
         if (adapters != 0) out.putLong("Adapters", adapters);
         settings.values().removeIf(ConnectorSettings::isDefault);
+        pipes.save(out);
         if (settings.isEmpty()) return;
         ValueOutput.ValueOutputList list = out.childrenList("Connectors");
         settings.forEach((k, v) -> {
@@ -375,6 +376,7 @@ public class ConduitBlockEntity extends BlockEntity {
         slots = ConduitGeometry.fixedSlots(types);
         blocked = in.getLongOr("Blocked", 0);
         adapters = in.getLongOr("Adapters", 0);
+        pipes.load(in);
         settings.clear();
         for (ValueInput i : in.childrenListOrEmpty("Connectors")) settings.put(i.getIntOr("At", 0), ConnectorSettings.load(i));
         blocked = ConduitGeometry.withDisabled(blocked, in.getIntOr("Disabled", 0));   // Stand bis 0.1.0: ganze Seiten abgeklemmt
@@ -388,7 +390,7 @@ public class ConduitBlockEntity extends BlockEntity {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = saveWithoutMetadata(registries);
-        tag.remove("Connectors");   // braucht nur das Fenster, und das bekommt sie über seine Plätze
+        for (String own : new String[]{"PipeNames", "NetId", "Connectors"}) tag.remove(own);   // braucht der Client nicht
         return tag;
     }
 

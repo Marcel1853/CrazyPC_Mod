@@ -151,7 +151,9 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         String state = closed ? tr("getrennt") : !menu.directional(now) ? "" : off == 0 ? tr("beides")
                 : redstone ? off == ConduitGeometry.NO_INSERT ? tr("nur aufnehmen") : tr("nur ausgeben")
                 : off == ConduitGeometry.NO_INSERT ? tr("nur Entnehmen") : tr("nur Einfügen");
-        g.text(font, state, imageWidth - 8 - font.width(state), 22, closed ? Theme.BAD : Theme.WARN, false);
+        int pc = closed ? 0 : menu.controller();
+        if (pc > 0) state = pc == 1 ? tr("Netzwerkkabel fehlt") : tr("Mini-PC bereit");
+        g.text(font, state, imageWidth - 8 - font.width(state), 22, closed ? Theme.BAD : pc == 2 ? Theme.OK : Theme.WARN, false);
     }
 
     @Override
@@ -170,6 +172,7 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
 
     private String upgradeHelp() {
         return menu.type(menu.selected()) == ConduitTypes.POWER ? tr("Leitungs-Upgrade: 1,5-, 2- oder 3-faches Tempo, eines reicht fürs ganze Netz")
+                : menu.type(menu.selected()) == ConduitTypes.ITEMS ? tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge. Oder ein Mini-PC: Computer steuern dann die Pipe. Er braucht ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)")
                 : tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge");
     }
 

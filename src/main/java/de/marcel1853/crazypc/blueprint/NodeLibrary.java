@@ -29,6 +29,7 @@ public final class NodeLibrary {
         data();
         BlockNodes.add(this);
         WebNodes.add(this);
+        StationNodes.add(this);
         lua();
     }
 

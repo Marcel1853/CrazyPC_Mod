@@ -60,6 +60,20 @@ def conduit_upgrade(tier):
     return outline(img)
 
 
+def pipe_computer():
+    """Mini-PC: kleine Platine mit Bildschirm, darauf ein Pfeil von Kiste zu Kiste."""
+    img = new()
+    rect(img, 4, 5, 27, 26, GRAPHITE[3]); bevel(img, 4, 5, 27, 26, GRAPHITE)
+    glass(img, 7, 8, 24, 19)
+    for x in (8, 19):
+        rect(img, x, 11, x + 4, 16, (150, 104, 24)); rect(img, x, 11, x + 4, 11, (255, 214, 140)); px(img, x + 2, 13, ALU[5])
+    rect(img, 14, 13, 16, 14, BLUE[4]); rect(img, 16, 12, 16, 15, BLUE[4]); px(img, 17, 13, BLUE[5]); px(img, 17, 14, BLUE[5])
+    accent(img, 7, 18, 22); px(img, 23, 22, GREEN[4]); px(img, 24, 22, GREEN[4])
+    for x in range(8, 24, 3):                                               # Kontakte
+        rect(img, x, 27, x + 1, 28, (220, 176, 60))
+    return outline(img)
+
+
 def floppy():
     img = new()
     rect(img, 4, 4, 27, 27, (30, 34, 44)); bevel(img, 4, 4, 27, 27, GRAPHITE)
@@ -172,7 +186,7 @@ ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": h
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
          "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
-         "coolant": coolant()}
+         "coolant": coolant(), "pipe_computer": pipe_computer()}
 for t in (1, 2, 3):
     ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)

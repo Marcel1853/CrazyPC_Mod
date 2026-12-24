@@ -37,7 +37,7 @@ import java.util.WeakHashMap;
  * Beliebiger Block als Peripherie: Kisten, Öfen, Tanks, Stromspeicher, Schilder … auch aus anderen Mods, solange sie
  * die üblichen NeoForge-Schnittstellen haben. Alle Zugriffe auf die Welt laufen auf dem Server-Thread.
  */
-public final class BlockPeripheral implements Peripheral {
+public final class BlockPeripheral implements Peripheral, ItemPlace {
     /** Zusätzliche Typen für peripheral.find / hasType. */
     public static final String INVENTORY = "inventory", FLUID = "fluid_storage", ENERGY = "energy_storage", SIGN = "sign", BLOCK = "block";
 
@@ -78,6 +78,7 @@ public final class BlockPeripheral implements Peripheral {
         if (own != null && own.snapshot().tank() || find(level, pos, side, Capabilities.Fluid.BLOCK) != null) types.add(FLUID);
         if (own != null && !own.snapshot().tank() || find(level, pos, side, Capabilities.Energy.BLOCK) != null) types.add(ENERGY);
         if (level.getBlockEntity(pos) instanceof SignBlockEntity) types.add(SIGN);
+        types.addAll(Powah.types(level.getBlockEntity(pos)));
         ApiPeripheral api = find(level, pos, side, CrazyPcApi.PERIPHERAL);
         if (types.isEmpty() && api == null && !any && !state.hasAnalogOutputSignal()) return null;
         types.add(BLOCK);
@@ -113,7 +114,8 @@ public final class BlockPeripheral implements Peripheral {
         return types.contains(type);
     }
 
-    ResourceHandler<ItemResource> items() {
+    @Override
+    public ResourceHandler<ItemResource> items() {
         return need(find(level(), pos, side, Capabilities.Item.BLOCK), tr("kein Inventar"));
     }
 

@@ -13,7 +13,7 @@ Mehrere Medien auf einmal: [Disketten-Array und USB-Hub](mehrfachlaufwerke).
 | USB-Stick, Stufe 2 | 2 MB |
 | USB-Stick, Stufe 3 | 8 MB |
 
-Jeder größere USB-Stick wird aus dem kleineren gebaut.
+Jeder größere USB-Stick wird aus dem kleineren gebaut. Auch **HDD, SSD und NVMe** passen hinein – so [ziehst du auf eine neue Festplatte um](speicher).
 
 ## Benutzen
 - Mit dem Medium in der Hand **rechtsklicken** steckt es ein, mit leerer Hand wirfst du es aus.
@@ -24,7 +24,7 @@ Jeder größere USB-Stick wird aus dem kleineren gebaut.
 ## In Lua
 ```lua
 local d = peripheral.find("drive")
-print(d.getMediaType())   -- "floppy" oder "usb"
+print(d.getMediaType())   -- "floppy", "usb", "hdd" …
 print(d.getCapacity())    -- Größe in Bytes
 d.setDiskLabel("Spiele")
 d.ejectDisk()

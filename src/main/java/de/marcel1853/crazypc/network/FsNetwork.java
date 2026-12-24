@@ -65,6 +65,10 @@ public final class FsNetwork {
                     else fs.copy(path, to);
                     reply(player, p, to, true, "", List.of());
                 }
+                case FsRequestPayload.TRANSFER -> {
+                    FileSystem.Transfer t = fs.transfer(path, p.arg());
+                    reply(player, p, path, true, t.copied() + "|" + t.skipped(), List.of());
+                }
                 case FsRequestPayload.NODES -> reply(player, p, path, true, "", NodeScanner.scan(fs));
                 case FsRequestPayload.DEVICES -> reply(player, p, path, true, "", devices(c));
                 case FsRequestPayload.IMPORT -> download(p, player, c, path);

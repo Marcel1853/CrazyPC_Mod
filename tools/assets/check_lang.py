@@ -6,7 +6,7 @@ import glob, json, re, sys
 RES = "src/main/resources/"
 TABLE = json.load(open(RES + "assets/crazypc/texts/en.json", encoding="utf-8"))
 # Hier wird erst beim Anzeigen übersetzt (oder die Texte sind schon zweisprachig)
-LATER = ("blueprint/NodeLibrary", "blueprint/UiNodes", "blueprint/BlockNodes", "blueprint/NodeDef", "config/")
+LATER = ("blueprint/NodeLibrary", "blueprint/UiNodes", "blueprint/BlockNodes", "blueprint/StationNodes", "blueprint/NodeDef", "config/")
 errors, used = [], set()
 
 

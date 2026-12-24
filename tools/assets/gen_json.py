@@ -116,7 +116,8 @@ write(f"{A}/blockstates/conduit.json", {"variants": {"": {"type": f"{NS}:conduit
 DYES = {"white": 0xF9FFFE, "orange": 0xF9801D, "magenta": 0xC74EBD, "light_blue": 0x3AB3DA, "yellow": 0xFED83D,
         "lime": 0x80C71F, "pink": 0xF38BAA, "gray": 0x474F52, "light_gray": 0x9D9D97, "cyan": 0x169C9C,
         "purple": 0x8932B8, "blue": 0x3C44AA, "brown": 0x835432, "green": 0x5E7C16, "red": 0xB02E26, "black": 0x1D1D21}
-write(f"{A}/models/item/network_cable.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/v2/network_cable"}})
+write(f"{A}/models/item/network_cable.json", {"parent": "minecraft:item/generated", "textures": {
+    "layer0": f"{NS}:item/v2/network_cable", "layer1": f"{NS}:item/v2/network_stripe"}})
 # Ender-Netz: Funkmodul, Funkantenne, Ender-Sender (an/aus), Sendemast aus Sockel, Gitterteilen (rot/weiß) und Spitze
 for name, model in (("radio_modem", "modem"), ("radio_antenna", "antenna"), ("ender_transmitter", "ender")):
     write(f"{A}/blockstates/{name}.json", facing_variants(
@@ -132,17 +133,24 @@ write(f"{A}/blockstates/radio_mast_segment.json", {"variants": {
 write(f"{A}/blockstates/radio_mast_top.json", {"variants": {
     "red=false": {"model": b("radio_v2/mast_top")}, "red=true": {"model": b("radio_v2/mast_top")}}})
 
+def damp(rgb):
+    """Gedämpfte Kabelfarbe wie an den Leitungen im Spiel."""
+    import design_conduit_v6
+    r, g, b = design_conduit_v6.damp(rgb)
+    return r << 16 | g << 8 | b
+
+
 for dye, rgb in DYES.items():
     write(f"{A}/items/network_cable_{dye}.json", {"model": {
         "type": "minecraft:model", "model": f"{NS}:item/network_cable",
-        "tints": [{"type": "minecraft:constant", "value": rgb}]}})
+        "tints": [{"type": "minecraft:constant", "value": 0xFFFFFF}, {"type": "minecraft:constant", "value": damp(rgb)}]}})
 
 BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
           "server_rack", "pump", "radiator", "tank", "power_cell",
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
 ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part",
-         "server_blade", "water_pipe", "power_cable", "water_block", "monitor_stand"]
+         "server_blade", "water_pipe", "power_cable", "water_block", "monitor_stand", "wrench"]
 
 # ---------------- Item-Definitionen ----------------
 BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "computer_v2/advanced_off",

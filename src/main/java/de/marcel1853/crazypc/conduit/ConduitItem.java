@@ -1,6 +1,7 @@
 package de.marcel1853.crazypc.conduit;
 
 import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,7 +34,7 @@ public class ConduitItem extends Item {
         boolean sneaking = player != null && player.isSecondaryUseActive();
 
         if (level.getBlockEntity(clicked) instanceof ConduitBlockEntity be) {
-            if (sneaking) return takeOut(level, clicked, be, player);
+            if (sneaking) return takeOut(level, clicked, be, type, player);
             if (!be.has(type)) return addTo(level, clicked, be, ctx.getItemInHand(), player);
             // Diese Leitung steckt schon drin: wie ein normaler Block daneben setzen
         }
@@ -72,12 +73,12 @@ public class ConduitItem extends Item {
     }
 
     /** Schleichen + Rechtsklick: diese Leitung aus dem Bündel nehmen (ist es danach leer, verschwindet der Block). */
-    private InteractionResult takeOut(Level level, BlockPos pos, ConduitBlockEntity be, Player player) {
+    static InteractionResult takeOut(Level level, BlockPos pos, ConduitBlockEntity be, int type, Player player) {
         if (!be.has(type)) return InteractionResult.FAIL;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         be.remove(type);
         if (player != null && !player.isCreative()) {
-            ItemStack back = new ItemStack(this);
+            ItemStack back = new ItemStack(ModItems.CONDUITS.get(type).get());
             if (!player.getInventory().add(back)) net.minecraft.world.level.block.Block.popResource(level, pos, back);
         }
         if (be.isEmpty()) {

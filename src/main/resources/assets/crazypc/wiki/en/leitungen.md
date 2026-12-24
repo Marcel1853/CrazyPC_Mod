@@ -1,13 +1,13 @@
 # Laying Conduits
-You lay network cables and water pipes like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are glass tubes: you can see the water and the glowing optical fiber in the cable color.
+You lay network cables and water pipes like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are dark pipes with a stripe: blue for water, orange for power, and the cable color for network.
 
-@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe
+@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:wrench
 
 ## How it works
 1. Take a cable or water pipe in your hand and click a block. A conduit bundle appears there.
 2. If you click the bundle with another line, it is simply added.
-3. Lines connect by themselves to neighboring bundles and to devices next to them. At devices you see a small connector plate.
-4. Corners and branches get a small glass node.
+3. Lines connect by themselves to neighboring bundles and to devices next to them. At devices you see a connector plate with a small box for each line.
+4. Where several lines turn or branch off, there is a dark box.
 
 ## The fixed places
 | Place | Line |
@@ -23,10 +23,20 @@ So one network cable from each colour group fits into a block – for example li
 | Action | Effect |
 |---|---|
 | Sneak + right-click with a line | take out exactly this line |
-| Right-click a connector plate with an empty hand | disconnect or reconnect the device on this side |
+| Sneak + right-click with the wrench | take out the line you are aiming at |
 | Break the bundle | all lines drop out |
 
-> Tip: By disconnecting you can cut single devices off the network without relaying the line.
+## Setting up connectors
+Right-click a connector with the **wrench** (or an empty hand) to open its window. Every line has its own tab there.
+
+| Line | Switches |
+|---|---|
+| Power cable | **Insert** (power into the device) and **extract** (power out of the device) |
+| Network cable, water pipe | **Connected** on or off |
+
+The arrow on the box shows where power may flow. With both switches off, the line is disconnected from this device.
+
+> Tip: This way you cut single devices off the network without relaying the line.
 
 ## Which lines are there?
 | Line | Purpose |

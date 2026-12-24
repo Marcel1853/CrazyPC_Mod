@@ -45,8 +45,15 @@ public final class WiredNetworks {
         VERSION.incrementAndGet();
     }
 
-    /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke). */
-    record Net(Set<BlockPos> devices, int conduits, long leader) {
+    /** Rechte an einem Geräteanschluss: Leitung darf ins Gerät einfügen bzw. aus ihm entnehmen. */
+    static final int INSERT = 1, EXTRACT = 2;
+
+    /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke) mit den Rechten ihrer Anschlüsse. */
+    record Net(Map<BlockPos, Integer> access, int conduits, long leader) {
+        Set<BlockPos> devices() {
+            return access.keySet();
+        }
+
         // Netze vergleichen sich über ihre Identität – sonst würde jedes Mal die ganze Geräteliste verglichen
         @Override
         public boolean equals(Object o) {
@@ -71,7 +78,7 @@ public final class WiredNetworks {
         Net[] known = byPos.get(start.asLong());
         if (known != null && known[type] != null) return known[type];
 
-        Set<BlockPos> devices = new LinkedHashSet<>();
+        Map<BlockPos, Integer> devices = new LinkedHashMap<>();
         List<Long> members = new ArrayList<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         Set<Long> seen = new java.util.HashSet<>();
@@ -87,8 +94,9 @@ public final class WiredNetworks {
                 BlockEntity be = level.getBlockEntity(n);
                 if (be instanceof ConduitBlockEntity o) {
                     if (o.has(type) && seen.add(n.asLong())) queue.add(n);
-                } else if (c.isFaceEnabled(d) && ConduitGeometry.deviceAccepts(type, level.getBlockState(n))) {
-                    devices.add(n.immutable());
+                } else if (c.isOpen(type, d) && ConduitGeometry.deviceAccepts(type, level.getBlockState(n))) {
+                    int rights = ~ConduitGeometry.blocked(c.blocked(), c.slotOf(type), d) & (INSERT | EXTRACT);
+                    devices.merge(n.immutable(), rights, (a, b) -> a | b);
                 }
             }
         }
@@ -103,8 +111,7 @@ public final class WiredNetworks {
         if (water) {
             for (Direction d : Direction.values()) {
                 BlockPos n = pos.relative(d);
-                if (level.getBlockEntity(n) instanceof ConduitBlockEntity c && c.isFaceEnabled(d.getOpposite())
-                        && c.has(ConduitTypes.WATER)) out.addAll(net(level, n, ConduitTypes.WATER).devices());
+                if (level.getBlockEntity(n) instanceof ConduitBlockEntity c && c.isOpen(ConduitTypes.WATER, d.getOpposite())) out.addAll(net(level, n, ConduitTypes.WATER).devices());
             }
         } else {
             explore(level, List.of(pos)).forEach((p, perms) -> {
@@ -169,8 +176,8 @@ public final class WiredNetworks {
         for (BlockPos pos : at) {
             for (Direction d : Direction.values()) {
                 BlockPos n = pos.relative(d);
-                if (!level.isLoaded(n) || !(level.getBlockEntity(n) instanceof ConduitBlockEntity c) || !c.isFaceEnabled(d.getOpposite())) continue;
-                for (int t = 0; t < 16; t++) if (c.has(t)) out.add(new Port(t, net(level, n, t)));
+                if (!level.isLoaded(n) || !(level.getBlockEntity(n) instanceof ConduitBlockEntity c)) continue;
+                for (int t = 0; t < 16; t++) if (c.isOpen(t, d.getOpposite())) out.add(new Port(t, net(level, n, t)));
             }
         }
         return List.copyOf(out);
@@ -240,8 +247,8 @@ public final class WiredNetworks {
     /** Hängt an {@code pos} überhaupt ein Netzwerkkabel? */
     public static boolean hasNetworkCable(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
-            if (level.getBlockEntity(pos.relative(d)) instanceof ConduitBlockEntity c && c.isFaceEnabled(d.getOpposite())
-                    && (c.types() & 0xFFFF) != 0) return true;
+            if (!(level.getBlockEntity(pos.relative(d)) instanceof ConduitBlockEntity c)) continue;
+            for (int t = 0; t < 16; t++) if (c.isOpen(t, d.getOpposite())) return true;
         }
         return false;
     }

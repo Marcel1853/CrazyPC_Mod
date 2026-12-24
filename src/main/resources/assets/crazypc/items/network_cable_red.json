@@ -5,7 +5,11 @@
     "tints": [
       {
         "type": "minecraft:constant",
-        "value": 11546150
+        "value": 16777215
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 8530212
       }
     ]
   }

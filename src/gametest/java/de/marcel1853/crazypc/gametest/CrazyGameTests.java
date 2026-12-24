@@ -78,6 +78,10 @@ public final class CrazyGameTests {
             add(r, "konsole_weiterleiten", ConsoleTests::weiterleiten);
             add(r, "konsole_strom", ConsoleTests::strom);
             add(r, "kabel_aufnehmen", ConsoleTests::kabelAufnehmen);
+            add(r, "leitung_richtung", ConduitTests::richtung);
+            add(r, "leitung_fenster", ConduitTests::fenster);
+            add(r, "leitung_altstand", ConduitTests::altstand);
+            add(r, "leitung_umriss", ConduitTests::umriss);
             add(r, "datenbunker", BunkerTests::datenbunker);
             add(r, "generator_kohle", GeneratorTests::kohle);
             add(r, "generator_abgabe", GeneratorTests::abgabe);

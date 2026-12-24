@@ -418,7 +418,13 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
       Lua (`chunk_anchor`) und drei Blueprint-Bausteine
 - [x] Im Spiel angesehen (24.12.): Rahmen, Monitorverbund von hinten, Anker-Fenster
 - [x] Neuer Stand auf Testserver, Prism-Instanz und `.mrpack` (24.12., immer zusammen)
-- [ ] Kabel und Leitungen: Boxen und Aussehen später (Marcel)
+- [~] Kabel und Leitungen (24.12.): neu eingebaut (`tools/assets/design_conduit_v6.py` → `textures/block/conduit_v3/`), Aufbau wie
+      Ender IO, gedämpfte Farben – Marcels Urteil im Spiel fehlt noch
+- [~] Schraubenschlüssel `crazypc:wrench` wie Ender IO (24.12.): Fenster am Anschluss mit einem Reiter je Leitung, Strom mit
+      Einfügen/Entnehmen, Netzwerk und Wasser an/aus; Schleichen + Rechtsklick baut die angezielte Leitung aus
+- [x] Jede Leitung im Bündel einzeln anvisieren (24.12.): heller Umriss nur um diese (`ConduitOutline`), Jade nennt ihren Namen
+- [x] Naht an der Blockkante beseitigt (24.12.): Textur wird gespiegelt statt gedreht
+- [ ] Rezept für den Schraubenschlüssel (mit Marcel)
 
 ## Server-Konsole und Kabel (Marcel, 24.12.)
 - [x] Server-Konsole 10 FE/t, Holo-Steuertisch 30 FE/t, dazu 1 FE/t je Server; ohne Strom dunkles Fenster, Server und Netz

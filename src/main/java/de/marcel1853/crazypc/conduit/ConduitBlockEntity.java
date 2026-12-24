@@ -20,16 +20,19 @@ import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 
-/** Inhalt eines Leitungsbündels: welche Leitungen drinstecken und welche Geräteseiten abgeklemmt sind. */
+/** Inhalt eines Leitungsbündels: welche Leitungen drinstecken und was an den Geräteanschlüssen gesperrt ist. */
 public class ConduitBlockEntity extends BlockEntity {
-    /** Für das Modell: Leitungsarten (Bits 0–17) und abgeklemmte Seiten (Bits 18–23). */
+    /** Für das Modell: Leitungsarten (Bits 0–17). */
     public static final ModelProperty<Integer> CONTENT = new ModelProperty<>();
     /** Für das Modell: Belegung der vier Plätze (je 5 Bit: Art + 1, 0 = frei). */
     public static final ModelProperty<Integer> SLOTS = new ModelProperty<>();
 
+    /** Für das Modell: Sperren an den Anschlüssen (siehe {@link ConduitGeometry#blocked}). */
+    public static final ModelProperty<Long> BLOCKED = new ModelProperty<>();
+
     private int types;
     private int slots;
-    private int disabled;
+    private long blocked;
     /** Im Kreativmodus abgebaut: nichts fallen lassen. */
     boolean noDrops;
 
@@ -41,8 +44,8 @@ public class ConduitBlockEntity extends BlockEntity {
         return types;
     }
 
-    public int disabled() {
-        return disabled;
+    public long blocked() {
+        return blocked;
     }
 
     public boolean has(int type) {
@@ -84,7 +87,10 @@ public class ConduitBlockEntity extends BlockEntity {
         if (!has(type)) return false;
         types &= ~(1 << type);
         int s = slotOf(type);
-        if (s >= 0) slots = ConduitGeometry.withSlot(slots, s, -1);
+        if (s >= 0) {
+            slots = ConduitGeometry.withSlot(slots, s, -1);
+            for (Direction d : Direction.values()) blocked = ConduitGeometry.withBlocked(blocked, s, d, 0);   // neue Leitung: wieder alles offen
+        }
         changed();
         return true;
     }
@@ -113,15 +119,17 @@ public class ConduitBlockEntity extends BlockEntity {
         slots = fixed;
     }
 
-    public boolean isFaceEnabled(Direction d) {
-        return (disabled & (1 << d.ordinal())) == 0;
+    /** Steckt die Leitung hier und ist sie an Seite d nicht abgeklemmt? */
+    public boolean isOpen(int type, Direction d) {
+        return has(type) && ConduitGeometry.blocked(blocked, slotOf(type), d) != ConduitGeometry.OFF;
     }
 
-    /** Geräteanschluss an einer Seite ab- oder wieder anklemmen; liefert den neuen Zustand. */
-    public boolean toggleFace(Direction d) {
-        disabled ^= 1 << d.ordinal();
+    /** Anschluss der Leitung an Seite d einstellen: Summe aus NO_INSERT und NO_EXTRACT, 0 = alles erlaubt. */
+    public void setBlocked(int type, Direction d, int value) {
+        int slot = slotOf(type);
+        if (slot < 0) return;
+        blocked = ConduitGeometry.withBlocked(blocked, slot, d, value & ConduitGeometry.OFF);
         changed();
-        return isFaceEnabled(d);
     }
 
     private void changed() {
@@ -153,26 +161,32 @@ public class ConduitBlockEntity extends BlockEntity {
 
     @Override
     public ModelData getModelData() {
-        return ModelData.builder().with(CONTENT, types | (disabled << ConduitTypes.COUNT)).with(SLOTS, slots).build();
+        return ModelData.builder().with(CONTENT, types).with(SLOTS, slots).with(BLOCKED, blocked).build();
     }
 
     @Override
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         out.putInt("Types", types);
-        out.putInt("Disabled", disabled);
+        out.putLong("Blocked", blocked);
         out.putInt("Slots", slots);
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        int oldTypes = types, oldDisabled = disabled, oldSlots = slots;
+        int oldTypes = types, oldSlots = slots;
+        long oldBlocked = blocked;
         types = in.getIntOr("Types", 0);
-        disabled = in.getIntOr("Disabled", 0);
         slots = in.getIntOr("Slots", 0);
         fixSlots();
-        if (level != null && level.isClientSide() && (oldTypes != types || oldDisabled != disabled || oldSlots != slots)) {
+        blocked = in.getLongOr("Blocked", 0);
+        int disabled = in.getIntOr("Disabled", 0);   // Stand bis 0.1.0: ganze Seiten abgeklemmt
+        for (Direction d : Direction.values()) {
+            if ((disabled & 1 << d.ordinal()) == 0) continue;
+            for (int s = 0; s < ConduitTypes.MAX_PER_BLOCK; s++) blocked = ConduitGeometry.withBlocked(blocked, s, d, ConduitGeometry.OFF);
+        }
+        if (level != null && level.isClientSide() && (oldTypes != types || oldBlocked != blocked || oldSlots != slots)) {
             requestModelDataUpdate();
             BlockState s = getBlockState();
             level.sendBlockUpdated(worldPosition, s, s, Block.UPDATE_CLIENTS);

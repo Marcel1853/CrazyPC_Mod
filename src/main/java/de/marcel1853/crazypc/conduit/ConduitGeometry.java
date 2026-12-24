@@ -24,12 +24,27 @@ public final class ConduitGeometry {
     private ConduitGeometry() {
     }
 
-    /** Halbe Breite der Glasröhre und des Knotens (in 1/16 Block). */
-    public static final float ARM = 1.1f, CORE = 1.1f;
+    /** Halbe Breiten (in 1/16 Block) von Rohr, Würfel und Kasten – wie tools/assets/design_conduit_v6.py. */
+    public static final float ARM = 1, CUBE = 1.5f, CASE = 2.75f;
+    /** Anschluss am Gerät: Dicke der Platte, halbe Breite der Platte, Ende des Kästchens. */
+    public static final float PLATE = 0.75f, PLATE_HALF = 4, CONNECTOR = 3.75f;
 
-    private static final float O = 1.25f;   // wie design_conduit.py: eng um die Mitte, in jeder Richtung ein 2 × 2-Bündel
+    private static final float O = 1.5f;   // Versatz der Plätze: Würfel stoßen genau aneinander
     private static final float[][] SLOT_POINTS = {
             {8 + O, 8 + O, 8 + O}, {8 + O, 8 - O, 8 - O}, {8 - O, 8 + O, 8 - O}, {8 - O, 8 - O, 8 + O}};
+
+    /** Einstellung am Geräteanschluss (gespeichert wird, was gesperrt ist; 0 = alles erlaubt). */
+    public static final int NO_INSERT = 1, NO_EXTRACT = 2, OFF = 3;
+
+    /** Sperren der Leitung auf Platz slot an Seite d (gepackt: je Platz und Seite 2 Bit). */
+    public static int blocked(long blocked, int slot, Direction d) {
+        return slot < 0 ? 0 : (int) (blocked >>> (slot * 6 + d.ordinal()) * 2) & 3;
+    }
+
+    public static long withBlocked(long blocked, int slot, Direction d, int value) {
+        int shift = (slot * 6 + d.ordinal()) * 2;
+        return blocked & ~(3L << shift) | (long) value << shift;
+    }
 
     /** Mittelpunkt (x, y, z in 0–16) von Platz 0–3. */
     public static float[] point(int slot) {
@@ -79,10 +94,10 @@ public final class ConduitGeometry {
      * Ergebnis: für jede Leitung (Reihenfolge wie {@link ConduitTypes#ordered}) ihr Platz (−1 = keiner) und die
      * Seiten mit Arm, dazu die Seiten mit Anschluss an ein Gerät.
      */
-    public record Arms(int[] types, int[] slots, int[] masks, int plates) {
+    public record Arms(int[] types, int[] slots, int[] masks, int plates, long blocked) {
     }
 
-    public static Arms arms(int types, int disabled, int slots, Neighbours n) {
+    public static Arms arms(int types, long blocked, int slots, Neighbours n) {
         int[] ordered = ConduitTypes.ordered(types);
         int[] slotOf = new int[ordered.length];
         for (int i = 0; i < ordered.length; i++) slotOf[i] = slotOf(slots, ordered[i]);
@@ -91,73 +106,95 @@ public final class ConduitGeometry {
         for (Direction d : Direction.values()) {
             int other = n.conduitTypes(d);
             BlockState st = other == 0 ? n.state(d) : null;
-            boolean open = (disabled & (1 << d.ordinal())) == 0;
             for (int i = 0; i < ordered.length; i++) {
                 int t = ordered[i];
                 if ((other & (1 << t)) != 0) {
                     masks[i] |= 1 << d.ordinal();
-                } else if (st != null && open && deviceAccepts(t, st)) {
+                } else if (st != null && blocked(blocked, slotOf[i], d) != OFF && deviceAccepts(t, st)) {
                     masks[i] |= 1 << d.ordinal();
                     plates |= 1 << d.ordinal();
                 }
             }
         }
-        return new Arms(ordered, slotOf, masks, plates);
+        return new Arms(ordered, slotOf, masks, plates, blocked);
     }
 
-    /** Quader (x0, y0, z0, x1, y1, z1) des Arms von Punkt p zur Seite d. */
-    public static float[] arm(float[] p, Direction d) {
-        float[] lo = {p[0] - ARM, p[1] - ARM, p[2] - ARM}, hi = {p[0] + ARM, p[1] + ARM, p[2] + ARM};
+    // ==================================================================
+    // Bauteile (für Form und Modell)
+    // ==================================================================
+
+    public enum Kind {CUBE, PIPE, CONNECTOR, PLATE, CASE}
+
+    /** Ein Quader (x0, y0, z0, x1, y1, z1). line = Index in {@link Arms} oder −1, dir = Laufrichtung bzw. Seite. */
+    public record Part(Kind kind, int line, @Nullable Direction dir, float[] box) {
+    }
+
+    /**
+     * Alle Quader des Bündels. Gerade Strecke: je Leitung ein Würfel in der Blockmitte. Gehen mehrere Leitungen in
+     * verschiedene Richtungen, sitzt stattdessen ein Kasten um alle. An Geräten Kästchen je Leitung und eine Platte.
+     */
+    public static List<Part> parts(Arms arms) {
+        List<Part> out = new ArrayList<>();
+        int all = 0, lines = 0;
+        for (int i = 0; i < arms.types().length; i++) {
+            if (arms.slots()[i] < 0) continue;
+            all |= arms.masks()[i];
+            lines++;
+        }
+        int axes = 0;
+        for (Direction d : Direction.values()) if ((all & 1 << d.ordinal()) != 0) axes |= 1 << d.getAxis().ordinal();
+        boolean straight = Integer.bitCount(axes) <= 1, cased = !straight && lines > 1;
+        if (cased) out.add(new Part(Kind.CASE, -1, null, around(new float[]{8, 8, 8}, CASE)));
+        for (int i = 0; i < arms.types().length; i++) {
+            if (arms.slots()[i] < 0) continue;
+            float[] p = point(arms.slots()[i]).clone();
+            if (straight) p[axes == 0 ? 0 : Integer.numberOfTrailingZeros(axes)] = 8;   // alle Würfel auf einer Höhe
+            if (!cased) out.add(new Part(Kind.CUBE, i, null, around(p, CUBE)));
+            for (Direction d : Direction.values()) {
+                if ((arms.masks()[i] & 1 << d.ordinal()) == 0) continue;
+                boolean device = (arms.plates() & 1 << d.ordinal()) != 0;
+                float at = p[d.getAxis().ordinal()], edge = d.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 16 - at : at;
+                float start = cased ? 8 - CASE : edge - CUBE;
+                out.add(new Part(Kind.PIPE, i, d, along(p, d, start, device ? CONNECTOR : 0, ARM)));
+                if (device) out.add(new Part(Kind.CONNECTOR, i, d, along(p, d, CONNECTOR, PLATE, CUBE)));
+            }
+        }
+        for (Direction d : Direction.values()) {
+            if ((arms.plates() & 1 << d.ordinal()) != 0) out.add(new Part(Kind.PLATE, -1, d, along(new float[]{8, 8, 8}, d, PLATE, 0, PLATE_HALF)));
+        }
+        return out;
+    }
+
+    private static float[] around(float[] p, float h) {
+        return new float[]{p[0] - h, p[1] - h, p[2] - h, p[0] + h, p[1] + h, p[2] + h};
+    }
+
+    /** Quader um p Richtung d, von Abstand far bis near zur Blockkante, halbe Breite h. */
+    public static float[] along(float[] p, Direction d, float far, float near, float h) {
+        float[] b = around(p, h);
         int axis = d.getAxis().ordinal();
-        if (d.getAxisDirection() == Direction.AxisDirection.POSITIVE) {
-            lo[axis] = p[axis] + CORE;
-            hi[axis] = 16;
-        } else {
-            lo[axis] = 0;
-            hi[axis] = p[axis] - CORE;
-        }
-        return new float[]{lo[0], lo[1], lo[2], hi[0], hi[1], hi[2]};
-    }
-
-    /** 1–3, wenn die Leitung genau gerade durch eine Achse läuft (x, y, z), sonst 0. */
-    public static int straightAxis(int mask) {
-        for (Direction.Axis a : Direction.Axis.values()) {
-            int both = (1 << Direction.fromAxisAndDirection(a, Direction.AxisDirection.POSITIVE).ordinal())
-                    | (1 << Direction.fromAxisAndDirection(a, Direction.AxisDirection.NEGATIVE).ordinal());
-            if (mask == both) return 1 + a.ordinal();
-        }
-        return 0;
-    }
-
-    public static float[] core(float[] p) {
-        return new float[]{p[0] - CORE, p[1] - CORE, p[2] - CORE, p[0] + CORE, p[1] + CORE, p[2] + CORE};
-    }
-
-    /** Kleine Anschlussplatte einer Leitung an einer Geräteseite. */
-    public static float[] plate(float[] p, Direction d) {
-        float h = O;
-        float[] lo = {p[0] - h, p[1] - h, p[2] - h}, hi = {p[0] + h, p[1] + h, p[2] + h};
-        int axis = d.getAxis().ordinal();
-        if (d.getAxisDirection() == Direction.AxisDirection.POSITIVE) {
-            lo[axis] = 15.25f;
-            hi[axis] = 16;
-        } else {
-            lo[axis] = 0;
-            hi[axis] = 0.75f;
-        }
-        return new float[]{lo[0], lo[1], lo[2], hi[0], hi[1], hi[2]};
+        boolean positive = d.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+        b[axis] = positive ? 16 - far : near;
+        b[axis + 3] = positive ? 16 - near : far;
+        return b;
     }
 
     // ==================================================================
     // Kollisionsform (zwischengespeichert)
     // ==================================================================
 
-    private record ShapeKey(int types, int slots, int plates, long masks0, long masks1) {
+    private record ShapeKey(int types, int slots, int plates, long masks0, long masks1, int type) {
     }
 
     private static final Map<ShapeKey, VoxelShape> SHAPES = new ConcurrentHashMap<>();
 
+    /** Form des ganzen Bündels. */
     public static VoxelShape shape(Arms arms) {
+        return shape(arms, -1);
+    }
+
+    /** Form einer einzelnen Leitung (für den Umriss); steckt sie ganz im Kasten, die des Kastens. type −1 = alles. */
+    public static VoxelShape shape(Arms arms, int type) {
         long m0 = 0, m1 = 0;
         for (int i = 0; i < arms.masks().length; i++) {
             if (i < 8) m0 |= (long) arms.masks()[i] << (i * 6);
@@ -168,50 +205,54 @@ public final class ConduitGeometry {
             typeMask |= 1 << arms.types()[i];
             slotMask |= (arms.slots()[i] + 1) << (i * 3);
         }
-        ShapeKey key = new ShapeKey(typeMask, slotMask, arms.plates(), m0, m1);
+        ShapeKey key = new ShapeKey(typeMask, slotMask, arms.plates(), m0, m1, type);
         VoxelShape cached = SHAPES.get(key);
         if (cached != null) return cached;
-        List<float[]> boxes = boxes(arms);
         VoxelShape shape = Shapes.empty();
-        for (float[] b : boxes) shape = Shapes.or(shape, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
+        List<Part> parts = parts(arms);
+        if (type >= 0) {
+            List<Part> own = parts.stream().filter(p -> p.line() >= 0 && arms.types()[p.line()] == type).toList();
+            parts = own.isEmpty() ? parts.stream().filter(p -> p.kind() == Kind.CASE).toList() : own;
+        }
+        for (Part part : parts) {
+            float[] b = part.box();
+            shape = Shapes.or(shape, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
+        }
         shape = shape.optimize();
         if (SHAPES.size() < 4096) SHAPES.put(key, shape);
         return shape;
     }
 
-    /** Alle Quader des Bündels (ohne Farbe) – für die Form. */
-    public static List<float[]> boxes(Arms arms) {
-        List<float[]> out = new ArrayList<>();
-        for (int i = 0; i < arms.types().length; i++) addBoxes(out, arms, i);
-        return out;
-    }
-
-    /** Quader der i-ten Leitung. */
-    private static void addBoxes(List<float[]> out, Arms arms, int i) {
-        if (arms.slots()[i] < 0) return;
-        float[] p = point(arms.slots()[i]);
-        out.add(core(p));
-        for (Direction d : Direction.values()) {
-            if ((arms.masks()[i] & (1 << d.ordinal())) == 0) continue;
-            out.add(arm(p, d));
-            if ((arms.plates() & (1 << d.ordinal())) != 0) out.add(plate(p, d));
-        }
-    }
-
-    /** Art der Leitung, die der Strahl von from nach to (im Block, 0–1) zuerst trifft, oder −1. */
+    /**
+     * Art der Leitung, die der Strahl von from nach to (im Block, 0–1) zuerst trifft, auch hinter Kasten und
+     * Platte. Trifft er keine, zählt die Leitung, an der er am dichtesten vorbeigeht; −1 nur ohne Leitungen.
+     */
     public static int hitType(Arms arms, Vec3 from, Vec3 to) {
         int best = -1;
         double bestDist = Double.MAX_VALUE;
+        List<Part> all = new ArrayList<>(parts(arms));
         for (int i = 0; i < arms.types().length; i++) {
-            List<float[]> own = new ArrayList<>();
-            addBoxes(own, arms, i);
-            for (float[] b : own) {
-                AABB box = new AABB(b[0] / 16, b[1] / 16, b[2] / 16, b[3] / 16, b[4] / 16, b[5] / 16);
-                double dist = box.contains(from) ? 0 : box.clip(from, to).map(from::distanceToSqr).orElse(Double.MAX_VALUE);
-                if (dist < bestDist) {
-                    bestDist = dist;
-                    best = arms.types()[i];
-                }
+            if (arms.slots()[i] >= 0) all.add(new Part(Kind.CUBE, i, null, around(point(arms.slots()[i]), CUBE)));   // steckt sonst im Kasten
+        }
+        for (Part part : all) {
+            if (part.line() < 0) continue;
+            float[] b = part.box();
+            AABB box = new AABB(b[0] / 16, b[1] / 16, b[2] / 16, b[3] / 16, b[4] / 16, b[5] / 16);
+            double dist = box.contains(from) ? 0 : box.clip(from, to).map(from::distanceToSqr).orElse(Double.MAX_VALUE);
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = arms.types()[part.line()];
+            }
+        }
+        if (best >= 0) return best;
+        Vec3 dir = to.subtract(from).normalize();
+        for (int i = 0; i < arms.types().length; i++) {
+            if (arms.slots()[i] < 0) continue;
+            float[] p = point(arms.slots()[i]);
+            double dist = new Vec3(p[0] / 16, p[1] / 16, p[2] / 16).subtract(from).cross(dir).lengthSqr();
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = arms.types()[i];
             }
         }
         return best;

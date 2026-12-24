@@ -1,16 +1,22 @@
 package de.marcel1853.crazypc.client;
 
+import com.mojang.math.Quadrant;
 import com.mojang.serialization.MapCodec;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.conduit.ConduitBlockEntity;
 import de.marcel1853.crazypc.conduit.ConduitGeometry;
+import de.marcel1853.crazypc.conduit.ConduitGeometry.Arms;
+import de.marcel1853.crazypc.conduit.ConduitGeometry.Part;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
+import net.minecraft.client.resources.model.cuboid.CuboidFace;
+import net.minecraft.client.resources.model.cuboid.FaceBakery;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -21,79 +27,55 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
 import net.neoforged.neoforge.model.data.ModelData;
+import org.joml.Vector3f;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Blockmodell der Leitungsbündel: Glasröhren mit leuchtendem Inhalt auf vier festen Plätzen. Die Teile kommen aus den
- * JSON-Modellen unter models/block/conduit_v2/ (erzeugt von tools/assets/design_conduit.py) und werden beim Backen
- * einmal in Flächenlisten umgewandelt; beim Zeichnen werden nur noch die passenden zusammengesteckt. Gerade
- * Durchläufe bekommen ein Röhrenstück, Ecken, Abzweige und Enden einen Glasknoten. Netzwerk wird eingefärbt.
+ * Blockmodell der Leitungsbündel: baut die Quader aus {@link ConduitGeometry#parts} mit den Texturen unter
+ * textures/block/conduit_v3/ (erzeugt von tools/assets/design_conduit_v6.py, eine je Leitungsart). Fertige Bündel
+ * werden gemerkt, gleiche Stücke also nur einmal berechnet.
  */
 public final class ConduitModel implements DynamicBlockStateModel {
-    private static final int NETWORK = 0, WATER = 1, POWER = 2;
-    private static final String[] KINDS = {"network", "water", "power"};
-    private static final String[] AXES = {"x", "y", "z"};
+    // UV-Bereiche (0–16) in der Textur einer Leitung (32 × 32) …
+    private static final float[] UV_CUBE = {0, 4, 6, 10}, UV_ARROW = {6, 4, 12, 10}, UV_BOTH = {0, 10, 6, 16}, UV_DOT = {6, 10, 12, 16},
+            UV_BACK = {12, 4, 15, 7};
+    // … und in der gemeinsamen Textur (64 × 64) für Kasten und Platte
+    private static final float[] UV_CASE = {0, 0, 5.5f, 5.5f}, UV_PLATE = {8, 0, 16, 8}, UV_RIM = {0, 8, 8, 8.75f};
 
-    /** Glas: [Platz][0 = Knoten, 1–3 = gerades Stück je Achse, 4–9 = Arm je Richtung] */
-    private final List<BakedQuad>[][] glass = new List[4][10];
-    /** Inhalt: [Art][Platz][wie oben] */
-    private final List<BakedQuad>[][][] content = new List[3][4][10];
-    private final List<BakedQuad>[][] plates = new List[4][6];
-    /** Stahlring an der Blockkante: [Platz][Richtung][Platz derselben Leitung im Nachbarblock] */
-    private final List<BakedQuad>[][][] rings = new List[4][6][4];
-    private final Material.Baked particle;
-    private int flags;
+    /** Was das Aussehen bestimmt. partners: Platz derselben Leitung im Nachbarblock, falls er abweicht. */
+    private record Key(List<Integer> types, List<Integer> slots, List<Integer> masks, int plates, long blocked, List<Integer> partners) {
+    }
 
-    @SuppressWarnings("unchecked")
+    private final Material.Baked[] lines = new Material.Baked[ConduitTypes.COUNT];
+    private final Material.Baked shared;
+    private final ModelState still = new Variant.SimpleModelState(Quadrant.R0, Quadrant.R0, Quadrant.R0, false).asModelState();
+    private final Map<Key, BlockStateModelPart> cache = new ConcurrentHashMap<>();
+
     private ConduitModel(ModelBaker baker) {
-        BlockStateModelPart first = null;
-        for (int slot = 0; slot < 4; slot++) {
-            String sp = "slot" + slot;
-            glass[slot][0] = quads(baker, sp + "_node");
-            for (int a = 0; a < 3; a++) glass[slot][1 + a] = quads(baker, sp + "_glass_core_" + AXES[a]);
-            for (Direction d : Direction.values()) {
-                glass[slot][4 + d.ordinal()] = quads(baker, sp + "_glass_arm_" + d.getSerializedName());
-                plates[slot][d.ordinal()] = quads(baker, sp + "_plate_" + d.getSerializedName());
-                for (int j = 0; j < 4; j++) rings[slot][d.ordinal()][j] = quads(baker, sp + "_ring_" + d.getSerializedName() + "_" + j);
-            }
-            for (int k = 0; k < KINDS.length; k++) {
-                String kp = KINDS[k] + "_" + sp;
-                content[k][slot][0] = quads(baker, kp + "_node");
-                for (int a = 0; a < 3; a++) content[k][slot][1 + a] = quads(baker, kp + "_core_" + AXES[a]);
-                for (Direction d : Direction.values()) content[k][slot][4 + d.ordinal()] = quads(baker, kp + "_arm_" + d.getSerializedName());
-            }
-        }
-        particle = new Variant(id("slot0_node")).bake(baker).particleMaterial();
+        for (int t = 0; t < lines.length; t++) lines[t] = material(baker, ConduitTypes.itemName(t));
+        shared = material(baker, "case");
     }
 
-    private static Identifier id(String name) {
-        return Identifier.fromNamespaceAndPath(CrazyPC.MODID, "block/conduit_v2/" + name);
-    }
-
-    private List<BakedQuad> quads(ModelBaker baker, String name) {
-        BlockStateModelPart part = new Variant(id(name)).bake(baker);
-        flags |= part.materialFlags();
-        List<BakedQuad> out = new ArrayList<>(part.getQuads(null));
-        for (Direction d : Direction.values()) out.addAll(part.getQuads(d));
-        return List.copyOf(out);
+    private static Material.Baked material(ModelBaker baker, String name) {
+        return baker.materials().get(new Material(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "block/conduit_v3/" + name)), () -> "crazypc:conduit");
     }
 
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
         ModelData data = level.getModelData(pos);
-        Integer contentBits = data.get(ConduitBlockEntity.CONTENT);
-        Integer slotBits = data.get(ConduitBlockEntity.SLOTS);
-        if (contentBits == null || slotBits == null || (contentBits & ConduitTypes.MASK) == 0) return;
-        int types = contentBits & ConduitTypes.MASK, disabled = contentBits >>> ConduitTypes.COUNT;
-        ConduitGeometry.Arms arms = ConduitGeometry.arms(types, disabled, slotBits, new ConduitGeometry.Neighbours() {
+        Integer types = data.get(ConduitBlockEntity.CONTENT), slots = data.get(ConduitBlockEntity.SLOTS);
+        Long blocked = data.get(ConduitBlockEntity.BLOCKED);
+        if (types == null || slots == null || blocked == null || types == 0) return;
+        Arms arms = ConduitGeometry.arms(types, blocked, slots, new ConduitGeometry.Neighbours() {
             @Override
             public int conduitTypes(Direction d) {
                 Integer c = level.getModelData(pos.relative(d)).get(ConduitBlockEntity.CONTENT);
-                return c == null ? 0 : c & ConduitTypes.MASK;
+                return c == null ? 0 : c;
             }
 
             @Override
@@ -101,53 +83,116 @@ public final class ConduitModel implements DynamicBlockStateModel {
                 return level.getBlockState(pos.relative(d));
             }
         });
-        QuadCollection.Builder quads = new QuadCollection.Builder();
+        Integer[] partners = new Integer[arms.types().length * 6];
         for (int i = 0; i < arms.types().length; i++) {
-            int slot = arms.slots()[i];
-            if (slot < 0) continue;
-            int type = arms.types()[i], mask = arms.masks()[i];
-            int kind = type == ConduitTypes.WATER ? WATER : type == ConduitTypes.POWER ? POWER : NETWORK;
-            int color = ConduitTypes.color(type);
-            int middle = ConduitGeometry.straightAxis(mask);
-            add(quads, glass[slot][middle], 0xFFFFFFFF);
-            add(quads, content[kind][slot][middle], color);
             for (Direction d : Direction.values()) {
-                if ((mask & (1 << d.ordinal())) == 0) continue;
-                add(quads, glass[slot][4 + d.ordinal()], 0xFFFFFFFF);
-                add(quads, content[kind][slot][4 + d.ordinal()], color);
-                if ((arms.plates() & (1 << d.ordinal())) != 0) add(quads, plates[slot][d.ordinal()], 0xFFFFFFFF);
-                add(quads, rings[slot][d.ordinal()][partner(level, pos, d, type, slot)], 0xFFFFFFFF);
+                boolean arm = (arms.masks()[i] & 1 << d.ordinal()) != 0;
+                partners[i * 6 + d.ordinal()] = arm ? partner(level, pos, d, arms.types()[i], arms.slots()[i]) : -1;
             }
         }
-        parts.add(new SimpleModelWrapper(quads.build(), true, particle));
+        Key key = new Key(list(arms.types()), list(arms.slots()), list(arms.masks()), arms.plates(), blocked, List.of(partners));
+        BlockStateModelPart part = cache.get(key);
+        if (part == null) {
+            part = build(arms, partners);
+            if (cache.size() < 4096) cache.put(key, part);
+        }
+        parts.add(part);
     }
 
-    /** Platz derselben Leitung im Nachbarblock (anderer Platz = Kupplungsstück über beide Röhren), sonst der eigene. */
+    private static List<Integer> list(int[] a) {
+        return Arrays.stream(a).boxed().toList();
+    }
+
+    /** Platz derselben Leitung im Nachbarblock, wenn er abweicht (nur in alten Welten), sonst −1. */
     private static int partner(BlockAndTintGetter level, BlockPos pos, Direction d, int type, int own) {
         Integer s = level.getModelData(pos.relative(d)).get(ConduitBlockEntity.SLOTS);
         int other = s == null ? -1 : ConduitGeometry.slotOf(s, type);
-        return other < 0 ? own : other;
+        return other == own ? -1 : other;
     }
 
-    private static void add(QuadCollection.Builder out, List<BakedQuad> quads, int color) {
-        for (BakedQuad q : quads) {
-            if (color != 0xFFFFFFFF) {
-                q = new BakedQuad(q.position0(), q.position1(), q.position2(), q.position3(),
-                        q.packedUV0(), q.packedUV1(), q.packedUV2(), q.packedUV3(),
-                        q.direction(), q.materialInfo(), q.bakedNormals(), BakedColors.of(color));
+    private BlockStateModelPart build(Arms arms, Integer[] partners) {
+        QuadCollection.Builder out = new QuadCollection.Builder();
+        for (Part p : ConduitGeometry.parts(arms)) {
+            Material.Baked mat = p.line() < 0 ? shared : lines[arms.types()[p.line()]];
+            for (Direction f : Direction.values()) {
+                boolean end = p.dir() != null && f.getAxis() == p.dir().getAxis();
+                switch (p.kind()) {
+                    case CASE -> quad(out, p.box(), f, mat, UV_CASE, 0);
+                    case CUBE -> quad(out, p.box(), f, mat, UV_CUBE, 0);
+                    case PLATE -> quad(out, p.box(), f, mat, end ? UV_PLATE : UV_RIM, end ? 0 : along(f, p.dir()) % 180 == 0 ? 90 : 0);
+                    case PIPE -> {   // von der Blockkante aus gemessen, damit das Muster an der Kante weiterläuft; Enden sind verdeckt
+                        float len = p.box()[p.dir().getAxis().ordinal() + 3] - p.box()[p.dir().getAxis().ordinal()];
+                        if (!end) quad(out, p.box(), f, mat, new float[]{16 - 2 * len, 0, 16, 4}, along(f, p.dir()));
+                    }
+                    case CONNECTOR -> {
+                        int type = arms.types()[p.line()], off = ConduitGeometry.blocked(arms.blocked(), arms.slots()[p.line()], p.dir());
+                        float[] uv = ConduitTypes.isNetwork(type) ? UV_DOT : off == 0 ? UV_BOTH : UV_ARROW;
+                        int turn = off == ConduitGeometry.NO_INSERT ? 180 : 0;   // Pfeil zeigt vom Gerät weg
+                        quad(out, p.box(), f, mat, end ? UV_BACK : uv, end ? 0 : (along(f, p.dir()) + turn) % 360);
+                    }
+                }
             }
-            out.addUnculledFace(q);
         }
+        for (int i = 0; i < partners.length; i++) if (partners[i] >= 0) coupling(out, arms.slots()[i / 6], partners[i], Direction.values()[i % 6]);
+        return new SimpleModelWrapper(out.build(), false, shared);
+    }
+
+    /** Kupplungsstück an der Blockkante zwischen zwei verschiedenen Plätzen. */
+    private void coupling(QuadCollection.Builder out, int own, int other, Direction d) {
+        if (own < 0) return;
+        float[] a = ConduitGeometry.along(ConduitGeometry.point(own), d, 1, 0, ConduitGeometry.CUBE);
+        float[] b = ConduitGeometry.along(ConduitGeometry.point(other), d, 1, 0, ConduitGeometry.CUBE);
+        for (int i = 0; i < 3; i++) {
+            a[i] = Math.min(a[i], b[i]);
+            a[i + 3] = Math.max(a[i + 3], b[i + 3]);
+        }
+        for (Direction f : Direction.values()) quad(out, a, f, shared, UV_CASE, 0);
+    }
+
+    /** Drehung der Textur auf Seite f, damit ihre x-Achse in Richtung d zeigt. */
+    private static int along(Direction f, Direction d) {
+        Direction right = switch (f) {
+            case NORTH -> Direction.WEST;
+            case EAST -> Direction.NORTH;
+            case WEST -> Direction.SOUTH;
+            default -> Direction.EAST;
+        };
+        Direction down = f == Direction.UP ? Direction.SOUTH : f == Direction.DOWN ? Direction.NORTH : Direction.DOWN;
+        return d == right ? 0 : d == right.getOpposite() ? 180 : d == down ? 90 : 270;
+    }
+
+    /** Merkt sich nichts – die fertigen Teile liegen schon im Zwischenspeicher. */
+    private static final ModelBaker.Interner PLAIN = new ModelBaker.Interner() {
+        @Override
+        public org.joml.Vector3fc vector(org.joml.Vector3fc v) {
+            return v;
+        }
+
+        @Override
+        public BakedQuad.MaterialInfo materialInfo(BakedQuad.MaterialInfo m) {
+            return m;
+        }
+    };
+
+    /**
+     * Eine Fläche. Ab 180° wird längs gespiegelt statt gedreht: So liegt die helle Kante der Rohre auf beiden Seiten
+     * einer Blockkante gleich und die Leitung läuft ohne Sprung durch. Ohne Umgebungsschatten, der je Block Stufen macht.
+     */
+    private void quad(QuadCollection.Builder out, float[] b, Direction f, Material.Baked mat, float[] uv, int turn) {
+        var info = BakedQuad.MaterialInfo.of(mat, com.mojang.blaze3d.platform.Transparency.NONE, CuboidFace.NO_TINT, null, 0, false);
+        boolean mirror = turn >= 180;
+        out.addUnculledFace(FaceBakery.bakeQuad(PLAIN, new Vector3f(b[0], b[1], b[2]), new Vector3f(b[3], b[4], b[5]),
+                new CuboidFace.UVs(mirror ? uv[2] : uv[0], uv[1], mirror ? uv[0] : uv[2], uv[3]), Quadrant.values()[turn % 180 / 90], info, f, still, null));
     }
 
     @Override
     public Material.Baked particleMaterial() {
-        return particle;
+        return shared;
     }
 
     @Override
     public int materialFlags() {
-        return flags;
+        return 0;
     }
 
     /** Im Blockzustand: {"type": "crazypc:conduit"}. */
@@ -161,21 +206,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
 
         @Override
         public void resolveDependencies(Resolver resolver) {
-            for (int slot = 0; slot < 4; slot++) {
-                String sp = "slot" + slot;
-                resolver.markDependency(id(sp + "_node"));
-                for (String a : AXES) resolver.markDependency(id(sp + "_glass_core_" + a));
-                for (Direction d : Direction.values()) {
-                    resolver.markDependency(id(sp + "_glass_arm_" + d.getSerializedName()));
-                    resolver.markDependency(id(sp + "_plate_" + d.getSerializedName()));
-                    for (int j = 0; j < 4; j++) resolver.markDependency(id(sp + "_ring_" + d.getSerializedName() + "_" + j));
-                }
-                for (String k : KINDS) {
-                    resolver.markDependency(id(k + "_" + sp + "_node"));
-                    for (String a : AXES) resolver.markDependency(id(k + "_" + sp + "_core_" + a));
-                    for (Direction d : Direction.values()) resolver.markDependency(id(k + "_" + sp + "_arm_" + d.getSerializedName()));
-                }
-            }
+            // keine JSON-Modelle nötig
         }
 
         @Override

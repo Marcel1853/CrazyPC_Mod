@@ -121,7 +121,11 @@ final class NetTests {
             }
             // Abklemmen an der Seite zum Computer B trennt wieder
             ConduitBlockEntity last = h.getBlockEntity(new BlockPos(4, 1, 1), ConduitBlockEntity.class);
-            last.toggleFace(net.minecraft.core.Direction.EAST);
+            last.setBlocked(LIME, net.minecraft.core.Direction.EAST, de.marcel1853.crazypc.conduit.ConduitGeometry.OFF);
+            if (WiredNetworks.view(level, absA, null).computers().size() != 1) {
+                throw h.assertionException(Component.literal("Rot muss trotz abgeklemmter Limette verbunden bleiben"));
+            }
+            last.setBlocked(RED, net.minecraft.core.Direction.EAST, de.marcel1853.crazypc.conduit.ConduitGeometry.OFF);
             if (!WiredNetworks.view(level, absA, null).computers().isEmpty()) {
                 throw h.assertionException(Component.literal("Abgeklemmte Seite ist noch verbunden"));
             }

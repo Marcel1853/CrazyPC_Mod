@@ -97,6 +97,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CHUNK_ANCHOR = ITEMS.registerSimpleBlockItem(ModBlocks.CHUNK_ANCHOR,
             p -> p.rarity(Rarity.EPIC));
 
+    /** Schraubenschlüssel: Anschlüsse der Leitungen einstellen, Leitungen einzeln abbauen. */
+    public static final DeferredItem<de.marcel1853.crazypc.conduit.WrenchItem> WRENCH =
+            ITEMS.registerItem("wrench", de.marcel1853.crazypc.conduit.WrenchItem::new, p -> p.stacksTo(1));
+
     /** Leitungen: 0–15 Netzwerkkabel je Farbe, 16 Wasserleitung, 17 Stromkabel (siehe ConduitTypes). */
     public static final Map<Integer, DeferredItem<ConduitItem>> CONDUITS = new java.util.LinkedHashMap<>();
 

@@ -9,6 +9,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Stromkabel: verteilt Strom (FE) zwischen allen Geräten eines Kabelnetzes. Einmal pro Tick rechnet nur das erste
@@ -27,12 +28,15 @@ public final class PowerNetworks {
         WiredNetworks.Net net = WiredNetworks.net(level, pos, ConduitTypes.POWER);
         if (net.leader() != pos.asLong() || net.devices().size() < 2) return;
         List<EnergyHandler> sources = new ArrayList<>(), cells = new ArrayList<>(), sinks = new ArrayList<>();
-        for (BlockPos p : net.devices()) {
+        for (Map.Entry<BlockPos, Integer> e : net.access().entrySet()) {
+            BlockPos p = e.getKey();
+            boolean insert = (e.getValue() & WiredNetworks.INSERT) != 0, extract = (e.getValue() & WiredNetworks.EXTRACT) != 0;
             EnergyHandler h = level.getCapability(Capabilities.Energy.BLOCK, p, null);
             if (h == null) continue;
-            if (level.getBlockEntity(p) instanceof PowerCellBlockEntity) cells.add(h);
-            else if (canExtract(h)) sources.add(h);
-            else sinks.add(h);
+            // Nur Entnehmen macht aus einer Powercell eine Quelle, nur Einfügen einen Verbraucher (lädt also zuerst)
+            if (insert && extract && level.getBlockEntity(p) instanceof PowerCellBlockEntity) cells.add(h);
+            else if (extract && canExtract(h)) sources.add(h);
+            else if (insert) sinks.add(h);
         }
         int budget = RATE;
         for (EnergyHandler sink : sinks) {

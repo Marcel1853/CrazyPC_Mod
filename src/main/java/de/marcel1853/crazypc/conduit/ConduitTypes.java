@@ -12,7 +12,7 @@ public final class ConduitTypes {
 
     public static final int WATER = 16, POWER = 17;
     public static final int COUNT = 18;
-    /** Alle Arten als Bitmaske (für das Modell: Arten in Bit 0–17, abgeklemmte Seiten ab Bit 18). */
+    /** Alle Arten als Bitmaske. */
     public static final int MASK = (1 << COUNT) - 1;
     /** So viele Leitungen passen in einen Block – vier feste Plätze wie bei Ender IO. */
     public static final int MAX_PER_BLOCK = 4;
@@ -31,12 +31,6 @@ public final class ConduitTypes {
         return type == WATER ? "water_pipe" : "network_cable_" + dye(type).getSerializedName();
     }
 
-    /** Farbe der Leitung (ARGB) für das Modell. */
-    public static int color(int type) {
-        if (type == WATER || type == POWER) return 0xFFFFFFFF; // eigene, schon farbige Textur
-        return 0xFF000000 | dye(type).getTextureDiffuseColor();
-    }
-
     /** Die vorhandenen Arten in fester Reihenfolge (Wasser, Strom, dann die Farben). */
     public static int[] ordered(int types) {
         int[] out = new int[Integer.bitCount(types & ((1 << COUNT) - 1))];
@@ -45,5 +39,10 @@ public final class ConduitTypes {
         if ((types & (1 << POWER)) != 0) out[i++] = POWER;
         for (int t = 0; t < 16; t++) if ((types & (1 << t)) != 0) out[i++] = t;
         return out;
+    }
+
+    /** Farbe eines Netzwerkkabels (ARGB) für Fenster. */
+    public static int color(int type) {
+        return 0xFF000000 | dye(type).getTextureDiffuseColor();
     }
 }

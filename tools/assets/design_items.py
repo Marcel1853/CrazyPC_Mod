@@ -29,37 +29,47 @@ def thick_line(img, x0, y0, x1, y1, w, f):
                     px(img, x, y, c[:3], c[3] if len(c) > 3 else 255)
 
 
-def tube_item(core):
-    """Glasröhre schräg mit Inhalt und zwei Stahlringen (Wasserrohr, Stromkabel)."""
-    img = new()
+def line_item(core):
+    """Dunkles Rohr schräg mit farbigem Streifen und Muffen an den Enden – wie die Leitungen im Spiel."""
     def f(q, s):
-        if abs(s - 0.12) < 0.05 or abs(s - 0.88) < 0.05:
-            return GRAPHITE[4] if q < 0 else GRAPHITE[2]
-        if q < -0.75:
-            return (225, 240, 255)
-        if q > 0.8:
-            return (110, 140, 175)
-        return core(q, s) or (175, 205, 235)
+        if s < 0.17 or s > 0.83:
+            return GRAPHITE[5] if q < -0.6 else GRAPHITE[3]
+        return core(q, s) or (GRAPHITE[4] if q < -0.7 else GRAPHITE[1] if q > 0.7 else GRAPHITE[3])
+    img = new()
     thick_line(img, 5, 27, 27, 5, 4.2, f)
     return outline(img)
 
 
 def water_pipe():
-    return tube_item(lambda q, s: mix(BLUE[4], BLUE[2], (q + 1) / 2) if abs(q) < 0.6 else None)
+    return line_item(lambda q, s: mix((70, 140, 205), (36, 82, 130), (q + 1) / 2) if abs(q) < 0.6 else None)
 
 
 def power_cable():
-    return tube_item(lambda q, s: mix((255, 245, 200), ORANGE[3], abs(q) / 0.4) if abs(q) < 0.4 else None)
+    return line_item(lambda q, s: ((222, 146, 56) if q < 0 else (196, 126, 44)) if abs(q) < 0.35 and int(s * 12) % 3 else None)
 
 
 def network_cable():
-    """Glasfaser-Rolle (grau/weiß gezeichnet – wird im Spiel in der Kabelfarbe eingefärbt)."""
+    """Nur das dunkle Kabel; der Streifen liegt als zweite Ebene darüber und wird eingefärbt."""
+    return line_item(lambda q, s: None)
+
+
+def network_stripe():
     img = new()
-    disc(img, 16, 16, 12, lambda d, a: (235, 235, 235) if 9 <= d <= 12 and int(d * 2) % 2 == 0 else (
-        (170, 170, 170) if 9 <= d <= 12 else None))
-    disc(img, 16, 16, 9, lambda d, a: (120, 120, 120) if d > 7.5 else None)
-    thick_line(img, 22, 20, 29, 27, 1.4, lambda q, s: (250, 250, 250) if q < 0 else (190, 190, 190))
-    rect(img, 27, 26, 30, 29, ALU[3])                                    # Stecker
+    thick_line(img, 5, 27, 27, 5, 4.2, lambda q, s: ((255, 255, 255) if q < 0 else (220, 220, 220)) if abs(q) < 0.4 and 0.17 <= s <= 0.83 else None)
+    return img
+
+
+def wrench():
+    """Schraubenschlüssel: Stahlgriff mit Loch, offenes Maul oben rechts."""
+    img = new()
+    thick_line(img, 6, 26, 21, 11, 2.3, lambda q, s: ALU[4] if q < -0.3 else ALU[1] if q > 0.5 else ALU[3])
+    disc(img, 6.5, 25.5, 3.6, lambda d, a: ALU[2])
+    disc(img, 22, 10, 6.4, lambda d, a: ALU[4] if d < 5.4 else ALU[2])
+    for y in range(32):                                                     # Maul und Loch ausschneiden
+        for x in range(32):
+            u, v = (x + 0.5 - 22) - (y + 0.5 - 10), (x + 0.5 - 22) + (y + 0.5 - 10)
+            if abs(v) < 3.6 and u > -1.5 or math.hypot(x + 0.5 - 6.5, y + 0.5 - 25.5) < 1.5:
+                px(img, x, y, (0, 0, 0), 0)
     return outline(img)
 
 
@@ -163,6 +173,7 @@ def save(img, name):
 ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": heatsink(),
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "water_pipe": water_pipe(), "power_cable": power_cable(), "network_cable": network_cable(),
+         "network_stripe": network_stripe(), "wrench": wrench(),
          "silber": silver(), "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
          "coolant": coolant()}
 for t in (1, 2, 3):

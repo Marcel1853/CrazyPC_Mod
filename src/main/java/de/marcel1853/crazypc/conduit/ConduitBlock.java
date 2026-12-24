@@ -4,9 +4,8 @@ import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,9 +26,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Leitungsbündel (wie die Conduits von Ender IO): bis zu 9 Leitungen in einem Block – Netzwerkkabel in 16 Farben
+ * Leitungsbündel (wie die Conduits von Ender IO): bis zu 4 Leitungen in einem Block – Netzwerkkabel in 16 Farben
  * und Wasserleitungen. Rechtsklick mit einer Leitung fügt sie hinzu, Schleichen + Rechtsklick mit einer Leitung
- * nimmt sie wieder heraus, Rechtsklick mit leerer Hand klemmt ein Gerät an dieser Seite ab oder wieder an.
+ * nimmt sie wieder heraus. Rechtsklick auf einen Geräteanschluss (leere Hand oder Schraubenschlüssel) öffnet sein Fenster.
  */
 public class ConduitBlock extends BaseEntityBlock {
     private static final VoxelShape EMPTY_SHAPE = Block.box(6, 6, 6, 10, 10, 10);
@@ -53,7 +52,7 @@ public class ConduitBlock extends BaseEntityBlock {
     /** Arme und Anschlussplatten aus der Welt berechnen. */
     public static ConduitGeometry.@Nullable Arms arms(BlockGetter level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity be) || be.isEmpty()) return null;
-        return ConduitGeometry.arms(be.types(), be.disabled(), be.slots(), new ConduitGeometry.Neighbours() {
+        return ConduitGeometry.arms(be.types(), be.blocked(), be.slots(), new ConduitGeometry.Neighbours() {
             @Override
             public int conduitTypes(Direction d) {
                 return level.getBlockEntity(pos.relative(d)) instanceof ConduitBlockEntity o ? o.types() : 0;
@@ -91,30 +90,38 @@ public class ConduitBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity be)) return InteractionResult.PASS;
+        ItemStack held = player.getMainHandItem();
+        if (!held.isEmpty() && !held.is(ModItems.WRENCH.get())) return InteractionResult.PASS;   // Leitung in der Hand: dazulegen
         Vec3 local = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
         Direction face = ConduitGeometry.faceNear(local.x, local.y, local.z);
         if (face == null) face = hit.getDirection();
-        BlockState other = level.getBlockState(pos.relative(face));
-        if (!(other.getBlock() instanceof ConduitTarget)) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            boolean on = be.toggleFace(face);
-            level.playSound(null, pos, SoundEvents.COPPER_BULB_TURN_ON, SoundSource.BLOCKS, 0.6f, on ? 1.2f : 0.8f);
-            if (player instanceof ServerPlayer sp) {
-                sp.sendOverlayMessage(Component.translatable(on ? "message.crazypc.conduit_connected" : "message.crazypc.conduit_disconnected",
-                        other.getBlock().getName()));
-            }
-        }
+        if (ConduitMenu.lines(be, face).length == 0) return InteractionResult.PASS;   // kein Gerät an dieser Seite
+        if (player instanceof ServerPlayer sp) ConduitMenu.open(sp, be, face, aimed(level, pos, player));
         return InteractionResult.SUCCESS;
     }
 
     /** Mittlere Maustaste: die Leitung, auf die der Spieler zielt (das Bündel selbst hat kein Item). */
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        int type = aimed(level, pos, player);
+        return type < 0 ? ItemStack.EMPTY : new ItemStack(ModItems.CONDUITS.get(type).get());
+    }
+
+    /** Leitung, auf die der Spieler zielt (bei Kasten oder Platte die nächstgelegene), oder −1 bei leerem Bündel. */
+    public static int aimed(BlockGetter level, BlockPos pos, Player player) {
         ConduitGeometry.Arms arms = arms(level, pos);
-        if (arms == null) return ItemStack.EMPTY;
+        if (arms == null) return -1;
         Vec3 eye = player.getEyePosition().subtract(pos.getX(), pos.getY(), pos.getZ());
-        int type = ConduitGeometry.hitType(arms, eye, eye.add(player.getViewVector(1).scale(player.blockInteractionRange() + 2)));
-        return new ItemStack(ModItems.CONDUITS.get(type < 0 ? arms.types()[0] : type).get());
+        return ConduitGeometry.hitType(arms, eye, eye.add(player.getViewVector(1).scale(player.blockInteractionRange() + 2)));
+    }
+
+    /**
+     * Eigener Name statt „block.crazypc.conduit“: Diesen Schlüssel gibt es in den Sprachdateien absichtlich nicht. Anzeigen
+     * wie Jade nehmen dann den Namen der angezielten Leitung aus {@link #getCloneItemStack} statt „Leitungsbündel“.
+     */
+    @Override
+    public MutableComponent getName() {
+        return Component.translatable("block.crazypc.conduit_bundle");
     }
 
     /** Ohne Spieler (z. B. andere Mods): die erste Leitung im Bündel. */

@@ -29,6 +29,7 @@ public final class ClientSetup {
         modBus.addListener(ClientSetup::registerPayloads);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
                 de.marcel1853.crazypc.client.music.RadioPlayer.tick());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -55,6 +56,7 @@ public final class ClientSetup {
         event.register(ModMenus.RADIO.get(), RadioScreen::new);
         event.register(ModMenus.NET_DEVICE.get(), NetDeviceScreen::new);
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
+        event.register(ModMenus.CONDUIT.get(), ConduitScreen::new);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

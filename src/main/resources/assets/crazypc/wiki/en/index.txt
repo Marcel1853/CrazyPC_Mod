@@ -36,7 +36,7 @@ server | Server Rack | crazypc:server_rack
 serverkonsole | Server Console | crazypc:server_console
 wasserkuehlung | Water Cooling | crazypc:pump
 stromnetz | Power Conduit and Power Cell | crazypc:power_cell
-wassertank | Water Tank | crazypc:tank
+wassertank | Tank | crazypc:tank
 funk | Ender Net (Radio) | crazypc:radio_antenna
 chunk_anker | Chunk Anchor and Data Bunker | crazypc:chunk_anchor
 ## Devices for Computers

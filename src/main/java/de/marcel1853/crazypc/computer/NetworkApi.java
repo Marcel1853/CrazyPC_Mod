@@ -101,6 +101,7 @@ public final class NetworkApi {
             t.put("radiators", (double) st.radiators());
             t.put("capacity", Math.round(st.capacity() * 10) / 10.0);
             t.put("waterBlocks", (double) st.waterBlocks());
+            t.put("coolant", st.coolant());
             return ret(t);
         }));
         return api;

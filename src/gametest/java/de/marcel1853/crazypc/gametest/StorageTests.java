@@ -130,6 +130,14 @@ final class StorageTests {
             TankBlockEntity low = h.getBlockEntity(tank, TankBlockEntity.class);
             h.assertTrue((low.look() & 32) != 0, "Tank zeigt keine Kühlflüssigkeit: " + low.look());
             StorageBlockEntity.Snapshot snap = low.snapshot();
+            // Nach außen (Jade, Rohre anderer Mods) ist es eine eigene Flüssigkeit, die sich entnehmen und einfüllen lässt
+            var coolant = net.neoforged.neoforge.transfer.fluid.FluidResource.of(de.marcel1853.crazypc.core.init.ModFluids.COOLANT.get());
+            h.assertTrue(low.fluids.getResource(0).equals(coolant) && low.fluids.getAmountAsLong(0) == 2 * TankBlockEntity.BUCKET, "von außen: " + low.fluids.getResource(0));
+            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+                var water = net.neoforged.neoforge.transfer.fluid.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER);
+                h.assertTrue(low.fluids.extract(0, water, 500, tx) == 0 && low.fluids.insert(0, water, 500, tx) == 0, "Wasser mischt sich mit Kühlflüssigkeit");
+                h.assertTrue(low.fluids.extract(0, coolant, 500, tx) == 500 && low.fluids.insert(0, coolant, 300, tx) == 300 && low.total() == 1800 && low.coolant(), "Entnehmen: " + low.total());
+            }
             h.assertTrue(snap.tank() && snap.coolant() && snap.blocks() == 2 && snap.amount() == 2 * TankBlockEntity.BUCKET, "Fenster: " + snap);
             // große Zahlen und negative Raten kommen über die 16-Bit-Fensterwerte heil an
             StorageBlockEntity.Snapshot big = new StorageBlockEntity.Snapshot(400_000_000L, 500_000_000L, -12_345, 1000, 10, 10, 10, false, false, false, 0, 0, 0);

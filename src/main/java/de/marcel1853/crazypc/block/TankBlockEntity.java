@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Wassertank: verschmilzt mit Nachbartanks zu einem großen Tank. Das Wasser setzt sich unten ab: der erste Block der
+ * Tank: verschmilzt mit Nachbartanks zu einem großen Tank. Das Wasser setzt sich unten ab: der erste Block der
  * Gruppe füllt die Lagen von unten nach oben, so sieht man durch das Glas den Füllstand des ganzen Tanks.
  * Eine Pumpe, die über Wasserleitungen (oder direkt) an einem Tank mit Wasser hängt, braucht keine Quelle daneben.
  * Er hält auch jede andere Flüssigkeit (Lava, …) oder Kühlflüssigkeit, nie gemischt; mit Kühlflüssigkeit kühlt eine Pumpe stärker.
@@ -32,7 +32,7 @@ public class TankBlockEntity extends StorageBlockEntity {
     private boolean coolant;   // Inhalt ist Kühlflüssigkeit statt Wasser
     private Fluid fluid = Fluids.WATER;   // zählt nur, wenn etwas drin ist
 
-    /** Schnittstelle für Rohre und Maschinen anderer Mods; Kühlflüssigkeit gibt der Tank darüber nicht heraus. */
+    /** Schnittstelle für Anzeigen, Rohre und Maschinen anderer Mods; Kühlflüssigkeit heißt dort crazypc:coolant. */
     public final TankFluids fluids = new TankFluids(this);
 
     private record Content(int water, boolean coolant, Fluid fluid) {

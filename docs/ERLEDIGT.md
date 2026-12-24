@@ -14,6 +14,15 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Shell zeigt, welches Autostart-Programm läuft; die Eisenbahn-Leitstelle schreibt mit
 - [x] Ausstellung: Signal steht hinter der Halteschiene; Fässer nutzen Item-Pipe und Mini-PC statt des Netzwerkkabels
 - [x] Items wandern nicht mehr durchs Netzwerkkabel: `pushItems`/`pullItems` nur noch zwischen Blöcken direkt am Computer, sonst Item-Pipe mit Mini-PC (auch der Baustein „Gegenstände bewegen“); ebenso Flüssigkeiten mit `pushFluid`/`pullFluid`
+- [x] Ausstellung: Endersender mit Programm `ender`, Nether- und Endportal und Kiste zum Mitnehmen (zwei fertige Computer); Test schickt einen Gruß in den echten Nether und bekommt Antwort
+- [x] Ausstellung: Rechenzentrum mit 16 Servern (Programme `arbeiter`, `rechenzentrum`), 2 Solarfeldern, Powercells, 3 Pumpen, Kühlflüssigkeit und 9 Radiatoren (`tools/assets/showcase_rechenzentrum.py`); Fläche jetzt 81 × 151
+- [x] Ausstellung: Gegenstationen mit Endersender, Computer und Chunk-Anker im Nether und im End (`showcase/Stations.java`, `tools/assets/showcase_dimensionen.py`)
+- [x] Chunk-Anker: Fenster zeigt nur noch an, eingestellt wird per Lua oder Blueprint; fehlende Funktionen in der Autovervollständigung
+- [x] `monitor` versteht auch „oben“, „up“ usw. und nennt gefundene Monitore; `ender` wechselt auf einen später angebauten Monitor
+- [x] Pumpe: Wasserblöcke werden abgepumpt, nur eine endlose Quelle (Minecraft-Regel) bleibt stehen; Wasser unter den Pumpen im Rechenzentrum
+- [x] Ausstellung: Vergleich Wasser gegen Kühlflüssigkeit (`vergleich`, `tools/assets/showcase_kuehlung.py`); `network.getCooling()` liefert auch `coolant`
+- [x] „Wassertank“ heißt jetzt „Tank“; Kühlflüssigkeit ist eine eigene Flüssigkeit (`crazypc:coolant`), Jade und andere Mods erkennen sie
+- [x] Wiki: `hw.getCpuUsage()` liefert Prozent (0–100)
 
 ## Keycard, Nummernpad und Fassaden (24.12.2026)
 

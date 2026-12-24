@@ -31,7 +31,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
 
 /**
  * Chunk-Anker: hält ausgewählte Chunks im Feld 7 × 7 um sich herum geladen. Braucht einen laufenden Computer (direkt
- * daneben oder am Netzwerkkabel) und je Chunk {@link #PER_CHUNK} FE/t. Einstellbar im Fenster und mit Lua.
+ * daneben oder am Netzwerkkabel) und je Chunk {@link #PER_CHUNK} FE/t. Einstellbar nur per Programm (Lua oder Blueprint), das Fenster zeigt nur an.
  * Nicht herstellbar – nur als seltene Beute im Datenbunker zu finden.
  */
 public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {

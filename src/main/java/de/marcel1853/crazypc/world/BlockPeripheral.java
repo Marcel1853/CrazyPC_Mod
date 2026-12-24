@@ -127,7 +127,7 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
         return need(find(level(), pos, side, Capabilities.Energy.BLOCK), tr("keinen Strom"));
     }
 
-    /** Powercell und Wassertank dieser Mod: Werte des ganzen Multiblocks. */
+    /** Powercell und Tank dieser Mod: Werte des ganzen Multiblocks. */
     StorageBlockEntity.@Nullable Snapshot storage() {
         return level().getBlockEntity(pos) instanceof StorageBlockEntity s ? s.snapshot() : null;
     }

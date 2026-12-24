@@ -7,39 +7,17 @@ import de.marcel1853.crazypc.block.ChunkAnchorBlockEntity.Status;
 import de.marcel1853.crazypc.menu.ChunkAnchorMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
-/** Fenster des Chunk-Ankers im CrazyOS-Stil: Karte 7 × 7 zum Anklicken (oben = Norden), Größen, an/aus, Strom. */
+/** Fenster des Chunk-Ankers im CrazyOS-Stil: Karte 7 × 7 (oben = Norden), Zustand, Strom. Zeigt nur an, eingestellt wird per Programm. */
 public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> {
     private static final int SIZE = ChunkAnchorBlockEntity.SIZE, CELL = 14, MAP_X = 8, MAP_Y = 32, SIDE_X = 114, SIDE_W = 74;
 
-    private final List<FlatButton> buttons = new ArrayList<>();
-    private final FlatButton toggle = new FlatButton("", Theme.ACCENT, false, () -> press(ChunkAnchorMenu.TOGGLE));
-
     public ChunkAnchorScreen(ChunkAnchorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 196, 176);
-        for (int r = 0; r <= ChunkAnchorBlockEntity.RADIUS; r++) {
-            int id = ChunkAnchorMenu.SQUARE + r, n = 2 * r + 1;
-            buttons.add(new FlatButton(n + " × " + n, Theme.ACCENT, false, () -> press(id)));
-        }
-        buttons.add(toggle);
-    }
-
-    @Override
-    protected void init() {
-        super.init();
-        for (int r = 0; r < 4; r++) buttons.get(r).at(leftPos + SIDE_X + r % 2 * 38, topPos + MAP_Y + r / 2 * 18, 36, 15);
-        toggle.at(leftPos + SIDE_X, topPos + MAP_Y + 40, SIDE_W, 16);
-    }
-
-    private void press(int id) {
-        if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
     }
 
     /** Chunk unter der Maus oder −1. */
@@ -64,20 +42,17 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractBackground(g, mouseX, mouseY, a);
-        int x = leftPos, y = topPos, hover = menu.hasComputer() ? cellAt(mouseX, mouseY) : -1;
+        int x = leftPos, y = topPos;
         Theme.window(g, x, y, imageWidth, imageHeight);
         long mask = menu.selected();
         int center = ChunkAnchorBlockEntity.index(0, 0), lit = running() ? Theme.OK : menu.hasComputer() ? Theme.ACCENT : Theme.MUTED;
         for (int i = 0; i < SIZE * SIZE; i++) {
             int cx = x + MAP_X + i % SIZE * CELL, cy = y + MAP_Y + i / SIZE * CELL;
             boolean on = (mask & 1L << i) != 0;
-            int fill = on ? Theme.mix(Theme.SLOT, lit, i == hover ? 0.6 : 0.4) : i == hover ? Theme.PANEL_LIGHT : Theme.SLOT;
+            int fill = on ? Theme.mix(Theme.SLOT, lit, 0.4) : Theme.SLOT;
             Theme.card(g, cx, cy, CELL - 1, CELL - 1, 2, fill, on ? lit : Theme.BORDER);
             if (i == center) g.fill(cx + 4, cy + 4, cx + 9, cy + 9, Theme.TEXT);   // hier steht der Anker
         }
-        toggle.label = menu.enabled() ? tr("Ausschalten") : tr("Einschalten");
-        toggle.primary = !menu.enabled();
-        if (menu.hasComputer()) for (FlatButton b : buttons) b.draw(g, font, mouseX, mouseY);
     }
 
     @Override
@@ -94,16 +69,13 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
         Theme.dot(g, imageWidth - 14 - sw, 10, color);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
         g.text(font, tr("Chunks (oben: Norden)"), MAP_X, 21, Theme.MUTED, false);
-        if (menu.hasComputer()) {
-            int n = Long.bitCount(menu.selected());
-            g.text(font, n == 1 ? "1 Chunk" : n + " Chunks", SIDE_X, MAP_Y + 64, Theme.TEXT, false);
-            g.text(font, number(drain()) + " FE/t", SIDE_X, MAP_Y + 76, running() ? Theme.WARN : Theme.MUTED, false);
-        } else {
-            int row = 0;
-            for (var line : font.split(Component.literal(tr("Zum Einstellen einen laufenden Computer daneben oder ans selbe Netz stellen.")), SIDE_W)) {
-                g.text(font, line, SIDE_X, MAP_Y + 10 * row++, Theme.MUTED, false);
-            }
-        }
+        int n = Long.bitCount(menu.selected()), row = 0;
+        g.text(font, n == 1 ? "1 Chunk" : n + " Chunks", SIDE_X, MAP_Y, Theme.TEXT, false);
+        g.text(font, number(drain()) + " FE/t", SIDE_X, MAP_Y + 11, running() ? Theme.WARN : Theme.MUTED, false);
+        for (var line : font.split(Component.literal(tr(menu.hasComputer() ? "Einstellen per Programm:" : "Braucht einen laufenden Computer daneben oder im selben Netz.")), SIDE_W))
+            g.text(font, line, SIDE_X, MAP_Y + 28 + 10 * row++, Theme.MUTED, false);
+        if (menu.hasComputer()) for (String f : new String[]{"setRadius(1)", "setEnabled(true)"})
+            g.text(font, f, SIDE_X, MAP_Y + 32 + 10 * row++, Theme.ACCENT, false);
         double fill = menu.energy() / (double) ChunkAnchorBlockEntity.CAPACITY;
         Theme.gauge(g, font, 8, 136, imageWidth - 16, tr("Strom"), number(menu.energy()) + " FE", fill, fill < 0.1 ? Theme.BAD : Theme.ACCENT);
         String hint = switch (s) {
@@ -126,18 +98,5 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
             tip = tr("Ist kein Spieler in der Nähe, wird der Computer nicht mehr geladen und der Anker geht aus. Wähle den Chunk des Computers mit aus.");
         }
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
-        if (menu.hasComputer()) {
-            int i = cellAt(e.x(), e.y());
-            if (i >= 0) {
-                if (i != ChunkAnchorBlockEntity.index(0, 0)) press(i);
-                return true;
-            }
-            for (FlatButton b : buttons) if (b.click(e.x(), e.y())) return true;
-        }
-        return super.mouseClicked(e, doubleClick);
     }
 }

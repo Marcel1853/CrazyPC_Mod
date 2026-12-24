@@ -8,8 +8,16 @@ The **chunk anchor** keeps **1 to 49 chunks** around it loaded – even when no 
 - Needs a lot of [power](strom): **60 FE/t per chunk** (9 chunks = 540 FE/t, 49 chunks = 2940 FE/t). Without power it switches off.
 - The computer itself has to stand in a selected chunk, otherwise everything stops once no player is nearby.
 - While running, the core and lamps glow and a grid of 3 × 3 fields floats above it.
-- Right-click opens the window: click chunks on the map, pick a size, switch it on and off.
-- With Lua: `peripheral.find("chunk_anchor")`, then for example `setRadius(2)`, `setChunk(1, 0, true)`, `setEnabled(false)` or `getStatus()`.
+- Right-click shows map, state and power. The anchor is set up **by program** only, with Lua or blueprint.
+- Without any setup it keeps 3 × 3 chunks loaded.
+
+```lua
+local anchor = peripheral.find("chunk_anchor")
+anchor.setRadius(2)            -- 5 × 5 chunks, 0 to 3 is possible
+anchor.setChunk(3, 0, true)    -- plus a single chunk: 3 to the east
+anchor.setEnabled(true)        -- false switches it off
+print(anchor.getStatus())
+```
 
 > Note: The chunk anchor **cannot be crafted**. It only exists in the data bunker.
 

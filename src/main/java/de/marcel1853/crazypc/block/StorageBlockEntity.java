@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Gemeinsame Grundlage für Wassertank, Powercell und Solarpanel: Gleiche Blöcke, die sich berühren, bilden einen großen Speicher.
+ * Gemeinsame Grundlage für Tank, Powercell und Solarpanel: Gleiche Blöcke, die sich berühren, bilden einen großen Speicher.
  * Die Gruppe wird einmal gesucht und zwischengespeichert, bis irgendwo ein Speicherblock dazukommt oder wegfällt.
  * Nur der erste Block der Gruppe rechnet (alle 10 Ticks): er verteilt den Inhalt und setzt das Aussehen jedes Blocks.
  */

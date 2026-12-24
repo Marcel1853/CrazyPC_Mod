@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Fenster für Powercell, Wassertank und Solarpanel: zeigt den ganzen Multiblock. Ohne Plätze, nur Werte. Große Zahlen gehen als
+ * Fenster für Powercell, Tank und Solarpanel: zeigt den ganzen Multiblock. Ohne Plätze, nur Werte. Große Zahlen gehen als
  * zwei 16-Bit-Hälften, weil Fensterwerte nur als short übertragen werden.
  */
 public class StorageMenu extends AbstractContainerMenu {

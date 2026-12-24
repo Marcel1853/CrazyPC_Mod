@@ -2,23 +2,26 @@ package de.marcel1853.crazypc.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Ansaugseite der Pumpe: holt Eimer für Eimer aus der Welt. Wasser geht nie aus und bleibt stehen; Lava und alles andere
- * wird wirklich abgepumpt – die entferntesten Quellen zuerst, damit der See bis zuletzt an der Pumpe hängt.
+ * Ansaugseite der Pumpe: holt Eimer für Eimer aus der Welt. Die Quellen verschwinden dabei wirklich, die entferntesten
+ * zuerst, damit der See bis zuletzt an der Pumpe hängt. Nur eine endlose Wasserquelle (Regel wie in Minecraft) bleibt stehen.
  */
 final class PumpIntake {
     /** So weit (Blöcke je Richtung) und so viele Blöcke sucht die Pumpe einen See ab. */
@@ -26,6 +29,7 @@ final class PumpIntake {
 
     private final ArrayDeque<BlockPos> sources = new ArrayDeque<>();
     private Fluid searched = Fluids.EMPTY;
+    private @Nullable BlockPos endless;   // zuletzt gefundene endlose Quelle
 
     private static Fluid at(Level level, BlockPos pos) {
         if (!level.isLoaded(pos)) return Fluids.EMPTY;
@@ -43,8 +47,8 @@ final class PumpIntake {
     }
 
     /** Nimmt einen Eimer aus der Welt; false, wenn keine Quelle mehr erreichbar ist. */
-    boolean take(Level level, BlockPos pump, Fluid fluid) {
-        if (fluid == Fluids.WATER) return true;
+    boolean take(ServerLevel level, BlockPos pump, Fluid fluid) {
+        if (endless(level, pump, fluid)) return true;
         if (searched != fluid || sources.isEmpty()) search(level, pump, fluid);
         while (!sources.isEmpty()) {
             BlockPos p = sources.removeLast();
@@ -56,12 +60,30 @@ final class PumpIntake {
         return false;
     }
 
+    /** Hängt an der Pumpe eine endlose Quelle? Die bleibt beim Pumpen einfach stehen. */
+    boolean endless(ServerLevel level, BlockPos pump, Fluid fluid) {
+        if (fluid != Fluids.WATER) return false;
+        if (endless != null && refills(level, endless)) return true;
+        endless = null;
+        if (searched != fluid || sources.isEmpty()) search(level, pump, fluid);
+        return endless != null;
+    }
+
+    /** Würde Minecraft diese Wasserquelle von selbst nachfüllen? Dafür braucht sie zwei Quellen daneben und festen Boden oder Wasser darunter. */
+    private static boolean refills(ServerLevel level, BlockPos p) {
+        if (!level.getGameRules().get(GameRules.WATER_SOURCE_CONVERSION) || at(level, p) != Fluids.WATER || !level.getFluidState(p).isSource()) return false;
+        int near = 0;
+        for (Direction d : Direction.Plane.HORIZONTAL) if (at(level, p.relative(d)) == Fluids.WATER && level.getFluidState(p.relative(d)).isSource()) near++;
+        BlockPos below = p.below();
+        return near >= 2 && (level.getBlockState(below).isSolid() || at(level, below) == Fluids.WATER && level.getFluidState(below).isSource());
+    }
+
     private static boolean source(Level level, BlockPos p) {
         FluidState f = level.getFluidState(p);
         return f.isSource() && level.getBlockState(p).getBlock() instanceof LiquidBlock;
     }
 
-    private void search(Level level, BlockPos pump, Fluid fluid) {
+    private void search(ServerLevel level, BlockPos pump, Fluid fluid) {
         sources.clear();
         searched = fluid;
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
@@ -75,6 +97,10 @@ final class PumpIntake {
                 if (Math.abs(n.getX() - pump.getX()) > RANGE || Math.abs(n.getY() - pump.getY()) > RANGE || Math.abs(n.getZ() - pump.getZ()) > RANGE) continue;
                 if (at(level, n) != fluid || !seen.add(n)) continue;
                 todo.add(n);
+                if (fluid == Fluids.WATER && refills(level, n)) {
+                    endless = n;
+                    return;
+                }
                 if (source(level, n)) sources.add(n);
             }
         }

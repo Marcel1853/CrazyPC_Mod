@@ -37,6 +37,7 @@ public final class ClientSetup {
                 (mod, parent) -> new net.neoforged.neoforge.client.gui.ConfigurationScreen(mod, parent));
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
+        modBus.addListener(TankLiquid::registerFluids);
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);
         modBus.addListener(MachineRenderer::registerModels);

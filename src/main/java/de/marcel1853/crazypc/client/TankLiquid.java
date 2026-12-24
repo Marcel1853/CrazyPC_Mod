@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import net.minecraft.resources.Identifier;
+import de.marcel1853.crazypc.core.init.ModFluids;
 import com.mojang.blaze3d.platform.Transparency;
 import com.mojang.math.Quadrant;
 import de.marcel1853.crazypc.block.StorageBlockEntity;
@@ -38,6 +40,12 @@ final class TankLiquid {
 
     private final ModelState still = new Variant.SimpleModelState(Quadrant.R0, Quadrant.R0, Quadrant.R0, false).asModelState();
     private final Map<Integer, BlockStateModelPart> cache = new ConcurrentHashMap<>();
+
+    /** Kühlflüssigkeit in Anzeigen und Tanks anderer Mods: Wasser in Türkis. */
+    static void registerFluids(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent e) {
+        Material still = new Material(Identifier.withDefaultNamespace("block/water_still")), flow = new Material(Identifier.withDefaultNamespace("block/water_flow"));
+        e.register(new FluidModel.Unbaked(still, flow, null, net.neoforged.neoforge.client.fluid.FluidTintSources.constant(COOLANT)), ModFluids.COOLANT, ModFluids.FLOWING_COOLANT);
+    }
 
     private static Fluid fluid(int look) {
         return look >> 8 == 0 ? Fluids.WATER : BuiltInRegistries.FLUID.byId(look >> 8);

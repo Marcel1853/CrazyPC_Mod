@@ -81,17 +81,19 @@ public final class Transport {
     }
 
     private static int moveFluid(End<ResourceHandler<FluidResource>> from, End<ResourceHandler<FluidResource>> to, int max) {
-        // Kühlflüssigkeit kennen nur unsere eigenen Tanks
         TankBlockEntity a = tank(from.target), b = tank(to.target);
-        if (a != null && a.coolant() && a.total() > 0) {
-            if (b == null || !from.set.allows(net.minecraft.world.level.material.Fluids.EMPTY, true)
+        if (a != null && b != null && a.coolant() && a.total() > 0) {
+            if (!from.set.allows(net.minecraft.world.level.material.Fluids.EMPTY, true)
                     || !to.set.allows(net.minecraft.world.level.material.Fluids.EMPTY, true) || a.group() == b.group()) return 0;
             int moved = b.fill((int) Math.min(max, a.total()), true);
             if (moved > 0) a.drain(moved);
             return moved;
         }
         if (a != null && b != null && a.group() == b.group()) return 0;   // zwei Anschlüsse am selben großen Tank
-        return ResourceHandlerUtil.move(from.target, to.target, r -> from.set.allows(r.getFluid(), false) && to.set.allows(r.getFluid(), false), max, null);
+        return ResourceHandlerUtil.move(from.target, to.target, r -> {
+            boolean coolant = r.is(de.marcel1853.crazypc.core.init.ModFluids.COOLANT.get());
+            return from.set.allows(r.getFluid(), coolant) && to.set.allows(r.getFluid(), coolant);
+        }, max, null);
     }
 
     private static @Nullable TankBlockEntity tank(ResourceHandler<FluidResource> h) {

@@ -35,7 +35,7 @@ public final class ModItems {
         }
     }
 
-    /** Kühlflüssigkeit: in den Wassertank füllen; eine Pumpe daran kühlt stärker. */
+    /** Kühlflüssigkeit: in den Tank füllen; eine Pumpe daran kühlt stärker. */
     public static final DeferredItem<Item> COOLANT = ITEMS.registerItem("coolant", Item::new, p -> p.stacksTo(16));
     public static final DeferredItem<ManualItem> MANUAL = ITEMS.registerItem("manual", ManualItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<MediaItem> FLOPPY_DISK = ITEMS.registerItem("floppy_disk", p -> new MediaItem(p, Media.FLOPPY), p -> p.stacksTo(1));

@@ -2,14 +2,14 @@
 With `hw` a program asks how the computer is doing right now – perfect for your own status displays.
 
 ```lua
-print(("CPU %d %%, %.1f °C"):format(hw.getCpuUsage() * 100, hw.getTemperature()))
+print(("CPU %.0f %%, %.1f °C"):format(hw.getCpuUsage(), hw.getTemperature()))
 print(("Power: %d / %d FE"):format(hw.getEnergy(), hw.getEnergyCapacity()))
 ```
 
 ## All functions
 | Function | Returns |
 |---|---|
-| `getCpuUsage()`, `getCpuSpeed()` | load (0–1) and speed |
+| `getCpuUsage()`, `getCpuSpeed()` | load in percent (0–100) and speed |
 | `getRamUsed()`, `getRamTotal()`, `getRamUsage()` | memory |
 | `getStorageType()` | `"hdd"`, `"ssd"` or `"nvme"` |
 | `getTemperature()`, `getMaxTemperature()` | temperature in °C |

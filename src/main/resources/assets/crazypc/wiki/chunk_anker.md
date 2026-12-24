@@ -8,8 +8,16 @@ Der **Chunk-Anker** hält **1 bis 49 Chunks** um sich herum geladen – auch wen
 - Braucht viel [Strom](strom): **60 FE/t je Chunk** (9 Chunks = 540 FE/t, 49 Chunks = 2940 FE/t). Ohne Strom schaltet er ab.
 - Der Computer muss selbst in einem gewählten Chunk stehen, sonst geht alles aus, sobald kein Spieler mehr in der Nähe ist.
 - Im Betrieb leuchten Kern und Lämpchen, darüber schwebt ein Raster aus 3 × 3 Feldern.
-- Rechtsklick öffnet das Fenster: Chunks auf der Karte anklicken, Größe wählen, an- und ausschalten.
-- Mit Lua: `peripheral.find("chunk_anchor")`, dann zum Beispiel `setRadius(2)`, `setChunk(1, 0, true)`, `setEnabled(false)` oder `getStatus()`.
+- Rechtsklick zeigt Karte, Zustand und Strom. Eingestellt wird der Anker nur **per Programm**, mit Lua oder Blueprint.
+- Ohne Einstellung hält er 3 × 3 Chunks geladen.
+
+```lua
+local anker = peripheral.find("chunk_anchor")
+anker.setRadius(2)            -- 5 × 5 Chunks, möglich ist 0 bis 3
+anker.setChunk(3, 0, true)    -- dazu ein einzelner Chunk: 3 nach Osten
+anker.setEnabled(true)        -- false schaltet ihn aus
+print(anker.getStatus())
+```
 
 > Hinweis: Der Chunk-Anker lässt sich **nicht herstellen**. Es gibt ihn nur im Datenbunker.
 

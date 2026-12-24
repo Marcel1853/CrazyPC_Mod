@@ -103,7 +103,12 @@ public class PumpBlockEntity extends BlockEntity implements PowerUser {
         int amount = content.getAmountAsInt(0);
         Fluid wanted = amount > 0 ? content.getResource(0).getFluid() : Fluids.EMPTY;
         source = PumpIntake.beside(level, worldPosition, wanted);
-        if (source != Fluids.EMPTY && amount < BUCKET && intake.take(level, worldPosition, source)) {
+        if (source == Fluids.WATER && hasConsumers && amount == 0 && !intake.endless(level, worldPosition, source)) {
+            // Der Kühlkreislauf braucht das Wasser nur neben sich: Ein einzelner Block verschwindet erst, wenn ein Tank es wirklich aufnimmt
+            content.set(0, FluidResource.of(source), BUCKET);
+            if (Transport.push(level, worldPosition, content, BUCKET) > 0 && intake.take(level, worldPosition, source)) moved = true;
+            else if (content.getAmountAsInt(0) == BUCKET) content.set(0, FluidResource.EMPTY, 0);
+        } else if (source != Fluids.EMPTY && amount < BUCKET && intake.take(level, worldPosition, source)) {
             content.set(0, FluidResource.of(source), amount + BUCKET);
             moved = true;
         }

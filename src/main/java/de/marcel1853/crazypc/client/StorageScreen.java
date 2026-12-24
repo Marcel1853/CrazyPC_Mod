@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.Fluids;
 
 import java.util.Locale;
 
-/** Fenster für Powercell, Wassertank und Solarpanel im CrazyOS-Stil: großer Füllbalken, Inhalt, Fluss und Größe des Multiblocks. */
+/** Fenster für Powercell, Tank und Solarpanel im CrazyOS-Stil: großer Füllbalken, Inhalt, Fluss und Größe des Multiblocks. */
 public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
     private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, LAVA = 0xFFFF7A1A, OTHER = 0xFFA78BFA, POWER = 0xFF3DDC97, SUN = 0xFFFFC53D;
     private static final int BAR_X = 8, BAR_Y = 22, BAR_W = 160, BAR_H = 20;

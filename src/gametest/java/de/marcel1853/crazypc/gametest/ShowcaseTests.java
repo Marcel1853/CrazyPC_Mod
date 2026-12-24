@@ -1,21 +1,34 @@
 package de.marcel1853.crazypc.gametest;
 
+import de.marcel1853.crazypc.block.ChunkAnchorBlockEntity;
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.block.MonitorTouch;
-import de.marcel1853.crazypc.rail.RailSwitch;
+import de.marcel1853.crazypc.block.ServerRackBlockEntity;
+import de.marcel1853.crazypc.conduit.CoolingLoops;
+import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.enet.RadioBlockEntity;
 import de.marcel1853.crazypc.rail.RailStopBlock;
+import de.marcel1853.crazypc.rail.RailSwitch;
 import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.showcase.Showcase;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -37,6 +50,8 @@ final class ShowcaseTests {
         BlockPos sensor = at.offset(33, 0, -41);
         Player player = h.makeMockPlayer(GameType.CREATIVE);
         boolean[] branch = new boolean[1];
+        Showcase[] again = new Showcase[1];
+        BlockEntity[] remote = new BlockEntity[1];
         h.startSequence().thenWaitUntil(() -> check(h, s.done, "noch nicht fertig"))
                 .thenExecute(() -> {
                     check(h, said.equals(List.of("done")) && s.failed.isEmpty(), said + " " + s.failed.size() + ": " + (s.failed.isEmpty() ? "" : s.failed.getFirst()));
@@ -44,14 +59,14 @@ final class ShowcaseTests {
                 // Nach dem Bauen entlädt das Gebiet, wenn niemand da ist. Danach müssen die Computer von selbst weiterlaufen.
                 .thenWaitUntil(() -> check(h, !l.isLoaded(sensor), "noch geladen"))
                 .thenExecute(() -> {
-                    ChunkPos.rangeClosed(ChunkPos.containing(at.offset(-40, 0, -116)), ChunkPos.containing(at.offset(40, 0, 7))).forEach(c -> {
+                    ChunkPos.rangeClosed(ChunkPos.containing(at.offset(-40, 0, -143)), ChunkPos.containing(at.offset(40, 0, 7))).forEach(c -> {
                         if (l.setChunkForced(c.x(), c.z(), true)) held.add(c);
                     });
                 })
                 .thenExecuteAfter(500, () -> {
                     int on = 0;
                     StringBuilder bad = new StringBuilder();
-                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-40, 0, -116), at.offset(40, 2, 7)))
+                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-40, 0, -143), at.offset(40, 2, 7)))
                         if (l.getBlockEntity(p) instanceof ComputerBlockEntity be && be.getComputer().isOn()) {
                             on++;
                             String text = TestRig.screen(be.getComputer().terminal);
@@ -59,26 +74,121 @@ final class ShowcaseTests {
                         }
                     var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getIntOr("Count", 0);
                     check(h, bad.isEmpty(), bad.toString());
-                    check(h, on == 18, "Computer an: " + on);
+                    check(h, on == 22, "Computer an: " + on);
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
+                    portals(h, l, at);
+                    dataCenter(h, l, at);
+                    comparison(h, l, at);
+                    stations(h, l, true);
+                    remote[0] = remote(h, l, at);
                     // Der Bildschirm der Bahn hängt doppelt am Computer (oben drauf und über die Leitung): Antippen muss trotzdem gehen
                     tap(l, player, at.offset(25, 1, -42), 1, 4, 7);        // Automatik aus
                     MonitorTouch.input(l, player, at, Vec3.ZERO, MonitorTouch.UP, 0);
                     tap(l, player, at.offset(-18, 1, -42), 1.5, 24, 6);    // Fässer: 8 nach rechts
                     MonitorTouch.input(l, player, at, Vec3.ZERO, MonitorTouch.UP, 0);
                 })
-                .thenExecuteAfter(30, () -> {
+                .thenExecuteAfter(100, () -> {      // so lange fährt der Computer im Nether hoch
                     branch[0] = branch(l, at);
+                    tap(l, player, at.offset(-16, 1, -70), 1, 20, 8);       // Endersender: Gruß
+                    MonitorTouch.input(l, player, at, Vec3.ZERO, MonitorTouch.UP, 0);
                     tap(l, player, at.offset(25, 1, -42), 1, 6, 10);       // Weiche
                     MonitorTouch.input(l, player, at, Vec3.ZERO, MonitorTouch.UP, 0);
                 })
-                .thenExecuteAfter(30, () -> {
+                .thenExecuteAfter(40, () -> {
+                    String here = fuel(l, at.offset(-15, 0, -70)), there = fuel(remote[0].getLevel(), remote[0].getBlockPos());
+                    ServerLevel other = (ServerLevel) remote[0].getLevel();
+                    for (Direction d : new Direction[]{Direction.WEST, Direction.DOWN}) other.removeBlock(remote[0].getBlockPos().relative(d), false);
+                    other.removeBlock(remote[0].getBlockPos(), false);
+                    other.setChunkForced(remote[0].getBlockPos().getX() >> 4, remote[0].getBlockPos().getZ() >> 4, false);
                     boolean now = branch(l, at);
                     int right = l.getBlockEntity(at.offset(-12, 0, -41)) instanceof BarrelBlockEntity b ? b.countItem(Items.DIAMOND) : -1;
                     held.forEach(c -> l.setChunkForced(c.x(), c.z(), false));
                     check(h, now != branch[0], "Antippen der Leitstelle stellt die Weiche nicht");
+                    check(h, here.contains("minecraft:blaze_rod=15=15"), "Gruß in den Nether nicht gesendet: " + here);
+                    check(h, there.contains("minecraft:ender_pearl=15="), "keine Antwort aus dem Nether: " + there);
                     check(h, right == 8, "Diamanten im rechten Fass: " + right);
-                }).thenSucceed();
+                })
+                // Abräumen nimmt auch die Gegenstationen wieder mit
+                .thenExecute(() -> Showcase.start(again[0] = new Showcase(l, at, PlayerRef.NONE, true, (k, a) -> said.add(k))))
+                .thenWaitUntil(() -> check(h, again[0].done, "noch nicht abgeräumt"))
+                .thenExecute(() -> stations(h, l, false)).thenSucceed();
+    }
+
+    /** Rechenzentrum: alle 16 Server laufen und bleiben kühl (die Testwelt ist eine Wüste mit 38 °C), Pumpen mit Kühlflüssigkeit, Strom kommt an. */
+    private static void dataCenter(GameTestHelper h, ServerLevel l, BlockPos at) {
+        int on = 0;
+        double hot = 0;
+        BlockPos rack = at.offset(-31, 0, -126);
+        for (BlockPos p : BlockPos.betweenClosed(rack, rack.offset(3, 1, 0)))
+            for (int bay = 0; bay < ServerRackBlockEntity.BAYS; bay++) {
+                var u = ((ServerRackBlockEntity) l.getBlockEntity(p)).unit(bay);
+                if (u == null) continue;
+                if (u.getComputer().isOn()) on++;
+                hot = Math.max(hot, u.getTemperature());
+            }
+        check(h, on == 16 && hot < 80, "Server an: " + on + ", wärmster " + hot);
+        var s = CoolingLoops.status(l, rack, 0);
+        check(h, s.runningPumps() == 3 && s.radiators() == 9 && s.coolant(), "Kühlung: " + s);
+    }
+
+    /** Zwei gleiche Kreisläufe: Der mit Kühlflüssigkeit kühlt genau 1,5-mal so stark, und die Bildschirme zeigen es an. */
+    private static void comparison(GameTestHelper h, ServerLevel l, BlockPos at) {
+        BlockPos water = at.offset(-37, 0, -140), cool = water.east(13);
+        var a = CoolingLoops.status(l, water, 1);
+        var b = CoolingLoops.status(l, cool, 1);
+        check(h, a.runningPumps() == 1 && !a.coolant() && b.runningPumps() == 1 && b.coolant() && Math.abs(b.capacity() - 1.5 * a.capacity()) < 0.01, "Vergleich: " + a + " / " + b);
+        String left = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(water.above())).getOrigin().terminal);
+        String right = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(cool.above())).getOrigin().terminal);
+        check(h, left.contains("Mit Wasser") && right.contains("Mit Kühlflüssigkeit"), "Bildschirme: " + left + " || " + right);
+    }
+
+    /** Gegenstationen in Nether (am Zielportal) und End: Sender, Computer und Chunk-Anker laufen, ohne dass jemand dort ist. */
+    private static void stations(GameTestHelper h, ServerLevel l, boolean there) {
+        ServerLevel nether = l.getServer().getLevel(Level.NETHER), end = l.getServer().getLevel(Level.END);
+        BlockPos low = new BlockPos(Math.floorDiv(6000 - 11, 8), 0, Math.floorDiv(6000 - 70, 8)), found = null;
+        for (int y : new int[]{64, 80, 48, 96}) if (nether.getBlockState(low.atY(y)).is(Blocks.NETHER_PORTAL)) found = low.atY(y);
+        if (!there) {
+            check(h, found == null && end.getBlockEntity(new BlockPos(107, 49, 0)) == null, "Gegenstation nicht abgeräumt");
+            return;
+        }
+        check(h, found != null, "keine Station im Nether");
+        check(h, nether.getBlockEntity(found.offset(1, 0, 7)) instanceof ComputerBlockEntity c && c.getComputer().isOn(), "Computer im Nether ist aus");
+        check(h, nether.getBlockEntity(found.offset(2, 0, 7)) instanceof ChunkAnchorBlockEntity a && a.isActive(), "Anker im Nether hält nichts");
+        for (BlockEntity m : new BlockEntity[]{nether.getBlockEntity(found.offset(1, 1, 7)), end.getBlockEntity(new BlockPos(107, 50, 0))}) {
+            String text = TestRig.screen(((MonitorBlockEntity) m).getOrigin().terminal);
+            check(h, text.contains("Endersender: ") && text.contains("Sender läuft"), "Bildschirm der Gegenstation: " + text);
+        }
+        check(h, end.getBlockEntity(new BlockPos(107, 49, 0)) instanceof ComputerBlockEntity c && c.getComputer().isOn(), "Computer im End ist aus");
+        check(h, end.getBlockEntity(new BlockPos(107, 49, -1)) instanceof ChunkAnchorBlockEntity a && a.isActive(), "Anker im End hält nichts");
+    }
+
+    /** Beide Portale stehen noch, und der Rückweg aus dem Nether findet das Portal. */
+    private static void portals(GameTestHelper h, ServerLevel l, BlockPos at) {
+        BlockPos nether = at.offset(-11, 0, -70);
+        check(h, l.getBlockState(nether).is(Blocks.NETHER_PORTAL) && l.getBlockState(nether.offset(1, 2, 0)).is(Blocks.NETHER_PORTAL), "Netherportal fehlt");
+        check(h, l.getPoiManager().existsAtPosition(PoiTypes.NETHER_PORTAL, nether), "Netherportal ist nicht angemeldet");
+        check(h, l.getBlockState(at.offset(-7, 0, -68)).is(Blocks.END_PORTAL), "Endportal fehlt");
+    }
+
+    /** Stellt den Computer aus der Kiste mit Endersender in den Nether; liefert den Sender. */
+    private static BlockEntity remote(GameTestHelper h, ServerLevel l, BlockPos at) {
+        ServerLevel nether = l.getServer().getLevel(Level.NETHER);
+        check(h, nether != null, "kein Nether");
+        BlockPos p = new BlockPos(2005, 125, 2005);
+        nether.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);      // im Spiel lädt der Spieler das Gebiet
+        nether.getChunk(p);
+        nether.setBlockAndUpdate(p.below(), ModBlocks.CREATIVE_ENERGY.get().defaultBlockState());
+        nether.setBlockAndUpdate(p, ModBlocks.ENDER_TRANSMITTER.get().defaultBlockState());
+        ((RadioBlockEntity) nether.getBlockEntity(p)).addFuel(new ItemStack(Items.ENDER_PEARL, 16));
+        ItemStack pc = ((BarrelBlockEntity) l.getBlockEntity(at.offset(-13, 0, -70))).getItem(0).copy();
+        nether.setBlockAndUpdate(p.west(), Blocks.AIR.defaultBlockState());
+        ((BlockItem) pc.getItem()).place(new DirectionalPlaceContext(nether, p.west(), Direction.DOWN, pc, Direction.UP));
+        check(h, nether.getBlockEntity(p.west()) instanceof ComputerBlockEntity be && be.getParts().getItem(0).getCount() == 1, "Computer aus der Kiste ist leer");
+        return nether.getBlockEntity(p);
+    }
+
+    private static String fuel(Level l, BlockPos p) {
+        return l.getBlockEntity(p).saveWithoutMetadata(l.registryAccess()).getStringOr("Fuel", "");
     }
 
     private static boolean branch(ServerLevel l, BlockPos at) {

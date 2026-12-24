@@ -3,6 +3,9 @@ Aufruf im Projektordner: python3 tools/assets/gen_showcase.py
 Gebaut wird relativ zum Eingang (0, 0, 0) nach Norden. Platzhalter füllt Showcase.java beim Bauen aus:
 %P x y z% Blockposition, %D x y z% Mitte davon, %DRIVE:programm argument% / %DISK:programm% neue Datenträger, %OWNER%, %CARD%."""
 import json, os, re
+import showcase_dimensionen
+import showcase_kuehlung
+import showcase_rechenzentrum
 
 RES = "src/main/resources/"
 A = RES + "assets/crazypc/"
@@ -10,8 +13,10 @@ LANG = json.load(open(A + "lang/de_de.json", encoding="utf-8"))
 nm = lambda b: next((k for k in ("block.crazypc." + b, "item.crazypc." + b) if k in LANG), None)
 OW = "%OWNER%"
 EN = {
-    "CrazyPC Ausstellung": "CrazyPC Showcase", "Links: Spiele   ·   Rechts: Programme\nGeradeaus: Technik, Eisenbahn, alle Blöcke und Teile": "Left: games   ·   Right: programs\nStraight ahead: machines, railroad, all blocks and parts",
-    "Spiele": "Games", "Flattervogel": "Flutter Bird", "Antippen = flattern": "Tap = flap", "Vier gewinnt": "Four in a Row", "Spalte antippen, du hast Gelb": "Tap a column, you are yellow",
+    "Wasser oder Kühlflüssigkeit?": "Water or coolant?", "Kreislauf mit Wasser": "Loop with water", "Kreislauf mit Kühlflüssigkeit": "Loop with coolant", "Kühlflüssigkeit und Zutaten": "Coolant and ingredients", "Kühlvergleich": "Cooling comparison", "Gleicher Computer, gleiche Last, je ein Radiator": "Same computer, same load, one radiator each", "Leerer Tank: Kühlflüssigkeit in die Hand und anklicken": "Empty tank: hold coolant and click it",
+    "Gegenstation im Nether": "Remote station in the Nether", "Gegenstation im End": "Remote station in the End", "Zurück zum Spawnpunkt": "Back to the spawn point", "Rechenzentrum": "Data center", "Leitstand": "Operations desk", "Pause, Normal oder Volllast antippen": "Tap pause, normal or full load", "Serverwand mit 16 Servern": "Server wall with 16 servers", "3 Pumpen": "3 pumps", "Tank mit Kühlflüssigkeit": "Tank with coolant", "3 lange Radiatoren": "3 long radiators", "Serverprogramm": "Server program",
+    "Zwei Solarfelder (je 10×10) versorgen das Rechenzentrum": "Two solar fields (10×10 each) power the data center", "Powercells für die Nacht": "Power cells for the night", "Endersender": "Ender Transmitter", "Grüße in Nether und End schicken": "Send greetings to the Nether and the End", "Zum Mitnehmen": "To take along", "Computer für den Nether": "Computer for the Nether", "Computer für das End": "Computer for the End", "Netherportal": "Nether portal", "Endportal": "End portal", "Drüben steht eine Gegenstation mit Rückweg": "There is a remote station with a way back on the other side",
+    "CrazyPC Ausstellung": "CrazyPC Showcase", "Links: Spiele   ·   Rechts: Programme\nGeradeaus: Technik, Eisenbahn, alle Blöcke und Teile": "Left: games   ·   Right: programs\nStraight ahead: machines, railroad, all blocks and parts", "Spiele": "Games", "Flattervogel": "Flutter Bird", "Antippen = flattern": "Tap = flap", "Vier gewinnt": "Four in a Row", "Spalte antippen, du hast Gelb": "Tap a column, you are yellow",
     "Drehender Würfel": "Spinning cube", "Antippen ändert die Drehung": "Tap to change the spin", "Apfelmännchen": "Mandelbrot set", "Antippen vergrößert, oben links zurück": "Tap to zoom in, top left to go back",
     "Klavier": "Piano", "Tasten antippen": "Tap the keys", "Programme zum Antippen": "Programs to tap", "Touch-Monitor": "Touch monitor", "Knopf antippen": "Tap the button",
     "Nachrichten links": "Messages left", "Grüße an den Computer rechts schicken": "Send greetings to the computer on the right", "Nachrichten rechts": "Messages right", "Verbunden über Switch und Netzwerkspeicher": "Connected by switch and network storage",
@@ -100,11 +105,15 @@ def reihe(x0, z, liste, schritt):
         x += schritt
 
 
+def pc_nbt(programm, gpu, kopf=""):
+    return '{%sOn:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%%DRIVE:%s%%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_%d",count:1},{}]}' % (kopf, programm, gpu)
+
+
 def rechner(x, y, z, programm, gpu=2):
     """Fertig eingerichteter, laufender Computer mit einem Programm aus rom/demos auf der Festplatte."""
     assert os.path.exists(f"{RES}data/crazypc/lua/rom/demos/{programm.split()[0]}.lua") or programm == "tuer"
     put(x, y - 1, z, "creative_energy")
-    put(x, y, z, "computer", S, '{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%%DRIVE:%s%%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_%d",count:1},{}]}' % (programm, gpu))
+    put(x, y, z, "computer", S, pc_nbt(programm, gpu))
 
 
 def vorfuehrung(x, z, programm, titel, hilfe, neben=None, nbt="", gpu=2):
@@ -132,7 +141,6 @@ def fass(x, z, titel, inhalt):
     text(x + .5, Y + 1.55, z + .5, titel, .9)
     for i, n in enumerate(inhalt):
         o.append(f"item replace block {at(x, Y, z)} container.{i} with {n}")
-
 
 # ---------------------------------------------------------------- Straße und Eingang
 fill(327, Y - 1, 282, 333, Y - 1, 402, "smooth_stone")
@@ -261,11 +269,29 @@ x, z = stand(4, True, "Geräte", "pink")
 F = '{id:"crazypc:floppy_disk",count:1}'
 reihe(x, z, ["keyboard", ("disk_drive", "Disk:" + F), ("floppy_array", "Disk0:%s,Disk1:%s" % (F, F)), ("usb_hub", 'Disk0:{id:"crazypc:usb_stick_1",count:1}'), "speaker", "subwoofer", ("radio", "Play:0b", True), ("chunk_anchor", "", True)], 4)
 x, z = stand(3, False, "Netzwerk und Funk", "cyan")
-reihe(x - 2, z, [("network_switch", "", True), ("network_router", "", True), "network_bridge", ("network_storage", 'Items:[{Slot:0b,id:"crazypc:ssd",count:1}]', True), "adapter", ("radio_modem", "", True), ("radio_antenna", "", True), ("ender_transmitter", "", True, "")], 4)
-put(x + 32, Y - 1, z + 3, "creative_energy"); put(x + 32, Y, z + 3, "radio_mast")
+reihe(x - 7, z, [("network_switch", "", True), ("network_router", "", True), "network_bridge", ("network_storage", 'Items:[{Slot:0b,id:"crazypc:ssd",count:1}]', True), "adapter", ("radio_modem", "", True), ("radio_antenna", "", True)], 3)
+put(x + 21, Y - 1, z + 3, "creative_energy"); put(x + 21, Y, z + 3, "radio_mast")
 for y in range(1, 9):
-    put(x + 32, Y + y, z + 3, "radio_mast_segment")
-put(x + 32, Y + 9, z + 3, "radio_mast_top"); text(x + 32.5, Y + 1.6, z + 4.6, "Sendemast", .9)
+    put(x + 21, Y + y, z + 3, "radio_mast_segment")
+put(x + 21, Y + 9, z + 3, "radio_mast_top"); text(x + 21.5, Y + 1.6, z + 4.6, "Sendemast", .9)
+# Endersender mit Portalen zum Ausprobieren
+vorfuehrung(x + 23, z, "ender", "Endersender", "Grüße in Nether und End schicken")
+put(x + 24, Y - 1, z, "creative_energy"); put(x + 22, Y - 1, z, "creative_energy")
+put(x + 22, Y, z, "chunk_anchor", "", "{Selected:%dL}" % (7 << 23))        # 3 Chunks: Sender bleibt an, wenn alle weg sind
+put(x + 24, Y, z, "ender_transmitter", "", '{Fuel:"minecraft:ender_pearl=16=0;minecraft:blaze_rod=16=0;"}')
+fass(x + 26, z, "Zum Mitnehmen", ['crazypc:computer[custom_name={translate:"%s"},block_entity_data=%s] 1' % (tr(n), pc_nbt("ender " + a, 1, 'id:"crazypc:computer",')) for n, a in (("Computer für den Nether", "Nether"), ("Computer für das End", "End"))]
+     + ["crazypc:ender_transmitter 2", "crazypc:creative_energy 4", "crazypc:security_block 2", "crazypc:network_cable_blue 16", "minecraft:ender_pearl 16", "minecraft:ender_pearl 16", "minecraft:blaze_rod 16", "crazypc:wrench 1", "minecraft:obsidian 14", "minecraft:flint_and_steel 1"])
+for a in range(4):
+    for y in range(-1, 4):
+        if a in (0, 3) or y in (-1, 3):
+            put(x + 27 + a, Y + y, z, "minecraft:obsidian")
+fill(x + 28, Y, z, x + 29, Y + 2, z, "nether_portal[axis=x] strict")
+text(x + 29, Y + 4.4, z + .5, "Netherportal", .9)
+for a, b, f in ((0, 0, "south"), (1, 0, "south"), (2, 0, "south"), (0, 1, "east"), (2, 1, "west"), (0, 2, "north"), (1, 2, "north"), (2, 2, "north")):
+    put(x + 31 + a, Y, z + 1 + b, "minecraft:end_portal_frame", "[facing=%s,eye=true]" % f)
+put(x + 32, Y, z + 2, "minecraft:end_portal")
+text(x + 32.5, Y + 2.2, z + 2.5, "Endportal", .9)
+text(x + 32.5, Y + 1.7, z + 2.5, "Drüben steht eine Gegenstation mit Rückweg", .6)
 x, z = stand(3, True, "Strom", "yellow")
 geraet(x + 2, z, "creative_energy", st="")
 geraet(x + 6, z, "generator", hoch=2); fass(x + 8, z, "Kohle", ["minecraft:coal 64"])
@@ -346,9 +372,13 @@ text(x + 21.5, Y + 2.7, z + 1.5, "Harz: Rechtsklick mit dem Zapfmesser", .9)
 fass(x + 23, z + 1, "Zapfmesser", ["crazypc:resin_knife 1", "crazypc:rubber_sapling 16", "minecraft:bone_meal 64"])
 put(x + 25, Y, z + 4, "rubber_sapling")
 
+showcase_rechenzentrum.bauen(Y, S, put, fill, text, kabel, stand, pc_nbt)
+showcase_kuehlung.bauen(Y, S, put, fill, text, kabel, stand, fass)
+showcase_dimensionen.bauen(tr, pc_nbt, RES + "data/crazypc/")
+
 # ---------------------------------------------------------------- Disketten zum Mitnehmen
 disketten = []
-for n, l in ((("flatter", "Flattervogel"), ("viergewinnt", "Vier gewinnt"), ("wuerfel", "Würfel"), ("apfel", "Apfelmännchen"), ("chatbot", "Chat-Roboter"), ("geheim", "Geheimschrift"), ("wetter", "Wetterstation"), ("strom", "Stromanzeige"), ("druck", "Bilderdrucker"), ("lager", "Spieler-Lager"), ("bahn", "Leitstelle"), ("klavier", "Klavier"), ("touch", "Touch-Monitor"))):
+for n, l in ((("flatter", "Flattervogel"), ("viergewinnt", "Vier gewinnt"), ("wuerfel", "Würfel"), ("apfel", "Apfelmännchen"), ("chatbot", "Chat-Roboter"), ("geheim", "Geheimschrift"), ("wetter", "Wetterstation"), ("strom", "Stromanzeige"), ("druck", "Bilderdrucker"), ("lager", "Spieler-Lager"), ("bahn", "Leitstelle"), ("klavier", "Klavier"), ("touch", "Touch-Monitor"), ("ender", "Endersender"), ("rechenzentrum", "Leitstand"), ("arbeiter", "Serverprogramm"), ("vergleich", "Kühlvergleich"))):
     disketten.append('crazypc:floppy_disk[custom_name={translate:"%s"},crazypc:drive_id=%%DISK:%s%%] 1' % (tr(l), n))
 fass(329, 390, "Alle Programme auf Diskette", disketten)
 geraet(331, 390, "disk_drive", label="Laufwerk", hoch=2)

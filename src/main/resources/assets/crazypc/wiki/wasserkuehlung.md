@@ -14,8 +14,9 @@ Die Pumpe läuft, wenn es etwas zu kühlen oder zu pumpen gibt. Ein Rechtsklick 
 ## Flüssigkeiten pumpen
 Die Pumpe braucht keinen Kühlkreislauf. Sie holt die Flüssigkeit direkt neben sich aus der Welt und drückt sie in Tanks und Maschinen, auch von anderen Mods: direkt daneben oder über **Wasserleitungen**. Das sind bis zu **2 Eimer pro Sekunde** für 8 FE/t.
 
-- **Wasser** geht nie aus, ein Block genügt.
-- **Lava und andere Flüssigkeiten** werden wirklich abgepumpt: Die Quellen verschwinden, bis 16 Blöcke weit.
+- Die Pumpe pumpt wirklich ab: Die Quellen verschwinden, bis 16 Blöcke weit. Ein Wasserblock ergibt genau einen Eimer.
+- **Endlos Wasser** gibt nur eine Quelle, die sich in Minecraft selbst nachfüllt: 2 × 2 Wasserblöcke, drei in einer Reihe oder ein See.
+- Nur zum **Kühlen** wird kein Wasser verbraucht, es läuft im Kreis. Dafür genügt ein einzelner Block neben der Pumpe, solange kein Tank ihn aufnimmt.
 
 ## Wie viel kühlt das?
 | Teil | Leistung |
@@ -26,7 +27,7 @@ Die Pumpe braucht keinen Kühlkreislauf. Sie holt die Flüssigkeit direkt neben 
 
 Die Leistung aller Radiatoren wird gleichmäßig auf alle Wasserkühler verteilt. Mehr Radiatoren, mehr Kühlung.
 
-**Kühlflüssigkeit:** Holt die Pumpe sie aus einem [Wassertank](wassertank), kühlt alles **50 % stärker** – auch ein einzelner Wasserkühler schafft dann mehr.
+**Kühlflüssigkeit:** Holt die Pumpe sie aus einem [Tank](wassertank), kühlt alles **50 % stärker** – auch ein einzelner Wasserkühler schafft dann mehr.
 
 ## Langer Radiator
 Setzt du Radiatoren in einer waagerechten Reihe aneinander, verschmelzen sie zu einem langen Radiator, höchstens **3 Blöcke**. In die Breite oder Höhe wächst er nicht. Klicke dafür mit einem Radiator in der Hand an das Ende des ersten; mit **Schleichen** bleibt der neue einzeln.

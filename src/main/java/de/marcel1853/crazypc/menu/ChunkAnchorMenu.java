@@ -13,10 +13,8 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Fenster des Chunk-Ankers: Chunks auswählen, an und aus. Bedienbar nur mit angeschlossenem Computer. */
+/** Fenster des Chunk-Ankers: zeigt nur an, eingestellt wird per Programm. */
 public class ChunkAnchorMenu extends AbstractContainerMenu {
-    /** Knöpfe: 0–48 einzelner Chunk, ab SQUARE die Quadrate mit Radius 0–3, TOGGLE = an/aus. */
-    public static final int SQUARE = 50, TOGGLE = 60;
     private static final int DATA = 7, BITS = 13;
 
     private final ContainerData data;
@@ -36,7 +34,7 @@ public class ChunkAnchorMenu extends AbstractContainerMenu {
                     case 0, 1, 2, 3 -> (int) (anchor.selected() >>> i * BITS) & (1 << BITS) - 1;   // Datenfelder fassen nur 16 Bit
                     case 4 -> anchor.status().ordinal();
                     case 5 -> anchor.energy.getAmountAsInt() / 10;
-                    default -> (anchor.isEnabled() ? 1 : 0) | (anchor.hasComputer() ? 2 : 0);
+                    default -> anchor.hasComputer() ? 1 : 0;
                 };
             }
 
@@ -70,22 +68,8 @@ public class ChunkAnchorMenu extends AbstractContainerMenu {
         return data.get(5) * 10;
     }
 
-    public boolean enabled() {
-        return (data.get(6) & 1) != 0;
-    }
-
     public boolean hasComputer() {
-        return (data.get(6) & 2) != 0;
-    }
-
-    @Override
-    public boolean clickMenuButton(Player player, int id) {
-        if (anchor == null || !anchor.hasComputer()) return false;
-        if (id >= 0 && id < ChunkAnchorBlockEntity.SIZE * ChunkAnchorBlockEntity.SIZE) anchor.select(anchor.selected() ^ 1L << id);
-        else if (id >= SQUARE && id <= SQUARE + ChunkAnchorBlockEntity.RADIUS) anchor.select(ChunkAnchorBlockEntity.square(id - SQUARE));
-        else if (id == TOGGLE) anchor.setEnabled(!anchor.isEnabled());
-        else return false;
-        return true;
+        return data.get(6) != 0;
     }
 
     @Override

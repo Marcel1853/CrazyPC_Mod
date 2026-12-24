@@ -82,7 +82,7 @@ for name, prefix, slots in (("floppy_array", "floppy_array_v2", 5), ("usb_hub", 
 write(f"{A}/blockstates/keyboard.json", facing_variants(lambda: [("", b("keyboard_v2/off"))]))
 
 write(f"{A}/blockstates/creative_energy.json", {"variants": {"": {"model": b("creative_energy_v2")}}})
-# Wassertank und Powercell: eigenes Modell in Java (StorageModel) – Wände nur außen, Inhalt je Block
+# Tank und Powercell: eigenes Modell in Java (StorageModel) – Wände nur außen, Inhalt je Block
 write(f"{A}/blockstates/tank.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "tank_v2", "tank": True}}})
 write(f"{A}/blockstates/power_cell.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "powercell_v2"}}})
 write(f"{A}/blockstates/solar_panel.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "solar_v1"}}})

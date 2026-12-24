@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.function.BiPredicate;
 
 /**
- * Erweiterbare Blöcke (Server-Rack, Wassertank, Powercell): gleiche Blöcke, die sich berühren, bilden eine Gruppe.
+ * Erweiterbare Blöcke (Server-Rack, Tank, Powercell): gleiche Blöcke, die sich berühren, bilden eine Gruppe.
  * Eine Gruppe darf höchstens {@link #MAX} Blöcke in jede Richtung messen.
  */
 public final class Multiblock {

@@ -220,11 +220,11 @@ history()||frühere Befehle|earlier commands
 complete(zeile)|complete(line)|Vorschläge für eine Zeile|suggestions for a line
 setCompletion(programm, funktion)|setCompletion(program, func)|eigene Vorschläge für ein Programm|your own suggestions for a program
 [hw]
-getCpuUsage()||Auslastung der CPU (0–1)|CPU load (0–1)
+getCpuUsage()||Auslastung der CPU in Prozent|CPU load in percent
 getCpuSpeed()||Tempo der CPU|CPU speed
 getRamUsed()||belegter Arbeitsspeicher|memory in use
 getRamTotal()||gesamter Arbeitsspeicher|total memory
-getRamUsage()||Arbeitsspeicher (0–1)|memory load (0–1)
+getRamUsage()||belegter Arbeitsspeicher in Prozent|memory in use in percent
 getStorageType()||"hdd", "ssd" oder "nvme"|"hdd", "ssd" or "nvme"
 getTemperature()||Temperatur in °C|temperature in °C
 getMaxTemperature()||höchste erlaubte Temperatur|highest allowed temperature
@@ -265,7 +265,7 @@ broadcast(nachricht, protokoll)|broadcast(message, protocol)|an alle schicken|se
 receive(protokoll, sekunden)|receive(protocol, seconds)|auf eine Nachricht warten|wait for a message
 getEnergyUsage()||Verbrauch aller Geräte in FE/t|usage of all devices in FE/t
 getEnergyDevices()||Verbrauch je Gerät|usage per device
-getCooling()||Zustand der Wasserkühlung|state of the water cooling
+getCooling()||Wasserkühlung: {pumps, runningPumps, radiators, capacity, waterBlocks, coolant}|water cooling: {pumps, runningPumps, radiators, capacity, waterBlocks, coolant}
 [enet]
 open()||Funkempfang einschalten|start receiving radio
 close()||Funkempfang ausschalten|stop receiving radio
@@ -394,6 +394,12 @@ isWorking()||arbeitet das Gerät?|is the device working?
 isPowered()||hat es Strom?|does it have power?
 getEnergyUsage()||Verbrauch in FE/t|usage in FE/t
 [@chunk_anchor]
+setRadius(radius)|setRadius(radius)|0 bis 3: 1, 9, 25 oder 49 Chunks laden|0 to 3: load 1, 9, 25 or 49 chunks
+setChunk(osten, sueden, an)|setChunk(east, south, on)|einzelnen Chunk wählen, -3 bis 3 vom Anker aus|choose a single chunk, -3 to 3 from the anchor
+getChunk(osten, sueden)|getChunk(east, south)|ist dieser Chunk gewählt?|is this chunk chosen?
+getChunkCount()||Zahl der gewählten Chunks|number of chosen chunks
+getEnergyUsage()||Verbrauch in FE/t|usage in FE/t
+getEnergyCapacity()||so viel Strom passt hinein|how much energy it can store
 setEnabled(an)|setEnabled(on)|ein- oder ausschalten|switch on or off
 isEnabled()||ist er eingeschaltet?|is it switched on?
 isActive()||hält er gerade Chunks geladen?|is it keeping chunks loaded?

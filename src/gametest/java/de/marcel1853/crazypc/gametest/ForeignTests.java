@@ -90,10 +90,10 @@ final class ForeignTests {
         });
     }
 
-    /** Ohne Radiator und Kühler: Lava wird abgepumpt (Quellen verschwinden), Wasser bleibt stehen; nichts mischt sich. */
+    /** Ohne Radiator und Kühler: Lava und ein einzelner Wasserblock werden abgepumpt, eine endlose Wasserquelle bleibt stehen; nichts mischt sich. */
     static void pumpe(GameTestHelper h) {
         BlockPos lava = new BlockPos(1, 1, 1), pump = lava.east(2), far = pump.east(2), water = new BlockPos(1, 1, 5), pump2 = water.east();
-        for (BlockPos p : new BlockPos[]{lava, lava.east(), water}) {
+        for (BlockPos p : new BlockPos[]{lava, lava.east(), water, water.north(), water.north(2)}) {
             for (Direction d : Direction.values()) if (h.getBlockState(p.relative(d)).isAir()) h.setBlock(p.relative(d), Blocks.STONE);
         }
         for (BlockPos p : new BlockPos[]{pump, pump2}) {
@@ -103,15 +103,21 @@ final class ForeignTests {
         h.setBlock(lava, Blocks.LAVA);
         h.setBlock(lava.east(), Blocks.LAVA);
         h.setBlock(water, Blocks.WATER);
+        for (int i = 1; i < 3; i++) h.setBlock(water.north(i), Blocks.STONE);
+        h.runAfterDelay(45, () -> {     // danach drei in einer Reihe: Die mittlere füllt sich von selbst nach
+            TankBlockEntity b = h.getBlockEntity(pump2.east(), TankBlockEntity.class);
+            h.assertTrue(b.total() == 1000 && h.getBlockState(water).isAir(), "ein Wasserblock ergibt " + b.total() + ", übrig " + h.getBlockState(water));
+            for (int i = 0; i < 3; i++) h.setBlock(water.north(i), Blocks.WATER);
+        });
         ConduitTests.line(h, pump.east(), ConduitTypes.WATER);
         h.setBlock(far, ModBlocks.TANK.get());
         h.setBlock(pump2.east(), ModBlocks.TANK.get());
-        h.runAfterDelay(100, () -> {
+        h.runAfterDelay(145, () -> {
             TankBlockEntity a = h.getBlockEntity(far, TankBlockEntity.class), b = h.getBlockEntity(pump2.east(), TankBlockEntity.class);
             h.assertTrue(a.fluid() == Fluids.LAVA && a.total() == 2000, "Lava im Tank: " + a.total() + " " + a.fluid());
             h.assertTrue(h.getBlockState(lava).isAir() && h.getBlockState(lava.east()).isAir(), "Lavaquellen stehen noch");
             h.assertTrue(b.fluid() == Fluids.WATER && b.total() >= 5000, "Wasser im Tank: " + b.total());
-            h.assertTrue(h.getBlockState(water).is(Blocks.WATER), "Wasser ist weg");
+            for (int i = 0; i < 3; i++) h.assertTrue(h.getBlockState(water.north(i)).is(Blocks.WATER) && h.getLevel().getFluidState(h.absolutePos(water.north(i))).isSource(), "endlose Quelle ist weg");
             PumpBlockEntity p = h.getBlockEntity(pump2, PumpBlockEntity.class);
             h.assertTrue(p.isPumping() && !p.cools(), "Pumpe pumpt nicht oder kühlt ohne Kreislauf");
             h.assertTrue(a.fill(1000) == 0 && a.fill(1000, true) == 0, "Lava mischt sich");

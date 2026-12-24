@@ -24,7 +24,7 @@ One command builds an exhibition with all blocks, all parts and 18 running compu
 /crazypc showcase
 ```
 
-- Stand on an empty, flat area first. It needs 81 × 124 blocks and goes **north** from you. A superflat creative world is ideal.
+- Stand on an empty, flat area first. It needs 81 × 151 blocks and goes **north** from you. A superflat creative world is ideal.
 - It checks the space before building. If something is in the way, it builds nothing and tells you where.
 - You need cheats or operator rights.
 - `/crazypc showcase remove confirm` removes it again, **including everything you built or stored there**.

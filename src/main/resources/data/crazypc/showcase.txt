@@ -688,37 +688,89 @@ summon text_display ~-21.5 ~7.3 ~-70.5 {Tags:["crazypc_showcase"],billboard:"cen
 setblock ~-38 ~-1 ~-70 crazypc:creative_energy
 setblock ~-38 ~ ~-70 crazypc:network_switch[facing=south]
 summon text_display ~-37.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_switch",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-34 ~-1 ~-70 crazypc:creative_energy
-setblock ~-34 ~ ~-70 crazypc:network_router[facing=south]
-summon text_display ~-33.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_router",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-30 ~ ~-70 crazypc:network_bridge[facing=south]
-summon text_display ~-29.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_bridge",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-26 ~-1 ~-70 crazypc:creative_energy
-setblock ~-26 ~ ~-70 crazypc:network_storage[facing=south]{Items:[{Slot:0b,id:"crazypc:ssd",count:1}]}
-summon text_display ~-25.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_storage",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-22 ~ ~-70 crazypc:adapter[facing=south]
-summon text_display ~-21.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.adapter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-18 ~-1 ~-70 crazypc:creative_energy
-setblock ~-18 ~ ~-70 crazypc:radio_modem[facing=south]
-summon text_display ~-17.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio_modem",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-14 ~-1 ~-70 crazypc:creative_energy
-setblock ~-14 ~ ~-70 crazypc:radio_antenna[facing=south]
-summon text_display ~-13.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio_antenna",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-10 ~-1 ~-70 crazypc:creative_energy
-setblock ~-10 ~ ~-70 crazypc:ender_transmitter
-summon text_display ~-9.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.ender_transmitter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~-7 ~-1 ~-67 crazypc:creative_energy
-setblock ~-7 ~ ~-67 crazypc:radio_mast
-setblock ~-7 ~1 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~2 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~3 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~4 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~5 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~6 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~7 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~8 ~-67 crazypc:radio_mast_segment
-setblock ~-7 ~9 ~-67 crazypc:radio_mast_top
-summon text_display ~-6.5 ~1.6 ~-65.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.radio_mast_tower",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-35 ~-1 ~-70 crazypc:creative_energy
+setblock ~-35 ~ ~-70 crazypc:network_router[facing=south]
+summon text_display ~-34.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_router",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-32 ~ ~-70 crazypc:network_bridge[facing=south]
+summon text_display ~-31.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_bridge",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-29 ~-1 ~-70 crazypc:creative_energy
+setblock ~-29 ~ ~-70 crazypc:network_storage[facing=south]{Items:[{Slot:0b,id:"crazypc:ssd",count:1}]}
+summon text_display ~-28.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_storage",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-26 ~ ~-70 crazypc:adapter[facing=south]
+summon text_display ~-25.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.adapter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-23 ~-1 ~-70 crazypc:creative_energy
+setblock ~-23 ~ ~-70 crazypc:radio_modem[facing=south]
+summon text_display ~-22.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio_modem",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-20 ~-1 ~-70 crazypc:creative_energy
+setblock ~-20 ~ ~-70 crazypc:radio_antenna[facing=south]
+summon text_display ~-19.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio_antenna",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-18 ~-1 ~-67 crazypc:creative_energy
+setblock ~-18 ~ ~-67 crazypc:radio_mast
+setblock ~-18 ~1 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~2 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~3 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~4 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~5 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~6 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~7 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~8 ~-67 crazypc:radio_mast_segment
+setblock ~-18 ~9 ~-67 crazypc:radio_mast_top
+summon text_display ~-17.5 ~1.6 ~-65.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.radio_mast_tower",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-16 ~-1 ~-70 crazypc:creative_energy
+setblock ~-16 ~ ~-70 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:ender%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-16 ~1 ~-70 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-16 ~2 ~-70 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-15 ~1 ~-70 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-15 ~2 ~-70 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-14 ~1 ~-70 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-14 ~2 ~-70 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-14.5 ~3.75 ~-69.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.ender_transmitter",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-14.5 ~3.25 ~-69.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.send_greetings_to_the_nether_and_the_end",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-15 ~-1 ~-70 crazypc:creative_energy
+setblock ~-17 ~-1 ~-70 crazypc:creative_energy
+setblock ~-17 ~ ~-70 crazypc:chunk_anchor{Selected:58720256L}
+setblock ~-15 ~ ~-70 crazypc:ender_transmitter{Fuel:"minecraft:ender_pearl=16=0;minecraft:blaze_rod=16=0;"}
+setblock ~-13 ~ ~-70 minecraft:barrel[facing=up]
+summon text_display ~-12.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.to_take_along",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~-13 ~ ~-70 container.0 with crazypc:computer[custom_name={translate:"showcase.crazypc.computer_for_the_nether"},block_entity_data={id:"crazypc:computer",On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:ender Nether%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_1",count:1},{}]}] 1
+item replace block ~-13 ~ ~-70 container.1 with crazypc:computer[custom_name={translate:"showcase.crazypc.computer_for_the_end"},block_entity_data={id:"crazypc:computer",On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:ender End%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_1",count:1},{}]}] 1
+item replace block ~-13 ~ ~-70 container.2 with crazypc:ender_transmitter 2
+item replace block ~-13 ~ ~-70 container.3 with crazypc:creative_energy 4
+item replace block ~-13 ~ ~-70 container.4 with crazypc:security_block 2
+item replace block ~-13 ~ ~-70 container.5 with crazypc:network_cable_blue 16
+item replace block ~-13 ~ ~-70 container.6 with minecraft:ender_pearl 16
+item replace block ~-13 ~ ~-70 container.7 with minecraft:ender_pearl 16
+item replace block ~-13 ~ ~-70 container.8 with minecraft:blaze_rod 16
+item replace block ~-13 ~ ~-70 container.9 with crazypc:wrench 1
+item replace block ~-13 ~ ~-70 container.10 with minecraft:obsidian 14
+item replace block ~-13 ~ ~-70 container.11 with minecraft:flint_and_steel 1
+setblock ~-12 ~-1 ~-70 minecraft:obsidian
+setblock ~-12 ~ ~-70 minecraft:obsidian
+setblock ~-12 ~1 ~-70 minecraft:obsidian
+setblock ~-12 ~2 ~-70 minecraft:obsidian
+setblock ~-12 ~3 ~-70 minecraft:obsidian
+setblock ~-11 ~-1 ~-70 minecraft:obsidian
+setblock ~-11 ~3 ~-70 minecraft:obsidian
+setblock ~-10 ~-1 ~-70 minecraft:obsidian
+setblock ~-10 ~3 ~-70 minecraft:obsidian
+setblock ~-9 ~-1 ~-70 minecraft:obsidian
+setblock ~-9 ~ ~-70 minecraft:obsidian
+setblock ~-9 ~1 ~-70 minecraft:obsidian
+setblock ~-9 ~2 ~-70 minecraft:obsidian
+setblock ~-9 ~3 ~-70 minecraft:obsidian
+fill ~-11 ~ ~-70 ~-10 ~2 ~-70 nether_portal[axis=x] strict
+summon text_display ~-10 ~4.4 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.nether_portal",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-8 ~ ~-69 minecraft:end_portal_frame[facing=south,eye=true]
+setblock ~-7 ~ ~-69 minecraft:end_portal_frame[facing=south,eye=true]
+setblock ~-6 ~ ~-69 minecraft:end_portal_frame[facing=south,eye=true]
+setblock ~-8 ~ ~-68 minecraft:end_portal_frame[facing=east,eye=true]
+setblock ~-6 ~ ~-68 minecraft:end_portal_frame[facing=west,eye=true]
+setblock ~-8 ~ ~-67 minecraft:end_portal_frame[facing=north,eye=true]
+setblock ~-7 ~ ~-67 minecraft:end_portal_frame[facing=north,eye=true]
+setblock ~-6 ~ ~-67 minecraft:end_portal_frame[facing=north,eye=true]
+setblock ~-7 ~ ~-68 minecraft:end_portal
+summon text_display ~-6.5 ~2.2 ~-67.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.end_portal",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+summon text_display ~-6.5 ~1.7 ~-67.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.there_is_a_remote_station_with_a_way_bac",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}
 fill ~5 ~-1 ~-72 ~39 ~-1 ~-64 polished_andesite
 fill ~5 ~-1 ~-64 ~39 ~-1 ~-64 yellow_concrete
 fill ~4 ~-1 ~-66 ~4 ~-1 ~-64 polished_andesite
@@ -1171,6 +1223,444 @@ item replace block ~28 ~ ~-111 container.0 with crazypc:resin_knife 1
 item replace block ~28 ~ ~-111 container.1 with crazypc:rubber_sapling 16
 item replace block ~28 ~ ~-111 container.2 with minecraft:bone_meal 64
 setblock ~30 ~ ~-108 crazypc:rubber_sapling
+fill ~-3 ~-1 ~-142 ~3 ~-1 ~-115 smooth_stone
+fill ~-4 ~-1 ~-142 ~-4 ~-1 ~-115 gray_concrete
+fill ~4 ~-1 ~-142 ~4 ~-1 ~-115 gray_concrete
+setblock ~ ~-1 ~-139 minecraft:sea_lantern
+setblock ~ ~-1 ~-132 minecraft:sea_lantern
+setblock ~ ~-1 ~-126 minecraft:sea_lantern
+setblock ~ ~-1 ~-119 minecraft:sea_lantern
+fill ~-39 ~-1 ~-128 ~-5 ~-1 ~-120 polished_andesite
+fill ~-39 ~-1 ~-120 ~-5 ~-1 ~-120 cyan_concrete
+fill ~-4 ~-1 ~-122 ~-4 ~-1 ~-120 polished_andesite
+fill ~-39 ~ ~-128 ~-5 ~5 ~-128 white_concrete
+fill ~-39 ~5 ~-128 ~-5 ~5 ~-128 cyan_concrete
+fill ~-39 ~6 ~-128 ~-5 ~6 ~-126 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-128 ~-39 ~5 ~-126 quartz_pillar
+fill ~-5 ~ ~-128 ~-5 ~5 ~-126 quartz_pillar
+setblock ~-34 ~5 ~-127 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-121 minecraft:sea_lantern
+setblock ~-28 ~5 ~-127 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-121 minecraft:sea_lantern
+setblock ~-22 ~5 ~-127 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-121 minecraft:sea_lantern
+setblock ~-16 ~5 ~-127 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-121 minecraft:sea_lantern
+setblock ~-10 ~5 ~-127 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-121 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-126.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.data_center",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-37 ~ ~-126 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:rechenzentrum%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-37 ~1 ~-126 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-37 ~2 ~-126 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~1 ~-126 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~2 ~-126 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-35 ~1 ~-126 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-35 ~2 ~-126 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-35.5 ~3.75 ~-125.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.operations_desk",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-35.5 ~3.25 ~-125.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_pause_normal_or_full_load",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-31 ~1 ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 1%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 2%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-30 ~1 ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 3%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 4%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-29 ~1 ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 5%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 6%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-28 ~1 ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 7%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 8%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-31 ~ ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 9%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 10%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-30 ~ ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 11%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 12%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-29 ~ ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 13%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 14%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+setblock ~-28 ~ ~-126 crazypc:server_rack[facing=south]{Energy:{energy:200000},Bay0:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 15%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]},Bay2:{On:1b,Parts:[{id:"crazypc:cpu_2",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ram_3",count:1},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:arbeiter 16%}},{id:"crazypc:water_block",count:1},{},{},{},{},{}]}}
+summon text_display ~-29 ~2.9 ~-125.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.server_wall_with_16_servers",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~-26 ~-1 ~-126 ~-22 ~-1 ~-126 water
+setblock ~-26 ~ ~-126 crazypc:pump[facing=south]
+setblock ~-24 ~ ~-126 crazypc:pump[facing=south]
+setblock ~-22 ~ ~-126 crazypc:pump[facing=south]
+summon text_display ~-23.5 ~1.6 ~-125.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.3_pumps",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-20 ~ ~-126 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-20 ~1 ~-126 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-20 ~ ~-125 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-20 ~1 ~-125 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-19 ~ ~-126 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-19 ~1 ~-126 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-19 ~ ~-125 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-19 ~1 ~-125 crazypc:tank{Water:16000,Coolant:1b}
+summon text_display ~-19 ~2.6 ~-125 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tank_with_coolant",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-17 ~ ~-126 crazypc:radiator[axis=x,prev=false,next=true] strict
+setblock ~-16 ~ ~-126 crazypc:radiator[axis=x,prev=true,next=true] strict
+setblock ~-15 ~ ~-126 crazypc:radiator[axis=x,prev=true,next=false] strict
+setblock ~-13 ~ ~-126 crazypc:radiator[axis=x,prev=false,next=true] strict
+setblock ~-12 ~ ~-126 crazypc:radiator[axis=x,prev=true,next=true] strict
+setblock ~-11 ~ ~-126 crazypc:radiator[axis=x,prev=true,next=false] strict
+setblock ~-9 ~ ~-126 crazypc:radiator[axis=x,prev=false,next=true] strict
+setblock ~-8 ~ ~-126 crazypc:radiator[axis=x,prev=true,next=true] strict
+setblock ~-7 ~ ~-126 crazypc:radiator[axis=x,prev=true,next=false] strict
+summon text_display ~-11.5 ~1.7 ~-125.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.3_long_radiators",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-37 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-36 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-35 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-34 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-33 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-32 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-31 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-30 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-29 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-28 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-27 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-26 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-25 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-24 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-23 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-22 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-21 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-20 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-19 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-18 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-17 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-16 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-15 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-14 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-13 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-12 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-11 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-10 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-9 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-8 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-7 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-6 ~ ~-127 crazypc:conduit{Types:196640}
+setblock ~-6 ~-1 ~-127 crazypc:conduit{Types:131104}
+setblock ~-6 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~-5 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~-4 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~-3 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~-2 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~-1 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~ ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~1 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~2 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~3 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~4 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~5 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~6 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~7 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~8 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~9 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~10 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~11 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~12 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~13 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~14 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~15 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~16 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~17 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~18 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~19 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~20 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~21 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~22 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~23 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~24 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~25 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~26 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~27 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~28 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~29 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~30 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~31 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~32 ~-2 ~-127 crazypc:conduit{Types:131104}
+setblock ~33 ~-2 ~-127 crazypc:conduit{Types:131104}
+fill ~5 ~-1 ~-130 ~39 ~-1 ~-120 polished_andesite
+fill ~5 ~-1 ~-119 ~39 ~-1 ~-119 yellow_concrete
+setblock ~7 ~ ~-129 crazypc:solar_panel
+setblock ~7 ~ ~-128 crazypc:solar_panel
+setblock ~7 ~ ~-127 crazypc:solar_panel
+setblock ~7 ~ ~-126 crazypc:solar_panel
+setblock ~7 ~ ~-125 crazypc:solar_panel
+setblock ~7 ~ ~-124 crazypc:solar_panel
+setblock ~7 ~ ~-123 crazypc:solar_panel
+setblock ~7 ~ ~-122 crazypc:solar_panel
+setblock ~7 ~ ~-121 crazypc:solar_panel
+setblock ~7 ~ ~-120 crazypc:solar_panel
+setblock ~8 ~ ~-129 crazypc:solar_panel
+setblock ~8 ~ ~-128 crazypc:solar_panel
+setblock ~8 ~ ~-127 crazypc:solar_panel
+setblock ~8 ~ ~-126 crazypc:solar_panel
+setblock ~8 ~ ~-125 crazypc:solar_panel
+setblock ~8 ~ ~-124 crazypc:solar_panel
+setblock ~8 ~ ~-123 crazypc:solar_panel
+setblock ~8 ~ ~-122 crazypc:solar_panel
+setblock ~8 ~ ~-121 crazypc:solar_panel
+setblock ~8 ~ ~-120 crazypc:solar_panel
+setblock ~9 ~ ~-129 crazypc:solar_panel
+setblock ~9 ~ ~-128 crazypc:solar_panel
+setblock ~9 ~ ~-127 crazypc:solar_panel
+setblock ~9 ~ ~-126 crazypc:solar_panel
+setblock ~9 ~ ~-125 crazypc:solar_panel
+setblock ~9 ~ ~-124 crazypc:solar_panel
+setblock ~9 ~ ~-123 crazypc:solar_panel
+setblock ~9 ~ ~-122 crazypc:solar_panel
+setblock ~9 ~ ~-121 crazypc:solar_panel
+setblock ~9 ~ ~-120 crazypc:solar_panel
+setblock ~10 ~ ~-129 crazypc:solar_panel
+setblock ~10 ~ ~-128 crazypc:solar_panel
+setblock ~10 ~ ~-127 crazypc:solar_panel
+setblock ~10 ~ ~-126 crazypc:solar_panel
+setblock ~10 ~ ~-125 crazypc:solar_panel
+setblock ~10 ~ ~-124 crazypc:solar_panel
+setblock ~10 ~ ~-123 crazypc:solar_panel
+setblock ~10 ~ ~-122 crazypc:solar_panel
+setblock ~10 ~ ~-121 crazypc:solar_panel
+setblock ~10 ~ ~-120 crazypc:solar_panel
+setblock ~11 ~ ~-129 crazypc:solar_panel
+setblock ~11 ~ ~-128 crazypc:solar_panel
+setblock ~11 ~ ~-127 crazypc:solar_panel
+setblock ~11 ~ ~-126 crazypc:solar_panel
+setblock ~11 ~ ~-125 crazypc:solar_panel
+setblock ~11 ~ ~-124 crazypc:solar_panel
+setblock ~11 ~ ~-123 crazypc:solar_panel
+setblock ~11 ~ ~-122 crazypc:solar_panel
+setblock ~11 ~ ~-121 crazypc:solar_panel
+setblock ~11 ~ ~-120 crazypc:solar_panel
+setblock ~12 ~ ~-129 crazypc:solar_panel
+setblock ~12 ~ ~-128 crazypc:solar_panel
+setblock ~12 ~ ~-127 crazypc:solar_panel
+setblock ~12 ~ ~-126 crazypc:solar_panel
+setblock ~12 ~ ~-125 crazypc:solar_panel
+setblock ~12 ~ ~-124 crazypc:solar_panel
+setblock ~12 ~ ~-123 crazypc:solar_panel
+setblock ~12 ~ ~-122 crazypc:solar_panel
+setblock ~12 ~ ~-121 crazypc:solar_panel
+setblock ~12 ~ ~-120 crazypc:solar_panel
+setblock ~13 ~ ~-129 crazypc:solar_panel
+setblock ~13 ~ ~-128 crazypc:solar_panel
+setblock ~13 ~ ~-127 crazypc:solar_panel
+setblock ~13 ~ ~-126 crazypc:solar_panel
+setblock ~13 ~ ~-125 crazypc:solar_panel
+setblock ~13 ~ ~-124 crazypc:solar_panel
+setblock ~13 ~ ~-123 crazypc:solar_panel
+setblock ~13 ~ ~-122 crazypc:solar_panel
+setblock ~13 ~ ~-121 crazypc:solar_panel
+setblock ~13 ~ ~-120 crazypc:solar_panel
+setblock ~14 ~ ~-129 crazypc:solar_panel
+setblock ~14 ~ ~-128 crazypc:solar_panel
+setblock ~14 ~ ~-127 crazypc:solar_panel
+setblock ~14 ~ ~-126 crazypc:solar_panel
+setblock ~14 ~ ~-125 crazypc:solar_panel
+setblock ~14 ~ ~-124 crazypc:solar_panel
+setblock ~14 ~ ~-123 crazypc:solar_panel
+setblock ~14 ~ ~-122 crazypc:solar_panel
+setblock ~14 ~ ~-121 crazypc:solar_panel
+setblock ~14 ~ ~-120 crazypc:solar_panel
+setblock ~15 ~ ~-129 crazypc:solar_panel
+setblock ~15 ~ ~-128 crazypc:solar_panel
+setblock ~15 ~ ~-127 crazypc:solar_panel
+setblock ~15 ~ ~-126 crazypc:solar_panel
+setblock ~15 ~ ~-125 crazypc:solar_panel
+setblock ~15 ~ ~-124 crazypc:solar_panel
+setblock ~15 ~ ~-123 crazypc:solar_panel
+setblock ~15 ~ ~-122 crazypc:solar_panel
+setblock ~15 ~ ~-121 crazypc:solar_panel
+setblock ~15 ~ ~-120 crazypc:solar_panel
+setblock ~16 ~ ~-129 crazypc:solar_panel
+setblock ~16 ~ ~-128 crazypc:solar_panel
+setblock ~16 ~ ~-127 crazypc:solar_panel
+setblock ~16 ~ ~-126 crazypc:solar_panel
+setblock ~16 ~ ~-125 crazypc:solar_panel
+setblock ~16 ~ ~-124 crazypc:solar_panel
+setblock ~16 ~ ~-123 crazypc:solar_panel
+setblock ~16 ~ ~-122 crazypc:solar_panel
+setblock ~16 ~ ~-121 crazypc:solar_panel
+setblock ~16 ~ ~-120 crazypc:solar_panel
+setblock ~19 ~ ~-129 crazypc:solar_panel
+setblock ~19 ~ ~-128 crazypc:solar_panel
+setblock ~19 ~ ~-127 crazypc:solar_panel
+setblock ~19 ~ ~-126 crazypc:solar_panel
+setblock ~19 ~ ~-125 crazypc:solar_panel
+setblock ~19 ~ ~-124 crazypc:solar_panel
+setblock ~19 ~ ~-123 crazypc:solar_panel
+setblock ~19 ~ ~-122 crazypc:solar_panel
+setblock ~19 ~ ~-121 crazypc:solar_panel
+setblock ~19 ~ ~-120 crazypc:solar_panel
+setblock ~20 ~ ~-129 crazypc:solar_panel
+setblock ~20 ~ ~-128 crazypc:solar_panel
+setblock ~20 ~ ~-127 crazypc:solar_panel
+setblock ~20 ~ ~-126 crazypc:solar_panel
+setblock ~20 ~ ~-125 crazypc:solar_panel
+setblock ~20 ~ ~-124 crazypc:solar_panel
+setblock ~20 ~ ~-123 crazypc:solar_panel
+setblock ~20 ~ ~-122 crazypc:solar_panel
+setblock ~20 ~ ~-121 crazypc:solar_panel
+setblock ~20 ~ ~-120 crazypc:solar_panel
+setblock ~21 ~ ~-129 crazypc:solar_panel
+setblock ~21 ~ ~-128 crazypc:solar_panel
+setblock ~21 ~ ~-127 crazypc:solar_panel
+setblock ~21 ~ ~-126 crazypc:solar_panel
+setblock ~21 ~ ~-125 crazypc:solar_panel
+setblock ~21 ~ ~-124 crazypc:solar_panel
+setblock ~21 ~ ~-123 crazypc:solar_panel
+setblock ~21 ~ ~-122 crazypc:solar_panel
+setblock ~21 ~ ~-121 crazypc:solar_panel
+setblock ~21 ~ ~-120 crazypc:solar_panel
+setblock ~22 ~ ~-129 crazypc:solar_panel
+setblock ~22 ~ ~-128 crazypc:solar_panel
+setblock ~22 ~ ~-127 crazypc:solar_panel
+setblock ~22 ~ ~-126 crazypc:solar_panel
+setblock ~22 ~ ~-125 crazypc:solar_panel
+setblock ~22 ~ ~-124 crazypc:solar_panel
+setblock ~22 ~ ~-123 crazypc:solar_panel
+setblock ~22 ~ ~-122 crazypc:solar_panel
+setblock ~22 ~ ~-121 crazypc:solar_panel
+setblock ~22 ~ ~-120 crazypc:solar_panel
+setblock ~23 ~ ~-129 crazypc:solar_panel
+setblock ~23 ~ ~-128 crazypc:solar_panel
+setblock ~23 ~ ~-127 crazypc:solar_panel
+setblock ~23 ~ ~-126 crazypc:solar_panel
+setblock ~23 ~ ~-125 crazypc:solar_panel
+setblock ~23 ~ ~-124 crazypc:solar_panel
+setblock ~23 ~ ~-123 crazypc:solar_panel
+setblock ~23 ~ ~-122 crazypc:solar_panel
+setblock ~23 ~ ~-121 crazypc:solar_panel
+setblock ~23 ~ ~-120 crazypc:solar_panel
+setblock ~24 ~ ~-129 crazypc:solar_panel
+setblock ~24 ~ ~-128 crazypc:solar_panel
+setblock ~24 ~ ~-127 crazypc:solar_panel
+setblock ~24 ~ ~-126 crazypc:solar_panel
+setblock ~24 ~ ~-125 crazypc:solar_panel
+setblock ~24 ~ ~-124 crazypc:solar_panel
+setblock ~24 ~ ~-123 crazypc:solar_panel
+setblock ~24 ~ ~-122 crazypc:solar_panel
+setblock ~24 ~ ~-121 crazypc:solar_panel
+setblock ~24 ~ ~-120 crazypc:solar_panel
+setblock ~25 ~ ~-129 crazypc:solar_panel
+setblock ~25 ~ ~-128 crazypc:solar_panel
+setblock ~25 ~ ~-127 crazypc:solar_panel
+setblock ~25 ~ ~-126 crazypc:solar_panel
+setblock ~25 ~ ~-125 crazypc:solar_panel
+setblock ~25 ~ ~-124 crazypc:solar_panel
+setblock ~25 ~ ~-123 crazypc:solar_panel
+setblock ~25 ~ ~-122 crazypc:solar_panel
+setblock ~25 ~ ~-121 crazypc:solar_panel
+setblock ~25 ~ ~-120 crazypc:solar_panel
+setblock ~26 ~ ~-129 crazypc:solar_panel
+setblock ~26 ~ ~-128 crazypc:solar_panel
+setblock ~26 ~ ~-127 crazypc:solar_panel
+setblock ~26 ~ ~-126 crazypc:solar_panel
+setblock ~26 ~ ~-125 crazypc:solar_panel
+setblock ~26 ~ ~-124 crazypc:solar_panel
+setblock ~26 ~ ~-123 crazypc:solar_panel
+setblock ~26 ~ ~-122 crazypc:solar_panel
+setblock ~26 ~ ~-121 crazypc:solar_panel
+setblock ~26 ~ ~-120 crazypc:solar_panel
+setblock ~27 ~ ~-129 crazypc:solar_panel
+setblock ~27 ~ ~-128 crazypc:solar_panel
+setblock ~27 ~ ~-127 crazypc:solar_panel
+setblock ~27 ~ ~-126 crazypc:solar_panel
+setblock ~27 ~ ~-125 crazypc:solar_panel
+setblock ~27 ~ ~-124 crazypc:solar_panel
+setblock ~27 ~ ~-123 crazypc:solar_panel
+setblock ~27 ~ ~-122 crazypc:solar_panel
+setblock ~27 ~ ~-121 crazypc:solar_panel
+setblock ~27 ~ ~-120 crazypc:solar_panel
+setblock ~28 ~ ~-129 crazypc:solar_panel
+setblock ~28 ~ ~-128 crazypc:solar_panel
+setblock ~28 ~ ~-127 crazypc:solar_panel
+setblock ~28 ~ ~-126 crazypc:solar_panel
+setblock ~28 ~ ~-125 crazypc:solar_panel
+setblock ~28 ~ ~-124 crazypc:solar_panel
+setblock ~28 ~ ~-123 crazypc:solar_panel
+setblock ~28 ~ ~-122 crazypc:solar_panel
+setblock ~28 ~ ~-121 crazypc:solar_panel
+setblock ~28 ~ ~-120 crazypc:solar_panel
+setblock ~10 ~-1 ~-127 crazypc:conduit{Types:131104}
+setblock ~22 ~-1 ~-127 crazypc:conduit{Types:131104}
+setblock ~31 ~-1 ~-127 crazypc:conduit{Types:131104}
+setblock ~33 ~-1 ~-127 crazypc:conduit{Types:131104}
+setblock ~31 ~ ~-127 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~31 ~1 ~-127 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~31 ~2 ~-127 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~31 ~ ~-126 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~31 ~1 ~-126 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~31 ~2 ~-126 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~32 ~ ~-127 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~32 ~1 ~-127 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~32 ~2 ~-127 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~32 ~ ~-126 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~32 ~1 ~-126 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~32 ~2 ~-126 crazypc:power_cell{Energy:{energy:300000}}
+setblock ~33 ~ ~-127 crazypc:adapter[facing=west]
+summon text_display ~18 ~2.6 ~-124 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.two_solar_fields_10_10_each_power_the_da",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}
+summon text_display ~32 ~3.7 ~-126 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.power_cells_for_the_night",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~-39 ~-1 ~-142 ~-5 ~-1 ~-134 polished_andesite
+fill ~-39 ~-1 ~-134 ~-5 ~-1 ~-134 light_blue_concrete
+fill ~-4 ~-1 ~-136 ~-4 ~-1 ~-134 polished_andesite
+fill ~-39 ~ ~-142 ~-5 ~5 ~-142 white_concrete
+fill ~-39 ~5 ~-142 ~-5 ~5 ~-142 light_blue_concrete
+fill ~-39 ~6 ~-142 ~-5 ~6 ~-140 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-142 ~-39 ~5 ~-140 quartz_pillar
+fill ~-5 ~ ~-142 ~-5 ~5 ~-140 quartz_pillar
+setblock ~-34 ~5 ~-141 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-135 minecraft:sea_lantern
+setblock ~-28 ~5 ~-141 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-135 minecraft:sea_lantern
+setblock ~-22 ~5 ~-141 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-135 minecraft:sea_lantern
+setblock ~-16 ~5 ~-141 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-135 minecraft:sea_lantern
+setblock ~-10 ~5 ~-141 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-135 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-140.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.water_or_coolant",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-37 ~-1 ~-140 crazypc:creative_energy
+setblock ~-37 ~ ~-140 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:vergleich%}},{id:"crazypc:water_block",count:1},{},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-37 ~1 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-37 ~2 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~1 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~2 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-35 ~1 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-35 ~2 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-35.5 ~3.5 ~-139.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.loop_with_water",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+setblock ~-33 ~-1 ~-140 crazypc:creative_energy
+setblock ~-33 ~ ~-140 crazypc:pump[facing=south]
+setblock ~-31 ~ ~-140 crazypc:tank{Water:16000}
+setblock ~-31 ~1 ~-140 crazypc:tank{Water:16000}
+setblock ~-29 ~ ~-140 crazypc:radiator[axis=x]
+setblock ~-37 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-36 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-35 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-34 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-33 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-32 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-31 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-30 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-29 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-24 ~-1 ~-140 crazypc:creative_energy
+setblock ~-24 ~ ~-140 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:vergleich%}},{id:"crazypc:water_block",count:1},{},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-24 ~1 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-24 ~2 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-23 ~1 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-23 ~2 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-22 ~1 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-22 ~2 ~-140 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-22.5 ~3.5 ~-139.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.loop_with_coolant",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+setblock ~-20 ~-1 ~-140 crazypc:creative_energy
+setblock ~-20 ~ ~-140 crazypc:pump[facing=south]
+setblock ~-18 ~ ~-140 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-18 ~1 ~-140 crazypc:tank{Water:16000,Coolant:1b}
+setblock ~-16 ~ ~-140 crazypc:radiator[axis=x]
+setblock ~-24 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-23 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-22 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-21 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-20 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-19 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-18 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-17 ~ ~-141 crazypc:conduit{Types:65536}
+setblock ~-16 ~ ~-141 crazypc:conduit{Types:65536}
+summon text_display ~-26.5 ~4.3 ~-139 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.same_computer_same_load_one_radiator_eac",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1f,1f,1f]}}
+setblock ~-12 ~ ~-140 crazypc:tank
+summon text_display ~-11.5 ~1.55 ~-139.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.empty_tank_hold_coolant_and_click_it",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+setblock ~-9 ~ ~-140 minecraft:barrel[facing=up]
+summon text_display ~-8.5 ~1.55 ~-139.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.coolant_and_ingredients",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~-9 ~ ~-140 container.0 with crazypc:coolant 16
+item replace block ~-9 ~ ~-140 container.1 with minecraft:water_bucket 1
+item replace block ~-9 ~ ~-140 container.2 with minecraft:snowball 2
+item replace block ~-9 ~ ~-140 container.3 with minecraft:lapis_lazuli 1
+item replace block ~-9 ~ ~-140 container.4 with crazypc:plastic_sheet 1
+item replace block ~-9 ~ ~-140 container.5 with minecraft:crafting_table 1
 setblock ~-1 ~ ~-6 minecraft:barrel[facing=up]
 summon text_display ~-0.5 ~1.55 ~-5.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.all_programs_on_floppy_disks",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
 item replace block ~-1 ~ ~-6 container.0 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.flutter_bird"},crazypc:drive_id=%DISK:flatter%] 1
@@ -1186,5 +1676,9 @@ item replace block ~-1 ~ ~-6 container.9 with crazypc:floppy_disk[custom_name={t
 item replace block ~-1 ~ ~-6 container.10 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.control_center"},crazypc:drive_id=%DISK:bahn%] 1
 item replace block ~-1 ~ ~-6 container.11 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.piano"},crazypc:drive_id=%DISK:klavier%] 1
 item replace block ~-1 ~ ~-6 container.12 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.touch_monitor"},crazypc:drive_id=%DISK:touch%] 1
+item replace block ~-1 ~ ~-6 container.13 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.ender_transmitter"},crazypc:drive_id=%DISK:ender%] 1
+item replace block ~-1 ~ ~-6 container.14 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.operations_desk"},crazypc:drive_id=%DISK:rechenzentrum%] 1
+item replace block ~-1 ~ ~-6 container.15 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.server_program"},crazypc:drive_id=%DISK:arbeiter%] 1
+item replace block ~-1 ~ ~-6 container.16 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.cooling_comparison"},crazypc:drive_id=%DISK:vergleich%] 1
 setblock ~1 ~ ~-6 crazypc:disk_drive[facing=south]
 summon text_display ~1.5 ~2 ~-5.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.disk_drive",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}

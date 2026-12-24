@@ -37,7 +37,7 @@ import java.util.regex.Pattern;
  */
 public final class Showcase {
     /** Fläche ab dem Eingang: links/rechts, nach Norden, nach Süden, Höhe. */
-    public static final int SIDE = 40, NORTH = 116, SOUTH = 7, HEIGHT = 14;
+    public static final int SIDE = 40, NORTH = 143, SOUTH = 7, HEIGHT = 14;
     private static final int LINES = 40, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS | Block.UPDATE_SUPPRESS_DROPS;
     private static final String TAG = "crazypc_showcase";
     private static final Pattern MARK = Pattern.compile("%(P|D|DRIVE|DISK|OWNER|CARD)([ :][^%]*)?%");
@@ -79,10 +79,12 @@ public final class Showcase {
     }
 
     static void tick() {
+        Stations.tick();
         if (job != null && job.work()) job = null;
     }
 
     static void stop() {
+        Stations.release();
         if (job != null) job.release();
         job = null;
     }
@@ -107,6 +109,7 @@ public final class Showcase {
             return false;
         }
         if (remove) {
+            Stations.remove(level, at);
             note(null);
             say("removed");
             return end();
@@ -121,6 +124,7 @@ public final class Showcase {
         if (step < lines.size()) return false;
         if (!failed.isEmpty()) CrazyPC.LOGGER.warn("Ausstellung: {} Zeilen gingen nicht, zum Beispiel {}", failed.size(), failed.getFirst());
         note(at);
+        Stations.build(level, at, this::fill);
         say("done", owner.isNone() ? "–" : owner.name());
         return end();
     }
@@ -209,7 +213,7 @@ public final class Showcase {
         return id;
     }
 
-    private static String resource(String path) {
+    static String resource(String path) {
         try (InputStream in = Showcase.class.getResourceAsStream(path)) {
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {

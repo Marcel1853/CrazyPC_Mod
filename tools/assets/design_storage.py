@@ -1,4 +1,4 @@
-"""Neues Design: Wassertank und Powercell als erweiterbare Multiblöcke (bis 10 × 10 × 10).
+"""Neues Design: Tank und Powercell als erweiterbare Multiblöcke (bis 10 × 10 × 10).
 
 Aufruf: python3 design_storage.py <src/main/resources>
 
@@ -56,7 +56,7 @@ def write_shell(name, t, faces):
         write_model(RES, f"{name}/edge_{a}_{b}", t, [edge(a, b, "#frame")])
 
 
-# ---------------- Wassertank ----------------
+# ---------------- Tank ----------------
 def tank_glass():
     img = new()
     for y in range(32):

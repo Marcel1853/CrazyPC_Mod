@@ -8,7 +8,7 @@ Stell sie einfach direkt neben den [Computer](computer). Sie gibt Strom an alle 
 > Hinweis: Die Kreativ-Energiequelle gibt es nur im Kreativmodus.
 
 ## Ausstellung
-`/crazypc showcase` baut eine Ausstellung mit allen Blöcken, Teilen und laufenden Vorführ-Programmen auf. Stell dich dafür auf eine leere, ebene Fläche: Sie braucht 81 × 124 Blöcke und geht von dir aus nach Norden. Steht etwas im Weg, wird nichts gebaut.
+`/crazypc showcase` baut eine Ausstellung mit allen Blöcken, Teilen und laufenden Vorführ-Programmen auf. Stell dich dafür auf eine leere, ebene Fläche: Sie braucht 81 × 151 Blöcke und geht von dir aus nach Norden. Steht etwas im Weg, wird nichts gebaut.
 
 Abräumen mit `/crazypc showcase remove confirm`. Dabei verschwindet auch alles, was du dort gebaut hast.
 

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import java.util.List;
 
 /**
- * Modell von Wassertank und Powercell: Außenwand (face_&lt;seite&gt;) nur, wo kein gleicher Block angrenzt, Rahmenkante
+ * Modell von Tank und Powercell: Außenwand (face_&lt;seite&gt;) nur, wo kein gleicher Block angrenzt, Rahmenkante
  * (edge_&lt;a&gt;_&lt;b&gt;), wo zwei Außenseiten zusammenstoßen. Dazu der Inhalt aus {@link StorageBlockEntity#LOOK}:
  * Tank = Flüssigkeit mit ihrer eigenen Textur, wie Minecraft sie in der Welt zeichnet ({@link TankLiquid}), Powercell = leuchtende Seitenfenster (face_&lt;seite&gt;_on). Teile aus design_storage.py.
  */

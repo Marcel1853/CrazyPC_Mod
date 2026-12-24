@@ -14,8 +14,9 @@ The pump runs when there is something to cool or to pump. A right-click opens it
 ## Pumping fluids
 The pump does not need a cooling loop. It takes the fluid right next to it out of the world and pushes it into tanks and machines, including those of other mods: right next to it or through **water conduits**. That is up to **2 buckets per second** for 8 FE/t.
 
-- **Water** never runs out, one block is enough.
-- **Lava and other fluids** are really pumped out: the sources disappear, up to 16 blocks away.
+- The pump really drains the world: the sources disappear, up to 16 blocks away. One water block gives exactly one bucket.
+- **Endless water** only comes from a source that refills itself in Minecraft: 2 × 2 water blocks, three in a row or a lake.
+- **Cooling** alone uses up no water, it runs in a circle. A single block next to the pump is enough for that, as long as no tank takes it.
 
 ## How much does it cool?
 | Part | Performance |
@@ -26,7 +27,7 @@ The pump does not need a cooling loop. It takes the fluid right next to it out o
 
 The performance of all radiators is split evenly across all water blocks. More radiators, more cooling.
 
-**Coolant:** If the pump draws it from a [water tank](wassertank), everything cools **50 % stronger** – a single water block manages more as well.
+**Coolant:** If the pump draws it from a [tank](wassertank), everything cools **50 % stronger** – a single water block manages more as well.
 
 ## Long radiator
 Place radiators in a horizontal row and they merge into one long radiator, at most **3 blocks**. It never grows wider or taller. Click the end of the first one with a radiator in your hand; while **sneaking** the new one stays separate.

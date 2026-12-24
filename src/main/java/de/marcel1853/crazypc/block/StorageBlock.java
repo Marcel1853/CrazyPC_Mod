@@ -30,7 +30,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Wassertank, Powercell (bis 10 × 10 × 10) und Solarpanel (flach, bis 10 × 10): erweiterbare Blöcke. Rechtsklick öffnet ein Fenster für den
+ * Tank, Powercell (bis 10 × 10 × 10) und Solarpanel (flach, bis 10 × 10): erweiterbare Blöcke. Rechtsklick öffnet ein Fenster für den
  * ganzen Speicher; beim Tank füllt ein Eimer (Wasser, Lava, …) oder Kühlflüssigkeit nach, ein leerer Eimer holt etwas heraus.
  */
 public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
@@ -110,7 +110,8 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
             if (tank.fill(TankBlockEntity.BUCKET, true) < TankBlockEntity.BUCKET) return InteractionResult.FAIL;
             if (!creative) stack.shrink(1);
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1.3f);
-        } else if (!FluidUtil.interactWithFluidHandler(player, hand, pos, tank.fluids, null)) return InteractionResult.FAIL;   // voll, leer oder andere Flüssigkeit
+        } else if (stack.is(Items.BUCKET) && tank.coolant() && tank.total() > 0) return InteractionResult.FAIL;   // dafür gibt es keinen Eimer
+        else if (!FluidUtil.interactWithFluidHandler(player, hand, pos, tank.fluids, null)) return InteractionResult.FAIL;   // voll, leer oder andere Flüssigkeit
         return InteractionResult.SUCCESS;
     }
 

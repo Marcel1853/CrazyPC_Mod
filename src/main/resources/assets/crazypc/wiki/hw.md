@@ -2,14 +2,14 @@
 Mit `hw` fragt ein Programm ab, wie es dem Computer gerade geht – perfekt für eigene Statusanzeigen.
 
 ```lua
-print(("CPU %d %%, %.1f °C"):format(hw.getCpuUsage() * 100, hw.getTemperature()))
+print(("CPU %.0f %%, %.1f °C"):format(hw.getCpuUsage(), hw.getTemperature()))
 print(("Strom: %d / %d FE"):format(hw.getEnergy(), hw.getEnergyCapacity()))
 ```
 
 ## Alle Funktionen
 | Funktion | Liefert |
 |---|---|
-| `getCpuUsage()`, `getCpuSpeed()` | Auslastung (0–1) und Tempo |
+| `getCpuUsage()`, `getCpuSpeed()` | Auslastung in Prozent (0–100) und Tempo |
 | `getRamUsed()`, `getRamTotal()`, `getRamUsage()` | Arbeitsspeicher |
 | `getStorageType()` | `"hdd"`, `"ssd"` oder `"nvme"` |
 | `getTemperature()`, `getMaxTemperature()` | Temperatur in °C |

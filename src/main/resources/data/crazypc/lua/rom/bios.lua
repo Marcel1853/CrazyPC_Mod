@@ -80,16 +80,21 @@ function write(text)
     else
       local word = text:match("^[^ \t\n]+")
       text = text:sub(#word + 1)
-      if #word > w then
+      local width = unicode.width(word)
+      if width > w then
         while #word > 0 do
-          local space = w - x + 1
-          if space <= 0 then newline(); space = w end
-          term.write(word:sub(1, space)); x = x + math.min(space, #word)
-          word = word:sub(space + 1)
+          local part = unicode.fit(word, w - x + 1)
+          if part == "" then
+            newline()
+            part = unicode.fit(word, w)
+            if part == "" then part = word end   -- schmaler als ein breites Zeichen
+          end
+          term.write(part); x = x + unicode.width(part)
+          word = word:sub(#part + 1)
         end
       else
-        if x + #word - 1 > w then newline() end
-        term.write(word); x = x + #word
+        if x + width - 1 > w then newline() end
+        term.write(word); x = x + width
       end
     end
   end
@@ -141,21 +146,25 @@ function read(replaceChar, history, complete, default, acceptRun)
 
   local function redraw(plain)
     local scroll = math.max(0, sx + pos - w)
+    if scroll > 0 then scroll = unicode.next(line, scroll - 1) end   -- kein Emoji zerschneiden
+    while scroll < pos and unicode.width(line:sub(scroll + 1, pos)) > w - sx do scroll = unicode.next(line, scroll) end
     local room = w - sx + 1
     term.setCursorPos(sx, sy)
-    local shown = line:sub(scroll + 1, scroll + room)
-    if replaceChar then shown = string.rep(replaceChar, #shown) end
+    local before, shown = line:sub(scroll + 1, pos), unicode.fit(line:sub(scroll + 1), room)
+    if replaceChar then
+      before, shown = string.rep(replaceChar, unicode.len(before)), string.rep(replaceChar, unicode.len(shown))
+    end
     term.write(shown)
     local ghost = not plain and not tabs and suggestions()[1] or ""
-    ghost = ghost:sub(1, room - #shown)
+    ghost = unicode.fit(ghost, room - unicode.width(shown))
     if ghost ~= "" then
       local old = term.getTextColor()
       term.setTextColor(colors.gray)
       term.write(ghost)
       term.setTextColor(old)
     end
-    term.write(string.rep(" ", room - #shown - #ghost))
-    term.setCursorPos(sx + pos - scroll, sy)
+    term.write(string.rep(" ", room - unicode.width(shown .. ghost)))
+    term.setCursorPos(sx + unicode.width(before), sy)
   end
 
   local function accept()
@@ -178,7 +187,7 @@ function read(replaceChar, history, complete, default, acceptRun)
     end
     if ev == "char" then
       line = line:sub(1, pos) .. p1 .. line:sub(pos + 1)
-      pos = pos + 1
+      pos = pos + #p1
       redraw()
     elseif ev == "paste" then
       line = line:sub(1, pos) .. p1 .. line:sub(pos + 1)
@@ -186,15 +195,20 @@ function read(replaceChar, history, complete, default, acceptRun)
       redraw()
     elseif ev == "key" then
       if p1 == keys.enter or p1 == keys.numPadEnter then break
-      elseif p1 == keys.left then if pos > 0 then pos = pos - 1; redraw() end
-      elseif p1 == keys.right then if pos < #line then pos = pos + 1 else accept(); tabs = nil end redraw()
+      elseif p1 == keys.left then if pos > 0 then pos = unicode.prev(line, pos); redraw() end
+      elseif p1 == keys.right then if pos < #line then pos = unicode.next(line, pos) else accept(); tabs = nil end redraw()
       elseif p1 == keys.tab then accept(); redraw()
       elseif p1 == keys.home then pos = 0; redraw()
       elseif p1 == keys["end"] then pos = #line; redraw()
       elseif p1 == keys.backspace then
-        if pos > 0 then line = line:sub(1, pos - 1) .. line:sub(pos + 1); pos = pos - 1; redraw() end
+        if pos > 0 then
+          local before = unicode.prev(line, pos)
+          line = line:sub(1, before) .. line:sub(pos + 1)
+          pos = before
+          redraw()
+        end
       elseif p1 == keys.delete then
-        if pos < #line then line = line:sub(1, pos) .. line:sub(pos + 2); redraw() end
+        if pos < #line then line = line:sub(1, pos) .. line:sub(unicode.next(line, pos) + 1); redraw() end
       elseif (p1 == keys.up or p1 == keys.down) and history and #history > 0 then
         if p1 == keys.up then
           histIndex = histIndex and math.max(1, histIndex - 1) or #history
@@ -219,12 +233,13 @@ function read(replaceChar, history, complete, default, acceptRun)
   redraw(true)
   -- Lange Zeilen am Ende ganz zeigen, damit man sie lesen und kopieren kann
   local room = w - sx + 1
-  if #line > room and not replaceChar then
+  if unicode.width(line) > room and room > 1 and not replaceChar then
     local rest, _, h = line, term.getSize()
     term.setCursorPos(sx, sy)
     while true do
-      term.write(rest:sub(1, room))
-      rest, room = rest:sub(room + 1), w
+      local part = unicode.fit(rest, room)
+      term.write(part)
+      rest, room = rest:sub(#part + 1), w
       if rest == "" then break end
       local _, y = term.getCursorPos()
       if y >= h then term.scroll(1) else y = y + 1 end

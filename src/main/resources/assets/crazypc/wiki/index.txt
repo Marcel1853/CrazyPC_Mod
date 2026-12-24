@@ -45,6 +45,10 @@ chatgeraet | Chat-Gerät | crazypc:chat_station
 sensorstation | Sensor-Station | crazypc:sensor_station
 stromzaehler | Stromzähler | crazypc:power_meter
 lager | Automatisches Lager | crazypc:player_locker
+drucker | Drucker und Fax | crazypc:printer
+telefon | Telefon | crazypc:phone
+tablet | Tablet | crazypc:tablet
+beschleuniger | Rechen-Beschleuniger | crazypc:accelerator
 powah | Kraftwerke (Mod Powah) | crazypc:power_cell
 ## CrazyOS
 crazyos | Desktop und Apps | crazypc:computer
@@ -62,6 +66,7 @@ broadcast | broadcast – Bilder und Daten | crazypc:radio_antenna
 redstone | Redstone | minecraft:redstone
 hw | hw – Hardware | crazypc:ram_1
 grafik | gpu – Pixelgrafik | crazypc:gpu_3
+malen | Malen, Bilder und Schriftzeichen | minecraft:painting
 ui | ui – Knöpfe und Regler | crazypc:advanced_monitor
 music | music – Musik | crazypc:sound_card_3
 autostart | Autostart | crazypc:floppy_disk

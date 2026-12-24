@@ -36,6 +36,7 @@ public class CrazyPC {
     public CrazyPC(IEventBus modEventBus, ModContainer container) {
         de.marcel1853.crazypc.core.init.ModResources.init();
         de.marcel1853.crazypc.core.init.ModWood.register(modEventBus);
+        de.marcel1853.crazypc.core.init.ModEntities.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         de.marcel1853.crazypc.core.init.ModRecipes.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
@@ -67,6 +68,7 @@ public class CrazyPC {
     private static void sneakUse(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getEntity().isSecondaryUseActive()) return;
         Block b = event.getLevel().getBlockState(event.getPos()).getBlock();
+        if (event.getItemStack().is(ModItems.TABLET)) return;   // koppelt das Tablet
         if (b instanceof ComputerBlock || b instanceof ServerRackBlock) event.setUseBlock(TriState.TRUE);
     }
 
@@ -88,6 +90,7 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_METER.get(), (be, side) -> be.energy(side));
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PLAYER_LOCKER.get(), (be, side) -> be.items);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);

@@ -38,6 +38,30 @@ final class VoiceRadio implements de.marcel1853.crazypc.music.VoiceBridge.Impl {
         return c != null && c.isInstalled() && c.isConnected() && !c.isDisabled();
     }
 
+    /** Telefongespräche: Wer spricht mit wem? Wird vom Sprach-Thread gelesen. */
+    private final Map<UUID, UUID> calls = new ConcurrentHashMap<>();
+
+    @Override
+    public void connect(UUID a, UUID b) {
+        calls.put(a, b);
+        calls.put(b, a);
+    }
+
+    @Override
+    public void hangUp(UUID a, UUID b) {
+        calls.remove(a, b);
+        calls.remove(b, a);
+    }
+
+    /** Mikrofonpaket eines Spielers: läuft ein Gespräch, geht es zusätzlich an den anderen, egal wie weit er weg ist. */
+    void microphone(de.maxhenkel.voicechat.api.events.MicrophonePacketEvent e) {
+        VoicechatConnection from = e.getSenderConnection();
+        UUID other = from == null ? null : calls.get(from.getPlayer().getUuid());
+        VoicechatConnection to = other == null ? null : api.getConnectionOf(other);
+        if (to == null || !to.isConnected() || to.isDisabled() || e.getPacket().getOpusEncodedData().length == 0) return;
+        api.sendStaticSoundPacketTo(to, e.getPacket().staticSoundPacketBuilder().build());
+    }
+
     @Override
     public boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs, int bass) {
         stop(owner);

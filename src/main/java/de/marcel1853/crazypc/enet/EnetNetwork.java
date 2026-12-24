@@ -171,6 +171,16 @@ public final class EnetNetwork {
         return got.size();
     }
 
+    /** Laufende Computer, die dieser gerade über Funk erreicht und die ihn lesen dürfen (Schlüssel, Sicherheitsblock). */
+    public static Set<Computer> linked(Computer from, String protocol) {
+        Message m = message(from, -1, null, protocol);
+        Set<Computer> out = new HashSet<>();
+        for (RadioBlockEntity r : reach(radiosOf(from), m)) {
+            for (Computer c : r.computers()) if (c != from && c.isOn() && EnetCrypt.readable(m, c)) out.add(c);
+        }
+        return out;
+    }
+
     /** Computer in Reichweite, die das Protokoll anbieten (enet.host); hostname null = alle. */
     public static List<Integer> lookup(Computer from, Collection<RadioBlockEntity> origins, Message m, @Nullable String hostname) {
         List<Integer> out = new ArrayList<>();

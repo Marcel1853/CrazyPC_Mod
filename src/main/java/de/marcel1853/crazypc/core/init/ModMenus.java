@@ -40,6 +40,10 @@ public final class ModMenus {
             MENUS.register("security_block", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.security.SecurityMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.station.LockerMenu>> LOCKER =
             MENUS.register("player_locker", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.station.LockerMenu(id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.print.PrinterMenu>> PRINTER =
+            MENUS.register("printer", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.print.PrinterMenu(id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.phone.PhoneMenu>> PHONE =
+            MENUS.register("phone", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.phone.PhoneMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.door.DoorMenu>> DOOR =
             MENUS.register("door_lock", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.door.DoorMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.conduit.ConduitMenu>> CONDUIT =

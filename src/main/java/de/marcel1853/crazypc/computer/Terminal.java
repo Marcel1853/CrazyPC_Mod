@@ -77,40 +77,43 @@ public final class Terminal {
     }
 
     public synchronized void write(String s) {
-        int x = cursorX, y = cursorY;
-        if (y >= 0 && y < height) {
-            for (int i = 0; i < s.length(); i++) {
-                int px = x + i;
-                if (px < 0) continue;
-                if (px >= width) break;
-                char c = s.charAt(i);
-                if (c == '\t') c = ' ';
-                if (c < 32) c = '?';
-                text[y][px] = c;
-                fg[y][px] = (byte) curFg;
-                bg[y][px] = (byte) curBg;
-            }
-        }
-        cursorX = x + s.length();
+        int x = cursorX;
+        for (int i = 0; i < s.length(); i++) x = put(x, s.charAt(i), curFg, curBg);
+        cursorX = x;
         touch();
     }
 
     /** Schreibt Text mit Farben pro Zeichen (Hex-Ziffern 0–f wie bei CC). */
     public synchronized void blit(String s, String fgs, String bgs) {
-        int x = cursorX, y = cursorY;
-        if (y >= 0 && y < height) {
-            for (int i = 0; i < s.length(); i++) {
-                int px = x + i;
-                if (px < 0) continue;
-                if (px >= width) break;
-                char c = s.charAt(i);
-                text[y][px] = c < 32 ? '?' : c;
-                fg[y][px] = (byte) hexColor(fgs.charAt(i), curFg);
-                bg[y][px] = (byte) hexColor(bgs.charAt(i), curBg);
-            }
-        }
-        cursorX = x + s.length();
+        int x = cursorX;
+        for (int i = 0; i < s.length(); i++) x = put(x, s.charAt(i), hexColor(fgs.charAt(i), curFg), hexColor(bgs.charAt(i), curBg));
+        cursorX = x;
         touch();
+    }
+
+    /** Setzt ein Zeichen in die Cursorzeile und liefert die Spalte dahinter; breite Zeichen belegen zwei Felder. */
+    private int put(int x, char c, int f, int b) {
+        if (c == '\t' || c == Unicode.FILLER) c = ' ';
+        if (c < 32) c = '?';
+        boolean wide = Unicode.width(c) == 2;
+        if (wide && x == width - 1) cell(x, ' ', f, b);   // passt nicht mehr ganz hinein
+        else {
+            cell(x, c, f, b);
+            if (wide) cell(x + 1, Unicode.FILLER, f, b);
+        }
+        return x + (wide ? 2 : 1);
+    }
+
+    private void cell(int x, char c, int f, int b) {
+        int y = cursorY;
+        if (y < 0 || y >= height || x < 0 || x >= width) return;
+        char[] row = text[y];
+        // die andere Hälfte eines überschriebenen breiten Zeichens verschwindet mit
+        if (row[x] == Unicode.FILLER && x > 0 && c != Unicode.FILLER) row[x - 1] = ' ';
+        if (x + 1 < width && row[x + 1] == Unicode.FILLER) row[x + 1] = ' ';
+        row[x] = c;
+        fg[y][x] = (byte) f;
+        bg[y][x] = (byte) b;
     }
 
     private static int hexColor(char c, int def) {
@@ -199,7 +202,7 @@ public final class Terminal {
     }
 
     public synchronized String getLine(int y) {
-        return y >= 0 && y < height ? new String(text[y]) : null;
+        return y >= 0 && y < height ? new String(text[y]).replace(String.valueOf(Unicode.FILLER), "") : null;
     }
 
     /** Pixelebene (oder null). */

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "g": "minecraft:glass_pane",
+    "p": "minecraft:piston"
+  },
+  "pattern": [
+    "EgE",
+    "KpK",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:printer"
+  }
+}

@@ -192,7 +192,7 @@ final class EditorBuffer {
             lines.set(line, cur() + rest);
             return;
         }
-        int to = word ? wordLeft() : col - 1;
+        int to = word ? wordLeft() : cur().offsetByCodePoints(col, -1);
         String c = cur();
         // Einrückung in 2er-Schritten löschen
         if (!word && c.substring(0, col).isBlank() && col >= 2) to = col - 2 + (col % 2);
@@ -214,7 +214,7 @@ final class EditorBuffer {
             return;
         }
         checkpoint("delete");
-        int to = word ? wordRight() : col + 1;
+        int to = word ? wordRight() : cur().offsetByCodePoints(col, 1);
         lines.set(line, c.substring(0, col) + c.substring(to));
     }
 
@@ -299,7 +299,7 @@ final class EditorBuffer {
     }
 
     void left(boolean word) {
-        if (col > 0) col = word ? wordLeft() : col - 1;
+        if (col > 0) col = word ? wordLeft() : cur().offsetByCodePoints(col, -1);
         else if (line > 0) {
             line--;
             col = cur().length();
@@ -307,7 +307,7 @@ final class EditorBuffer {
     }
 
     void right(boolean word) {
-        if (col < cur().length()) col = word ? wordRight() : col + 1;
+        if (col < cur().length()) col = word ? wordRight() : cur().offsetByCodePoints(col, 1);
         else if (line + 1 < lines.size()) {
             line++;
             col = 0;

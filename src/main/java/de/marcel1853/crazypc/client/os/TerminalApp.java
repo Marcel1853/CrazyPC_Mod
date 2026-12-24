@@ -212,7 +212,7 @@ final class TerminalApp extends OsApp {
     @Override
     public boolean charTyped(CharacterEvent e) {
         int cp = e.codepoint();
-        if (os.computer.isRunning() && cp >= 32 && cp <= 255 && cp != 127) os.send(ComputerActionPayload.CHAR, 0, 0, 0, e.codepointAsString());
+        if (os.computer.isRunning() && de.marcel1853.crazypc.computer.Unicode.typeable(cp)) os.send(ComputerActionPayload.CHAR, 0, 0, 0, e.codepointAsString());
         return true;
     }
 }

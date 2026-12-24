@@ -213,6 +213,37 @@ def coolant():
     return outline(img)
 
 
+def tablet():
+    """Tablet: heller Rahmen, darauf der Desktop mit Fenster und Leiste, oben die Funkwellen."""
+    img = new()
+    rect(img, 4, 3, 27, 28, ALU[3]); bevel(img, 4, 3, 27, 28, ALU)
+    glass(img, 6, 5, 25, 25)
+    rect(img, 8, 11, 19, 20, GRAPHITE[2]); rect(img, 8, 11, 19, 12, BLUE[3])
+    for i, n in enumerate((16, 13, 17)):
+        rect(img, 10, 14 + i * 2, n, 14 + i * 2, GREEN[4] if i == 0 else ALU[4])
+    accent(img, 6, 25, 24); accent(img, 6, 25, 25)
+    for r in range(3):
+        rect(img, 20 + r * 2, 9 - r, 20 + r * 2, 9, BLUE[5])
+    rect(img, 14, 27, 17, 27, GRAPHITE[1])
+    return outline(img)
+
+
+def printout():
+    """Ausdruck: Blatt mit Eselsohr, Bild und Textzeilen."""
+    img = new()
+    white = [(150, 154, 160), (190, 194, 200), (222, 225, 229), (240, 242, 244), (250, 251, 252)]
+    for y in range(3, 29):
+        for x in range(6, 26):
+            if x - y < 17:
+                px(img, x, y, white[4] if x < 25 else white[2])
+    rect(img, 20, 4, 21, 8, white[1]); rect(img, 20, 8, 25, 8, white[1])
+    rect(img, 9, 6, 17, 7, BLUE[2])
+    rect(img, 9, 11, 22, 18, BLUE[4]); rect(img, 9, 16, 22, 18, GREEN[2]); rect(img, 18, 12, 20, 14, (255, 214, 90))
+    for i, n in enumerate((22, 20, 21)):
+        rect(img, 9, 21 + i * 2, n, 21 + i * 2, white[0])
+    return outline(img)
+
+
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
     img.save(os.path.join(OUT, name + ".png"))
@@ -222,7 +253,7 @@ ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": h
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
          "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
-         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "facade": facade()}
+         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
 for t in (1, 2, 3):
     ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)

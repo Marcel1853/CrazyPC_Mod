@@ -42,9 +42,10 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     final FilesApp files = new FilesApp(this);
     final SystemApp system = new SystemApp(this);
     final BlueprintApp blueprint = new BlueprintApp(this);
+    final PaintApp paint = new PaintApp(this);
     final WikiApp wiki = new WikiApp(this);
     final SettingsApp settings = new SettingsApp(this);
-    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, wiki, settings);
+    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, paint, wiki, settings);
     final DeviceList devices = new DeviceList(this);
     private Shell shell;
     private OsSettings.Style shown;
@@ -106,13 +107,11 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
 
     void openFile(String path) {
         Recent.add(computer, path);
-        if (path.endsWith(".bp")) {
-            show(blueprint);
-            blueprint.open(path);
-            return;
-        }
-        show(editor);
-        editor.open(path);
+        boolean bp = path.endsWith(".bp"), img = path.endsWith(".img");
+        show(bp ? blueprint : img ? paint : editor);
+        if (bp) blueprint.open(path);
+        else if (img) paint.open(path);
+        else editor.open(path);
     }
 
     /** Startet ein Programm in der Shell und zeigt das Terminal. */
@@ -377,7 +376,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
 
     @Override
     public void onClose() {
-        if (editor.hasUnsaved() || blueprint.hasUnsaved()) {
+        if (editor.hasUnsaved() || blueprint.hasUnsaved() || paint.hasUnsaved()) {
             confirm(tr("Ungespeicherte Änderungen"), tr("Ohne Speichern schließen?"), tr("Schließen"), super::onClose);
             return;
         }

@@ -65,7 +65,7 @@ final class TerminalSelection {
             StringBuilder line = new StringBuilder();
             for (int col = from(row); col < to(row, width); col++) {
                 char c = t.charAt(col, row);
-                line.append(c == 0 ? ' ' : c);
+                if (c != de.marcel1853.crazypc.computer.Unicode.FILLER) line.append(c == 0 ? ' ' : c);
             }
             char edge = t.charAt(width - 1, row);
             boolean wraps = row < last && edge != ' ' && edge != 0;   // bis zum Rand voll: geht in der nächsten Reihe weiter

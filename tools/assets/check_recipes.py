@@ -12,7 +12,7 @@ import sys
 RES = sys.argv[1]
 D = os.path.join(RES, "data")
 FOUND = {"rubber_log", "stripped_rubber_log", "rubber_leaves", "rubber_sapling", "tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "raw_tin", "raw_silver"}
-NO_RECIPE = {"chunk_anchor", "creative_energy", "broken_part"}                  # Beute, Kreativmodus, kaputtes Teil
+NO_RECIPE = {"chunk_anchor", "creative_energy", "broken_part", "printout"}                  # Beute, Kreativmodus, kaputtes Teil
 items = {os.path.basename(p)[:-5] for p in glob.glob(f"{RES}/assets/crazypc/items/*.json")}
 
 

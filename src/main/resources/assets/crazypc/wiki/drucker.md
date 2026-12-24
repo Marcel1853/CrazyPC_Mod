@@ -1,0 +1,42 @@
+# Drucker und Fax
+Druckt Texte und Bilder auf Papier. Den Ausdruck hängst du in einen Rahmen oder klebst ihn an die Wand.
+
+@items crazypc:printer crazypc:printout
+
+## Drucken
+Leg **Papier** und **Tinte** ein: Tintenbeutel oder Farbstoff, eins reicht für 8 Seiten. Verbinde den Drucker mit dem Computer, direkt daneben oder mit einem [Netzwerkkabel](leitungen). Trichter und Item-Pipe füllen ihn auch.
+
+| Befehl | Wirkung |
+|---|---|
+| `drucken <datei> [kopien]` | druckt Text oder ein Bild (`.img`) |
+| `faxen <nummer> <datei>` | schickt es an einen anderen Drucker |
+
+Bilder malst du in der App [Malen](malen), dort gibt es auch einen Knopf zum Drucken.
+
+## Aufhängen
+Rechtsklick mit dem Ausdruck an eine Wand klebt ihn dort fest. Noch ein Rechtsklick dreht ihn, ein Schlag nimmt ihn wieder ab. In einen Rahmen passt er auch.
+
+## Fax
+Jeder Drucker hat eine eigene **Faxnummer**, sie steht oben im Fenster. Leg einen Ausdruck in den Scanner, tipp die Nummer ein und klick auf **Faxen**. Mit **Kopie** vervielfältigst du ihn.
+
+Beide Drucker erreichen sich, wenn sie am selben Netz mit einem laufenden Computer hängen oder wenn die Computer an beiden Enden über [Funk](funk) verbunden sind. Wer keine Faxe will, schaltet das im Fenster ab.
+
+## Mit einem Programm
+```lua
+local p = peripheral.find("printer")
+p.printText("Vorrat: 64 Eisen", "Liste")
+p.print{image = image.load("bild.img"), title = "Karte", copies = 2}
+p.fax(101, "Bitte Kohle nachlegen")
+```
+
+| Funktion | Wirkung |
+|---|---|
+| `print{text, image, title, copies, size, color}` | druckt eine Seite; `size` 1 bis 4, `color` z. B. `colors.red` |
+| `printText(text[, titel, kopien])` | Text, lange Texte auf mehrere Seiten |
+| `printImage(bild[, titel, kopien])` | Bild, höchstens 128 × 128 Punkte |
+| `printScreen([titel, kopien])` | was dein Programm mit [gpu](grafik) gemalt hat |
+| `fax(nummer[, text, titel])` | faxen, ohne Text das Blatt im Scanner |
+| `copy([anzahl])` | Blatt im Scanner kopieren |
+| `getPaper()`, `getInk()`, `getQueue()`, `getState()`, `getNumber()` | Vorräte, Warteschlange, Zustand, Faxnummer |
+
+Ist alles gedruckt, kommt das Ereignis `printed`. Kommt ein Fax an, meldet er `fax` mit Nummer und Titel.

@@ -24,6 +24,13 @@ public final class VoiceBridge {
 
         void stop(SoundGroup owner);
 
+        /** Mikrofon des einen Spielers an den anderen weitergeben, bis {@link #hangUp} kommt. */
+        default void connect(java.util.UUID a, java.util.UUID b) {
+        }
+
+        default void hangUp(java.util.UUID a, java.util.UUID b) {
+        }
+
         /** Ist jemand mit Voice-Chat höchstens range Blöcke von einer der Stellen entfernt? */
         default boolean near(ServerLevel level, List<BlockPos> spots, int range) {
             for (ServerPlayer p : level.players()) {
@@ -56,7 +63,18 @@ public final class VoiceBridge {
         return i != null && i.near(level, spots, range);
     }
 
-    static boolean hears(ServerPlayer p) {
+    /** Telefongespräch verbinden; ohne Voice-Chat passiert nichts. */
+    public static void connect(java.util.UUID a, java.util.UUID b) {
+        Impl i = impl;
+        if (i != null) i.connect(a, b);
+    }
+
+    public static void hangUp(java.util.UUID a, java.util.UUID b) {
+        Impl i = impl;
+        if (i != null) i.hangUp(a, b);
+    }
+
+    public static boolean hears(ServerPlayer p) {
         Impl i = impl;
         return i != null && i.hears(p);
     }

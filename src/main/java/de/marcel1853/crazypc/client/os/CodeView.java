@@ -264,10 +264,10 @@ final class CodeView {
         double rel = mx - (x + gutter(font, t) - t.scrollX);
         int col = 0, acc = 0;
         while (col < s.length()) {
-            int cw = font.width(s.substring(col, col + 1));
+            int next = s.offsetByCodePoints(col, 1), cw = font.width(s.substring(col, next));
             if (acc + cw / 2.0 > rel) break;
             acc += cw;
-            col++;
+            col = next;
         }
         return new int[]{l, col};
     }

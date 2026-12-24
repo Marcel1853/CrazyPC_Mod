@@ -303,5 +303,18 @@
   "message.crazypc.view_power": "nur Strom",
   "message.crazypc.view_items": "nur Item-Pipes",
   "message.crazypc.view_water": "nur Wasser",
-  "message.crazypc.view_redstone": "nur Redstone"
+  "message.crazypc.view_redstone": "nur Redstone",
+  "block.crazypc.printer": "Drucker",
+  "block.crazypc.phone": "Telefon",
+  "block.crazypc.accelerator": "Rechen-Beschleuniger",
+  "item.crazypc.printout": "Ausdruck",
+  "item.crazypc.tablet": "Tablet",
+  "entity.crazypc.poster": "Ausdruck an der Wand",
+  "tooltip.crazypc.printout": "Rechtsklick: an die Wand kleben oder in einen Rahmen hängen",
+  "tooltip.crazypc.tablet_new": "Schleichen + Rechtsklick auf einen Computer: koppeln",
+  "tooltip.crazypc.tablet_link": "Gekoppelt mit Computer #%s",
+  "message.crazypc.tablet_paired": "Gekoppelt mit Computer #%s",
+  "message.crazypc.tablet_unpaired": "Erst koppeln: Schleichen + Rechtsklick auf einen Computer",
+  "message.crazypc.tablet_no_link": "Keine Verbindung: Der Computer muss laufen und über Funk erreichbar sein",
+  "message.crazypc.accelerator": "Aufgaben erledigt: %s"
 }

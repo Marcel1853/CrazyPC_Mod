@@ -237,9 +237,7 @@ final class HomeShell extends Shell {
         int max = Math.max(1, (ch - 24) / 11);
         List<String> lines = new ArrayList<>();
         for (int i = t.getHeight() - 1; i >= 0 && lines.size() < max; i--) {
-            StringBuilder b = new StringBuilder();
-            for (int k = 0; k < t.getWidth(); k++) b.append(t.charAt(k, i));
-            String s = b.toString().stripTrailing();
+            String s = t.getLine(i).stripTrailing();
             if (!s.isBlank()) lines.add(0, s);
         }
         for (int i = 0; i < lines.size(); i++) g.text(os.font(), cut(lines.get(i), cw - 18), cx + 9, cy + 21 + i * 11, Theme.TEXT, false);

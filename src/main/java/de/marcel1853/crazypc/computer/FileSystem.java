@@ -206,6 +206,13 @@ public final class FileSystem {
         r.mount.write(r.sub, content, append);
     }
 
+    /** Schreibt rohe Bytes, z. B. Ton. */
+    public void writeBytes(String path, byte[] data) {
+        Resolved r = resolve(path);
+        if (r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Ist ein Verzeichnis"));
+        r.mount.writeBytes(r.sub, data);
+    }
+
     public void makeDir(String path) {
         Resolved r = resolve(path);
         if (r.mount.exists(r.sub) && !r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Datei existiert bereits"));

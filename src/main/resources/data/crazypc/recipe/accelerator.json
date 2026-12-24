@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "D": "minecraft:diamond",
+    "H": "crazypc:microchip",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "HDH",
+    "W2W",
+    "PKP"
+  ],
+  "result": {
+    "id": "crazypc:accelerator"
+  }
+}

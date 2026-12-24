@@ -2,32 +2,6 @@
 
 Gesammelt am 24.12.2026. Hier steht, was noch kommt; Fertiges wandert nach `ERLEDIGT.md`.
 
-## Drucker und Fax
-
-- [ ] **Drucker:** gemalte Bilder und Texte ausdrucken. Den Ausdruck in einen Rahmen hängen oder direkt an die Wand kleben
-- [ ] **Fax:** Ausdrucke über Netzwerk oder Funk an einen anderen Drucker schicken, damit sich Spieler gegenseitig etwas zufaxen können
-
-## Telefon
-
-- [ ] Spieler telefonieren über Simple Voice Chat miteinander. Vorher prüfen, ob die Schnittstelle das hergibt
-- [ ] Ohne den Voice-Mod muss das Telefon trotzdem gehen, z. B. als Textgespräch
-
-## Tablet
-
-- [ ] **Kein eigener Computer** – das wäre zu einfach. Es ist Bildschirm und Fernbedienung für einen echten PC
-- [ ] Erst am PC koppeln. Der PC muss laufen und über Funk erreichbar sein, sonst zeigt es „Keine Verbindung“
-- [ ] Sicherheitsblock beachten: Wer nicht ins Netz darf, kommt auch mit dem Tablet nicht hinein
-
-## Unicode im Terminal
-
-- [ ] Alle Schriftzeichen tippen und anzeigen, auch Kyrillisch, Griechisch, Chinesisch und Emojis. Anzeigen geht schon teilweise, tippen nur Zeichen bis „ÿ“
-- [ ] Breite Zeichen brauchen zwei Felder, sonst überlappen sie
-
-## Aus crickets-peripherals
-
-- [ ] **Rechen-Beschleuniger:** Block für Prüfsummen, Verschlüsselung und Ton-Umrechnung, damit das nicht der Computer langsam in Lua macht
-- Festplatten-Block: haben wir schon (Festplatten im Computer, Netzwerkspeicher, Laufwerk nimmt HDD, SSD und NVMe)
-
 ## Elektrische Eisenbahn
 
 Großes Vorhaben, gedacht für später im Spiel. Ähnlicher Umfang wie bei bekannten Eisenbahn-Mods, aber alles elektrisch, am Computer

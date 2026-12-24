@@ -535,6 +535,17 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [~] Englische Seiten (22.12.): `wiki/en/` mit eigenem Index, gleiche Seiten-IDs; bei nicht-deutscher Spielsprache
       geladen (fehlende Seite → deutsch). Oberflächentexte der Wiki in den lang-Dateien. `check_wiki.py` prüft beide Sprachen
 
+## Bürogeräte, Tablet und Unicode (Marcel, 24.12.)
+- [x] Drucker `crazypc:printer`: druckt Text und Bilder, Kopierer; Ausdruck in den Rahmen oder direkt an die Wand
+- [x] Fax mit eigener Nummer über Kabel oder Funk, Befehle `drucken` und `faxen`
+- [x] CrazyOS-App „Malen“ (`.img`), dazu die Lua-Bibliothek `image`
+- [x] Telefon `crazypc:phone`: Sprache über Simple Voice Chat, ohne den Mod als Textgespräch; Programme können abnehmen
+- [~] Echte Sprache zwischen zwei Spielern ist noch nicht ausprobiert, dafür braucht es zwei Leute
+- [x] Tablet `crazypc:tablet`: Bildschirm eines gekoppelten, laufenden PCs in Funkreichweite, Sicherheitsblock gilt
+- [x] Rechen-Beschleuniger `crazypc:accelerator`: Prüfsummen, AES, Packen, Zufall, Musik in kleine WAV umwandeln
+- [x] Unicode: alle Schriftzeichen tippen und anzeigen, breite Zeichen belegen zwei Felder, Lua-Bibliothek `unicode`
+- [x] Wiki, Editor-Vorschläge und Bausteine auf Deutsch und Englisch, 6 neue Spieltests, im Spiel angesehen
+
 ## Ausstellung zum Ansehen
 - Welt „CrazyPC Flach“, bei x = 30–62, z = 20–31: fast alle Blöcke nebeneinander. Neu aufbauen: `/function schau:schau`
   (Datenpaket `schau` in der Welt). Das Radio dort ist absichtlich aus.

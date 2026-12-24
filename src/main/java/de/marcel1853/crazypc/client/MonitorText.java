@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.client;
 
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.computer.Terminal;
+import de.marcel1853.crazypc.computer.Unicode;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
@@ -70,10 +71,10 @@ final class MonitorText {
         List<FormattedCharSequence> parts = new ArrayList<>();
         int pos = 0;   // Stift in halben Pixeln
         for (int col = 0; col < w; col++) {
-            char c = t.charAt(col, row);
-            if (c == ' ' || c == 0) continue;
-            String s = String.valueOf(c);
-            int x = col * MonitorRenderer.CELL_W * 2 + MonitorRenderer.CELL_W - font.width(s) + 1;
+            int c = Unicode.at(t, col, row);
+            if (c < 0) continue;
+            String s = Character.toString(c);
+            int x = col * MonitorRenderer.CELL_W * 2 + MonitorRenderer.CELL_W * Unicode.width(c) - font.width(s) + 1;
             pad(parts, x - pos);
             parts.add(FormattedCharSequence.codepoint(c, Style.EMPTY.withColor(Terminal.displayColor(t.fgAt(col, row), color) & 0xFFFFFF)));
             pos = x + Math.round(font.getSplitter().stringWidth(s) * 2);

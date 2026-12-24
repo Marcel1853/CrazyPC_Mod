@@ -30,5 +30,7 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `music_signal` | beim Empfang hat das Lied gewechselt – mit Frequenz und Titel (`nil` = kein Sender), siehe [music](music) |
 | `chat` | ein Spieler hat in der Nähe geschrieben – mit Spieler, Text und ob es geheim war, siehe [Chat-Gerät](chatgeraet) |
 | `keycard`, `keypad` | jemand hat eine Karte vorgehalten oder einen Code eingegeben – siehe [Keycard und Nummernpad](tueren) |
+| `printed`, `fax` | der Drucker ist fertig oder hat ein Fax bekommen – siehe [Drucker und Fax](drucker) |
+| `phone_ring`, `phone_message`, `phone_end` | das Telefon klingelt, jemand schreibt, Gespräch zu Ende – siehe [Telefon](telefon) |
 | `player_enter`, `player_leave` | ein Spieler kommt oder geht – siehe [Sensor-Station](sensorstation) |
 | `terminate` | jemand hat Strg+T gedrückt |

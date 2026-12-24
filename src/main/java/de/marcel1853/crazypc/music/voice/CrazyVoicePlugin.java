@@ -14,6 +14,8 @@ import de.maxhenkel.voicechat.api.events.VoicechatServerStoppedEvent;
 public class CrazyVoicePlugin implements VoicechatPlugin {
     public static final String CATEGORY = "crazypc_radio";
 
+    private volatile @org.jspecify.annotations.Nullable VoiceRadio radio;
+
     @Override
     public String getPluginId() {
         return CrazyPC.MODID;
@@ -26,9 +28,13 @@ public class CrazyVoicePlugin implements VoicechatPlugin {
             api.registerVolumeCategory(api.volumeCategoryBuilder().setId(CATEGORY).setName("Radio (CrazyPC)")
                     .setNameTranslationKey("voicechat.crazypc.radio").setDescription("Musik aus CrazyPC-Radios")
                     .setDescriptionTranslationKey("voicechat.crazypc.radio.description").build());
-            VoiceBridge.set(new VoiceRadio(api));
+            VoiceBridge.set(radio = new VoiceRadio(api));
             CrazyPC.LOGGER.info("Simple Voice Chat gefunden: Radio-Musik läuft über den Voice-Chat");
         });
-        events.registerEvent(VoicechatServerStoppedEvent.class, e -> VoiceBridge.set(null));
+        events.registerEvent(VoicechatServerStoppedEvent.class, e -> VoiceBridge.set(radio = null));
+        events.registerEvent(de.maxhenkel.voicechat.api.events.MicrophonePacketEvent.class, e -> {
+            VoiceRadio r = radio;
+            if (r != null) r.microphone(e);
+        });
     }
 }

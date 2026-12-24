@@ -49,7 +49,7 @@ end
 teile.label = part{
   init = function(self)
     self.text = self.text or ""
-    self.w = self.w or #self.text
+    self.w = self.w or unicode.width(self.text)
   end,
   draw = function(self, p, x, y, t, bg)
     p:clear(x, y, self.w, self.h, bg)
@@ -64,7 +64,7 @@ teile.label = part{
 teile.button = part{
   init = function(self)
     self.text = self.text or "OK"
-    self.w = self.w or #self.text + 4
+    self.w = self.w or unicode.width(self.text) + 4
   end,
   draw = function(self, p, x, y, t, bg)
     p:clear(x, y, self.w, self.h, bg)
@@ -86,7 +86,7 @@ teile.button = part{
 teile.switch = part{
   init = function(self)
     self.text, self.value = self.text or "", self.value or false
-    self.w = self.w or #self.text + 6
+    self.w = self.w or unicode.width(self.text) + 6
   end,
   draw = function(self, p, x, y, t, bg)
     p:clear(x, y, self.w, self.h, bg)
@@ -251,7 +251,10 @@ teile.input = part{
     p:box((x - 1) * p.cw + 1, (y - 1) * p.ch + 1, self.w * p.cw, self.h * p.ch, self.focused and t.line or t.raised, 1)
     local s = self.text .. (self.focused and "_" or "")
     if s == "" then p:text(x + 1, y, self.hint or "", t.muted, self.w - 2)
-    else p:text(x + 1, y, s:sub(-(self.w - 2)), t.text) end
+    else
+      while s ~= "" and unicode.width(s) > self.w - 2 do s = s:sub(unicode.next(s, 0) + 1) end
+      p:text(x + 1, y, s, t.text)
+    end
   end,
   press = function(self)
     self.app.focus = self
@@ -263,7 +266,7 @@ teile.input = part{
   end,
   key = function(self, k)
     if k == keys.backspace and self.text ~= "" then
-      self:set{text = self.text:sub(1, -2)}
+      self:set{text = self.text:sub(1, unicode.prev(self.text, #self.text))}
       if self.onChange then self:onChange(self.text) end
     elseif k == keys.enter and self.onEnter then self:onEnter(self.text) end
   end,

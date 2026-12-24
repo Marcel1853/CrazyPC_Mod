@@ -230,7 +230,7 @@ final class FilesApp extends OsApp {
     }
 
     private static String type(FsCache.Entry e) {
-        String t = e.dir() ? tr("Ordner") : e.name().endsWith(".lua") ? tr("Lua-Programm") : e.name().endsWith(".bp") ? "Blueprint" : tr("Datei");
+        String t = e.dir() ? tr("Ordner") : e.name().endsWith(".lua") ? tr("Lua-Programm") : e.name().endsWith(".bp") ? "Blueprint" : e.name().endsWith(".img") ? tr("Bild") : tr("Datei");
         return e.readOnly() ? t + tr(" (nur lesen)") : t;
     }
 

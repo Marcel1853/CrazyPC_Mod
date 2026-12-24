@@ -346,7 +346,7 @@ public final class ComputerUnit implements ComputerHost {
             TerminalPayload payload = UnitStats.payload(this, false);
             viewers.removeIf(id -> {
                 ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
-                if (p == null || p.level() != level || !RemoteConsoles.inReach(p, owner.ownerPos(), 64)) return true;
+                if (p == null || p.level() != level || !RemoteConsoles.stillWatching(p, owner.ownerPos())) return true;
                 PacketDistributor.sendToPlayer(p, payload);
                 return false;
             });

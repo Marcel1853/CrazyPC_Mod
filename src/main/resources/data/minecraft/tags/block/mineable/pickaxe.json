@@ -50,6 +50,9 @@
     "crazypc:power_meter",
     "crazypc:player_locker",
     "crazypc:card_reader",
-    "crazypc:keypad"
+    "crazypc:keypad",
+    "crazypc:printer",
+    "crazypc:phone",
+    "crazypc:accelerator"
   ]
 }

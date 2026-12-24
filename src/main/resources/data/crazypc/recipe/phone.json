@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "K": "crazypc:small_parts",
+    "N": "minecraft:note_block"
+  },
+  "pattern": [
+    "ENE",
+    "KHK",
+    "E1E"
+  ],
+  "result": {
+    "id": "crazypc:phone"
+  }
+}

@@ -53,7 +53,7 @@ end
 -- Text; der Hintergrund bleibt durchsichtig, was über max hinausgeht, wird gekürzt
 function Painter:text(x, y, s, color, max)
   s = tostring(s)
-  if max and #s > max then s = max > 1 and s:sub(1, max - 1) .. "…" or s:sub(1, math.max(0, max)) end
+  if max and unicode.width(s) > max then s = max > 1 and unicode.fit(s, max - 1) .. "…" or unicode.fit(s, math.max(0, max)) end
   if y < 1 or y > self.h then return end
   self.out.setBackgroundColor(colors.black)
   self.out.setTextColor(color or ui.theme.text)

@@ -85,6 +85,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PlayerLocker>> PLAYER_LOCKER =
             BLOCK_ENTITIES.register("player_locker", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PlayerLocker::new, ModBlocks.PLAYER_LOCKER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.print.Printer>> PRINTER =
+            BLOCK_ENTITIES.register("printer", () -> new BlockEntityType<>(de.marcel1853.crazypc.print.Printer::new, ModBlocks.PRINTER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.phone.Phone>> PHONE =
+            BLOCK_ENTITIES.register("phone", () -> new BlockEntityType<>(de.marcel1853.crazypc.phone.Phone::new, ModBlocks.PHONE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.accel.Accelerator>> ACCELERATOR =
+            BLOCK_ENTITIES.register("accelerator", () -> new BlockEntityType<>(de.marcel1853.crazypc.accel.Accelerator::new, ModBlocks.ACCELERATOR.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.CardReader>> CARD_READER =
             BLOCK_ENTITIES.register("card_reader", () -> new BlockEntityType<>(de.marcel1853.crazypc.door.CardReader::new, ModBlocks.CARD_READER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.Keypad>> KEYPAD =

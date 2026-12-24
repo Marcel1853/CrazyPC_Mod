@@ -30,6 +30,7 @@ public final class NodeLibrary {
         BlockNodes.add(this);
         WebNodes.add(this);
         StationNodes.add(this);
+        OfficeNodes.add(this);
         lua();
     }
 

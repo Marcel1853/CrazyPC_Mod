@@ -30,9 +30,16 @@ public final class RemoteConsoles {
                 && player.distanceToSqr(Vec3.atCenterOf(console)) <= CONSOLE_RANGE * CONSOLE_RANGE;
     }
 
-    /** Darf der Spieler den Computer an unitPos bedienen? Direkt in Reichweite oder über eine Konsole in der Nähe. */
+    /** Bekommt ein Zuschauer weiter das Bild? Reißt die Verbindung eines Tablets, geht sein Fenster zu. */
+    public static boolean stillWatching(ServerPlayer player, BlockPos unitPos) {
+        if (inReach(player, unitPos, 64)) return true;
+        de.marcel1853.crazypc.tablet.TabletItem.lost(player, unitPos);
+        return false;
+    }
+
+    /** Darf der Spieler den Computer an unitPos bedienen? Direkt in Reichweite, mit einem Tablet oder über eine Konsole in der Nähe. */
     public static boolean inReach(ServerPlayer player, BlockPos unitPos, double range) {
-        if (player.distanceToSqr(Vec3.atCenterOf(unitPos)) <= range * range) return true;
+        if (player.distanceToSqr(Vec3.atCenterOf(unitPos)) <= range * range || de.marcel1853.crazypc.tablet.TabletItem.connected(player, unitPos)) return true;
         BlockPos console = GRANTS.get(player.getUUID());
         if (console == null || !nearConsole(player, console)) return false;
         Level level = player.level();

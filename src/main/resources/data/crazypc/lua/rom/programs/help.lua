@@ -9,7 +9,7 @@ local topics = {
   hardware = "Teile: Schleichen + Rechtsklick auf den Computer. CPU = Tempo, RAM = Speichergrenzen, "
     .. "HDD/SSD/NVMe = Speicher, GPU = Farben + Pixelgrafik (optional). Lüfter/Kühlkörper/Wasserkühler gegen Hitze. "
     .. "'hw watch' zeigt die Auslastung.",
-  apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, http, colors, keys, textutils, parallel, shell.",
+  apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, http, image, unicode, colors, keys, textutils, parallel, shell.",
   internet = "Programme von anderen: 'import <adresse> [datei]' oder 'import run <adresse>'. Adresse: Pastebin-Code, GitHub-Seite "
     .. "oder nutzer/projekt/datei.lua. Auch 'pastebin get/run <code>' und 'wget <adresse>'. Lua: h = http.get(adresse); h.readAll().",
   monitor = "Monitor: 'monitor <seite> <programm>' oder peripheral.wrap(<seite>). Erweiterter Monitor: Farbe + Touch "
@@ -31,6 +31,8 @@ local topics = {
   laufwerk = "Laufwerk: Diskette (128 KB) oder USB-Stick (512 KB / 2 MB / 8 MB) einstecken, erscheint als /disk. "
     .. "Neue Festplatte: ins Laufwerk stecken, 'clone' kopiert alles hinüber, dann einbauen. "
     .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
+  drucker = "Drucker: 'drucken <datei> [kopien]' druckt Text oder Bilder (.img aus der App Malen), 'faxen <nummer> <datei>' schickt sie an einen anderen Drucker. "
+    .. "Lua: p = peripheral.find('printer'); p.printText(text[, titel]), p.fax(nummer, text). Ausführlich: Wiki 'Drucker und Fax'.",
   netzwerk = "Netzwerk: Netzwerkleitungen verlegen (bis 4 Leitungen pro Block), gleiche Farbe = gleiches Netz. Geräte an der Leitung "
     .. "heißen z. B. monitor_0 (peripheral.getNames). Nachrichten: network.send(id, nachricht[, protokoll]), "
     .. "network.broadcast(nachricht), network.receive([protokoll][, sek]) -> von, nachricht; network.getComputers(), "
@@ -53,7 +55,7 @@ if os.getLanguage() == "en" then
     hardware = "Parts: sneak + right-click the computer. CPU = speed, RAM = memory limits, "
       .. "HDD/SSD/NVMe = storage, GPU = colors + pixel graphics (optional). Fan/heatsink/water block against heat. "
       .. "'hw watch' shows the load.",
-    apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, http, colors, keys, textutils, parallel, shell.",
+    apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, http, image, unicode, colors, keys, textutils, parallel, shell.",
     internet = "Programs from others: 'import <address> [file]' or 'import run <address>'. Address: Pastebin code, GitHub page "
       .. "or user/project/file.lua. Also 'pastebin get/run <code>' and 'wget <address>'. Lua: h = http.get(address); h.readAll().",
     monitor = "Monitor: 'monitor <side> <program>' or peripheral.wrap(<side>). Advanced monitor: color + touch "
@@ -75,6 +77,8 @@ if os.getLanguage() == "en" then
     drive = "Drive: insert a floppy disk (128 KB) or USB stick (512 KB / 2 MB / 8 MB), it appears as /disk. "
       .. "New hard drive: put it into the drive, 'clone' copies everything, then install it. "
       .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
+    printer = "Printer: 'drucken <file> [copies]' prints text or images (.img from the Paint app), 'faxen <number> <file>' sends them to another printer. "
+      .. "Lua: p = peripheral.find('printer'); p.printText(text[, title]), p.fax(number, text). More: wiki 'Printer and Fax'.",
     network = "Network: lay network conduits (up to 4 conduits per block), same color = same network. Devices on the conduit "
       .. "are called e.g. monitor_0 (peripheral.getNames). Messages: network.send(id, message[, protocol]), "
       .. "network.broadcast(message), network.receive([protocol][, sec]) -> from, message; network.getComputers(), "

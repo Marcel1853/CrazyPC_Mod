@@ -180,6 +180,11 @@ shaped("card_reader", ["EgE", "WHW", "P1P"])
 shaped("keypad", ["BBB", "BgB", "P1P"], B=M + "stone_button")
 shaped("keycard", ["EEE", "WHW"], 4)
 
+shaped("printer", ["EgE", "KpK", "P1P"])
+shaped("phone", ["ENE", "KHK", "E1E"])
+shaped("accelerator", ["HDH", "W2W", "PKP"])
+shaped("tablet", ["EgE", "WHW", "EQE"], Q="radio_modem")
+
 # ================ Leitungen ================
 shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)
 shaped("power_cable", ["UUU", "CRC", "UUU"], 8)

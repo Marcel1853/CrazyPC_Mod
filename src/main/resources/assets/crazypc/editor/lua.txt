@@ -309,6 +309,19 @@ getMaxSpeakers()||so viele Lautsprecher schafft die Karte|speakers this card can
 get(adresse)|get(address)|Text aus dem Internet holen|fetch text from the internet
 checkURL(adresse)|checkURL(address)|ist die Adresse erlaubt?|is the address allowed?
 resolve(adresse)|resolve(address)|Adresse des Rohtexts finden|find the address of the raw text
+[unicode]
+width(text)||Breite in Feldern, Emojis zählen doppelt|width in cells, emojis count twice
+len(text)||Zahl der Zeichen|number of characters
+sub(text, von, bis)|sub(text, from, to)|Ausschnitt nach Zeichen|part of the text by characters
+char(nummer, …)|char(number, …)|Zeichen aus Unicode-Nummern|characters from Unicode numbers
+code(text, stelle)|code(text, position)|Unicode-Nummer eines Zeichens|Unicode number of a character
+fit(text, felder)|fit(text, cells)|kürzen, bis es in so viele Felder passt|shorten until it fits into that many cells
+next(text, position)||Position nach dem nächsten Zeichen|position after the next character
+prev(text, position)||Position vor dem letzten Zeichen|position before the last character
+[image]
+load(datei)|load(file)|Bild aus der App Malen laden (.img)|load an image from the Paint app (.img)
+save(datei, bild)|save(file, image)|Bild speichern|save an image
+size(bild)|size(image)|Breite, Höhe|width, height
 [@monitor]
 write(text)||Text an der Cursorposition|text at the cursor position
 blit(text, farben, hintergrund)|blit(text, colors, background)|Text mit Farbe je Zeichen (0–f)|text with a color per character (0–f)
@@ -461,6 +474,44 @@ find(item)||wo liegt es? {[Behälter] = Anzahl}|where is it? {[container] = coun
 move(von, nach, item, anzahl)|move(from, to, item, count)|Items verschicken, "*" = egal|send items, "*" = any
 setAuto(an)|setAuto(on)|Pipe auch von selbst arbeiten lassen|let the pipe also work on its own
 isAuto()||arbeitet die Pipe auch von selbst?|does the pipe also work on its own?
+[@printer]
+print({text, image, title, copies, size, color})||Seite drucken, liefert die Zahl der Seiten|print a page, returns the number of pages
+printText(text, titel, kopien)|printText(text, title, copies)|Text drucken|print text
+printImage(bild, titel, kopien)|printImage(image, title, copies)|Bild drucken, höchstens 128 × 128|print an image, at most 128 × 128
+printScreen(titel, kopien)|printScreen(title, copies)|die eigene Pixelgrafik drucken|print your own pixel graphics
+fax(nummer, text, titel)|fax(number, text, title)|faxen; ohne Text das Blatt im Scanner|send a fax; without text the sheet in the scanner
+copy(anzahl)|copy(count)|Blatt im Scanner kopieren|copy the sheet in the scanner
+getNumber()||eigene Faxnummer|own fax number
+getPaper()||Blätter im Fach|sheets in the tray
+getInk()||so viele Seiten reicht die Tinte|the ink lasts for this many pages
+getQueue()||Seiten, die noch gedruckt werden|pages still to be printed
+getState()||"idle", "printing", "no_paper", "no_ink" oder "full"|"idle", "printing", "no_paper", "no_ink" or "full"
+size()||Anzahl der Plätze|number of slots
+list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
+getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
+pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items in ein anderes Inventar schieben|move items to another inventory
+pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items aus einem anderen Inventar holen|get items from another inventory
+[@phone]
+getNumber()||eigene Nummer|own number
+getState()||"idle", "dialing", "ringing" oder "talking"|"idle", "dialing", "ringing" or "talking"
+getCaller()||Nummer und Name am anderen Ende|number and name at the other end
+dial(nummer)|dial(number)|anrufen|call a number
+answer()||abnehmen, dein Programm hält dann den Hörer|answer, your program then holds the receiver
+hangUp()||auflegen oder ablehnen|hang up or decline
+say(text, name)||Text ins Gespräch schreiben|write a text into the call
+[@accelerator]
+hash(text, verfahren)|hash(text, method)|Prüfsumme: "sha256", "sha512", "sha1", "md5", "crc32"|checksum: "sha256", "sha512", "sha1", "md5", "crc32"
+hashFile(datei, verfahren)|hashFile(file, method)|Prüfsumme einer Datei|checksum of a file
+hmac(text, schlüssel)|hmac(text, key)|Prüfsumme mit Schlüssel (HMAC-SHA256)|checksum with a key (HMAC-SHA256)
+encrypt(text, schlüssel)|encrypt(text, key)|verschlüsseln (AES)|encrypt (AES)
+decrypt(text, schlüssel)|decrypt(text, key)|entschlüsseln; nil bei falschem Schlüssel|decrypt; nil if the key is wrong
+encode(text)||in Base64 verwandeln|turn into Base64
+decode(text)||Base64 zurückverwandeln|turn Base64 back
+compress(text)||Text packen|pack a text
+decompress(text)||gepackten Text entpacken|unpack a packed text
+random(von, bis)|random(from, to)|echte Zufallszahl|true random number
+token(bytes)||zufälliger Schlüssel als Text|random key as text
+convertAudio(von, nach, abtastrate, bits)|convertAudio(from, to, rate, bits)|Musik in eine kleine WAV umwandeln|convert music into a small WAV
 [event]
 key||Taste gedrückt: Nummer|key pressed: number
 key_up||Taste losgelassen|key released
@@ -486,6 +537,11 @@ music_end||Lied ist zu Ende|song has ended
 chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device
 keycard||Karte gelesen: Nummer, Name, Spieler, bekannt, Gerät|card read: id, name, player, known, device
 keypad||Code eingegeben: Code, Spieler, richtig, Gerät|code entered: code, player, correct, device
+printed||Drucker ist fertig: Gerät|printer is done: device
+fax||Fax angekommen: Nummer, Titel, Gerät|fax received: number, title, device
+phone_ring||Telefon klingelt: Nummer, Name, Gerät|phone rings: number, name, device
+phone_message||Text am Telefon: Text, Name, Gerät|text on the phone: text, name, device
+phone_end||Gespräch zu Ende: Gerät|call ended: device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device
 player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

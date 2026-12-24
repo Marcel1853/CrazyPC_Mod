@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,on=false": {
+      "model": "crazypc:block/office_v1/printer"
+    },
+    "facing=east,on=false": {
+      "model": "crazypc:block/office_v1/printer",
+      "y": 90
+    },
+    "facing=south,on=false": {
+      "model": "crazypc:block/office_v1/printer",
+      "y": 180
+    },
+    "facing=west,on=false": {
+      "model": "crazypc:block/office_v1/printer",
+      "y": 270
+    },
+    "facing=north,on=true": {
+      "model": "crazypc:block/office_v1/printer_on"
+    },
+    "facing=east,on=true": {
+      "model": "crazypc:block/office_v1/printer_on",
+      "y": 90
+    },
+    "facing=south,on=true": {
+      "model": "crazypc:block/office_v1/printer_on",
+      "y": 180
+    },
+    "facing=west,on=true": {
+      "model": "crazypc:block/office_v1/printer_on",
+      "y": 270
+    }
+  }
+}

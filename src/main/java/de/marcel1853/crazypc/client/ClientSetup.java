@@ -40,6 +40,7 @@ public final class ClientSetup {
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);
         modBus.addListener(MachineRenderer::registerModels);
+        PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
@@ -87,6 +88,8 @@ public final class ClientSetup {
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
         event.register(ModMenus.LOCKER.get(), LockerScreen::new);
         event.register(ModMenus.DOOR.get(), DoorScreen::new);
+        event.register(ModMenus.PRINTER.get(), PrinterScreen::new);
+        event.register(ModMenus.PHONE.get(), PhoneScreen::new);
         event.register(ModMenus.CONDUIT.get(), ConduitScreen::new);
     }
 
@@ -103,6 +106,7 @@ public final class ClientSetup {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
+        event.register(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, (p, ctx) -> PhoneScreen.receive(p));
         event.register(de.marcel1853.crazypc.door.DoorStatePayload.TYPE, (p, ctx) -> DoorScreen.receive(p));
         event.register(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, (p, ctx) -> SecurityScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));

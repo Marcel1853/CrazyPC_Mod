@@ -135,6 +135,16 @@ public final class ModBlocks {
             BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> PLAYER_LOCKER =
             BLOCKS.registerBlock("player_locker", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PlayerLocker::new, false), ModBlocks::machine);
+    /** Drucker mit Fax und Scanner. */
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> PRINTER =
+            BLOCKS.registerBlock("printer", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.print.Printer::new, false), p -> machine(p));
+    /** Telefon mit eigener Nummer. */
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> PHONE =
+            BLOCKS.registerBlock("phone", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.phone.Phone::new, false), p -> machine(p));
+    /** Rechen-Beschleuniger. */
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> ACCELERATOR =
+            BLOCKS.registerBlock("accelerator", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.accel.Accelerator::new, false), p -> machine(p));
+
     /** Türschlösser: Kartenleser und Nummernpad, so schwer abzubauen wie der Sicherheitsblock. */
     public static final DeferredBlock<de.marcel1853.crazypc.door.DoorLockBlock> CARD_READER =
             BLOCKS.registerBlock("card_reader", p -> new de.marcel1853.crazypc.door.DoorLockBlock(p, de.marcel1853.crazypc.door.CardReader::new), p -> machine(p).strength(10.0f, 1200.0f));

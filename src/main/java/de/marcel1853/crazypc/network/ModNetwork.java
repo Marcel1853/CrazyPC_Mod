@@ -30,6 +30,7 @@ public final class ModNetwork {
         r.playToClient(ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, de.marcel1853.crazypc.security.SecurityListPayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.door.DoorStatePayload.TYPE, de.marcel1853.crazypc.door.DoorStatePayload.CODEC);
+        r.playToClient(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, de.marcel1853.crazypc.phone.PhoneStatePayload.CODEC);
         r.playToClient(RadioPayload.TYPE, RadioPayload.CODEC);
         r.playToClient(TrackDataPayload.TYPE, TrackDataPayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
@@ -40,6 +41,7 @@ public final class ModNetwork {
         r.playToServer(de.marcel1853.crazypc.security.SecurityActionPayload.TYPE, de.marcel1853.crazypc.security.SecurityActionPayload.CODEC,
                 de.marcel1853.crazypc.security.SecurityActionPayload::handle);
         r.playToServer(de.marcel1853.crazypc.door.DoorActionPayload.TYPE, de.marcel1853.crazypc.door.DoorActionPayload.CODEC, de.marcel1853.crazypc.door.DoorActionPayload::handle);
+        r.playToServer(de.marcel1853.crazypc.phone.PhoneActionPayload.TYPE, de.marcel1853.crazypc.phone.PhoneActionPayload.CODEC, de.marcel1853.crazypc.phone.PhoneActionPayload::handle);
         r.playToServer(FsRequestPayload.TYPE, FsRequestPayload.CODEC, FsNetwork::handle);
         r.playToServer(TrackRequestPayload.TYPE, TrackRequestPayload.CODEC, TrackRequestPayload::handle);
     }
@@ -73,7 +75,8 @@ public final class ModNetwork {
             case ComputerActionPayload.KEY -> c.queueEvent("key", (double) p.a(), p.b() == 1);
             case ComputerActionPayload.KEY_UP -> c.queueEvent("key_up", (double) p.a());
             case ComputerActionPayload.CHAR -> {
-                if (!p.text().isEmpty()) c.queueEvent("char", p.text().substring(0, 1));
+                int cp = p.text().isEmpty() ? 0 : p.text().codePointAt(0);
+                if (de.marcel1853.crazypc.computer.Unicode.typeable(cp)) c.queueEvent("char", Character.toString(cp));
             }
             case ComputerActionPayload.PASTE -> {
                 String text = p.text().replace("\r", "").split("\n", 2)[0];

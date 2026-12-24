@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "Q": "crazypc:radio_modem",
+    "W": "#c:wires/copper",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "EgE",
+    "WHW",
+    "EQE"
+  ],
+  "result": {
+    "id": "crazypc:tablet"
+  }
+}

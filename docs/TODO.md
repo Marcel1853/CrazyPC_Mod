@@ -26,6 +26,7 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Zu mehreren testen
 
+- [ ] Telefon: zwei Spieler mit Simple Voice Chat reden miteinander
 - [ ] Zu zweit auf dem Testserver
 - [ ] Monitore, Touch, Musik, Funk und Blueprint-Programme müssen bei allen gleich ankommen, auch bei Spielern, die später
       dazukommen; mit und ohne Simple Voice Chat

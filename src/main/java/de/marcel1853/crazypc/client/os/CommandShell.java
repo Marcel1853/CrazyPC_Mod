@@ -15,7 +15,7 @@ import java.util.List;
 /** Oberfläche „Kommandozentrale“: feste Felder nebeneinander in einer Leuchtfarbe, Bereiche wie Karteikarten oben. */
 final class CommandShell extends Shell {
     private static final int BAR = 14, GAP = 8, SIDE = 232;
-    private static final String[] NAMES = {"ARBEIT", "DATEIEN", "BLUEPRINT", "SYSTEM", "WIKI", "EINSTELLUNGEN"};
+    private static final String[] NAMES = {"ARBEIT", "DATEIEN", "BLUEPRINT", "SYSTEM", "MALEN", "WIKI", "EINSTELLUNGEN"};
 
     /** Ein Feld mit Rahmen; app = null bei reinen Anzeigen. */
     private record Pane(String title, OsApp app, int x, int y, int w, int h) {
@@ -39,7 +39,8 @@ final class CommandShell extends Shell {
             case 1 -> new OsApp[]{os.files};
             case 2 -> new OsApp[]{os.blueprint};
             case 3 -> new OsApp[]{os.system};
-            case 4 -> new OsApp[]{os.wiki};
+            case 4 -> new OsApp[]{os.paint};
+            case 5 -> new OsApp[]{os.wiki};
             default -> new OsApp[]{os.settings};
         };
     }
@@ -163,7 +164,7 @@ final class CommandShell extends Shell {
     private void drawFooter(GuiGraphicsExtractor g) {
         int fy = y + h - BAR, tx = x + 6;
         g.fill(x, fy, x + w, y + h, Theme.PANEL_LIGHT);
-        String[][] keys = {{"Alt+1–6", tr("Bereich wechseln")}, {tr("Klick"), tr("Feld wählen")}, {tr("Strg+S"), tr("Speichern")}, {"F5", tr("Starten")}, {tr("Strg+T"), tr("Abbrechen")}, {"Esc", tr("Schließen")}};
+        String[][] keys = {{"Alt+1–7", tr("Bereich wechseln")}, {tr("Klick"), tr("Feld wählen")}, {tr("Strg+S"), tr("Speichern")}, {"F5", tr("Starten")}, {tr("Strg+T"), tr("Abbrechen")}, {"Esc", tr("Schließen")}};
         for (String[] k : keys) {
             int need = os.font().width(k[0]) + os.font().width(k[1]) + 18;
             if (tx + need > x + w) break;

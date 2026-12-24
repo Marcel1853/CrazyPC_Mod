@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.client;
 
 import de.marcel1853.crazypc.computer.PixelBuffer;
 import de.marcel1853.crazypc.computer.Terminal;
+import de.marcel1853.crazypc.computer.Unicode;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Util;
@@ -43,15 +44,13 @@ public final class TerminalView {
             g.blit(PixelTextures.get(layer, color), x, y, x + w * CELL_W, y + h * CELL_H, 0, 1, 0, 1);
         }
         // Zeichen
-        char[] one = new char[1];
         for (int row = 0; row < h; row++) {
             for (int col = 0; col < w; col++) {
-                char c = t.charAt(col, row);
-                if (c == ' ' || c == 0) continue;
-                one[0] = c;
-                String s = new String(one);
+                int cp = Unicode.at(t, col, row);
+                if (cp < 0) continue;
+                String s = Character.toString(cp);
                 int cw = font.width(s);
-                g.text(font, s, x + col * CELL_W + (CELL_W - cw + 1) / 2, y + row * CELL_H + 1,
+                g.text(font, s, x + col * CELL_W + (CELL_W * Unicode.width(cp) - cw + 1) / 2, y + row * CELL_H + 1,
                         Terminal.displayColor(t.fgAt(col, row), color), false);
             }
         }

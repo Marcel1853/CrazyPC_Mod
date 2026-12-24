@@ -120,7 +120,7 @@ public class KeyboardScreen extends Screen {
     @Override
     public boolean charTyped(CharacterEvent e) {
         int cp = e.codepoint();
-        if (computer.isRunning() && cp >= 32 && cp <= 255 && cp != 127) send(ComputerActionPayload.CHAR, 0, 0, e.codepointAsString());
+        if (computer.isRunning() && de.marcel1853.crazypc.computer.Unicode.typeable(cp)) send(ComputerActionPayload.CHAR, 0, 0, e.codepointAsString());
         return true;
     }
 

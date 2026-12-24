@@ -36,7 +36,7 @@ local function drawLine(y)
   term.setBackgroundColor(colors.black)
   term.clearLine()
   if not line then return end
-  local visible = line:sub(sx + 1, sx + w)
+  local visible = unicode.fit(line:sub(sx + 1), w)
   if not color then term.write(visible) return end
   local i = 1
   while i <= #visible do
@@ -71,11 +71,13 @@ end
 local function redraw()
   for y = 1, h - 1 do drawLine(y) end
   drawStatus()
-  term.setCursorPos(cx - sx, cy - sy)
+  term.setCursorPos(unicode.width(lines[cy]:sub(sx + 1, cx - 1)) + 1, cy - sy)
 end
 
 local function clampScroll()
-  if cx - sx < 1 then sx = cx - 1 elseif cx - sx > w then sx = cx - w end
+  local line = lines[cy]
+  if cx - sx < 1 then sx = cx - 1 elseif cx - sx > w then sx = unicode.next(line, cx - w - 1) end
+  while sx < cx - 1 and unicode.width(line:sub(sx + 1, cx - 1)) >= w do sx = unicode.next(line, sx) end
   if cy - sy < 1 then sy = cy - 1 elseif cy - sy > h - 1 then sy = cy - (h - 1) end
 end
 
@@ -122,9 +124,9 @@ while true do
     elseif p1 == keys.up then if cy > 1 then cy = cy - 1; cx = math.min(cx, #lines[cy] + 1) end
     elseif p1 == keys.down then if cy < #lines then cy = cy + 1; cx = math.min(cx, #lines[cy] + 1) end
     elseif p1 == keys.left then
-      if cx > 1 then cx = cx - 1 elseif cy > 1 then cy = cy - 1; cx = #lines[cy] + 1 end
+      if cx > 1 then cx = unicode.prev(lines[cy], cx - 1) + 1 elseif cy > 1 then cy = cy - 1; cx = #lines[cy] + 1 end
     elseif p1 == keys.right then
-      if cx <= #lines[cy] then cx = cx + 1 elseif cy < #lines then cy = cy + 1; cx = 1 end
+      if cx <= #lines[cy] then cx = unicode.next(lines[cy], cx - 1) + 1 elseif cy < #lines then cy = cy + 1; cx = 1 end
     elseif p1 == keys.home then cx = 1
     elseif p1 == keys["end"] then cx = #lines[cy] + 1
     elseif p1 == keys.pageUp then cy = math.max(1, cy - (h - 2)); cx = math.min(cx, #lines[cy] + 1)
@@ -141,8 +143,9 @@ while true do
     elseif p1 == keys.backspace and not readOnly then
       if cx > 1 then
         local l = lines[cy]
-        lines[cy] = l:sub(1, cx - 2) .. l:sub(cx)
-        cx = cx - 1
+        local before = unicode.prev(l, cx - 1)
+        lines[cy] = l:sub(1, before) .. l:sub(cx)
+        cx = before + 1
       elseif cy > 1 then
         cx = #lines[cy - 1] + 1
         lines[cy - 1] = lines[cy - 1] .. lines[cy]
@@ -152,7 +155,7 @@ while true do
       modified = true
     elseif p1 == keys.delete and not readOnly then
       local l = lines[cy]
-      if cx <= #l then lines[cy] = l:sub(1, cx - 1) .. l:sub(cx + 1)
+      if cx <= #l then lines[cy] = l:sub(1, cx - 1) .. l:sub(unicode.next(l, cx - 1) + 1)
       elseif cy < #lines then lines[cy] = l .. lines[cy + 1]; table.remove(lines, cy + 1) end
       modified = true
     end

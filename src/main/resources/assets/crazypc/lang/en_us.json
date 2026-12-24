@@ -303,5 +303,18 @@
   "message.crazypc.view_power": "power only",
   "message.crazypc.view_items": "item pipes only",
   "message.crazypc.view_water": "water only",
-  "message.crazypc.view_redstone": "redstone only"
+  "message.crazypc.view_redstone": "redstone only",
+  "block.crazypc.printer": "Printer",
+  "block.crazypc.phone": "Phone",
+  "block.crazypc.accelerator": "Compute Accelerator",
+  "item.crazypc.printout": "Printout",
+  "item.crazypc.tablet": "Tablet",
+  "entity.crazypc.poster": "Printout on the wall",
+  "tooltip.crazypc.printout": "Right-click: stick to a wall or put into an item frame",
+  "tooltip.crazypc.tablet_new": "Sneak + right-click a computer: pair",
+  "tooltip.crazypc.tablet_link": "Paired with computer #%s",
+  "message.crazypc.tablet_paired": "Paired with computer #%s",
+  "message.crazypc.tablet_unpaired": "Pair it first: sneak + right-click a computer",
+  "message.crazypc.tablet_no_link": "No connection: the computer must be running and reachable by radio",
+  "message.crazypc.accelerator": "Jobs done: %s"
 }

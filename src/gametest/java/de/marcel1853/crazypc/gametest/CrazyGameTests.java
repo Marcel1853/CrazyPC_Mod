@@ -78,6 +78,12 @@ public final class CrazyGameTests {
             add(r, "item_pipe_computer", StationTests::itemPipe);
             add(r, "festplatte_umzug", StationTests::umzug);
             add(r, "powah_kraftwerke", StationTests::powah);
+            add(r, "buero_befehle", OfficeTests::befehle);
+            add(r, "drucker_fax", OfficeTests::drucker);
+            add(r, "fax_telefon_funk", OfficeTests::funk);
+            add(r, "telefon_spieler", OfficeTests::telefon);
+            add(r, "tablet", OfficeTests::tablet);
+            add(r, "ton_umwandeln", OfficeTests::ton);
             add(r, "tuer_karte", DoorTests::karte);
             add(r, "fassade", FacadeTests::fassade);
             add(r, "tuer_code", DoorTests::code);

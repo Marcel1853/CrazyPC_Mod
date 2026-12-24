@@ -109,6 +109,13 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);
     public static final DeferredItem<BlockItem> PLAYER_LOCKER = ITEMS.registerSimpleBlockItem(ModBlocks.PLAYER_LOCKER);
 
+    public static final DeferredItem<BlockItem> PRINTER = ITEMS.registerSimpleBlockItem(ModBlocks.PRINTER);
+    /** Ausdruck: Karte mit Bild und Text, für Rahmen oder direkt an die Wand. */
+    public static final DeferredItem<de.marcel1853.crazypc.print.PrintoutItem> PRINTOUT = ITEMS.registerItem("printout", de.marcel1853.crazypc.print.PrintoutItem::new);
+    public static final DeferredItem<BlockItem> PHONE = ITEMS.registerSimpleBlockItem(ModBlocks.PHONE);
+    public static final DeferredItem<BlockItem> ACCELERATOR = ITEMS.registerSimpleBlockItem(ModBlocks.ACCELERATOR);
+    /** Tablet: Bildschirm eines gekoppelten Computers für unterwegs. */
+    public static final DeferredItem<de.marcel1853.crazypc.tablet.TabletItem> TABLET = ITEMS.registerItem("tablet", de.marcel1853.crazypc.tablet.TabletItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<BlockItem> CARD_READER = ITEMS.registerSimpleBlockItem(ModBlocks.CARD_READER);
     public static final DeferredItem<BlockItem> KEYPAD = ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<de.marcel1853.crazypc.door.KeycardItem> KEYCARD = ITEMS.registerItem("keycard", de.marcel1853.crazypc.door.KeycardItem::new, p -> p.stacksTo(16));

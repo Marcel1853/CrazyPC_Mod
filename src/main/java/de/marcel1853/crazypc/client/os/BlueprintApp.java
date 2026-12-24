@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.blueprint.Graph;
 import de.marcel1853.crazypc.blueprint.LuaCompiler;
@@ -37,10 +39,10 @@ final class BlueprintApp extends OsApp {
     private String lua = "";
     PopupList popup;
     final Deque<String> undo = new ArrayDeque<>(), redo = new ArrayDeque<>();
-    private final FlatButton save = new FlatButton("Speichern", Theme.VIOLET, true, () -> files.save(null));
-    private final FlatButton run = new FlatButton("▶ Ausführen", Theme.OK, false, () -> files.runProgram());
-    final FlatButton open = new FlatButton("Datei ▾", Theme.MUTED, false, this::fileMenu);
-    private final FlatButton toEditor = new FlatButton("Im Editor öffnen", Theme.ACCENT, false, () -> files.showLua());
+    private final FlatButton save = new FlatButton(tr("Speichern"), Theme.VIOLET, true, () -> files.save(null));
+    private final FlatButton run = new FlatButton(tr("▶ Ausführen"), Theme.OK, false, () -> files.runProgram());
+    final FlatButton open = new FlatButton(tr("Datei ▾"), Theme.MUTED, false, this::fileMenu);
+    private final FlatButton toEditor = new FlatButton(tr("Im Editor öffnen"), Theme.ACCENT, false, () -> files.showLua());
     private int contentX, contentW;
 
     BlueprintApp(DesktopScreen os) {
@@ -145,7 +147,7 @@ final class BlueprintApp extends OsApp {
         if (graph == null) files.newGraph();
         if (dirty) {
             dirty = false;
-            LuaCompiler.Result r = LuaCompiler.compile(graph, module().isEmpty() ? "programm" : module());
+            LuaCompiler.Result r = LuaCompiler.compile(graph, module().isEmpty() ? tr("programm") : module());
             warnings = r.warnings();
             lua = r.lua();
         }
@@ -190,7 +192,7 @@ final class BlueprintApp extends OsApp {
             rx -= 4;
         }
         // Dateiname in der Mitte; Klick = Speichern unter
-        String name = path == null ? "Unbenannt.bp" : path;
+        String name = path == null ? tr("Unbenannt.bp") : path;
         int space = rx - bx - 30;
         String shown = font().plainSubstrByWidth(name, space);
         if (shown.length() < name.length()) shown = font().plainSubstrByWidth(name, space - 6) + "…";
@@ -205,7 +207,7 @@ final class BlueprintApp extends OsApp {
             ex += 8;
         }
         g.text(font(), "✎", ex, y + 7, hover ? Theme.ACCENT : Theme.MUTED, false);
-        if (hover) tooltip("Umbenennen / Speichern unter …", mx, my);
+        if (hover) tooltip(tr("Umbenennen / Speichern unter …"), mx, my);
     }
 
     private void drawTabs(GuiGraphicsExtractor g, int mx, int my) {
@@ -224,7 +226,7 @@ final class BlueprintApp extends OsApp {
             tx += tw + 4;
         }
         if (luaTab) {
-            String hint = "Erzeugt · nur lesen · ändern im Graph";
+            String hint = tr("Erzeugt · nur lesen · ändern im Graph");
             g.text(font(), hint, contentX + contentW - font().width(hint) - 10, ty + 5, Theme.MUTED, false);
         }
     }
@@ -248,11 +250,11 @@ final class BlueprintApp extends OsApp {
         g.fill(contentX, sy, contentX + contentW, sy + 1, Theme.BORDER);
         int sx = contentX + 8;
         sx = stat(g, sx, sy, "ZOOM", Math.round(canvas.zoom() * 100) + " %", Theme.TEXT);
-        sx = stat(g, sx, sy, "BAUSTEINE", String.valueOf(graph.nodes().size()), Theme.TEXT);
-        sx = stat(g, sx, sy, "VERBINDUNGEN", String.valueOf(graph.links.size()), Theme.TEXT);
-        String state = warnings.isEmpty() ? "✓ bereit" : warnings.size() + (warnings.size() == 1 ? " Hinweis" : " Hinweise");
+        sx = stat(g, sx, sy, tr("BAUSTEINE"), String.valueOf(graph.nodes().size()), Theme.TEXT);
+        sx = stat(g, sx, sy, tr("VERBINDUNGEN"), String.valueOf(graph.links.size()), Theme.TEXT);
+        String state = warnings.isEmpty() ? tr("✓ bereit") : warnings.size() + (warnings.size() == 1 ? tr(" Hinweis") : tr(" Hinweise"));
         stat(g, sx, sy, "STATUS", state, warnings.isEmpty() ? Theme.OK : Theme.WARN);
-        String hint = luaTab ? "Mausrad: scrollen" : "Rechtsklick: Baustein · Ziehen: verbinden · Pos1: alles";
+        String hint = luaTab ? tr("Mausrad: scrollen") : tr("Rechtsklick: Baustein · Ziehen: verbinden · Pos1: alles");
         int hw = font().width(hint);
         if (contentX + contentW - hw - 8 > sx + 120) g.text(font(), hint, contentX + contentW - hw - 8, sy + 4, Theme.alpha(Theme.MUTED, 0xAA), false);
     }
@@ -282,12 +284,12 @@ final class BlueprintApp extends OsApp {
 
     private void fileMenu() {
         List<PopupList.Item> items = new ArrayList<>();
-        items.add(PopupList.Item.of("Neu", Theme.MUTED, files::newBlueprint));
-        items.add(PopupList.Item.of("Öffnen …", Theme.MUTED, files::openMenu));
-        items.add(PopupList.Item.of("Speichern   Strg+S", Theme.VIOLET, () -> files.save(null)));
-        items.add(PopupList.Item.of("Speichern unter …", Theme.VIOLET, files::saveAs));
-        items.add(PopupList.Item.of("Alles zeigen   Pos1", Theme.MUTED, () -> canvas.fit(graph)));
-        items.add(PopupList.Item.of(canvas.minimap.visible ? "Übersicht ausblenden" : "Übersicht einblenden", Theme.MUTED,
+        items.add(PopupList.Item.of(tr("Neu"), Theme.MUTED, files::newBlueprint));
+        items.add(PopupList.Item.of(tr("Öffnen …"), Theme.MUTED, files::openMenu));
+        items.add(PopupList.Item.of(tr("Speichern   Strg+S"), Theme.VIOLET, () -> files.save(null)));
+        items.add(PopupList.Item.of(tr("Speichern unter …"), Theme.VIOLET, files::saveAs));
+        items.add(PopupList.Item.of(tr("Alles zeigen   Pos1"), Theme.MUTED, () -> canvas.fit(graph)));
+        items.add(PopupList.Item.of(canvas.minimap.visible ? tr("Übersicht ausblenden") : tr("Übersicht einblenden"), Theme.MUTED,
                 () -> canvas.minimap.visible = !canvas.minimap.visible));
         popup = new PopupList(null, items, false).place(font(), open.x + open.w - 130, open.y + 16, x, y, w, h);
     }

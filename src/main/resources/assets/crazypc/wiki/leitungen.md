@@ -1,10 +1,10 @@
 # Leitungen verlegen
-Netzwerkkabel und Wasserleitungen verlegst du wie bei Ender IO: Mehrere Leitungen teilen sich einen Block und laufen ordentlich nebeneinander her. In einen Block passen bis zu **4 Leitungen**. Jede Art hat überall denselben festen Platz, auch wenn sie allein liegt – darum laufen Strecken, Ecken und Abzweige immer gerade weiter. Die Leitungen sind dunkle Rohre mit einem Streifen: blau für Wasser, orange für Strom, beim Netzwerk in der Kabelfarbe.
+Wasser, Strom, Items und Netzwerk verlegst du wie bei Ender IO: Mehrere Leitungen teilen sich einen Block und laufen ordentlich nebeneinander her. In einen Block passen bis zu **4 Leitungen**. Jede Art hat überall denselben festen Platz, auch wenn sie allein liegt – darum laufen Strecken, Ecken und Abzweige immer gerade weiter. Die Leitungen sind dunkle Rohre mit einem Streifen: blau für Wasser, orange für Strom, türkis für Items, beim Netzwerk in ihrer Farbe.
 
-@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:wrench
+@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:wrench crazypc:conduit_upgrade_1
 
 ## So geht's
-1. Nimm ein Kabel oder eine Wasserleitung in die Hand und klicke auf einen Block. Dort entsteht ein Leitungsbündel.
+1. Nimm eine Leitung in die Hand und klicke auf einen Block. Dort entsteht ein Leitungsbündel.
 2. Klickst du mit einer anderen Leitung auf das Bündel, kommt sie einfach dazu.
 3. Leitungen verbinden sich von selbst mit Nachbarbündeln und mit Geräten daneben. An Geräten siehst du eine Anschlussplatte mit einem Kästchen je Leitung.
 4. Wo mehrere Leitungen abbiegen oder abzweigen, sitzt ein dunkler Kasten.
@@ -13,36 +13,55 @@ Netzwerkkabel und Wasserleitungen verlegst du wie bei Ender IO: Mehrere Leitunge
 | Platz | Leitung |
 |---|---|
 | 1 | Wasserleitung |
-| 2 | Stromkabel |
-| 3 | Netzwerkkabel Weiß, Orange, Magenta, Hellblau, Gelb, Limette, Rosa, Grau |
-| 4 | Netzwerkkabel Hellgrau, Türkis, Lila, Blau, Braun, Grün, Rot, Schwarz |
+| 2 | Stromleitung |
+| 3 | Netzwerkleitung Weiß, Orange, Magenta, Hellblau, Gelb, Limette, Rosa, Grau |
+| 4 | Netzwerkleitung Hellgrau, Türkis, Lila, Blau, Braun, Grün, Rot, Schwarz **oder** die Itemleitung |
 
-In einem Block hat also jeweils ein Netzwerkkabel aus jeder Farbgruppe Platz – zum Beispiel Limette und Rot, aber nicht Limette und Gelb.
+In einem Block hat also jeweils eine Netzwerkleitung aus jeder Farbgruppe Platz – zum Beispiel Limette und Rot, aber nicht Limette und Gelb.
 
 ## Leitungen wieder entfernen
 | Aktion | Wirkung |
 |---|---|
 | Schleichen + Rechtsklick mit einer Leitung | genau diese Leitung herausnehmen |
 | Schleichen + Rechtsklick mit dem Schraubenschlüssel | die angezielte Leitung herausnehmen |
-| Bündel abbauen | alle Leitungen fallen heraus |
+| Abbauen (Linksklick) | nur die umrandete Leitung fällt heraus |
 
 ## Anschlüsse einstellen
 Rechtsklick mit dem **Schraubenschlüssel** (oder leerer Hand) auf einen Anschluss öffnet sein Fenster. Jede Leitung hat dort einen eigenen Reiter.
 
 | Leitung | Schalter |
 |---|---|
-| Stromkabel | **Einfügen** (Strom ins Gerät) und **Entnehmen** (Strom aus dem Gerät) |
-| Netzwerkkabel, Wasserleitung | **Verbunden** an oder aus |
+| Stromleitung, Itemleitung, Wasserleitung am Tank | **Einfügen** (ins Gerät) und **Entnehmen** (aus dem Gerät) |
+| Netzwerkleitung, Wasserleitung an Pumpe, Radiator, Computer | **Verbunden** an oder aus |
 
-Der Pfeil am Kästchen zeigt, wohin der Strom darf. Sind beide Schalter aus, ist die Leitung an diesem Gerät getrennt.
+Der Pfeil am Kästchen zeigt die Richtung. Sind beide Schalter aus, ist die Leitung an diesem Gerät getrennt.
+
+| Einstellung | Wirkung |
+|---|---|
+| **Redstone** (jede Leitung) | *immer an*, nur *mit Signal* oder nur *ohne Signal*. Das Signal muss am Leitungsblock mit diesem Anschluss ankommen. |
+| **Verteilung** (Items, Wasser) | welches Ziel beim Entnehmen zuerst dran ist: *reihum*, *nächstes*, *fernstes* oder *zufällig* |
+| **Filter** (Items, Wasser) | bis zu 9 Items; *Nur diese* oder *Alles außer*. Bei Wasser klickst du mit einem vollen Eimer hinein. Das Item wird nicht verbraucht. |
+| **Upgrade** (Items, Wasser) | Leitungs-Upgrade I, II oder III am Entnahme-Anschluss: 4-, 16- oder 64-fache Menge |
 
 > Tipp: So trennst du einzelne Geräte vom Netz, ohne die Leitung umzulegen.
+
+## Items verschieben
+Die **Itemleitung** schließt an alles mit Inventar an: Kisten, Öfen, Trichter und Maschinen aus anderen Mods.
+1. Verbinde die Inventare mit der Itemleitung. Am Anfang steht jeder Anschluss auf **Einfügen**.
+2. Öffne den Anschluss an der Kiste, aus der geholt werden soll, und schalte **Entnehmen** ein und **Einfügen** aus.
+3. Die Leitung holt bis zu **16 Items pro Sekunde** je Entnahme-Anschluss und verteilt sie reihum.
+
+Steht ein Anschluss auf beidem, ist die Kiste ein Zwischenlager: Sie nimmt, was sonst nirgends hinpasst, und füllt die Ziele. Welche Seite du anschließt, zählt – ein Ofen nimmt von oben Zutaten, von der Seite Brennstoff und gibt unten Fertiges ab.
+
+## Von Tank zu Tank pumpen
+Verbinde beide Tanks mit der Wasserleitung und stelle den Anschluss am vollen Tank auf **nur Entnehmen**. Dann fließt **1 Eimer pro Sekunde** in die anderen Tanks, auch in Tanks und Maschinen aus anderen Mods. Stehen alle Anschlüsse auf beidem, fließt nichts – so bleibt ein Kühlkreislauf in Ruhe.
 
 ## Welche Leitungen gibt es?
 | Leitung | Wofür |
 |---|---|
-| Netzwerkkabel (16 Farben) | verbindet Computer, Server und Geräte – siehe [Netzwerk](netzwerk) |
+| Netzwerkleitung (16 Farben) | verbindet Computer, Server und Geräte – siehe [Netzwerk](netzwerk) |
 | Wasserleitung | verbindet Pumpe, Radiator, Wasserkühler und Tank – siehe [Wasserkühlung](wasserkuehlung) |
-| Stromkabel | bringt Strom zu Computern, Racks und Pumpen – siehe [Stromkabel](stromnetz) |
+| Itemleitung | bringt Items von Kiste zu Kiste oder Maschine |
+| Stromleitung | bringt Strom zu Computern, Racks und Pumpen – siehe [Stromleitung](stromnetz) |
 
-Kabel färbst du mit Farbstoff um: ein Kabel und ein Farbstoff, oder acht Kabel um einen Farbstoff herum.
+Netzwerkleitungen färbst du mit Farbstoff um: eine Leitung und ein Farbstoff, oder acht Leitungen um einen Farbstoff herum.

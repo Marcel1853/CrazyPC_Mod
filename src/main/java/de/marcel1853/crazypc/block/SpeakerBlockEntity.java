@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.Peripheral;
 import de.marcel1853.crazypc.computer.PeripheralProvider;
@@ -94,7 +96,7 @@ public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvide
             for (NoteBlockInstrument i : NoteBlockInstrument.values()) {
                 if (i.getSerializedName().equalsIgnoreCase(name)) inst = i;
             }
-            if (inst == null) throw new LuaError("Unbekanntes Instrument: " + name);
+            if (inst == null) throw new LuaError(tr("Unbekanntes Instrument: ") + name);
             if (!take(c)) return Args.ret(false);
             float pitch = (float) Math.pow(2.0, (note - 12) / 12.0);
             play(c, inst.getSoundEvent(), volume, pitch, true);
@@ -102,7 +104,7 @@ public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvide
         }));
         m.put("playSound", LuaFunction.of("playSound", (s, a) -> {
             Identifier id = Identifier.tryParse(Args.checkString(a, 0, "playSound"));
-            if (id == null) throw new LuaError("Ungültiger Sound-Name");
+            if (id == null) throw new LuaError(tr("Ungültiger Sound-Name"));
             float volume = (float) Math.max(0, Math.min(3, Args.optNumber(a, 1, "playSound", 1)));
             float pitch = (float) Math.max(0.5, Math.min(2, Args.optNumber(a, 2, "playSound", 1)));
             if (!take(c)) return Args.ret(false);

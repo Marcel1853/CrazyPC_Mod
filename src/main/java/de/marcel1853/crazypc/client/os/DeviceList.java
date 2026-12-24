@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.network.FsRequestPayload;
 
 import java.util.ArrayList;
@@ -10,7 +12,7 @@ import java.util.Map;
 final class DeviceList {
     record Device(String name, String type) {
         String label() {
-            return LABELS.getOrDefault(type, type);
+            return tr(LABELS.getOrDefault(type, type));
         }
     }
 

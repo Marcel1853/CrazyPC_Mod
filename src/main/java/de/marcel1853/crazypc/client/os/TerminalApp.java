@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.FlatButton;
@@ -26,7 +28,7 @@ final class TerminalApp extends OsApp {
 
     TerminalApp(DesktopScreen os) {
         super(os);
-        terminate = new FlatButton("Abbrechen  Strg+T", Theme.WARN, false, () -> os.send(ComputerActionPayload.TERMINATE));
+        terminate = new FlatButton(tr("Abbrechen  Strg+T"), Theme.WARN, false, () -> os.send(ComputerActionPayload.TERMINATE));
     }
 
     @Override
@@ -81,7 +83,7 @@ final class TerminalApp extends OsApp {
         g.pose().popMatrix();
         if (os.computer.state == ClientComputer.CRASHED) {
             Theme.card(g, x + w / 2 - 90, y + h - 30, 180, 20, 4, Theme.alpha(Theme.BAD, 0x33), Theme.BAD);
-            g.centeredText(font(), "Abgestürzt – oben auf „Neustart“ klicken", x + w / 2, y + h - 24, Theme.TEXT);
+            g.centeredText(font(), tr("Abgestürzt – oben auf „Neustart“ klicken"), x + w / 2, y + h - 24, Theme.TEXT);
         }
     }
 

@@ -1,16 +1,25 @@
 # Switch, Router, Wireless Bridge and Network Storage
-These four devices turn single cables into a real network. Right-click opens the window.
+These four devices turn single conduits into a real network. Right-click opens the window.
 
 @items crazypc:network_switch crazypc:network_router crazypc:network_bridge crazypc:network_storage
 
 ## Block or rack module
-You can simply place each device – or click a [server rack](server) with it to insert it as a module. All cables attached to the rack then count. Settings and drives stay in the item when you break or remove it.
+You can simply place each device – or click a [server rack](server) with it to insert it as a module. All conduits attached to the rack then count. Settings and drives stay in the item when you break or remove it.
+
+## Power
+| Device | Usage |
+|---|---|
+| Switch | 5 FE/t |
+| Router | 10 FE/t |
+| Wireless bridge, network storage | none |
+
+Connect the block to a [power conduit](stromnetz); in a server rack the power comes from the rack. Without power, switch and router pass nothing on. Each network on its own keeps running. Just changing the color works without power using the [color adapter](netzwerk).
 
 ## Switch
-Different cable colors are normally separate. A switch joins all colors attached to it into one network. In the window you turn each color on and off.
+Different conduit colors are normally separate. A switch joins all colors attached to it into one network. In the window you turn each color on and off.
 
 ## Router
-A router connects two networks that should stay separate. Put each cable color on **side A** or **side B** and decide what may pass:
+A router connects two networks that should stay separate. Put each conduit color on **side A** or **side B** and decide what may pass:
 
 | Rule | Allows |
 |---|---|
@@ -18,10 +27,10 @@ A router connects two networks that should stay separate. Put each cable color o
 | Devices (Geräte) | use monitors, drives and speakers of the other side, control servers with the [server console](serverkonsole) |
 | Storage (Speicher) | network storage of the other side appears as a folder |
 
-> Note: A new router lets nothing through until you have assigned the cables. After that only messages are allowed at first.
+> Note: A new router lets nothing through until you have assigned the conduits. After that only messages are allowed at first.
 
 ## Wireless Bridge
-Two bridges connect two cable networks without a cable in between, up to 128 blocks apart in the same dimension. Give both the same code (1 to 9999). Equal cable colors find each other. If each side has only one cable, the color does not matter.
+Two bridges connect two networks without a conduit in between, up to 128 blocks apart in the same dimension. Give both the same code (1 to 9999). Equal conduit colors find each other. If each side has only one conduit, the color does not matter.
 
 > Warning: A code belongs to exactly two bridges. If a third one in range uses it, all of them are disconnected.
 
@@ -39,7 +48,7 @@ In the network the devices are called `switch_0`, `router_0`, `bridge_0` and `na
 
 | Device | Methods |
 |---|---|
-| all | `isWorking()` |
+| all | `isWorking()`, `isPowered()` |
 | Switch | `getPorts()`, `setPort(color, on)` |
 | Router | `getPorts()`, `setPort(color, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", allowed)` |
 | Bridge | `getCode()`, `setCode(code)`, `getDistance()` |
@@ -47,5 +56,5 @@ In the network the devices are called `switch_0`, `router_0`, `bridge_0` and `na
 
 ```lua
 local sw = peripheral.find("network_switch")
-sw.setPort("red", false)   -- turn off the red cable
+sw.setPort("red", false)   -- turn off the red conduit
 ```

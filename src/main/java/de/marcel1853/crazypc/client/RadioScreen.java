@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.menu.RadioMenu;
 import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -59,28 +61,28 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
     @Override
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
-        String state = menu.playing() ? (menu.receiving() ? "empfängt" : "spielt") : "still";
+        String state = menu.playing() ? (menu.receiving() ? tr("empfängt") : tr("spielt")) : tr("still");
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, menu.playing() ? Theme.OK : Theme.MUTED);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
         // Anzeige: Frequenz groß, darunter Lied
-        String freq = menu.receiving() ? "FM " + menu.frequency() : "Eigene Musik";
+        String freq = menu.receiving() ? "FM " + menu.frequency() : tr("Eigene Musik");
         g.text(font, freq, 13, 25, AMBER, false);
-        if (menu.receiving()) g.text(font, "Empfang", 13 + font.width(freq) + 6, 25, Theme.MUTED, false);
+        if (menu.receiving()) g.text(font, tr("Empfang"), 13 + font.width(freq) + 6, 25, Theme.MUTED, false);
         String t = titleNow();
-        if (t.isEmpty()) t = menu.receiving() ? "kein Sender auf dieser Frequenz" : "–";
+        if (t.isEmpty()) t = menu.receiving() ? tr("kein Sender auf dieser Frequenz") : "–";
         g.text(font, clip(t, 150), 13, 37, menu.playing() ? Theme.TEXT : Theme.MUTED, false);
         // Quelle neben dem Platz
-        String src = menu.receiving() ? "Funkempfang" : switch (menu.source()) {
-            case 1 -> "Schallplatte";
-            case 2 -> "USB-Stick";
-            default -> "Musikordner der Welt";
+        String src = menu.receiving() ? tr("Funkempfang") : switch (menu.source()) {
+            case 1 -> tr("Schallplatte");
+            case 2 -> tr("USB-Stick");
+            default -> tr("Musikordner der Welt");
         };
         g.text(font, src, 40, 55, Theme.TEXT, false);
-        String info = menu.receiving() ? "gesendet von Computern" : menu.source() == 1 ? "läuft in Schleife"
-                : menu.count() == 0 ? "keine Lieder (mp3, ogg, wav)" : "Lied " + (menu.index() + 1) + " von " + menu.count();
+        String info = menu.receiving() ? tr("gesendet von Computern") : menu.source() == 1 ? tr("läuft in Schleife")
+                : menu.count() == 0 ? tr("keine Lieder (mp3, ogg, wav)") : tr("Lied ") + (menu.index() + 1) + tr(" von ") + menu.count();
         g.text(font, info, 40, 65, Theme.MUTED, false);
-        String[] labels = {"<<", menu.wantPlay() ? "■" : "▶", ">>", "-", "+", menu.receiving() ? "Empfang" : "Abspielen"};
+        String[] labels = {"<<", menu.wantPlay() ? "■" : "▶", ">>", "-", "+", menu.receiving() ? tr("Empfang") : tr("Abspielen")};
         for (int i = 0; i < BUTTONS.length; i++) {
             int[] b = BUTTONS[i];
             if (!shown(b[2])) continue;
@@ -101,8 +103,8 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
         int rx = mouseX - leftPos, ry = mouseY - topPos;
         String tip = null;
         if (ry >= BTN_Y && ry < BTN_Y + BTN_H) {
-            if (menu.receiving() && rx >= 86 && rx < 116) tip = "Frequenz ändern (oder Mausrad über der Anzeige)";
-            else if (rx >= 118 && rx < 168) tip = "Abspielen: Schallplatte, USB-Stick oder Musikordner. Empfang: spielt mit, was ein Computer auf der Frequenz sendet.";
+            if (menu.receiving() && rx >= 86 && rx < 116) tip = tr("Frequenz ändern (oder Mausrad über der Anzeige)");
+            else if (rx >= 118 && rx < 168) tip = tr("Abspielen: Schallplatte, USB-Stick oder Musikordner. Empfang: spielt mit, was ein Computer auf der Frequenz sendet.");
         }
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
         extractTooltip(g, mouseX, mouseY);

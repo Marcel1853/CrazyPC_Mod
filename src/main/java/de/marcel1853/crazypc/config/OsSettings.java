@@ -58,10 +58,10 @@ public final class OsSettings {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("Aussehen von CrazyOS – im Computer unter „Einstellungen“ änderbar").push("crazyos");
-        STYLE = b.comment("Oberfläche").defineEnum("style", Style.SCHREIBTISCH);
-        WALLPAPER = b.comment("Hintergrundbild des Schreibtischs").defineEnum("wallpaper", Wallpaper.DAEMMERUNG);
-        GLOW = b.comment("Farbe der Kommandozentrale").defineEnum("glow", Glow.BERNSTEIN);
+        b.comment("Aussehen von CrazyOS – im Computer unter „Einstellungen“ änderbar", "Look of CrazyOS – can be changed in the computer under “Settings”").push("crazyos");
+        STYLE = b.comment("Oberfläche / Interface").defineEnum("style", Style.SCHREIBTISCH);
+        WALLPAPER = b.comment("Hintergrundbild des Schreibtischs / Desktop wallpaper").defineEnum("wallpaper", Wallpaper.DAEMMERUNG);
+        GLOW = b.comment("Farbe der Kommandozentrale / Command center color").defineEnum("glow", Glow.BERNSTEIN);
         b.pop();
         SPEC = b.build();
     }

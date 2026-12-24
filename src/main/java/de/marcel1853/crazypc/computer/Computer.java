@@ -1,6 +1,9 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.Lang;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaKilled;
 import de.marcel1853.crazypc.lua.LuaState;
@@ -40,11 +43,9 @@ public final class Computer extends ComputerIO {
     private final LinkedBlockingQueue<Object[]> events = new LinkedBlockingQueue<>();
     private final ConcurrentLinkedQueue<Runnable> mainTasks = new ConcurrentLinkedQueue<>();
 
-
     // Timer
     private final Map<Integer, Integer> timers = new ConcurrentHashMap<>();
     private final AtomicInteger nextTimerId = new AtomicInteger(1);
-
 
     // Rechenbudget
     private final Object budgetLock = new Object();
@@ -170,16 +171,17 @@ public final class Computer extends ComputerIO {
         terminal.reset();
         terminal.setTextColor(14);
         terminal.setCursorPos(1, 1);
-        terminal.write(line1);
+        terminal.write(Lang.tr(language, line1));
         terminal.setTextColor(0);
         terminal.setCursorPos(1, 3);
-        terminal.write(line2);
+        terminal.write(Lang.tr(language, line2));
         state = State.OFF;
         host.onComputerStateChanged();
     }
 
     private void run() {
         LuaState L = this.L;
+        Lang.enter(() -> language);
         try {
             String bios = RomMount.get().read("bios.lua");
             L.call(L.load(bios, "bios", null));
@@ -190,7 +192,7 @@ public final class Computer extends ComputerIO {
             crash(e.getMessage());
         } catch (Throwable t) {
             CrazyPC.LOGGER.error("CrazyPC: Fehler im Computer {}", getId(), t);
-            crash("Java-Fehler: " + t);
+            crash(tr("Java-Fehler: ") + t);
         }
     }
 
@@ -375,9 +377,9 @@ public final class Computer extends ComputerIO {
             throw new LuaKilled();
         } catch (ExecutionException e) {
             if (e.getCause() instanceof LuaError le) throw le;
-            throw new LuaError("Fehler: " + e.getCause());
+            throw new LuaError(tr("Fehler: ") + e.getCause());
         } catch (TimeoutException e) {
-            throw new LuaError("Zeitüberschreitung");
+            throw new LuaError(tr("Zeitüberschreitung"));
         }
     }
 

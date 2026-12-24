@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.lua;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -46,7 +48,7 @@ public final class Coroutine {
             if (thread == null) {
                 if (L.coroutines.size() >= L.maxCoroutines) {
                     status = Status.SUSPENDED;
-                    throw new LuaError("too many coroutines (mehr RAM einbauen)");
+                    throw new LuaError(tr("too many coroutines (mehr RAM einbauen)"));
                 }
                 L.coroutines.add(this);
                 thread = Thread.ofVirtual().name("crazypc-coroutine").start(this::run);
@@ -111,7 +113,7 @@ public final class Coroutine {
         } catch (StackOverflowError e) {
             fromCo.add(new Msg(ERROR, null, new LuaError("stack overflow")));
         } catch (RuntimeException e) {
-            fromCo.add(new Msg(ERROR, null, new LuaError("Java-Fehler: " + e)));
+            fromCo.add(new Msg(ERROR, null, new LuaError(tr("Java-Fehler: ") + e)));
         }
     }
 

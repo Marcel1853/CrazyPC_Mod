@@ -16,13 +16,22 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 /** Block-Entity eines einzeln stehenden Netzwerkgeräts; die Logik steckt in {@link NetDevice}. */
 public class NetDeviceBlockEntity extends BlockEntity implements NetDevice.Owner, WiredNetworks.NetDeviceHolder, PeripheralProvider {
+    public static final int CAPACITY = 10_000;
+
     private final NetDevice device;
+    public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, CAPACITY / 4, 0) {
+        @Override
+        protected void onEnergyChanged(int previous) {
+            setChanged();
+        }
+    };
 
     public NetDeviceBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.NET_DEVICE.get(), pos, state);
@@ -34,6 +43,7 @@ public class NetDeviceBlockEntity extends BlockEntity implements NetDevice.Owner
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, NetDeviceBlockEntity be) {
+        be.device.tick();
         if ((level.getGameTime() + pos.asLong()) % 20 != 0) return;
         boolean on = be.device.working();
         if (state.getValue(NetDeviceBlock.ON) != on) level.setBlock(pos, state.setValue(NetDeviceBlock.ON, on), Block.UPDATE_CLIENTS);
@@ -57,6 +67,11 @@ public class NetDeviceBlockEntity extends BlockEntity implements NetDevice.Owner
     @Override
     public void netChanged() {
         setChanged();
+    }
+
+    @Override
+    public SimpleEnergyHandler netEnergy() {
+        return energy;
     }
 
     @Override
@@ -85,12 +100,14 @@ public class NetDeviceBlockEntity extends BlockEntity implements NetDevice.Owner
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         device.save(out);
+        energy.serialize(out.child("Energy"));
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         device.load(in);
+        in.child("Energy").ifPresent(energy::deserialize);
     }
 
     @Override

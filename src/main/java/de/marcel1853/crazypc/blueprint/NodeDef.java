@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.blueprint;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -29,17 +31,27 @@ public final class NodeDef {
         EVENT("Ereignisse", 0xFFE5534B), FLOW("Ablauf", 0xFF9AA3B5), ACTION("Aktionen", 0xFF3DA9FC),
         UI("Oberfläche", 0xFFF08FC0), DATA("Werte", 0xFF3DDC97), LUA("Lua", 0xFF8B6CFF), CUSTOM("Eigene Bausteine", 0xFFFFB84D);
 
-        public final String label;
+        private final String label;
         public final int color;
 
         Category(String label, int color) {
             this.label = label;
             this.color = color;
         }
+
+        public String label() {
+            return tr(label);
+        }
     }
 
     /** Ein Anschluss. def = Standardwert, wenn ein Werteingang nicht verbunden ist. */
     public record Pin(String key, String label, PinType type, String def) {
+        /** Beschriftung in der Sprache des Spielers; der Schlüssel bleibt immer gleich. */
+        @Override
+        public String label() {
+            return tr(label);
+        }
+
         public static Pin exec(String key, String label) {
             return new Pin(key, label, PinType.EXEC, "");
         }
@@ -49,6 +61,10 @@ public final class NodeDef {
     public enum ParamKind { TEXT, NUMBER, NAME, CHOICE, CODE }
 
     public record Param(String key, String label, ParamKind kind, String def, List<String> options) {
+        @Override
+        public String label() {
+            return tr(label);
+        }
     }
 
     /** Erzeugt Anweisungen (für Bausteine mit Ablauf). */
@@ -61,7 +77,8 @@ public final class NodeDef {
         String expr(LuaCompiler.Ctx c, Node n, String outPin);
     }
 
-    public final String id, title, description;
+    public final String id;
+    private final String title, description;
     public final Category category;
     final List<Pin> inputs = new ArrayList<>(), outputs = new ArrayList<>();
     final List<Param> params = new ArrayList<>();
@@ -136,6 +153,15 @@ public final class NodeDef {
     }
 
     // ---------------- Abfragen ----------------
+
+    /** Titel in der Sprache des Spielers; eigene Bausteine heißen immer so, wie ihr Autor sie nannte. */
+    public String title() {
+        return category == Category.CUSTOM ? title : tr(title);
+    }
+
+    public String description() {
+        return category == Category.CUSTOM ? description : tr(description);
+    }
 
     public List<Pin> inputs(Node n) {
         return inputs;

@@ -34,4 +34,33 @@ final class OsTests {
             h.assertTrue(!speaker, "Lautsprecher noch da: " + l);
         });
     }
+
+    /** Texte folgen der Sprache dessen, der den Computer öffnet: Meldung, Lua-Fehler (auch in Koroutinen) und Hilfe. */
+    static void sprache(GameTestHelper h) {
+        BlockPos pc = new BlockPos(3, 1, 3);
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9797);
+        be.getComputer().language = "en_us";
+        TestRig.script(h, 9797, """
+                assert(os.getLanguage() == "en", "Sprache: " .. os.getLanguage())
+                assert(os.translate("Datei nicht gefunden: ") == "File not found: ", "translate")
+                local ok, err = pcall(gpu.bind, "left")
+                assert(not ok and not err:find("Kein"), "Fehler deutsch: " .. tostring(err))
+                local co = coroutine.create(function() return os.getLanguage() end)
+                local _, l = coroutine.resume(co)
+                assert(l == "en", "Koroutine: " .. tostring(l))
+                assert(select(2, pcall(require, "gibtesnicht")):find("not found"), "require")
+                shell.run("help network")
+                """);
+        h.runAfterDelay(2, () -> {
+            be.getComputer().turnOn();
+            h.assertTrue(TestRig.screenContains(be.getComputer().terminal, "No power."), "Meldung nicht englisch: " + TestRig.screen(be.getComputer().terminal));
+            be.getComputer().language = null;
+            be.getComputer().turnOn();
+            h.assertTrue(TestRig.screenContains(be.getComputer().terminal, "Kein Strom."), "Meldung nicht deutsch");
+            be.getComputer().language = "en_us";
+            TestRig.power(h, pc);
+        });
+        h.runAfterDelay(5, () -> be.getComputer().turnOn());
+        TestRig.succeedWhenScriptPassed(h, 9797, be);
+    }
 }

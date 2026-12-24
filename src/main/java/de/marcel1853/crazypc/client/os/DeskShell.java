@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.config.OsSettings;
@@ -169,7 +171,7 @@ final class DeskShell extends Shell {
         boolean hs = in(mx, my, dockX + 5, dy + 4, 24, 20);
         Theme.round(g, dockX + 5, dy + 4, 24, 20, 4, menu ? Theme.ACCENT_DARK : hs ? Theme.mix(Theme.ACCENT, 0xFFFFFFFF, 0.2) : Theme.ACCENT);
         for (int i = 0; i < 4; i++) g.fill(dockX + 12 + i % 2 * 6, dy + 9 + i / 2 * 6, dockX + 16 + i % 2 * 6, dy + 13 + i / 2 * 6, 0xFFFFFFFF);
-        String tip = hs && !menu ? "Startmenü" : null;
+        String tip = hs && !menu ? tr("Startmenü") : null;
         int tipX = dockX + 17;
         for (int i = 0; i < os.apps.size(); i++) {
             OsApp app = os.apps.get(i);

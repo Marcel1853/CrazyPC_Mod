@@ -8,7 +8,7 @@ Two slots in the parts window are reserved for cooling. What you put there decid
 | Cooling | strong | about half as much | very strong – with a loop |
 | Power | a little | none | the pump needs power |
 
-The water block only cools when it is connected to a pump and radiator via water pipes – see [Water Cooling](wasserkuehlung).
+The water block only cools when it is connected to a pump and radiator via water conduits – see [Water Cooling](wasserkuehlung).
 
 > Tip: Two fans plus some water next to the computer – that keeps even a tier 3 CPU going.
 

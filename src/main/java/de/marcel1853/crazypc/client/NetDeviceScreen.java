@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import de.marcel1853.crazypc.netdev.NetConfig;
 import de.marcel1853.crazypc.netdev.NetDevice;
@@ -108,73 +110,73 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
     @Override
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
-        String state = switch (menu.kind) {
-            case SWITCH -> menu.working() ? "verbindet" : "wartet";
-            case ROUTER -> menu.working() ? "leitet" : "wartet";
-            case BRIDGE -> menu.working() ? "gekoppelt" : "getrennt";
-            case STORAGE -> menu.working() ? "bereit" : "leer";
+        String state = !menu.powered() ? tr("kein Strom") : switch (menu.kind) {
+            case SWITCH -> menu.working() ? tr("verbindet") : tr("wartet");
+            case ROUTER -> menu.working() ? tr("leitet") : tr("wartet");
+            case BRIDGE -> menu.working() ? tr("gekoppelt") : tr("getrennt");
+            case STORAGE -> menu.working() ? tr("bereit") : tr("leer");
         };
         int right = menu.bay >= 0 ? 152 : 168, sw = font.width(state);
-        Theme.dot(g, right - 6 - sw, 10, menu.working() ? Theme.OK : Theme.MUTED);
+        Theme.dot(g, right - 6 - sw, 10, menu.working() ? Theme.OK : menu.powered() ? Theme.MUTED : Theme.BAD);
         g.text(font, state, right - sw, 7, Theme.MUTED, false);
         NetConfig c = menu.config();
         switch (menu.kind) {
             case SWITCH -> {
-                g.text(font, "Diese Farben verbinden:", 8, 24, Theme.MUTED, false);
-                g.text(font, "Anklicken schaltet an und aus.", 8, 82, Theme.MUTED, false);
-                g.text(font, "Blasse Farben: kein Kabel", 8, 92, Theme.MUTED, false);
+                g.text(font, tr("Diese Farben verbinden:"), 8, 24, Theme.MUTED, false);
+                g.text(font, tr("Anklicken schaltet an und aus."), 8, 82, Theme.MUTED, false);
+                g.text(font, tr("Blasse Farben: keine Leitung"), 8, 92, Theme.MUTED, false);
             }
             case ROUTER -> {
-                g.text(font, "Kabel auf Seite A oder B legen:", 8, 24, Theme.MUTED, false);
+                g.text(font, tr("Farben auf Seite A oder B legen:"), 8, 24, Theme.MUTED, false);
                 for (int i = 0; i < 16; i++) {
                     int s = c.side(i);
                     if (s > 0) g.centeredText(font, s == 1 ? "A" : "B", GRID_X + i % 8 * CELL + 10, GRID_Y + i / 8 * CELL + 10,
                             menu.connected(i) ? SIDE_COLOR[s] : Theme.MUTED);
                 }
-                g.text(font, "Zwischen A und B erlaubt:", 8, 82, Theme.MUTED, false);
+                g.text(font, tr("Zwischen A und B erlaubt:"), 8, 82, Theme.MUTED, false);
                 for (int i = 0; i < 3; i++) {
                     boolean on = (c.rules() & 1 << i) != 0;
-                    g.text(font, RULES[i], RULE_X[i] + (RULE_W[i] - font.width(RULES[i])) / 2, RULES_Y + 3, on ? Theme.TEXT : Theme.MUTED, false);
+                    g.text(font, tr(RULES[i]), RULE_X[i] + (RULE_W[i] - font.width(tr(RULES[i]))) / 2, RULES_Y + 3, on ? Theme.TEXT : Theme.MUTED, false);
                 }
-                g.text(font, "Grüner Rahmen: darf durch", 8, 114, Theme.MUTED, false);
+                g.text(font, tr("Grüner Rahmen: darf durch"), 8, 114, Theme.MUTED, false);
             }
             case BRIDGE -> {
                 String code = String.format("%04d", c.code());
                 for (int i = 0; i < 4; i++) g.centeredText(font, code.substring(i, i + 1), 58 + i * 20, CODE_Y + 5, c.code() == 0 ? Theme.MUTED : Theme.TEXT);
-                String info = c.code() == 0 ? "Beiden Geräten denselben Code geben" : switch (menu.distance()) {
-                    case -1 -> "Kein Gegenstück bis " + NetDevice.BRIDGE_RANGE + " Blöcke";
-                    case -2 -> "Code ist mehrfach vergeben";
-                    default -> "Gegenstück in " + menu.distance() + " Blöcken";
+                String info = c.code() == 0 ? tr("Beiden Geräten denselben Code geben") : switch (menu.distance()) {
+                    case -1 -> tr("Kein Gegenstück bis ") + NetDevice.BRIDGE_RANGE + tr(" Blöcke");
+                    case -2 -> tr("Code ist mehrfach vergeben");
+                    default -> tr("Gegenstück in ") + menu.distance() + tr(" Blöcken");
                 };
                 g.centeredText(font, info, 88, 84, menu.working() ? Theme.OK : menu.distance() == -2 ? Theme.WARN : Theme.MUTED);
             }
             case STORAGE -> {
-                String text = menu.total() == 0 ? "Festplatten einsetzen" : size(menu.used()) + " von " + size(menu.total()) + " belegt";
+                String text = menu.total() == 0 ? tr("Festplatten einsetzen") : size(menu.used()) + tr(" von ") + size(menu.total()) + tr(" belegt");
                 g.text(font, text, 8, 38, Theme.TEXT, false);
-                g.text(font, "Gemeinsamer Ordner für alle", 8, 74, Theme.MUTED, false);
-                g.text(font, "Computer im Netz", 8, 84, Theme.MUTED, false);
+                g.text(font, tr("Gemeinsamer Ordner für alle"), 8, 74, Theme.MUTED, false);
+                g.text(font, tr("Computer im Netz"), 8, 84, Theme.MUTED, false);
                 g.text(font, playerInventoryTitle, 8, 97, Theme.MUTED, false);
             }
         }
     }
 
     private static String size(int kb) {
-        return kb < 1024 ? kb + " KB" : String.format(java.util.Locale.GERMANY, "%.1f MB", kb / 1024.0);
+        return kb < 1024 ? kb + " KB" : String.format(de.marcel1853.crazypc.Lang.locale(), "%.1f MB", kb / 1024.0);
     }
 
     private @Nullable Component tip(int button) {
-        if (button == NetDeviceMenu.EJECT) return Component.literal("Einschub herausnehmen");
+        if (button == NetDeviceMenu.EJECT) return Component.literal(tr("Einschub herausnehmen"));
         if (button >= 0 && button < 16) {
             NetConfig c = menu.config();
-            String state = menu.kind == NetDeviceKind.SWITCH ? c.on(button) ? "an" : "aus" : new String[]{"aus", "Seite A", "Seite B"}[c.side(button)];
+            String state = menu.kind == NetDeviceKind.SWITCH ? c.on(button) ? tr("an") : tr("aus") : new String[]{tr("aus"), tr("Seite A"), tr("Seite B")}[c.side(button)];
             return Component.translatable("item.crazypc." + ConduitTypes.itemName(button))
-                    .append(": " + state + (menu.connected(button) ? "" : " (kein Kabel)"));
+                    .append(": " + state + (menu.connected(button) ? "" : tr(" (keine Leitung)")));
         }
         if (button < NetDeviceMenu.RULE || button >= NetDeviceMenu.RULE + 3) return null;
         return Component.literal(switch (button - NetDeviceMenu.RULE) {
-            case 0 -> "Computer dürfen sich Nachrichten schicken";
-            case 1 -> "Computer dürfen Monitore, Laufwerke und andere Geräte der anderen Seite benutzen";
-            default -> "Netzwerkspeicher der anderen Seite erscheint als Ordner";
+            case 0 -> tr("Computer dürfen sich Nachrichten schicken");
+            case 1 -> tr("Computer dürfen Monitore, Laufwerke und andere Geräte der anderen Seite benutzen");
+            default -> tr("Netzwerkspeicher der anderen Seite erscheint als Ordner");
         });
     }
 

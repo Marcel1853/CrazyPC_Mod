@@ -1,10 +1,10 @@
 # Laying Conduits
-You lay network cables and water pipes like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are dark pipes with a stripe: blue for water, orange for power, and the cable color for network.
+You lay water, power, items and network like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are dark tubes with a stripe: blue for water, orange for power, teal for items, and the conduit color for network.
 
-@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:wrench
+@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:wrench crazypc:conduit_upgrade_1
 
 ## How it works
-1. Take a cable or water pipe in your hand and click a block. A conduit bundle appears there.
+1. Take a conduit in your hand and click a block. A conduit bundle appears there.
 2. If you click the bundle with another line, it is simply added.
 3. Lines connect by themselves to neighboring bundles and to devices next to them. At devices you see a connector plate with a small box for each line.
 4. Where several lines turn or branch off, there is a dark box.
@@ -12,37 +12,56 @@ You lay network cables and water pipes like in Ender IO: several lines share one
 ## The fixed places
 | Place | Line |
 |---|---|
-| 1 | Water pipe |
-| 2 | Power cable |
-| 3 | Network cable white, orange, magenta, light blue, yellow, lime, pink, grey |
-| 4 | Network cable light grey, cyan, purple, blue, brown, green, red, black |
+| 1 | Water conduit |
+| 2 | Power conduit |
+| 3 | Network conduit white, orange, magenta, light blue, yellow, lime, pink, grey |
+| 4 | Network conduit light grey, cyan, purple, blue, brown, green, red, black **or** the item conduit |
 
-So one network cable from each colour group fits into a block – for example lime and red, but not lime and yellow.
+So one network conduit from each colour group fits into a block – for example lime and red, but not lime and yellow.
 
 ## Removing lines
 | Action | Effect |
 |---|---|
 | Sneak + right-click with a line | take out exactly this line |
 | Sneak + right-click with the wrench | take out the line you are aiming at |
-| Break the bundle | all lines drop out |
+| Break it (left-click) | only the outlined line drops out |
 
 ## Setting up connectors
 Right-click a connector with the **wrench** (or an empty hand) to open its window. Every line has its own tab there.
 
 | Line | Switches |
 |---|---|
-| Power cable | **Insert** (power into the device) and **extract** (power out of the device) |
-| Network cable, water pipe | **Connected** on or off |
+| Power conduit, item conduit, water conduit at a tank | **Insert** (into the device) and **extract** (out of the device) |
+| Network conduit, water conduit at pump, radiator, computer | **Connected** on or off |
 
-The arrow on the box shows where power may flow. With both switches off, the line is disconnected from this device.
+The arrow on the box shows the direction. With both switches off, the line is disconnected from this device.
+
+| Setting | Effect |
+|---|---|
+| **Redstone** (every line) | *always on*, only *with signal* or only *without signal*. The signal has to reach the conduit block with this connector. |
+| **Distribution** (items, water) | which target comes first when extracting: *in turn*, *nearest*, *farthest* or *random* |
+| **Filter** (items, water) | up to 9 items; *only these* or *all except*. For water, click with a full bucket. The item is not used up. |
+| **Upgrade** (items, water) | conduit upgrade I, II or III at the extracting connector: 4, 16 or 64 times the amount |
 
 > Tip: This way you cut single devices off the network without relaying the line.
+
+## Moving items
+The **item conduit** connects to anything with an inventory: chests, furnaces, hoppers and machines from other mods.
+1. Connect the inventories with the conduit. At first every connector is set to **insert**.
+2. Open the connector at the chest to take from, switch **extract** on and **insert** off.
+3. The conduit moves up to **16 items per second** per extracting connector and hands them out in turn.
+
+A connector set to both makes the chest a buffer: it takes what fits nowhere else and fills the targets. The side you connect matters – a furnace takes ingredients from the top, fuel from the side and gives results at the bottom.
+
+## Pumping from tank to tank
+Connect both tanks with the water conduit and set the connector at the full tank to **extract only**. Then **1 bucket per second** flows into the other tanks, including tanks and machines from other mods. If every connector is set to both, nothing flows – so a cooling loop is left alone.
 
 ## Which lines are there?
 | Line | Purpose |
 |---|---|
-| Network cable (16 colors) | connects computers, servers and devices – see [Network](netzwerk) |
-| Water pipe | connects pump, radiator, water block and tank – see [Water Cooling](wasserkuehlung) |
-| Power cable | brings power to computers, racks and pumps – see [Power Cable](stromnetz) |
+| Network conduit (16 colors) | connects computers, servers and devices – see [Network](netzwerk) |
+| Water conduit | connects pump, radiator, water block and tank – see [Water Cooling](wasserkuehlung) |
+| Item conduit | brings items from chest to chest or machine |
+| Power conduit | brings power to computers, racks and pumps – see [Power Conduit](stromnetz) |
 
-You recolor cables with dye: one cable and one dye, or eight cables around one dye.
+You recolor conduits with dye: one conduit and one dye, or eight conduits around one dye.

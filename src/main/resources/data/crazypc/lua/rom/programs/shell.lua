@@ -1,4 +1,5 @@
 -- CrazyOS-Shell
+local tr = os.translate
 local dir = ""
 local running = true
 local history = {}
@@ -73,7 +74,7 @@ function shell.run(...)
   if #words == 0 then return false end
   local prog = shell.resolveProgram(words[1])
   if not prog then
-    printError("Unbekanntes Programm: " .. words[1])
+    printError(tr("Unbekanntes Programm: ") .. words[1])
     return false
   end
   local env = {shell = shell, arg = {[0] = prog, table.unpack(words, 2)}}
@@ -88,9 +89,9 @@ local function banner()
   if c then term.setTextColor(colors.gray) end
   print("  " .. os.version():gsub("^CrazyOS%s*", "") .. "  ·  Computer #" .. os.getComputerID())
   local parts = hw.getParts()
-  print("CPU " .. tostring(parts.cpu) .. "  ·  RAM " .. #parts.ram .. "×  ·  " .. tostring(parts.storage or "kein Speicher"))
+  print("CPU " .. tostring(parts.cpu) .. "  ·  RAM " .. #parts.ram .. "×  ·  " .. tostring(parts.storage or tr("kein Speicher")))
   if c then term.setTextColor(colors.lightGray) end
-  print("Tippe 'help' für Hilfe.")
+  print(tr("Tippe 'help' für Hilfe."))
   term.setTextColor(colors.white)
   print()
 end

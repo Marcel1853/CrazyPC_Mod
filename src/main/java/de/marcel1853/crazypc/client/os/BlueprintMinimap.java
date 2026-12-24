@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.blueprint.Graph;
 import de.marcel1853.crazypc.blueprint.Node;
 import de.marcel1853.crazypc.client.Theme;
@@ -37,8 +39,8 @@ final class BlueprintMinimap {
         by = canvas.y + canvas.h - H - 8;
         g.fill(bx + 2, by + 3, bx + W + 2, by + H + 3, 0x40000000);
         Theme.card(g, bx, by, W, H, 3, 0xEE151922, Theme.BORDER);
-        g.text(font, "ÜBERSICHT", bx + 5, by + 3, Theme.MUTED, false);
-        String fit = "ALLES";
+        g.text(font, tr("ÜBERSICHT"), bx + 5, by + 3, Theme.MUTED, false);
+        String fit = tr("ALLES");
         g.text(font, fit, bx + W - 5 - font.width(fit), by + 3, Theme.alpha(Theme.ACCENT, 0xCC), false);
 
         // Grenzen: alle Bausteine plus sichtbarer Ausschnitt

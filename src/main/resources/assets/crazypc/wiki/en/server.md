@@ -21,16 +21,16 @@ The bays are open at the front: you see what's inside – CPU with fan, heatsink
 
 ## What servers do differently
 - No screen and no redstone – servers talk over the [network](netzwerk).
-- Blades in the same rack are always connected to each other, even without cables.
-- A network cable on the rack connects all four blades to the network.
-- Water pipes on the rack cool all blades with a [water block](wasserkuehlung).
+- Blades in the same rack are always connected to each other, even without conduits.
+- A network conduit on the rack connects all four blades to the network.
+- Water conduits on the rack cool all blades with a [water block](wasserkuehlung).
 
 ## Server wall
 If you place racks next to, on top of or behind each other and let them face **the same direction**, they merge into a server wall – up to **10 × 10 × 10** racks. The wall counts as **one server**:
 
 - **Power** is spread evenly across the whole wall – one connection is enough.
-- All blades in the wall are connected to each other, even without cables.
-- A **network cable** on any rack connects the whole wall to the network.
-- A **water pipe** on any rack cools all blades of the wall; the loop counts the wall only once.
+- All blades in the wall are connected to each other, even without conduits.
+- A **network conduit** on any rack connects the whole wall to the network.
+- A **water conduit** on any rack cools all blades of the wall; the loop counts the wall only once.
 
 > Warning: Four full blades need a lot of power and get warm. Plan cooling right away.

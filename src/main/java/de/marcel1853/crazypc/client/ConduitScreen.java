@@ -1,38 +1,79 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.conduit.ConduitGeometry;
 import de.marcel1853.crazypc.conduit.ConduitMenu;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
+import de.marcel1853.crazypc.conduit.ConnectorSettings;
 import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
-/** Fenster eines Leitungsanschlusses: rechts ein Reiter je Leitung, in der Mitte die Schalter Einfügen und Entnehmen. */
+import java.util.ArrayList;
+import java.util.List;
+
+/** Fenster eines Leitungsanschlusses: rechts ein Reiter je Leitung, darin Richtung, Redstone, Verteilung, Filter und Upgrade. */
 public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
-    private static final int TAB = 22, ROW_Y = 42, ROW_H = 20;
-    private int slot = -1;
+    private static final int TAB = 22;
 
-    public ConduitScreen(ConduitMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 184, 112);
+    /** Anklickbare Fläche im Fenster; on = Schalterstellung oder null für einen Knopf, der weiterblättert. */
+    private record Button(int action, int x, int y, int w, int h, @Nullable Item icon, String label, @Nullable Boolean on, String help) {
     }
 
-    /** Gewählter Reiter; am Anfang die Leitung, auf die geklickt wurde. */
-    private int slot() {
-        if (slot >= 0 && menu.type(slot) >= 0) return slot;
-        if (menu.type(menu.aimedSlot()) >= 0) return menu.aimedSlot();
-        for (int i = 0; i < 4; i++) if (menu.type(i) >= 0) return i;
-        return -1;
+    public ConduitScreen(ConduitMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 184, 226);
     }
 
     private static ItemStack icon(int type) {
         return new ItemStack(ModItems.CONDUITS.get(type).get());
     }
 
-    /** Nummer des Reiters unter der Maus als Platz oder −1. */
+    private List<Button> buttons() {
+        List<Button> out = new ArrayList<>();
+        int now = menu.selected(), type = menu.type(now), off = menu.blocked(now);
+        if (type < 0) return out;
+        if (menu.directional(now)) {
+            out.add(new Button(ConduitMenu.INSERT, 8, 36, 168, 18, null, tr("Einfügen"), (off & ConduitGeometry.NO_INSERT) == 0, tr("Leitung → Gerät")));
+            out.add(new Button(ConduitMenu.EXTRACT, 8, 56, 168, 18, null, tr("Entnehmen"), (off & ConduitGeometry.NO_EXTRACT) == 0, tr("Gerät → Leitung")));
+        } else {
+            out.add(new Button(ConduitMenu.CONNECT, 8, 36, 168, 18, null, tr("Verbunden"), off != ConduitGeometry.OFF,
+                    type == ConduitTypes.WATER ? tr("Kühlkreislauf") : tr("Netzwerk, immer in beide Richtungen")));
+        }
+        String redstone = switch (menu.redstone()) {
+            case ALWAYS -> tr("immer an");
+            case WITH_SIGNAL -> tr("mit Signal");
+            case WITHOUT_SIGNAL -> tr("ohne Signal");
+        };
+        out.add(new Button(ConduitMenu.REDSTONE, 8, 76, 83, 18, Items.REDSTONE, redstone, null, switch (menu.redstone()) {
+            case ALWAYS -> tr("Redstone ist egal");
+            case WITH_SIGNAL -> tr("Arbeitet nur, wenn der Leitungsblock ein Redstone-Signal bekommt");
+            case WITHOUT_SIGNAL -> tr("Arbeitet nur ohne Redstone-Signal am Leitungsblock");
+        }));
+        if (!menu.hasFilter()) return out;
+        out.add(new Button(ConduitMenu.SPREAD, 93, 76, 83, 18, Items.HOPPER, switch (menu.spread()) {
+            case ROUND_ROBIN -> tr("reihum");
+            case NEAREST -> tr("nächstes");
+            case FARTHEST -> tr("fernstes");
+            case RANDOM -> tr("zufällig");
+        }, null, tr("Welches Ziel beim Entnehmen zuerst gefüllt wird")));
+        out.add(new Button(ConduitMenu.DENY, 8, 98, 78, 18, null, menu.deny() ? tr("Alles außer") : tr("Nur diese"), null,
+                menu.deny() ? tr("Alles darf durch, nur die Items im Filter nicht") : tr("Nur die Items im Filter dürfen durch (leer: alles)")));
+        if (menu.type(now) == ConduitTypes.ITEMS) {
+            out.add(new Button(ConduitMenu.EXACT, 88, 98, 64, 18, null, menu.exact() ? tr("genau") : tr("nur Art"), null,
+                    menu.exact() ? tr("Auch Verzauberung, Name und Schaden müssen stimmen") : tr("Verzauberung, Name und Schaden sind egal")));
+        }
+        return out;
+    }
+
+    /** Platz des Reiters unter der Maus oder −1. */
     private int tabAt(double mx, double my) {
         int row = 0;
         for (int i = 0; i < 4; i++) {
@@ -43,15 +84,17 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         return -1;
     }
 
-    private boolean inRow(double mx, double my, int row) {
-        int y = topPos + ROW_Y + row * (ROW_H + 4);
-        return mx >= leftPos + 8 && mx < leftPos + imageWidth - 8 && my >= y && my < y + ROW_H;
+    private @Nullable Button buttonAt(double mx, double my) {
+        for (Button b : buttons()) {
+            if (mx >= leftPos + b.x && mx < leftPos + b.x + b.w && my >= topPos + b.y && my < topPos + b.y + b.h) return b;
+        }
+        return null;
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractBackground(g, mouseX, mouseY, a);
-        int now = slot(), row = 0;
+        int now = menu.selected(), row = 0;
         for (int i = 0; i < 4; i++) {
             if (menu.type(i) < 0) continue;
             int x = leftPos + imageWidth - 2, y = topPos + 8 + row++ * (TAB + 2);
@@ -59,66 +102,70 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
             g.item(icon(menu.type(i)), x + 3, y + 3);
         }
         Theme.window(g, leftPos, topPos, imageWidth, imageHeight);
-        if (now < 0) return;
-        int off = menu.blocked(now);
-        if (ConduitMenu.directional(menu.type(now))) {
-            row(g, 0, "Einfügen", "ins Gerät", (off & ConduitGeometry.NO_INSERT) == 0, mouseX, mouseY);
-            row(g, 1, "Entnehmen", "aus dem Gerät", (off & ConduitGeometry.NO_EXTRACT) == 0, mouseX, mouseY);
-        } else {
-            row(g, 0, "Verbunden", menu.type(now) == ConduitTypes.WATER ? "Kreislauf" : "Netzwerk", off != ConduitGeometry.OFF, mouseX, mouseY);
+        Button hover = buttonAt(mouseX, mouseY);
+        for (Button b : buttons()) draw(g, b, hover != null && hover.action == b.action);
+        if (menu.hasFilter()) {
+            for (int i = 0; i < ConnectorSettings.FILTER; i++) slot(g, ConduitMenu.FILTER_X + i * 18, ConduitMenu.FILTER_Y, Theme.alpha(Theme.ACCENT, 0x66));
+            slot(g, ConduitMenu.UPGRADE_X, ConduitMenu.UPGRADE_Y, Theme.alpha(Theme.WARN, 0x99));
+        }
+        g.fill(leftPos + 8, topPos + 139, leftPos + imageWidth - 8, topPos + 140, Theme.BORDER);
+        for (int col = 0; col < 9; col++) {
+            for (int r = 0; r < 4; r++) slot(g, ConduitMenu.INV_X + col * 18, ConduitMenu.INV_Y + (r < 3 ? r * 18 : 58), Theme.BORDER);
         }
     }
 
-    /** Zeile mit Schalter: Beschriftung, kurze Erklärung, rechts der Schieber. */
-    private void row(GuiGraphicsExtractor g, int row, String label, String hint, boolean on, int mx, int my) {
-        int x = leftPos + 8, y = topPos + ROW_Y + row * (ROW_H + 4), w = imageWidth - 16;
-        boolean hover = inRow(mx, my, row);
-        Theme.card(g, x, y, w, ROW_H, 3, hover ? Theme.PANEL_LIGHT : Theme.PANEL, hover ? Theme.ACCENT : Theme.BORDER);
-        g.text(font, label, x + 7, y + 6, on ? Theme.TEXT : Theme.MUTED, false);
-        g.text(font, hint, x + w - 34 - font.width(hint), y + 6, Theme.MUTED, false);
-        int sx = x + w - 27;
-        Theme.round(g, sx, y + 5, 20, 10, 4, on ? Theme.OK : Theme.BORDER);
-        Theme.round(g, on ? sx + 11 : sx + 1, y + 6, 8, 8, 3, on ? 0xFFFFFFFF : Theme.MUTED);
+    private void slot(GuiGraphicsExtractor g, int x, int y, int border) {
+        Theme.card(g, leftPos + x - 1, topPos + y - 1, 18, 18, 3, Theme.SLOT, border);
+    }
+
+    private void draw(GuiGraphicsExtractor g, Button b, boolean hover) {
+        int x = leftPos + b.x, y = topPos + b.y;
+        Theme.card(g, x, y, b.w, b.h, 3, hover ? Theme.PANEL_LIGHT : Theme.PANEL, hover ? Theme.ACCENT : Theme.BORDER);
+        if (b.icon != null) g.item(new ItemStack(b.icon), x + 1, y + 1);
+        g.text(font, b.label, x + (b.icon != null ? 20 : 7), y + 5, b.on == null || b.on ? Theme.TEXT : Theme.MUTED, false);
+        if (b.on == null) return;
+        int sx = x + b.w - 27;
+        Theme.round(g, sx, y + 4, 20, 10, 4, b.on ? Theme.OK : Theme.BORDER);
+        Theme.round(g, b.on ? sx + 11 : sx + 1, y + 5, 8, 8, 3, b.on ? 0xFFFFFFFF : Theme.MUTED);
     }
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
-        g.text(font, "Anschluss: " + title.getString(), 8, 8, Theme.TEXT, false);
-        int now = slot();
-        if (now < 0) return;
-        int type = menu.type(now), off = menu.blocked(now);
-        g.text(font, icon(type).getHoverName(), 8, 24, Theme.MUTED, false);
-        String state = off == ConduitGeometry.OFF ? "getrennt" : !ConduitMenu.directional(type) || off == 0 ? "" :
-                off == ConduitGeometry.NO_INSERT ? "nur Entnehmen" : "nur Einfügen";
-        g.text(font, state, imageWidth - 8 - font.width(state), 24, off == ConduitGeometry.OFF ? Theme.BAD : Theme.WARN, false);
+        g.text(font, tr("Anschluss: ") + title.getString(), 8, 8, Theme.TEXT, false);
+        int now = menu.selected(), type = menu.type(now), off = menu.blocked(now);
+        if (type < 0) return;
+        g.text(font, icon(type).getHoverName(), 8, 22, Theme.MUTED, false);
+        boolean closed = off == ConduitGeometry.OFF;
+        String state = closed ? tr("getrennt") : !menu.directional(now) ? "" : off == 0 ? tr("beides")
+                : off == ConduitGeometry.NO_INSERT ? tr("nur Entnehmen") : tr("nur Einfügen");
+        g.text(font, state, imageWidth - 8 - font.width(state), 22, closed ? Theme.BAD : Theme.WARN, false);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractRenderState(g, mouseX, mouseY, a);
         int tab = tabAt(mouseX, mouseY);
+        Button b = buttonAt(mouseX, mouseY);
         if (tab >= 0) g.setTooltipForNextFrame(font, icon(menu.type(tab)).getHoverName(), mouseX, mouseY);
+        else if (b != null) g.setTooltipForNextFrame(font, Component.literal(b.help), mouseX, mouseY);
+        else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index <= ConnectorSettings.UPGRADE) {
+            String help = hoveredSlot.index == ConnectorSettings.UPGRADE ? tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge")
+                    : menu.type(menu.selected()) == ConduitTypes.WATER ? tr("Filter: mit einem vollen Eimer anklicken") : tr("Filter: mit einem Item anklicken (es wird nicht verbraucht)");
+            g.setTooltipForNextFrame(font, Component.literal(help), mouseX, mouseY);
+        }
+    }
+
+    private void press(int slot, int action) {
+        if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ConduitMenu.button(slot, action));
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         int tab = tabAt(e.x(), e.y());
-        if (tab >= 0) {
-            slot = tab;
-            return true;
-        }
-        int now = slot();
-        if (now >= 0) {
-            boolean two = ConduitMenu.directional(menu.type(now));
-            for (int r = 0; r < (two ? 2 : 1); r++) {
-                if (!inRow(e.x(), e.y(), r)) continue;
-                int action = !two ? ConduitMenu.CONNECT : r == 0 ? ConduitMenu.INSERT : ConduitMenu.EXTRACT;
-                slot = now;
-                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, now * 4 + action);
-                return true;
-            }
-        }
-        return super.mouseClicked(e, doubleClick);
+        Button b = buttonAt(e.x(), e.y());
+        if (tab < 0 && b == null) return super.mouseClicked(e, doubleClick);
+        press(tab >= 0 ? tab : menu.selected(), tab >= 0 ? ConduitMenu.SELECT : b.action);
+        return true;
     }
 
     /** Klick auf einen Reiter neben dem Fenster gilt nicht als „außerhalb“. */

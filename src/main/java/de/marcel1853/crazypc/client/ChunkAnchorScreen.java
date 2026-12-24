@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.ChunkAnchorBlockEntity;
 import de.marcel1853.crazypc.block.ChunkAnchorBlockEntity.Status;
 import de.marcel1853.crazypc.menu.ChunkAnchorMenu;
@@ -48,7 +50,7 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
     }
 
     private static String number(int n) {
-        return String.format(Locale.GERMANY, "%,d", n);
+        return String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", n);
     }
 
     private int drain() {
@@ -73,7 +75,7 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
             Theme.card(g, cx, cy, CELL - 1, CELL - 1, 2, fill, on ? lit : Theme.BORDER);
             if (i == center) g.fill(cx + 4, cy + 4, cx + 9, cy + 9, Theme.TEXT);   // hier steht der Anker
         }
-        toggle.label = menu.enabled() ? "Ausschalten" : "Einschalten";
+        toggle.label = menu.enabled() ? tr("Ausschalten") : tr("Einschalten");
         toggle.primary = !menu.enabled();
         if (menu.hasComputer()) for (FlatButton b : buttons) b.draw(g, font, mouseX, mouseY);
     }
@@ -82,7 +84,7 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
         Status s = menu.status();
-        String state = s == Status.PC_OUTSIDE ? Status.RUNNING.text : s.text;
+        String state = tr(s == Status.PC_OUTSIDE ? Status.RUNNING.text : s.text);
         int sw = font.width(state), color = switch (s) {
             case RUNNING -> Theme.OK;
             case PC_OUTSIDE -> Theme.WARN;
@@ -91,23 +93,23 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
         };
         Theme.dot(g, imageWidth - 14 - sw, 10, color);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
-        g.text(font, "Chunks (oben: Norden)", MAP_X, 21, Theme.MUTED, false);
+        g.text(font, tr("Chunks (oben: Norden)"), MAP_X, 21, Theme.MUTED, false);
         if (menu.hasComputer()) {
             int n = Long.bitCount(menu.selected());
             g.text(font, n == 1 ? "1 Chunk" : n + " Chunks", SIDE_X, MAP_Y + 64, Theme.TEXT, false);
             g.text(font, number(drain()) + " FE/t", SIDE_X, MAP_Y + 76, running() ? Theme.WARN : Theme.MUTED, false);
         } else {
             int row = 0;
-            for (var line : font.split(Component.literal("Zum Einstellen einen laufenden Computer daneben oder ans Netzwerkkabel stellen."), SIDE_W)) {
+            for (var line : font.split(Component.literal(tr("Zum Einstellen einen laufenden Computer daneben oder ans selbe Netz stellen.")), SIDE_W)) {
                 g.text(font, line, SIDE_X, MAP_Y + 10 * row++, Theme.MUTED, false);
             }
         }
         double fill = menu.energy() / (double) ChunkAnchorBlockEntity.CAPACITY;
-        Theme.gauge(g, font, 8, 136, imageWidth - 16, "Strom", number(menu.energy()) + " FE", fill, fill < 0.1 ? Theme.BAD : Theme.ACCENT);
+        Theme.gauge(g, font, 8, 136, imageWidth - 16, tr("Strom"), number(menu.energy()) + " FE", fill, fill < 0.1 ? Theme.BAD : Theme.ACCENT);
         String hint = switch (s) {
-            case PC_OUTSIDE -> "Computer steht in keinem Feld!";
-            case NO_POWER -> "Zu wenig Strom für die Auswahl";
-            default -> "Je Chunk " + ChunkAnchorBlockEntity.PER_CHUNK + " FE/t";
+            case PC_OUTSIDE -> tr("Computer steht in keinem Feld!");
+            case NO_POWER -> tr("Zu wenig Strom für die Auswahl");
+            default -> tr("Je Chunk ") + ChunkAnchorBlockEntity.PER_CHUNK + " FE/t";
         };
         g.text(font, hint, 8, 158, s == Status.PC_OUTSIDE || s == Status.NO_POWER ? Theme.WARN : Theme.MUTED, false);
     }
@@ -118,10 +120,10 @@ public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> 
         int i = cellAt(mouseX, mouseY);
         String tip = null;
         if (i >= 0) {
-            tip = i == ChunkAnchorBlockEntity.index(0, 0) ? "Chunk des Ankers (immer geladen)"
-                    : (menu.selected() & 1L << i) != 0 ? "gewählt" : "nicht gewählt";
+            tip = i == ChunkAnchorBlockEntity.index(0, 0) ? tr("Chunk des Ankers (immer geladen)")
+                    : (menu.selected() & 1L << i) != 0 ? tr("gewählt") : tr("nicht gewählt");
         } else if (menu.status() == Status.PC_OUTSIDE && mouseY >= topPos + 154 && mouseY < topPos + 170 && mouseX >= leftPos && mouseX < leftPos + imageWidth) {
-            tip = "Ist kein Spieler in der Nähe, wird der Computer nicht mehr geladen und der Anker geht aus. Wähle den Chunk des Computers mit aus.";
+            tip = tr("Ist kein Spieler in der Nähe, wird der Computer nicht mehr geladen und der Anker geht aus. Wähle den Chunk des Computers mit aus.");
         }
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
     }

@@ -1,9 +1,9 @@
 # Power
-Nothing runs without power. Computers accept FE (also called RF) from every side – from cables, batteries or generators of other mods.
+Nothing runs without power. Computers accept FE (also called RF) from every side – from conduits, batteries or generators of other mods.
 
 The computer itself contains a small battery for **50,000 FE**. It bridges short gaps without switching off right away.
 
-Your first own power comes from the [Coal Generator](generator). Over longer distances you carry power with [power cables](stromnetz); you can store it in power cells.
+Your first own power comes from the [Coal Generator](generator). Over longer distances you carry power with [power conduits](stromnetz); you can store it in power cells.
 
 ## Who needs how much?
 | Part | Consumption |

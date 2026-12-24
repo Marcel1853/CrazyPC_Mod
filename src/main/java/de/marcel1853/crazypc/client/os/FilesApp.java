@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
@@ -24,17 +26,17 @@ final class FilesApp extends OsApp {
     FilesApp(DesktopScreen os) {
         super(os);
         up = new FlatButton("↑", Theme.ACCENT, false, () -> navigate(FsCache.parent(dir)));
-        newFolder = new FlatButton("Neuer Ordner", Theme.ACCENT, false, this::createFolder);
-        newFile = new FlatButton("Neue Datei", Theme.ACCENT, true, this::createFile);
-        open = new FlatButton("Öffnen", Theme.ACCENT, true, () -> activate(selected));
-        run = new FlatButton("Ausführen", Theme.OK, false, () -> os.run(selected.path()));
-        rename = new FlatButton("Umbenennen", Theme.ACCENT, false, this::renameSelected);
-        delete = new FlatButton("Löschen", Theme.BAD, false, this::deleteSelected);
+        newFolder = new FlatButton(tr("Neuer Ordner"), Theme.ACCENT, false, this::createFolder);
+        newFile = new FlatButton(tr("Neue Datei"), Theme.ACCENT, true, this::createFile);
+        open = new FlatButton(tr("Öffnen"), Theme.ACCENT, true, () -> activate(selected));
+        run = new FlatButton(tr("Ausführen"), Theme.OK, false, () -> os.run(selected.path()));
+        rename = new FlatButton(tr("Umbenennen"), Theme.ACCENT, false, this::renameSelected);
+        delete = new FlatButton(tr("Löschen"), Theme.BAD, false, this::deleteSelected);
     }
 
     @Override
     public String title() {
-        return "Dateien";
+        return tr("Dateien");
     }
 
     @Override
@@ -81,25 +83,25 @@ final class FilesApp extends OsApp {
 
     private void createFolder() {
         String d = dir;
-        os.prompt("Neuer Ordner in /" + d, "ordner", name -> fsOp(FsRequestPayload.MKDIR, FsCache.join(d, name), "", null));
+        os.prompt(tr("Neuer Ordner in /") + d, tr("ordner"), name -> fsOp(FsRequestPayload.MKDIR, FsCache.join(d, name), "", null));
     }
 
     private void createFile() {
         String d = dir;
-        os.prompt("Neue Datei in /" + d, "programm.lua", name -> fsOp(FsRequestPayload.WRITE, FsCache.join(d, name), "", null));
+        os.prompt(tr("Neue Datei in /") + d, tr("programm.lua"), name -> fsOp(FsRequestPayload.WRITE, FsCache.join(d, name), "", null));
     }
 
     private void renameSelected() {
         FsCache.Entry e = selected;
         if (e == null || e.readOnly()) return;
-        os.prompt("Umbenennen", e.name(), name -> fsOp(FsRequestPayload.MOVE, e.path(), FsCache.join(dir, name), "Umbenannt"));
+        os.prompt(tr("Umbenennen"), e.name(), name -> fsOp(FsRequestPayload.MOVE, e.path(), FsCache.join(dir, name), tr("Umbenannt")));
     }
 
     private void deleteSelected() {
         FsCache.Entry e = selected;
         if (e == null || e.readOnly()) return;
-        os.confirm("„" + e.name() + "“ löschen?", e.dir() ? "Der Ordner und sein Inhalt werden gelöscht." : "Das kann nicht rückgängig gemacht werden.", "Löschen",
-                () -> fsOp(FsRequestPayload.DELETE, e.path(), "", "Gelöscht"));
+        os.confirm(tr("„") + e.name() + tr("“ löschen?"), e.dir() ? tr("Der Ordner und sein Inhalt werden gelöscht.") : tr("Das kann nicht rückgängig gemacht werden."), tr("Löschen"),
+                () -> fsOp(FsRequestPayload.DELETE, e.path(), "", tr("Gelöscht")));
     }
 
     private void fsOp(int op, String path, String arg, String okMsg) {
@@ -122,15 +124,15 @@ final class FilesApp extends OsApp {
         g.fill(x, ly, x + w - 1, ly + HEAD, Theme.PANEL);
         int cName = x + 12, cSize = x + w - 150, cType = x + w - 90;
         g.text(font(), "Name", cName + 16, ly + 3, Theme.MUTED, false);
-        g.text(font(), "Größe", cSize, ly + 3, Theme.MUTED, false);
-        g.text(font(), "Typ", cType, ly + 3, Theme.MUTED, false);
+        g.text(font(), tr("Größe"), cSize, ly + 3, Theme.MUTED, false);
+        g.text(font(), tr("Typ"), cType, ly + 3, Theme.MUTED, false);
 
         List<FsCache.Entry> list = os.cache.get(dir);
         int top = ly + HEAD, bottom = y + h - 1 - ACTIONS;
         if (list == null) {
-            g.centeredText(font(), "Lädt …", x + w / 2, top + 20, Theme.MUTED);
+            g.centeredText(font(), tr("Lädt …"), x + w / 2, top + 20, Theme.MUTED);
         } else if (list.isEmpty()) {
-            g.centeredText(font(), "Dieser Ordner ist leer", x + w / 2, top + 20, Theme.MUTED);
+            g.centeredText(font(), tr("Dieser Ordner ist leer"), x + w / 2, top + 20, Theme.MUTED);
         } else {
             scroll = Math.max(0, Math.min(scroll, Math.max(0, list.size() * ROW - (bottom - top))));
             g.enableScissor(x, top, x + w - 1, bottom);
@@ -194,16 +196,16 @@ final class FilesApp extends OsApp {
     }
 
     private static String type(FsCache.Entry e) {
-        String t = e.dir() ? "Ordner" : e.name().endsWith(".lua") ? "Lua-Programm" : e.name().endsWith(".bp") ? "Blueprint" : "Datei";
-        return e.readOnly() ? t + " (nur lesen)" : t;
+        String t = e.dir() ? tr("Ordner") : e.name().endsWith(".lua") ? tr("Lua-Programm") : e.name().endsWith(".bp") ? "Blueprint" : tr("Datei");
+        return e.readOnly() ? t + tr(" (nur lesen)") : t;
     }
 
     private void drawActions(GuiGraphicsExtractor g, List<FsCache.Entry> list, int mx, int my) {
         int ay = y + h - 1 - ACTIONS;
         g.fill(x, ay, x + w - 1, y + h - 1, Theme.PANEL);
         g.fill(x, ay, x + w - 1, ay + 1, Theme.BORDER);
-        String info = list == null ? "" : list.size() + (list.size() == 1 ? " Element" : " Elemente");
-        if (selected != null) info = selected.name() + (selected.readOnly() ? "  (schreibgeschützt)" : "");
+        String info = list == null ? "" : list.size() + (list.size() == 1 ? tr(" Element") : tr(" Elemente"));
+        if (selected != null) info = selected.name() + (selected.readOnly() ? tr("  (schreibgeschützt)") : "");
         g.text(font(), info, x + 10, ay + 8, Theme.MUTED, false);
         FsCache.Entry e = selected;
         open.visible = e != null;

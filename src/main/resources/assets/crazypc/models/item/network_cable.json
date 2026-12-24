@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "crazypc:item/v2/network_cable",
-    "layer1": "crazypc:item/v2/network_stripe"
-  }
-}

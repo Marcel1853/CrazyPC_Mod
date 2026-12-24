@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "crazypc:item/conduit",
   "textures": {
-    "layer0": "crazypc:item/v2/water_pipe"
+    "line": "crazypc:block/conduit_v3/water_pipe",
+    "particle": "crazypc:block/conduit_v3/water_pipe"
   }
 }

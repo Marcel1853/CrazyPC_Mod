@@ -45,6 +45,11 @@ public final class RackDevices implements NetDevice.Owner {
         rack.markDirty();
     }
 
+    @Override
+    public net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler netEnergy() {
+        return rack.energy;
+    }
+
     public @Nullable NetDevice get(int bay) {
         return bay >= 0 && bay < bays.length ? bays[bay] : null;
     }

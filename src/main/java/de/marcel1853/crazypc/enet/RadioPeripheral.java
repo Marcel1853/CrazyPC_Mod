@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.enet;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
@@ -79,7 +81,7 @@ final class RadioPeripheral {
                 LuaTable t = checkTable(a, 0, "setProtocols");
                 p = new HashSet<>();
                 for (int i = 1; i <= t.length(); i++) {
-                    if (!(t.get(i) instanceof String str)) throw new LuaError("setProtocols: nur Texte erlaubt");
+                    if (!(t.get(i) instanceof String str)) throw new LuaError(tr("setProtocols: nur Texte erlaubt"));
                     p.add(str);
                 }
                 p = Set.copyOf(p);

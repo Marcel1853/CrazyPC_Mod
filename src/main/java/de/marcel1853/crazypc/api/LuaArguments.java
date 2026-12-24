@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.api;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -32,7 +34,7 @@ public final class LuaArguments {
     }
 
     public double getDouble(int i) {
-        return get(i) instanceof Double d ? d : bad(i, "Zahl");
+        return get(i) instanceof Double d ? d : bad(i, tr("Zahl"));
     }
 
     public int getInt(int i) {
@@ -40,12 +42,12 @@ public final class LuaArguments {
     }
 
     public boolean getBoolean(int i) {
-        return get(i) instanceof Boolean b ? b : bad(i, "true oder false");
+        return get(i) instanceof Boolean b ? b : bad(i, tr("true oder false"));
     }
 
     /** Lua-Tabelle als Map; Zahlen-Schlüssel sind Double (1.0, 2.0 …). */
     public Map<?, ?> getTable(int i) {
-        return get(i) instanceof Map<?, ?> m ? m : bad(i, "Tabelle");
+        return get(i) instanceof Map<?, ?> m ? m : bad(i, tr("Tabelle"));
     }
 
     public String getString(int i, String fallback) {
@@ -65,6 +67,6 @@ public final class LuaArguments {
     }
 
     private <T> T bad(int i, String want) {
-        throw new LuaApiException(method + ": Wert " + (i + 1) + " muss " + want + " sein");
+        throw new LuaApiException(method + tr(": Wert ") + (i + 1) + tr(" muss ") + want + tr(" sein"));
     }
 }

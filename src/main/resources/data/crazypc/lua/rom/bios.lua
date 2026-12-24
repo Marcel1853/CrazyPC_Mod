@@ -1,4 +1,5 @@
 -- CrazyPC BIOS: grundlegende Funktionen, dann Start der Shell.
+local tr = os.translate
 
 local nativePull = os.pullEventRaw
 
@@ -17,7 +18,7 @@ end
 function os.pullEvent(filter)
   while true do
     local ev = table.pack(os.pullEventRaw())
-    if ev[1] == "terminate" then error("Abgebrochen", 0) end
+    if ev[1] == "terminate" then error(tr("Abgebrochen"), 0) end
     if filter == nil or ev[1] == filter then return table.unpack(ev, 1, ev.n) end
   end
 end
@@ -39,7 +40,7 @@ term = {}
 function term.native() return native end
 function term.current() return current end
 function term.redirect(target)
-  if type(target) ~= "table" then error("term.redirect: Tabelle erwartet", 2) end
+  if type(target) ~= "table" then error(tr("term.redirect: Tabelle erwartet"), 2) end
   local old = current
   current = target
   return old
@@ -181,7 +182,7 @@ end
 -- Laden und Ausführen
 -- ---------------------------------------------------------------
 function loadfile(path, env)
-  if not fs.exists(path) or fs.isDir(path) then return nil, "Datei nicht gefunden: " .. path end
+  if not fs.exists(path) or fs.isDir(path) then return nil, tr("Datei nicht gefunden: ") .. path end
   local h = fs.open(path, "r")
   local src = h.readAll() or ""
   h.close()
@@ -230,9 +231,9 @@ package = {loaded = {}, path = {"%s.lua", "%s", "lib/%s.lua", "lib/%s", "rom/lib
 local LOADING = {}
 
 function require(name)
-  if type(name) ~= "string" then error("require: Modulname muss Text sein", 2) end
+  if type(name) ~= "string" then error(tr("require: Modulname muss Text sein"), 2) end
   local cached = package.loaded[name]
-  if cached == LOADING then error("require: '" .. name .. "' lädt sich selbst (Kreis)", 2) end
+  if cached == LOADING then error("require: '" .. name .. tr("' lädt sich selbst (Kreis)"), 2) end
   if cached ~= nil then return cached end
   local rel = (name:gsub("%.lua$", ""):gsub("%.", "/"))
   local bases = {""}
@@ -262,7 +263,7 @@ function require(name)
       end
     end
   end
-  error("require: Modul '" .. name .. "' nicht gefunden (gesucht in ./, / und /lib)", 2)
+  error(tr("require: Modul '") .. name .. tr("' nicht gefunden (gesucht in ./, / und /lib)"), 2)
 end
 
 -- Peripherie-Hilfen

@@ -16,7 +16,7 @@ end
 ## The functions
 | Function | Effect |
 |---|---|
-| `isConnected()` | is a network cable attached to the computer? |
+| `isConnected()` | is a network conduit attached to the computer? |
 | `getID()` | the own computer ID |
 | `getComputers()` | list of the other computers: `{id, label, on}` |
 | `lookup(name)` | ID of a computer by its name (label) |
@@ -31,4 +31,4 @@ Every message also arrives as the [event](ereignisse) `network_message` with sen
 
 > Note: You set a computer's name with `label set name` in the terminal or with `os.setComputerLabel("name")`.
 
-> Tip: Without cables it works via radio – see [enet – Radio Messages](enet).
+> Tip: Without conduits it works via radio – see [enet – Radio Messages](enet).

@@ -14,7 +14,7 @@ Simple sounds with `playNote` and `playSound` work without a sound card.
 
 ## How it works
 1. Put the sound card into the parts window (sneak + right-click the computer).
-2. Place speakers right next to the computer or connect them with a [network cable](netzwerk).
+2. Place speakers right next to the computer or connect them with a [network conduit](netzwerk).
 3. Type `musik` in the terminal.
 
 If there are more speakers than the card can handle, the nearest ones play. A speaker only ever plays for one computer.

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.world;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.api.ApiPeripheral;
 import de.marcel1853.crazypc.api.CrazyPcApi;
 import de.marcel1853.crazypc.block.StorageBlockEntity;
@@ -99,7 +101,7 @@ public final class BlockPeripheral implements Peripheral {
 
     Level level() {
         Level l = level.get();
-        if (l == null || !l.isLoaded(pos) || l.getBlockState(pos).getBlock() != block) throw new LuaError("Der Block ist nicht mehr da");
+        if (l == null || !l.isLoaded(pos) || l.getBlockState(pos).getBlock() != block) throw new LuaError(tr("Der Block ist nicht mehr da"));
         return l;
     }
 
@@ -112,15 +114,15 @@ public final class BlockPeripheral implements Peripheral {
     }
 
     ResourceHandler<ItemResource> items() {
-        return need(find(level(), pos, side, Capabilities.Item.BLOCK), "kein Inventar");
+        return need(find(level(), pos, side, Capabilities.Item.BLOCK), tr("kein Inventar"));
     }
 
     ResourceHandler<FluidResource> fluids() {
-        return need(find(level(), pos, side, Capabilities.Fluid.BLOCK), "keinen Tank, aus dem Computer pumpen können");
+        return need(find(level(), pos, side, Capabilities.Fluid.BLOCK), tr("keinen Tank, aus dem Computer pumpen können"));
     }
 
     EnergyHandler energy() {
-        return need(find(level(), pos, side, Capabilities.Energy.BLOCK), "keinen Strom");
+        return need(find(level(), pos, side, Capabilities.Energy.BLOCK), tr("keinen Strom"));
     }
 
     /** Powercell und Wassertank dieser Mod: Werte des ganzen Multiblocks. */
@@ -129,7 +131,7 @@ public final class BlockPeripheral implements Peripheral {
     }
 
     private <T> T need(@Nullable T v, String what) {
-        if (v == null) throw new LuaError(getPeripheralType() + " hat " + what);
+        if (v == null) throw new LuaError(getPeripheralType() + tr(" hat ") + what);
         return v;
     }
 

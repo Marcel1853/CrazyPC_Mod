@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "crazypc:item/network_cable",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 16777215
-      },
-      {
-        "type": "minecraft:constant",
-        "value": 3422847
-      }
-    ]
+    "model": "crazypc:item/network_cable_blue"
   }
 }

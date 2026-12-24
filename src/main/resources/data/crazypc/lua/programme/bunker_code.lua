@@ -1,4 +1,5 @@
 -- Entschlüsselt den streng geheimen Code des Datenbunkers.
+local tr = os.translate
 local function color(c) if term.isColor() then term.setTextColor(c) end end
 local SIGNS = "0123456789ABCDEF#$%&*+=?"
 local CODE = "1234"
@@ -17,7 +18,7 @@ local function main()
   term.clear()
   term.setCursorPos(1, 1)
   color(colors.red)
-  print("STRENG GEHEIM - NUR FÜR BUNKERPERSONAL")
+  print(tr("STRENG GEHEIM - NUR FÜR BUNKERPERSONAL"))
   color(colors.green)
   for _ = 1, 40 do
     print(noise(w - 1))
@@ -40,11 +41,11 @@ local function main()
   sleep(2)
   term.setCursorPos(2, y + 2)
   color(colors.white)
-  term.write("Der Code lautet wirklich 1234.")
+  term.write(tr("Der Code lautet wirklich 1234."))
   sleep(2)
   term.setCursorPos(2, y + 3)
   color(colors.lightGray)
-  term.write("Die Tür hat übrigens einen Knopf.")
+  term.write(tr("Die Tür hat übrigens einen Knopf."))
   sleep(2)
 end
 
@@ -53,4 +54,4 @@ color(colors.white)
 local _, h = term.getSize()
 term.setCursorPos(1, h)
 print()
-if not ok and not tostring(err):find("Abgebrochen") then printError(err) end
+if not ok and not tostring(err):find(tr("Abgebrochen")) then printError(err) end

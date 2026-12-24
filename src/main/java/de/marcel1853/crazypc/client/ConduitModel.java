@@ -48,7 +48,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
     private static final float[] UV_CASE = {0, 0, 5.5f, 5.5f}, UV_PLATE = {8, 0, 16, 8}, UV_RIM = {0, 8, 8, 8.75f};
 
     /** Was das Aussehen bestimmt. partners: Platz derselben Leitung im Nachbarblock, falls er abweicht. */
-    private record Key(List<Integer> types, List<Integer> slots, List<Integer> masks, int plates, long blocked, List<Integer> partners) {
+    private record Key(List<Integer> types, List<Integer> slots, List<Integer> masks, int plates, long blocked, long adapters, List<Integer> partners) {
     }
 
     private final Material.Baked[] lines = new Material.Baked[ConduitTypes.COUNT];
@@ -82,6 +82,18 @@ public final class ConduitModel implements DynamicBlockStateModel {
             public BlockState state(Direction d) {
                 return level.getBlockState(pos.relative(d));
             }
+
+            @Override
+            public int handlerSides() {
+                Integer s = data.get(ConduitBlockEntity.HANDLER_SIDES);
+                return s == null ? 0 : s;
+            }
+
+            @Override
+            public long adapters() {
+                Long a = data.get(ConduitBlockEntity.ADAPTERS);
+                return a == null ? 0 : a;
+            }
         });
         Integer[] partners = new Integer[arms.types().length * 6];
         for (int i = 0; i < arms.types().length; i++) {
@@ -90,7 +102,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
                 partners[i * 6 + d.ordinal()] = arm ? partner(level, pos, d, arms.types()[i], arms.slots()[i]) : -1;
             }
         }
-        Key key = new Key(list(arms.types()), list(arms.slots()), list(arms.masks()), arms.plates(), blocked, List.of(partners));
+        Key key = new Key(list(arms.types()), list(arms.slots()), list(arms.masks()), arms.plates(), blocked, arms.adapters(), List.of(partners));
         BlockStateModelPart part = cache.get(key);
         if (part == null) {
             part = build(arms, partners);
@@ -106,7 +118,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
     /** Platz derselben Leitung im Nachbarblock, wenn er abweicht (nur in alten Welten), sonst −1. */
     private static int partner(BlockAndTintGetter level, BlockPos pos, Direction d, int type, int own) {
         Integer s = level.getModelData(pos.relative(d)).get(ConduitBlockEntity.SLOTS);
-        int other = s == null ? -1 : ConduitGeometry.slotOf(s, type);
+        int other = s == null ? -1 : ConduitGeometry.slotOf(s, type);   // −1 auch am Farbadapter
         return other == own ? -1 : other;
     }
 
@@ -117,7 +129,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
             for (Direction f : Direction.values()) {
                 boolean end = p.dir() != null && f.getAxis() == p.dir().getAxis();
                 switch (p.kind()) {
-                    case CASE -> quad(out, p.box(), f, mat, UV_CASE, 0);
+                    case CASE, ADAPTER -> quad(out, p.box(), f, mat, UV_CASE, 0);
                     case CUBE -> quad(out, p.box(), f, mat, UV_CUBE, 0);
                     case PLATE -> quad(out, p.box(), f, mat, end ? UV_PLATE : UV_RIM, end ? 0 : along(f, p.dir()) % 180 == 0 ? 90 : 0);
                     case PIPE -> {   // von der Blockkante aus gemessen, damit das Muster an der Kante weiterläuft; Enden sind verdeckt

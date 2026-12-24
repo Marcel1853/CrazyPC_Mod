@@ -24,6 +24,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 @Mod(value = CrazyPC.MODID, dist = Dist.CLIENT)
 public final class ClientSetup {
     public ClientSetup(IEventBus modBus) {
+        de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);

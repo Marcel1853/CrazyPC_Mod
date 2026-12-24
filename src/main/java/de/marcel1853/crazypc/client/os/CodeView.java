@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -82,7 +84,7 @@ final class CodeView {
         EditorBuffer b = t.buf;
         g.fill(x, y, x + w, y + h, BG);
         if (t.loading) {
-            g.centeredText(font, "Lädt …", x + w / 2, y + h / 2 - 4, Theme.MUTED);
+            g.centeredText(font, tr("Lädt …"), x + w / 2, y + h / 2 - 4, Theme.MUTED);
             return;
         }
         if (t.isLua()) highlighter.update(b);

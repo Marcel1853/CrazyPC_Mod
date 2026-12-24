@@ -10,15 +10,20 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /** Inhalt eines Leitungsbündels: welche Leitungen drinstecken und was an den Geräteanschlüssen gesperrt ist. */
 public class ConduitBlockEntity extends BlockEntity {
@@ -30,9 +35,20 @@ public class ConduitBlockEntity extends BlockEntity {
     /** Für das Modell: Sperren an den Anschlüssen (siehe {@link ConduitGeometry#blocked}). */
     public static final ModelProperty<Long> BLOCKED = new ModelProperty<>();
 
+    /** Für das Modell: Seiten mit Inventar (Bits 0–5) bzw. Tank (Bits 6–11) daneben. */
+    public static final ModelProperty<Integer> HANDLER_SIDES = new ModelProperty<>();
+
+    /** Für das Modell: Farbadapter, siehe {@link Adapters}. */
+    public static final ModelProperty<Long> ADAPTERS = new ModelProperty<>();
+
     private int types;
     private int slots;
     private long blocked;
+    private int sides;
+    private long adapters;
+    /** Einstellungen je Platz · 6 + Seite, nur wenn etwas eingestellt ist. */
+    private final Map<Integer, ConnectorSettings> settings = new HashMap<>();
+    private boolean signal;
     /** Im Kreativmodus abgebaut: nichts fallen lassen. */
     boolean noDrops;
 
@@ -79,17 +95,24 @@ public class ConduitBlockEntity extends BlockEntity {
         if (!canAdd(type)) return false;
         types |= 1 << type;
         slots = ConduitGeometry.withSlot(slots, ConduitGeometry.fixedSlot(type), type);
+        if (type == ConduitTypes.ITEMS) {   // erst einmal nur einfügen, sonst räumt die Pipe sofort jede Kiste aus
+            for (Direction d : Direction.values()) blocked = ConduitGeometry.withBlocked(blocked, slotOf(type), d, ConduitGeometry.NO_EXTRACT);
+        }
+        sides = findSides();
         changed();
         return true;
     }
 
     public boolean remove(int type) {
         if (!has(type)) return false;
+        for (Direction d : Direction.values()) if (Adapters.own(adapters, d) == type) removeAdapter(d, true);
         types &= ~(1 << type);
         int s = slotOf(type);
+        sides = findSides();
         if (s >= 0) {
             slots = ConduitGeometry.withSlot(slots, s, -1);
             for (Direction d : Direction.values()) blocked = ConduitGeometry.withBlocked(blocked, s, d, 0);   // neue Leitung: wieder alles offen
+            for (Direction d : Direction.values()) dropUpgrade(settings.remove(s * 6 + d.ordinal()));
         }
         changed();
         return true;
@@ -119,6 +142,122 @@ public class ConduitBlockEntity extends BlockEntity {
         slots = fixed;
     }
 
+    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung). */
+    public int handlerSides() {
+        return sides;
+    }
+
+    private int findSides() {
+        if (!(level instanceof ServerLevel sl)) return sides;
+        int found = 0;
+        for (Direction d : Direction.values()) {
+            BlockPos n = worldPosition.relative(d);
+            if (!sl.isLoaded(n)) {   // nicht geladen: Stand behalten
+                found |= sides & (1 | 1 << 6) << d.ordinal();
+                continue;
+            }
+            Direction to = d.getOpposite();
+            if (has(ConduitTypes.ITEMS) && sl.getCapability(Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
+            if (has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
+        }
+        return found;
+    }
+
+    /** Server: nachsehen, ob Inventare oder Tanks daneben hinzukamen oder wegfielen. */
+    void refreshSides() {
+        int now = findSides();
+        if (now == sides) return;
+        sides = now;
+        changed();
+    }
+
+    /** Nimmt der Nachbar an Seite d diese Leitung an (auch wenn sie dort abgeklemmt ist)? */
+    public boolean accepted(int type, Direction d) {
+        return level != null && ConduitGeometry.accepts(type, level.getBlockState(worldPosition.relative(d)), sides, d);
+    }
+
+    // ------------------------------------------------------------------ Farbadapter
+
+    long adapters() {
+        return adapters;
+    }
+
+    private @Nullable ConduitBlockEntity beside(Direction d) {
+        return level != null && level.isLoaded(worldPosition.relative(d))
+                && level.getBlockEntity(worldPosition.relative(d)) instanceof ConduitBlockEntity o ? o : null;
+    }
+
+    /** Verbindet das eigene Kabel own an Seite d mit dem Kabel other im Nachbarbündel. */
+    public void setAdapter(Direction d, int own, int other) {
+        ConduitBlockEntity o = beside(d);
+        if (o == null || !has(own) || !o.has(other)) return;
+        adapters = Adapters.with(adapters, d, own, other);
+        o.adapters = Adapters.with(o.adapters, d.getOpposite(), other, own);
+        changed();
+        o.changed();
+    }
+
+    /** Nimmt den Adapter an Seite d aus beiden Bündeln; drop = als Item fallen lassen. */
+    public void removeAdapter(Direction d, boolean drop) {
+        if (Adapters.own(adapters, d) < 0) return;
+        adapters = Adapters.without(adapters, d);
+        ConduitBlockEntity o = beside(d);
+        if (o != null) {
+            o.adapters = Adapters.without(o.adapters, d.getOpposite());
+            o.changed();
+        }
+        if (drop && level != null) Block.popResource(level, worldPosition, new ItemStack(ModItems.CABLE_ADAPTER.get()));
+        if (!isRemoved()) changed();
+    }
+
+    /** Farbe, in der das Kabel type an Seite d weitergeht, oder −1. Zählt nur, wenn beide Bündel den Adapter kennen. */
+    int adapterTo(int type, Direction d) {
+        if (Adapters.own(adapters, d) != type) return -1;
+        int to = Adapters.other(adapters, d);
+        ConduitBlockEntity o = beside(d);
+        return o != null && o.has(to) && Adapters.own(o.adapters, d.getOpposite()) == to && Adapters.other(o.adapters, d.getOpposite()) == type ? to : -1;
+    }
+
+    // ------------------------------------------------------------------ Einstellungen der Anschlüsse
+
+    /** Zum Lesen; ohne eigene Einstellungen die Voreinstellung (nicht verändern). */
+    ConnectorSettings settings(int slot, Direction d) {
+        return settings.getOrDefault(slot * 6 + d.ordinal(), ConnectorSettings.DEFAULT);
+    }
+
+    /** Zum Ändern, danach {@link #settingsChanged()} aufrufen. */
+    public ConnectorSettings editSettings(int type, Direction d) {
+        return settings.computeIfAbsent(slotOf(type) * 6 + d.ordinal(), k -> new ConnectorSettings());
+    }
+
+    public void settingsChanged() {
+        setChanged();
+        WiredNetworks.invalidate();   // Redstone kann einen Anschluss an- oder abgeschaltet haben
+    }
+
+    /** Server: Hat sich das Redstone-Signal geändert und hört ein Anschluss darauf, gelten die Netze nicht mehr. */
+    void checkSignal() {
+        if (level == null || settings.isEmpty()) return;
+        boolean now = level.hasNeighborSignal(worldPosition);
+        if (now == signal) return;
+        signal = now;
+        if (settings.values().stream().anyMatch(s -> s.redstone != ConnectorSettings.Redstone.ALWAYS)) WiredNetworks.invalidate();
+    }
+
+    /** Wie {@link #isOpen}, dazu muss Redstone den Anschluss gerade erlauben. Nur auf dem Server. */
+    public boolean works(int type, Direction d) {
+        return isOpen(type, d) && level != null && settings(slotOf(type), d).active(level, worldPosition);
+    }
+
+    /** Steht an Seite d ein Tank, den die Wasserleitung füllen und leeren kann (nicht nur Kühlkreislauf)? */
+    public boolean tankAt(Direction d) {
+        return (sides & 1 << d.ordinal() + 6) != 0;
+    }
+
+    private void dropUpgrade(@Nullable ConnectorSettings s) {
+        if (s != null && level != null) Block.popResource(level, worldPosition, s.items.get(ConnectorSettings.UPGRADE));
+    }
+
     /** Steckt die Leitung hier und ist sie an Seite d nicht abgeklemmt? */
     public boolean isOpen(int type, Direction d) {
         return has(type) && ConduitGeometry.blocked(blocked, slotOf(type), d) != ConduitGeometry.OFF;
@@ -143,9 +282,17 @@ public class ConduitBlockEntity extends BlockEntity {
         }
     }
 
-    /** Stromkabel im Bündel: Strom im Netz verteilen (rechnet nur auf dem ersten Bündel). */
+    /** Strom, Items und Flüssigkeiten im Netz verteilen (rechnet nur auf dem ersten Bündel). */
     public static void serverTick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, ConduitBlockEntity be) {
-        if (be.has(ConduitTypes.POWER) && level instanceof net.minecraft.server.level.ServerLevel sl) PowerNetworks.tick(sl, pos);
+        if (!(level instanceof ServerLevel sl)) return;
+        if (be.has(ConduitTypes.POWER)) PowerNetworks.tick(sl, pos);
+        be.checkSignal();
+        boolean items = be.has(ConduitTypes.ITEMS), water = be.has(ConduitTypes.WATER);
+        if (!items && !water) return;
+        // Inventare anderer Mods können auch ohne Blockänderung kommen und gehen: einmal pro Sekunde nachsehen
+        if ((sl.getGameTime() + pos.asLong()) % 20 == 0) be.refreshSides();
+        if (items) Transport.items(sl, pos);
+        if (water) Transport.fluids(sl, pos);
     }
 
     @Override
@@ -155,13 +302,16 @@ public class ConduitBlockEntity extends BlockEntity {
                 Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(t).get()));
             }
         }
+        for (Direction d : Direction.values()) removeAdapter(d, true);
+        settings.values().forEach(this::dropUpgrade);
+        settings.clear();
         WiredNetworks.invalidate();
         super.preRemoveSideEffects(pos, state);
     }
 
     @Override
     public ModelData getModelData() {
-        return ModelData.builder().with(CONTENT, types).with(SLOTS, slots).with(BLOCKED, blocked).build();
+        return ModelData.builder().with(CONTENT, types).with(SLOTS, slots).with(BLOCKED, blocked).with(HANDLER_SIDES, sides).with(ADAPTERS, adapters).build();
     }
 
     @Override
@@ -170,23 +320,38 @@ public class ConduitBlockEntity extends BlockEntity {
         out.putInt("Types", types);
         out.putLong("Blocked", blocked);
         out.putInt("Slots", slots);
+        if (sides != 0) out.putInt("ItemSides", sides);
+        if (adapters != 0) out.putLong("Adapters", adapters);
+        settings.values().removeIf(ConnectorSettings::isDefault);
+        if (settings.isEmpty()) return;
+        ValueOutput.ValueOutputList list = out.childrenList("Connectors");
+        settings.forEach((k, v) -> {
+            ValueOutput o = list.addChild();
+            o.putInt("At", k);
+            v.save(o);
+        });
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        int oldTypes = types, oldSlots = slots;
-        long oldBlocked = blocked;
+        int oldTypes = types, oldSlots = slots, oldSides = sides;
+        long oldBlocked = blocked, oldAdapters = adapters;
         types = in.getIntOr("Types", 0);
         slots = in.getIntOr("Slots", 0);
+        sides = in.getIntOr("ItemSides", 0);
         fixSlots();
         blocked = in.getLongOr("Blocked", 0);
+        adapters = in.getLongOr("Adapters", 0);
+        settings.clear();
+        for (ValueInput i : in.childrenListOrEmpty("Connectors")) settings.put(i.getIntOr("At", 0), ConnectorSettings.load(i));
         int disabled = in.getIntOr("Disabled", 0);   // Stand bis 0.1.0: ganze Seiten abgeklemmt
         for (Direction d : Direction.values()) {
             if ((disabled & 1 << d.ordinal()) == 0) continue;
             for (int s = 0; s < ConduitTypes.MAX_PER_BLOCK; s++) blocked = ConduitGeometry.withBlocked(blocked, s, d, ConduitGeometry.OFF);
         }
-        if (level != null && level.isClientSide() && (oldTypes != types || oldBlocked != blocked || oldSlots != slots)) {
+        if (level != null && level.isClientSide() && (oldTypes != types || oldBlocked != blocked || oldSlots != slots || oldSides != sides
+                || oldAdapters != adapters)) {
             requestModelDataUpdate();
             BlockState s = getBlockState();
             level.sendBlockUpdated(worldPosition, s, s, Block.UPDATE_CLIENTS);
@@ -195,7 +360,9 @@ public class ConduitBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+        CompoundTag tag = saveWithoutMetadata(registries);
+        tag.remove("Connectors");   // braucht nur das Fenster, und das bekommt sie über seine Plätze
+        return tag;
     }
 
     @Override

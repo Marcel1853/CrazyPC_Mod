@@ -11,7 +11,7 @@ Der einfachste Weg zu eigenem [Strom](strom): Der Kohlegenerator verbrennt Brenn
 
 ## Strom weitergeben
 - Er gibt Strom an alle angrenzenden Geräte ab (bis 1 000 FE/t) – Computer, Server-Rack, Pumpe, Powercell …
-- Weiter entfernte Geräte versorgst du über [Stromkabel](stromnetz).
+- Weiter entfernte Geräte versorgst du über [Stromleitungen](stromnetz).
 
 > Tipp: Mit Trichtern lässt er sich automatisch befüllen. Ein Trichter darunter holt nur Reste heraus (z. B. leere Eimer), keinen Brennstoff.
 

@@ -281,6 +281,7 @@ public final class ComputerUnit implements ComputerHost {
 
     public void openTerminal(ServerPlayer player) {
         Computer c = getComputer();
+        c.language = player.clientInformation().language();
         if (!c.isOn()) c.turnOn();
         viewers.add(player.getUUID());
         PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true));
@@ -288,6 +289,7 @@ public final class ComputerUnit implements ComputerHost {
 
     /** Tippmodus (Tastatur): Tasten gehen an den Computer, ohne Fenster – das Bild sieht man auf dem Monitor. */
     public void openTyping(ServerPlayer player) {
+        getComputer().language = player.clientInformation().language();
         if (!getComputer().isOn()) getComputer().turnOn();
         viewers.add(player.getUUID());
         PacketDistributor.sendToPlayer(player, new KeyboardPayload(owner.ownerPos(), slot), UnitStats.payload(this, false));
@@ -307,6 +309,10 @@ public final class ComputerUnit implements ComputerHost {
 
     public void tick(ServerLevel level) {
         Computer c = getComputer();
+        de.marcel1853.crazypc.Lang.with(() -> c.language, () -> tick(level, c));
+    }
+
+    private void tick(ServerLevel level, Computer c) {
         if (computerId < 0) {
             computerId = Ids.next(level.getServer(), "computer");
             owner.markDirty();
@@ -368,6 +374,7 @@ public final class ComputerUnit implements ComputerHost {
     public void save(ValueOutput out) {
         out.putInt("ComputerId", computerId);
         if (label != null) out.putString("Label", label);
+        if (getComputer().language != null) out.putString("Language", getComputer().language);
         out.putBoolean("On", isOn());
         out.putDouble("Temperature", temperature);
         ValueOutput.TypedOutputList<ItemStack> list = out.list("Parts", ItemStack.OPTIONAL_CODEC);
@@ -377,6 +384,7 @@ public final class ComputerUnit implements ComputerHost {
     public void load(ValueInput in) {
         computerId = in.getIntOr("ComputerId", -1);
         label = in.getString("Label").orElse(null);
+        getComputer().language = in.getString("Language").orElse(null);
         wasOn = in.getBooleanOr("On", false);
         temperature = in.getDoubleOr("Temperature", ComputerHeat.AMBIENT);
         int i = 0;

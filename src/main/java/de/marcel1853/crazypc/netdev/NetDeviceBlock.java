@@ -31,6 +31,11 @@ public class NetDeviceBlock extends FacingEntityBlock implements ConduitTarget {
         registerDefaultState(defaultBlockState().setValue(ON, false));
     }
 
+    @Override
+    public boolean connectsPower(BlockState state) {
+        return kind.usage > 0;
+    }
+
     /** Netzwerkgerät hinter einem Item oder null. */
     public static @Nullable NetDeviceKind kindOf(ItemStack stack) {
         return Block.byItem(stack.getItem()) instanceof NetDeviceBlock b ? b.kind : null;

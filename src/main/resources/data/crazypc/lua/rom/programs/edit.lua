@@ -1,9 +1,10 @@
 -- Einfacher Texteditor mit Lua-Syntaxfarben
 -- Strg+S speichern, Strg+Q beenden, Strg+R speichern und ausführen
+local tr = os.translate
 local name = ...
-if not name then print("Benutzung: edit <datei>") return end
+if not name then print(tr("Benutzung: edit <datei>")) return end
 local path = shell.resolve(name)
-if fs.exists(path) and fs.isDir(path) then printError("Das ist ein Verzeichnis.") return end
+if fs.exists(path) and fs.isDir(path) then printError(tr("Das ist ein Verzeichnis.")) return end
 local readOnly = fs.exists(path) and fs.isReadOnly(path)
 
 local lines = {}
@@ -20,7 +21,7 @@ local w, h = term.getSize()
 local cx, cy = 1, 1          -- Cursor (Spalte, Zeile) im Text
 local sx, sy = 0, 0          -- Scrollversatz
 local ctrl = false
-local status = readOnly and "Nur lesen. Strg+Q beendet." or "Strg+S speichern, Strg+Q beenden, Strg+R ausführen"
+local status = readOnly and tr("Nur lesen. Strg+Q beendet.") or tr("Strg+S speichern, Strg+Q beenden, Strg+R ausführen")
 local modified = false
 local color = term.isColor()
 
@@ -79,13 +80,13 @@ local function clampScroll()
 end
 
 local function save()
-  if readOnly then status = "Datei ist schreibgeschützt."; return false end
+  if readOnly then status = tr("Datei ist schreibgeschützt."); return false end
   local f = fs.open(path, "w")
-  if not f then status = "Speichern fehlgeschlagen."; return false end
+  if not f then status = tr("Speichern fehlgeschlagen."); return false end
   for i, l in ipairs(lines) do f.write(l); if i < #lines then f.write("\n") end end
   f.close()
   modified = false
-  status = "Gespeichert."
+  status = tr("Gespeichert.")
   return true
 end
 
@@ -113,7 +114,7 @@ while true do
         term.setCursorBlink(false)
         term.clear(); term.setCursorPos(1, 1)
         shell.run(path)
-        print("\nZurück zum Editor mit beliebiger Taste.")
+        print(tr("\nZurück zum Editor mit beliebiger Taste."))
         os.pullEvent("key")
         ctrl = false
         term.setCursorBlink(true)

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.blueprint.Graph;
 import de.marcel1853.crazypc.blueprint.Node;
@@ -106,15 +108,15 @@ final class BlueprintCanvas {
         g.disableScissor();
 
         if (graph.nodes().isEmpty()) {
-            g.centeredText(font, "Bausteine aus der Bibliothek hierher ziehen", x + w / 2, y + h / 2 - 10, Theme.MUTED);
-            g.centeredText(font, "oder Rechtsklick / Leertaste", x + w / 2, y + h / 2 + 2, Theme.alpha(Theme.MUTED, 0xAA));
+            g.centeredText(font, tr("Bausteine aus der Bibliothek hierher ziehen"), x + w / 2, y + h / 2 - 10, Theme.MUTED);
+            g.centeredText(font, tr("oder Rechtsklick / Leertaste"), x + w / 2, y + h / 2 + 2, Theme.alpha(Theme.MUTED, 0xAA));
         }
         minimap.render(g, font, graph);
         if (inCanvas && hoverNode != null && views.get(hoverNode.id).onHeader(wmx, wmy) && dragNode == null && linkSlot == null) {
-            String d = hoverNode.def.description;
+            String d = hoverNode.def.description();
             if (!d.isEmpty()) app.tooltip(d, mx, my);
         } else if (inCanvas && hoverNode == null && linkSlot == null && wires.overPoint(graph, wmx, wmy)) {
-            app.tooltip("Ziehen verschiebt, Rechtsklick entfernt den Knickpunkt", mx, my);
+            app.tooltip(tr("Ziehen verschiebt, Rechtsklick entfernt den Knickpunkt"), mx, my);
         }
     }
 

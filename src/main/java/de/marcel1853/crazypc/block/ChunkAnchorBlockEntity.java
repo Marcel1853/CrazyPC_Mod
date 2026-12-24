@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -206,7 +208,7 @@ public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralPro
 
     private static int cell(Object[] a, String fn) {
         int dx = checkInt(a, 0, fn), dz = checkInt(a, 1, fn);
-        if (Math.max(Math.abs(dx), Math.abs(dz)) > RADIUS) throw new LuaError(fn + ": nur -" + RADIUS + " bis " + RADIUS + " möglich");
+        if (Math.max(Math.abs(dx), Math.abs(dz)) > RADIUS) throw new LuaError(fn + tr(": nur -") + RADIUS + tr(" bis ") + RADIUS + tr(" möglich"));
         return index(dx, dz);
     }
 
@@ -214,7 +216,7 @@ public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralPro
     public LuaTable createMethods(Computer c, String name) {
         LuaTable m = new LuaTable();
         reg(m, "isActive", (s, a) -> ret(status == Status.RUNNING || status == Status.PC_OUTSIDE));
-        reg(m, "getStatus", (s, a) -> ret(status.text));
+        reg(m, "getStatus", (s, a) -> ret(tr(status.text)));
         reg(m, "isEnabled", (s, a) -> ret(enabled));
         reg(m, "setEnabled", (s, a) -> {
             boolean on = checkBoolean(a, 0, "setEnabled");
@@ -226,7 +228,7 @@ public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralPro
         reg(m, "getChunkCount", (s, a) -> ret((double) Long.bitCount(selected)));
         reg(m, "setRadius", (s, a) -> {
             int r = checkInt(a, 0, "setRadius");
-            if (r < 0 || r > RADIUS) throw new LuaError("setRadius: nur 0 bis " + RADIUS + " möglich");
+            if (r < 0 || r > RADIUS) throw new LuaError(tr("setRadius: nur 0 bis ") + RADIUS + tr(" möglich"));
             return c.callMain(() -> {
                 select(square(r));
                 return ret((double) Long.bitCount(selected));

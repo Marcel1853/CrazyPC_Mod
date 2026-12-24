@@ -1,3 +1,4 @@
+local tr = os.translate
 textutils = {}
 
 function textutils.slowWrite(text, rate)
@@ -21,7 +22,7 @@ local function serializeImpl(v, indent, seen)
   if t == "string" then return string.format("%q", v)
   elseif t == "number" or t == "boolean" or t == "nil" then return tostring(v)
   elseif t == "table" then
-    if seen[v] then error("Kann Tabelle mit Zyklus nicht serialisieren", 0) end
+    if seen[v] then error(tr("Kann Tabelle mit Zyklus nicht serialisieren"), 0) end
     seen[v] = true
     local out, n = {}, #v
     for i = 1, n do out[#out + 1] = indent .. "  " .. serializeImpl(v[i], indent .. "  ", seen) end
@@ -35,7 +36,7 @@ local function serializeImpl(v, indent, seen)
     if #out == 0 then return "{}" end
     return "{\n" .. table.concat(out, ",\n") .. ",\n" .. indent .. "}"
   end
-  error("Kann Typ " .. t .. " nicht serialisieren", 0)
+  error(tr("Kann Typ ") .. t .. tr(" nicht serialisieren"), 0)
 end
 
 function textutils.serialize(v) return serializeImpl(v, "", {}) end
@@ -69,7 +70,7 @@ local function jsonImpl(v)
     for k, val in pairs(v) do out[#out + 1] = jsonImpl(tostring(k)) .. ":" .. jsonImpl(val) end
     return "{" .. table.concat(out, ",") .. "}"
   end
-  error("Kann Typ " .. t .. " nicht als JSON ausgeben", 0)
+  error(tr("Kann Typ ") .. t .. tr(" nicht als JSON ausgeben"), 0)
 end
 textutils.serializeJSON = jsonImpl
 textutils.serialiseJSON = jsonImpl
@@ -95,7 +96,7 @@ function textutils.pagedPrint(text)
     print(line)
     lines = lines + 1
     if lines >= h - 2 then
-      write("Weiter mit beliebiger Taste ...")
+      write(tr("Weiter mit beliebiger Taste ..."))
       os.pullEvent("key")
       term.clearLine(); local _, y = term.getCursorPos(); term.setCursorPos(1, y)
       lines = 0

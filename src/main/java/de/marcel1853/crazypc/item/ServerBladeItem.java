@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.item;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.core.init.ModComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -26,7 +28,7 @@ public class ServerBladeItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         Integer id = stack.get(ModComponents.BLADE_ID.get());
         String label = stack.get(ModComponents.BLADE_LABEL.get());
-        if (label != null) out.accept(Component.literal("„" + label + "“").withStyle(ChatFormatting.AQUA));
+        if (label != null) out.accept(Component.literal(tr("„") + label + "“").withStyle(ChatFormatting.AQUA));
         if (id != null) out.accept(Component.translatable("tooltip.crazypc.blade_id", id).withStyle(ChatFormatting.GRAY));
         ItemContainerContents parts = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
         long n = parts.nonEmptyItemCopyStream().count();

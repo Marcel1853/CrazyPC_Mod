@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Apis;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.Gpu;
@@ -289,7 +291,7 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
     @Override
     public LuaTable createMethods(Computer computer, String side) {
         Terminal t = terminal;
-        if (t == null) throw new LuaError("Monitor nicht bereit");
+        if (t == null) throw new LuaError(tr("Monitor nicht bereit"));
         try {
             Gpu.checkMonitorAllowed(computer, side);
         } catch (LuaError limit) {
@@ -303,7 +305,7 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
         LuaTable m = Apis.termApi(t);
         m.put("setTextScale", LuaFunction.of("setTextScale", (s, a) -> {
             double scale = Args.checkNumber(a, 0, "setTextScale");
-            if (scale < 0.5 || scale > 5) throw new LuaError("Textgröße muss zwischen 0.5 und 5 liegen");
+            if (scale < 0.5 || scale > 5) throw new LuaError(tr("Textgröße muss zwischen 0.5 und 5 liegen"));
             double rounded = Math.round(scale * 2) / 2.0;
             // Warten, bis der Server-Thread die Größe übernommen hat: getTextScale/getSize stimmen danach sofort
             computer.callMain(() -> {

@@ -1,16 +1,17 @@
 -- Radiosender mit Oberfläche: Liederliste, Klangregler, Sendeknopf. Bedienung mit Maus oder Touch.
 -- Aufruf: radiosender [monitor]     (z. B. "radiosender right" für einen erweiterten Monitor)
 -- Zum Umbauen auf den Computer kopieren: cp disk/radiosender.lua meinsender.lua
+local tr = os.translate
 local ui = require("ui")
 local monitor = ...
 local CONFIG = "/radiosender.cfg"
 
-if music.getTier() == 0 then printError("Keine Soundkarte eingebaut.") return end
-if gpu.getTier() == 0 then printError("Keine Grafikkarte eingebaut.") return end
+if music.getTier() == 0 then printError(tr("Keine Soundkarte eingebaut.")) return end
+if gpu.getTier() == 0 then printError(tr("Keine Grafikkarte eingebaut.")) return end
 if monitor then
   -- größte Schrift nehmen, bei der alles auf den Monitor passt
   local m = peripheral.wrap(monitor)
-  if not m or peripheral.getType(monitor) ~= "monitor" then printError("Kein Monitor an " .. monitor) return end
+  if not m or peripheral.getType(monitor) ~= "monitor" then printError(tr("Kein Monitor an ") .. monitor) return end
   for scale = 3, 0.5, -0.5 do
     m.setTextScale(scale)
     local w, h = m.getSize()
@@ -46,7 +47,7 @@ search("", 0)
 
 local app = ui.new(monitor)
 if app.w < 46 or app.h < 18 then
-  printError("Der Bildschirm ist zu klein (mindestens 46 x 18 Zeichen, z. B. 3 x 2 Monitore).")
+  printError(tr("Der Bildschirm ist zu klein (mindestens 46 x 18 Zeichen, z. B. 3 x 2 Monitore)."))
   return
 end
 
@@ -56,7 +57,7 @@ local bottom = app.h - 5
 app:label{x = 2, y = 1, text = "RADIOSENDER", color = colors.orange}
 local status = app:label{x = right, y = 1, w = 27, align = "right"}
 local list = app:list{x = 2, y = 3, w = right - 4, h = bottom - 4, items = names}
-if #songs == 0 then app:label{x = 3, y = 4, text = "Keine Lieder gefunden"} end
+if #songs == 0 then app:label{x = 3, y = 4, text = tr("Keine Lieder gefunden")} end
 local title = app:label{x = 2, y = bottom, w = app.w - 16}
 local time = app:label{x = app.w - 13, y = bottom, w = 13, align = "right"}
 local bar = app:progress{x = 2, y = bottom + 1, w = app.w - 2}
@@ -79,7 +80,7 @@ local function refresh()
   end
   if st.broadcast and st.playing then status:set{text = "AUF SENDUNG  FM " .. st.broadcast, color = colors.red}
   elseif st.broadcast then status:set{text = "bereit  FM " .. st.broadcast, color = colors.yellow}
-  else status:set{text = "Sender aus", color = colors.lightGray} end
+  else status:set{text = tr("Sender aus"), color = colors.lightGray} end
 end
 
 local function play(n)
@@ -103,7 +104,7 @@ end
 list.onSelect = function(_, n) play(n) end
 
 -- Drehregler
-for i, k in ipairs{{"Laut", "volume", music.setVolume}, {"Bass", "bass", music.setBass}, {"Höhen", "treble", music.setTreble}} do
+for i, k in ipairs{{tr("Laut"), "volume", music.setVolume}, {"Bass", "bass", music.setBass}, {tr("Höhen"), "treble", music.setTreble}} do
   k[3](cfg[k[2]])
   app:knob{x = right + (i - 1) * 9, y = 3, w = 9, h = 5, text = k[1], value = cfg[k[2]], step = 5, onChange = function(_, v)
     cfg[k[2]] = v
@@ -128,8 +129,8 @@ local function tune(step)
 end
 app:button{x = right, y = 9, w = 4, text = "-", onClick = function() tune(-1) end}
 app:button{x = right + 14, y = 9, w = 4, text = "+", onClick = function() tune(1) end}
-sendSwitch = app:switch{x = right, y = 11, text = "Senden", onChange = function(_, on) send(on) end}
-app:switch{x = right + 13, y = 11, text = "Zufall", value = cfg.shuffle, onChange = function(_, on) cfg.shuffle = on end}
+sendSwitch = app:switch{x = right, y = 11, text = tr("Senden"), onChange = function(_, on) send(on) end}
+app:switch{x = right + 13, y = 11, text = tr("Zufall"), value = cfg.shuffle, onChange = function(_, on) cfg.shuffle = on end}
 
 -- Steuerung unten
 local pause
@@ -142,14 +143,14 @@ pause = button(10, 12, "Start", function()
   if not music.resume() then play(current or 1) end
 end, ui.theme.accent)
 button(23, 7, ">>", function() nextSong(1) end)
-button(31, 9, "Stopp", function() music.stop() playing = false title:set{text = ""} end)
+button(31, 9, tr("Stopp"), function() music.stop() playing = false title:set{text = ""} end)
 button(app.w - 5, 5, "x", function() app:stop() end, ui.theme.bad)
 
 app:on("music_end", function() if playing then nextSong(1) end end)
 app:every(0.5, function()
   refresh()
   local st = music.getState()
-  pause:set{text = st.playing and "Pause" or st.paused and "Weiter" or "Start"}
+  pause:set{text = st.playing and "Pause" or st.paused and tr("Weiter") or "Start"}
 end)
 refresh()
 

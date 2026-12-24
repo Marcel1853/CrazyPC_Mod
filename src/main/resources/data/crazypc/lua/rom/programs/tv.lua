@@ -2,13 +2,14 @@
 -- Senden:    tv senden <frequenz> [datei]    Empfangen: tv <frequenz> [monitor]
 -- Filmdatei: Textdatei mit Bildzeilen (jedes Zeichen 0-f = eine Farbe), Leerzeile = nächstes Bild.
 -- Ton dazu: vorher 'musik senden <frequenz>' und 'musik <datei>', beim Empfänger 'musik empfang <frequenz>'.
+local tr = os.translate
 
 local mode, arg2, arg3 = ...
-local sending = mode == "senden"
+local sending = mode == "senden" or mode == "send"
 local freq = tonumber(sending and arg2 or mode)
 if not freq or freq < 1 or freq > 99 then
-  print("tv senden <frequenz 1-99> [datei]")
-  print("tv <frequenz 1-99> [monitor]")
+  print(tr("tv senden <frequenz 1-99> [datei]"))
+  print(tr("tv <frequenz 1-99> [monitor]"))
   return
 end
 
@@ -51,9 +52,9 @@ if sending then
   local film
   if arg3 then
     film = loadFilm(shell.resolve(arg3))
-    if not film then printError("Kein Film in " .. arg3) return end
+    if not film then printError(tr("Kein Film in ") .. arg3) return end
   end
-  print("Sende Bilder auf FM " .. freq .. " (" .. broadcast.getBandwidth() .. " Bytes/s). Strg+T beendet.")
+  print(tr("Sende Bilder auf FM ") .. freq .. " (" .. broadcast.getBandwidth() .. tr(" Bytes/s). Strg+T beendet."))
   local _, line = term.getCursorPos()
   local n, start = 0, os.clock()
   while true do
@@ -63,14 +64,14 @@ if sending then
     if n % 10 == 0 then
       term.setCursorPos(1, line)
       term.clearLine()
-      write(("%d Bilder, %.1f pro Sekunde"):format(n, n / math.max(0.05, os.clock() - start)))
+      write((tr("%d Bilder, %.1f pro Sekunde")):format(n, n / math.max(0.05, os.clock() - start)))
     end
     sleep(0.05)
   end
 end
 
-if gpu.getTier() == 0 then printError("Zum Anzeigen fehlt eine Grafikkarte.") return end
-if not broadcast.open(freq) then printError("Kein Funkgerät mit Strom angeschlossen") return end
+if gpu.getTier() == 0 then printError(tr("Zum Anzeigen fehlt eine Grafikkarte.")) return end
+if not broadcast.open(freq) then printError(tr("Kein Funkgerät mit Strom angeschlossen")) return end
 local out = term
 if arg2 then
   gpu.bind(arg2)
@@ -89,13 +90,13 @@ local function status(text)
   out.write(text)
 end
 
-status("FM " .. freq .. ": warte auf Bild ... (Q = Ende)")
+status("FM " .. freq .. tr(": warte auf Bild ... (Q = Ende)"))
 local timer = os.startTimer(3)
 while true do
   local ev, a, data, quality = os.pullEvent()
   if ev == "key" and a == keys.q then break end
   if ev == "timer" and a == timer then
-    status("FM " .. freq .. ": kein Signal (Q = Ende)")
+    status("FM " .. freq .. tr(": kein Signal (Q = Ende)"))
   elseif ev == "broadcast_message" and a == freq and type(data) == "table" and type(data.bild) == "table" and data.bild[1] then
     os.cancelTimer(timer)
     timer = os.startTimer(3)
@@ -104,7 +105,7 @@ while true do
     local scale = math.max(1, math.floor(math.min(w / iw, h * (rows - 1) / rows / ih)))
     if lastSize ~= iw .. "x" .. ih then gpu.clear(colors.black) lastSize = iw .. "x" .. ih end
     gpu.drawImage((w - iw * scale) // 2 + 1, 1, img, scale)
-    status(("FM %d  Signal %d %%  (Q = Ende)"):format(freq, quality * 100))
+    status((tr("FM %d  Signal %d %%  (Q = Ende)")):format(freq, quality * 100))
   end
 end
 broadcast.close(freq)

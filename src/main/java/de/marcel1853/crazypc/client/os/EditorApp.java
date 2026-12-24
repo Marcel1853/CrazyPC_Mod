@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
@@ -25,10 +27,10 @@ final class EditorApp extends OsApp {
     EditorApp(DesktopScreen os) {
         super(os);
         explorer = new ExplorerPanel(os, this::open, this::create);
-        run = new FlatButton("   Ausführen", Theme.OK, true, this::runCurrent);
-        save = new FlatButton("Speichern", Theme.ACCENT, false, () -> save(current, null));
-        welcomeNew = new FlatButton("Neue Datei", Theme.ACCENT, true, explorer::newFile);
-        welcomeFiles = new FlatButton("Dateien öffnen", Theme.ACCENT, false, () -> os.show(os.files));
+        run = new FlatButton(tr("   Ausführen"), Theme.OK, true, this::runCurrent);
+        save = new FlatButton(tr("Speichern"), Theme.ACCENT, false, () -> save(current, null));
+        welcomeNew = new FlatButton(tr("Neue Datei"), Theme.ACCENT, true, explorer::newFile);
+        welcomeFiles = new FlatButton(tr("Dateien öffnen"), Theme.ACCENT, false, () -> os.show(os.files));
     }
 
     @Override
@@ -120,13 +122,13 @@ final class EditorApp extends OsApp {
         int version = t.buf.version;
         os.request(FsRequestPayload.WRITE, t.path, text, r -> {
             if (!r.ok()) {
-                os.toast("Fehler: " + r.text(), Theme.BAD);
+                os.toast(tr("Fehler: ") + r.text(), Theme.BAD);
                 return;
             }
             if (t.buf.version == version) t.buf.modified = false;
             os.cache.refresh(FsCache.parent(t.path));
             if (after != null) after.run();
-            else os.toast("Gespeichert: " + t.name(), Theme.OK);
+            else os.toast(tr("Gespeichert: ") + t.name(), Theme.OK);
         });
     }
 
@@ -143,7 +145,7 @@ final class EditorApp extends OsApp {
             tabs.remove(t);
             if (current == t) select(tabs.isEmpty() ? null : tabs.get(Math.max(0, i - 1)));
         };
-        if (t.buf.modified) os.confirm("„" + t.name() + "“ ist nicht gespeichert", "Änderungen verwerfen?", "Verwerfen", doClose);
+        if (t.buf.modified) os.confirm(tr("„") + t.name() + tr("“ ist nicht gespeichert"), tr("Änderungen verwerfen?"), tr("Verwerfen"), doClose);
         else doClose.run();
     }
 
@@ -198,10 +200,10 @@ final class EditorApp extends OsApp {
         g.fill(ex, sy, ex + ew, sy + STATUS, Theme.PANEL);
         g.fill(ex, sy, ex + ew, sy + 1, Theme.BORDER);
         EditorBuffer b = current.buf;
-        String left = (current.isLua() ? "Lua" : "Text") + "   Zeile " + (b.line + 1) + ", Spalte " + (b.col + 1);
-        if (b.hasSelection()) left += "   (" + b.selectedText().length() + " ausgewählt)";
+        String left = (current.isLua() ? "Lua" : "Text") + tr("   Zeile ") + (b.line + 1) + tr(", Spalte ") + (b.col + 1);
+        if (b.hasSelection()) left += "   (" + b.selectedText().length() + tr(" ausgewählt)");
         g.text(font(), left, ex + 6, sy + 3, Theme.MUTED, false);
-        String right = b.modified ? "● Nicht gespeichert" : "✓ Gespeichert";
+        String right = b.modified ? tr("● Nicht gespeichert") : tr("✓ Gespeichert");
         g.text(font(), right, ex + ew - 6 - font().width(right), sy + 3, b.modified ? Theme.WARN : Theme.OK, false);
     }
 
@@ -209,13 +211,13 @@ final class EditorApp extends OsApp {
         g.fill(ex, y + TABS, ex + ew, y + h - 1, CodeView.BG);
         int cx = ex + ew / 2, cy = y + h / 2 - 50;
         g.centeredText(font(), "CrazyOS Editor", cx, cy, Theme.TEXT);
-        g.centeredText(font(), "Programme in Lua schreiben und starten", cx, cy + 12, Theme.MUTED);
+        g.centeredText(font(), tr("Programme in Lua schreiben und starten"), cx, cy + 12, Theme.MUTED);
         welcomeNew.at(cx - 86, cy + 30, 82, 16);
         welcomeFiles.at(cx + 4, cy + 30, 82, 16);
         welcomeNew.draw(g, font(), mx, my);
         welcomeFiles.draw(g, font(), mx, my);
-        String[][] keys = {{"Strg+S", "Speichern"}, {"F5", "Ausführen"}, {"Strg+Z / Strg+Y", "Rückgängig / Wiederholen"},
-                {"Strg+/", "Auskommentieren"}, {"Tab / Shift+Tab", "Einrücken / Ausrücken"}, {"Strg+W", "Tab schließen"}};
+        String[][] keys = {{tr("Strg+S"), tr("Speichern")}, {"F5", tr("Ausführen")}, {tr("Strg+Z / Strg+Y"), tr("Rückgängig / Wiederholen")},
+                {tr("Strg+/"), tr("Auskommentieren")}, {"Tab / Shift+Tab", tr("Einrücken / Ausrücken")}, {tr("Strg+W"), tr("Tab schließen")}};
         int ky = cy + 62;
         for (String[] k : keys) {
             g.text(font(), k[0], cx - 4 - font().width(k[0]), ky, Theme.ACCENT, false);

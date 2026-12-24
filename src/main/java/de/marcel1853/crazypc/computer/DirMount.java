@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.LuaError;
 
 import java.io.IOException;
@@ -46,12 +48,12 @@ public final class DirMount implements FileSystem.Mount {
     }
 
     private void checkWrite(String path) {
-        if (readOnly) throw new LuaError("/" + path + ": Nur lesbar");
+        if (readOnly) throw new LuaError("/" + path + tr(": Nur lesbar"));
     }
 
     private Path real(String path) {
         Path p = root.resolve(path).normalize();
-        if (!p.startsWith(root)) throw new LuaError("Ungültiger Pfad");
+        if (!p.startsWith(root)) throw new LuaError(tr("Ungültiger Pfad"));
         return p;
     }
 
@@ -93,7 +95,7 @@ public final class DirMount implements FileSystem.Mount {
         try (Stream<Path> s = Files.list(p)) {
             s.forEach(c -> out.add(c.getFileName().toString()));
         } catch (IOException e) {
-            throw new LuaError("Lesefehler");
+            throw new LuaError(tr("Lesefehler"));
         }
         return out;
     }
@@ -104,7 +106,7 @@ public final class DirMount implements FileSystem.Mount {
         try {
             return decode(Files.readAllBytes(real(path)));
         } catch (IOException e) {
-            throw new LuaError("/" + path + ": Lesefehler");
+            throw new LuaError("/" + path + tr(": Lesefehler"));
         }
     }
 
@@ -143,7 +145,7 @@ public final class DirMount implements FileSystem.Mount {
         byte[] data = content.getBytes(StandardCharsets.UTF_8);
         long old = Files.exists(p) ? size(path) : 0;
         long newSize = append ? old + data.length : data.length;
-        if (used() - old + newSize > capacity) throw new LuaError("Nicht genug Speicherplatz");
+        if (used() - old + newSize > capacity) throw new LuaError(tr("Nicht genug Speicherplatz"));
         try {
             Files.createDirectories(p.getParent());
             if (append) {
@@ -153,7 +155,7 @@ public final class DirMount implements FileSystem.Mount {
             }
             used = used() - old + newSize;
         } catch (IOException e) {
-            throw new LuaError("/" + path + ": Schreibfehler");
+            throw new LuaError("/" + path + tr(": Schreibfehler"));
         }
     }
 
@@ -163,7 +165,7 @@ public final class DirMount implements FileSystem.Mount {
         try {
             Files.createDirectories(real(path));
         } catch (IOException e) {
-            throw new LuaError("/" + path + ": Schreibfehler");
+            throw new LuaError("/" + path + tr(": Schreibfehler"));
         }
     }
 
@@ -172,11 +174,11 @@ public final class DirMount implements FileSystem.Mount {
         checkWrite(path);
         onAccess.run();
         Path p = real(path);
-        if (p.equals(root)) throw new LuaError("Zugriff verweigert");
+        if (p.equals(root)) throw new LuaError(tr("Zugriff verweigert"));
         try (Stream<Path> s = Files.walk(p)) {
             for (Path c : s.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(c);
         } catch (IOException e) {
-            throw new LuaError("/" + path + ": Löschen fehlgeschlagen");
+            throw new LuaError("/" + path + tr(": Löschen fehlgeschlagen"));
         }
         used = -1;
     }

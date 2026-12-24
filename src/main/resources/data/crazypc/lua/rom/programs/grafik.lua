@@ -1,15 +1,16 @@
 -- Zeigt, was die Grafikkarte kann. Aufruf: grafik [seite]   (z. B. "grafik right" für einen Monitor)
+local tr = os.translate
 local side = ...
 local tier = gpu.getTier()
 if tier == 0 then
-  printError("Keine Grafikkarte eingebaut.")
-  print("Schleichen + Rechtsklick auf den Computer und eine GPU in den GPU-Slot legen.")
+  printError(tr("Keine Grafikkarte eingebaut."))
+  print(tr("Schleichen + Rechtsklick auf den Computer und eine GPU in den GPU-Slot legen."))
   return
 end
 
 local out = term
 if side then
-  if peripheral.getType(side) ~= "monitor" then printError("Kein Monitor an " .. side) return end
+  if peripheral.getType(side) ~= "monitor" then printError(tr("Kein Monitor an ") .. side) return end
   out = peripheral.wrap(side)
   gpu.bind(side)
 end
@@ -52,14 +53,14 @@ end
 -- Text über der Grafik
 out.setTextColor(colors.white)
 out.setCursorPos(2, math.floor(h / ch) - 1)
-out.write(("GPU Stufe %d · %dx%d Pixel (%dx%d pro Zeichen)"):format(tier, w, h, cw, ch))
+out.write((tr("GPU Stufe %d · %dx%d Pixel (%dx%d pro Zeichen)")):format(tier, w, h, cw, ch))
 
 if side then
   gpu.bind()
-  print("Demo läuft auf dem Monitor " .. side .. ". Taste drücken zum Löschen.")
+  print(tr("Demo läuft auf dem Monitor ") .. side .. tr(". Taste drücken zum Löschen."))
 else
   out.setCursorPos(2, math.floor(h / ch))
-  out.write("Taste drücken zum Beenden")
+  out.write(tr("Taste drücken zum Beenden"))
 end
 os.pullEvent("key")
 if side then gpu.bind(side) end

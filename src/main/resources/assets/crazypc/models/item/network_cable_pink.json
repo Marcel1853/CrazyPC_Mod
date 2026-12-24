@@ -1,0 +1,7 @@
+{
+  "parent": "crazypc:item/conduit",
+  "textures": {
+    "line": "crazypc:block/conduit_v3/network_cable_pink",
+    "particle": "crazypc:block/conduit_v3/network_cable_pink"
+  }
+}

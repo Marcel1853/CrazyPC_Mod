@@ -29,36 +29,6 @@ def thick_line(img, x0, y0, x1, y1, w, f):
                     px(img, x, y, c[:3], c[3] if len(c) > 3 else 255)
 
 
-def line_item(core):
-    """Dunkles Rohr schräg mit farbigem Streifen und Muffen an den Enden – wie die Leitungen im Spiel."""
-    def f(q, s):
-        if s < 0.17 or s > 0.83:
-            return GRAPHITE[5] if q < -0.6 else GRAPHITE[3]
-        return core(q, s) or (GRAPHITE[4] if q < -0.7 else GRAPHITE[1] if q > 0.7 else GRAPHITE[3])
-    img = new()
-    thick_line(img, 5, 27, 27, 5, 4.2, f)
-    return outline(img)
-
-
-def water_pipe():
-    return line_item(lambda q, s: mix((70, 140, 205), (36, 82, 130), (q + 1) / 2) if abs(q) < 0.6 else None)
-
-
-def power_cable():
-    return line_item(lambda q, s: ((222, 146, 56) if q < 0 else (196, 126, 44)) if abs(q) < 0.35 and int(s * 12) % 3 else None)
-
-
-def network_cable():
-    """Nur das dunkle Kabel; der Streifen liegt als zweite Ebene darüber und wird eingefärbt."""
-    return line_item(lambda q, s: None)
-
-
-def network_stripe():
-    img = new()
-    thick_line(img, 5, 27, 27, 5, 4.2, lambda q, s: ((255, 255, 255) if q < 0 else (220, 220, 220)) if abs(q) < 0.4 and 0.17 <= s <= 0.83 else None)
-    return img
-
-
 def wrench():
     """Schraubenschlüssel: Stahlgriff mit Loch, offenes Maul oben rechts."""
     img = new()
@@ -70,6 +40,23 @@ def wrench():
             u, v = (x + 0.5 - 22) - (y + 0.5 - 10), (x + 0.5 - 22) + (y + 0.5 - 10)
             if abs(v) < 3.6 and u > -1.5 or math.hypot(x + 0.5 - 6.5, y + 0.5 - 25.5) < 1.5:
                 px(img, x, y, (0, 0, 0), 0)
+    return outline(img)
+
+
+def conduit_upgrade(tier):
+    """Upgrade-Karte: Leiterplatte mit so vielen Pfeilen nach oben wie Stufen."""
+    t = TIER[tier]
+    img = new()
+    rect(img, 7, 3, 24, 28, GRAPHITE[3]); bevel(img, 7, 3, 24, 28, GRAPHITE)
+    rect(img, 10, 6, 21, 25, GRAPHITE[1])
+    top = 16 - tier * 3
+    for i in range(tier):
+        for k in range(6):
+            for x in (15 - k, 16 + k):
+                for d in range(3):
+                    px(img, x, top + i * 6 + k // 2 + d, t[4] if d == 0 else t[3])
+    for x in range(10, 22, 3):                                              # Kontakte
+        rect(img, x, 26, x + 1, 28, (220, 176, 60))
     return outline(img)
 
 
@@ -172,11 +159,11 @@ def save(img, name):
 
 ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": heatsink(),
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
-         "water_pipe": water_pipe(), "power_cable": power_cable(), "network_cable": network_cable(),
-         "network_stripe": network_stripe(), "wrench": wrench(),
+         "wrench": wrench(),
          "silber": silver(), "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
          "coolant": coolant()}
 for t in (1, 2, 3):
+    ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)
     ITEMS[f"sound_card_{t}"] = sound_card(t)
 for name, img in ITEMS.items():

@@ -31,7 +31,7 @@ netzwerkgeraete | Switch, Router, Funkbrücke, Speicher | crazypc:network_switch
 server | Server-Rack | crazypc:server_rack
 serverkonsole | Server-Konsole | crazypc:server_console
 wasserkuehlung | Wasserkühlung | crazypc:pump
-stromnetz | Stromkabel und Powercell | crazypc:power_cell
+stromnetz | Stromleitung und Powercell | crazypc:power_cell
 wassertank | Wassertank | crazypc:tank
 funk | Ender-Netz (Funk) | crazypc:radio_antenna
 chunk_anker | Chunk-Anker und Datenbunker | crazypc:chunk_anchor

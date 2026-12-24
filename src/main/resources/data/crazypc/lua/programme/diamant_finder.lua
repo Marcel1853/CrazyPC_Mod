@@ -1,4 +1,5 @@
 -- Diamant-Finder – durchsucht den Boden unter dir mit modernster Technik.
+local tr = os.translate
 local function color(c) if term.isColor() then term.setTextColor(c) end end
 
 local function center(y, text, c)
@@ -34,20 +35,20 @@ end
 local function main()
   term.clear()
   center(1, "DIAMANT-FINDER PRO", colors.cyan)
-  center(2, "Suche läuft, bitte nicht bewegen ...", colors.lightGray)
+  center(2, tr("Suche läuft, bitte nicht bewegen ..."), colors.lightGray)
   if gpu.getTier() > 0 then radar()
   else
     for i = 1, 24 do
-      center(5, "Tiefe " .. i * 5 .. " m " .. ("."):rep(i % 4))
+      center(5, tr("Tiefe ") .. i * 5 .. " m " .. ("."):rep(i % 4))
       sleep(0.25)
     end
   end
   center(2, "DIAMANTEN GEFUNDEN!", colors.lime)
   sleep(1.5)
   local _, h = term.getSize()
-  center(h - 2, "Genaue Position: irgendwo unter dir.")
+  center(h - 2, tr("Genaue Position: irgendwo unter dir."))
   sleep(1.5)
-  center(h - 1, "Entfernung: ein Stück. Richtung: runter.", colors.lightGray)
+  center(h - 1, tr("Entfernung: ein Stück. Richtung: runter."), colors.lightGray)
   sleep(3)
 end
 
@@ -57,4 +58,4 @@ color(colors.white)
 local _, h = term.getSize()
 term.setCursorPos(1, h)
 print()
-if not ok and not tostring(err):find("Abgebrochen") then printError(err) end
+if not ok and not tostring(err):find(tr("Abgebrochen")) then printError(err) end

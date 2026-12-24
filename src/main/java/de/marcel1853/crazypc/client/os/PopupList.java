@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.gui.Font;
@@ -97,7 +99,7 @@ final class PopupList {
         if (search) {
             Theme.card(g, x + 4, ty, w - 8, 14, 3, Theme.SLOT, Theme.ACCENT);
             boolean empty = query.isEmpty();
-            String q = empty ? "Suchen …" : query;
+            String q = empty ? tr("Suchen …") : query;
             String vis = font.plainSubstrByWidth(q, w - 18);
             if (!empty && vis.length() < q.length()) vis = q.substring(q.length() - vis.length());
             g.text(font, vis, x + 8, ty + 3, empty ? Theme.MUTED : Theme.TEXT, false);
@@ -122,7 +124,7 @@ final class PopupList {
             Theme.round(g, x + 8, ry + 4, 4, 4, 1, it.color());
             g.text(font, font.plainSubstrByWidth(it.label(), w - 22), x + 16, ry + 2, Theme.TEXT, false);
         }
-        if (shown.isEmpty()) g.text(font, "Nichts gefunden", x + 8, ty + 2, Theme.MUTED, false);
+        if (shown.isEmpty()) g.text(font, tr("Nichts gefunden"), x + 8, ty + 2, Theme.MUTED, false);
         g.disableScissor();
         if (shown.size() > visibleRows) {
             int trackH = visibleRows * ROW, barH = Math.max(8, trackH * visibleRows / shown.size());

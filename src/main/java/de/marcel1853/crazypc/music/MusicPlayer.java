@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.music;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.SpeakerBlockEntity;
 import de.marcel1853.crazypc.block.SubwooferBlockEntity;
 import de.marcel1853.crazypc.computer.Computer;
@@ -75,7 +77,7 @@ public final class MusicPlayer {
     /** Startet das Lied; null = läuft, sonst eine Fehlermeldung. */
     public @Nullable String play(MusicFiles.Track t, String luaPath) {
         stop();
-        if (card() == null) return "Keine Soundkarte eingebaut";
+        if (card() == null) return tr("Keine Soundkarte eingebaut");
         track = t;
         file = luaPath;
         start = now();
@@ -83,7 +85,7 @@ public final class MusicPlayer {
         air();
         if (groups[0].spots().isEmpty() && !onAir) {
             stop();
-            return "Keine freie Box angeschlossen";
+            return tr("Keine freie Box angeschlossen");
         }
         return null;
     }
@@ -139,8 +141,8 @@ public final class MusicPlayer {
     }
 
     private @Nullable String radioError() {
-        if (card() == null) return "Keine Soundkarte eingebaut";
-        return EnetNetwork.radiosOf(computer).isEmpty() ? "Kein Funkgerät mit Strom angeschlossen" : null;
+        if (card() == null) return tr("Keine Soundkarte eingebaut");
+        return EnetNetwork.radiosOf(computer).isEmpty() ? tr("Kein Funkgerät mit Strom angeschlossen") : null;
     }
 
     private void air() {

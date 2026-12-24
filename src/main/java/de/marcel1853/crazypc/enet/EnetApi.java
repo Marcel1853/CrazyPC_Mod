@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.enet;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetworkApi;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -61,7 +63,7 @@ public final class EnetApi {
         reg(api, "host", (s, a) -> {
             String protocol = checkString(a, 0, "host");
             String hostname = checkString(a, 1, "host");
-            if (hostname.equals("localhost")) throw new LuaError("host: \"localhost\" ist reserviert");
+            if (hostname.equals("localhost")) throw new LuaError(tr("host: \"localhost\" ist reserviert"));
             st.hosts.put(protocol, hostname);
             return ret();
         });
@@ -90,8 +92,8 @@ public final class EnetApi {
     }
 
     private static void requireOpen(Computer c, EnetState st) {
-        if (!st.open) throw new LuaError("Ender-Netz ist nicht geöffnet – erst enet.open() aufrufen");
-        if (EnetNetwork.radiosOf(c).isEmpty()) throw new LuaError("Kein Funkgerät mit Strom angeschlossen");
+        if (!st.open) throw new LuaError(tr("Ender-Netz ist nicht geöffnet – erst enet.open() aufrufen"));
+        if (EnetNetwork.radiosOf(c).isEmpty()) throw new LuaError(tr("Kein Funkgerät mit Strom angeschlossen"));
     }
 
     private static Object[] send(Computer c, EnetState st, int target, Object msg, String protocol) {

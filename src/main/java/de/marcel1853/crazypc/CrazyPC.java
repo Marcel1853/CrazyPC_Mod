@@ -65,6 +65,7 @@ public class CrazyPC {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.TANK.get(), (be, side) -> be.fluids);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.COMPUTER.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_RACK.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.energy);
@@ -72,6 +73,7 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.RADIO.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_CONSOLE.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.NET_DEVICE.get(), (be, side) -> be.device().kind.usage > 0 ? be.energy : null);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);

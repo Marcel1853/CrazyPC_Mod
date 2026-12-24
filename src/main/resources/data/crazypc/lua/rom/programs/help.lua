@@ -1,3 +1,4 @@
+local tr = os.translate
 local topic = ...
 local topics = {
   programme = "Programme: " .. table.concat(shell.programs(), ", "),
@@ -27,10 +28,11 @@ local topics = {
     .. "broadcast.receive(frequenz[, sek]) -> daten, qualität; broadcast.open/close(frequenz); Ereignis 'broadcast_message'.",
   laufwerk = "Laufwerk: Diskette (128 KB) oder USB-Stick (512 KB / 2 MB / 8 MB) einstecken, erscheint als /disk. "
     .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
-  netzwerk = "Netzwerk: Kabel verlegen (bis 9 Leitungen pro Block), gleiche Farbe = gleiches Netz. Geräte am Kabel "
+  netzwerk = "Netzwerk: Netzwerkleitungen verlegen (bis 4 Leitungen pro Block), gleiche Farbe = gleiches Netz. Geräte an der Leitung "
     .. "heißen z. B. monitor_0 (peripheral.getNames). Nachrichten: network.send(id, nachricht[, protokoll]), "
     .. "network.broadcast(nachricht), network.receive([protokoll][, sek]) -> von, nachricht; network.getComputers(), "
-    .. "network.lookup(name). Schleichen + Rechtsklick mit Kabel nimmt es heraus, leere Hand auf Platte klemmt ab.",
+    .. "network.lookup(name). Rechtsklick mit Schraubenschlüssel auf einen Anschluss öffnet sein Fenster, "
+    .. "Schleichen + Rechtsklick baut die Leitung aus.",
   server = "Server-Rack: 4 Einschübe, jeder ein Computer ohne Bildschirm mit 4 RAM-Plätzen. Rechtsklick mit Einschub "
     .. "setzt ihn ein, Rechtsklick öffnet CrazyOS, Schleichen + Rechtsklick die Teile (dort 'Entnehmen'). "
     .. "Einschübe im selben Rack sind immer verbunden.",
@@ -38,6 +40,48 @@ local topics = {
     .. "Wasserleitungen verbunden. Je Pumpe bis 4 Radiatoren. Kalte Biome und Eis kühlen besser, Wüste und Nether "
     .. "schlechter. Lua: network.getCooling().",
 }
+if os.getLanguage() == "en" then
+  topics = {
+    programs = "Programs: " .. table.concat(shell.programs(), ", "),
+    lua = "Lua console: start 'lua', type commands, 'exit()' quits.",
+    edit = "Editor: 'edit <file>'. Ctrl+S save, Ctrl+Q quit, Ctrl+R run.",
+    blueprint = "Blueprint: click 'Blueprint' in the computer window. Add nodes with right-click, "
+      .. "connect pins with the mouse, 'Save' creates <name>.lua. Start it by its name in the terminal.",
+    hardware = "Parts: sneak + right-click the computer. CPU = speed, RAM = memory limits, "
+      .. "HDD/SSD/NVMe = storage, GPU = colors + pixel graphics (optional). Fan/heatsink/water block against heat. "
+      .. "'hw watch' shows the load.",
+    apis = "APIs: term, fs, os, redstone (rs), peripheral, hw, gpu, music, network, enet, broadcast, colors, keys, textutils, parallel, shell.",
+    monitor = "Monitor: 'monitor <side> <program>' or peripheral.wrap(<side>). Advanced monitor: color + touch "
+      .. "(monitor_touch) – color only with a graphics card. Monitors at once: 1 without GPU, GPU 1/2/3: 2/4/8.",
+    gpu = "Graphics card (Lua 'gpu', coordinates start at 1): getTier, getResolution, clear([color]), setPixel(x,y,color), "
+      .. "getPixel, fillRect(x,y,w,h,color), drawRect, drawLine(x1,y1,x2,y2,color), drawCircle(x,y,r,color[,filled]), "
+      .. "drawImage(x,y,{\"e0e\",...}), bind(side) = draw on a monitor, bind() = own screen. "
+      .. "Colors: colors.*; GPU 2: setPaletteColor(color,r,g,b); GPU 3: gpu.color(0-254). Demo: 'grafik'.",
+    keyboard = "Keyboard: place it near the computer or monitor (up to 2 blocks away). Right-click = typing mode: "
+      .. "keys go to the computer, the picture is on the monitor. Esc quits, 'Preview' shows a small screen. "
+      .. "Sneak + right-click opens the normal window.",
+    music = "Music: install a sound card, connect speakers, then run 'musik'. Lua: music.play(file), music.pause(), "
+      .. "music.resume(), music.stop(), music.getState(); music.setVolume/setBass/setTreble(0-100); event 'music_end' when a song ends. /musik = music folder of the world. Radio: music.broadcast(frequency) sends, music.tune(frequency) receives. "
+      .. "Your own player: 'cp /rom/programs/musik.lua /myplayer.lua' and change it.",
+    ui = "Interfaces: local ui = require('ui'); local app = ui.new([monitor]); app:button{x=2, y=2, text='Go', onClick=function() ... end}; app:run(). "
+      .. "Widgets: label, button, switch, knob, slider, list, progress, input, window. More: wiki 'ui'.",
+    tv = "Pictures and data by radio: 'tv send <frequency> [file]' and 'tv <frequency> [monitor]'. Lua: broadcast.send(frequency, data), "
+      .. "broadcast.receive(frequency[, sec]) -> data, quality; broadcast.open/close(frequency); event 'broadcast_message'.",
+    drive = "Drive: insert a floppy disk (128 KB) or USB stick (512 KB / 2 MB / 8 MB), it appears as /disk. "
+      .. "Lua: d = peripheral.find('drive'); d.getMediaType() -> 'floppy'/'usb', d.getCapacity(), d.ejectDisk().",
+    network = "Network: lay network conduits (up to 4 conduits per block), same color = same network. Devices on the conduit "
+      .. "are called e.g. monitor_0 (peripheral.getNames). Messages: network.send(id, message[, protocol]), "
+      .. "network.broadcast(message), network.receive([protocol][, sec]) -> from, message; network.getComputers(), "
+      .. "network.lookup(name). Right-click a connector with the wrench to open its window, "
+      .. "sneak + right-click removes the conduit.",
+    server = "Server rack: 4 bays, each a computer without a screen and with 4 RAM slots. Right-click with a blade "
+      .. "inserts it, right-click opens CrazyOS, sneak + right-click opens the parts (take the blade out there). "
+      .. "Blades in the same rack are always connected.",
+    water = "Water cooling: pump (power + water next to it), radiator(s) and a water block in the computer, all connected with "
+      .. "water conduits. Up to 4 radiators per pump. Cold biomes and ice cool better, desert and Nether "
+      .. "worse. Lua: network.getCooling().",
+  }
+end
 if topic and topics[topic] then print(topics[topic]) return end
-print("Hilfe-Themen: " .. table.concat((function() local t = {} for k in pairs(topics) do t[#t + 1] = k end table.sort(t) return t end)(), ", "))
-print("Beispiel: help edit  ·  Ausführlich: App 'Wiki' oder das CrazyPC-Handbuch")
+print(tr("Hilfe-Themen: ") .. table.concat((function() local t = {} for k in pairs(topics) do t[#t + 1] = k end table.sort(t) return t end)(), ", "))
+print(tr("Beispiel: help edit  ·  Ausführlich: App 'Wiki' oder das CrazyPC-Handbuch"))

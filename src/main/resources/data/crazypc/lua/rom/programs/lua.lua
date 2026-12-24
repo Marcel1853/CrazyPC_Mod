@@ -1,7 +1,8 @@
 -- Interaktive Lua-Konsole
+local tr = os.translate
 local env = setmetatable({exit = function() error("__exit__", 0) end}, {__index = _G})
 local history = {}
-print("Lua-Konsole. 'exit()' zum Beenden.")
+print(tr("Lua-Konsole. 'exit()' zum Beenden."))
 while true do
   if term.isColor() then term.setTextColor(colors.yellow) end
   write("lua> ")

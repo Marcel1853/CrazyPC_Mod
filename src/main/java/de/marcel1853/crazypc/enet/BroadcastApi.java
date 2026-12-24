@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.enet;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetworkApi;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -25,7 +27,7 @@ public final class BroadcastApi {
 
     private static int frequency(Object[] a, String name) {
         int f = checkInt(a, 0, name);
-        if (f < MusicBroadcast.MIN_FREQ || f > MusicBroadcast.MAX_FREQ) throw new LuaError(name + ": Frequenz muss zwischen 1 und 99 liegen");
+        if (f < MusicBroadcast.MIN_FREQ || f > MusicBroadcast.MAX_FREQ) throw new LuaError(name + tr(": Frequenz muss zwischen 1 und 99 liegen"));
         return f;
     }
 
@@ -38,7 +40,7 @@ public final class BroadcastApi {
         reg(api, "open", (s, a) -> {
             int f = frequency(a, "open");
             if (!st.open.contains(f) && st.open.size() >= DataBroadcast.MAX_OPEN) {
-                throw new LuaError("open: höchstens " + DataBroadcast.MAX_OPEN + " Frequenzen gleichzeitig");
+                throw new LuaError(tr("open: höchstens ") + DataBroadcast.MAX_OPEN + tr(" Frequenzen gleichzeitig"));
             }
             st.open.add(f);
             return ret(c.callMain(() -> !EnetNetwork.radiosOf(c).isEmpty()));
@@ -53,12 +55,12 @@ public final class BroadcastApi {
             int f = frequency(a, "send");
             Object data = NetworkApi.copy(arg(a, 1));
             int bytes = DataBroadcast.size(data);
-            if (bytes > DataBroadcast.MAX_BYTES) return ret(false, "Zu groß: " + bytes + " von höchstens " + DataBroadcast.MAX_BYTES + " Bytes");
+            if (bytes > DataBroadcast.MAX_BYTES) return ret(false, tr("Zu groß: ") + bytes + tr(" von höchstens ") + DataBroadcast.MAX_BYTES + " Bytes");
             // Ist die Leitung noch belegt, wartet das Programm (jeder Versuch dauert einen Tick)
             while (true) {
                 Object[] done = c.callMain(() -> {
                     int bw = DataBroadcast.bandwidth(c);
-                    if (bw == 0) return ret(false, "Kein Funkgerät mit Strom angeschlossen");
+                    if (bw == 0) return ret(false, tr("Kein Funkgerät mit Strom angeschlossen"));
                     if (!DataBroadcast.reserve(st, c.host.getLevel().getGameTime(), bytes, bw)) return null;
                     DataBroadcast.send(c, f, data, random);
                     return ret(true);

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.LuaError;
 
 import java.io.IOException;
@@ -73,7 +75,7 @@ public final class RomMount implements FileSystem.Mount {
     @Override
     public String read(String path) {
         String s = files.get(path);
-        if (s == null) throw new LuaError("/rom/" + path + ": Datei nicht gefunden");
+        if (s == null) throw new LuaError("/rom/" + path + tr(": Datei nicht gefunden"));
         return s;
     }
 

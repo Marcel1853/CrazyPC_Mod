@@ -11,7 +11,7 @@ The simplest way to your own [power](strom): the coal generator burns fuel and p
 
 ## Passing power on
 - It gives power to all adjacent devices (up to 1,000 FE/t) – computer, server rack, pump, power cell …
-- Devices further away are supplied via [power cables](stromnetz).
+- Devices further away are supplied via [power conduits](stromnetz).
 
 > Tip: Hoppers can fill it automatically. A hopper below only pulls out leftovers (e.g. empty buckets), never fuel.
 

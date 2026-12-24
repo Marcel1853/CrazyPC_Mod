@@ -16,7 +16,7 @@ end
 ## Die Funktionen
 | Funktion | Wirkung |
 |---|---|
-| `isConnected()` | hängt ein Netzwerkkabel am Computer? |
+| `isConnected()` | hängt eine Netzwerkleitung am Computer? |
 | `getID()` | die eigene Computer-ID |
 | `getComputers()` | Liste der anderen Computer: `{id, label, on}` |
 | `lookup(name)` | ID eines Computers anhand seines Namens (Label) |
@@ -31,4 +31,4 @@ Jede Nachricht kommt auch als [Ereignis](ereignisse) `network_message` mit Absen
 
 > Hinweis: Den Namen eines Computers setzt du mit `label set name` im Terminal oder mit `os.setComputerLabel("name")`.
 
-> Tipp: Ohne Kabel geht es per Funk – siehe [enet – Funknachrichten](enet).
+> Tipp: Ohne Leitung geht es per Funk – siehe [enet – Funknachrichten](enet).

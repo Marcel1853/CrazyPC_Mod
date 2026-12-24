@@ -1,5 +1,5 @@
-# Power Cable and Power Cell
-With **power cables** you bring power (FE) to your devices without them standing right at the source. Power cables are dark pipes with orange dashes and run in a bundle like all [conduits](leitungen).
+# Power Conduit and Power Cell
+With **power conduits** you bring power (FE) to your devices without them standing right at the source. Power conduits are dark tubes with orange dashes and run in a bundle like all [conduits](leitungen).
 
 @items crazypc:power_cable crazypc:power_cell
 
@@ -9,7 +9,7 @@ With **power cables** you bring power (FE) to your devices without them standing
 3. If that isn't enough, the **power cells** help out.
 4. Whatever is left charges the power cells.
 
-A cable network handles at most **20,000 FE per tick**. At every connector you set insert and extract separately – see [conduits](leitungen).
+A power network handles at most **20,000 FE per tick**. At every connector you set insert and extract separately – see [conduits](leitungen).
 
 ## Power cell
 A power cell stores **500,000 FE**. If you place several next to or on top of each other, they merge into one big battery – up to **10 × 10 × 10** blocks. The windows light up from bottom to top as far as the battery is charged.

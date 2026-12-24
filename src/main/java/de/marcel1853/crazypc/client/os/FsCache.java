@@ -94,6 +94,6 @@ public final class FsCache {
 
     public static String formatSize(long bytes) {
         if (bytes < 1024) return bytes + " B";
-        return String.format("%.1f KB", bytes / 1024.0);
+        return String.format(de.marcel1853.crazypc.Lang.locale(), "%.1f KB", bytes / 1024.0);
     }
 }

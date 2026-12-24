@@ -33,6 +33,9 @@ public final class ConduitGeometry {
     private static final float[][] SLOT_POINTS = {
             {8 + O, 8 + O, 8 + O}, {8 + O, 8 - O, 8 - O}, {8 - O, 8 + O, 8 - O}, {8 - O, 8 - O, 8 + O}};
 
+    /** Dicke des dunklen Stücks eines Farbadapters je Blockhälfte. */
+    private static final float ADAPTER = 1;
+
     /** Einstellung am Geräteanschluss (gespeichert wird, was gesperrt ist; 0 = alles erlaubt). */
     public static final int NO_INSERT = 1, NO_EXTRACT = 2, OFF = 3;
 
@@ -54,6 +57,7 @@ public final class ConduitGeometry {
     /**
      * Fester Platz jeder Leitungsart – überall gleich, darum laufen Strecken, Ecken und Abzweige immer gerade weiter:
      * Wasser 0, Strom 1, Netzwerk Weiß bis Grau (Farbe 0–7) 2, Hellgrau bis Schwarz (Farbe 8–15) 3.
+     * Die Item-Pipe teilt sich Platz 3 mit der zweiten Farbgruppe – mehr als vier Leitungen passen nicht nebeneinander.
      */
     public static int fixedSlot(int type) {
         if (type == ConduitTypes.WATER) return 0;
@@ -81,11 +85,24 @@ public final class ConduitGeometry {
         int conduitTypes(Direction d);
 
         BlockState state(Direction d);
+
+        /** Seiten mit Inventar oder Tank – die kennt nur der Server: {@link ConduitBlockEntity#handlerSides}. */
+        int handlerSides();
+
+        /** Farbadapter des Bündels, siehe {@link Adapters}. */
+        long adapters();
+    }
+
+    /** Wie {@link #deviceAccepts}, dazu alles mit Inventar (Item-Pipe) oder Tank (Wasserleitung), auch aus anderen Mods. */
+    static boolean accepts(int type, BlockState state, int sides, Direction d) {
+        if (type == ConduitTypes.ITEMS) return (sides & 1 << d.ordinal()) != 0;
+        return type == ConduitTypes.WATER && (sides & 1 << d.ordinal() + 6) != 0 || deviceAccepts(type, state);
     }
 
     /** Verbindet sich eine Leitung dieser Art mit dem Gerät (Block) daneben? */
     public static boolean deviceAccepts(int type, BlockState state) {
         if (!(state.getBlock() instanceof ConduitTarget t)) return false;
+        if (type == ConduitTypes.ITEMS) return false;   // hängt am Inventar, nicht am Block
         if (type == ConduitTypes.POWER) return t.connectsPower(state);
         return type == ConduitTypes.WATER ? t.connectsWater(state) : t.connectsNetwork(state);
     }
@@ -94,7 +111,7 @@ public final class ConduitGeometry {
      * Ergebnis: für jede Leitung (Reihenfolge wie {@link ConduitTypes#ordered}) ihr Platz (−1 = keiner) und die
      * Seiten mit Arm, dazu die Seiten mit Anschluss an ein Gerät.
      */
-    public record Arms(int[] types, int[] slots, int[] masks, int plates, long blocked) {
+    public record Arms(int[] types, int[] slots, int[] masks, int plates, long blocked, long adapters) {
     }
 
     public static Arms arms(int types, long blocked, int slots, Neighbours n) {
@@ -108,22 +125,23 @@ public final class ConduitGeometry {
             BlockState st = other == 0 ? n.state(d) : null;
             for (int i = 0; i < ordered.length; i++) {
                 int t = ordered[i];
-                if ((other & (1 << t)) != 0) {
+                if ((other & (1 << t)) != 0 || other != 0 && Adapters.own(n.adapters(), d) == t) {
                     masks[i] |= 1 << d.ordinal();
-                } else if (st != null && blocked(blocked, slotOf[i], d) != OFF && deviceAccepts(t, st)) {
+                } else if (st != null && blocked(blocked, slotOf[i], d) != OFF
+                        && accepts(t, st, n.handlerSides(), d)) {
                     masks[i] |= 1 << d.ordinal();
                     plates |= 1 << d.ordinal();
                 }
             }
         }
-        return new Arms(ordered, slotOf, masks, plates, blocked);
+        return new Arms(ordered, slotOf, masks, plates, blocked, n.adapters());
     }
 
     // ==================================================================
     // Bauteile (für Form und Modell)
     // ==================================================================
 
-    public enum Kind {CUBE, PIPE, CONNECTOR, PLATE, CASE}
+    public enum Kind {CUBE, PIPE, CONNECTOR, PLATE, CASE, ADAPTER}
 
     /** Ein Quader (x0, y0, z0, x1, y1, z1). line = Index in {@link Arms} oder −1, dir = Laufrichtung bzw. Seite. */
     public record Part(Kind kind, int line, @Nullable Direction dir, float[] box) {
@@ -162,7 +180,25 @@ public final class ConduitGeometry {
         for (Direction d : Direction.values()) {
             if ((arms.plates() & 1 << d.ordinal()) != 0) out.add(new Part(Kind.PLATE, -1, d, along(new float[]{8, 8, 8}, d, PLATE, 0, PLATE_HALF)));
         }
+        for (Direction d : Direction.values()) adapter(arms, d, out);
         return out;
+    }
+
+    /** Farbadapter: Kästchen in der eigenen Farbe und an der Blockkante ein dunkles Stück hinüber zum Platz der anderen. */
+    private static void adapter(Arms arms, Direction d, List<Part> out) {
+        int own = Adapters.own(arms.adapters(), d);
+        for (int i = 0; i < arms.types().length; i++) {
+            if (arms.types()[i] != own || arms.slots()[i] < 0 || (arms.masks()[i] & 1 << d.ordinal()) == 0) continue;
+            float[] p = point(arms.slots()[i]);
+            out.add(new Part(Kind.CONNECTOR, i, d, along(p, d, ADAPTER + 2 * CUBE, ADAPTER, CUBE)));
+            float[] a = along(p, d, ADAPTER, 0, CUBE + 0.25f);
+            float[] b = along(point(fixedSlot(Adapters.other(arms.adapters(), d))), d, ADAPTER, 0, CUBE + 0.25f);
+            for (int k = 0; k < 3; k++) {
+                a[k] = Math.min(a[k], b[k]);
+                a[k + 3] = Math.max(a[k + 3], b[k + 3]);
+            }
+            out.add(new Part(Kind.ADAPTER, -1, d, a));
+        }
     }
 
     private static float[] around(float[] p, float h) {
@@ -183,7 +219,7 @@ public final class ConduitGeometry {
     // Kollisionsform (zwischengespeichert)
     // ==================================================================
 
-    private record ShapeKey(int types, int slots, int plates, long masks0, long masks1, int type) {
+    private record ShapeKey(int types, int slots, int plates, long masks0, long masks1, long adapters, int type) {
     }
 
     private static final Map<ShapeKey, VoxelShape> SHAPES = new ConcurrentHashMap<>();
@@ -205,7 +241,7 @@ public final class ConduitGeometry {
             typeMask |= 1 << arms.types()[i];
             slotMask |= (arms.slots()[i] + 1) << (i * 3);
         }
-        ShapeKey key = new ShapeKey(typeMask, slotMask, arms.plates(), m0, m1, type);
+        ShapeKey key = new ShapeKey(typeMask, slotMask, arms.plates(), m0, m1, arms.adapters(), type);
         VoxelShape cached = SHAPES.get(key);
         if (cached != null) return cached;
         VoxelShape shape = Shapes.empty();

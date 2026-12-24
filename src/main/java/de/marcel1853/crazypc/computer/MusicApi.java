@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
@@ -42,7 +44,7 @@ final class MusicApi {
     private static Object[] tuneOrSend(Computer c, Object[] a, String name, IntFunction<String> action) {
         int f = a.length == 0 || a[0] == null ? 0 : checkInt(a, 0, name);
         if (a.length > 0 && a[0] != null && (f < MusicBroadcast.MIN_FREQ || f > MusicBroadcast.MAX_FREQ)) {
-            throw new LuaError(name + ": Frequenz muss zwischen 1 und 99 liegen");
+            throw new LuaError(name + tr(": Frequenz muss zwischen 1 und 99 liegen"));
         }
         String err = c.callMain(() -> action.apply(f));
         return err == null ? ret(true) : ret(false, err);
@@ -56,12 +58,12 @@ final class MusicApi {
         reg(api, "play", (s, a) -> {
             String path = FileSystem.sanitize(checkString(a, 0, "play"));
             c.diskAccess(s);
-            if (!c.fileSystem().exists(path) || c.fileSystem().isDir(path)) return ret(false, "Datei nicht gefunden: " + path);
-            if (!MusicFiles.isAudio(path)) return ret(false, "Nur mp3, ogg und wav");
+            if (!c.fileSystem().exists(path) || c.fileSystem().isDir(path)) return ret(false, tr("Datei nicht gefunden: ") + path);
+            if (!MusicFiles.isAudio(path)) return ret(false, tr("Nur mp3, ogg und wav"));
             Path real = c.fileSystem().realPath(path);
             MusicFiles.Track t = real == null ? null : MusicFiles.track(real);
             // Länge hier bestimmen: liest die ganze Datei und soll den Server nicht aufhalten
-            if (t == null || t.durationMs() <= 0) return ret(false, "Datei ist defekt oder zu groß");
+            if (t == null || t.durationMs() <= 0) return ret(false, tr("Datei ist defekt oder zu groß"));
             String err = c.callMain(() -> c.music.play(t, path));
             return err == null ? ret(true) : ret(false, err);
         });

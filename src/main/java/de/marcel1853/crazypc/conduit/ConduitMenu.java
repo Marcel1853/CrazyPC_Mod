@@ -1,48 +1,65 @@
 package de.marcel1853.crazypc.conduit;
 
+import de.marcel1853.crazypc.conduit.ConnectorSettings.Redstone;
+import de.marcel1853.crazypc.conduit.ConnectorSettings.Spread;
 import de.marcel1853.crazypc.core.init.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Fenster eines Geräteanschlusses (wie bei Ender IO): ein Reiter je Leitung. Stromkabel haben Einfügen und Entnehmen,
- * Netzwerk und Wasser (geschlossener Kreislauf) nur verbunden oder getrennt.
+ * Fenster eines Geräteanschlusses (wie bei Ender IO): ein Reiter je Leitung. Strom, Items und Wasser am Tank haben Einfügen
+ * und Entnehmen, Netzwerk und Kühlkreislauf nur verbunden oder getrennt. Redstone gibt es überall, Verteilung, Filter und
+ * Upgrade bei Items und Wasser.
  */
 public class ConduitMenu extends AbstractContainerMenu {
-    /** Knöpfe: Platz · 4 + Aktion. */
-    public static final int INSERT = 0, EXTRACT = 1, CONNECT = 2;
-    /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5, dazu der Platz, der beim Öffnen angezielt war. */
-    private static final int DATA = 5;
+    /** Knöpfe, siehe {@link #button}. */
+    public static final int INSERT = 0, EXTRACT = 1, CONNECT = 2, REDSTONE = 3, SPREAD = 4, DENY = 5, EXACT = 6, SELECT = 7;
+    /** Lage der Plätze im Fenster. */
+    public static final int FILTER_X = 12, FILTER_Y = 119, UPGRADE_X = 158, UPGRADE_Y = 99, INV_X = 12, INV_Y = 144;
+    /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5 | Richtung &lt;&lt; 7, dann der offene Reiter und seine Einstellungen. */
+    private static final int DATA = 6;
 
     private final ContainerData data;
     private final @Nullable ConduitBlockEntity conduit;   // nur auf dem Server
     private final Direction side;
+    private int selected;   // offener Reiter (nur Server, der Client liest ihn aus data)
 
     public ConduitMenu(int id, Inventory inv) {
-        this(id, null, Direction.NORTH, 0);
+        this(id, inv, null, Direction.NORTH, 0);
     }
 
-    public ConduitMenu(int id, @Nullable ConduitBlockEntity be, Direction side, int aimed) {
+    public ConduitMenu(int id, Inventory inv, @Nullable ConduitBlockEntity be, Direction side, int aimed) {
         super(ModMenus.CONDUIT.get(), id);
         this.conduit = be;
         this.side = side;
+        this.selected = aimed;
         data = be == null ? new SimpleContainerData(DATA) : new ContainerData() {
             @Override
             public int get(int i) {
-                if (i == 4) return aimed;
+                if (i == 4) return selected;
+                if (i == 5) {
+                    ConnectorSettings s = be.settings(selected, side);
+                    return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0);
+                }
                 int type = ConduitGeometry.slotType(be.slots(), i);
-                return type < 0 || !accepts(be, side, type) ? 0 : type + 1 | ConduitGeometry.blocked(be.blocked(), i, side) << 5;
+                if (type < 0 || !be.accepted(type, side)) return 0;
+                boolean directional = type == ConduitTypes.POWER || type == ConduitTypes.ITEMS || type == ConduitTypes.WATER && be.tankAt(side);
+                return type + 1 | ConduitGeometry.blocked(be.blocked(), i, side) << 5 | (directional ? 128 : 0);
             }
 
             @Override
@@ -54,22 +71,64 @@ public class ConduitMenu extends AbstractContainerMenu {
                 return DATA;
             }
         };
+        Container box = be == null ? new SimpleContainer(ConnectorSettings.SIZE) : new ConnectorContainer(be, side, this::selectedType);
+        for (int i = 0; i < ConnectorSettings.FILTER; i++) addSlot(new FilterSlot(box, i, FILTER_X + i * 18));
+        addSlot(new Slot(box, ConnectorSettings.UPGRADE, UPGRADE_X, UPGRADE_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return isActive() && ConnectorSettings.tier(stack) > 0;
+            }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
+
+            @Override
+            public boolean isActive() {
+                return hasFilter();
+            }
+        });
+        addStandardInventorySlots(inv, INV_X, INV_Y);
         addDataSlots(data);
     }
 
-    private static boolean accepts(ConduitBlockEntity be, Direction side, int type) {
-        return be.getLevel() != null && ConduitGeometry.deviceAccepts(type, be.getLevel().getBlockState(be.getBlockPos().relative(side)));
+    /** Filterplatz: merkt sich nur eine Kopie, das Item bleibt beim Spieler. */
+    private class FilterSlot extends Slot {
+        FilterSlot(Container box, int index, int x) {
+            super(box, index, x, FILTER_Y);
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return false;
+        }
+
+        @Override
+        public boolean mayPickup(Player player) {
+            return false;
+        }
+
+        @Override
+        public boolean isActive() {
+            return hasFilter();
+        }
     }
 
     /** Leitungen des Bündels, die das Gerät an dieser Seite annimmt (auch abgeklemmte). */
     public static int[] lines(ConduitBlockEntity be, Direction side) {
-        return java.util.Arrays.stream(ConduitTypes.ordered(be.types())).filter(t -> accepts(be, side, t)).toArray();
+        return java.util.Arrays.stream(ConduitTypes.ordered(be.types())).filter(t -> be.accepted(t, side)).toArray();
     }
 
     public static void open(ServerPlayer player, ConduitBlockEntity be, Direction side, int aimed) {
         BlockState device = player.level().getBlockState(be.getBlockPos().relative(side));
-        int slot = be.slotOf(accepts(be, side, aimed) ? aimed : lines(be, side)[0]);
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ConduitMenu(id, be, side, slot), device.getBlock().getName()));
+        int slot = be.slotOf(be.accepted(aimed, side) ? aimed : lines(be, side)[0]);
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ConduitMenu(id, inv, be, side, slot), device.getBlock().getName()));
+    }
+
+    /** Nummer für {@link #clickMenuButton}: Platz der Leitung und Aktion. */
+    public static int button(int slot, int action) {
+        return slot * 8 + action;
     }
 
     /** Leitungsart auf dem Platz oder −1. */
@@ -81,32 +140,119 @@ public class ConduitMenu extends AbstractContainerMenu {
         return data.get(slot) >> 5 & 3;
     }
 
-    public int aimedSlot() {
-        return data.get(4);
+    /** Hat der Anschluss eine Richtung (Einfügen/Entnehmen) oder nur an und aus? */
+    public boolean directional(int slot) {
+        return (data.get(slot) & 128) != 0;
     }
 
-    /** Hat die Leitung eine Richtung (Einfügen/Entnehmen) oder nur an und aus? */
-    public static boolean directional(int type) {
-        return type == ConduitTypes.POWER;
+    public int selected() {
+        return data.get(4) & 3;
+    }
+
+    private int selectedType() {
+        return type(selected());
+    }
+
+    static boolean filters(int type) {
+        return type == ConduitTypes.ITEMS || type == ConduitTypes.WATER;
+    }
+
+    /** Zeigt der offene Reiter Verteilung, Filter und Upgrade? */
+    public boolean hasFilter() {
+        return filters(selectedType()) && directional(selected());
+    }
+
+    public Redstone redstone() {
+        return Redstone.values()[Math.min(2, data.get(5) & 3)];
+    }
+
+    public Spread spread() {
+        return Spread.values()[data.get(5) >> 2 & 3];
+    }
+
+    public boolean deny() {
+        return (data.get(5) & 16) != 0;
+    }
+
+    public boolean exact() {
+        return (data.get(5) & 32) != 0;
     }
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        int slot = id >> 2, action = id & 3;
+        int slot = id >> 3, action = id & 7;
         if (conduit == null || slot < 0 || slot > 3 || !stillValid(player)) return false;
         int type = type(slot), now = blocked(slot);
-        if (type < 0 || directional(type) == (action == CONNECT)) return false;
-        conduit.setBlocked(type, side, switch (action) {
-            case INSERT -> now ^ ConduitGeometry.NO_INSERT;
-            case EXTRACT -> now ^ ConduitGeometry.NO_EXTRACT;
-            case CONNECT -> now == ConduitGeometry.OFF ? 0 : ConduitGeometry.OFF;
-            default -> now;
-        });
+        if (type < 0) return false;
+        if (action == SELECT) {
+            selected = slot;
+            return true;
+        }
+        if (action <= CONNECT) {
+            if (directional(slot) == (action == CONNECT)) return false;
+            conduit.setBlocked(type, side, switch (action) {
+                case INSERT -> now ^ ConduitGeometry.NO_INSERT;
+                case EXTRACT -> now ^ ConduitGeometry.NO_EXTRACT;
+                default -> now == ConduitGeometry.OFF ? 0 : ConduitGeometry.OFF;
+            });
+            return true;
+        }
+        if (action != REDSTONE && !(filters(type) && directional(slot))) return false;
+        ConnectorSettings s = conduit.editSettings(type, side);
+        switch (action) {
+            case REDSTONE -> s.redstone = Redstone.values()[(s.redstone.ordinal() + 1) % 3];
+            case SPREAD -> s.spread = Spread.values()[(s.spread.ordinal() + 1) % 4];
+            case DENY -> s.deny = !s.deny;
+            default -> s.exact = !s.exact;
+        }
+        conduit.settingsChanged();
         return true;
     }
 
     @Override
+    public void clicked(int index, int button, ContainerInput input, Player player) {
+        if (index < 0 || index >= ConnectorSettings.FILTER) {
+            super.clicked(index, button, input, player);
+            return;
+        }
+        // Filterplatz: Item in der Hand eintragen, sonst leeren – nie etwas bewegen
+        if (!hasFilter() || input != ContainerInput.PICKUP && input != ContainerInput.QUICK_MOVE) return;
+        ItemStack hand = input == ContainerInput.PICKUP ? getCarried() : ItemStack.EMPTY;
+        if (hand.isEmpty() || ConnectorSettings.filterItem(selectedType(), hand)) slots.get(index).set(hand.copyWithCount(1));
+    }
+
+    @Override
+    public boolean canDragTo(Slot slot) {
+        return !(slot instanceof FilterSlot);
+    }
+
+    @Override
+    public boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
+        return !(target instanceof FilterSlot);
+    }
+
+    /** Umschalt-Klick: Upgrade einsetzen oder herausnehmen, alles andere kommt als Kopie in den Filter. */
+    @Override
     public ItemStack quickMoveStack(Player player, int index) {
+        Slot slot = slots.get(index);
+        if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasFilter()) return ItemStack.EMPTY;
+        ItemStack stack = slot.getItem();
+        int first = ConnectorSettings.SIZE;
+        if (index == ConnectorSettings.UPGRADE || ConnectorSettings.tier(stack) > 0) {
+            boolean moved = index == ConnectorSettings.UPGRADE ? moveItemStackTo(stack, first, slots.size(), true)
+                    : moveItemStackTo(stack, ConnectorSettings.UPGRADE, first, false);
+            if (moved && stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+            else if (moved) slot.setChanged();
+            return ItemStack.EMPTY;
+        }
+        if (!ConnectorSettings.filterItem(selectedType(), stack)) return ItemStack.EMPTY;
+        int free = -1;
+        for (int i = ConnectorSettings.FILTER - 1; i >= 0; i--) {
+            ItemStack f = slots.get(i).getItem();
+            if (f.isEmpty()) free = i;
+            else if (ItemStack.isSameItemSameComponents(f, stack)) return ItemStack.EMPTY;
+        }
+        if (free >= 0) slots.get(free).set(stack.copyWithCount(1));
         return ItemStack.EMPTY;
     }
 

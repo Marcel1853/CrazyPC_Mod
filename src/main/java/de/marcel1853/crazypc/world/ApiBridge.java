@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.world;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.api.ComputerAccess;
 import de.marcel1853.crazypc.api.CrazyPcApi;
 import de.marcel1853.crazypc.api.LuaApiException;
@@ -101,8 +103,8 @@ public final class ApiBridge {
     private static Object fromLua(Object v, int depth) {
         if (v == null || v instanceof Boolean || v instanceof String) return v;
         if (v instanceof Number n) return n.doubleValue();
-        if (!(v instanceof LuaTable t)) throw new LuaError("Funktionen können nicht übergeben werden");
-        if (depth >= MAX_DEPTH) throw new LuaError("Tabelle zu tief verschachtelt");
+        if (!(v instanceof LuaTable t)) throw new LuaError(tr("Funktionen können nicht übergeben werden"));
+        if (depth >= MAX_DEPTH) throw new LuaError(tr("Tabelle zu tief verschachtelt"));
         Map<Object, Object> m = new HashMap<>();
         for (Object[] e = t.next(null); e != null; e = t.next(e[0])) m.put(fromLua(e[0], depth + 1), fromLua(e[1], depth + 1));
         return m;
@@ -111,7 +113,7 @@ public final class ApiBridge {
     static Object toLua(Object v, int depth) {
         if (v == null || v instanceof Boolean || v instanceof String) return v;
         if (v instanceof Number n) return n.doubleValue();
-        if (depth >= MAX_DEPTH) throw new LuaError("Tabelle zu tief verschachtelt");
+        if (depth >= MAX_DEPTH) throw new LuaError(tr("Tabelle zu tief verschachtelt"));
         LuaTable t = new LuaTable();
         if (v instanceof List<?> l) {
             int i = 1;

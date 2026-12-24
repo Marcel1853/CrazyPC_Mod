@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.Lua;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
@@ -28,11 +30,11 @@ final class GpuApi {
         if (n >= COLOR_BASE) {
             int idx = (int) (n - COLOR_BASE);
             int max = gpu.tier() >= 3 ? PixelBuffer.CLEAR - 1 : 15;
-            if (idx > max) throw new LuaError("Farbe " + idx + " gibt es erst mit Grafikkarte Stufe 3");
+            if (idx > max) throw new LuaError(tr("Farbe ") + idx + tr(" gibt es erst mit Grafikkarte Stufe 3"));
             return idx;
         }
         if (n > 0 && n <= 32768 && Long.bitCount(n) == 1) return Long.numberOfTrailingZeros(n);
-        throw new LuaError("bad argument #" + (i + 1) + " to '" + fname + "' (Farbe erwartet, z. B. colors.red)");
+        throw new LuaError("bad argument #" + (i + 1) + " to '" + fname + tr("' (Farbe erwartet, z. B. colors.red)"));
     }
 
     /** Palettenindex → Lua-Farbwert (colors.* für 0–15). */
@@ -125,7 +127,7 @@ final class GpuApi {
             int n = 0;
             for (int r = 1; r <= rows.length(); r++) {
                 Object row = rows.get(r);
-                if (!(row instanceof String line)) throw new LuaError("drawImage: Zeile " + r + " ist kein Text");
+                if (!(row instanceof String line)) throw new LuaError(tr("drawImage: Zeile ") + r + tr(" ist kein Text"));
                 for (int i = 0; i < line.length(); i++) {
                     int d = Character.digit(line.charAt(i), 16);
                     if (d >= 0) n += p.fill(x0 + i * scale, y0 + (r - 1) * scale, scale, scale, d);
@@ -137,11 +139,11 @@ final class GpuApi {
         });
         reg(api, "color", (s, a) -> {
             int i = checkInt(a, 0, "color");
-            if (i < 0 || i >= PixelBuffer.CLEAR) throw new LuaError("Palettenplatz 0–254 erwartet");
+            if (i < 0 || i >= PixelBuffer.CLEAR) throw new LuaError(tr("Palettenplatz 0–254 erwartet"));
             return ret(toLua(i));
         });
         reg(api, "setPaletteColor", (s, a) -> {
-            if (gpu.tier() < 2) throw new LuaError("Eigene Farben gibt es erst mit Grafikkarte Stufe 2");
+            if (gpu.tier() < 2) throw new LuaError(tr("Eigene Farben gibt es erst mit Grafikkarte Stufe 2"));
             int idx = color(gpu, a, 0, "setPaletteColor");
             int rgb = a.length >= 4
                     ? (clamp(checkInt(a, 1, "setPaletteColor")) << 16) | (clamp(checkInt(a, 2, "setPaletteColor")) << 8) | clamp(checkInt(a, 3, "setPaletteColor"))

@@ -1,5 +1,6 @@
 -- ui: Oberflächen mit Maus und Touch bauen. Laden mit: local ui = require("ui")
 -- Maße in Zeichenfeldern (wie term), gezeichnet wird mit der Grafikkarte. Bausteine stehen in ui_teile.lua.
+local tr = os.translate
 local ui = {}
 
 ui.theme = {
@@ -91,11 +92,11 @@ addMethods(Window)
 
 -- target: nil = eigener Bildschirm, sonst Seite/Name eines erweiterten Monitors
 function ui.new(target)
-  if gpu.getTier() == 0 then error("ui braucht eine Grafikkarte", 2) end
+  if gpu.getTier() == 0 then error(tr("ui braucht eine Grafikkarte"), 2) end
   local app = setmetatable({widgets = {}, windows = {}, handlers = {}, timers = {}, captures = {}}, App)
   app.app, app.target, app.x, app.y, app.bg = app, target, 0, 0, ui.theme.bg
   app.out = target and peripheral.wrap(target) or term
-  if not app.out then error("Kein Monitor an " .. tostring(target), 2) end
+  if not app.out then error(tr("Kein Monitor an ") .. tostring(target), 2) end
   app:resize()
   return app
 end

@@ -1,6 +1,7 @@
+local tr = os.translate
 local args = {...}
 local dir = shell.resolve(args[1] or "")
-if not fs.exists(dir) or not fs.isDir(dir) then printError("Kein Verzeichnis: " .. dir) return end
+if not fs.exists(dir) or not fs.isDir(dir) then printError(tr("Kein Verzeichnis: ") .. dir) return end
 local dirs, files = {}, {}
 for _, n in ipairs(fs.list(dir)) do
   if n:sub(1, 1) ~= "." or args[2] == "-a" then

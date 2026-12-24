@@ -1,5 +1,5 @@
 # enet – Radio Messages
-Messages over the [Ender Net](funk). The computer needs a powered radio device – right next to it or via cable.
+Messages over the [Ender Net](funk). The computer needs a powered radio device – right next to it or via conduit.
 
 ```lua
 -- Server: offers the service "weather" under the name "central"

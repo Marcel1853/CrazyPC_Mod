@@ -8,6 +8,7 @@ import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.computer.Peripheral;
 import de.marcel1853.crazypc.computer.ProgramMedia;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.conduit.WiredNetworks.Port;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.item.PartItem;
@@ -24,6 +25,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
+
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -53,6 +56,9 @@ public final class NetDevice implements Peripheral {
         List<BlockPos> netConnectors();
 
         void netChanged();
+
+        /** Stromspeicher, aus dem das Gerät läuft (eigener im Block, im Rack der des Racks). */
+        SimpleEnergyHandler netEnergy();
     }
 
     /** Alle geladenen Funkbrücken (nur Server-Thread). */
@@ -62,6 +68,7 @@ public final class NetDevice implements Peripheral {
     private final Owner owner;
     private volatile NetConfig config;
     private boolean active;
+    private boolean powered;
     private final PoolMount pool = new PoolMount();
     private final Map<Integer, DirMount> mounts = new java.util.HashMap<>();
     private final Map<Computer, Integer> attached = new ConcurrentHashMap<>();
@@ -103,7 +110,26 @@ public final class NetDevice implements Peripheral {
         active = true;
         if (kind == NetDeviceKind.BRIDGE) BRIDGES.add(this);
         updatePool();
+        powered = hasEnergy(kind.usage * 20);
         WiredNetworks.invalidate();
+    }
+
+    private boolean hasEnergy(int amount) {
+        return kind.usage == 0 || !CrazyConfig.energyEnabled() || owner.netEnergy().getAmountAsInt() >= amount;
+    }
+
+    /** Jeden Tick: Strom verbrauchen. Nach einem Ausfall geht es erst mit Vorrat für eine Sekunde weiter, sonst flackert das Netz. */
+    public void tick() {
+        if (kind.usage == 0) return;
+        boolean now = hasEnergy(powered ? kind.usage : kind.usage * 20);
+        if (now && CrazyConfig.energyEnabled()) owner.netEnergy().set(owner.netEnergy().getAmountAsInt() - kind.usage);
+        if (now == powered) return;
+        powered = now;
+        WiredNetworks.invalidate();
+    }
+
+    public boolean isPowered() {
+        return kind.usage == 0 || powered;
     }
 
     public void stop() {
@@ -126,6 +152,7 @@ public final class NetDevice implements Peripheral {
      * Netze werden dadurch erreicht, und mit welchen Rechten?
      */
     public void route(int color, int perms, BiConsumer<Port, Integer> out, BiConsumer<BlockPos, Integer> visit) {
+        if (!isPowered()) return;
         NetConfig c = config;
         switch (kind) {
             case SWITCH -> {
@@ -191,6 +218,7 @@ public final class NetDevice implements Peripheral {
 
     /** Arbeitet das Gerät gerade (grüne Lämpchen)? */
     public boolean working() {
+        if (!isPowered()) return false;
         int m = colors(), on = m & ~config.off();
         return switch (kind) {
             case SWITCH -> Integer.bitCount(on) >= 2;

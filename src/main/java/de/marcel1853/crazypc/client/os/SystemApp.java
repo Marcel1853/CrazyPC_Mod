@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,7 +19,7 @@ final class SystemApp extends OsApp {
 
     @Override
     public String title() {
-        return "Systemmonitor";
+        return tr("Systemmonitor");
     }
 
     @Override
@@ -57,27 +59,27 @@ final class SystemApp extends OsApp {
     public void render(GuiGraphicsExtractor g, int mx, int my) {
         ClientComputer c = os.computer;
         g.fill(x, y, x + w - 1, y + h - 1, CodeView.BG);
-        g.text(font(), "Systemmonitor", x + 12, y + 10, Theme.TEXT, false);
-        g.text(font(), "Verlauf der letzten 30 Sekunden", x + 12 + font().width("Systemmonitor") + 8, y + 10, Theme.MUTED, false);
+        g.text(font(), tr("Systemmonitor"), x + 12, y + 10, Theme.TEXT, false);
+        g.text(font(), tr("Verlauf der letzten 30 Sekunden"), x + 12 + font().width(tr("Systemmonitor")) + 8, y + 10, Theme.MUTED, false);
 
         int pad = 10, gap = 8;
         int cw = (w - 1 - 2 * pad - gap) / 2, ch = (h - 34 - 2 * pad - gap) / 2;
         int top = y + 26;
         card(g, x + pad, top, cw, ch, 0, "CPU", pct(c.cpu), Theme.loadColor(c.cpu), Theme.ACCENT);
-        card(g, x + pad + cw + gap, top, cw, ch, 1, "Arbeitsspeicher", pct(c.ram), Theme.loadColor(c.ram), Theme.VIOLET);
+        card(g, x + pad + cw + gap, top, cw, ch, 1, tr("Arbeitsspeicher"), pct(c.ram), Theme.loadColor(c.ram), Theme.VIOLET);
         if (c.heatEnabled) {
             double t = c.temperature;
             int col = t < 60 ? Theme.OK : t < 90 ? Theme.WARN : Theme.BAD;
-            card(g, x + pad, top + ch + gap, cw, ch, 2, "Temperatur", String.format("%.0f °C", t), col, 0xFFFF8A5C);
+            card(g, x + pad, top + ch + gap, cw, ch, 2, tr("Temperatur"), String.format("%.0f °C", t), col, 0xFFFF8A5C);
         } else {
-            info(g, x + pad, top + ch + gap, cw, ch, "Temperatur", "Hitze ist in der Konfiguration aus");
+            info(g, x + pad, top + ch + gap, cw, ch, tr("Temperatur"), tr("Hitze ist in der Konfiguration aus"));
         }
         if (c.energyEnabled) {
-            String v = String.format("%.1f FE/t", c.energyUsage);
-            card(g, x + pad + cw + gap, top + ch + gap, cw, ch, 3, "Energie  " + String.format("%,d / %,d FE", c.energy, c.capacity),
+            String v = String.format(de.marcel1853.crazypc.Lang.locale(), "%.1f FE/t", c.energyUsage);
+            card(g, x + pad + cw + gap, top + ch + gap, cw, ch, 3, tr("Energie  ") + String.format(de.marcel1853.crazypc.Lang.locale(), "%,d / %,d FE", c.energy, c.capacity),
                     v, Theme.ACCENT, Theme.OK);
         } else {
-            info(g, x + pad + cw + gap, top + ch + gap, cw, ch, "Energie", "Energie ist in der Konfiguration aus");
+            info(g, x + pad + cw + gap, top + ch + gap, cw, ch, tr("Energie"), tr("Energie ist in der Konfiguration aus"));
         }
     }
 

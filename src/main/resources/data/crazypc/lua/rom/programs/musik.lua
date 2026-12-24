@@ -3,17 +3,19 @@
 -- Tasten: Pfeile = wählen, Enter = spielen, Leertaste = Pause, S = Stopp, Z = Zufall, Q = Ende
 --         F = auf einer Frequenz senden, E = eine Frequenz empfangen (beides braucht ein Funkgerät)
 -- Ohne Oberfläche: musik <datei>  |  musik stopp  |  musik senden <frequenz>  |  musik empfang <frequenz>
+local tr = os.translate
 
 local arg1, arg2 = ...
 if music.getTier() == 0 then
-  printError("Keine Soundkarte eingebaut (Schleichen + Rechtsklick auf den Computer).")
+  printError(tr("Keine Soundkarte eingebaut (Schleichen + Rechtsklick auf den Computer)."))
   return
 end
-if arg1 == "stopp" then music.stop() return end
+if arg1 == "stopp" or arg1 == "stop" then music.stop() return end
+if arg1 == "send" then arg1 = "senden" elseif arg1 == "receive" then arg1 = "empfang" end
 if arg1 == "senden" or arg1 == "empfang" then
   local f = tonumber(arg2)   -- ohne Frequenz: ausschalten
   local ok, err = (arg1 == "senden" and music.broadcast or music.tune)(f)
-  if not ok then printError(err) else print(f and "Frequenz " .. f or "Aus") end
+  if not ok then printError(err) else print(f and tr("Frequenz ") .. f or tr("Aus")) end
   return
 end
 if arg1 then
@@ -36,8 +38,8 @@ local function search(dir, depth)
 end
 search("", 0)
 if #songs == 0 then
-  print("Keine Lieder gefunden (mp3, ogg, wav).")
-  print("Lege Dateien auf die Festplatte, einen USB-Stick oder in den Musikordner der Welt.")
+  print(tr("Keine Lieder gefunden (mp3, ogg, wav)."))
+  print(tr("Lege Dateien auf die Festplatte, einen USB-Stick oder in den Musikordner der Welt."))
   return
 end
 
@@ -59,9 +61,9 @@ local function radio(label, action)
   term.setCursorPos(1, h - 2)
   term.clearLine()
   term.setTextColor(colors.white)
-  write(label .. " auf Frequenz (1-99, leer = aus): ")
+  write(label .. tr(" auf Frequenz (1-99, leer = aus): "))
   local f = tonumber(read())
-  if f and (f < 1 or f > 99) then message = "Nur 1 bis 99" return end
+  if f and (f < 1 or f > 99) then message = tr("Nur 1 bis 99") return end
   local ok, err = action(f and math.floor(f))
   if not ok then message = err end
 end
@@ -76,8 +78,8 @@ local function draw()
   term.clear()
   term.setCursorPos(1, 1)
   term.setTextColor(colors.orange)
-  write("Musik" .. (shuffle and "  (Zufall)" or "") .. (st.broadcast and "  sendet auf FM " .. st.broadcast or "")
-    .. (st.tuned and "  Empfang FM " .. st.tuned .. ": " .. (st.playing and st.title or "kein Sender") or ""))
+  write(tr("Musik") .. (shuffle and tr("  (Zufall)") or "") .. (st.broadcast and tr("  sendet auf FM ") .. st.broadcast or "")
+    .. (st.tuned and tr("  Empfang FM ") .. st.tuned .. ": " .. (st.playing and st.title or tr("kein Sender")) or ""))
   local rows = h - 5
   local first = math.max(1, math.min(sel - rows // 2, #songs - rows + 1))
   for i = 0, rows - 1 do
@@ -97,11 +99,11 @@ local function draw()
     local done = math.floor(math.min(1, st.position / st.length) * width)
     write(clock(st.position) .. " [" .. string.rep("=", done) .. string.rep("-", width - done) .. "] " .. clock(st.length))
     term.setCursorPos(1, h - 1)
-    write((st.paused and "Pause" or "Läuft") .. " auf " .. st.speakers .. " Boxen, " .. st.subwoofers .. " Subwoofer")
+    write((st.paused and "Pause" or tr("Läuft")) .. tr(" auf ") .. st.speakers .. tr(" Boxen, ") .. st.subwoofers .. tr(" Subwoofer"))
   end
   term.setCursorPos(1, h)
   term.setTextColor(colors.gray)
-  write("Enter=Start Leer=Pause S=Stopp Z=Zufall F=Senden E=Empfang Q=Ende")
+  write(tr("Enter=Start Leer=Pause S=Stopp Z=Zufall F=Senden E=Empfang Q=Ende"))
 end
 
 local timer = os.startTimer(1)
@@ -122,7 +124,7 @@ while true do
     elseif a == keys.z then shuffle = not shuffle
     elseif a == keys.f or a == keys.e then
       os.pullEvent("char")   -- der Buchstabe selbst soll nicht im Eingabefeld landen
-      if a == keys.f then radio("Senden", music.broadcast) else playing = nil radio("Empfang", music.tune) end
+      if a == keys.f then radio(tr("Senden"), music.broadcast) else playing = nil radio(tr("Empfang"), music.tune) end
       timer = os.startTimer(1)
     elseif a == keys.q then break end
   end

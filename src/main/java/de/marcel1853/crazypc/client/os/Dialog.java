@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
@@ -39,7 +41,7 @@ final class Dialog {
         this.cursor = text.length();
         this.replaceAll = !text.isEmpty();
         ok = new FlatButton(okLabel, danger ? Theme.BAD : Theme.ACCENT, true, this::submit);
-        cancel = new FlatButton("Abbrechen", Theme.MUTED, false, () -> closed = true);
+        cancel = new FlatButton(tr("Abbrechen"), Theme.MUTED, false, () -> closed = true);
     }
 
     static Dialog prompt(String title, String initial, Consumer<String> onOk) {

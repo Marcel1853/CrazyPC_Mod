@@ -327,6 +327,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ServerRackBlockEntity be) {
         for (ComputerUnit u : be.units) if (u != null) u.tick((ServerLevel) level);
+        for (int i = 0; i < BAYS; i++) if (be.device(i) != null) be.device(i).tick();
         if (level.getGameTime() % 20 == 0) for (int i = 0; i < BAYS; i++) if (be.device(i) != null) be.updateBayState(i);
         if (level.getGameTime() % 10 == 0 && ServerWall.members(level, pos).get(0).equals(pos)) ServerWall.balance(level, pos);
     }

@@ -82,6 +82,13 @@ public final class CrazyGameTests {
             add(r, "leitung_fenster", ConduitTests::fenster);
             add(r, "leitung_altstand", ConduitTests::altstand);
             add(r, "leitung_umriss", ConduitTests::umriss);
+            add(r, "leitung_abbauen", ConduitTests::abbauen);
+            add(r, "item_pipe", ConduitTests::items);
+            add(r, "anschluss_tanks", ConnectorTests::tanks);
+            add(r, "anschluss_redstone", ConnectorTests::redstone);
+            add(r, "sprache", OsTests::sprache);
+            add(r, "farbadapter", ConnectorTests::adapter);
+            add(r, "anschluss_filter", ConnectorTests::filter);
             add(r, "datenbunker", BunkerTests::datenbunker);
             add(r, "generator_kohle", GeneratorTests::kohle);
             add(r, "generator_abgabe", GeneratorTests::abgabe);

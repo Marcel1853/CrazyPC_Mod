@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.world;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.StorageBlockEntity;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -110,14 +112,14 @@ final class BlockMethods {
     }
 
     private static int slot(ResourceHandler<?> h, int lua) {
-        if (lua < 1 || lua > h.size()) throw new LuaError("Platz " + lua + " gibt es nicht (1 bis " + h.size() + ")");
+        if (lua < 1 || lua > h.size()) throw new LuaError(tr("Platz ") + lua + tr(" gibt es nicht (1 bis ") + h.size() + ")");
         return lua - 1;
     }
 
     private static BlockPeripheral other(Computer c, Object[] a, String fn) {
         String name = checkString(a, 0, fn);
         if (c.getPeripheral(name) instanceof BlockPeripheral p) return p;
-        throw new LuaError(c.getPeripheral(name) == null ? "Kein Gerät „" + name + "“" : "„" + name + "“ ist kein Block mit Inventar oder Tank");
+        throw new LuaError(c.getPeripheral(name) == null ? tr("Kein Gerät „") + name + "“" : tr("„") + name + tr("“ ist kein Block mit Inventar oder Tank"));
     }
 
     private static int move(BlockPeripheral from, BlockPeripheral to, Object[] a, String fn) {
@@ -207,7 +209,7 @@ final class BlockMethods {
         });
         main(m, c, "setSignText", a -> {
             if (!(b.level().getBlockEntity(b.pos()) instanceof SignBlockEntity s)) return ret(false);
-            if (s.isWaxed()) throw new LuaError("Das Schild ist gewachst");
+            if (s.isWaxed()) throw new LuaError(tr("Das Schild ist gewachst"));
             SignText.Mutable text = s.getText(SignTextSlot.FRONT).asMutable();
             for (int i = 0; i < SignText.LINES; i++) {
                 String line = optString(a, i, "setSignText", "");

@@ -37,8 +37,8 @@ public final class Node {
         if (def.id.equals("ev_function") || def.id.equals("ac_setvar") || def.id.equals("da_getvar") || def.id.equals("ev_event")
                 || def.category == NodeDef.Category.UI && !param("name").isEmpty()) {
             String n = name == null || name.isEmpty() ? param("name") : name;
-            return def.title + ": " + n;
+            return def.title() + ": " + n;
         }
-        return def.title;
+        return def.title();
     }
 }

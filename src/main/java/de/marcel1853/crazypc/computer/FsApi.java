@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.Lua;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
@@ -117,8 +119,8 @@ final class FsApi {
                 });
             }
             case "w", "a" -> {
-                if (fs.isReadOnly(path)) throw new LuaError("/" + FileSystem.sanitize(path) + ": Zugriff verweigert");
-                if (fs.exists(path) && fs.isDir(path)) throw new LuaError("/" + FileSystem.sanitize(path) + ": Ist ein Verzeichnis");
+                if (fs.isReadOnly(path)) throw new LuaError("/" + FileSystem.sanitize(path) + tr(": Zugriff verweigert"));
+                if (fs.exists(path) && fs.isDir(path)) throw new LuaError("/" + FileSystem.sanitize(path) + tr(": Ist ein Verzeichnis"));
                 boolean append = mode.startsWith("a");
                 StringBuilder buf = new StringBuilder();
                 if (!append) fs.write(path, "", false);
@@ -152,7 +154,7 @@ final class FsApi {
                 });
                 return h;
             }
-            default -> throw new LuaError("Ungültiger Modus: " + mode);
+            default -> throw new LuaError(tr("Ungültiger Modus: ") + mode);
         }
         reg(h, "close", (s, a) -> {
             closed[0] = true;

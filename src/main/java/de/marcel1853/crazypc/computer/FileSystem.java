@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.LuaError;
 
 import java.util.ArrayList;
@@ -34,15 +36,15 @@ public final class FileSystem {
         }
 
         default void write(String path, String content, boolean append) {
-            throw new LuaError("/" + path + ": Zugriff verweigert");
+            throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         }
 
         default void makeDir(String path) {
-            throw new LuaError("/" + path + ": Zugriff verweigert");
+            throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         }
 
         default void delete(String path) {
-            throw new LuaError("/" + path + ": Zugriff verweigert");
+            throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         }
 
         default long freeSpace() {
@@ -119,7 +121,7 @@ public final class FileSystem {
             if ((path.equals(name) || path.startsWith(name + "/")) && name.length() > best.length()) best = name;
         }
         Mount m = mounts.get(best);
-        if (m == null) throw new LuaError("/" + path + ": Kein Datenträger");
+        if (m == null) throw new LuaError("/" + path + tr(": Kein Datenträger"));
         String sub = best.isEmpty() ? path : path.substring(best.length()).replaceFirst("^/", "");
         return new Resolved(best, m, sub);
     }
@@ -157,7 +159,7 @@ public final class FileSystem {
     public List<String> list(String path) {
         path = sanitize(path);
         Resolved r = resolve(path);
-        if (!r.mount.isDir(r.sub)) throw new LuaError("/" + path + ": Kein Verzeichnis");
+        if (!r.mount.isDir(r.sub)) throw new LuaError("/" + path + tr(": Kein Verzeichnis"));
         List<String> out = new ArrayList<>(r.mount.list(r.sub));
         // Einhängepunkte direkt unterhalb anzeigen
         for (String name : mounts.keySet()) {
@@ -171,7 +173,7 @@ public final class FileSystem {
 
     public String read(String path) {
         Resolved r = resolve(path);
-        if (!r.mount.exists(r.sub) || r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + ": Datei nicht gefunden");
+        if (!r.mount.exists(r.sub) || r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Datei nicht gefunden"));
         return r.mount.read(r.sub);
     }
 
@@ -183,13 +185,13 @@ public final class FileSystem {
 
     public long size(String path) {
         Resolved r = resolve(path);
-        if (!r.mount.exists(r.sub)) throw new LuaError("/" + sanitize(path) + ": Datei nicht gefunden");
+        if (!r.mount.exists(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Datei nicht gefunden"));
         return r.mount.size(r.sub);
     }
 
     public void write(String path, String content, boolean append) {
         Resolved r = resolve(path);
-        if (r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + ": Ist ein Verzeichnis");
+        if (r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Ist ein Verzeichnis"));
         String dir = getDir(r.sub);
         if (!dir.isEmpty() && !r.mount.isDir(dir)) r.mount.makeDir(dir);
         r.mount.write(r.sub, content, append);
@@ -197,13 +199,13 @@ public final class FileSystem {
 
     public void makeDir(String path) {
         Resolved r = resolve(path);
-        if (r.mount.exists(r.sub) && !r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + ": Datei existiert bereits");
+        if (r.mount.exists(r.sub) && !r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Datei existiert bereits"));
         r.mount.makeDir(r.sub);
     }
 
     public void delete(String path) {
         path = sanitize(path);
-        if (path.isEmpty() || mounts.containsKey(path)) throw new LuaError("/" + path + ": Zugriff verweigert");
+        if (path.isEmpty() || mounts.containsKey(path)) throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         Resolved r = resolve(path);
         if (r.mount.exists(r.sub)) r.mount.delete(r.sub);
     }
@@ -211,9 +213,9 @@ public final class FileSystem {
     public void copy(String from, String to) {
         from = sanitize(from);
         to = sanitize(to);
-        if (!exists(from)) throw new LuaError("/" + from + ": Datei nicht gefunden");
-        if (exists(to)) throw new LuaError("/" + to + ": Datei existiert bereits");
-        if (to.equals(from) || to.startsWith(from + "/")) throw new LuaError("Kann nicht in sich selbst kopieren");
+        if (!exists(from)) throw new LuaError("/" + from + tr(": Datei nicht gefunden"));
+        if (exists(to)) throw new LuaError("/" + to + tr(": Datei existiert bereits"));
+        if (to.equals(from) || to.startsWith(from + "/")) throw new LuaError(tr("Kann nicht in sich selbst kopieren"));
         copyRec(from, to);
     }
 

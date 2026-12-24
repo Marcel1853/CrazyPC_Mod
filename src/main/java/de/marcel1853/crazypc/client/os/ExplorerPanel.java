@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.network.FsRequestPayload;
 import net.minecraft.client.gui.Font;
@@ -54,8 +56,8 @@ final class ExplorerPanel {
         g.text(font, "EXPLORER", x + 8, y + 6, Theme.MUTED, false);
         // Knöpfe: neue Datei, neuer Ordner
         int bx = x + w - 30;
-        headButton(g, bx, mx, my, true, "Neue Datei");
-        headButton(g, bx + 13, mx, my, false, "Neuer Ordner");
+        headButton(g, bx, mx, my, true, tr("Neue Datei"));
+        headButton(g, bx + 13, mx, my, false, tr("Neuer Ordner"));
 
         rows.clear();
         build("", 0);
@@ -68,7 +70,7 @@ final class ExplorerPanel {
             if (ry + ROW >= y + HEAD) drawRow(g, font, r, ry, mx, my);
             ry += ROW;
         }
-        if (rows.isEmpty()) g.text(font, os.cache.get("") == null ? "Lädt …" : "Leer", x + 10, y + HEAD + 2, Theme.MUTED, false);
+        if (rows.isEmpty()) g.text(font, os.cache.get("") == null ? tr("Lädt …") : tr("Leer"), x + 10, y + HEAD + 2, Theme.MUTED, false);
         g.disableScissor();
     }
 
@@ -139,7 +141,7 @@ final class ExplorerPanel {
 
     void newFile() {
         String dir = selectedDir;
-        os.prompt("Neue Datei in /" + dir, "programm.lua", name -> {
+        os.prompt(tr("Neue Datei in /") + dir, tr("programm.lua"), name -> {
             String path = FsCache.join(dir, name);
             expanded.add(dir);
             createFile.accept(path);
@@ -148,7 +150,7 @@ final class ExplorerPanel {
 
     void newFolder() {
         String dir = selectedDir;
-        os.prompt("Neuer Ordner in /" + dir, "ordner", name -> {
+        os.prompt(tr("Neuer Ordner in /") + dir, tr("ordner"), name -> {
             String path = FsCache.join(dir, name);
             os.request(FsRequestPayload.MKDIR, path, "", r -> {
                 if (!r.ok()) os.toast(r.text(), Theme.BAD);

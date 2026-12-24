@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.blueprint.Node;
 import de.marcel1853.crazypc.blueprint.NodeDef;
@@ -49,7 +51,7 @@ final class BlueprintLibrary {
             List<NodeDef> defs = new ArrayList<>();
             for (NodeDef d : app.lib.all()) {
                 if (d.category != c) continue;
-                if (!q.isEmpty() && !d.title.toLowerCase().contains(q) && !d.description.toLowerCase().contains(q)) continue;
+                if (!q.isEmpty() && !d.title().toLowerCase().contains(q) && !d.description().toLowerCase().contains(q)) continue;
                 defs.add(d);
             }
             if (defs.isEmpty() && (!q.isEmpty() || c != NodeDef.Category.CUSTOM)) continue;
@@ -82,14 +84,14 @@ final class BlueprintLibrary {
         // Suchfeld
         boolean hoverSearch = OsApp.in(mx, my, x + 6, y + 6, w - 12, 15);
         Theme.card(g, x + 6, y + 6, w - 12, 15, 3, Theme.SLOT, focused ? Theme.ACCENT : hoverSearch ? 0xFF3A4354 : Theme.BORDER);
-        String shown = query.isEmpty() && !focused ? "Bausteine suchen …" : query;
+        String shown = query.isEmpty() && !focused ? tr("Bausteine suchen …") : query;
         String vis = font.plainSubstrByWidth(shown, w - 24);
         g.text(font, vis, x + 11, y + 10, query.isEmpty() && !focused ? Theme.MUTED : Theme.TEXT, false);
         if (focused && (Util.getMillis() / 500) % 2 == 0) {
             int cx = x + 11 + font.width(vis);
             g.fill(cx, y + 9, cx + 1, y + 19, Theme.ACCENT);
         }
-        g.text(font, "BIBLIOTHEK", x + 8, y + 25, Theme.alpha(Theme.MUTED, 0xCC), false);
+        g.text(font, tr("BIBLIOTHEK"), x + 8, y + 25, Theme.alpha(Theme.MUTED, 0xCC), false);
 
         int top = listTop(), bottom = varTop() - 4;
         List<Row> rows = rows();
@@ -106,16 +108,16 @@ final class BlueprintLibrary {
                     if (hover) g.fill(x + 1, ry, x + w - 1, ry + ROW, Theme.PANEL_LIGHT);
                     if (isOpen) g.fill(x + 1, ry + 1, x + 3, ry + ROW - 1, c);
                     Icons.chevron(g, x + 8, ry + 4, isOpen, Theme.MUTED);
-                    g.text(font, r.category().label.toUpperCase(), x + 17, ry + 3, hover ? Theme.TEXT : Theme.mix(Theme.TEXT, Theme.MUTED, 0.3), false);
+                    g.text(font, r.category().label().toUpperCase(), x + 17, ry + 3, hover ? Theme.TEXT : Theme.mix(Theme.TEXT, Theme.MUTED, 0.3), false);
                     String cnt = String.valueOf(r.count());
                     g.text(font, cnt, x + w - 8 - font.width(cnt), ry + 3, Theme.alpha(Theme.MUTED, 0xAA), false);
                 } else {
                     if (hover) Theme.card(g, x + 12, ry, w - 18, ROW, 2, Theme.alpha(r.category().color, 0x22), Theme.alpha(r.category().color, 0x88));
                     g.fill(x + 15, ry + 3, x + 17, ry + ROW - 3, r.category().color);
-                    g.text(font, font.plainSubstrByWidth(r.def().title, w - 36), x + 21, ry + 3, hover ? Theme.TEXT : Theme.mix(Theme.TEXT, Theme.MUTED, 0.2), false);
+                    g.text(font, font.plainSubstrByWidth(r.def().title(), w - 36), x + 21, ry + 3, hover ? Theme.TEXT : Theme.mix(Theme.TEXT, Theme.MUTED, 0.2), false);
                     if (hover) {
                         g.text(font, "+", x + w - 14, ry + 3, Theme.ACCENT, false);
-                        if (!dragging && !r.def().description.isEmpty()) app.tooltip(r.def().description, mx, my);
+                        if (!dragging && !r.def().description().isEmpty()) app.tooltip(r.def().description(), mx, my);
                     }
                 }
             }
@@ -131,17 +133,17 @@ final class BlueprintLibrary {
         // Variablen
         int vt = varTop();
         g.fill(x + 6, vt - 2, x + w - 6, vt - 1, Theme.BORDER);
-        g.text(font, "VARIABLEN", x + 8, vt + 2, Theme.alpha(Theme.MUTED, 0xCC), false);
+        g.text(font, tr("VARIABLEN"), x + 8, vt + 2, Theme.alpha(Theme.MUTED, 0xCC), false);
         Set<String> vars = variables();
         int vy = vt + 14;
-        if (vars.isEmpty()) g.text(font, "Noch keine Variablen", x + 10, vy, Theme.alpha(Theme.MUTED, 0x99), false);
+        if (vars.isEmpty()) g.text(font, tr("Noch keine Variablen"), x + 10, vy, Theme.alpha(Theme.MUTED, 0x99), false);
         int i = 0;
         for (String v : vars) {
             if (i++ >= 4) break;
             boolean hover = OsApp.in(mx, my, x + 6, vy - 1, w - 12, 11);
             Theme.round(g, x + 10, vy + 2, 4, 4, 1, NodeDef.Category.DATA.color);
             g.text(font, font.plainSubstrByWidth(v, w - 40), x + 18, vy, hover ? Theme.TEXT : Theme.MUTED, false);
-            if (hover) app.tooltip("Klicken: „Variable lesen“ einfügen", mx, my);
+            if (hover) app.tooltip(tr("Klicken: „Variable lesen“ einfügen"), mx, my);
             vy += 11;
         }
     }
@@ -223,10 +225,10 @@ final class BlueprintLibrary {
 
     void drawDragGhost(GuiGraphicsExtractor g, Font font, int mx, int my) {
         if (dragDef == null || !dragging) return;
-        int gw = font.width(dragDef.title) + 22;
+        int gw = font.width(dragDef.title()) + 22;
         Theme.card(g, mx - 6, my - 7, gw, 15, 3, Theme.alpha(NodeView.BODY, 0xDD), dragDef.category.color);
         Theme.round(g, mx, my - 2, 4, 4, 1, dragDef.category.color);
-        g.text(font, dragDef.title, mx + 8, my - 3, Theme.TEXT, false);
+        g.text(font, dragDef.title(), mx + 8, my - 3, Theme.TEXT, false);
     }
 
     void mouseScrolled(double amount) {

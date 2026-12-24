@@ -120,7 +120,7 @@ abstract class Shell {
     /** Alle Messwerte als Pillen, rechtsbündig. */
     protected void chips(GuiGraphicsExtractor g, int right, int cy) {
         ClientComputer c = os.computer;
-        if (c.energyEnabled) right = chip(g, right, cy, "FE", String.format("%.1f/t", c.energyUsage), energyColor());
+        if (c.energyEnabled) right = chip(g, right, cy, "FE", String.format(de.marcel1853.crazypc.Lang.locale(), "%.1f/t", c.energyUsage), energyColor());
         if (c.heatEnabled) right = chip(g, right, cy, "", String.format("%.0f °C", c.temperature), heatColor());
         right = chip(g, right, cy, "RAM", percent(c.ram), Theme.loadColor(c.ram));
         chip(g, right, cy, "CPU", percent(c.cpu), Theme.loadColor(c.cpu));

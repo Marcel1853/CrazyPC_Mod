@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import net.minecraft.ChatFormatting;
@@ -39,7 +41,7 @@ public final class ProgramMedia {
 
     private static void copy(String program, Path dir) {
         try (InputStream in = ProgramMedia.class.getResourceAsStream("/data/crazypc/lua/programme/" + program + ".lua")) {
-            if (in == null) throw new IOException("Datei fehlt in der Mod");
+            if (in == null) throw new IOException(tr("Datei fehlt in der Mod"));
             Files.createDirectories(dir);
             Files.copy(in, dir.resolve(program + ".lua"));
         } catch (IOException e) {

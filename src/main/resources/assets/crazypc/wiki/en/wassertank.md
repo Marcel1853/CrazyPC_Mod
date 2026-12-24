@@ -1,5 +1,5 @@
 # Water Tank
-A tank of glass and steel for your [water cooling](wasserkuehlung). If a tank with water is attached to a pump – right next to it or via water pipes – the pump no longer needs a water source.
+A tank of glass and steel for your [water cooling](wasserkuehlung). If a tank with water is attached to a pump – right next to it or via water conduits – the pump no longer needs a water source.
 
 @items crazypc:tank crazypc:coolant
 

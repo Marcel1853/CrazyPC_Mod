@@ -5,6 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +24,30 @@ public class TankBlockEntity extends StorageBlockEntity {
 
     private int water;
     private boolean coolant;   // Inhalt ist Kühlflüssigkeit statt Wasser
+
+    /** Schnittstelle für Rohre und Maschinen anderer Mods; Kühlflüssigkeit gibt der Tank darüber nicht heraus. */
+    public final TankFluids fluids = new TankFluids(this);
+
+    private record Content(int water, boolean coolant) {
+    }
+
+    /** Macht Änderungen rückgängig, wenn eine Übertragung (Transaktion) doch nicht zustande kommt. */
+    private final SnapshotJournal<Content> journal = new SnapshotJournal<>() {
+        @Override
+        protected Content createSnapshot() {
+            return new Content(water, coolant);
+        }
+
+        @Override
+        protected void revertToSnapshot(Content c) {
+            water = c.water;
+            coolant = c.coolant;
+        }
+    };
+
+    private void remember(@Nullable TransactionContext tx) {
+        if (tx != null) journal.updateSnapshots(tx);
+    }
 
     public TankBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TANK.get(), pos, state);
@@ -58,12 +85,17 @@ public class TankBlockEntity extends StorageBlockEntity {
 
     /** Fügt bis zu amount hinzu (irgendwo in der Gruppe); liefert, wie viel hineinging. Andere Flüssigkeit: 0. */
     public int fill(int amount, boolean asCoolant) {
+        return fill(amount, asCoolant, null);
+    }
+
+    int fill(int amount, boolean asCoolant, @Nullable TransactionContext tx) {
         List<TankBlockEntity> tanks = members(group(), TankBlockEntity.class);
         for (TankBlockEntity tk : tanks) if (tk.water > 0 && tk.coolant != asCoolant) return 0;
         int left = amount;
         for (TankBlockEntity tk : tanks) {
             int put = Math.min(left, CAPACITY - tk.water);
             if (put <= 0) continue;
+            tk.remember(tx);
             tk.water += put;
             tk.coolant = asCoolant;
             tk.setChanged();
@@ -75,6 +107,10 @@ public class TankBlockEntity extends StorageBlockEntity {
 
     /** Nimmt genau amount heraus, wenn so viel da ist. */
     public boolean drain(int amount) {
+        return drain(amount, null);
+    }
+
+    boolean drain(int amount, @Nullable TransactionContext tx) {
         List<TankBlockEntity> tanks = members(group(), TankBlockEntity.class);
         long t = 0;
         for (TankBlockEntity tk : tanks) t += tk.water;
@@ -83,6 +119,7 @@ public class TankBlockEntity extends StorageBlockEntity {
         for (int i = tanks.size() - 1; i >= 0 && left > 0; i--) {
             TankBlockEntity tk = tanks.get(i);
             int take = Math.min(left, tk.water);
+            tk.remember(tx);
             tk.water -= take;
             tk.setChanged();
             left -= take;

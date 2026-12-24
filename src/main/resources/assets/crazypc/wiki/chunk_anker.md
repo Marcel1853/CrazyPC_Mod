@@ -4,7 +4,7 @@ Der **Chunk-Anker** hält **1 bis 49 Chunks** um sich herum geladen – auch wen
 @items crazypc:chunk_anchor
 
 ## Betrieb
-- Braucht einen **laufenden Computer**: direkt daneben oder über ein Netzwerkkabel. Ohne Computer schaltet er ab.
+- Braucht einen **laufenden Computer**: direkt daneben oder über eine Netzwerkleitung. Ohne Computer schaltet er ab.
 - Braucht viel [Strom](strom): **60 FE/t je Chunk** (9 Chunks = 540 FE/t, 49 Chunks = 2940 FE/t). Ohne Strom schaltet er ab.
 - Der Computer muss selbst in einem gewählten Chunk stehen, sonst geht alles aus, sobald kein Spieler mehr in der Nähe ist.
 - Im Betrieb leuchten Kern und Lämpchen, darüber schwebt ein Raster aus 3 × 3 Feldern.

@@ -35,6 +35,8 @@ final class NetDeviceTests {
         TestRig.computer(h, B, id + 1);
         NetTests.conduit(h, new BlockPos(2, 1, 1), RED);
         h.setBlock(MID, device);
+        if (h.getLevel().getBlockEntity(h.absolutePos(MID)) instanceof NetDeviceBlockEntity be) be.energy.set(1000);
+        if (h.getLevel().getBlockEntity(h.absolutePos(MID)) instanceof ServerRackBlockEntity r) r.energy.set(1000);
         NetTests.conduit(h, new BlockPos(4, 1, 1), LIME);
         h.setBlock(new BlockPos(4, 1, 2), ModBlocks.SPEAKER.get());
     }
@@ -63,9 +65,20 @@ final class NetDeviceTests {
             h.assertTrue(!d.working(), "Switch arbeitet mit nur einer Farbe");
             d.setConfig(d.config().withOn(RED, true));
             sees(h, A, 1, true, "Rot wieder an");
-            h.setBlock(MID, Blocks.AIR);
-            sees(h, A, 0, false, "Switch abgebaut");
-            h.succeed();
+            NetDeviceBlockEntity be = h.getBlockEntity(MID, NetDeviceBlockEntity.class);
+            h.assertTrue(be.energy.getAmountAsInt() < 1000, "Switch verbraucht nichts");
+            be.energy.set(0);
+            h.runAfterDelay(2, () -> {
+                sees(h, A, 0, false, "Switch ohne Strom");
+                NetTests.conduit(h, new BlockPos(3, 2, 1), de.marcel1853.crazypc.conduit.ConduitTypes.POWER);   // Strom kommt über das Kabel
+                h.setBlock(new BlockPos(3, 3, 1), ModBlocks.CREATIVE_ENERGY.get());
+            });
+            h.runAfterDelay(8, () -> {
+                sees(h, A, 1, true, "Strom wieder da");
+                h.setBlock(MID, Blocks.AIR);
+                sees(h, A, 0, false, "Switch abgebaut");
+                h.succeed();
+            });
         });
     }
 
@@ -181,6 +194,11 @@ final class NetDeviceTests {
             h.assertTrue(rack.insert(0, new ItemStack(ModItems.NETWORK_SWITCH.get())), "Switch passt nicht");
             h.assertTrue(!rack.insert(0, new ItemStack(ModItems.NETWORK_ROUTER.get())), "Schacht doppelt belegt");
             sees(h, A, 1, true, "Switch im Rack");
+            rack.energy.set(0);
+            rack.device(0).tick();
+            sees(h, A, 0, false, "Rack ohne Strom");
+            rack.energy.set(1000);
+            rack.device(0).tick();
             ItemStack nas = new ItemStack(ModItems.NETWORK_STORAGE.get());
             rack.insert(1, nas);
             rack.insert(2, NetTests.blade(9812));

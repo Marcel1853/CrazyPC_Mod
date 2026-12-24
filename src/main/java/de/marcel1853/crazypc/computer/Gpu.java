@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaKilled;
@@ -90,7 +92,7 @@ public final class Gpu {
 
     PartKind requireKind() {
         PartKind k = kind;
-        if (k == null) throw new LuaError("Keine Grafikkarte eingebaut");
+        if (k == null) throw new LuaError(tr("Keine Grafikkarte eingebaut"));
         return k;
     }
 
@@ -110,10 +112,10 @@ public final class Gpu {
     }
 
     private Terminal monitorTerminal(String side) {
-        if (!(computer.getPeripheral(side) instanceof MonitorBlockEntity m)) throw new LuaError("Kein Monitor an " + side);
+        if (!(computer.getPeripheral(side) instanceof MonitorBlockEntity m)) throw new LuaError(tr("Kein Monitor an ") + side);
         checkMonitorAllowed(computer, side);
         Terminal t = m.terminal;
-        if (t == null) throw new LuaError("Monitor nicht bereit");
+        if (t == null) throw new LuaError(tr("Monitor nicht bereit"));
         return t;
     }
 
@@ -163,8 +165,8 @@ public final class Gpu {
         int index = monitorSides(c).indexOf(side);
         if (index >= max) {
             throw new LuaError(max == 1
-                    ? "Ohne Grafikkarte kann der Computer nur 1 Monitor ansteuern"
-                    : "Die Grafikkarte schafft höchstens " + max + " Monitore");
+                    ? tr("Ohne Grafikkarte kann der Computer nur 1 Monitor ansteuern")
+                    : tr("Die Grafikkarte schafft höchstens ") + max + tr(" Monitore"));
         }
     }
 }

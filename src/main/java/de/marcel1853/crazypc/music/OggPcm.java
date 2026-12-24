@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.music;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import it.unimi.dsi.fastutil.floats.FloatConsumer;
 import net.minecraft.client.sounds.JOrbisAudioStream;
 
@@ -12,7 +14,7 @@ final class OggPcm {
     }
 
     static PcmSources.Source open(InputStream in) throws IOException {
-        if (!PcmSources.OGG) throw new IOException("OGG geht hier nicht (kein Client)");
+        if (!PcmSources.OGG) throw new IOException(tr("OGG geht hier nicht (kein Client)"));
         JOrbisAudioStream o = new JOrbisAudioStream(in);
         return new PcmSources.Source() {
             public int channels() { return o.getFormat().getChannels(); }

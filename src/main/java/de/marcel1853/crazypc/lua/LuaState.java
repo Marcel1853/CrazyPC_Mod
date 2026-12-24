@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.lua;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -78,16 +80,16 @@ public class LuaState {
 
     void checkTableSet(LuaTable t, Object key, Object value) {
         if (value != null && t.approxSize() >= maxTableSize && t.get(key) == null) {
-            throw new LuaError("not enough memory (Tabelle zu groß, mehr RAM einbauen)");
+            throw new LuaError(tr("not enough memory (Tabelle zu groß, mehr RAM einbauen)"));
         }
     }
 
     void checkTableSize(LuaTable t) {
-        if (t.approxSize() > maxTableSize) throw new LuaError("not enough memory (Tabelle zu groß, mehr RAM einbauen)");
+        if (t.approxSize() > maxTableSize) throw new LuaError(tr("not enough memory (Tabelle zu groß, mehr RAM einbauen)"));
     }
 
     public void checkStringLength(long len) {
-        if (len > maxStringLength) throw new LuaError("not enough memory (Text zu lang, mehr RAM einbauen)");
+        if (len > maxStringLength) throw new LuaError(tr("not enough memory (Text zu lang, mehr RAM einbauen)"));
     }
 
     /** Beendet alle Koroutinen-Threads. */

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.blueprint.Graph;
 import de.marcel1853.crazypc.blueprint.LuaCompiler;
 import de.marcel1853.crazypc.blueprint.Node;
@@ -23,6 +25,7 @@ final class BlueprintFiles {
         app.graph = new Graph();
         Node start = app.graph.add(app.lib.get("ev_start"), 0, 0);
         Node print = app.graph.add(app.lib.get("ac_print"), 176, 0);
+        BlueprintEdits.translateDefaults(print);
         app.graph.connect(start, "then", print, "in");
         app.path = null;
         app.modified = false;
@@ -36,7 +39,7 @@ final class BlueprintFiles {
     }
 
     void newBlueprint() {
-        if (app.modified) os.confirm("Ungespeicherte Änderungen", "Verwerfen und neu anfangen?", "Verwerfen", this::newGraph);
+        if (app.modified) os.confirm(tr("Ungespeicherte Änderungen"), tr("Verwerfen und neu anfangen?"), tr("Verwerfen"), this::newGraph);
         else newGraph();
     }
 
@@ -49,13 +52,13 @@ final class BlueprintFiles {
                 String name = t.substring(2, t.lastIndexOf(':'));
                 if (name.endsWith(".bp")) items.add(PopupList.Item.of(name, Icons.fileColor(name), () -> askOpen(name)));
             }
-            if (items.isEmpty()) os.toast("Noch keine Blueprints gespeichert", Theme.MUTED);
-            else app.popup = new PopupList("Blueprint öffnen", items, false).place(app.font(), app.open.x, app.open.y + 16, app.x, app.y, app.w, app.h);
+            if (items.isEmpty()) os.toast(tr("Noch keine Blueprints gespeichert"), Theme.MUTED);
+            else app.popup = new PopupList(tr("Blueprint öffnen"), items, false).place(app.font(), app.open.x, app.open.y + 16, app.x, app.y, app.w, app.h);
         });
     }
 
     private void askOpen(String p) {
-        if (app.modified) os.confirm("Ungespeicherte Änderungen", "Verwerfen und " + p + " öffnen?", "Öffnen", () -> open(p));
+        if (app.modified) os.confirm(tr("Ungespeicherte Änderungen"), tr("Verwerfen und ") + p + tr(" öffnen?"), tr("Öffnen"), () -> open(p));
         else open(p);
     }
 
@@ -63,7 +66,7 @@ final class BlueprintFiles {
     void open(String p) {
         os.request(FsRequestPayload.READ, p, "", r -> {
             if (!r.ok()) {
-                os.toast("Konnte " + p + " nicht öffnen", Theme.BAD);
+                os.toast(tr("Konnte ") + p + tr(" nicht öffnen"), Theme.BAD);
                 return;
             }
             app.graph = Graph.load(r.text(), app.lib);
@@ -90,24 +93,24 @@ final class BlueprintFiles {
 
     void save(Runnable then) {
         if (app.path == null) {
-            askName("Blueprint speichern als", "programm", then);
+            askName(tr("Blueprint speichern als"), tr("programm"), then);
             return;
         }
         String bpPath = app.path, luaFile = app.luaPath();
         LuaCompiler.Result res = LuaCompiler.compile(app.graph, app.module());
         os.request(FsRequestPayload.WRITE, bpPath, app.graph.save(), r1 -> {
             if (!r1.ok()) {
-                os.toast("Speichern fehlgeschlagen: " + r1.text(), Theme.BAD);
+                os.toast(tr("Speichern fehlgeschlagen: ") + r1.text(), Theme.BAD);
                 return;
             }
             os.request(FsRequestPayload.WRITE, luaFile, res.lua(), r2 -> {
                 if (!r2.ok()) {
-                    os.toast("Lua-Datei: " + r2.text(), Theme.BAD);
+                    os.toast(tr("Lua-Datei: ") + r2.text(), Theme.BAD);
                     return;
                 }
                 if (bpPath.equals(app.path)) app.modified = false;
                 os.cache.refresh(FsCache.parent(bpPath));
-                os.toast("Gespeichert · " + FsCache.name(luaFile) + " erzeugt", Theme.OK);
+                os.toast(tr("Gespeichert · ") + FsCache.name(luaFile) + tr(" erzeugt"), Theme.OK);
                 refreshNodes();
                 if (then != null) then.run();
             });
@@ -115,7 +118,7 @@ final class BlueprintFiles {
     }
 
     void saveAs() {
-        askName("Blueprint speichern unter", app.path == null ? "programm" : app.module(), null);
+        askName(tr("Blueprint speichern unter"), app.path == null ? tr("programm") : app.module(), null);
     }
 
     /** Fragt nach einem Namen; gibt es name.bp oder name.lua schon, wird vor dem Überschreiben nachgefragt. */
@@ -138,7 +141,7 @@ final class BlueprintFiles {
                     app.path = target;
                     save(then);
                 };
-                if (exists) os.confirm("Datei existiert schon", base + " überschreiben?", "Überschreiben", doSave);
+                if (exists) os.confirm(tr("Datei existiert schon"), base + tr(" überschreiben?"), tr("Überschreiben"), doSave);
                 else doSave.run();
             });
         });

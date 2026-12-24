@@ -12,9 +12,9 @@ Once you have many servers, you control them from one place. The control comes i
 @items crazypc:server_console crazypc:holo_console
 
 ## Setting up
-Connect the console with a **network cable** to the same network as your [server racks](server) and computers. A rack, a computer or a second console right next to it connects without a cable. Right-click opens the overview.
+Connect the console with a **network conduit** to the same network as your [server racks](server) and computers. A rack, a computer or a second console right next to it connects without a conduit. Right-click opens the overview.
 
-The console passes the network on: one cable in on one side, another out on a different side. Different cable colours stay separate.
+The console passes the network on: one conduit in on one side, another out on a different side. Different conduit colours stay separate.
 
 It also needs **power**. Without power the window stays dark and commands do nothing. The servers keep running and the network stays connected.
 

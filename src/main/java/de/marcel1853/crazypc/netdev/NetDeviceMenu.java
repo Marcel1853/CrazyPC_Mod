@@ -25,7 +25,7 @@ public class NetDeviceMenu extends AbstractContainerMenu {
     public static final int RULE = 16, CODE = 20, EJECT = 40;
     public static final int[] STEPS = {1, 10, 100, 1000};
     public static final int DISK_X = 26, DISK_Y = 50, INV_Y = 108;
-    private static final int DATA = 9;
+    private static final int DATA = 10;
 
     public final NetDeviceKind kind;
     /** Einschub im Rack oder −1 (Block). */
@@ -113,7 +113,8 @@ public class NetDeviceMenu extends AbstractContainerMenu {
                 case 5 -> working ? 1 : 0;
                 case 6 -> distance;
                 case 7 -> used;
-                default -> total;
+                case 8 -> total;
+                default -> d.isPowered() ? 1 : 0;
             };
         }
 
@@ -137,6 +138,10 @@ public class NetDeviceMenu extends AbstractContainerMenu {
 
     public boolean working() {
         return data.get(5) != 0;
+    }
+
+    public boolean powered() {
+        return data.get(9) != 0;
     }
 
     /** Funkbrücke: Entfernung, −1 = kein Gegenstück, −2 = Code mehrfach vergeben. */

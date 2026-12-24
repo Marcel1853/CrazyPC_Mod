@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.music;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import it.unimi.dsi.fastutil.floats.FloatConsumer;
 import javazoom.jl.decoder.Bitstream;
 import javazoom.jl.decoder.Decoder;
@@ -93,7 +95,7 @@ public final class PcmSources {
                 bs.closeFrame();
             }
             Header first = bs.readFrame();
-            if (first == null) throw new IOException("MP3 ohne Daten");
+            if (first == null) throw new IOException(tr("MP3 ohne Daten"));
             SampleBuffer firstOut = (SampleBuffer) dec.decodeFrame(first, bs);
             bs.closeFrame();
             int channels = dec.getOutputChannels();

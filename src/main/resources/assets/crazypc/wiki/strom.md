@@ -1,9 +1,9 @@
 # Strom
-Ohne Strom läuft nichts. Computer nehmen FE (auch RF genannt) von jeder Seite an – aus Kabeln, Akkus oder Generatoren anderer Mods.
+Ohne Strom läuft nichts. Computer nehmen FE (auch RF genannt) von jeder Seite an – aus Leitungen, Akkus oder Generatoren anderer Mods.
 
 Im Computer selbst steckt ein kleiner Akku für **50 000 FE**. Damit überbrückt er kurze Pausen, ohne gleich auszugehen.
 
-Den ersten eigenen Strom liefert der [Kohlegenerator](generator). Über größere Strecken bringst du Strom mit [Stromkabeln](stromnetz); speichern kannst du ihn in Powercells.
+Den ersten eigenen Strom liefert der [Kohlegenerator](generator). Über größere Strecken bringst du Strom mit [Stromleitungen](stromnetz); speichern kannst du ihn in Powercells.
 
 ## Wer braucht wie viel?
 | Teil | Verbrauch |

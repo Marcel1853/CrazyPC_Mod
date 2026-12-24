@@ -1,0 +1,446 @@
+# CrazyPC – Was schon fertig ist
+
+Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlagen. Offenes steht in [TODO.md](TODO.md).
+
+> Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
+
+Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## Neu am 24.12.2026
+
+- [x] Einheitliche Namen: Wasserleitung, Stromleitung, Itemleitung, Netzwerkleitung (Item-IDs unverändert)
+- [~] Ganze Mod auf Deutsch und Englisch: Fenster, CrazyOS, Blueprint-Bausteine, Meldungen, Lua-Programme und Hilfe. Fenster
+      folgen der Spielsprache, ein Computer der Sprache dessen, der ihn zuletzt geöffnet hat (`Lang`, `texts/en.json`,
+      in Lua `os.translate` und `os.getLanguage`). Test `sprache`, Prüfung `tools/assets/check_lang.py`
+
+## Grundlagen
+
+- [x] Projekt von Forge 1.20.1 auf MC 26.3 / NeoForge 26.3.0.113 umgestellt (Java 25, ModDevGradle)
+- [x] VS Code: Java-Sprachserver auf 1,5 GB RAM begrenzt (`.vscode/settings.json`)
+- [x] Eigenes Modrinth-Testprofil „CrazyPC Test“ (Kopie von „Mouckivile“) mit der Mod
+- [x] `./gradlew deploy`: baut die Mod und kopiert sie ins Testprofil „CrazyPC Test“
+- [x] **Automatische Spieltests** (`./gradlew runGameTestServer`, Code in `src/gametest`, nicht in der Mod-Jar):
+      23 Tests in leerer Testwelt – Lua-Interpreter, Monitor, Monitor-Verbund, Laufwerk + Diskette, USB-Stick, volle Diskette,
+      Grafikkarte (ohne GPU, Zeichnen + Übertragung, Monitore, Auslastung, Demo `grafik`),
+      Lautsprecher, Redstone, Strom (fehlt / Kreativblock / leer), Hitze (Sperre / Kühlung / Durchbrennen),
+      Netzwerk (Nachricht + Gerät am Kabel, Farben/Abklemmen), Wasserkühlung, Server-Rack.
+      Bericht: `build/gametest-report.xml`. Stand 21.12.: alle 23 bestanden
+- [x] Gefunden durch die Tests: `setTextScale` am Monitor wirkte erst im nächsten Tick (`getTextScale` lieferte noch den alten Wert)
+
+## Programmiersprache
+
+- [x] Eigener Lua-Interpreter in Java (Lua 5.2, ohne goto), kein Download nötig
+  - [x] Lexer, Parser, Auswertung, Metatabellen, Closures, Varargs
+  - [x] Standardbibliothek: Basis, string (inkl. Muster), table, math, coroutine
+  - [x] Koroutinen über virtuelle Threads
+  - [x] Befehlsbudget pro Tick (CPU-Stufe) → kein Server-Lag
+  - [x] Begrenzung von Tabellengröße, Textlänge, Koroutinen (RAM-Stufe)
+- [~] **Blueprint-Programmierung** (visuell, Bausteine verbinden) → erzeugt Lua-Code (name.bp → name.lua)
+  - [~] Blueprint → Lua: Node „Lua-Code“ (eigener Schnipsel) und Node „Lua-Funktion aufrufen“ (Funktion aus einer .lua-Datei)
+  - [~] Lua → Blueprint: „Funktion“-Nodes werden exportiert, der Blueprint ist per `require("name")` als Lua-Modul nutzbar
+  - [~] `require` im BIOS (sucht im aktuellen Ordner, / und /lib; Modul-Cache pro Programmlauf)
+  - [~] Eigene Nodes aus Lua: Funktionen mit `--@node`-Kommentar erscheinen in der Node-Palette (Ein-/Ausgänge aus der Signatur)
+  - [~] Editor-GUI: Knoten hinzufügen, verschieben, verbinden, löschen, Werte eingeben
+  - [~] Knoten: Ereignisse (Start, Redstone, Taste, Timer, Monitor-Berührung), Aktionen, Verzweigung, Schleife,
+        Variablen, Mathe, Vergleiche, Text
+  - [~] Speichern als `.bp` + erzeugtes `.lua`, Laden, „Speichern & Ausführen“
+- Keine weitere Sprache (kein JS/TS)
+
+## Blöcke
+
+- [~] Computer (Terminal-GUI, Ein/Aus, Neustart, Abbrechen)
+- [x] **Drei Computer (Wunsch von Marcel, 21.12.)** – Entwürfe in `tools/assets/design_computer.py`:
+  1. **Tower** (`computer_v2/tower_{off,on}`): moderner Tower, Mesh-Front mit Statusleiste, offene Glasseite mit
+     Innenleben (Mainboard, Kühler, RAM, GPU, Lüfter), RGB im Betrieb. Kein eigener Bildschirm → braucht einen Monitor;
+     Rechtsklick auf den Monitor öffnet die Konsole
+  2. **All-in-One** (`computer_v2/{off,on}`): aufgebaut aus dem einzelnen Monitor (gleicher Rahmen, Glas, Fuß), Bildschirm
+     zeigt im Betrieb den CrazyOS-Desktop, hinten tieferes Technik-Gehäuse mit Leuchtstreifen. Direkt anklicken
+  3. **Advanced All-in-One** (`computer_v2/advanced_{off,on}`): wie 2, aber aus dem Advanced Monitor (Aluminium, blaue LED)
+  - [x] In der Mod (Computer, Erweiterter All-in-One, Tower – im Spiel gesehen 22.12.)
+- [~] Bildschirm (Monitor) – Graustufen · automatisch getestet
+- [~] Erweiterter Bildschirm – Farben + Touch
+- [~] Bildschirme zu großem Bildschirm zusammensteckbar (Multiblock) · automatisch getestet
+  - [~] **Behoben (22.12.), im Spiel prüfen:** Rechtsklick mit Block auf Monitor löste Touch/Konsole aus statt zu setzen;
+        Client zeichnete Ränder nicht neu. Früher: **Fehler (Marcel, im Spiel getestet):** Erweiterte Monitore lassen sich nicht zusammenbauen – z. B. 3 × 3 ergibt
+        keinen großen Bildschirm
+- [~] **Monitore neu gestalten und neu ordnen (Wunsch von Marcel, 21.12.)** – vier Monitore:
+  1. Monitor (einzeln, nicht zusammensteckbar) – Graphit, grüne LED
+  2. Advanced Monitor (einzeln, Stufe 2) – Aluminium, blaue LED
+  3. Erweiterbarer Monitor (zusammensteckbar) – Stufe 1
+  4. Advanced erweiterbarer Monitor (zusammensteckbar, Stufe 2)
+  - [x] Entwurf fertig, von Marcel abgenommen (21.12.): `tools/assets/design_monitor.py` → `models/block/monitor_v2/`
+        und `advanced_monitor_v2/` (`single`, `stand`, `ext/…`)
+    - Einzeln: 1-Pixel-Rahmen, vertieftes Glas, Rückseite mit Gehäusebuckel, Lüftung und Halterung, schlanker Fuß
+    - Erweiterbar: 2-Pixel-Rahmen nur am Außenrand, innen durchgehend Glas (**keine Balken dazwischen**); Rückwand
+      nahtlos mit Außenkante, durchgehenden Kabeln und Verteilerkasten je Block; eigener breiter Fuß an der Rückwand
+    - Größte Größe wie CC:Tweaked: 8 × 6 (`MonitorBlockEntity.MAX_W/MAX_H`)
+  - [~] **Eingebaut (22.12.):** Monitor und Erweiterter Monitor bleiben einzeln, neu „Wandmonitor“ und „Erweiterter
+        Wandmonitor“ (`expandable_monitor`, zusammensteckbar), Wiki. **Rezepte fehlen noch** – Marcel hat eigene Ideen
+  - [~] Bisheriger Fehler: erweiterte Monitore lassen sich nicht zusammenbauen – behoben (siehe oben)
+- [~] **Eingebaut (`MonitorStandItem`).** **Wunsch: kleiner Standfuß als Zubehör-Item** – an einen Monitor anklicken, Fuß sitzt unten hinter dem Bildschirm im
+      selben Block (frei wählbar; bei großen Bildschirmen z. B. nur unter dem mittleren). Entwurf: Teil `stand`
+- [~] **Funk / Ender-Netz – eingebaut (22.12.), im Spiel noch anschauen** (Paket `enet`, GameTests `enet_*`, Wiki `funk`/`enet`;
+      Briefkasten nur im Speicher, Ender-Sender noch ohne Trichter-Anschluss) – Lua-API heißt **`enet`**
+      (send, broadcast, receive, host, lookup, open/close; Ereignis `enet_message`). Drei Stufen zur Auswahl:
+      Funkmodul (`radio_v2/modem`, 64 Blöcke, wenig Strom), Funkantenne mit Yagi (`radio_v2/antenna`, 256 Blöcke),
+      Sendemast als Multiblock (`mast_base`, rot-weiße `mast_segment[_red]` abwechselnd, `mast_top`; 384 + 128 je
+      Gitterteil, bis 16 Teile, Strom steigt mit der Höhe). Reichweite zählt beim Sender.
+      **Weiterleiten (entschieden: Variante 3):** Antenne, Mast und Ender-Sender leiten standardmäßig von selbst
+      weiter (Relais). Hängt ein Computer dran, kann er das abschalten oder selbst steuern (nur bestimmte Protokolle,
+      Filter, Passwort – eigene Firewall).
+      **Ender-Sender** (`radio_v2/ender[_on]`, Entwurf `design_ender.py`): Obsidian, Purpur, Endstäbe, schwebendes
+      Enderauge – sendet in alle Dimensionen (Nether, End) zu anderen Ender-Sendern, braucht viel Strom.
+      **Treibstoff je Zieldimension:** Nether → Lohenruten, End → Enderperlen, andere Dimensionen (auch aus anderen
+      Mods) → per Datenpaket/JSON festlegbar (Dimension → Item + Menge), mit Standard für unbekannte Dimensionen.
+      Gleiche Dimension: kein Treibstoff, nur Strom.
+      **Chunk-Laden (entschieden: 1 + 2):** Sendemast und Ender-Sender halten ihren Chunk mit NeoForge-Chunk-Tickets
+      geladen, solange sie Strom haben (kostet extra Strom; Konfiguration: abschaltbar, Grenze je Spieler, z. B. 4).
+      Funkmodul und Funkantenne laden nichts. Dazu Briefkasten: Ist das Ziel nicht geladen, hebt der letzte Mast die
+      Nachricht auf (z. B. 5 Minuten oder 64 Nachrichten) und stellt sie zu, sobald das Ziel wieder geladen ist.
+- [~] **Chunk-Anker + Datenbunker eingebaut (22.12.), im Spiel noch anschauen** (`/place structure crazypc:data_bunker`;
+      Vorlage aus `tools/assets/gen_bunker.py`, Beute `chests/bunker_vault` 15 % Anker). Früher: **Wunsch: eigener Chunkloader (21.12.)** – sehr teuer im Betrieb (viel Strom), **nicht herstellbar**, nur in einer
+      Struktur zu finden (Beute/Truhe in einer eigenen CrazyPC-Struktur). Aussehen, Reichweite (z. B. 3 × 3 Chunks) und
+      Struktur noch entwerfen.
+      **Entwurf (22.12.):** Chunk-Anker in `tools/assets/design_chunkloader.py` (`chunkloader_v2/anchor[_on]`, 3 × 3-Hologramm);
+      Datenbunker in `tools/assets/design_bunker.py` (Haus oben mit Mast-Stumpf, Ebene 1 Serverhalle mit Zombie-Spawner,
+      Ebene 2 Technik mit Skelett-Spawner und Flutung, Ebene 3 Tresor mit 2 Höhlenspinnen-Spawnern und Beutetruhe).
+      **Vorgabe:** wenige echte CrazyPC-Blöcke (craften statt abbauen), nichts voll besetzt (Racks ohne Einschübe,
+      Computer ohne Teile), Beute nur einzelne Teile, nie ein vollständiger Satz. Noch offen: Fundorte (Biome,
+      Seltenheit), Wahrscheinlichkeit des Chunk-Ankers in der Truhe, Einbau (NBT, Loot-Tabellen, Block).
+- [x] **Radio für Musik** (22.12.) – Block `radio`: Schallplatte, USB-Stick oder Musikordner der Welt (`crazypc/musik`),
+  eigene Musik als MP3/OGG/WAV (MP3 über JLayer 1.0.1, LGPL, per Jar-in-Jar in der Mod). Frequenz 1–99, Sender/Empfang
+  bis 256 Blöcke, Lua-Peripherie `radio`, Fenster, Wiki „Radio“, Test `musik_radio`. Dateien gehen in 256-KB-Stücken
+  an die Spieler und landen in `crazypc_musik_cache`. Blockbench: `docs/blockbench/radio_musik.bbmodel`
+  - [~] im Spiel angesehen (23.12.): Modell und Fenster in Ordnung, MP3 spielt; Einstieg mitten im Lied noch nicht eigens geprüft
+  - [x] optional über Simple Voice Chat (API 2.6.27, nur compileOnly): eigene Lieder als Orts-Sprachkanal, 48 kHz,
+    Lautstärke-Kategorie „Radio (CrazyPC)“; ohne Mod bzw. für Spieler ohne Voice-Chat weiter per Download.
+    OGG geht über Voice nur mit Client-Klassen (Einzelspieler/LAN). Test `musik_voice`. Im Spiel noch nicht gehört.
+- [x] **Musik und Funk am PC (Marcel, 23.12.)** – der PC wird Sendestation; Musik läuft über Boxen + Subwoofer,
+      nicht über das Radio selbst. Mehr Geräte = mehr Strom, RAM, CPU, Hitze.
+  - [x] Etappe 1 (23.12.): **Soundkarte** `sound_card_1–3` (2/4/8 Boxen, 0/1/2 Subwoofer), eigener Steckplatz,
+        Lua-API `music` (`MusicApi`, `MusicPlayer`, `SoundGroup`), Ordner `/musik`, Programm `musik`, Wiki `soundkarte` +
+        `music`, Verbrauch (FE, CPU, RAM, Wärme). Im Spiel mit und ohne Simple Voice Chat gemessen: Ton kommt an,
+        Subwoofer hebt die Tiefen. Tests `soundkarte_lua`, `soundkarte_voice`
+  - [x] Etappe 2 (23.12.): Radio-Block sendet nicht mehr; Knopf „Abspielen“ (Platte/Stick/Ordner) oder „Empfang“
+  - [x] Etappe 3 (23.12.): Senden/Empfangen am PC über die Funkgeräte des Ender-Netzes (`MusicBroadcast`):
+        `music.broadcast(freq)`, `music.tune(freq)`, Ereignis `music_signal`, Tasten F/E im Programm `musik`.
+        Relais leiten weiter (Protokoll `music`), Sendung bleibt in der Dimension, +1 FE/t je 16 Blöcke Reichweite.
+        Im Spiel mit und ohne Simple Voice Chat gemessen (PC und Radio-Block). Test `musik_funk`
+  - [x] Etappe 4 (23.12.): Lua-API `broadcast` (`DataBroadcast`, `BroadcastApi`): Daten und Bilder auf FM 1–99, Bandbreite
+        je Funkgerät (4/16/32/64 KB/s), ab halber Reichweite Rauschen, Relais frischen auf. Programm `tv`,
+        `gpu.drawImage` mit Vergrößerung, Wiki `broadcast`. Im Spiel: Bild + Ton, Rauschen auf 50 Blöcke,
+        Antenne als Relais. Tests `daten_funk`, `daten_rauschen`
+    - [x] Weiterleitung von Musik über Antenne und Mast geprüft (Test `musik_relais`: Radio in 200 bzw. 500 Blöcken)
+- [x] **Wunsch: Soundkarte (21.12.)** – siehe „Musik und Funk am PC“, Etappe 1
+- [~] **Neue Blöcke eingebaut (21.12.)** – GameTests 26/26, im Spiel noch anschauen: Erweiterter All-in-One,
+      Tower (Konsole über Monitor), Monitor-Standfuß, Subwoofer, Disketten-Array + USB-Hub (`MultiDriveModel`),
+      Stromkabel (Leitungsart 17, `PowerNetworks`, 20 000 FE/t je Netz), Powercell und Wassertank (`StorageBlockEntity`,
+      `StorageModel`, bis 10 × 10 × 10, Füllstand/Ladung sichtbar, Pumpe nimmt Wasser aus Tank), Server-Racks
+      verschmelzen sichtbar zur Wand (gleiche Richtung, bis 10 × 10 × 10). Wiki-Seiten ergänzt.
+      Noch offen: Rack-Wand zählt im Netz noch nicht als *ein* Server, Strom-Funken als Partikel, animierte
+      Texturen, Steuergerät für Server, Kohlegenerator
+- [~] **Neues Design eingebaut (21.12.)** – im Spiel noch anschauen: Computer = All-in-One (`computer_v2`), Monitore
+      als `MonitorModel` (einzeln = `single`, im Verbund Teile je Außenkante, Bild 0,5 px hinter dem Rahmen),
+      Tastatur + Maus, Laufwerk, Lautsprecher, Kreativ-Energie, Server-Rack (`server_rack_v2/single` + Einschübe),
+      Industriepumpe, Radiator, Leitungen als Glasröhren mit **4 festen Plätzen** (Platz wird im Bündel gespeichert,
+      übernimmt den Platz der gleichen Leitung im Nachbarblock), alle Items in 32 × 32. Formen von Laufwerk und
+      Tastatur angepasst. Noch offen: Advanced All-in-One, Tower, Standfuß-Item, Subwoofer, Disketten-Array, USB-Hub,
+      Stromkabel, Tank, Powercell, Multiblöcke, Strom-Funken, animierte Texturen
+- [x] **Neues Design Tastatur + Maus (Wunsch von Marcel, 21.12.)** – Entwurf `tools/assets/design_keyboard.py` →
+      `keyboard_v2/{off,on}`: flache Tastatur mit Tastenreihen und Leertaste vorn, Kabel nach hinten, daneben Maus auf
+      Mauspad; im Betrieb (Tippmodus) Hintergrundbeleuchtung blau-violett und leuchtendes Mausrad. Eingebaut 21.12.
+- [~] Tastatur: Rechtsklick = Tippmodus (Tasten gehen an den Computer, Bild live auf dem Monitor, Leiste mit Vorschau, Esc beendet);
+      Schleichen + Rechtsklick = normales Fenster
+- [x] **Neues Design Laufwerk (21.12.)** – Entwurf `tools/assets/design_drive.py` → `disk_drive_v2/…` (gleiche Teile
+      wie bisher: base, floppy, usb_1–3, led_off/on/busy): flaches Graphit-Gehäuse auf Füßen, Diskettenschacht mit
+      Lichtkante, USB-Buchse, Status-LED, Lüftung, Akzentstreifen. Eingebaut 21.12.
+- [x] **Neues Design Lautsprecher (21.12.)** – Entwurf `tools/assets/design_speaker.py` → `speaker_v2`: schlanke
+      Regalbox auf Füßen, Hochtöner (Alu) und Tieftöner mit Sicke und Membran, Bassreflex-Schlitz, blaue LED,
+      Akzentstreifen an der Seite. Eingebaut 21.12.
+- [x] **Wunsch: Subwoofer mit Bassregler (21.12.)** – Entwurf `subwoofer_v2` (in `design_speaker.py`): würfelförmige
+      Box mit großem Tieftöner, zwei Bassreflex-Rohren, oben Drehregler mit Leuchtring für den Bass. Braucht: Block,
+      Rechtsklick dreht den Regler (Blockzustand 0–10, Ring zeigt Stellung), mehr Bass/Lautstärke bei Tönen der
+      Lautsprecher in der Nähe bzw. im selben Netz, Lua (`subwoofer.setBass(n)`), Rezept, Wiki
+- [x] **Neues Design Kreativ-Energieblock (21.12.)** – Entwurf `tools/assets/design_energy.py` → `creative_energy_v2`:
+      Graphit-Rahmen mit Eckpfeilern, klare Fenster rundum, leuchtender Plasmakern (Magenta → Blau) mit Halteringen,
+      Deckel mit Blitzsymbol im Leuchtring, Sockel mit Lüftung und Energiebuchse. Eingebaut 21.12.
+- [x] **Neues Design Server-Rack (21.12.)** – Entwurf `tools/assets/design_rack.py` → `server_rack_v2/{frame, blade_N[_on]}`
+      (gleiche Einschubhöhen, ServerRackModel zeichnet die Teile weiter dazu): Lochblech-Seiten, Alu-Schienen mit
+      Rasterlöchern, Einschübe nur mit schmalen Ohren (LEDs links, Griff rechts) → Teile frei sichtbar; oben Lüftung,
+      Wasser-Schnellkupplungen (blau Zulauf, rot Rücklauf) und Netzwerkbuchse – löst auch „wo ist das Wasser
+      angeschlossen“. Eingebaut 21.12.
+- [x] **Neues Design Pumpe (21.12.)** – Entwurf `tools/assets/design_pump.py` → `pump_v2/{off,on}`: Bodenplatte,
+      liegender Motor mit Kühlrippen, Alu-Pumpenkopf mit Sichtfenster (Wasser + Laufrad, leuchtet im Betrieb),
+      Anschlüsse seitlich (blau Zulauf, rot Rücklauf) und oben, Strombuchse hinten, Status-LED. Eingebaut 21.12.
+- [x] **Neues Design Pumpe (21.12.)** – Industriepumpe, Entwurf `tools/assets/design_pump.py` (+ `pump_textures.py`)
+      → `pump_v2/{off,on}`: Grundrahmen mit Warnstreifen, Elektromotor mit Kühlrippen, Typenschild, Lagerschilden
+      und Lüfterhaube, Klemmenkasten mit Warnaufkleber und Betriebslampe, blau lackiertes Spiralgehäuse mit
+      Schraubenkranz und Fließpfeil, Flansche seitlich und oben, Manometer (Nadel im Betrieb im grünen Bereich)
+- [x] **Neues Design Radiator (21.12.)** – Industriestil passend zur Pumpe, Entwurf `tools/assets/design_radiator.py`
+      → `radiator_v2/{off,on}`: Stahlrahmen mit Eckpfosten, Alu-Lamellenblock, blaue Wasserkästen mit Typenschild,
+      Flansch-Stutzen (blau Zulauf West, rot Rücklauf Ost), oben zwei Lüfter hinter Schutzgittern (im Betrieb
+      verwischte Flügel und leuchtende Nabe). Eingebaut 21.12.
+- [x] **Neues Design Leitungen (21.12.)** – Entwurf `tools/assets/design_conduit.py` → `conduit_v2/…`: Glasröhren mit
+      sichtbarem Inhalt (Wasser blau, Strom glühender Strang, Netzwerk als Glasfaser in der Kabelfarbe), dunkle
+      Stahlringe an den Blockkanten, Knoten als Glaswürfel mit Stahlecken. **Höchstens 4 Leitungen je Block** (wie
+      Ender IO) auf 4 festen Plätzen: eine Leitung übernimmt beim Setzen den Platz der gleichen Leitung im Nachbarblock
+      (sonst ersten freien) und behält ihn → nichts verrutscht. Glas braucht Render-Typ translucent.
+  - [~] **Eingebaut (22.12.):** Funken an verbundenen Stromkabeln (`ConduitBlock.animateTick`; zeigt nicht, ob gerade
+        wirklich Strom fließt – das weiß nur der Server). Früher: Strom: gelegentlich kleine Blitz-/Funken-Partikel als Effekt (nur Client, `animateTick`, kleine Zufallschance,
+        nur wenn Strom fließt) – nicht als Textur
+  - [~] **Eingebaut (22.12.):** animierte Texturen (`design_conduit.py`, `.mcmeta`), im Spiel ansehen. Früher: Bewegung (Wasser fließt, Lichtpulse in der Glasfaser) später als animierte Texturen (.mcmeta), kostet kaum Leistung
+- [x] **Wunsch: Wassertank (Multiblock)** – Entwurf `tools/assets/design_storage.py` → `tank_v2/…`: Glaswände, Stahlkanten
+      mit Schrauben, Stahlplatten oben/unten mit Revisionsdeckel, Wasser zeigt den Füllstand des ganzen Tanks
+- [x] **Wunsch: Powercell (Multiblock)** – Entwurf `powercell_v2/…`: Graphitwände mit Zellenfenstern, geladene Blöcke
+      leuchten orange (Ladestand von unten nach oben), Alu-Kanten mit orangem Akzent, Lüftungsplatten oben/unten
+- [x] **Neues Design Items (21.12.)** – 27 Entwürfe in 32 × 32 unter `textures/item/v2/` (`tools/assets/design_items.py`
+      + `items_parts.py`): CPU/GPU/RAM je Stufe (Akzent blau/violett/orange + 1–3 Punkte), HDD, SSD, NVMe, Lüfter,
+      Kühlkörper mit Heatpipes, Wasserkühler mit Acrylfenster, Server-Einschub, Diskette, USB-Sticks, Glasfaser-Rolle
+      (wird eingefärbt), Wasserrohr, **Stromkabel (neu)**, Silberbarren, Handbuch, **Monitor-Standfuß (neu)**, defektes Teil.
+      Eingebaut (Item-Modelle zeigen auf `item/v2/…`)
+- [x] (im Spiel gesehen 23.12.) Wassertank: Füllstands-Skala auf den senkrechten Kanten, Wasserhöhe zeigt den Füllstand (8 Stufen) – eingebaut, im Spiel mit Wasser prüfen
+- [x] (im Spiel gesehen 23.12.) **Fenster für Powercell und Wassertank (22.12., Marcels Wunsch)** – Rechtsklick öffnet ein Fenster statt Chat-Nachricht, zeigt den ganzen
+      Multiblock (Füllbalken, Inhalt/Fassung, Zu-/Abfluss je Tick, Blöcke und Maße; `StorageMenu`/`StorageScreen`). GameTests, im Spiel noch ansehen
+- [x] (im Spiel gesehen 23.12.) **Kühlflüssigkeit (22.12., Marcels Wunsch)** – Item `coolant` (Kanister), in den Wassertank füllen (nie mit Wasser gemischt, türkis im Glas);
+      Pumpe an so einem Tank: Kreislauf × 1,5 (`CoolingLoops.COOLANT`). GameTest `kuehlfluessigkeit`, Wiki. **Rezept fehlt** – Marcel hat eigene Ideen
+- [~] **Für Tank und Powercell eingebaut (`StorageBlockEntity`, siehe „Neue Blöcke eingebaut“); Server-Rack siehe Serverwand.** **Multiblöcke allgemein (Wunsch 21.12.)**: Wassertank, Powercell und Server-Rack verschmelzen als beliebiger
+      Quader, **höchstens 10 × 10 × 10**. Teile je Block: Außenwand nur außen, Rahmenkanten nur wo zwei Außenseiten
+      zusammenstoßen. Braucht: Erkennung des Quaders (beim Setzen/Abbauen), Steuerblock, gemeinsamer Inhalt
+- [~] **Netzwerk-Geräte** (Marcel, 23.12.: alle vier, jeweils als kleiner Block UND als Einschub fürs Server-Rack – dasselbe Item kann beides). Paket `netdev`, Modelle `tools/assets/design_netdev.py`, Tests `netz_switch/router/bruecke/speicher/rack/item`, Wiki `netzwerkgeraete`, im Spiel angesehen.
+  - [x] Switch: verbindet verschiedene Kabelfarben zu einem Netz, Anschlüsse einzeln an/aus (Fenster + Lua)
+  - [x] Router: verbindet zwei Netze, lässt nur Erlaubtes durch (z. B. Nachrichten ja, Geräte nein)
+  - [x] Funkbrücke: zwei gekoppelte Geräte verbinden zwei Kabelnetze ohne Kabel, begrenzte Reichweite
+  - [x] Netzwerkspeicher: Festplatten im Gerät, gemeinsamer Ordner für alle Computer im Netz
+- [x] (Modelle im Spiel gesehen 23.12.) **Eingebaut (Disketten-Array, USB-Hub, `MultiDriveBlockEntity`).** **Wunsch: Laufwerke Stufe 2 (21.12.)** – das Laufwerk oben ist Stufe 1 (erstes, das man baut)
+  - Disketten-Array: 5 Diskettenschächte übereinander, je eigene LED (`floppy_array_v2/…`, Teile je Schacht)
+  - USB-Hub: 4 USB-Buchsen nebeneinander, je eigene LED, Kabel zum Computer (`usb_hub_v2/…`, Teile je Buchse/Stufe)
+  - Braucht: eigene Blöcke mit mehreren Medien, Blockzustand je Schacht/Buchse, Lua (`drive`-Peripherie mit Schachtnummer
+    oder je Medium ein Laufwerk im Netz), Rezepte, Wiki
+- [~] Laufwerk für Disketten **und** USB-Sticks (je ein Medium) · automatisch getestet
+  - [~] Am Block sichtbar, was steckt (Diskette schaut aus dem Schacht, USB-Stick in Stufenfarbe in der Buchse)
+  - [~] Status-LED: aus = leer, grün = Medium steckt, gelb blinkend = Zugriff
+  - [~] Lua: `getMediaType()` ("floppy"/"usb"), `getCapacity()`
+- [~] Lautsprecher · automatisch getestet
+- [~] **Kreativ-Energieblock** (unendlich Strom zum Testen) · automatisch getestet
+
+## Aussehen
+
+- [~] **Im Spiel gesehen (22.12.), behoben:** Teile-Fenster-Beschriftungen („Platte“, „Temp 20°“, Titel je Bauform) ·
+      Wiki-Seitenleiste (… und Tooltip bei langen Namen, helles Plättchen hinter Symbolen) · Generator „Speicher 50.000 FE“ ·
+      `setTextScale` im Wandmonitor-Verbund (Test `gpu_textgroesse`) · Bunker: Geländeanpassung `beard_box`.
+      Wasser im Technikraum/Tresor bleibt so (Marcel: egal)
+
+- [~] 3D-Modelle für alle Blöcke (Sockel, eingerückter Korpus, Deckel; Computer mit vertieftem Bildschirm,
+      Monitore mit Rückengehäuse, Lautsprecher mit Membran, Energieblock als Rahmen mit leuchtendem Kern).
+      Erzeugt mit `tools/assets/models3d.py` (über `gen_json.py`); bisher nur als Vorschau geprüft, im Spiel noch ansehen
+
+## Computerteile
+
+- [~] CPU (Stufe 1–3) → Befehle pro Tick
+- [~] RAM (Stufe 1–3) → Speichergrenzen
+- [~] Speicher: **HDD, SSD, NVMe** (Kapazität, Geschwindigkeit, Stromverbrauch unterschiedlich)
+- [~] Diskette (128 KB)
+- [~] USB-Sticks: 512 KB (blau), 2 MB (violett), 8 MB (orange), mit Rezepten
+- [~] Kühlung: Lüfter, Kühlkörper
+- [~] **Grafikkarte** (Stufe 1–3, optional, eigener Slot) · automatisch getestet
+  - [~] Ohne GPU: Graustufen, keine Pixelgrafik, 1 Monitor
+  - [~] Farben: GPU 1 = 16 Farben, GPU 2 = Palette änderbar, GPU 3 = 256er-Palette
+  - [~] Pixelgrafik (Lua-API `gpu`): 2×3 / 4×6 / 6×9 Pixel pro Zeichen, auf eigenem Bildschirm und Monitoren (`gpu.bind`)
+  - [~] Monitore gleichzeitig: 2 / 4 / 8
+  - [~] Strom und Hitze steigen mit der Zeichenlast; Pixelbudget pro Tick (kein Server-Lag)
+  - [~] Demo-Programm `grafik [seite]` und Hilfe (`help gpu`, `help laufwerk`)
+  - [x] Pixeldarstellung im Spiel angesehen (22.12., `grafik top` auf 3 × 2-Wandmonitor)
+- [~] Teile-Inventar im Computer (Schleichen + Rechtsklick)
+
+## Netzwerk, Server, Wasserkühlung (Wunsch von Marcel, 21.12.)
+
+- [~] **Leitungsbündel wie Ender IO**: bis zu 9 Leitungen in einem Block, laufen im 3 × 3-Raster nebeneinander,
+      Anschlussplatten an Geräten. Eigenes Blockmodell (`client/ConduitModel`), Teile vorberechnet, nur Umfärben beim Zeichnen
+  - [~] Netzwerkkabel in 16 Farben (gleiche Farbe = gleiches Netz), Umfärben mit Farbstoff (1 oder 8 Stück)
+  - [~] Wasserleitung
+  - [~] Rechtsklick mit Leitung = hinzufügen, Schleichen + Rechtsklick = herausnehmen, leere Hand auf Platte = ab-/anklemmen
+- [~] **Netzwerk** · automatisch getestet
+  - [~] Geräte am Kabel mit festem Namen (`monitor_0`, `drive_1`, `speaker_2`) in `peripheral`; GPU-Monitorgrenze zählt sie mit
+  - [~] Lua-API `network`: send, broadcast, receive, getComputers, lookup, isConnected, getID, getCooling; Ereignis `network_message`
+  - [~] Netzsuche mit Zwischenspeicher (nur neu, wenn sich Leitungen ändern), höchstens 4096 Leitungen pro Netz
+- [~] **Server-Rack** mit 4 Einschüben (Blades): je ein Computer ohne Bildschirm, 4 RAM-Plätze, gemeinsamer Strompuffer (200 000 FE),
+      Einschübe im selben Rack immer verbunden, Teile/ID/Name bleiben im Einschub-Item · automatisch getestet
+  - [~] Teile-Fenster mit „Entnehmen“, Modell zeigt leere/aus/an-Schächte mit LEDs
+  - [~] **Behoben (22.12.), im Spiel prüfen** (`CrazyPC.sneakUse`). Früher: **Fehler (Marcel, im Spiel getestet):** Schleichen + Rechtsklick mit einem Item in der Hand öffnet das Teile-Fenster
+        nicht (Server-Rack, vermutlich auch Computer). Ursache: Minecraft überspringt beim Schleichen mit Item in der Hand
+        die Block-Benutzung. Soll trotzdem gehen, damit man z. B. mit einer Grafikkarte in der Hand das Fenster öffnen kann
+  - [~] Eingebaute Teile sichtbar (Wunsch von Marcel): offene Einschübe, CPU mit Kühler, RAM-Riegel, Grafikkarte,
+        Speicher – CPU/RAM/GPU in Stufenfarbe. Eigenes Blockmodell `client/ServerRackModel`, Anblick als Zahl je
+        Einschub (`block/RackLook`) per Block-Update an den Client
+  - [~] **Behoben (22.12.), im Spiel prüfen:** Teile ab Stufe 2 wurden übersprungen (`ServerRackModel.add`). Früher: **Fehler (Marcel, im Spiel getestet):** Einschub voll bestückt (zweiter von unten), aber von außen ist nur der
+        Wasserkühler zu sehen – CPU, RAM, Grafikkarte, Speicher fehlen. Verdacht: die in Stufenfarbe eingefärbten Teile
+        (`BakedColors` in `ServerRackModel.add`) werden nicht gezeichnet; prüfen, ob auch Lüfter/Kühlkörper fehlen
+  - [~] **Eingebaut 22.12.: Teile-Fenster färbt den Wasserkühler-Platz blau (Wasser fließt) / gelb (keins), Hinweis beim Drüberfahren, Test in `wasserkuehlung`; *wo* zeigt die Anschlussplatte der Leitung.** **Wasseranschluss sichtbar machen** – am Server-Rack und am normalen Computer soll man sehen, wo bzw. ob Wasser
+        angeschlossen ist (z. B. Anschlussstutzen am Gehäuse, Anzeige im Teile-Fenster)
+  - [~] **Eingebaut 22.12. (`ServerWall`, GameTest `serverwand`, Wiki): Wand zählt als ein Server – Strom ausgeglichen, alle Einschübe verbunden, Netzkabel und Wasserleitung an einem Rack gelten für die ganze Wand, Kreislauf zählt die Wand einmal. Noch nicht: Anschlüsse nur einmal je Wand im Modell; im Spiel ansehen.** **Wunsch: Racks zu einer Serverwand verbinden** – über-, neben- und hintereinander, bis 10 × 10 × 10, zählt als ein
+        Server (bisher ist jedes Rack einzeln; verbunden sind sie nur über Netzwerkkabel). Design steht
+        (`design_rack.py`): Rahmen in Teilen – innen nur dünne Trennbleche, außen Seitenwände/Deckel/Boden,
+        Wasser- und Netzanschlüsse nur einmal je Wand. Braucht: Nachbar-Erkennung (Blockzustand oder ModelData),
+        Steuer-Rack, gemeinsamer Speicher/Leistung, Wasser für die ganze Wand
+  - [~] **Holo-Steuertisch = Stufe 2 (Marcel): alle Server statt 16, „Alle an/aus“, Lua startAll/stopAll/runAll (GameTest `holo_konsole`).** **Eingebaut 22.12.: Server-Konsole (KVM-Rack) und Holo-Steuertisch – Marcels Wahl aus 3 Entwürfen (`design_console.py`, Blockbench in docs).** Fenster mit Liste aller Computer im Netz (Status, Last, Temperatur, Wasser; An/Aus, Neustart, Konsole öffnen – auch für weit entfernte Racks, solange man an der Konsole steht, `RemoteConsoles`), Lua-Peripherie `server_console` (list, start, stop, reboot, run), GameTest `server_konsole`, Wiki. **Rezepte fehlen** (Marcel), im Spiel ansehen. **Wunsch: Server-Steuerung (21.12.)** – etwas, womit man viele Server/Racks bequem steuert, weil es schon
+        eine Menge werden: z. B. Steuerpult/Konsole oder ein KVM-artiger Block mit Übersicht aller Server im Netz
+        (Name, an/aus, Last, Temperatur, Wasser), Server starten/stoppen, Programme verteilen, Konsole einzelner
+        Server öffnen; dazu Lua-Befehle. Form noch offen – mit Marcel klären
+- [~] **Wasserkühlung**: Pumpe (Strom + Wasser daneben, 8 FE/t, läuft nur bei Bedarf), Radiator, Wasserkühler-Bauteil · automatisch getestet
+  - [~] Je Pumpe bis 4 Radiatoren, Leistung gleichmäßig auf alle Wasserkühler verteilt (höchstens 5 je Kühler)
+  - [~] Rechtsklick auf Pumpe/Radiator zeigt den Zustand
+- [~] **Biomabhängige Temperatur**: Umgebung 20 °C (gemäßigt), Schnee ≈ 8 °C, Wüste ≈ 38 °C, Nether +12 °C; gilt für Computer,
+      Einschübe und Radiatoren
+- [~] **Feste Plätze je Leitungsart (22.12., Marcels Wunsch):** Wasser Platz 1, Strom 2, Netzwerk Weiß–Grau 3,
+      Hellgrau–Schwarz 4 – überall gleich, auch einzeln (dann außermittig). Pro Block ein Netzwerkkabel je Farbgruppe.
+      Alte Welten werden beim Laden umsortiert; Kupplungsstück nur noch für Altlasten mit zwei Kabeln derselben Gruppe.
+      Test `leitung_plaetze`; Blockbench `docs/blockbench/leitungen_ausgerichtet.bbmodel`. Im Spiel noch ansehen.
+- [x] Früher (Platz vom Nachbarn): **Fehler (Marcel, im Spiel getestet, Screenshot 21.12.):** Je mehr Leitungen in einem Bündel, desto mehr verschiebt
+      sich alles – dieselbe Farbe liegt in benachbarten Blöcken an verschiedenen Stellen, die Leitungen springen und laufen
+      nicht durch. Ursache: `ConduitGeometry.point(i, n)` hängt von der Anzahl im jeweiligen Block ab. Lösung: jede
+      Leitungsart bekommt eine feste Lage (unabhängig von der Anzahl), bzw. die Lage richtet sich nach dem Nachbarn
+- [~] **Umgebaut 22.12. wie Ender IO (Leitungen eng als 2 × 2-Bündel, kein Würfel/Gehäuse – Marcel: „kein extra Block“; Ecken so dick wie die Röhre, biegen einzeln ab; im Spiel noch ansehen):** **Abzweigungen sehen unschön aus (Marcel, Screenshot 21.12.):** Linie mit 9 Leitungen, eine davon zweigt ab – die
+      Leitungen kommen einzeln aus ihrer Spur seitlich heraus, mit Klötzen an den Knoten, kein sauberer Übergang.
+      Idee wie Ender IO: Wo ein Bündel abbiegt/abzweigt, ein gemeinsames Knotengehäuse zeichnen, aus dem die Leitungen
+      geordnet herauslaufen; gerade Strecken ohne Knotenklötze
+- [~] Im Spiel ansehen (Leitungsbündel-Modell, Rack, Pumpe, Radiator, Einfärben der Kabel-Items) – Leitungsbündel und Abzweigungen ohne Würfel gesehen 22.12., Rest offen
+- [~] **Stromkabel – schon eingebaut (`ConduitTypes.POWER`, `PowerNetworks`)** – Leitung für FE im Leitungsbündel (wie Netzwerkkabel und Wasserleitung), verbindet
+      Stromquellen mit Computer, Server-Rack, Pumpe usw.
+- [x] **Kohlegenerator eingebaut, im Spiel angesehen (23.12., Beschriftung im Fenster überlappte – behoben)** (`generator`, Rezept vorläufig – Marcel hat eigene Ideen, 40 FE/t, Puffer 50 000 FE, Fenster,
+      Trichter, Rauch, Komparator; Entwurf `tools/assets/design_generator.py`, GameTests `generator_*`). Früher: **Wunsch: Stromgenerator mit Kohle** – erst einmal einfach (Basic): verbrennt Kohle/Holzkohle, erzeugt FE,
+      gibt Strom an Nachbarn bzw. ans Stromkabel ab
+- [~] **JEI im Testprofil (22.12.):** JEI 31.25.0.136 + MezzConfig 0.7.6 von Modrinth; dafür alle Mouckivill-Mods abgeschaltet (`.disabled`), weil mouckirezepte JEI verbietet
+
+## Energie, Auslastung, Hitze
+
+- [~] Energieverbrauch in FE/RF (NeoForge-Energie-API, kompatibel mit anderen Mods)
+- [~] Verbrauch hängt ab von CPU-Auslastung, RAM, Speicherart
+- [~] CPU-Auslastung und RAM-Auslastung messen, per Lua abfragbar
+- [~] Hitze (per Config ein-/ausschaltbar): Last erzeugt Wärme, Kühlung durch Lüfter/Kühlkörper/Wasser/Eis
+- [~] Überhitzung: einzelne Teile gehen kaputt (keine große Explosion)
+
+## Betriebssystem (Lua, im Mod enthalten)
+
+- [~] BIOS + Shell mit Dateisystem
+- [~] Programme: ls, cd, cat, mkdir, rm, cp, mv, edit, lua, clear, help, reboot, shutdown, label,
+      peripherals, redstone, monitor, hw (Hardware-Info)
+- [~] APIs: term, fs, os, redstone, peripheral, colors, keys, computer/hw (Auslastung, Temperatur, Energie)
+
+## Design: modern, nicht retro (Wunsch von Marcel)
+
+- [~] Terminal-GUI: dunkles, flaches Design, abgerundete Ränder, Akzentfarbe, Statusleiste mit
+      CPU/RAM/Temperatur/Energie-Anzeigen, flache Buttons
+- [~] Teile-GUI im selben Stil
+- [~] Blueprint-Editor im selben Stil (Raster, farbige Knoten, Kurven als Verbindungen)
+- [~] Texturen: glatte dunkle Gehäuse, leuchtende Bildschirme, dünne Akzentlinien
+- [~] CrazyOS-Desktop statt reinem Terminal: obere Leiste (CPU/RAM/Temp/Energie), App-Leiste links
+  - [~] Editor wie VS Code: Explorer, Tabs, Zeilennummern, Lua-Syntaxfarben, Auswahl, Rückgängig, Einrücken, Strg+S, F5/„Ausführen“
+  - [~] Dateimanager: Pfadleiste, Ordner/Datei anlegen, öffnen, ausführen, umbenennen, löschen
+  - [~] Systemmonitor mit Verlaufsdiagrammen
+  - [~] Terminal-App (70×25), moderne Eingabezeile `~/ordner ❯`
+  - [~] Blueprint-App: Palette mit Suche, Verbinden per Ziehen, Wertfelder, Zoom, Rückgängig, Speichern/Öffnen/Ausführen, „Lua ansehen“
+  - [x] Blueprint-App überarbeitet (nach Marcels Vorbild): Bibliothek links mit Suche und Kategorien, Ziehen auf die Fläche,
+        Reiter „Graph“/„Lua“, Felder in Bausteinen, eckige Verbindungen, Übersichtskarte, Statusleiste, Hinweis-Pillen
+  - [x] CrazyOS-Fenster füllt den Bildschirm
+  - [x] Code-Editor: Übersicht (Minikarte) rechts, klicken/ziehen zum Springen
+  - [x] Dateien als UTF-8 (alte Latin-1-Dateien werden weiter gelesen) – im Spiel geprüft
+  - [x] Terminal wächst im großen Fenster mit (Viertel-Stufen) – im Spiel geprüft
+  - [x] Speichern unter: Nachfrage vor dem Überschreiben; Namensvorschlag wird beim Tippen ersetzt – im Spiel geprüft
+
+- [x] Design überarbeitet (23.12.): vier Oberflächen zur Wahl – Schreibtisch, Startseite, Kommandozentrale, Klassisch. Umschalten in der App „Einstellungen“ (dort auch Hintergrundbild und Leuchtfarbe), gilt pro Spieler (`config/crazypc-client.toml`). Alle vier im Spiel angesehen, Test `os_geraete`. Entwürfe: `docs/entwuerfe/crazyos_*.png`
+
+## Sonstiges
+
+- [~] Sounds (Start, Herunterfahren, Diskette rein/raus, Fehler, Überhitzung) – erzeugt, als .ogg via Blender
+- [~] Texturen und Modelle
+- [~] Rezepte – nur Vanilla-Zutaten, gegen Vanilla-Konflikte geprüft
+- [~] Übersetzungen (Deutsch + Englisch), seit 24.12. für die ganze Mod
+- [~] Loot-Tabellen, Spitzhacken-Tag
+- [x] Generator-Skripte für alle Assets in `tools/assets/` (Texturen, Sounds, JSON, Rezepte)
+- [~] Kreativ-Tab
+
+## Oberflächen bauen (Marcel, 23.12.: „dass man so wirklich ein richtiges OS baut“)
+
+- [x] Klicks: genaue Pixelposition und Spielername in allen Mausereignissen, Ziehen und Scrollen auf erweiterten Monitoren
+      (`monitor_drag`, `monitor_up`, `monitor_scroll`)
+- [x] Klang: `music.setVolume/setBass/setTreble` (0–100), mit und ohne Simple Voice Chat
+- [x] Lua-Sammlung `ui` (`rom/lib/ui.lua`, `ui_teile.lua`): Knopf, Schalter, Drehregler, Schieber, Liste, Balken, Eingabefeld, Fenster
+- [x] Blueprint: Kategorie „Oberfläche“ mit denselben Bausteinen, dazu Musik-Bausteine
+- [x] Beispielprogramm `radiosender [monitor]` – nicht vorinstalliert, sondern Fund im Datenbunker auf Diskette, USB-Stick
+      oder HDD (nie NVMe): nur Tresortruhe, 1 % (je besser, desto seltener). Weitere Programme: Datei nach `data/crazypc/lua/programme/`,
+      Name in `ProgramMedia.PROGRAMS` und `gen_bunker.py`
+- [x] **Trollprogramme als Bunker-Fund** (Marcel, 23.12.): `turbo_cpu`, `diamant_finder`, `virenscanner`, `gratis_strom`,
+      `bunker_code`, `update` – Tresortruhe 25 %, Fässer 5 %. Regel für weitere: **darf nichts kaputt machen** (keine Dateien
+      ändern, kein Redstone, nichts senden, mit Strg+T beendbar; Test `programm_scherze` prüft das)
+- [~] **Leistungstest** (Marcel, 23.12.): viele PCs und Server gleichzeitig mit laufenden Programmen, Monitoren und
+      Musik; FPS und TPS messen, jeweils mit und ohne laufende Programme, danach Bremsen beheben
+  - Stand 23.12.: Testserver „CrazyPC Test“ im Panel auf dem Mini-PC (Port 25566, Whitelist, Datenpaket `last:bau1…6`).
+    Je 100 PCs, ein Spieler, vorher → nachher: Grafik-Monitore 352 → 901 FPS, ui-Programm 336 → 923, Text-Monitore 277 → 344;
+    Tick auf dem Mini-PC im Schnitt höchstens rund 8 ms von 50 (kaum verändert, einzelne Spitzen um 30 ms)
+  - Umgebaut: `MonitorSync` (nur Änderungen senden), `MonitorText` (Text zeilenweise, nur von vorn) (im Testprofil eingespielt)
+  - [x] Auf dem Testserver im Spiel geprüft: spät dazukommender Spieler sieht ein stehendes Farbbild richtig; Antippen meldet den Spielernamen
+  - [x] Serverwand und Musik gemessen (Test `leistung_wand`): 100 Einschübe bzw. 100 Musik-PCs im Schnitt unter 1,1 ms je Tick
+  - [x] Musik mit Simple Voice Chat: Server rechnet nur noch um, wenn jemand in Hörweite ist (vorher immer). 100 Lieder auf dem Mini-PC:
+        niemand da 0 %, mittendrin rund 1,8–2,7 Kerne; höchstens 8 Liedstarts je Tick (Ruckler beim Näherkommen 249 → rund 100 ms)
+- [x] Fenster auch als Blueprint-Baustein (`ui_window`, Feld „Im Fenster“ bei allen Bausteinen; Lua: `open()`, `set()`, `hidden`)
+
+## Blöcke auslesen und Mod-API (Marcel, 23.12.)
+- [x] Kisten, Öfen, Tanks, Stromspeicher, Schilder und Komparator-Werte direkt am Computer lesen, Gegenstände und Flüssigkeit
+      bewegen – über die NeoForge-Capabilities, also auch bei anderen Mods (`world/BlockPeripheral`, `BlockMethods`)
+- [x] Adapter am Netzwerkkabel: liest jeden Block vor dem Messkopf, Redstone ein und aus an allen Seiten
+- [x] Blueprint-Bausteine dazu (`BlockNodes`)
+- [x] Mod-API im Paket `api` (`CrazyPcApi`): eigene Befehle für Blöcke, Lua-Bibliotheken, Programme
+- [x] Erster Zwischenstand auf GitHub: privates Repository `CrazyPC_Mod`, Branch `entwicklung`
+
+## Testpaket und Testbench (Marcel, 23.12.)
+- [x] Prism-Instanz „CrazyPC Testpaket 0.1.0“ und Pack-Datei (`.mrpack`) für einen zweiten Spieler
+- [x] Testserver auf demselben Stand, Online-Modus und Whitelist an, JEI und Jade auch auf dem Server
+- [x] Testbench am Welt-Spawn (`tools/testbench/world` in den Weltordner kopieren, dann `/function testbench:bau`):
+      Touch, Fässer und Redstone, zwei Computer im Netz, Klavier, Wand mit allen Teilen
+- [x] Fehler behoben: Nach dem Laden der Welt startete ein Computer, bevor sein Monitorverbund stand („Monitor nicht bereit“)
+
+## Boxen und Chunk-Anker (Marcel, 23.12.)
+- [x] Auswahlrahmen und Kollision aller Blöcke folgen den Konturen der Modelle (`block/BlockShapes.java`); nach jeder
+      Modelländerung `python3 tools/assets/check_shapes.py` ausführen
+- [x] Wandmonitore im Verbund: Kabel auf der Rückseite ragte seitlich durch den Rahmen, dunkle Streifen an der Naht
+- [x] Chunk-Anker: Fenster mit Karte 7 × 7, 60 FE/t je Chunk, läuft nur mit laufendem Computer (daneben oder am Kabel),
+      Lua (`chunk_anchor`) und drei Blueprint-Bausteine
+- [x] Im Spiel angesehen (24.12.): Rahmen, Monitorverbund von hinten, Anker-Fenster
+- [x] Neuer Stand auf Testserver, Prism-Instanz und `.mrpack` (24.12., immer zusammen)
+- [~] Kabel und Leitungen (24.12.): neu eingebaut (`tools/assets/design_conduit_v6.py` → `textures/block/conduit_v3/`), Aufbau wie
+      Ender IO, gedämpfte Farben – Marcels Urteil im Spiel fehlt noch
+- [~] Schraubenschlüssel `crazypc:wrench` wie Ender IO (24.12.): Fenster am Anschluss mit einem Reiter je Leitung, Strom mit
+      Einfügen/Entnehmen, Netzwerk und Wasser an/aus; Schleichen + Rechtsklick baut die angezielte Leitung aus
+- [x] Jede Leitung im Bündel einzeln anvisieren (24.12.): heller Umriss nur um diese (`ConduitOutline`), Jade nennt ihren Namen
+- [x] Naht an der Blockkante beseitigt (24.12.): Textur wird gespiegelt statt gedreht
+- [x] Linksklick baut nur die umrandete Leitung ab (24.12.)
+- [~] Leitungen als Item neu (24.12.): 3D-Stück statt schräger Stift – Marcels Urteil fehlt noch
+- [~] Item-Pipe `crazypc:item_pipe` (Marcel, 24.12.): 16 Items/s je Entnahme-Anschluss, jedes Inventar (auch andere Mods), teilt
+      sich Platz 4 mit der zweiten Farbgruppe – Marcels Urteil fehlt
+- [~] Anschlussfenster ausgebaut (Marcel, 24.12.): Wasser von Tank zu Tank mit Einfügen/Entnehmen (Tank ist jetzt auch für andere
+      Mods ein NeoForge-Tank), Redstone an jeder Leitung (Netzwerk hat nur an/aus und Redstone, keine Richtung), bei Items und
+      Wasser Verteilung, Filter mit 9 Plätzen und Leitungs-Upgrade I–III (4-, 16-, 64-fach) – Marcels Urteil fehlt
+- [~] Farbadapter `crazypc:cable_adapter` (Marcel, 24.12.): verbindet an der Blockkante zwei Netzwerkkabel verschiedener Farbe, ohne
+      Strom und ohne Fenster – im Spiel noch ansehen
+
+## Server-Konsole und Kabel (Marcel, 24.12.)
+- [x] Server-Konsole 10 FE/t, Holo-Steuertisch 30 FE/t, dazu 1 FE/t je Server; ohne Strom dunkles Fenster, Server und Netz
+      laufen weiter. Switch 5 FE/t und Router 10 FE/t (Marcel, 24.12.; im Rack aus dem Rack), Funkbrücke und
+      Netzwerkspeicher vorerst ohne Strom
+- [x] Konsolen leiten das Netz weiter (Farben getrennt) und verbinden sich direkt mit Konsole, Rack oder Computer daneben
+- [x] Mittlere Maustaste nimmt die angezielte Leitung aus dem Bündel (`ConduitBlock#getCloneItemStack`)
+- [x] Im Spiel angesehen (24.12.)
+
+## Ingame-Wiki
+- [~] Handbuch-Item „CrazyPC-Handbuch“ (Buch + Redstone, Rechtsklick öffnet das Wiki) und CrazyOS-App „Wiki“
+- [~] 32 Seiten in 6 Kategorien (neu: „Netzwerk und Server“ mit Leitungen, Netzwerk, Server-Rack, Wasserkühlung; dazu `network`) (`assets/crazypc/wiki/`, Index in `index.txt`, Markdown-Auswahl mit Links und Item-Bildern)
+- [~] Suche (einfach lostippen), Zurück, Bildlauf; `tools/assets/check_wiki.py` prüft Links, Items und Symbole
+- [~] Stil wie CrazyOS: Kopfkarte mit Symbol, Einleitung, Tipp-/Achtung-Kästen, Tabellen, Code mit Syntaxfarben,
+      Item-Karten, „Zurück / Weiter“-Karten, Seitenleiste mit Symbolen und Kategoriefarben, weicher Bildlauf
+- [x] Im Spiel angesehen (22.12., CrazyOS-App Wiki)
+- [~] Englische Seiten (22.12.): `wiki/en/` mit eigenem Index, gleiche Seiten-IDs; bei nicht-deutscher Spielsprache
+      geladen (fehlende Seite → deutsch). Oberflächentexte der Wiki in den lang-Dateien. `check_wiki.py` prüft beide Sprachen
+
+## Ausstellung zum Ansehen
+- Welt „CrazyPC Flach“, bei x = 30–62, z = 20–31: fast alle Blöcke nebeneinander. Neu aufbauen: `/function schau:schau`
+  (Datenpaket `schau` in der Welt). Das Radio dort ist absichtlich aus.

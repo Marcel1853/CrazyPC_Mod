@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.lua.Coroutine;
 import de.marcel1853.crazypc.lua.Lua;
@@ -130,6 +132,8 @@ public final class Apis {
             c.cancelTimer(checkInt(a, 0, "cancelTimer"));
             return Lua.NONE;
         });
+        reg(api, "translate", (s, a) -> ret(tr(checkString(a, 0, "translate"))));
+        reg(api, "getLanguage", (s, a) -> ret(de.marcel1853.crazypc.Lang.german() ? "de" : "en"));
         reg(api, "clock", (s, a) -> ret(c.getTicksRunning() * 0.05));
         reg(api, "time", (s, a) -> {
             String kind = optString(a, 0, "time", "ingame");
@@ -236,9 +240,9 @@ public final class Apis {
             String side = checkString(a, 0, "call");
             String method = checkString(a, 1, "call");
             Peripheral p = c.getPeripheral(side);
-            if (p == null) throw new LuaError("Kein Gerät „" + side + "“");
+            if (p == null) throw new LuaError(tr("Kein Gerät „") + side + "“");
             Object fn = p.createMethods(c, side).get(method);
-            if (fn == null) throw new LuaError("Keine Methode " + method);
+            if (fn == null) throw new LuaError(tr("Keine Methode ") + method);
             return Lua.call(s, fn, java.util.Arrays.copyOfRange(a, 2, a.length));
         });
         return api;

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.PartSlots;
 import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.item.PartItem;
@@ -67,7 +69,7 @@ public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
         boolean on = menu.isOn();
-        String state = on ? "läuft" : "aus";
+        String state = on ? tr("läuft") : tr("aus");
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, on ? Theme.OK : Theme.MUTED);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
@@ -76,7 +78,7 @@ public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
             g.centeredText(font, "CPU", 20, 49, Theme.MUTED);
             g.centeredText(font, "RAM", 53, 49, Theme.MUTED);
             g.centeredText(font, "GPU", 86, 49, Theme.MUTED);
-            g.centeredText(font, "Ton", 108, 49, Theme.MUTED);
+            g.centeredText(font, tr("Ton"), 108, 49, Theme.MUTED);
             g.centeredText(font, "Disk", 133, 49, Theme.MUTED);
         }
 
@@ -94,7 +96,7 @@ public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
         }
         if (menu.energyEnabled()) {
             double fill = menu.energy() / (double) menu.energyCapacity();
-            Theme.gauge(g, font, x, y, w, "FE", String.format("%.1f/t", menu.energyUsage()), fill, fill < 0.15 ? Theme.BAD : Theme.ACCENT);
+            Theme.gauge(g, font, x, y, w, "FE", String.format(de.marcel1853.crazypc.Lang.locale(), "%.1f/t", menu.energyUsage()), fill, fill < 0.15 ? Theme.BAD : Theme.ACCENT);
         }
     }
 
@@ -102,7 +104,7 @@ public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
     protected void init() {
         super.init();
         if (menu.isBlade()) {
-            String label = "Entnehmen";
+            String label = tr("Entnehmen");
             int w = FlatButton.widthFor(font, label);
             eject = new FlatButton(label, Theme.WARN, false, () -> {
                 if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ComputerMenu.BUTTON_EJECT);
@@ -122,10 +124,10 @@ public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
         if (eject != null) eject.draw(g, font, mouseX, mouseY);
         if (hoveredSlot != null && hoveredSlot.index < menu.partSlots && !hoveredSlot.hasItem()
                 && hoveredSlot.container != minecraft.player.getInventory()) {
-            g.setTooltipForNextFrame(font, Component.literal(hoveredSlot.index == PartSlots.soundSlot(menu.partSlots) ? SOUND_HINT : SLOT_HINTS[hoveredSlot.index]), mouseX, mouseY);
+            g.setTooltipForNextFrame(font, Component.literal(tr(hoveredSlot.index == PartSlots.soundSlot(menu.partSlots) ? SOUND_HINT : SLOT_HINTS[hoveredSlot.index])), mouseX, mouseY);
         } else if (hoveredSlot != null && isWaterBlock(hoveredSlot.index)) {
-            g.setTooltipForNextFrame(font, Component.literal(menu.waterFlowing() ? "Kühlwasser fließt"
-                    : "Kein Kühlwasser – Pumpe mit Wasser und Radiator über eine Wasserleitung anschließen"), mouseX, mouseY);
+            g.setTooltipForNextFrame(font, Component.literal(menu.waterFlowing() ? tr("Kühlwasser fließt")
+                    : tr("Kein Kühlwasser – Pumpe mit Wasser und Radiator über eine Wasserleitung anschließen")), mouseX, mouseY);
         }
     }
 }

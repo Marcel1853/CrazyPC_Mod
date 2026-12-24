@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.computer.ComputerHeat;
@@ -44,7 +46,7 @@ final class ComputerPower {
             c.shutdown();
             c.terminal.setTextColor(14);
             c.terminal.setCursorPos(1, 1);
-            c.terminal.write("Kein Strom mehr.");
+            c.terminal.write(tr("Kein Strom mehr."));
         } else {
             energy.set(stored - whole);
             be.energyDebt -= whole;
@@ -114,7 +116,7 @@ final class ComputerPower {
         c.terminal.reset();
         c.terminal.setTextColor(14);
         c.terminal.setCursorPos(1, 1);
-        c.terminal.write("Überhitzung! Bauteil durchgebrannt:");
+        c.terminal.write(tr("Überhitzung! Bauteil durchgebrannt:"));
         c.terminal.setTextColor(0);
         c.terminal.setCursorPos(1, 2);
         c.terminal.write(name.getString());

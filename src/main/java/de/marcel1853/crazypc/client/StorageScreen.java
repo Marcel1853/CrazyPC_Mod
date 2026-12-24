@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.menu.StorageMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -49,12 +51,12 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
         long amount = menu.amount(), cap = menu.capacity(), flow = menu.flow();
         String state;
         int stateColor;
-        if (amount <= 0) { state = "leer"; stateColor = Theme.MUTED; }
-        else if (amount >= cap) { state = "voll"; stateColor = Theme.ACCENT; }
-        else if (menu.tank()) { state = menu.coolant() ? "Kühlflüssigkeit" : "Wasser"; stateColor = color(); }
-        else if (flow > 0) { state = "lädt"; stateColor = Theme.OK; }
-        else if (flow < 0) { state = "entlädt"; stateColor = Theme.WARN; }
-        else { state = "bereit"; stateColor = Theme.MUTED; }
+        if (amount <= 0) { state = tr("leer"); stateColor = Theme.MUTED; }
+        else if (amount >= cap) { state = tr("voll"); stateColor = Theme.ACCENT; }
+        else if (menu.tank()) { state = menu.coolant() ? tr("Kühlflüssigkeit") : tr("Wasser"); stateColor = color(); }
+        else if (flow > 0) { state = tr("lädt"); stateColor = Theme.OK; }
+        else if (flow < 0) { state = tr("entlädt"); stateColor = Theme.WARN; }
+        else { state = tr("bereit"); stateColor = Theme.MUTED; }
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, stateColor);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
@@ -62,26 +64,26 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
         String pct = Math.round(fill() * 100) + " %";
         g.centeredText(font, pct, BAR_X + BAR_W / 2, BAR_Y + 6, Theme.TEXT);
 
-        String unit = menu.tank() ? " Eimer" : " FE";
+        String unit = menu.tank() ? tr(" Eimer") : " FE";
         String now = menu.tank() ? buckets(amount) + " / " + num(cap / 1000) : num(amount) + " / " + num(cap);
         g.text(font, now + unit, 8, 54, Theme.TEXT, false);
 
         String flowText = flow == 0 ? "±0" : (flow > 0 ? "+" : "−") + num(Math.abs(flow));
-        String flowLabel = (flow < 0 ? "Entnahme " : "Zufluss ") + flowText + (menu.tank() ? " mB/t" : " FE/t");
+        String flowLabel = (flow < 0 ? tr("Entnahme ") : tr("Zufluss ")) + flowText + (menu.tank() ? " mB/t" : " FE/t");
         g.text(font, flowLabel, 8, 66, flow > 0 ? Theme.OK : flow < 0 ? Theme.WARN : Theme.MUTED, false);
 
-        String size = menu.blocks() == 1 ? "1 Block" : menu.blocks() + " Blöcke · " + menu.size();
+        String size = menu.blocks() == 1 ? "1 Block" : menu.blocks() + tr(" Blöcke · ") + menu.size();
         g.text(font, size, 8, 78, Theme.MUTED, false);
-        String hint = !menu.tank() ? "Je Block bis 10.000 FE/t"
-                : amount <= 0 ? "Füllen: Eimer anklicken" : menu.coolant() ? "Pumpe kühlt 50 % stärker" : "Leerer Eimer: Wasser raus";
+        String hint = !menu.tank() ? tr("Je Block bis 10.000 FE/t")
+                : amount <= 0 ? tr("Füllen: Eimer anklicken") : menu.coolant() ? tr("Pumpe kühlt 50 % stärker") : tr("Leerer Eimer: Wasser raus");
         g.text(font, hint, 8, 90, Theme.MUTED, false);
     }
 
     private static String num(long v) {
-        return String.format(Locale.ROOT, "%,d", v).replace(',', '.');
+        return String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", v);
     }
 
     private static String buckets(long millis) {
-        return String.format(Locale.GERMANY, "%,.1f", millis / 1000.0);
+        return String.format(de.marcel1853.crazypc.Lang.locale(), "%,.1f", millis / 1000.0);
     }
 }

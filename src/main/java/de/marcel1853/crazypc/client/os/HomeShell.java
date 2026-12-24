@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
@@ -114,23 +116,23 @@ final class HomeShell extends Shell {
     private void drawHead(GuiGraphicsExtractor g, int mx, int my) {
         Font f = os.font();
         int hour = Integer.parseInt(os.clock().substring(0, 2));
-        String hello = (hour < 5 || hour >= 22 ? "Gute Nacht, " : hour < 11 ? "Guten Morgen, " : hour < 18 ? "Guten Tag, " : "Guten Abend, ") + os.playerName();
+        String hello = (hour < 5 || hour >= 22 ? tr("Gute Nacht, ") : hour < 11 ? tr("Guten Morgen, ") : hour < 18 ? tr("Guten Tag, ") : tr("Guten Abend, ")) + os.playerName();
         int bx = x + w - pad - 20, sw = Math.min(150, w / 4), sx = bx - 2 * 24 - sw + 18;
         g.pose().pushMatrix();
         g.pose().translate(x + pad, y + 14);
         g.pose().scale(2, 2);
         g.text(f, cut(hello, (sx - x - pad - 10) / 2), 0, 0, Theme.TEXT, false);
         g.pose().popMatrix();
-        g.text(f, cut("Tag " + os.day() + " · " + os.clock() + " · " + os.computerName(), sx - x - pad - 10), x + pad, y + 36, Theme.MUTED, false);
+        g.text(f, cut(tr("Tag ") + os.day() + " · " + os.clock() + " · " + os.computerName(), sx - x - pad - 10), x + pad, y + 36, Theme.MUTED, false);
 
         Theme.card(g, sx, y + 14, sw, 20, 6, CARD, query.isEmpty() ? CARD : Theme.ACCENT);
         ring(g, sx + 12, y + 23, 4, 1, 1, Theme.MUTED, Theme.MUTED);
         for (int i = 0; i < 3; i++) g.fill(sx + 15 + i, y + 26 + i, sx + 17 + i, y + 27 + i, Theme.MUTED);
-        g.text(f, query.isEmpty() ? cut("Einfach tippen …", sw - 30) : cut(query, sw - 34) + "_", sx + 24, y + 20, query.isEmpty() ? Theme.MUTED : Theme.TEXT, false);
+        g.text(f, query.isEmpty() ? cut(tr("Einfach tippen …"), sw - 30) : cut(query, sw - 34) + "_", sx + 24, y + 20, query.isEmpty() ? Theme.MUTED : Theme.TEXT, false);
 
-        roundButton(g, bx - 24, mx, my, "Einstellungen");
+        roundButton(g, bx - 24, mx, my, tr("Einstellungen"));
         os.settings.drawIcon(g, bx - 21, y + 17, Theme.MUTED);
-        roundButton(g, bx, mx, my, "Ausschalten");
+        roundButton(g, bx, mx, my, tr("Ausschalten"));
         powerIcon(g, bx + 4, y + 18, Theme.BAD);
     }
 
@@ -153,13 +155,13 @@ final class HomeShell extends Shell {
         if (app == os.files) {
             List<FsCache.Entry> l = os.cache.get("");
             long n = l == null ? 0 : l.stream().filter(e -> !e.readOnly()).count();
-            return n == 0 ? "noch leer" : n == 1 ? "1 Eintrag" : n + " Einträge";
+            return n == 0 ? tr("noch leer") : n == 1 ? tr("1 Eintrag") : n + tr(" Einträge");
         }
-        if (app == os.terminal) return os.computer.isRunning() ? "bereit" : "abgestürzt";
-        if (app == os.editor) return os.editor.currentName() == null ? "leer" : os.editor.currentName();
-        if (app == os.blueprint) return os.blueprint.module().isEmpty() ? "neues Blueprint" : os.blueprint.module();
-        if (app == os.system) return heatColor() == Theme.OK && energyColor() != Theme.BAD ? "alles gut" : "bitte prüfen";
-        return "Anleitung";
+        if (app == os.terminal) return os.computer.isRunning() ? tr("bereit") : tr("abgestürzt");
+        if (app == os.editor) return os.editor.currentName() == null ? tr("leer") : os.editor.currentName();
+        if (app == os.blueprint) return os.blueprint.module().isEmpty() ? tr("neues Blueprint") : os.blueprint.module();
+        if (app == os.system) return heatColor() == Theme.OK && energyColor() != Theme.BAD ? tr("alles gut") : tr("bitte prüfen");
+        return tr("Anleitung");
     }
 
     private void drawGauges(GuiGraphicsExtractor g) {
@@ -168,8 +170,8 @@ final class HomeShell extends Shell {
         double heat = Math.max(0, Math.min(1, (c.temperature - 20) / 100));
         gauge(g, 0, "CPU", percent(c.cpu), c.cpu, Theme.ACCENT);
         gauge(g, 1, "RAM", percent(c.ram), c.ram, Theme.VIOLET);
-        gauge(g, 2, "Temperatur", c.heatEnabled ? String.format("%.0f°", c.temperature) : "–", c.heatEnabled ? heat : 0, heatColor());
-        gauge(g, 3, "Strom", c.energyEnabled ? percent(energyFill()) : "–", c.energyEnabled ? energyFill() : 0, energyFill() < 0.15 ? Theme.BAD : Theme.WARN);
+        gauge(g, 2, tr("Temperatur"), c.heatEnabled ? String.format("%.0f°", c.temperature) : "–", c.heatEnabled ? heat : 0, heatColor());
+        gauge(g, 3, tr("Strom"), c.energyEnabled ? percent(energyFill()) : "–", c.energyEnabled ? energyFill() : 0, energyFill() < 0.15 ? Theme.BAD : Theme.WARN);
     }
 
     private void gauge(GuiGraphicsExtractor g, int i, String label, String value, double v, int color) {
@@ -187,12 +189,12 @@ final class HomeShell extends Shell {
     private void drawList(GuiGraphicsExtractor g, int cx, int cy, int cw, int ch, int mx, int my) {
         rows = query.isEmpty() ? recent() : search();
         boolean recent = query.isEmpty() && !Recent.of(os.computer).isEmpty();
-        head(g, !query.isEmpty() ? "Treffer" : recent ? "Zuletzt geöffnet" : "Deine Dateien", cx, cy, cw, ch);
+        head(g, !query.isEmpty() ? tr("Treffer") : recent ? tr("Zuletzt geöffnet") : tr("Deine Dateien"), cx, cy, cw, ch);
         listX = cx + 6;
         listY = cy + 21;
         listW = cw - 12;
         rows = rows.subList(0, Math.min(rows.size(), Math.max(1, (ch - 23) / 28)));
-        if (rows.isEmpty()) g.text(os.font(), query.isEmpty() ? "Noch keine Dateien" : "Nichts gefunden", listX + 4, listY + 4, Theme.MUTED, false);
+        if (rows.isEmpty()) g.text(os.font(), query.isEmpty() ? tr("Noch keine Dateien") : tr("Nichts gefunden"), listX + 4, listY + 4, Theme.MUTED, false);
         for (int i = 0; i < rows.size(); i++) {
             Row r = rows.get(i);
             int ry = listY + i * 28;
@@ -218,7 +220,7 @@ final class HomeShell extends Shell {
     private List<Row> search() {
         String q = query.toLowerCase();
         List<Row> out = new ArrayList<>();
-        for (OsApp app : os.apps) if (app.title().toLowerCase().contains(q)) out.add(new Row(app.title(), "Programm", app, null));
+        for (OsApp app : os.apps) if (app.title().toLowerCase().contains(q)) out.add(new Row(app.title(), tr("Programm"), app, null));
         for (FsCache.Entry e : os.cache.loadedFiles()) if (e.name().toLowerCase().contains(q)) out.add(new Row(e.name(), "/" + e.path(), null, e.path()));
         return out;
     }
@@ -230,7 +232,7 @@ final class HomeShell extends Shell {
 
     /** Die letzten Zeilen des Terminals. */
     private void drawTerminal(GuiGraphicsExtractor g, int cx, int cy, int cw, int ch) {
-        head(g, "Im Terminal", cx, cy, cw, ch);
+        head(g, tr("Im Terminal"), cx, cy, cw, ch);
         Terminal t = os.computer.terminal;
         int max = Math.max(1, (ch - 24) / 11);
         List<String> lines = new ArrayList<>();
@@ -245,8 +247,8 @@ final class HomeShell extends Shell {
 
     private void drawDevices(GuiGraphicsExtractor g, int cx, int cy, int cw, int ch) {
         List<DeviceList.Device> l = os.devices.get();
-        head(g, l.isEmpty() ? "Angeschlossen" : "Angeschlossen (" + l.size() + ")", cx, cy, cw, ch);
-        if (l.isEmpty()) g.text(os.font(), cut("Keine Geräte", cw - 18), cx + 9, cy + 21, Theme.MUTED, false);
+        head(g, l.isEmpty() ? tr("Angeschlossen") : tr("Angeschlossen (") + l.size() + ")", cx, cy, cw, ch);
+        if (l.isEmpty()) g.text(os.font(), cut(tr("Keine Geräte"), cw - 18), cx + 9, cy + 21, Theme.MUTED, false);
         int max = Math.max(1, (ch - 22) / 13);
         for (int i = 0; i < Math.min(max, l.size()); i++) {
             int ry = cy + 21 + i * 13;
@@ -267,7 +269,7 @@ final class HomeShell extends Shell {
             return true;
         }
         int bx = x + w - pad - 20;
-        if (in(mx, my, bx, y + 14, 20, 20)) os.confirm("Computer ausschalten?", "Laufende Programme werden beendet.", "Ausschalten", os.power::run);
+        if (in(mx, my, bx, y + 14, 20, 20)) os.confirm(tr("Computer ausschalten?"), tr("Laufende Programme werden beendet."), tr("Ausschalten"), os.power::run);
         else if (in(mx, my, bx - 24, y + 14, 20, 20)) show(os.settings);
         for (Tile t : tiles) {
             if (in(mx, my, t.x, t.y, t.w, t.h)) {

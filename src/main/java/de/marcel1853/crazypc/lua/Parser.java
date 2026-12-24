@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.lua;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.Ast.*;
 import de.marcel1853.crazypc.lua.Exprs.*;
 import de.marcel1853.crazypc.lua.OpExprs.*;
@@ -132,7 +134,7 @@ final class Parser extends ParserBase {
                     lx.next();
                     s = new Break();
                 }
-                case "goto", "::" -> throw lx.error("'goto' wird nicht unterstützt");
+                case "goto", "::" -> throw lx.error(tr("'goto' wird nicht unterstützt"));
                 default -> s = exprStat();
             }
         } else {

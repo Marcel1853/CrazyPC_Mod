@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.blueprint.Graph;
 import de.marcel1853.crazypc.blueprint.Node;
 import de.marcel1853.crazypc.blueprint.NodeDef;
@@ -49,7 +51,7 @@ final class BlueprintEdits {
         if (app.graph.connect(from, fromPin, to, toPin)) changed();
         else {
             app.undo.pop();
-            app.os().toast("Ablauf (◆) und Werte (●) lassen sich nicht verbinden", Theme.WARN);
+            app.os().toast(tr("Ablauf (◆) und Werte (●) lassen sich nicht verbinden"), Theme.WARN);
         }
     }
 
@@ -90,9 +92,22 @@ final class BlueprintEdits {
             if (sx + nw > map[0] - 4 && sy + nh > map[1] - 4) wx = (int) c.wx(map[0] - nw - 10);
         }
         Node n = app.graph.add(d, Math.round(wx / 8f) * 8, Math.round(wy / 8f) * 8);
+        translateDefaults(n);
         app.canvas.selected = n;
         changed();
         return n;
+    }
+
+    /** Vorgegebene Namen und Texte („knopf“, „Hallo“) in der Sprache des Spielers; Auswahlwerte bleiben, wie sie sind. */
+    static void translateDefaults(Node n) {
+        for (NodeDef.Param p : n.def.params()) {
+            if (p.kind() == NodeDef.ParamKind.TEXT || p.kind() == NodeDef.ParamKind.NAME) keep(n, p.key(), p.def());
+        }
+        for (NodeDef.Pin p : n.def.inputs(n)) if (!p.type().isExec()) keep(n, "in." + p.key(), p.def());
+    }
+
+    private static void keep(Node n, String key, String def) {
+        if (!tr(def).equals(def)) n.values.put(key, tr(def));
     }
 
     void addVariableGetter(String name) {
@@ -115,7 +130,7 @@ final class BlueprintEdits {
             if (pin == null) return;
             String key = "in." + chip.key(), cur = n.inputValue(pin);
             if (pin.type() == NodeDef.PinType.BOOL) setValue(n, key, cur.equals("true") ? "false" : "true");
-            else os.promptText(pin.label() + " (" + n.def.title + ")", cur, v -> setValue(n, key, v));
+            else os.promptText(pin.label() + " (" + n.def.title() + ")", cur, v -> setValue(n, key, v));
             return;
         }
         for (NodeDef.Param p : n.def.params()) {
@@ -124,25 +139,25 @@ final class BlueprintEdits {
             switch (p.kind()) {
                 case CHOICE -> {
                     List<PopupList.Item> items = new ArrayList<>();
-                    for (String o : p.options()) items.add(PopupList.Item.of(o, o.equals(cur) ? Theme.ACCENT : Theme.MUTED, () -> setValue(n, p.key(), o)));
+                    for (String o : p.options()) items.add(PopupList.Item.of(tr(o), o.equals(cur) ? Theme.ACCENT : Theme.MUTED, () -> setValue(n, p.key(), o)));
                     app.popup = new PopupList(p.label(), items, false).place(app.font(), (int) mx, (int) my, app.areaX(), app.areaY(), app.areaW(), app.areaH());
                 }
-                case CODE -> os.promptText("Lua-Code (a, b → ergebnis)", cur.replace("\n", " "), v -> setValue(n, p.key(), v));
-                default -> os.promptText(p.label() + " (" + n.def.title + ")", cur, v -> setValue(n, p.key(), v));
+                case CODE -> os.promptText(tr("Lua-Code (a, b → ergebnis)"), cur.replace("\n", " "), v -> setValue(n, p.key(), v));
+                default -> os.promptText(p.label() + " (" + n.def.title() + ")", cur, v -> setValue(n, p.key(), v));
             }
         }
     }
 
     void nodeMenu(Node n, double mx, double my) {
         List<PopupList.Item> items = new ArrayList<>();
-        items.add(PopupList.Item.of("Duplizieren   Strg+D", Theme.ACCENT, () -> duplicate(n)));
-        items.add(PopupList.Item.of("Verbindungen lösen", Theme.WARN, () -> {
+        items.add(PopupList.Item.of(tr("Duplizieren   Strg+D"), Theme.ACCENT, () -> duplicate(n)));
+        items.add(PopupList.Item.of(tr("Verbindungen lösen"), Theme.WARN, () -> {
             checkpoint();
             app.graph.links.removeIf(l -> l.fromNode() == n.id || l.toNode() == n.id);
             changed();
         }));
-        items.add(PopupList.Item.of("Löschen   Entf", Theme.BAD, () -> delete(n)));
-        app.popup = new PopupList(n.def.title, items, false).place(app.font(), (int) mx, (int) my, app.areaX(), app.areaY(), app.areaW(), app.areaH());
+        items.add(PopupList.Item.of(tr("Löschen   Entf"), Theme.BAD, () -> delete(n)));
+        app.popup = new PopupList(n.def.title(), items, false).place(app.font(), (int) mx, (int) my, app.areaX(), app.areaY(), app.areaW(), app.areaH());
     }
 
     /** Bausteinpalette; mit from/fromSlot wird der neue Baustein gleich angeschlossen. */
@@ -154,9 +169,9 @@ final class BlueprintEdits {
             if (pin == null) continue;
             if (d.category != last) {
                 last = d.category;
-                items.add(PopupList.Item.header(last.label, last.color));
+                items.add(PopupList.Item.header(last.label(), last.color));
             }
-            items.add(PopupList.Item.of(d.title, d.description, d.category.color, () -> {
+            items.add(PopupList.Item.of(d.title(), d.description(), d.category.color, () -> {
                 Node n = add(d, wx, wy);
                 if (from != null && !pin.isEmpty()) {
                     if (fromSlot.input()) app.graph.connect(n, pin, from, fromSlot.pin().key());

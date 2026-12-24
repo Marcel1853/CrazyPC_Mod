@@ -21,16 +21,16 @@ Die Einschübe sind vorne offen: Du siehst, was drinsteckt – CPU mit Lüfter, 
 
 ## Was Server anders machen
 - Kein Bildschirm und kein Redstone – Server reden über das [Netzwerk](netzwerk).
-- Einschübe im selben Rack sind immer miteinander verbunden, auch ohne Kabel.
-- Ein Netzwerkkabel am Rack verbindet alle vier Einschübe mit dem Netz.
+- Einschübe im selben Rack sind immer miteinander verbunden, auch ohne Leitung.
+- Eine Netzwerkleitung am Rack verbindet alle vier Einschübe mit dem Netz.
 - Wasserleitungen am Rack kühlen alle Einschübe mit [Wasserkühler](wasserkuehlung).
 
 ## Serverwand
 Stellst du Racks neben-, über- oder hintereinander und lässt sie **in dieselbe Richtung** schauen, verschmelzen sie zu einer Serverwand – bis **10 × 10 × 10** Racks. Die Wand zählt als **ein Server**:
 
 - **Strom** wird über die ganze Wand gleichmäßig verteilt – ein Anschluss reicht.
-- Alle Einschübe der Wand sind miteinander verbunden, auch ohne Kabel.
-- Ein **Netzwerkkabel** an irgendeinem Rack verbindet die ganze Wand mit dem Netz.
+- Alle Einschübe der Wand sind miteinander verbunden, auch ohne Leitung.
+- Eine **Netzwerkleitung** an irgendeinem Rack verbindet die ganze Wand mit dem Netz.
 - Eine **Wasserleitung** an irgendeinem Rack kühlt alle Einschübe der Wand; im Kreislauf zählt die Wand nur einmal.
 
 > Achtung: Vier volle Einschübe brauchen viel Strom und werden warm. Plane Kühlung gleich mit ein.

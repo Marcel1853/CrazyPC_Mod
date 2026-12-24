@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -155,7 +157,7 @@ public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProv
 
     private MediaSlot slotArg(Object[] a, String fn) throws LuaError {
         int i = (int) Args.checkNumber(a, 0, fn);
-        if (i < 1 || i > slots.length) throw new LuaError("Schacht " + i + " gibt es nicht (1–" + slots.length + ")");
+        if (i < 1 || i > slots.length) throw new LuaError(tr("Schacht ") + i + tr(" gibt es nicht (1–") + slots.length + ")");
         return slots[i - 1];
     }
 

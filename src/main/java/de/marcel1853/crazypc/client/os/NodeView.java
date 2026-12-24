@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.blueprint.Graph;
 import de.marcel1853.crazypc.blueprint.Node;
 import de.marcel1853.crazypc.blueprint.NodeDef;
@@ -122,6 +124,7 @@ final class NodeView {
             String first = v.split("\n", 2)[0];
             return first.isBlank() ? "Code …" : first;
         }
+        if (p.kind() == ParamKind.CHOICE) return tr(v);
         return v.isEmpty() ? "–" : v;
     }
 

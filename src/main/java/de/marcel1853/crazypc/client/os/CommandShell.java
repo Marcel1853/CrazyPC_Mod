@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
@@ -118,9 +120,9 @@ final class CommandShell extends Shell {
             } else if (p.title.equals("SYSTEM")) drawSystem(g, p);
             else if (p.title.equals("GERÄTE")) drawDevices(g, p);
             else drawRecent(g, p, mx, my);
-            int tw = os.font().width(p.title) + 8;
+            int tw = os.font().width(tr(p.title)) + 8;
             g.fill(p.x + 8, p.y - 5, p.x + 8 + tw, p.y + 6, on ? Theme.ACCENT : Theme.SCREEN);
-            g.text(os.font(), p.title, p.x + 12, p.y - 3, on ? Theme.SCREEN : Theme.ACCENT, false);
+            g.text(os.font(), tr(p.title), p.x + 12, p.y - 3, on ? Theme.SCREEN : Theme.ACCENT, false);
         }
         drawHeader(g, mx, my);
         drawFooter(g);
@@ -132,7 +134,7 @@ final class CommandShell extends Shell {
         g.text(f, "CRAZYOS", x + 6, y + 3, Theme.SCREEN, false);
         int tx = x + 66;
         for (int i = 0; i < NAMES.length; i++) {
-            String s = (i + 1) + " " + NAMES[i];
+            String s = (i + 1) + " " + tr(NAMES[i]);
             int tw = f.width(s) + 12;
             tabX[i] = tx;
             boolean hover = in(mx, my, tx, y, tw, BAR);
@@ -142,11 +144,11 @@ final class CommandShell extends Shell {
             tx += tw + 2;
         }
         tabX[NAMES.length] = tx;
-        powerX = x + w - f.width("AUS") - 10;
-        restartX = powerX - f.width("NEUSTART") - 12;
-        headButton(g, restartX, "NEUSTART", mx, my);
-        headButton(g, powerX, "AUS", mx, my);
-        String info = cut(os.computerName().toUpperCase(), 100) + "  |  TAG " + os.day() + "  " + os.clock();
+        powerX = x + w - f.width(tr("AUS")) - 10;
+        restartX = powerX - f.width(tr("NEUSTART")) - 12;
+        headButton(g, restartX, tr("NEUSTART"), mx, my);
+        headButton(g, powerX, tr("AUS"), mx, my);
+        String info = cut(os.computerName().toUpperCase(), 100) + tr("  |  TAG ") + os.day() + "  " + os.clock();
         int ix = restartX - f.width(info) - 12;
         if (ix > tx) g.text(f, info, ix, y + 3, Theme.SCREEN, false);
     }
@@ -161,7 +163,7 @@ final class CommandShell extends Shell {
     private void drawFooter(GuiGraphicsExtractor g) {
         int fy = y + h - BAR, tx = x + 6;
         g.fill(x, fy, x + w, y + h, Theme.PANEL_LIGHT);
-        String[][] keys = {{"Alt+1–6", "Bereich wechseln"}, {"Klick", "Feld wählen"}, {"Strg+S", "Speichern"}, {"F5", "Starten"}, {"Strg+T", "Abbrechen"}, {"Esc", "Schließen"}};
+        String[][] keys = {{"Alt+1–6", tr("Bereich wechseln")}, {tr("Klick"), tr("Feld wählen")}, {tr("Strg+S"), tr("Speichern")}, {"F5", tr("Starten")}, {tr("Strg+T"), tr("Abbrechen")}, {"Esc", tr("Schließen")}};
         for (String[] k : keys) {
             int need = os.font().width(k[0]) + os.font().width(k[1]) + 18;
             if (tx + need > x + w) break;
@@ -177,7 +179,7 @@ final class CommandShell extends Shell {
         meter(g, p, ry, "CPU", c.cpu, percent(c.cpu));
         meter(g, p, ry + 14, "RAM", c.ram, percent(c.ram));
         meter(g, p, ry + 28, "TEMP", c.heatEnabled ? Math.max(0, Math.min(1, (c.temperature - 20) / 100)) : 0, c.heatEnabled ? String.format("%.0f °C", c.temperature) : "–");
-        meter(g, p, ry + 42, "STROM", c.energyEnabled ? energyFill() : 0, c.energyEnabled ? percent(energyFill()) : "–");
+        meter(g, p, ry + 42, tr("STROM"), c.energyEnabled ? energyFill() : 0, c.energyEnabled ? percent(energyFill()) : "–");
         int gy = ry + 62, gh = p.y + p.h - gy - 8;
         if (gh > 16) os.system.sparkline(g, 0, p.x + 8, gy, p.w - 16, gh, Theme.ACCENT);
     }
@@ -199,14 +201,14 @@ final class CommandShell extends Shell {
 
     private void drawDevices(GuiGraphicsExtractor g, Pane p) {
         List<DeviceList.Device> l = os.devices.get();
-        if (l.isEmpty()) g.text(os.font(), "Keine Geräte", p.x + 8, p.y + 12, Theme.MUTED, false);
+        if (l.isEmpty()) g.text(os.font(), tr("Keine Geräte"), p.x + 8, p.y + 12, Theme.MUTED, false);
         for (int i = 0; i < Math.min(l.size(), (p.h - 14) / 15); i++) line(g, p, p.y + 12 + i * 15, l.get(i).name(), l.get(i).label(), false);
     }
 
     private void drawRecent(GuiGraphicsExtractor g, Pane p, int mx, int my) {
         List<Recent.Item> l = Recent.of(os.computer);
         recentY = p.y + 12;
-        if (l.isEmpty()) g.text(os.font(), "Noch nichts geöffnet", p.x + 8, recentY, Theme.MUTED, false);
+        if (l.isEmpty()) g.text(os.font(), tr("Noch nichts geöffnet"), p.x + 8, recentY, Theme.MUTED, false);
         for (int i = 0; i < Math.min(l.size(), (p.h - 14) / 15); i++) {
             int ry = recentY + i * 15;
             line(g, p, ry, l.get(i).path(), l.get(i).ago(), in(mx, my, p.x + 4, ry - 3, p.w - 8, 15));
@@ -219,7 +221,7 @@ final class CommandShell extends Shell {
     boolean mouseClicked(double mx, double my, int button, boolean doubleClick) {
         drag = null;
         if (my < y + BAR) {
-            if (mx >= powerX) os.confirm("Computer ausschalten?", "Laufende Programme werden beendet.", "Ausschalten", os.power::run);
+            if (mx >= powerX) os.confirm(tr("Computer ausschalten?"), tr("Laufende Programme werden beendet."), tr("Ausschalten"), os.power::run);
             else if (mx >= restartX) os.restart.run();
             else for (int i = 0; i < NAMES.length; i++) if (mx >= tabX[i] && mx < tabX[i + 1]) show(apps(i)[0]);
             return true;

@@ -14,7 +14,7 @@ Einfache Töne mit `playNote` und `playSound` gehen auch ohne Soundkarte.
 
 ## So geht's
 1. Setze die Soundkarte im Teile-Fenster ein (Schleichen + Rechtsklick auf den Computer).
-2. Stelle Lautsprecher direkt neben den Computer oder schließe sie mit einem [Netzwerkkabel](netzwerk) an.
+2. Stelle Lautsprecher direkt neben den Computer oder schließe sie mit einer [Netzwerkleitung](netzwerk) an.
 3. Tipp im Terminal `musik` ein.
 
 Sind mehr Lautsprecher da, als die Karte schafft, spielen die nächsten. Ein Lautsprecher spielt immer nur für einen Computer.

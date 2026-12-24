@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.GeneratorBlockEntity;
 import de.marcel1853.crazypc.menu.GeneratorMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -57,28 +59,28 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
         g.text(font, title, 8, 7, Theme.TEXT, false);
         int energy = menu.energy(), cap = menu.capacity();
         boolean full = energy + GeneratorBlockEntity.RATE > cap;
-        String state = menu.burning() && !full ? "brennt" : full ? "voll" : "aus";
+        String state = menu.burning() && !full ? tr("brennt") : full ? tr("voll") : tr("aus");
         int color = menu.burning() && !full ? Theme.OK : full ? Theme.WARN : Theme.MUTED;
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, color);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
 
         double fill = energy / (double) cap;
-        Theme.gauge(g, font, 76, 26, 92, "Strom", String.format(Locale.ROOT, "%,d FE", energy).replace(',', '.'), fill,
+        Theme.gauge(g, font, 76, 26, 92, tr("Strom"), String.format(de.marcel1853.crazypc.Lang.locale(), "%,d FE", energy), fill,
                 fill > 0.95 ? Theme.WARN : Theme.ACCENT);
         String rate = menu.burning() && !full ? "+" + GeneratorBlockEntity.RATE + " FE/t" : "0 FE/t";
         g.text(font, rate, 76, 50, menu.burning() && !full ? Theme.OK : Theme.MUTED, false);
         // rechtsbündig und kurz, damit es nicht in „Brennstoff“ unter dem Steckplatz läuft
-        String store = "von " + String.format(Locale.ROOT, "%,d", cap).replace(',', '.') + " FE";
+        String store = tr("von ") + String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", cap) + " FE";
         g.text(font, store, imageWidth - 8 - font.width(store), 62, Theme.MUTED, false);
-        g.centeredText(font, "Brennstoff", GeneratorMenu.FUEL_X + 8, 62, Theme.MUTED);
+        g.centeredText(font, tr("Brennstoff"), GeneratorMenu.FUEL_X + 8, 62, Theme.MUTED);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractRenderState(g, mouseX, mouseY, a);
         if (hoveredSlot != null && hoveredSlot.index == 0 && !hoveredSlot.hasItem()) {
-            g.setTooltipForNextFrame(font, Component.literal("Kohle, Holzkohle, Holz – alles, was im Ofen brennt"), mouseX, mouseY);
+            g.setTooltipForNextFrame(font, Component.literal(tr("Kohle, Holzkohle, Holz – alles, was im Ofen brennt")), mouseX, mouseY);
         }
     }
 }

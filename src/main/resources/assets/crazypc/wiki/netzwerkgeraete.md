@@ -1,16 +1,25 @@
 # Switch, Router, Funkbrücke und Netzwerkspeicher
-Mit diesen vier Geräten wird aus einzelnen Kabeln ein richtiges Netzwerk. Rechtsklick öffnet das Fenster.
+Mit diesen vier Geräten wird aus einzelnen Netzwerkleitungen ein richtiges Netzwerk. Rechtsklick öffnet das Fenster.
 
 @items crazypc:network_switch crazypc:network_router crazypc:network_bridge crazypc:network_storage
 
 ## Block oder Einschub
-Du kannst jedes Gerät einfach hinstellen – oder damit auf ein [Server-Rack](server) klicken, dann steckt es als Einschub im Rack. Dort gelten alle Kabel, die am Rack hängen. Einstellungen und Festplatten bleiben beim Abbauen und Herausnehmen im Item.
+Du kannst jedes Gerät einfach hinstellen – oder damit auf ein [Server-Rack](server) klicken, dann steckt es als Einschub im Rack. Dort gelten alle Leitungen, die am Rack hängen. Einstellungen und Festplatten bleiben beim Abbauen und Herausnehmen im Item.
+
+## Strom
+| Gerät | Verbrauch |
+|---|---|
+| Switch | 5 FE/t |
+| Router | 10 FE/t |
+| Funkbrücke, Netzwerkspeicher | keiner |
+
+Schließe den Block an eine [Stromleitung](stromnetz) an; im Server-Rack kommt der Strom aus dem Rack. Ohne Strom leiten Switch und Router nichts weiter. Jedes Netz für sich läuft weiter. Nur die Farbe wechseln geht auch ohne Strom mit dem [Farbadapter](netzwerk).
 
 ## Switch
-Verschiedene Kabelfarben sind normalerweise getrennt. Ein Switch verbindet alle Farben, die an ihm hängen, zu einem Netz. Im Fenster schaltest du jede Farbe einzeln an und aus.
+Verschiedene Leitungsfarben sind normalerweise getrennt. Ein Switch verbindet alle Farben, die an ihm hängen, zu einem Netz. Im Fenster schaltest du jede Farbe einzeln an und aus.
 
 ## Router
-Ein Router verbindet zwei Netze, die getrennt bleiben sollen. Lege jede Kabelfarbe auf **Seite A** oder **Seite B** und bestimme, was hinüber darf:
+Ein Router verbindet zwei Netze, die getrennt bleiben sollen. Lege jede Leitungsfarbe auf **Seite A** oder **Seite B** und bestimme, was hinüber darf:
 
 | Regel | Erlaubt |
 |---|---|
@@ -18,10 +27,10 @@ Ein Router verbindet zwei Netze, die getrennt bleiben sollen. Lege jede Kabelfar
 | Geräte | Monitore, Laufwerke und Lautsprecher der anderen Seite benutzen, Server über die [Server-Konsole](serverkonsole) steuern |
 | Speicher | Netzwerkspeicher der anderen Seite erscheint als Ordner |
 
-> Hinweis: Ein neuer Router lässt nichts durch, bis du die Kabel zugeordnet hast. Danach sind zuerst nur Nachrichten erlaubt.
+> Hinweis: Ein neuer Router lässt nichts durch, bis du die Leitungen zugeordnet hast. Danach sind zuerst nur Nachrichten erlaubt.
 
 ## Funkbrücke
-Zwei Funkbrücken verbinden zwei Kabelnetze ohne Kabel dazwischen, bis 128 Blöcke weit in derselben Dimension. Gib beiden denselben Code (1 bis 9999). Gleiche Kabelfarben finden zueinander. Hängt auf beiden Seiten nur ein Kabel, ist die Farbe egal.
+Zwei Funkbrücken verbinden zwei Netze ohne Leitung dazwischen, bis 128 Blöcke weit in derselben Dimension. Gib beiden denselben Code (1 bis 9999). Gleiche Leitungsfarben finden zueinander. Hängt auf beiden Seiten nur eine Leitung, ist die Farbe egal.
 
 > Achtung: Ein Code gehört genau zwei Brücken. Benutzt ihn in Reichweite noch eine dritte, sind alle getrennt.
 
@@ -39,7 +48,7 @@ Die Geräte heißen im Netz `switch_0`, `router_0`, `bridge_0` und `nas_0`. Farb
 
 | Gerät | Methoden |
 |---|---|
-| alle | `isWorking()` |
+| alle | `isWorking()`, `isPowered()` |
 | Switch | `getPorts()`, `setPort(farbe, an)` |
 | Router | `getPorts()`, `setPort(farbe, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", erlaubt)` |
 | Funkbrücke | `getCode()`, `setCode(code)`, `getDistance()` |
@@ -47,5 +56,5 @@ Die Geräte heißen im Netz `switch_0`, `router_0`, `bridge_0` und `nas_0`. Farb
 
 ```lua
 local sw = peripheral.find("network_switch")
-sw.setPort("red", false)   -- rotes Kabel abschalten
+sw.setPort("red", false)   -- rote Leitung abschalten
 ```

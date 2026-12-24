@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.ClientSetup;
 import de.marcel1853.crazypc.client.FlatButton;
@@ -64,9 +66,9 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     public DesktopScreen(ClientComputer computer) {
         super(Component.translatable("container.crazypc.computer"));
         this.computer = computer;
-        restart = new FlatButton("Neustart", Theme.ACCENT, false, () -> send(ComputerActionPayload.REBOOT));
-        power = new FlatButton("Aus", Theme.BAD, false, () -> send(ComputerActionPayload.SHUTDOWN));
-        turnOn = new FlatButton("Einschalten", Theme.OK, true, () -> send(ComputerActionPayload.TURN_ON));
+        restart = new FlatButton(tr("Neustart"), Theme.ACCENT, false, () -> send(ComputerActionPayload.REBOOT));
+        power = new FlatButton(tr("Aus"), Theme.BAD, false, () -> send(ComputerActionPayload.SHUTDOWN));
+        turnOn = new FlatButton(tr("Einschalten"), Theme.OK, true, () -> send(ComputerActionPayload.TURN_ON));
     }
 
     // ==================================================================
@@ -287,8 +289,8 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
             }
         }
         g.fill(cx - 1, cy - 30 - r + 1, cx + 1, cy - 30, Theme.ACCENT);
-        g.centeredText(font, crashed ? "Der Computer ist abgestürzt" : "Der Computer ist aus", cx, cy - 2, Theme.TEXT);
-        g.centeredText(font, "Teile einbauen: Schleichen + Rechtsklick auf den Computer", cx, cy + 10, Theme.MUTED);
+        g.centeredText(font, crashed ? tr("Der Computer ist abgestürzt") : tr("Der Computer ist aus"), cx, cy - 2, Theme.TEXT);
+        g.centeredText(font, tr("Teile einbauen: Schleichen + Rechtsklick auf den Computer"), cx, cy + 10, Theme.MUTED);
         turnOn.at(cx - 40, cy + 26, 80, 18);
         turnOn.draw(g, font, mx, my);
     }
@@ -366,7 +368,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     @Override
     public void onClose() {
         if (editor.hasUnsaved() || blueprint.hasUnsaved()) {
-            confirm("Ungespeicherte Änderungen", "Ohne Speichern schließen?", "Schließen", super::onClose);
+            confirm(tr("Ungespeicherte Änderungen"), tr("Ohne Speichern schließen?"), tr("Schließen"), super::onClose);
             return;
         }
         super.onClose();

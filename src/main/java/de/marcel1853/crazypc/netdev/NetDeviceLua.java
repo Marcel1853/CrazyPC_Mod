@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.netdev;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -24,6 +26,7 @@ final class NetDeviceLua {
     static LuaTable methods(NetDevice d, Computer c) {
         LuaTable m = new LuaTable();
         reg(m, "isWorking", (s, a) -> c.callMain(() -> ret(d.working())));
+        reg(m, "isPowered", (s, a) -> c.callMain(() -> ret(d.isPowered())));
         switch (d.kind) {
             case SWITCH -> {
                 ports(m, d, c);
@@ -37,7 +40,7 @@ final class NetDeviceLua {
                 ports(m, d, c);
                 reg(m, "setPort", (s, a) -> {
                     int color = color(checkString(a, 0, "setPort"));
-                    int side = index(SIDES, checkString(a, 1, "setPort"), "Seite");
+                    int side = index(SIDES, checkString(a, 1, "setPort"), tr("Seite"));
                     return change(c, d, () -> d.config().withSide(color, side));
                 });
                 reg(m, "getRules", (s, a) -> {
@@ -46,7 +49,7 @@ final class NetDeviceLua {
                     return ret(t);
                 });
                 reg(m, "setRule", (s, a) -> {
-                    int rule = 1 << index(RULES, checkString(a, 0, "setRule"), "Regel");
+                    int rule = 1 << index(RULES, checkString(a, 0, "setRule"), tr("Regel"));
                     boolean allow = checkBoolean(a, 1, "setRule");
                     return change(c, d, () -> d.config().withRule(rule, allow));
                 });
@@ -55,7 +58,7 @@ final class NetDeviceLua {
                 reg(m, "getCode", (s, a) -> ret((double) d.config().code()));
                 reg(m, "setCode", (s, a) -> {
                     int code = checkInt(a, 0, "setCode");
-                    if (code < 0 || code > NetConfig.MAX_CODE) throw new LuaError("Code von 0 bis " + NetConfig.MAX_CODE);
+                    if (code < 0 || code > NetConfig.MAX_CODE) throw new LuaError(tr("Code von 0 bis ") + NetConfig.MAX_CODE);
                     return change(c, d, () -> d.config().withCode(code));
                 });
                 reg(m, "getDistance", (s, a) -> c.callMain(() -> {
@@ -94,12 +97,12 @@ final class NetDeviceLua {
 
     private static int color(String name) {
         DyeColor c = DyeColor.byName(name, null);
-        if (c == null) throw new LuaError("Unbekannte Farbe: " + name + " (z. B. red, blue, lime)");
+        if (c == null) throw new LuaError(tr("Unbekannte Farbe: ") + name + tr(" (z. B. red, blue, lime)"));
         return c.getId();
     }
 
     private static int index(String[] names, String name, String what) {
         for (int i = 0; i < names.length; i++) if (names[i].equals(name)) return i;
-        throw new LuaError(what + " unbekannt: " + name + " (" + String.join(", ", names) + ")");
+        throw new LuaError(what + tr(" unbekannt: ") + name + " (" + String.join(", ", names) + ")");
     }
 }

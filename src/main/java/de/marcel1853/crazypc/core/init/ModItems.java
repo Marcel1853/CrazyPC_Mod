@@ -101,11 +101,20 @@ public final class ModItems {
     public static final DeferredItem<de.marcel1853.crazypc.conduit.WrenchItem> WRENCH =
             ITEMS.registerItem("wrench", de.marcel1853.crazypc.conduit.WrenchItem::new, p -> p.stacksTo(1));
 
+    /** Verbindet zwei Netzwerkkabel verschiedener Farbe an der Blockkante. */
+    public static final DeferredItem<de.marcel1853.crazypc.conduit.AdapterItem> CABLE_ADAPTER =
+            ITEMS.registerItem("cable_adapter", de.marcel1853.crazypc.conduit.AdapterItem::new);
+
+    /** Upgrades für Anschlüsse von Item-Pipe und Wasserleitung: 4-, 16- und 64-fache Menge. */
+    public static final java.util.List<DeferredItem<Item>> CONDUIT_UPGRADES = java.util.stream.IntStream.rangeClosed(1, 3)
+            .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
+                    p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();
+
     /** Leitungen: 0–15 Netzwerkkabel je Farbe, 16 Wasserleitung, 17 Stromkabel (siehe ConduitTypes). */
     public static final Map<Integer, DeferredItem<ConduitItem>> CONDUITS = new java.util.LinkedHashMap<>();
 
     static {
-        for (int t : new int[]{16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}) {
+        for (int t : new int[]{16, 17, 18, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}) {
             CONDUITS.put(t, ITEMS.registerItem(ConduitTypes.itemName(t), p -> new ConduitItem(p, t)));
         }
     }

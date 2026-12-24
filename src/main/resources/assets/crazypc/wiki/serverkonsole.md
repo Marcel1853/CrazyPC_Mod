@@ -12,9 +12,9 @@ Wenn es viele Server werden, steuerst du sie von einem Platz aus. Es gibt die St
 @items crazypc:server_console crazypc:holo_console
 
 ## Einrichten
-Schließe die Konsole mit einem **Netzwerkkabel** an dasselbe Netz wie deine [Server-Racks](server) und Computer an. Steht ein Rack, ein Computer oder eine zweite Konsole direkt daneben, geht es auch ohne Kabel. Rechtsklick öffnet die Übersicht.
+Schließe die Konsole mit einer **Netzwerkleitung** an dasselbe Netz wie deine [Server-Racks](server) und Computer an. Steht ein Rack, ein Computer oder eine zweite Konsole direkt daneben, geht es auch ohne Leitung. Rechtsklick öffnet die Übersicht.
 
-Die Konsole leitet das Netz weiter: Ein Kabel auf der einen Seite hinein und auf einer anderen wieder hinaus. Verschiedene Kabelfarben bleiben dabei getrennt.
+Die Konsole leitet das Netz weiter: Eine Leitung auf der einen Seite hinein und auf einer anderen wieder hinaus. Verschiedene Leitungsfarben bleiben dabei getrennt.
 
 Außerdem braucht sie **Strom**. Ohne Strom bleibt das Fenster dunkel und Befehle bewirken nichts. Die Server laufen weiter und das Netz bleibt verbunden.
 

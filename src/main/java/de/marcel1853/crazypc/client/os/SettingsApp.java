@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.config.OsSettings;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +16,7 @@ final class SettingsApp extends OsApp {
 
     @Override
     public String title() {
-        return "Einstellungen";
+        return tr("Einstellungen");
     }
 
     @Override
@@ -57,17 +59,17 @@ final class SettingsApp extends OsApp {
     @Override
     public void render(GuiGraphicsExtractor g, int mx, int my) {
         g.fill(x, y, x + w - 1, y + h - 1, CodeView.BG);
-        g.text(font(), "Oberfläche", x + PAD, y + 12, Theme.TEXT, false);
-        g.text(font(), "gilt nur für dich, auf allen Computern", x + PAD + font().width("Oberfläche") + 8, y + 12, Theme.MUTED, false);
+        g.text(font(), tr("Oberfläche"), x + PAD, y + 12, Theme.TEXT, false);
+        g.text(font(), tr("gilt nur für dich, auf allen Computern"), x + PAD + font().width(tr("Oberfläche")) + 8, y + 12, Theme.MUTED, false);
         int cw = cellW(), ph = previewH();
         OsSettings.Style[] styles = OsSettings.Style.values();
         for (int i = 0; i < styles.length; i++) {
             int cx = cellX(i), cy = rowY(0) - 10;
             frame(g, cx, cy, cw, ph, styles[i] == OsSettings.style(), in(mx, my, cx, cy, cw, ph + 14));
             preview(g, styles[i], cx, cy, cw, ph);
-            label(g, styles[i].title, cx, cy + ph + 5, cw, styles[i] == OsSettings.style());
+            label(g, tr(styles[i].title), cx, cy + ph + 5, cw, styles[i] == OsSettings.style());
         }
-        g.text(font(), "Hintergrundbild vom Schreibtisch", x + PAD, rowY(1) - 14, Theme.TEXT, false);
+        g.text(font(), tr("Hintergrundbild vom Schreibtisch"), x + PAD, rowY(1) - 14, Theme.TEXT, false);
         OsSettings.Wallpaper[] walls = OsSettings.Wallpaper.values();
         // Ausschnitt mit den Hügeln, unverzerrt
         float part = Math.min(1, SWATCH_H * 16f / (cw * 9f)), bottom = Math.min(1, 0.7f + part / 2);
@@ -75,15 +77,15 @@ final class SettingsApp extends OsApp {
             int cx = cellX(i), cy = rowY(1);
             frame(g, cx, cy, cw, SWATCH_H, walls[i] == OsSettings.wallpaper(), in(mx, my, cx, cy, cw, SWATCH_H));
             g.blit(Wallpapers.get(walls[i]), cx, cy, cx + cw, cy + SWATCH_H, 0, 1, bottom - part, bottom);
-            label(g, walls[i].title, cx, cy + SWATCH_H + 4, cw, walls[i] == OsSettings.wallpaper());
+            label(g, tr(walls[i].title), cx, cy + SWATCH_H + 4, cw, walls[i] == OsSettings.wallpaper());
         }
-        g.text(font(), "Farbe der Kommandozentrale", x + PAD, rowY(2) - 12, Theme.TEXT, false);
+        g.text(font(), tr("Farbe der Kommandozentrale"), x + PAD, rowY(2) - 12, Theme.TEXT, false);
         OsSettings.Glow[] glows = OsSettings.Glow.values();
         for (int i = 0; i < glows.length; i++) {
             int cx = cellX(i), cy = rowY(2) + 2;
             frame(g, cx, cy, cw, 14, glows[i] == OsSettings.glow(), in(mx, my, cx, cy, cw, 14));
             g.fill(cx, cy, cx + cw, cy + 14, glows[i].color);
-            g.text(font(), glows[i].title, cx + (cw - font().width(glows[i].title)) / 2, cy + 3, 0xFF14100A, false);
+            g.text(font(), tr(glows[i].title), cx + (cw - font().width(tr(glows[i].title))) / 2, cy + 3, 0xFF14100A, false);
         }
     }
 

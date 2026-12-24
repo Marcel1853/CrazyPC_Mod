@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.lua.Lua;
@@ -96,15 +98,15 @@ public final class NetworkApi {
         if (v instanceof LuaTable t) {
             LuaTable done = seen.get(t);
             if (done != null) return done;
-            if (depth >= MAX_DEPTH) throw new LuaError("Nachricht ist zu tief verschachtelt");
+            if (depth >= MAX_DEPTH) throw new LuaError(tr("Nachricht ist zu tief verschachtelt"));
             LuaTable out = new LuaTable();
             seen.put(t, out);
             for (Object[] e = t.next(null); e != null; e = t.next(e[0])) {
-                if (--budget[0] < 0) throw new LuaError("Nachricht ist zu groß");
+                if (--budget[0] < 0) throw new LuaError(tr("Nachricht ist zu groß"));
                 out.set(copy(e[0], seen, budget, depth + 1), copy(e[1], seen, budget, depth + 1));
             }
             return out;
         }
-        throw new LuaError("Kann " + Lua.type(v) + " nicht übers Netzwerk senden");
+        throw new LuaError(tr("Kann ") + Lua.type(v) + tr(" nicht übers Netzwerk senden"));
     }
 }

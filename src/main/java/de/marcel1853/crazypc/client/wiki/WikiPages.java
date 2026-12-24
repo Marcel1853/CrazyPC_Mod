@@ -87,7 +87,7 @@ public final class WikiPages {
     private static void load() {
         pages = new LinkedHashMap<>();
         categories = new ArrayList<>();
-        String category = "Allgemein";
+        String category = de.marcel1853.crazypc.Lang.tr("Allgemein");
         for (String line : read("index.txt")) {
             line = line.strip();
             if (line.isEmpty() || line.startsWith("//")) continue;

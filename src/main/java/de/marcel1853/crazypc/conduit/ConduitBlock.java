@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -62,6 +63,16 @@ public class ConduitBlock extends BaseEntityBlock {
             public BlockState state(Direction d) {
                 return level.getBlockState(pos.relative(d));
             }
+
+            @Override
+            public int handlerSides() {
+                return be.handlerSides();
+            }
+
+            @Override
+            public long adapters() {
+                return be.adapters();
+            }
         });
     }
 
@@ -75,8 +86,17 @@ public class ConduitBlock extends BaseEntityBlock {
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
                                      BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
         // Ein Gerät oder Bündel daneben kam hinzu oder fiel weg: Netze neu berechnen
-        if (!level.isClientSide()) WiredNetworks.invalidate();
+        if (!level.isClientSide()) {
+            WiredNetworks.invalidate();
+            if (level.getBlockEntity(pos) instanceof ConduitBlockEntity be) be.refreshSides();
+        }
         return state;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+                                   net.minecraft.world.level.redstone.@Nullable Orientation orientation, boolean movedByPiston) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) be.checkSignal();
     }
 
     @Override
@@ -133,8 +153,22 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (player.isCreative() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) be.noDrops = true;
+        if (player.preventsBlockDrops() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be && be.count() <= 1) be.noDrops = true;
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    /** Abbauen nimmt nur die angezielte Leitung heraus; erst mit der letzten verschwindet der Block. */
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack tool, boolean willHarvest, FluidState fluid) {
+        if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity be) || be.count() <= 1) {
+            return super.onDestroyedByPlayer(state, level, pos, player, tool, willHarvest, fluid);
+        }
+        if (!level.isClientSide()) {   // der Client bekommt den neuen Inhalt vom Server
+            int type = aimed(level, pos, player);
+            be.remove(type);
+            if (!player.preventsBlockDrops()) Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(type).get()));
+        }
+        return false;
     }
 
     /**

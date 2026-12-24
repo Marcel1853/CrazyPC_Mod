@@ -4,7 +4,7 @@ The **chunk anchor** keeps **1 to 49 chunks** around it loaded – even when no 
 @items crazypc:chunk_anchor
 
 ## Operation
-- Needs a **running computer**: right next to it or connected by network cable. Without one it switches off.
+- Needs a **running computer**: right next to it or connected by network conduit. Without one it switches off.
 - Needs a lot of [power](strom): **60 FE/t per chunk** (9 chunks = 540 FE/t, 49 chunks = 2940 FE/t). Without power it switches off.
 - The computer itself has to stand in a selected chunk, otherwise everything stops once no player is nearby.
 - While running, the core and lamps glow and a grid of 3 × 3 fields floats above it.

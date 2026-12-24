@@ -1,5 +1,5 @@
 # enet – Funknachrichten
-Nachrichten über das [Ender-Netz](funk). Der Computer braucht ein Funkgerät mit Strom – direkt daneben oder übers Kabel.
+Nachrichten über das [Ender-Netz](funk). Der Computer braucht ein Funkgerät mit Strom – direkt daneben oder über eine Netzwerkleitung.
 
 ```lua
 -- Server: bietet den Dienst "wetter" unter dem Namen "zentrale" an

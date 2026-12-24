@@ -7,7 +7,7 @@ When fans are no longer enough, water helps. A loop of pump, radiator and water 
 1. Place a **pump** right next to water and supply it with power.
 2. Place one or more **radiators**.
 3. Install a **water block** in your computers or server blades (cooling slot). In the parts window its slot glows **blue** when coolant arrives and **yellow** when it doesn't.
-4. Connect everything with **water pipes** – see [Laying Conduits](leitungen).
+4. Connect everything with **water conduits** – see [Laying Conduits](leitungen).
 
 The pump only runs when there is something to cool. A right-click on it shows how the loop is doing.
 

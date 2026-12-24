@@ -16,9 +16,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -66,13 +70,13 @@ final class ConduitTests {
         Player p = h.makeMockPlayer(GameType.CREATIVE);
         Vec3 at = Vec3.atCenterOf(h.absolutePos(line));
         p.setPos(at.x, at.y, at.z - 2);
-        ConduitMenu menu = new ConduitMenu(1, be, Direction.EAST, be.slotOf(RED));
+        ConduitMenu menu = new ConduitMenu(1, p.getInventory(), be, Direction.EAST, be.slotOf(RED));
         int power = be.slotOf(ConduitTypes.POWER), red = be.slotOf(RED);
         h.assertTrue(menu.type(power) == ConduitTypes.POWER && menu.type(red) == RED, "Reiter fehlen");
-        h.assertTrue(menu.clickMenuButton(p, power * 4 + ConduitMenu.INSERT), "Knopf Einfügen geht nicht");
+        h.assertTrue(menu.clickMenuButton(p, ConduitMenu.button(power, ConduitMenu.INSERT)), "Knopf Einfügen geht nicht");
         h.assertTrue(menu.blocked(power) == ConduitGeometry.NO_INSERT && menu.blocked(red) == 0, "falsche Leitung umgestellt");
-        h.assertFalse(menu.clickMenuButton(p, red * 4 + ConduitMenu.INSERT), "Netzwerk hat keine Richtung");
-        menu.clickMenuButton(p, red * 4 + ConduitMenu.CONNECT);
+        h.assertFalse(menu.clickMenuButton(p, ConduitMenu.button(red, ConduitMenu.INSERT)), "Netzwerk hat keine Richtung");
+        menu.clickMenuButton(p, ConduitMenu.button(red, ConduitMenu.CONNECT));
         h.assertTrue(!be.isOpen(RED, Direction.EAST) && be.isOpen(ConduitTypes.POWER, Direction.EAST), "Netzwerk nicht getrennt");
         // Schraubenschlüssel: von Norden auf das Stromkabel zielen
         Vec3 corner = Vec3.atLowerCornerOf(h.absolutePos(line));
@@ -129,7 +133,68 @@ final class ConduitTests {
         h.succeed();
     }
 
-    private static ConduitBlockEntity line(GameTestHelper h, BlockPos pos, int... types) {
+    /** Linksklick baut nur die angezielte Leitung ab und lässt sie fallen; die letzte nimmt den Block mit. */
+    static void abbauen(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 1, 2), abs = h.absolutePos(pos);
+        ConduitBlockEntity be = line(h, pos, RED, ConduitTypes.POWER);
+        Player p = h.makeMockPlayer(GameType.SURVIVAL);
+        var state = be.getBlockState();
+        for (int t : new int[]{ConduitTypes.POWER, RED}) {
+            float[] at = ConduitGeometry.point(ConduitGeometry.fixedSlot(t));
+            Vec3 target = Vec3.atLowerCornerOf(abs).add(0.5, at[1] / 16.0, at[2] / 16.0);
+            double side = Math.signum(at[2] - 8);   // von der Seite, auf der die Leitung liegt
+            p.setPos(target.x, target.y - p.getEyeHeight(), target.z + side * 2);
+            p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, target);
+            boolean last = be.count() == 1;
+            state.getBlock().playerWillDestroy(h.getLevel(), abs, state, p);
+            boolean gone = state.onDestroyedByPlayer(h.getLevel(), abs, p, ItemStack.EMPTY, true, state.getFluidState());
+            h.assertTrue(gone == last && (last || !be.has(t)), "falsch abgebaut bei Leitung " + t);
+            h.assertItemEntityCountIs(ModItems.CONDUITS.get(t).get(), pos, 2, 1);
+        }
+        h.assertBlockPresent(Blocks.AIR, pos);
+        h.succeed();
+    }
+
+    /** Item-Pipe: Kiste → Ofen (oben) und Kiste, nichts geht verloren; Voreinstellung holt nichts; Puffer tauschen nicht. */
+    static void items(GameTestHelper h) {
+        BlockPos src = new BlockPos(1, 2, 2), a = new BlockPos(2, 2, 2), b = new BlockPos(3, 2, 2), dst = new BlockPos(4, 2, 2), oven = new BlockPos(3, 1, 2);
+        h.setBlock(src, Blocks.CHEST);
+        h.setBlock(oven, Blocks.FURNACE);
+        ChestBlockEntity from = h.getBlockEntity(src, ChestBlockEntity.class);
+        from.setItem(0, new ItemStack(Items.RAW_IRON, 40));
+        from.setItem(1, new ItemStack(Items.DIRT, 5));
+        ConduitBlockEntity first = line(h, a, ConduitTypes.ITEMS);
+        ConduitBlockEntity last = line(h, b, ConduitTypes.ITEMS, ConduitTypes.POWER);
+        h.setBlock(dst, Blocks.CHEST);   // kommt nachträglich dazu
+        ChestBlockEntity to = h.getBlockEntity(dst, ChestBlockEntity.class);
+        FurnaceBlockEntity furnace = h.getBlockEntity(oven, FurnaceBlockEntity.class);
+        h.assertTrue(first.handlerSides() == 1 << Direction.WEST.ordinal(), "Kiste nicht erkannt: " + first.handlerSides());
+        h.assertTrue(last.handlerSides() == (1 << Direction.EAST.ordinal() | 1 << Direction.DOWN.ordinal()), "Ziele nicht erkannt: " + last.handlerSides());
+        h.assertFalse(last.add(RED), "Rot und Item-Pipe teilen sich einen Platz");
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(from.countItem(Items.RAW_IRON) == 40, "ohne Einstellung schon etwas geholt");
+            first.setBlocked(ConduitTypes.ITEMS, Direction.WEST, 0);   // beides: Puffer
+            last.setBlocked(ConduitTypes.ITEMS, Direction.EAST, 0);
+            last.setBlocked(ConduitTypes.ITEMS, Direction.DOWN, ConduitGeometry.OFF);
+        });
+        h.runAfterDelay(50, () -> {
+            h.assertTrue(from.countItem(Items.RAW_IRON) == 40 && to.isEmpty(), "Puffer tauschen Items");
+            first.setBlocked(ConduitTypes.ITEMS, Direction.WEST, ConduitGeometry.NO_INSERT);
+            last.setBlocked(ConduitTypes.ITEMS, Direction.EAST, ConduitGeometry.NO_EXTRACT);
+            last.setBlocked(ConduitTypes.ITEMS, Direction.DOWN, ConduitGeometry.NO_EXTRACT);
+        });
+        h.runAfterDelay(170, () -> {
+            int iron = to.countItem(Items.RAW_IRON), smelt = furnace.getItem(0).getCount();
+            h.assertTrue(from.isEmpty(), "Kiste nicht leer");
+            h.assertTrue(iron > 0 && smelt > 0 && iron + smelt == 40, "Eisen: Kiste " + iron + ", Ofen " + smelt);
+            h.assertTrue(to.countItem(Items.DIRT) == 5 && furnace.getItem(0).is(Items.RAW_IRON), "Erde gehört nicht in den Ofen");
+            h.setBlock(dst, Blocks.STONE);
+            h.assertTrue(last.handlerSides() == 1 << Direction.DOWN.ordinal(), "Kiste weg, Anschluss noch da");
+            h.succeed();
+        });
+    }
+
+    static ConduitBlockEntity line(GameTestHelper h, BlockPos pos, int... types) {
         NetTests.conduit(h, pos, types);
         return h.getBlockEntity(pos, ConduitBlockEntity.class);
     }

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.world;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -164,7 +166,7 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
             case "bottom" -> Direction.DOWN;
             default -> {
                 Direction d = Direction.byName(name);
-                if (d == null) throw new LuaError("Ungültige Seite: " + name + " (north, south, east, west, up, down, front, back)");
+                if (d == null) throw new LuaError(tr("Ungültige Seite: ") + name + " (north, south, east, west, up, down, front, back)");
                 yield d;
             }
         };

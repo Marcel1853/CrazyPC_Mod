@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.LuaError;
 
 import java.util.ArrayList;
@@ -24,7 +26,7 @@ public final class EmptyMount implements FileSystem.Mount {
 
     @Override
     public String read(String path) {
-        throw new LuaError("Datei nicht gefunden");
+        throw new LuaError(tr("Datei nicht gefunden"));
     }
 
     @Override

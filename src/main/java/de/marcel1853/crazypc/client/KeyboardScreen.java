@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.network.ComputerActionPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,7 +27,7 @@ public class KeyboardScreen extends Screen {
     private int previewX, previewY, previewW, previewH;
 
     public KeyboardScreen(ClientComputer computer) {
-        super(Component.literal("Tippmodus"));
+        super(Component.literal(tr("Tippmodus")));
         this.computer = computer;
     }
 
@@ -45,8 +47,8 @@ public class KeyboardScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, a);
         boolean on = computer.isRunning();
         String name = computer.label.isEmpty() ? "Computer" : computer.label;
-        String text = "Tippmodus · " + name + (on ? "" : " (aus)") + "   Esc beendet · Strg+T bricht ab";
-        String button = preview ? "Vorschau aus" : "Vorschau";
+        String text = tr("Tippmodus · ") + name + (on ? "" : tr(" (aus)")) + tr("   Esc beendet · Strg+T bricht ab");
+        String button = preview ? tr("Vorschau aus") : tr("Vorschau");
         int bw = font.width(button) + 10;
         int w = font.width(text) + 26 + bw, h = 16;
         int x = (width - w) / 2, y = height - h - 26;

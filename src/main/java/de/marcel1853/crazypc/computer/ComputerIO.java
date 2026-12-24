@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.computer;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.lua.LuaError;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +17,8 @@ public abstract class ComputerIO {
     public static final String[] SIDES = {"bottom", "top", "back", "front", "left", "right"};
 
     public final ComputerHost host;
+    /** Sprache dessen, der den Computer zuletzt geöffnet hat; null = Sprache des Spiels. */
+    public volatile String language;
 
     // Redstone (Index = Seitennummer aus SIDES)
     protected final AtomicIntegerArray rsOut = new AtomicIntegerArray(6);
@@ -59,7 +63,7 @@ public abstract class ComputerIO {
 
     public static int sideIndex(String side) {
         for (int i = 0; i < SIDES.length; i++) if (SIDES[i].equals(side)) return i;
-        throw new LuaError("Ungültige Seite: " + side + " (top, bottom, left, right, front, back)");
+        throw new LuaError(tr("Ungültige Seite: ") + side + " (top, bottom, left, right, front, back)");
     }
 
     /** Wandelt eine relative Seite in eine Weltrichtung um. */

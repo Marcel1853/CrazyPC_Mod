@@ -116,8 +116,6 @@ write(f"{A}/blockstates/conduit.json", {"variants": {"": {"type": f"{NS}:conduit
 DYES = {"white": 0xF9FFFE, "orange": 0xF9801D, "magenta": 0xC74EBD, "light_blue": 0x3AB3DA, "yellow": 0xFED83D,
         "lime": 0x80C71F, "pink": 0xF38BAA, "gray": 0x474F52, "light_gray": 0x9D9D97, "cyan": 0x169C9C,
         "purple": 0x8932B8, "blue": 0x3C44AA, "brown": 0x835432, "green": 0x5E7C16, "red": 0xB02E26, "black": 0x1D1D21}
-write(f"{A}/models/item/network_cable.json", {"parent": "minecraft:item/generated", "textures": {
-    "layer0": f"{NS}:item/v2/network_cable", "layer1": f"{NS}:item/v2/network_stripe"}})
 # Ender-Netz: Funkmodul, Funkantenne, Ender-Sender (an/aus), Sendemast aus Sockel, Gitterteilen (rot/weiß) und Spitze
 for name, model in (("radio_modem", "modem"), ("radio_antenna", "antenna"), ("ender_transmitter", "ender")):
     write(f"{A}/blockstates/{name}.json", facing_variants(
@@ -133,24 +131,47 @@ write(f"{A}/blockstates/radio_mast_segment.json", {"variants": {
 write(f"{A}/blockstates/radio_mast_top.json", {"variants": {
     "red=false": {"model": b("radio_v2/mast_top")}, "red=true": {"model": b("radio_v2/mast_top")}}})
 
-def damp(rgb):
-    """Gedämpfte Kabelfarbe wie an den Leitungen im Spiel."""
-    import design_conduit_v6
-    r, g, b = design_conduit_v6.damp(rgb)
-    return r << 16 | g << 8 | b
+# Leitungen als Item: ein 3D-Stück wie im Spiel (Rohr mit Würfel), Texturen aus design_conduit_v6.py
+def line_faces(uv, end):
+    return {f: {"uv": end if f in ("west", "east") else uv, "texture": "#line"} for f in ("north", "south", "up", "down", "west", "east")}
 
 
-for dye, rgb in DYES.items():
-    write(f"{A}/items/network_cable_{dye}.json", {"model": {
-        "type": "minecraft:model", "model": f"{NS}:item/network_cable",
-        "tints": [{"type": "minecraft:constant", "value": 0xFFFFFF}, {"type": "minecraft:constant", "value": damp(rgb)}]}})
+CUBE_UV, DOT_UV, DASH_UV = [0, 4, 6, 10], [6, 10, 12, 16], [4, 0, 12, 4]
+write(f"{A}/models/item/conduit.json", {
+    "parent": "minecraft:block/block",
+    "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.8, 0.8, 0.8]}},
+    "elements": [
+        {"from": [-2, 5, 5], "to": [4, 11, 11], "faces": line_faces(DASH_UV, DOT_UV)},
+        {"from": [12, 5, 5], "to": [18, 11, 11], "faces": line_faces(DASH_UV, DOT_UV)},
+        {"from": [3.5, 3.5, 3.5], "to": [12.5, 12.5, 12.5], "faces": line_faces(CUBE_UV, CUBE_UV)}]})
+for name in ["water_pipe", "power_cable", "item_pipe"] + [f"network_cable_{dye}" for dye in DYES]:
+    write(f"{A}/models/item/{name}.json", {"parent": f"{NS}:item/conduit", "textures": {
+        "line": f"{NS}:block/conduit_v3/{name}", "particle": f"{NS}:block/conduit_v3/{name}"}})
+    write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})
+
+# Farbadapter: rotes und blaues Kabelende, dazwischen das dunkle Stück
+def adapter_part(x0, x1, y0, y1, tex, uv, end):
+    return {"from": [x0, y0, y0], "to": [x1, y1, y1], "faces": {
+        f: {"uv": end if f in ("west", "east") else uv, "texture": tex} for f in ("north", "south", "up", "down", "west", "east")}}
+
+
+write(f"{A}/models/item/cable_adapter.json", {
+    "parent": "minecraft:block/block",
+    "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.8, 0.8, 0.8]}},
+    "textures": {"a": f"{NS}:block/conduit_v3/network_cable_red", "b": f"{NS}:block/conduit_v3/network_cable_blue",
+                 "case": f"{NS}:block/conduit_v3/case", "particle": f"{NS}:block/conduit_v3/case"},
+    "elements": [
+        adapter_part(-2, 2, 5, 11, "#a", DASH_UV, DOT_UV), adapter_part(2, 6.5, 4, 12, "#a", DOT_UV, DOT_UV),
+        adapter_part(6.5, 9.5, 2.5, 13.5, "#case", [0, 0, 5.5, 5.5], [0, 0, 5.5, 5.5]),
+        adapter_part(9.5, 14, 4, 12, "#b", DOT_UV, DOT_UV), adapter_part(14, 18, 5, 11, "#b", DASH_UV, DOT_UV)]})
+write(f"{A}/items/cable_adapter.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/cable_adapter"}})
 
 BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
           "server_rack", "pump", "radiator", "tank", "power_cell",
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
 ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part",
-         "server_blade", "water_pipe", "power_cable", "water_block", "monitor_stand", "wrench"]
+         "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3"]
 
 # ---------------- Item-Definitionen ----------------
 BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "computer_v2/advanced_off",

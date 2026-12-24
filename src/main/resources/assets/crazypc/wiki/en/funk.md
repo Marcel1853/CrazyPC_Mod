@@ -1,5 +1,5 @@
 # Ender Net (Radio)
-With the Ender Net computers send each other messages **without cables** – over long distances and even into other dimensions. Every radio device needs [power](strom), e.g. via a [power cable](stromnetz).
+With the Ender Net computers send each other messages **without conduits** – over long distances and even into other dimensions. Every radio device needs [power](strom), e.g. via a [power conduit](stromnetz).
 
 ## The devices
 | Device | Range | Power | Relay |
@@ -14,7 +14,7 @@ With the Ender Net computers send each other messages **without cables** – ove
 **The sender's range counts**: an antenna reaches everything within 256 blocks – even a small radio modem that only transmits 64 blocks itself.
 
 ## Connecting a computer
-Place the radio device right next to the computer or connect it with a [network cable](leitungen). Then in your program:
+Place the radio device right next to the computer or connect it with a [network conduit](leitungen). Then in your program:
 ```lua
 enet.open()
 enet.broadcast("Hello!")

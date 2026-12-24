@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.ClientComputer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Util;
@@ -15,7 +17,7 @@ public final class Recent {
         /** „gerade eben“, „vor 5 Min.“, „vor 2 Std.“ */
         String ago() {
             long min = (Util.getMillis() - time) / 60000;
-            return min < 1 ? "gerade eben" : min < 60 ? "vor " + min + " Min." : "vor " + min / 60 + " Std.";
+            return min < 1 ? tr("gerade eben") : min < 60 ? tr("vor ") + min + tr(" Min.") : tr("vor ") + min / 60 + tr(" Std.");
         }
     }
 

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.blueprint;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -57,7 +59,7 @@ public final class LuaCompiler {
             if (from == null) return "nil";
             if (!from.def.isPure()) return var(from, l.fromPin());
             if (!exprPath.add(from.id)) {
-                warn("Werte-Bausteine im Kreis verbunden");
+                warn(tr("Werte-Bausteine im Kreis verbunden"));
                 return "nil";
             }
             String e = from.def.expr.expr(this, from, l.fromPin());
@@ -74,14 +76,14 @@ public final class LuaCompiler {
             if (n == null) return;
             if (n.def.isEvent() || n.def.isPure()) return;
             if (!onPath.add(n.id)) {
-                line("-- (Ablauf führt im Kreis zurück – hier abgebrochen)");
-                warn("Ein Ablauf führt im Kreis zurück; nutze „Wiederholen“ für Schleifen");
+                line(tr("-- (Ablauf führt im Kreis zurück – hier abgebrochen)"));
+                warn(tr("Ein Ablauf führt im Kreis zurück; nutze „Wiederholen“ für Schleifen"));
                 return;
             }
             reached.add(n.id);
             if (n.def.statement == null) {
-                line("-- unbekannter Baustein: " + n.def.id);
-                warn("Unbekannter Baustein „" + n.def.title + "“");
+                line(tr("-- unbekannter Baustein: ") + n.def.id);
+                warn(tr("Unbekannter Baustein „") + n.def.title() + "“");
             } else {
                 n.def.statement.emit(this, n);
             }
@@ -123,7 +125,7 @@ public final class LuaCompiler {
         public String num(String t) {
             String s = t.trim().replace(',', '.');
             if (s.matches("-?\\d+(\\.\\d+)?")) return s;
-            if (!s.isEmpty()) warn("„" + t + "“ ist keine Zahl – 0 wird benutzt");
+            if (!s.isEmpty()) warn(tr("„") + t + tr("“ ist keine Zahl – 0 wird benutzt"));
             return "0";
         }
 
@@ -152,12 +154,12 @@ public final class LuaCompiler {
 
     public static Result compile(Graph g, String name) {
         Ctx c = new Ctx(g);
-        c.line("-- Erzeugt von CrazyOS Blueprint aus „" + name + ".bp“.");
-        c.line("-- Nicht von Hand ändern: Die Datei wird beim Speichern des Blueprints überschrieben.");
-        c.line("-- Als Modul nutzbar: local bp = require(\"" + name + "\")");
+        c.line(tr("-- Erzeugt von CrazyOS Blueprint aus „") + name + tr(".bp“."));
+        c.line(tr("-- Nicht von Hand ändern: Die Datei wird beim Speichern des Blueprints überschrieben."));
+        c.line(tr("-- Als Modul nutzbar: local bp = require(\"") + name + "\")");
         c.line("local M = {}");
-        c.line("local V = {}      -- Werte zwischen Bausteinen");
-        c.line("local vars = {}   -- Variablen");
+        c.line(tr("local V = {}      -- Werte zwischen Bausteinen"));
+        c.line(tr("local vars = {}   -- Variablen"));
         c.line("local handlers, starts, intervals = {}, {}, {}");
         c.line("local function on(event, fn)");
         c.line("  handlers[event] = handlers[event] or {}");
@@ -172,7 +174,7 @@ public final class LuaCompiler {
             c.reached.add(n.id);
             // Ereignis ohne angeschlossenen Ablauf: nichts erzeugen (hält das Programm sonst unnötig am Laufen)
             if (!n.def.id.equals("ev_function") && !c.g.hasLinkFrom(n, "then")) {
-                c.warn("„" + n.def.title + "“ ist mit nichts verbunden");
+                c.warn(tr("„") + n.def.title() + tr("“ ist mit nichts verbunden"));
                 continue;
             }
             c.line("");
@@ -203,7 +205,7 @@ public final class LuaCompiler {
         }
 
         c.line("");
-        c.line("-- Über require geladen: nur die Funktionen liefern, nichts starten");
+        c.line(tr("-- Über require geladen: nur die Funktionen liefern, nichts starten"));
         c.line("if package and package.requiring then return M end");
         c.line("");
         if (ui) uiSetup(c);
@@ -228,17 +230,17 @@ public final class LuaCompiler {
 
         int unused = 0;
         for (Node n : g.nodes()) if (!n.def.isPure() && !c.reached.contains(n.id)) unused++;
-        if (unused > 0) c.warn(unused + (unused == 1 ? " Baustein wird" : " Bausteine werden") + " nie erreicht (kein Ereignis davor)");
+        if (unused > 0) c.warn(unused + (unused == 1 ? tr(" Baustein wird") : tr(" Bausteine werden")) + tr(" nie erreicht (kein Ereignis davor)"));
         boolean hasEvent = false;
         for (Node n : g.nodes()) if (n.def.isEvent()) hasEvent = true;
-        if (!hasEvent && !g.nodes().isEmpty()) c.warn("Kein Ereignis-Baustein – füge z. B. „Beim Start“ hinzu");
+        if (!hasEvent && !g.nodes().isEmpty()) c.warn(tr("Kein Ereignis-Baustein – füge z. B. „Beim Start“ hinzu"));
         return new Result(c.sb.toString(), c.warnings);
     }
 
     /** Hilfen für Bausteine der Oberfläche: W = Bausteine nach Namen. */
     private static void uiHelpers(Ctx c) {
         c.line("local app");
-        c.line("local W = {}      -- Bausteine der Oberfläche");
+        c.line(tr("local W = {}      -- Bausteine der Oberfläche"));
         c.line("local function put(name, values) if W[name] then W[name]:set(values) end end");
         c.line("local function at(window) return W[window] or app end");
         c.line("local function split(text)");
@@ -266,11 +268,11 @@ public final class LuaCompiler {
         for (Node n : order) {
             c.reached.add(n.id);
             if (!n.def.id.equals("ui_screen") && !names.add(n.param("name"))) {
-                c.warn("Der Name „" + n.param("name") + "“ ist doppelt – gib jedem Baustein der Oberfläche einen eigenen");
+                c.warn(tr("Der Name „") + n.param("name") + tr("“ ist doppelt – gib jedem Baustein der Oberfläche einen eigenen"));
             }
             if (n.def.id.equals("ui_window")) windows.add(n.param("name"));
             else if (!n.def.id.equals("ui_screen") && !UiNodes.inside(n).isEmpty() && !windows.contains(UiNodes.inside(n))) {
-                c.warn("Das Fenster „" + UiNodes.inside(n) + "“ gibt es nicht – „" + n.param("name") + "“ liegt auf der Hauptfläche");
+                c.warn(tr("Das Fenster „") + UiNodes.inside(n) + tr("“ gibt es nicht – „") + n.param("name") + tr("“ liegt auf der Hauptfläche"));
             }
             n.def.setup.emit(c, n);
         }

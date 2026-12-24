@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.netdev;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.DirMount;
 import de.marcel1853.crazypc.computer.FileSystem;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -29,7 +31,7 @@ public final class PoolMount implements FileSystem.Mount {
     private DirMount emptiest() {
         DirMount best = null;
         for (DirMount d : disks) if (best == null || d.freeSpace() > best.freeSpace()) best = d;
-        if (best == null) throw new LuaError("Netzwerkspeicher: keine Festplatte eingebaut");
+        if (best == null) throw new LuaError(tr("Netzwerkspeicher: keine Festplatte eingebaut"));
         return best;
     }
 
@@ -55,7 +57,7 @@ public final class PoolMount implements FileSystem.Mount {
     @Override
     public synchronized String read(String path) {
         DirMount d = holder(path);
-        if (d == null) throw new LuaError("/" + path + ": Datei nicht gefunden");
+        if (d == null) throw new LuaError("/" + path + tr(": Datei nicht gefunden"));
         return d.read(path);
     }
 
@@ -90,7 +92,7 @@ public final class PoolMount implements FileSystem.Mount {
 
     @Override
     public synchronized void delete(String path) {
-        if (path.isEmpty()) throw new LuaError("Zugriff verweigert");
+        if (path.isEmpty()) throw new LuaError(tr("Zugriff verweigert"));
         for (DirMount d : disks) if (d.exists(path)) d.delete(path);   // Ordner können auf mehreren Platten liegen
     }
 

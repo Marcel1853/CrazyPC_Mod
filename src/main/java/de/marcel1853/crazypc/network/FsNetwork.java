@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.network;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.FileSystem;
@@ -19,22 +21,26 @@ public final class FsNetwork {
 
     static void handle(FsRequestPayload p, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
+        de.marcel1853.crazypc.Lang.with(() -> player.clientInformation().language(), () -> handle(p, player));
+    }
+
+    private static void handle(FsRequestPayload p, ServerPlayer player) {
         ComputerUnit be = ModNetwork.find(player, p.pos(), p.slot());
         if (be == null || !be.isViewer(player)) return;
         Computer c = be.getComputer();
         FileSystem fs = c.fileSystem();
         String path = FileSystem.sanitize(p.path());
         if (!c.isOn() || fs == null) {
-            reply(player, p, path, false, "Der Computer ist aus.", List.of());
+            reply(player, p, path, false, tr("Der Computer ist aus."), List.of());
             return;
         }
         try {
             switch (p.op()) {
                 case FsRequestPayload.LIST -> reply(player, p, path, true, "", list(fs, path));
                 case FsRequestPayload.READ -> {
-                    if (!fs.exists(path) || fs.isDir(path)) throw new LuaError("Datei nicht gefunden: " + path);
+                    if (!fs.exists(path) || fs.isDir(path)) throw new LuaError(tr("Datei nicht gefunden: ") + path);
                     String text = fs.read(path);
-                    if (text.length() > ModNetwork.MAX_FILE) throw new LuaError("Datei ist zu groß für den Editor");
+                    if (text.length() > ModNetwork.MAX_FILE) throw new LuaError(tr("Datei ist zu groß für den Editor"));
                     reply(player, p, path, true, text, List.of());
                 }
                 case FsRequestPayload.WRITE -> {
@@ -47,20 +53,20 @@ public final class FsNetwork {
                     reply(player, p, path, true, "", List.of());
                 }
                 case FsRequestPayload.DELETE -> {
-                    if (path.isEmpty() || fs.isReadOnly(path)) throw new LuaError("Kann nicht gelöscht werden");
+                    if (path.isEmpty() || fs.isReadOnly(path)) throw new LuaError(tr("Kann nicht gelöscht werden"));
                     fs.delete(path);
                     reply(player, p, path, true, "", List.of());
                 }
                 case FsRequestPayload.MOVE, FsRequestPayload.COPY -> {
                     String to = FileSystem.sanitize(p.arg());
-                    if (fs.exists(to)) throw new LuaError("Ziel existiert schon: " + to);
+                    if (fs.exists(to)) throw new LuaError(tr("Ziel existiert schon: ") + to);
                     if (p.op() == FsRequestPayload.MOVE) fs.move(path, to);
                     else fs.copy(path, to);
                     reply(player, p, to, true, "", List.of());
                 }
                 case FsRequestPayload.NODES -> reply(player, p, path, true, "", NodeScanner.scan(fs));
                 case FsRequestPayload.DEVICES -> reply(player, p, path, true, "", devices(c));
-                default -> reply(player, p, path, false, "Unbekannte Operation", List.of());
+                default -> reply(player, p, path, false, tr("Unbekannte Operation"), List.of());
             }
         } catch (LuaError e) {
             reply(player, p, path, false, e.getMessage(), List.of());
@@ -76,7 +82,7 @@ public final class FsNetwork {
     }
 
     private static List<String> list(FileSystem fs, String path) {
-        if (!fs.isDir(path)) throw new LuaError("Kein Ordner: " + path);
+        if (!fs.isDir(path)) throw new LuaError(tr("Kein Ordner: ") + path);
         List<String> out = new ArrayList<>();
         for (String name : fs.list(path)) {
             String full = FileSystem.combine(path, name);

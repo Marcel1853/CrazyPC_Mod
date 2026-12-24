@@ -1,5 +1,5 @@
 # Ender-Netz (Funk)
-Mit dem Ender-Netz schicken sich Computer Nachrichten **ohne Kabel** – auch über weite Strecken und sogar in andere Dimensionen. Jedes Funkgerät braucht [Strom](strom), z. B. über ein [Stromkabel](stromnetz).
+Mit dem Ender-Netz schicken sich Computer Nachrichten **ohne Leitung** – auch über weite Strecken und sogar in andere Dimensionen. Jedes Funkgerät braucht [Strom](strom), z. B. über eine [Stromleitung](stromnetz).
 
 ## Die Geräte
 | Gerät | Reichweite | Strom | Weiterleiten |
@@ -14,7 +14,7 @@ Mit dem Ender-Netz schicken sich Computer Nachrichten **ohne Kabel** – auch ü
 Die **Reichweite zählt beim Sender**: Eine Antenne erreicht alles im Umkreis von 256 Blöcken – auch ein kleines Funkmodul, das selbst nur 64 Blöcke weit funkt.
 
 ## Computer anschließen
-Stell das Funkgerät direkt neben den Computer oder verbinde es mit einem [Netzwerkkabel](leitungen). Dann im Programm:
+Stell das Funkgerät direkt neben den Computer oder verbinde es mit einer [Netzwerkleitung](leitungen). Dann im Programm:
 ```lua
 enet.open()
 enet.broadcast("Hallo!")

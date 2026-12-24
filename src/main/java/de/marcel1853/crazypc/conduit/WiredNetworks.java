@@ -48,8 +48,22 @@ public final class WiredNetworks {
     /** Rechte an einem Geräteanschluss: Leitung darf ins Gerät einfügen bzw. aus ihm entnehmen. */
     static final int INSERT = 1, EXTRACT = 2;
 
+    /** Ein einzelner Anschluss: Gerät, angeschlossene Seite des Geräts, Rechte; dazu Leitungsblock und Platz der Leitung. */
+    record Link(BlockPos pos, Direction side, int rights, BlockPos conduit, int slot) {
+        /** Einstellungen des Anschlusses oder null, wenn er gerade nicht arbeitet (Redstone, nicht geladen). */
+        @Nullable ConnectorSettings active(Level level) {
+            if (!level.isLoaded(pos) || !level.isLoaded(conduit) || !(level.getBlockEntity(conduit) instanceof ConduitBlockEntity c)) return null;
+            ConnectorSettings s = c.settings(slot, side.getOpposite());
+            return s.active(level, conduit) ? s : null;
+        }
+    }
+
+    /** Farbadapter am Rand eines Netzes: Block und Farbe, in der es dahinter weitergeht. */
+    record Join(BlockPos pos, int type) {
+    }
+
     /** Ein Netz: alle angeschlossenen Geräte (Positionen der Geräteblöcke) mit den Rechten ihrer Anschlüsse. */
-    record Net(Map<BlockPos, Integer> access, int conduits, long leader) {
+    record Net(Map<BlockPos, Integer> access, List<Link> links, List<Join> joins, int conduits, long leader) {
         Set<BlockPos> devices() {
             return access.keySet();
         }
@@ -79,6 +93,8 @@ public final class WiredNetworks {
         if (known != null && known[type] != null) return known[type];
 
         Map<BlockPos, Integer> devices = new LinkedHashMap<>();
+        List<Link> links = new ArrayList<>();
+        List<Join> joins = new ArrayList<>();
         List<Long> members = new ArrayList<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         Set<Long> seen = new java.util.HashSet<>();
@@ -94,13 +110,16 @@ public final class WiredNetworks {
                 BlockEntity be = level.getBlockEntity(n);
                 if (be instanceof ConduitBlockEntity o) {
                     if (o.has(type) && seen.add(n.asLong())) queue.add(n);
-                } else if (c.isOpen(type, d) && ConduitGeometry.deviceAccepts(type, level.getBlockState(n))) {
+                    int to = c.adapterTo(type, d);
+                    if (to >= 0) joins.add(new Join(n.immutable(), to));
+                } else if (c.isOpen(type, d) && c.accepted(type, d)) {
                     int rights = ~ConduitGeometry.blocked(c.blocked(), c.slotOf(type), d) & (INSERT | EXTRACT);
-                    devices.merge(n.immutable(), rights, (a, b) -> a | b);
+                    links.add(new Link(n.immutable(), d.getOpposite(), rights, p.immutable(), c.slotOf(type)));
+                    if (c.works(type, d)) devices.merge(n.immutable(), rights, (a, b) -> a | b);
                 }
             }
         }
-        Net net = new Net(devices, members.size(), members.isEmpty() ? start.asLong() : members.get(0));
+        Net net = new Net(devices, links, joins, members.size(), members.isEmpty() ? start.asLong() : members.get(0));
         for (long m : members) byPos.computeIfAbsent(m, k -> new Net[ConduitTypes.COUNT])[type] = net;
         return net;
     }
@@ -111,7 +130,7 @@ public final class WiredNetworks {
         if (water) {
             for (Direction d : Direction.values()) {
                 BlockPos n = pos.relative(d);
-                if (level.getBlockEntity(n) instanceof ConduitBlockEntity c && c.isOpen(ConduitTypes.WATER, d.getOpposite())) out.addAll(net(level, n, ConduitTypes.WATER).devices());
+                if (level.getBlockEntity(n) instanceof ConduitBlockEntity c && c.works(ConduitTypes.WATER, d.getOpposite())) out.addAll(net(level, n, ConduitTypes.WATER).devices());
             }
         } else {
             explore(level, List.of(pos)).forEach((p, perms) -> {
@@ -177,7 +196,7 @@ public final class WiredNetworks {
             for (Direction d : Direction.values()) {
                 BlockPos n = pos.relative(d);
                 if (!level.isLoaded(n) || !(level.getBlockEntity(n) instanceof ConduitBlockEntity c)) continue;
-                for (int t = 0; t < 16; t++) if (c.isOpen(t, d.getOpposite())) out.add(new Port(t, net(level, n, t)));
+                for (int t = 0; t < 16; t++) if (c.works(t, d.getOpposite())) out.add(new Port(t, net(level, n, t)));
             }
         }
         return List.copyOf(out);
@@ -233,6 +252,7 @@ public final class WiredNetworks {
                 }
                 continue;
             }
+            for (Join j : ((Net) p.net()).joins()) offer.accept(new Port(j.type(), net(level, j.pos(), j.type())), perms);
             for (BlockPos at : ((Net) p.net()).devices()) {
                 visit.accept(at, perms);
                 if (isHub(level, at)) offer.accept(new Port(p.color(), new Hub(at, p.color())), perms);
@@ -248,7 +268,7 @@ public final class WiredNetworks {
     public static boolean hasNetworkCable(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
             if (!(level.getBlockEntity(pos.relative(d)) instanceof ConduitBlockEntity c)) continue;
-            for (int t = 0; t < 16; t++) if (c.isOpen(t, d.getOpposite())) return true;
+            for (int t = 0; t < 16; t++) if (c.works(t, d.getOpposite())) return true;
         }
         return false;
     }

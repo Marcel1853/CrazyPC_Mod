@@ -8,6 +8,7 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,9 +27,11 @@ public final class PowerNetworks {
     /** Vom Bündel jeden Tick aufgerufen; tut nur etwas auf dem ersten Bündel des Netzes. */
     static void tick(ServerLevel level, BlockPos pos) {
         WiredNetworks.Net net = WiredNetworks.net(level, pos, ConduitTypes.POWER);
-        if (net.leader() != pos.asLong() || net.devices().size() < 2) return;
+        if (net.leader() != pos.asLong() || net.links().size() < 2) return;
         List<EnergyHandler> sources = new ArrayList<>(), cells = new ArrayList<>(), sinks = new ArrayList<>();
-        for (Map.Entry<BlockPos, Integer> e : net.access().entrySet()) {
+        Map<BlockPos, Integer> access = new LinkedHashMap<>();   // nur Anschlüsse, die Redstone gerade erlaubt
+        for (WiredNetworks.Link l : net.links()) if (l.active(level) != null) access.merge(l.pos(), l.rights(), (a, b) -> a | b);
+        for (Map.Entry<BlockPos, Integer> e : access.entrySet()) {
             BlockPos p = e.getKey();
             boolean insert = (e.getValue() & WiredNetworks.INSERT) != 0, extract = (e.getValue() & WiredNetworks.EXTRACT) != 0;
             EnergyHandler h = level.getCapability(Capabilities.Energy.BLOCK, p, null);

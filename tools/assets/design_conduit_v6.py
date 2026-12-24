@@ -21,7 +21,7 @@ SLOTS = [(8 + O, 8 + O, 8 + O), (8 + O, 8 - O, 8 - O), (8 - O, 8 + O, 8 - O), (8
 DIRS = {"north": (2, -1), "south": (2, 1), "west": (0, -1), "east": (0, 1), "down": (1, -1), "up": (1, 1)}
 OPP = {"north": "south", "south": "north", "west": "east", "east": "west", "down": "up", "up": "down"}
 DARK, EDGE, DEEP = (43, 46, 54), (62, 67, 78), (24, 26, 31)
-WATER, POWER = (46, 104, 164), (196, 126, 44)
+WATER, POWER, ITEMS = (46, 104, 164), (196, 126, 44), (60, 150, 134)
 DYES = {"white": 0xF9FFFE, "orange": 0xF9801D, "magenta": 0xC74EBD, "light_blue": 0x3AB3DA, "yellow": 0xFED83D,
         "lime": 0x80C71F, "pink": 0xF38BAA, "gray": 0x474F52, "light_gray": 0x9D9D97, "cyan": 0x169C9C,
         "purple": 0x8932B8, "blue": 0x3C44AA, "brown": 0x835432, "green": 0x5E7C16, "red": 0xB02E26, "black": 0x1D1D21}
@@ -43,13 +43,14 @@ def damp(c):
 
 LINES = {"wasser": ("water_pipe", 0), "strom": ("power_cable", 1), "rot": ("network_cable_red", 2), "lime": ("network_cable_lime", 3)}
 BOLT = ["....##", "...##.", "..##..", ".####.", "..##..", ".##...", ".#...."]
+CHEST = ["######", "#....#", "######", "##..##", "######", "######", "......"]
 DROP = ["..##..", "..##..", ".####.", "######", "######", "######", ".####."]
 
 
 def cube_tile(color, kind):
     """Würfelseite 12 × 12: dunkler Rahmen, Feld mit Zeichen (Tropfen, Blitz) oder Farbquadrat (Netzwerk)."""
     img = Image.new("RGBA", (12, 12))
-    sign = DROP if kind == "wasser" else BOLT if kind == "strom" else None
+    sign = DROP if kind == "wasser" else BOLT if kind == "strom" else CHEST if kind == "items" else None
     for y in range(12):
         for x in range(12):
             d = min(x, y, 11 - x, 11 - y)
@@ -63,7 +64,7 @@ def cube_tile(color, kind):
 
 
 def pipe_tile(color, kind):
-    """Rohrseite 32 × 8, x längs. Netzwerk = dünner Streifen, Strom = Striche, Wasser = breites Band wie ein Schauglas."""
+    """Rohrseite 32 × 8, x längs. Netzwerk = dünner Streifen, Strom = Striche, Items = Quadrate, Wasser = breites Band wie ein Schauglas."""
     img = Image.new("RGBA", (32, 8))
     for y in range(8):
         for x in range(32):
@@ -72,6 +73,8 @@ def pipe_tile(color, kind):
                 c = shade(color, 1.12) if y == 3 else color
             elif kind == "strom" and y in (3, 4) and x % 8 not in (0, 7):
                 c = shade(color, 1.12) if y == 3 else color
+            elif kind == "items" and 2 <= y <= 5 and 2 <= x % 8 <= 5:
+                c = shade(color, 1.15) if y == 2 else color
             elif kind == "wasser" and 2 <= y <= 5:
                 c = shade(color, (1.25, 1.05, .95, .78)[y - 2])
             img.putpixel((x, y), (*c, 255))
@@ -102,8 +105,8 @@ CASE_UV, PLATE_UV, RIM_UV = (0, 0, 22, 22), (32, 0, 64, 32), (0, 32, 32, 35)
 
 
 def line_texture(name):
-    kind = "wasser" if name == "water_pipe" else "strom" if name == "power_cable" else "netz"
-    color = WATER if kind == "wasser" else POWER if kind == "strom" else damp(DYES[name[len("network_cable_"):]])
+    kind = "wasser" if name == "water_pipe" else "strom" if name == "power_cable" else "items" if name == "item_pipe" else "netz"
+    color = WATER if kind == "wasser" else POWER if kind == "strom" else ITEMS if kind == "items" else damp(DYES[name[len("network_cable_"):]])
     img = Image.new("RGBA", (32, 32), (*DARK, 255))
     img.paste(pipe_tile(color, kind), (0, 0))
     img.paste(cube_tile(color, kind), CUBE_UV[:2])
@@ -275,7 +278,7 @@ def bbmodel(path, sc):
 def game_textures(res):
     out = os.path.join(res, "assets/crazypc/textures/block/conduit_v3")
     os.makedirs(out, exist_ok=True)
-    for name in ["water_pipe", "power_cable"] + ["network_cable_" + d for d in DYES]:
+    for name in ["water_pipe", "power_cable", "item_pipe"] + ["network_cable_" + d for d in DYES]:
         line_texture(name).save(os.path.join(out, name + ".png"))
     case_texture().save(os.path.join(out, "case.png"))
 

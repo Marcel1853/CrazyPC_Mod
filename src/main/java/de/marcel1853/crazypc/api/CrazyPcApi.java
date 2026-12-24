@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.api;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.RomMount;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -43,16 +45,16 @@ public final class CrazyPcApi {
 
     /** Lua-Bibliothek für alle Computer: {@code registerLibrary("meinmod", m -> m.add("hallo", (c, a) -> "Hallo"))} → {@code meinmod.hallo()}. */
     public static void registerLibrary(String name, Consumer<LuaMethods> methods) {
-        if (!name.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new IllegalArgumentException("Kein gültiger Lua-Name: " + name);
+        if (!name.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new IllegalArgumentException(tr("Kein gültiger Lua-Name: ") + name);
         if (RESERVED.contains(name) || LIBRARIES.putIfAbsent(name, methods) != null) {
-            throw new IllegalArgumentException("Lua-Bibliothek gibt es schon: " + name);
+            throw new IllegalArgumentException(tr("Lua-Bibliothek gibt es schon: ") + name);
         }
     }
 
     /** Eigenes Programm für alle Computer: Datei {@code /rom/programs/<name>.lua}, im Terminal mit seinem Namen zu starten. */
     public static void registerProgram(String name, String lua) {
-        if (!name.matches("[a-z0-9_]+")) throw new IllegalArgumentException("Nur a–z, 0–9 und _: " + name);
-        if (!RomMount.get().add("programs/" + name + ".lua", lua)) throw new IllegalArgumentException("Programm gibt es schon: " + name);
+        if (!name.matches("[a-z0-9_]+")) throw new IllegalArgumentException(tr("Nur a–z, 0–9 und _: ") + name);
+        if (!RomMount.get().add("programs/" + name + ".lua", lua)) throw new IllegalArgumentException(tr("Programm gibt es schon: ") + name);
     }
 
     /** Alle angemeldeten Bibliotheken (für den Computer). */

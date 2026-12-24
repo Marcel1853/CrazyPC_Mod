@@ -29,6 +29,7 @@ public final class ModNetwork {
         r.playToClient(KeyboardPayload.TYPE, KeyboardPayload.CODEC);
         r.playToClient(ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, de.marcel1853.crazypc.security.SecurityListPayload.CODEC);
+        r.playToClient(de.marcel1853.crazypc.door.DoorStatePayload.TYPE, de.marcel1853.crazypc.door.DoorStatePayload.CODEC);
         r.playToClient(RadioPayload.TYPE, RadioPayload.CODEC);
         r.playToClient(TrackDataPayload.TYPE, TrackDataPayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
@@ -38,6 +39,7 @@ public final class ModNetwork {
         r.playToServer(ConsoleActionPayload.TYPE, ConsoleActionPayload.CODEC, ConsoleActionPayload::handle);
         r.playToServer(de.marcel1853.crazypc.security.SecurityActionPayload.TYPE, de.marcel1853.crazypc.security.SecurityActionPayload.CODEC,
                 de.marcel1853.crazypc.security.SecurityActionPayload::handle);
+        r.playToServer(de.marcel1853.crazypc.door.DoorActionPayload.TYPE, de.marcel1853.crazypc.door.DoorActionPayload.CODEC, de.marcel1853.crazypc.door.DoorActionPayload::handle);
         r.playToServer(FsRequestPayload.TYPE, FsRequestPayload.CODEC, FsNetwork::handle);
         r.playToServer(TrackRequestPayload.TYPE, TrackRequestPayload.CODEC, TrackRequestPayload::handle);
     }

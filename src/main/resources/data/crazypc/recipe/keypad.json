@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "B": "minecraft:stone_button",
+    "P": "#c:plates/iron",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "BBB",
+    "BgB",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:keypad"
+  }
+}

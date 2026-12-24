@@ -119,6 +119,7 @@ public final class SoundGroup {
         if (track != null) {
             for (ServerPlayer p : level.players()) {
                 if ((voice || voiceWaiting) && VoiceBridge.hears(p)) continue;
+                if (!p.connection.hasChannel(RadioPayload.TYPE)) continue;   // sonst stürzt der Server beim Senden ab
                 Set<BlockPos> set = pick(p, heard.getOrDefault(p.getUUID(), Set.of()));
                 if (!set.isEmpty()) now.put(p.getUUID(), set);
             }

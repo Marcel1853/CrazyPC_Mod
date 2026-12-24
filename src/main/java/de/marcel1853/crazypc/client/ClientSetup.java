@@ -42,6 +42,9 @@ public final class ClientSetup {
         modBus.addListener(MachineRenderer::registerModels);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
+                e.getBlockColors().register(java.util.List.of(ConduitView.tint(0), ConduitView.tint(1)), de.marcel1853.crazypc.core.init.ModBlocks.CONDUIT.get()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> ConduitView.tick());
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
             e.registerLayerDefinition(BOAT, BoatModel::createBoatModel);
             e.registerLayerDefinition(CHEST_BOAT, BoatModel::createChestBoatModel);
@@ -83,6 +86,7 @@ public final class ClientSetup {
         event.register(ModMenus.SECURITY.get(), SecurityScreen::new);
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
         event.register(ModMenus.LOCKER.get(), LockerScreen::new);
+        event.register(ModMenus.DOOR.get(), DoorScreen::new);
         event.register(ModMenus.CONDUIT.get(), ConduitScreen::new);
     }
 
@@ -99,6 +103,7 @@ public final class ClientSetup {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
+        event.register(de.marcel1853.crazypc.door.DoorStatePayload.TYPE, (p, ctx) -> DoorScreen.receive(p));
         event.register(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, (p, ctx) -> SecurityScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));

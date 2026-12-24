@@ -1,7 +1,7 @@
 # Laying Conduits
 You lay water, power, items, redstone and network like in Ender IO: several lines share one block and run neatly side by side. Up to **4 lines** fit into one block. Every kind has the same fixed place everywhere, even when it lies alone – so runs, corners and branches always continue straight. The lines are dark tubes with a stripe: blue for water, orange for power, teal for items, red slashes for redstone, and the conduit color for network.
 
-@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:redstone_conduit crazypc:wrench crazypc:conduit_upgrade_1
+@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:redstone_conduit crazypc:wrench crazypc:facade crazypc:conduit_upgrade_1
 
 ## How it works
 1. Take a conduit in your hand and click a block. A conduit bundle appears there.
@@ -63,6 +63,19 @@ The **redstone conduit** carries a signal any distance without losing strength. 
 - For other blocks, such as stone or machines from other mods, click the side of the block next to the conduit with the **wrench**.
 - Dust and ordinary blocks pass their signal to the conduit 1 weaker. This keeps it from feeding itself.
 - If it shares a block with other lines, its signal switches their connectors set to *with signal* or *without signal*.
+
+## Hiding conduits
+A **facade** makes conduits look like a normal block. You can walk on it, too.
+
+| Action | Effect |
+|---|---|
+| Sneak + right-click a block with the facade | copies its look, the block stays |
+| Right-click conduits with the facade | covers them |
+| Break the facade | removes only the facade, the conduits stay |
+
+All full blocks without a window of their own work, including grass blocks. Behind glass you still see the conduits.
+
+While you hold the **wrench**, all facades become invisible and you see the conduits. Sneak + right-click the air switches between all conduits and just one kind, for example power only. Then you cannot break the others by accident.
 
 ## Which lines are there?
 | Line | Purpose |

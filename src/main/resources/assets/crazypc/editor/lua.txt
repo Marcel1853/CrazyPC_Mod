@@ -386,6 +386,29 @@ isEnabled()||ist er eingeschaltet?|is it switched on?
 isActive()||hält er gerade Chunks geladen?|is it keeping chunks loaded?
 getStatus()||Zustand als Text|state as text
 getEnergy()||gespeicherter Strom in FE|stored energy in FE
+[@card_reader]
+open(sekunden)|open(seconds)|Tür öffnen, ohne Zahl so lange wie eingestellt|open the door, without a number as long as set
+close()||Tür schließen|close the door
+deny()||rot leuchten und brummen|light up red and buzz
+isOpen()||ist die Tür offen?|is the door open?
+setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis zum nächsten Mal|how long it stays open, 0 = until the next time
+getTime()||so lange bleibt sie offen|how long it stays open
+setManual(an)|setManual(on)|true = nur melden, dein Programm entscheidet|true = only report, your program decides
+isManual()||entscheidet das Programm?|does the program decide?
+getCards()||angelernte Karten: {id, name}|learned cards: {id, name}
+addCard(nummer, name)|addCard(id, name)|Karte erlauben|allow a card
+removeCard(nummer)|removeCard(id)|Karte sperren|block a card
+[@keypad]
+open(sekunden)|open(seconds)|Tür öffnen, ohne Zahl so lange wie eingestellt|open the door, without a number as long as set
+close()||Tür schließen|close the door
+deny()||rot leuchten und brummen|light up red and buzz
+isOpen()||ist die Tür offen?|is the door open?
+setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis zum nächsten Mal|how long it stays open, 0 = until the next time
+getTime()||so lange bleibt sie offen|how long it stays open
+setManual(an)|setManual(on)|true = nur melden, dein Programm entscheidet|true = only report, your program decides
+isManual()||entscheidet das Programm?|does the program decide?
+setCode(code)||neuer Code, 3 bis 8 Ziffern als Text|new code, 3 to 8 digits as text
+hasCode()||ist ein Code festgelegt?|is a code set?
 [@chat_station]
 say(text, umkreis)|say(text, range)|an alle Spieler in der Nähe schreiben|write to all players nearby
 sayAll(text)||an alle auf dem Server, höchstens alle 5 Sekunden|to everyone on the server, at most every 5 seconds
@@ -461,6 +484,8 @@ enet_message||Funknachricht: Absender, Text|radio message: sender, text
 broadcast_message||Sendung empfangen|broadcast received
 music_end||Lied ist zu Ende|song has ended
 chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device
+keycard||Karte gelesen: Nummer, Name, Spieler, bekannt, Gerät|card read: id, name, player, known, device
+keypad||Code eingegeben: Code, Spieler, richtig, Gerät|code entered: code, player, correct, device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device
 player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

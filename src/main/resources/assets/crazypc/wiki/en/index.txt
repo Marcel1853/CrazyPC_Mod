@@ -40,6 +40,7 @@ wassertank | Water Tank | crazypc:tank
 funk | Ender Net (Radio) | crazypc:radio_antenna
 chunk_anker | Chunk Anchor and Data Bunker | crazypc:chunk_anchor
 ## Devices for Computers
+tueren | Keycard and Keypad | crazypc:keycard
 chatgeraet | Chat Device | crazypc:chat_station
 sensorstation | Sensor Station | crazypc:sensor_station
 stromzaehler | Power Meter | crazypc:power_meter

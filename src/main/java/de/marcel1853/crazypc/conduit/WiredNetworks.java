@@ -112,7 +112,7 @@ public final class WiredNetworks {
                 BlockEntity be = level.getBlockEntity(n);
                 if (be instanceof ConduitBlockEntity o) {
                     if (o.has(type) && seen.add(n.asLong())) queue.add(n);
-                    int to = c.adapterTo(type, d);
+                    int to = Adapters.to(c, type, d);
                     if (to >= 0) joins.add(new Join(n.immutable(), to));
                 } else if (c.isOpen(type, d) && c.accepted(type, d)) {
                     int rights = ~ConduitGeometry.blocked(c.blocked(), c.slotOf(type), d) & (INSERT | EXTRACT);

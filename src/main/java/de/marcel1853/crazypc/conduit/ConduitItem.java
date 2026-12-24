@@ -33,7 +33,7 @@ public class ConduitItem extends Item {
         BlockPos clicked = ctx.getClickedPos();
         boolean sneaking = player != null && player.isSecondaryUseActive();
 
-        if (level.getBlockEntity(clicked) instanceof ConduitBlockEntity be) {
+        if (level.getBlockEntity(clicked) instanceof ConduitBlockEntity be && !Facades.hides(level, clicked, player)) {
             if (!sneaking && !be.has(type)) return addTo(level, clicked, be, ctx.getItemInHand(), player);
             // Diese Leitung steckt schon drin, oder der Spieler schleicht: wie ein normaler Block daneben setzen
         }
@@ -81,6 +81,7 @@ public class ConduitItem extends Item {
             if (!player.getInventory().add(back)) net.minecraft.world.level.block.Block.popResource(level, pos, back);
         }
         if (be.isEmpty()) {
+            if (be.facade() != null && player != null && !player.isCreative()) net.minecraft.world.level.block.Block.popResource(level, pos, Facades.stack(be.facade()));
             be.noDrops = true;
             level.removeBlock(pos, false);
         }

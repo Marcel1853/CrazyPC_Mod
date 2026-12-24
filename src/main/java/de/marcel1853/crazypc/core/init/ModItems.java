@@ -109,9 +109,16 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);
     public static final DeferredItem<BlockItem> PLAYER_LOCKER = ITEMS.registerSimpleBlockItem(ModBlocks.PLAYER_LOCKER);
 
+    public static final DeferredItem<BlockItem> CARD_READER = ITEMS.registerSimpleBlockItem(ModBlocks.CARD_READER);
+    public static final DeferredItem<BlockItem> KEYPAD = ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
+    public static final DeferredItem<de.marcel1853.crazypc.door.KeycardItem> KEYCARD = ITEMS.registerItem("keycard", de.marcel1853.crazypc.door.KeycardItem::new, p -> p.stacksTo(16));
+
     /** Schraubenschlüssel: Anschlüsse der Leitungen einstellen, Leitungen einzeln abbauen. */
     public static final DeferredItem<de.marcel1853.crazypc.conduit.WrenchItem> WRENCH =
             ITEMS.registerItem("wrench", de.marcel1853.crazypc.conduit.WrenchItem::new, p -> p.stacksTo(1));
+
+    /** Fassade: verdeckt Leitungen mit dem Aussehen eines Blocks. */
+    public static final DeferredItem<de.marcel1853.crazypc.conduit.FacadeItem> FACADE = ITEMS.registerItem("facade", de.marcel1853.crazypc.conduit.FacadeItem::new);
 
     /** Verbindet zwei Netzwerkkabel verschiedener Farbe an der Blockkante. */
     public static final DeferredItem<de.marcel1853.crazypc.conduit.AdapterItem> CABLE_ADAPTER =

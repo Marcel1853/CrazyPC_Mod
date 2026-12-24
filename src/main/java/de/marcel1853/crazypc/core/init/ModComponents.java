@@ -31,6 +31,19 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> BLADE_LABEL =
             COMPONENTS.registerComponentType("blade_label", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
+    /** Aussehen einer Fassade für Leitungen. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.level.block.state.BlockState>> FACADE =
+            COMPONENTS.registerComponentType("facade", b -> b.persistent(net.minecraft.world.level.block.state.BlockState.CODEC)
+                    .networkSynchronized(ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY)));
+
+    /** Welche Leitungen der Schraubenschlüssel zeigt (siehe Facades). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WRENCH_VIEW =
+            COMPONENTS.registerComponentType("wrench_view", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Nummer einer Keycard, vergeben beim ersten Kartenleser. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CARD_ID =
+            COMPONENTS.registerComponentType("card_id", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** Einstellungen eines Netzwerkgeräts (Switch, Router, Funkbrücke, Netzwerkspeicher). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.netdev.NetConfig>> NET_CONFIG =
             COMPONENTS.registerComponentType("net_config", b -> b.persistent(de.marcel1853.crazypc.netdev.NetConfig.CODEC)

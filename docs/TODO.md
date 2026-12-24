@@ -40,7 +40,7 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Ideen von Marcel
 
-Drucker, Fax, Telefon, Tablet, Keycard, Unicode und mehr stehen in [IDEEN.md](IDEEN.md).
+Drucker, Fax, Telefon, Tablet, Unicode und mehr stehen in [IDEEN.md](IDEEN.md).
 
 ## Später
 

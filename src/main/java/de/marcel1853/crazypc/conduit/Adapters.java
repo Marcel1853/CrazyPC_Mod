@@ -28,4 +28,12 @@ final class Adapters {
     static long without(long all, Direction d) {
         return all & ~(1023L << d.ordinal() * 10);
     }
+
+    /** Farbe, in der das Kabel type an Seite d weitergeht, oder −1. Zählt nur, wenn beide Bündel den Adapter kennen. */
+    static int to(ConduitBlockEntity be, int type, Direction d) {
+        if (own(be.adapters(), d) != type) return -1;
+        int to = other(be.adapters(), d);
+        ConduitBlockEntity o = be.beside(d);
+        return o != null && o.has(to) && own(o.adapters(), d.getOpposite()) == to && other(o.adapters(), d.getOpposite()) == type ? to : -1;
+    }
 }

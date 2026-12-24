@@ -1,7 +1,7 @@
 # Leitungen verlegen
 Wasser, Strom, Items, Redstone und Netzwerk verlegst du wie bei Ender IO: Mehrere Leitungen teilen sich einen Block und laufen ordentlich nebeneinander her. In einen Block passen bis zu **4 Leitungen**. Jede Art hat überall denselben festen Platz, auch wenn sie allein liegt – darum laufen Strecken, Ecken und Abzweige immer gerade weiter. Die Leitungen sind dunkle Rohre mit einem Streifen: blau für Wasser, orange für Strom, türkis für Items, rote Schrägstriche für Redstone, beim Netzwerk in ihrer Farbe.
 
-@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:redstone_conduit crazypc:wrench crazypc:conduit_upgrade_1
+@items crazypc:network_cable_red crazypc:network_cable_blue crazypc:water_pipe crazypc:item_pipe crazypc:redstone_conduit crazypc:wrench crazypc:facade crazypc:conduit_upgrade_1
 
 ## So geht's
 1. Nimm eine Leitung in die Hand und klicke auf einen Block. Dort entsteht ein Leitungsbündel.
@@ -63,6 +63,19 @@ Die **Redstoneleitung** bringt ein Signal beliebig weit, ohne dass es schwächer
 - An anderen Blöcken, etwa Stein oder Maschinen aus anderen Mods, klickst du mit dem **Schraubenschlüssel** auf die Seite des Blocks, an der die Leitung vorbeiläuft.
 - Staub und gewöhnliche Blöcke geben ihr Signal um 1 schwächer an die Leitung ab. So hält es sich nicht selbst am Leben.
 - Liegt sie mit anderen Leitungen in einem Block, schaltet ihr Signal deren Anschlüsse mit *mit Signal* oder *ohne Signal*.
+
+## Leitungen verstecken
+Eine **Fassade** lässt Leitungen wie einen normalen Block aussehen. Darauf kann man auch laufen.
+
+| Aktion | Wirkung |
+|---|---|
+| Schleichen + Rechtsklick mit der Fassade auf einen Block | übernimmt sein Aussehen, der Block bleibt stehen |
+| Rechtsklick mit der Fassade auf Leitungen | verdeckt sie |
+| Fassade abbauen | nimmt nur die Fassade ab, die Leitungen bleiben |
+
+Es gehen alle ganzen Blöcke ohne eigenes Fenster, auch Grasblöcke. Hinter Glas bleiben die Leitungen zu sehen.
+
+Hältst du den **Schraubenschlüssel** in der Hand, werden alle Fassaden unsichtbar und du siehst die Leitungen. Schleichen + Rechtsklick in die Luft wechselt zwischen allen Leitungen und nur einer Sorte, z. B. nur Strom. Die anderen kannst du dann auch nicht aus Versehen abbauen.
 
 ## Welche Leitungen gibt es?
 | Leitung | Wofür |

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "EEE",
+    "WHW"
+  ],
+  "result": {
+    "id": "crazypc:keycard",
+    "count": 4
+  }
+}

@@ -74,6 +74,42 @@ def pipe_computer():
     return outline(img)
 
 
+def keycard():
+    """Keycard: weiße Karte mit blauem Streifen, Chip und Funkzeichen."""
+    img = new()
+    rect(img, 3, 8, 28, 24, ALU[5]); bevel(img, 3, 8, 28, 24, ALU)
+    for x in range(4, 28):
+        c = mix(BLUE[3], VIOLET[3], (x - 4) / 23)
+        rect(img, x, 10, x, 13, c); px(img, x, 10, mix(c, (255, 255, 255), 0.35))
+    rect(img, 6, 16, 11, 20, (220, 176, 60)); rect(img, 6, 16, 11, 16, (255, 214, 140))
+    for x, y in ((8, 17), (8, 19), (9, 18), (6, 18), (11, 18)):
+        px(img, x, y, (150, 104, 24))
+    for r, xs in ((0, 18), (1, 21), (2, 24)):                               # Funkwellen
+        rect(img, xs, 18 - r, xs, 19 + r, BLUE[2]); px(img, xs - 1, 17 - r, BLUE[2]); px(img, xs - 1, 20 + r, BLUE[2])
+    rect(img, 6, 22, 13, 22, ALU[2])
+    return outline(img)
+
+
+def facade():
+    """Fassade: Verkleidung aus Platten, an einer Ecke offen – dahinter laufen drei Leitungen."""
+    img = new()
+    rect(img, 4, 4, 27, 27, GRAPHITE[1])
+    for i, c in enumerate(((255, 184, 77), BLUE[3], GREEN[3])):             # Leitungen
+        y = 16 + i * 4
+        rect(img, 4, y, 27, y + 1, c); rect(img, 4, y, 27, y, mix(c, (255, 255, 255), 0.4))
+    for y in range(4, 28):                                                  # Verkleidung, schräg abgeschnitten
+        for x in range(4, 28):
+            if x + y < 38:
+                row = (y - 4) // 6
+                seam = (y - 4) % 6 == 5 or (x - 4 + row % 2 * 4) % 8 == 7
+                px(img, x, y, ALU[1] if seam else ALU[4] if (y - 4) % 6 == 0 else ALU[3])
+            elif x + y < 40:
+                px(img, x, y, GRAPHITE[0])
+    for x in range(4, 28):
+        px(img, x, 4, ALU[5] if x < 28 else ALU[3])
+    return outline(img)
+
+
 def floppy():
     img = new()
     rect(img, 4, 4, 27, 27, (30, 34, 44)); bevel(img, 4, 4, 27, 27, GRAPHITE)
@@ -186,7 +222,7 @@ ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": h
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
          "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
-         "coolant": coolant(), "pipe_computer": pipe_computer()}
+         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "facade": facade()}
 for t in (1, 2, 3):
     ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)

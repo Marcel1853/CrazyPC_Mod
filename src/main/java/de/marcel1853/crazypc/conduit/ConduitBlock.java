@@ -23,6 +23,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
@@ -78,8 +79,22 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        ConduitGeometry.Arms arms = arms(level, pos);
-        return arms == null ? EMPTY_SHAPE : ConduitGeometry.shape(arms);
+        ConduitGeometry.Arms all = arms(level, pos);
+        if (all == null) return EMPTY_SHAPE;
+        int mask = Facades.mask(ctx);
+        if (mask == 0 && facade(level, pos) != null) return Shapes.block();
+        ConduitGeometry.Arms arms = Facades.only(all, mask);
+        return arms == null ? Shapes.empty() : ConduitGeometry.shape(arms);   // ausgeblendete Leitungen trifft man auch nicht
+    }
+
+    /** Laufen kann man immer auf dem, was wirklich da ist – egal, was der Schraubenschlüssel zeigt. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return getShape(state, level, pos, CollisionContext.empty());
+    }
+
+    private static @Nullable BlockState facade(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof ConduitBlockEntity be ? be.facade() : null;
     }
 
     @Override
@@ -133,7 +148,7 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity be)) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity be) || Facades.hides(level, pos, player)) return InteractionResult.PASS;
         ItemStack held = player.getMainHandItem();
         if (!held.isEmpty() && !held.is(ModItems.WRENCH.get())) return InteractionResult.PASS;   // Leitung in der Hand: dazulegen
         Vec3 local = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
@@ -162,13 +177,14 @@ public class ConduitBlock extends BaseEntityBlock {
     /** Mittlere Maustaste: die Leitung, auf die der Spieler zielt (das Bündel selbst hat kein Item). */
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        if (Facades.hides(level, pos, player)) return Facades.stack(facade(level, pos));
         int type = aimed(level, pos, player);
         return type < 0 ? ItemStack.EMPTY : new ItemStack(ModItems.CONDUITS.get(type).get());
     }
 
     /** Leitung, auf die der Spieler zielt (bei Kasten oder Platte die nächstgelegene), oder −1 bei leerem Bündel. */
     public static int aimed(BlockGetter level, BlockPos pos, Player player) {
-        ConduitGeometry.Arms arms = arms(level, pos);
+        ConduitGeometry.Arms arms = Facades.only(arms(level, pos), Facades.mask(player));
         if (arms == null) return -1;
         Vec3 eye = player.getEyePosition().subtract(pos.getX(), pos.getY(), pos.getZ());
         return ConduitGeometry.hitType(arms, eye, eye.add(player.getViewVector(1).scale(player.blockInteractionRange() + 2)));
@@ -192,18 +208,26 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (player.preventsBlockDrops() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be && be.count() <= 1) be.noDrops = true;
+        if (player.preventsBlockDrops() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be && be.count() <= 1 && !Facades.hides(level, pos, player)) be.noDrops = true;
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    /** Abbauen nimmt nur die angezielte Leitung heraus; erst mit der letzten verschwindet der Block. */
+    /** Abbauen nimmt erst die Fassade ab, dann nur die angezielte Leitung heraus; erst mit der letzten verschwindet der Block. */
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack tool, boolean willHarvest, FluidState fluid) {
+        if (Facades.hides(level, pos, player)) {   // zuerst nur die Fassade
+            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) {
+                if (!player.preventsBlockDrops()) Block.popResource(level, pos, Facades.stack(be.facade()));
+                be.setFacade(null);
+            }
+            return false;
+        }
         if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity be) || be.count() <= 1) {
             return super.onDestroyedByPlayer(state, level, pos, player, tool, willHarvest, fluid);
         }
         if (!level.isClientSide()) {   // der Client bekommt den neuen Inhalt vom Server
             int type = aimed(level, pos, player);
+            if (type < 0) return false;
             be.remove(type);
             if (!player.preventsBlockDrops()) Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(type).get()));
         }
@@ -216,7 +240,7 @@ public class ConduitBlock extends BaseEntityBlock {
      */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        if (random.nextInt(45) != 0 || !(level.getBlockEntity(pos) instanceof ConduitBlockEntity be) || !be.has(ConduitTypes.POWER)) return;
+        if (random.nextInt(45) != 0 || !(level.getBlockEntity(pos) instanceof ConduitBlockEntity be) || !be.has(ConduitTypes.POWER) || be.facade() != null) return;
         ConduitGeometry.Arms arms = arms(level, pos);
         if (arms == null) return;
         for (int i = 0; i < arms.types().length; i++) {

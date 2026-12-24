@@ -8,6 +8,8 @@ import de.marcel1853.crazypc.conduit.ConduitGeometry;
 import de.marcel1853.crazypc.conduit.ConduitGeometry.Arms;
 import de.marcel1853.crazypc.conduit.ConduitGeometry.Part;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
+import de.marcel1853.crazypc.conduit.Facades;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -68,10 +70,16 @@ public final class ConduitModel implements DynamicBlockStateModel {
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
         ModelData data = level.getModelData(pos);
+        BlockState facade = data.get(ConduitBlockEntity.FACADE);
+        int view = ConduitView.mask;
+        if (facade != null && view == 0) {
+            Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(facade).collectParts(level, pos, facade, random, parts);
+            if (facade.canOcclude()) return;   // hinter Glas bleiben die Leitungen zu sehen
+        }
         Integer types = data.get(ConduitBlockEntity.CONTENT), slots = data.get(ConduitBlockEntity.SLOTS);
         Long blocked = data.get(ConduitBlockEntity.BLOCKED);
         if (types == null || slots == null || blocked == null || types == 0) return;
-        Arms arms = ConduitGeometry.arms(types, blocked, slots, new ConduitGeometry.Neighbours() {
+        Arms arms = Facades.only(ConduitGeometry.arms(types, blocked, slots, new ConduitGeometry.Neighbours() {
             @Override
             public int conduitTypes(Direction d) {
                 Integer c = level.getModelData(pos.relative(d)).get(ConduitBlockEntity.CONTENT);
@@ -94,7 +102,8 @@ public final class ConduitModel implements DynamicBlockStateModel {
                 Long a = data.get(ConduitBlockEntity.ADAPTERS);
                 return a == null ? 0 : a;
             }
-        });
+        }), view);
+        if (arms == null) return;
         Integer[] partners = new Integer[arms.types().length * 6];
         for (int i = 0; i < arms.types().length; i++) {
             for (Direction d : Direction.values()) {

@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import de.marcel1853.crazypc.conduit.ConduitBlock;
 import de.marcel1853.crazypc.conduit.ConduitGeometry;
+import de.marcel1853.crazypc.conduit.Facades;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -23,7 +24,8 @@ final class ConduitOutline {
     static void extract(ExtractBlockOutlineRenderStateEvent event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || !(event.getBlockState().getBlock() instanceof ConduitBlock)) return;
-        ConduitGeometry.Arms arms = ConduitBlock.arms(event.getLevel(), event.getBlockPos());
+        if (Facades.hides(event.getLevel(), event.getBlockPos(), mc.player)) return;   // Fassade: Umriss wie jeder Block
+        ConduitGeometry.Arms arms = Facades.only(ConduitBlock.arms(event.getLevel(), event.getBlockPos()), Facades.mask(mc.player));
         if (arms == null) return;
         VoxelShape shape = ConduitGeometry.shape(arms, ConduitBlock.aimed(event.getLevel(), event.getBlockPos(), mc.player));
         event.addCustomRenderer((state, out, pose, level) -> {

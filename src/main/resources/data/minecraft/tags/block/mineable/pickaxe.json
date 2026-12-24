@@ -48,6 +48,8 @@
     "crazypc:chat_station",
     "crazypc:sensor_station",
     "crazypc:power_meter",
-    "crazypc:player_locker"
+    "crazypc:player_locker",
+    "crazypc:card_reader",
+    "crazypc:keypad"
   ]
 }

@@ -18,13 +18,6 @@ Gesammelt am 24.12.2026. Hier steht, was noch kommt; Fertiges wandert nach `ERLE
 - [ ] Erst am PC koppeln. Der PC muss laufen und über Funk erreichbar sein, sonst zeigt es „Keine Verbindung“
 - [ ] Sicherheitsblock beachten: Wer nicht ins Netz darf, kommt auch mit dem Tablet nicht hinein
 
-## Keycard und Türen
-
-- [ ] **Keycard** mit Kartenleser: Eine bestimmte Karte öffnet eine Tür. Muss **ohne Programmieren** gehen – Karte am Leser anlernen, fertig
-- [ ] **Nummernpad** als fertiger Block: Code einstellen, Tür geht auf
-- [ ] Passt zum Sicherheitsblock, den es schon gibt: Wer dort erlaubt ist, kommt auf Wunsch auch ohne Karte hinein
-- [ ] Wer möchte, kann beides auch in Lua und Blueprint auslesen (Karte, Spieler, Code)
-
 ## Unicode im Terminal
 
 - [ ] Alle Schriftzeichen tippen und anzeigen, auch Kyrillisch, Griechisch, Chinesisch und Emojis. Anzeigen geht schon teilweise, tippen nur Zeichen bis „ÿ“

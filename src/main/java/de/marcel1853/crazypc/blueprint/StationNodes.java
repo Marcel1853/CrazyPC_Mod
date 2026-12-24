@@ -98,5 +98,23 @@ final class StationNodes {
         action(lib.def("ac_plant_on", "Kraftwerk schalten", Category.ACTION, "Schaltet ein Kraftwerk der Mod Powah ein oder aus. Gerät leer = erstes gefundenes")
                 .execIn().in("geraet", "Kraftwerk", PinType.TEXT, "").in("an", "An", PinType.BOOL, "true"), "power_plant",
                 (c, n) -> "setActive(" + c.in(n, "an") + ")");
+
+        lib.def("ev_keycard", "Keycard gelesen", Category.EVENT, "Jemand hat eine Karte an einen gekoppelten Kartenleser gehalten")
+                .event("keycard").execOut("then", "").out("nummer", "Nummer", PinType.NUMBER).out("spieler", "Spieler", PinType.TEXT).out("bekannt", "Bekannt", PinType.BOOL)
+                .gen((c, n) -> {
+                    c.line(c.var(n, "nummer") + ", " + c.var(n, "spieler") + ", " + c.var(n, "bekannt") + " = args[1], args[3], args[4]");
+                    c.flow(n, "then");
+                });
+        lib.def("ev_keypad", "Code eingegeben", Category.EVENT, "Jemand hat an einem gekoppelten Nummernpad einen Code eingegeben")
+                .event("keypad").execOut("then", "").out("spieler", "Spieler", PinType.TEXT).out("richtig", "Richtig", PinType.BOOL)
+                .gen((c, n) -> {
+                    c.line(c.var(n, "spieler") + ", " + c.var(n, "richtig") + " = args[2], args[3]");
+                    c.flow(n, "then");
+                });
+        lib.def("ac_door_open", "Tür öffnen", Category.ACTION, "Öffnet die Tür am Kartenleser oder Nummernpad. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Türschloss", PinType.TEXT, "").in("sekunden", "Sekunden", PinType.NUMBER, "3").execOut("then", "").gen((c, n) -> {
+                    c.line("do local d = " + device(c, n, "geraet", "card_reader") + " or " + device(c, n, "geraet", "keypad") + " if d then d.open(" + c.in(n, "sekunden") + ") end end");
+                    c.flow(n, "then");
+                });
     }
 }

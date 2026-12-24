@@ -176,6 +176,10 @@ shaped("sensor_station", [" L ", "gHg", "P1P"])
 shaped("power_meter", ["PgP", "WHW", "P1P"])
 shaped("player_locker", ["PTP", "g1g", "PHP"], T=M + "chest")
 
+shaped("card_reader", ["EgE", "WHW", "P1P"])
+shaped("keypad", ["BBB", "BgB", "P1P"], B=M + "stone_button")
+shaped("keycard", ["EEE", "WHW"], 4)
+
 # ================ Leitungen ================
 shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)
 shaped("power_cable", ["UUU", "CRC", "UUU"], 8)
@@ -183,6 +187,7 @@ shaped("redstone_conduit", ["UUU", "RWR", "UUU"], 8)
 shaped("water_pipe", ["CUC", "ggg", "CUC"], 8)
 shaped("item_pipe", ["PUP", "gTg", "PUP"], 8, T=M + "hopper")
 shaped("cable_adapter", ["UKU"], 2)
+shaped("facade", ["PUP", "U U", "PUP"], 8, category="building")
 DYES = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan",
         "purple", "blue", "brown", "green", "red", "black"]
 for dye in DYES:

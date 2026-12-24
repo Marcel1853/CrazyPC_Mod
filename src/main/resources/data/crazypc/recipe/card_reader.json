@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "EgE",
+    "WHW",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:card_reader"
+  }
+}

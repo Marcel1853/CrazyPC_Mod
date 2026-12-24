@@ -78,6 +78,10 @@ public final class CrazyGameTests {
             add(r, "item_pipe_computer", StationTests::itemPipe);
             add(r, "festplatte_umzug", StationTests::umzug);
             add(r, "powah_kraftwerke", StationTests::powah);
+            add(r, "tuer_karte", DoorTests::karte);
+            add(r, "fassade", FacadeTests::fassade);
+            add(r, "tuer_code", DoorTests::code);
+            add(r, "tuer_programm", DoorTests::programm);
             add(r, "solar", SolarTests::solar);
             add(r, "geraete_strom", SolarTests::geraeteStrom);
             add(r, "anzeigen", SolarTests::anzeigen);

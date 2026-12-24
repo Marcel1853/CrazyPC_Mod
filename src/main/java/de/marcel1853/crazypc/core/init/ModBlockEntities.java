@@ -85,6 +85,10 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PlayerLocker>> PLAYER_LOCKER =
             BLOCK_ENTITIES.register("player_locker", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PlayerLocker::new, ModBlocks.PLAYER_LOCKER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.CardReader>> CARD_READER =
+            BLOCK_ENTITIES.register("card_reader", () -> new BlockEntityType<>(de.marcel1853.crazypc.door.CardReader::new, ModBlocks.CARD_READER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.Keypad>> KEYPAD =
+            BLOCK_ENTITIES.register("keypad", () -> new BlockEntityType<>(de.marcel1853.crazypc.door.Keypad::new, ModBlocks.KEYPAD.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConduitBlockEntity>> CONDUIT =
             BLOCK_ENTITIES.register("conduit", () -> new BlockEntityType<>(ConduitBlockEntity::new, ModBlocks.CONDUIT.get()));
 }

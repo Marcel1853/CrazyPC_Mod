@@ -6,6 +6,16 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Keycard, Nummernpad und Fassaden (24.12.2026)
+
+- [x] Kartenleser und Keycard: Karte einmal davorhalten, fertig; Karten sperren, benennen, Öffnungszeit einstellen
+- [x] Nummernpad: Code mit 3 bis 8 Ziffern, sperrt sich nach 3 falschen Versuchen; der Code verlässt den Server nie
+- [x] Beide öffnen die Tür daneben wie ein Knopf, auf Wunsch gilt der eigene Sicherheitsblock
+- [x] Computer steuern ein Schloss nur, wenn der Besitzer sie gekoppelt hat – sonst könnte jeder seinen eigenen davorstellen
+- [x] Fassaden: Leitungen hinter ganzen Blöcken verstecken; der Schraubenschlüssel zeigt sie, alle oder nur eine Sorte
+- [x] Serverabsturz behoben: Ein Spieler ohne die Musik-Nachricht neben einem Radio legte den Server lahm
+- [x] Rezepte, Editor-Vorschläge, Blueprint-Bausteine, Wiki auf Deutsch und Englisch, 4 neue Spieltests
+
 ## Geräte für Computer und Umzug auf eine neue Festplatte (24.12.2026)
 
 - [x] Chat-Gerät: Chat im Umkreis mitlesen, antworten, Hinweis einblenden, geheime Befehle des Besitzers; Bremse gegen Spam

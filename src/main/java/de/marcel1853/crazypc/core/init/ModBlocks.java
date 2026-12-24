@@ -135,6 +135,11 @@ public final class ModBlocks {
             BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> PLAYER_LOCKER =
             BLOCKS.registerBlock("player_locker", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PlayerLocker::new, false), ModBlocks::machine);
+    /** Türschlösser: Kartenleser und Nummernpad, so schwer abzubauen wie der Sicherheitsblock. */
+    public static final DeferredBlock<de.marcel1853.crazypc.door.DoorLockBlock> CARD_READER =
+            BLOCKS.registerBlock("card_reader", p -> new de.marcel1853.crazypc.door.DoorLockBlock(p, de.marcel1853.crazypc.door.CardReader::new), p -> machine(p).strength(10.0f, 1200.0f));
+    public static final DeferredBlock<de.marcel1853.crazypc.door.DoorLockBlock> KEYPAD =
+            BLOCKS.registerBlock("keypad", p -> new de.marcel1853.crazypc.door.DoorLockBlock(p, de.marcel1853.crazypc.door.Keypad::new), p -> machine(p).strength(10.0f, 1200.0f));
     /** Leitungsbündel – wird nur über die Leitungs-Items gesetzt, hat kein eigenes Item. */
     public static final DeferredBlock<ConduitBlock> CONDUIT =
             BLOCKS.registerBlock("conduit", ConduitBlock::new,

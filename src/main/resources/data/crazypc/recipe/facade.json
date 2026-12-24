@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#c:plates/iron",
+    "U": "crazypc:rubber"
+  },
+  "pattern": [
+    "PUP",
+    "U U",
+    "PUP"
+  ],
+  "result": {
+    "id": "crazypc:facade",
+    "count": 8
+  }
+}

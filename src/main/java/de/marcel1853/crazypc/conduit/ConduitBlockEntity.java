@@ -4,8 +4,8 @@ import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.Level;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.Level;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
@@ -38,11 +37,15 @@ public class ConduitBlockEntity extends BlockEntity {
     /** Für das Modell: Farbadapter, siehe {@link Adapters}. */
     public static final ModelProperty<Long> ADAPTERS = new ModelProperty<>();
 
+    /** Für das Modell: Block, mit dem eine Fassade die Leitungen verdeckt. */
+    public static final ModelProperty<BlockState> FACADE = new ModelProperty<>();
+
     private int types;
     private int slots;
     private long blocked;
     private int sides;
     private long adapters;
+    private @Nullable BlockState facade;
     /** Einstellungen je Platz · 6 + Seite, nur wenn etwas eingestellt ist. */
     private final Map<Integer, ConnectorSettings> settings = new HashMap<>();
     /** Steuert die Item-Pipe, solange ein Mini-PC steckt ({@link #hasController}). */
@@ -79,6 +82,16 @@ public class ConduitBlockEntity extends BlockEntity {
         return types == 0;
     }
 
+    /** Aussehen der Fassade oder null. */
+    public @Nullable BlockState facade() {
+        return facade;
+    }
+
+    public void setFacade(@Nullable BlockState look) {
+        facade = look;
+        changed();
+    }
+
     public int slots() {
         return slots;
     }
@@ -101,7 +114,7 @@ public class ConduitBlockEntity extends BlockEntity {
         if (type == ConduitTypes.ITEMS) {   // erst einmal nur einfügen, sonst räumt die Pipe sofort jede Kiste aus
             for (Direction d : Direction.values()) blocked = ConduitGeometry.withBlocked(blocked, slotOf(type), d, ConduitGeometry.NO_EXTRACT);
         }
-        sides = findSides();
+        sides = HandlerSides.find(this, sides);
         changed();
         return true;
     }
@@ -112,7 +125,7 @@ public class ConduitBlockEntity extends BlockEntity {
         for (Direction d : Direction.values()) if (Adapters.own(adapters, d) == type) removeAdapter(d, true);
         types &= ~(1 << type);
         int s = slotOf(type);
-        sides = findSides();
+        sides = HandlerSides.find(this, sides);
         if (s >= 0) {
             slots = ConduitGeometry.withSlot(slots, s, -1);
             for (Direction d : Direction.values()) blocked = ConduitGeometry.withBlocked(blocked, s, d, 0);   // neue Leitung: wieder alles offen
@@ -127,27 +140,9 @@ public class ConduitBlockEntity extends BlockEntity {
         return sides;
     }
 
-    private int findSides() {
-        if (!(level instanceof ServerLevel sl)) return sides;
-        int found = 0;
-        for (Direction d : Direction.values()) {
-            BlockPos n = worldPosition.relative(d);
-            if (!sl.isLoaded(n)) {   // nicht geladen: Stand behalten
-                found |= sides & (1 | 1 << 6 | 1 << 12 | 1 << 18) << d.ordinal();
-                continue;
-            }
-            if (has(ConduitTypes.REDSTONE) && !sl.isEmptyBlock(n)) found |= sides & 1 << d.ordinal() + 12;
-            Direction to = d.getOpposite();
-            if (has(ConduitTypes.ITEMS) && sl.getCapability(Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
-            if (has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
-            if (has(ConduitTypes.POWER) && PowerNetworks.foreign(sl, n, to) != null) found |= 1 << d.ordinal() + 18;
-        }
-        return found;
-    }
-
     /** Server: nachsehen, ob Inventare oder Tanks daneben hinzukamen oder wegfielen. */
     void refreshSides() {
-        int now = findSides();
+        int now = HandlerSides.find(this, sides);
         if (now == sides) return;
         sides = now;
         changed();
@@ -203,7 +198,7 @@ public class ConduitBlockEntity extends BlockEntity {
         return adapters;
     }
 
-    private @Nullable ConduitBlockEntity beside(Direction d) {
+    @Nullable ConduitBlockEntity beside(Direction d) {
         return level != null && level.isLoaded(worldPosition.relative(d))
                 && level.getBlockEntity(worldPosition.relative(d)) instanceof ConduitBlockEntity o ? o : null;
     }
@@ -229,14 +224,6 @@ public class ConduitBlockEntity extends BlockEntity {
         }
         if (drop && level != null) Block.popResource(level, worldPosition, new ItemStack(ModItems.CABLE_ADAPTER.get()));
         if (!isRemoved()) changed();
-    }
-
-    /** Farbe, in der das Kabel type an Seite d weitergeht, oder −1. Zählt nur, wenn beide Bündel den Adapter kennen. */
-    int adapterTo(int type, Direction d) {
-        if (Adapters.own(adapters, d) != type) return -1;
-        int to = Adapters.other(adapters, d);
-        ConduitBlockEntity o = beside(d);
-        return o != null && o.has(to) && Adapters.own(o.adapters, d.getOpposite()) == to && Adapters.other(o.adapters, d.getOpposite()) == type ? to : -1;
     }
 
     // ------------------------------------------------------------------ Einstellungen der Anschlüsse
@@ -317,10 +304,18 @@ public class ConduitBlockEntity extends BlockEntity {
     public void onLoad() {   // kommt ein Nachbarchunk dazu, geht das Netz dort weiter
         super.onLoad();
         if (level instanceof ServerLevel) WiredNetworks.invalidate();
+        else Facades.LOADED.add(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        Facades.LOADED.remove(this);
     }
 
     @Override
     public void onChunkUnloaded() {
+        Facades.LOADED.remove(this);
         if (level instanceof ServerLevel) WiredNetworks.invalidate();
     }
 
@@ -331,6 +326,7 @@ public class ConduitBlockEntity extends BlockEntity {
             for (int t : ConduitTypes.ordered(types)) {
                 Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(t).get()));
             }
+            if (facade != null) Block.popResource(level, pos, Facades.stack(facade));
         }
         for (Direction d : Direction.values()) removeAdapter(d, true);
         settings.values().forEach(this::dropUpgrade);
@@ -341,7 +337,7 @@ public class ConduitBlockEntity extends BlockEntity {
 
     @Override
     public ModelData getModelData() {
-        return ModelData.builder().with(CONTENT, types).with(SLOTS, slots).with(BLOCKED, blocked).with(HANDLER_SIDES, sides).with(ADAPTERS, adapters).build();
+        return ModelData.builder().with(CONTENT, types).with(SLOTS, slots).with(BLOCKED, blocked).with(HANDLER_SIDES, sides).with(ADAPTERS, adapters).with(FACADE, facade).build();
     }
 
     @Override
@@ -353,6 +349,7 @@ public class ConduitBlockEntity extends BlockEntity {
         if (signalPower != 0) out.putInt("Signal", signalPower);
         if (sides != 0) out.putInt("ItemSides", sides);
         if (adapters != 0) out.putLong("Adapters", adapters);
+        out.storeNullable("Facade", BlockState.CODEC, facade);
         settings.values().removeIf(ConnectorSettings::isDefault);
         pipes.save(out);
         if (settings.isEmpty()) return;
@@ -369,6 +366,8 @@ public class ConduitBlockEntity extends BlockEntity {
         super.loadAdditional(in);
         int oldTypes = types, oldSlots = slots, oldSides = sides;
         long oldBlocked = blocked, oldAdapters = adapters;
+        BlockState oldFacade = facade;
+        facade = in.read("Facade", BlockState.CODEC).orElse(null);
         types = in.getIntOr("Types", 0);
         slots = in.getIntOr("Slots", 0);
         sides = in.getIntOr("ItemSides", 0);
@@ -381,7 +380,7 @@ public class ConduitBlockEntity extends BlockEntity {
         for (ValueInput i : in.childrenListOrEmpty("Connectors")) settings.put(i.getIntOr("At", 0), ConnectorSettings.load(i));
         blocked = ConduitGeometry.withDisabled(blocked, in.getIntOr("Disabled", 0));   // Stand bis 0.1.0: ganze Seiten abgeklemmt
         if (level != null && level.isClientSide() && (oldTypes != types || oldBlocked != blocked || oldSlots != slots || oldSides != sides
-                || oldAdapters != adapters)) {
+                || oldAdapters != adapters || oldFacade != facade)) {
             requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }

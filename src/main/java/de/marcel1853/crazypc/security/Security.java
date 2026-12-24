@@ -137,6 +137,8 @@ public final class Security {
 
     private static void onUse(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !guarded(event.getLevel().getBlockState(event.getPos()))) return;
+        // Vor einem Türschloss steht gerade jemand ohne Rechte – ob er hineindarf, entscheidet das Schloss selbst
+        if (event.getLevel().getBlockState(event.getPos()).getBlock() instanceof de.marcel1853.crazypc.door.DoorLockBlock) return;
         if (!check(player, event.getPos())) event.setCanceled(true);
     }
 

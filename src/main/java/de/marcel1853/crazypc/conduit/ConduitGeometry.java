@@ -3,6 +3,8 @@ package de.marcel1853.crazypc.conduit;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
@@ -180,17 +182,39 @@ public final class ConduitGeometry {
     /** Alle Quader des Bündels (ohne Farbe) – für die Form. */
     public static List<float[]> boxes(Arms arms) {
         List<float[]> out = new ArrayList<>();
+        for (int i = 0; i < arms.types().length; i++) addBoxes(out, arms, i);
+        return out;
+    }
+
+    /** Quader der i-ten Leitung. */
+    private static void addBoxes(List<float[]> out, Arms arms, int i) {
+        if (arms.slots()[i] < 0) return;
+        float[] p = point(arms.slots()[i]);
+        out.add(core(p));
+        for (Direction d : Direction.values()) {
+            if ((arms.masks()[i] & (1 << d.ordinal())) == 0) continue;
+            out.add(arm(p, d));
+            if ((arms.plates() & (1 << d.ordinal())) != 0) out.add(plate(p, d));
+        }
+    }
+
+    /** Art der Leitung, die der Strahl von from nach to (im Block, 0–1) zuerst trifft, oder −1. */
+    public static int hitType(Arms arms, Vec3 from, Vec3 to) {
+        int best = -1;
+        double bestDist = Double.MAX_VALUE;
         for (int i = 0; i < arms.types().length; i++) {
-            if (arms.slots()[i] < 0) continue;
-            float[] p = point(arms.slots()[i]);
-            out.add(core(p));
-            for (Direction d : Direction.values()) {
-                if ((arms.masks()[i] & (1 << d.ordinal())) == 0) continue;
-                out.add(arm(p, d));
-                if ((arms.plates() & (1 << d.ordinal())) != 0) out.add(plate(p, d));
+            List<float[]> own = new ArrayList<>();
+            addBoxes(own, arms, i);
+            for (float[] b : own) {
+                AABB box = new AABB(b[0] / 16, b[1] / 16, b[2] / 16, b[3] / 16, b[4] / 16, b[5] / 16);
+                double dist = box.contains(from) ? 0 : box.clip(from, to).map(from::distanceToSqr).orElse(Double.MAX_VALUE);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    best = arms.types()[i];
+                }
             }
         }
-        return out;
+        return best;
     }
 
     /** Seite, auf die ein Treffpunkt (0–1 im Block) am ehesten zeigt – für das An- und Abklemmen. */

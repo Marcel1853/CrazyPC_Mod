@@ -82,6 +82,7 @@ final class WallTests {
         r.insert(0, NetTests.blade(drive + 1));
         r.insert(1, NetTests.blade(drive + 2));
         h.setBlock(new BlockPos(3, 1, 3), (holo ? ModBlocks.HOLO_CONSOLE : ModBlocks.SERVER_CONSOLE).get());
+        TestRig.power(h, new BlockPos(3, 1, 3));
         TestRig.script(h, drive, """
                 local name
                 for _, n in ipairs(peripheral.getNames()) do if n:find("server_console") then name = n end end

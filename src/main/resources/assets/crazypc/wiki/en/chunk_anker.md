@@ -1,12 +1,15 @@
 # Chunk Anchor and Data Bunker
-The **chunk anchor** keeps the **3 × 3 chunks** around it loaded – even when no player is nearby. Machines, computers and radio devices keep running there.
+The **chunk anchor** keeps **1 to 49 chunks** around it loaded – even when no player is nearby. Machines, computers and radio devices keep running there.
 
 @items crazypc:chunk_anchor
 
 ## Operation
-- Needs a lot of [power](strom): **500 FE/t**. Without power it switches off and releases the chunks.
+- Needs a **running computer**: right next to it or connected by network cable. Without one it switches off.
+- Needs a lot of [power](strom): **60 FE/t per chunk** (9 chunks = 540 FE/t, 49 chunks = 2940 FE/t). Without power it switches off.
+- The computer itself has to stand in a selected chunk, otherwise everything stops once no player is nearby.
 - While running, the core and lamps glow and a grid of 3 × 3 fields floats above it.
-- Right-click shows the status.
+- Right-click opens the window: click chunks on the map, pick a size, switch it on and off.
+- With Lua: `peripheral.find("chunk_anchor")`, then for example `setRadius(2)`, `setChunk(1, 0, true)`, `setEnabled(false)` or `getStatus()`.
 
 > Note: The chunk anchor **cannot be crafted**. It only exists in the data bunker.
 

@@ -16,4 +16,9 @@ public interface ConduitTarget {
     default boolean connectsPower(BlockState state) {
         return false;
     }
+
+    /** Leitet das Gerät das Netzwerk weiter: Kabel gleicher Farbe hindurch und direkt an Nachbarn (Server-Konsole)? */
+    default boolean passesNetwork(BlockState state) {
+        return false;
+    }
 }

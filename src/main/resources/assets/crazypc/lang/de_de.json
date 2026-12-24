@@ -126,7 +126,6 @@
   "message.crazypc.radio.fuel": " · Treibstoff: %s",
   "message.crazypc.radio.no_fuel": "leer",
   "block.crazypc.chunk_anchor": "Chunk-Anker",
-  "message.crazypc.chunk_anchor": "Chunk-Anker: %s · hält %s × %s Chunks · Strom %s FE (braucht %s FE/t)",
   "block.crazypc.generator": "Kohlegenerator",
   "wiki.crazypc.hint": "Strg+F suchen · ← → blättern · Esc schließen",
   "wiki.crazypc.search": "Suchen …",

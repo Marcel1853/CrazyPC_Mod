@@ -1,6 +1,7 @@
 package de.marcel1853.crazypc.menu;
 
 import de.marcel1853.crazypc.block.RemoteConsoles;
+import de.marcel1853.crazypc.block.ServerConsoleBlockEntity;
 import de.marcel1853.crazypc.block.ServerList;
 import de.marcel1853.crazypc.core.init.ModMenus;
 import de.marcel1853.crazypc.network.ConsoleListPayload;
@@ -35,8 +36,9 @@ public class ServerConsoleMenu extends AbstractContainerMenu {
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
-        if (player != null && tick++ % 20 == 0) {
-            PacketDistributor.sendToPlayer(player, ConsoleListPayload.of(pos, ServerList.entries(player.level(), pos), ServerList.all(player.level(), pos).size()));
+        if (player != null && tick++ % 20 == 0 && player.level().getBlockEntity(pos) instanceof ServerConsoleBlockEntity be) {
+            PacketDistributor.sendToPlayer(player, ConsoleListPayload.of(pos, ServerList.entries(player.level(), pos),
+                    ServerList.all(player.level(), pos).size(), be.isPowered(), be.usage()));
         }
     }
 

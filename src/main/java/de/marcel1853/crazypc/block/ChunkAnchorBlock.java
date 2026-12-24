@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.menu.ChunkAnchorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
-/** Chunk-Anker (siehe {@link ChunkAnchorBlockEntity}); Rechtsklick zeigt den Zustand. */
+/** Chunk-Anker (siehe {@link ChunkAnchorBlockEntity}); Rechtsklick öffnet das Fenster. */
 public class ChunkAnchorBlock extends FacingEntityBlock implements ConduitTarget {
     public static final BooleanProperty ON = BooleanProperty.create("on");
 
@@ -56,7 +57,7 @@ public class ChunkAnchorBlock extends FacingEntityBlock implements ConduitTarget
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof ChunkAnchorBlockEntity be) {
-            sp.sendOverlayMessage(be.describe());
+            ChunkAnchorMenu.open(sp, be);
         }
         return InteractionResult.SUCCESS;
     }

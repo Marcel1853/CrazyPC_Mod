@@ -25,7 +25,8 @@ public class ServerConsoleScreen extends AbstractContainerScreen<ServerConsoleMe
 
     private static BlockPos dataPos;
     private static List<ServerList.Entry> data = List.of();
-    private static int total;
+    private static int total, usage;
+    private static boolean powered;
     private int scroll;
     private String tip;   // Hinweis unter der Maus, gezeichnet in extractRenderState
 
@@ -37,6 +38,8 @@ public class ServerConsoleScreen extends AbstractContainerScreen<ServerConsoleMe
         dataPos = p.pos();
         data = p.entries();
         total = p.total();
+        powered = p.powered();
+        usage = p.usage();
     }
 
     private List<ServerList.Entry> entries() {
@@ -59,6 +62,13 @@ public class ServerConsoleScreen extends AbstractContainerScreen<ServerConsoleMe
         for (ServerList.Entry e : list) if (e.state() == 1) { on++; load += e.cpu() / 1000.0; }
         String sum = list.isEmpty() ? "" : on + "/" + list.size() + " an · Ø " + Math.round(on == 0 ? 0 : load * 100 / on) + " %";
         g.text(font, sum, imageWidth - 8 - font.width(sum), 7, Theme.MUTED, false);
+        if (menu.pos.equals(dataPos) && !powered) {   // dunkler Bildschirm
+            g.fill(8, 20, imageWidth - 8, imageHeight - 8, 0xFF05070A);
+            g.centeredText(font, "Kein Strom", imageWidth / 2, imageHeight / 2 - 10, Theme.BAD);
+            g.centeredText(font, "Braucht " + usage + " FE/t – Stromkabel anschließen", imageWidth / 2, imageHeight / 2 + 4, Theme.MUTED);
+            return;
+        }
+        if (!sum.isEmpty() && my - topPos < 18 && mx - leftPos >= imageWidth - 8 - font.width(sum)) tip = "Verbrauch: " + usage + " FE/t";
         g.text(font, "Server", X_NAME, 22, Theme.MUTED, false);
         g.text(font, "Last", X_LOAD, 22, Theme.MUTED, false);
         g.text(font, "Temp.", X_TEMP - 4, 22, Theme.MUTED, false);
@@ -76,7 +86,7 @@ public class ServerConsoleScreen extends AbstractContainerScreen<ServerConsoleMe
         }
         if (list.isEmpty()) {
             g.centeredText(font, "Keine Server im Netz", imageWidth / 2, 80, Theme.MUTED);
-            g.centeredText(font, "Netzwerkkabel an Konsole und Racks anschließen", imageWidth / 2, 94, Theme.MUTED);
+            g.centeredText(font, "Rack direkt daneben stellen oder Netzwerkkabel anschließen", imageWidth / 2, 94, Theme.MUTED);
             return;
         }
         scroll = Math.max(0, Math.min(scroll, list.size() - ROWS));

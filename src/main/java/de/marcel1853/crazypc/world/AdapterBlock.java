@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.world;
 
+import de.marcel1853.crazypc.block.BlockShapes;
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -25,6 +26,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -39,6 +42,11 @@ public class AdapterBlock extends BaseEntityBlock implements ConduitTarget {
     public AdapterBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return BlockShapes.of(state);
     }
 
     @Override

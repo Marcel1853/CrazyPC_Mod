@@ -9,17 +9,13 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -28,15 +24,13 @@ import org.jspecify.annotations.Nullable;
  */
 public class MultiDriveBlock extends FacingEntityBlock implements de.marcel1853.crazypc.conduit.ConduitTarget {
     public enum Kind {
-        ARRAY(5, Block.box(1, 0, 0.5, 15, 14.75, 15)),
-        HUB(4, Block.box(1, 0, 1, 15, 3.75, 15));
+        ARRAY(5),
+        HUB(4);
 
         public final int slots;
-        final VoxelShape shape;
 
-        Kind(int slots, VoxelShape shape) {
+        Kind(int slots) {
             this.slots = slots;
-            this.shape = shape;
         }
 
         public boolean accepts(ItemStack stack) {
@@ -53,11 +47,6 @@ public class MultiDriveBlock extends FacingEntityBlock implements de.marcel1853.
     public MultiDriveBlock(Properties properties, Kind kind) {
         super(properties);
         this.kind = kind;
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return kind.shape;
     }
 
     @Override

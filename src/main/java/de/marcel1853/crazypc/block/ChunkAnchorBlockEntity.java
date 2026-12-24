@@ -1,10 +1,17 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.NetName;
+import de.marcel1853.crazypc.computer.Peripheral;
+import de.marcel1853.crazypc.computer.PeripheralProvider;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.enet.EnetChunks;
+import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.lua.LuaFunction;
+import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -14,14 +21,33 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
-import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import static de.marcel1853.crazypc.lua.Args.*;
 
 /**
- * Chunk-Anker: hält 3 × 3 Chunks um sich herum geladen, solange er Strom hat (sehr viel: {@link #DRAIN} FE/t).
+ * Chunk-Anker: hält ausgewählte Chunks im Feld 7 × 7 um sich herum geladen. Braucht einen laufenden Computer (direkt
+ * daneben oder am Netzwerkkabel) und je Chunk {@link #PER_CHUNK} FE/t. Einstellbar im Fenster und mit Lua.
  * Nicht herstellbar – nur als seltene Beute im Datenbunker zu finden.
  */
-public class ChunkAnchorBlockEntity extends BlockEntity {
-    public static final int DRAIN = 500, CAPACITY = DRAIN * 400, RADIUS = 1;
+public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+    public static final int PER_CHUNK = 60, CAPACITY = 200_000, RADIUS = 3, SIZE = 2 * RADIUS + 1;
+    /** Nach dem Laden der Welt brauchen Computer und Kabel einen Moment, bis sie sich melden. */
+    private static final int GRACE = 100;
+
+    public enum Status {
+        OFF("aus"), NO_COMPUTER("kein Computer"), NO_POWER("kein Strom"), RUNNING("läuft"), PC_OUTSIDE("läuft, Computer außerhalb");
+
+        public final String text;
+
+        Status(String text) {
+            this.text = text;
+        }
+    }
+
+    private record Link(Computer computer, String name) {
+    }
 
     public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, CAPACITY / 20, 0) {
         @Override
@@ -29,25 +55,96 @@ public class ChunkAnchorBlockEntity extends BlockEntity {
             setChanged();
         }
     };
-    private boolean loaded;
+    private final NetName netName = new NetName();
+    /** Angeschlossene laufende Computer (sie melden sich beim Ausschalten ab). */
+    private final Set<Link> links = ConcurrentHashMap.newKeySet();
+    /** Gewählte und gerade geladene Chunks, Bit = Feldnummer (siehe {@link #index}). */
+    private volatile long selected = square(1);
+    private long forced;
+    private volatile boolean enabled = true;
+    private volatile Status status = Status.NO_COMPUTER;
+    private int grace;
 
     public ChunkAnchorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CHUNK_ANCHOR.get(), pos, state);
     }
 
-    public boolean isActive() {
-        return loaded;
+    // ------------------------------------------------------------------ Auswahl
+
+    /** Feldnummer eines Chunks relativ zum eigenen (dx = Osten, dz = Süden). */
+    public static int index(int dx, int dz) {
+        return (dz + RADIUS) * SIZE + dx + RADIUS;
     }
+
+    /** Quadrat mit 2r + 1 Chunks Kantenlänge. */
+    public static long square(int r) {
+        long m = 0;
+        for (int dz = -r; dz <= r; dz++) for (int dx = -r; dx <= r; dx++) m |= 1L << index(dx, dz);
+        return m;
+    }
+
+    public long selected() {
+        return selected;
+    }
+
+    /** Der eigene Chunk ist immer dabei. */
+    public void select(long mask) {
+        selected = mask & square(RADIUS) | 1L << index(0, 0);
+        setChanged();
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean on) {
+        enabled = on;
+        setChanged();
+    }
+
+    public Status status() {
+        return status;
+    }
+
+    public boolean isActive() {
+        return forced != 0;
+    }
+
+    public boolean hasComputer() {
+        return !links.isEmpty();
+    }
+
+    /** Verbrauch der aktuellen Auswahl in FE/t. */
+    public int drain() {
+        return Long.bitCount(selected) * PER_CHUNK;
+    }
+
+    // ------------------------------------------------------------------ Welt
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ChunkAnchorBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
-        boolean powered = !CrazyConfig.energyEnabled() || be.take(DRAIN);
-        if (powered != be.loaded) {
-            be.force(sl, powered);
-            if (state.getValue(ChunkAnchorBlock.ON) != powered) {
-                sl.setBlock(pos, state.setValue(ChunkAnchorBlock.ON, powered), Block.UPDATE_ALL);
-            }
+        if (be.grace > 0) be.grace--;
+        be.status = be.next();
+        boolean on = be.status == Status.RUNNING || be.status == Status.PC_OUTSIDE;
+        be.force(sl, on ? be.selected : 0);
+        if (state.getValue(ChunkAnchorBlock.ON) != on) sl.setBlock(pos, state.setValue(ChunkAnchorBlock.ON, on), Block.UPDATE_ALL);
+    }
+
+    private Status next() {
+        if (!enabled) return Status.OFF;
+        if (links.isEmpty() && (grace == 0 || forced == 0)) return Status.NO_COMPUTER;
+        if (CrazyConfig.energyEnabled() && !take(drain())) return Status.NO_POWER;
+        return links.isEmpty() || computerInside() ? Status.RUNNING : Status.PC_OUTSIDE;
+    }
+
+    /** Steht ein angeschlossener Computer in einem gewählten Chunk? Sonst geht er aus, sobald kein Spieler mehr da ist. */
+    private boolean computerInside() {
+        for (Link l : links) {
+            BlockPos p = l.computer.host.getBlockPos();
+            int dx = (p.getX() >> 4) - (worldPosition.getX() >> 4), dz = (p.getZ() >> 4) - (worldPosition.getZ() >> 4);
+            if (Math.max(Math.abs(dx), Math.abs(dz)) <= RADIUS && (selected & 1L << index(dx, dz)) != 0) return true;
         }
+        return false;
     }
 
     private boolean take(int amount) {
@@ -57,42 +154,119 @@ public class ChunkAnchorBlockEntity extends BlockEntity {
         return true;
     }
 
-    private void force(ServerLevel sl, boolean add) {
+    /** Nur die Unterschiede zur bisherigen Auswahl laden oder freigeben. */
+    private void force(ServerLevel sl, long want) {
+        long diff = forced ^ want;
+        if (diff == 0) return;
         int cx = worldPosition.getX() >> 4, cz = worldPosition.getZ() >> 4;
-        for (int dx = -RADIUS; dx <= RADIUS; dx++) {
-            for (int dz = -RADIUS; dz <= RADIUS; dz++) {
-                EnetChunks.TICKETS.forceChunk(sl, worldPosition, cx + dx, cz + dz, add, true);
-            }
+        for (int i = 0; i < SIZE * SIZE; i++) {
+            if ((diff & 1L << i) == 0) continue;
+            EnetChunks.TICKETS.forceChunk(sl, worldPosition, cx + i % SIZE - RADIUS, cz + i / SIZE - RADIUS, (want & 1L << i) != 0, true);
         }
-        loaded = add;
+        forced = want;
         setChanged();
     }
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (loaded && level instanceof ServerLevel sl) force(sl, false);
+        if (level instanceof ServerLevel sl) force(sl, 0);
         super.preRemoveSideEffects(pos, state);
     }
 
-    /** Zustandszeile für Rechtsklick. */
-    public Component describe() {
-        int n = 2 * RADIUS + 1;
-        return Component.translatable("message.crazypc.chunk_anchor",
-                Component.translatable(loaded ? "message.crazypc.radio.active" : "message.crazypc.radio.no_power"),
-                n, n, String.format(Locale.ROOT, "%,d", energy.getAmountAsInt()), DRAIN);
+    // ------------------------------------------------------------------ Peripherie
+
+    @Override
+    public Peripheral getPeripheral(Direction side) {
+        return this;
     }
+
+    @Override
+    public String getPeripheralType() {
+        return "chunk_anchor";
+    }
+
+    @Override
+    public String networkName() {
+        return netName.get(this, "chunk_anchor");
+    }
+
+    @Override
+    public void attach(Computer c, String name) {
+        links.add(new Link(c, name));
+    }
+
+    @Override
+    public void detach(Computer c, String name) {
+        links.remove(new Link(c, name));
+    }
+
+    private static void reg(LuaTable t, String name, LuaFunction.Body body) {
+        t.put(name, LuaFunction.of(name, body));
+    }
+
+    private static int cell(Object[] a, String fn) {
+        int dx = checkInt(a, 0, fn), dz = checkInt(a, 1, fn);
+        if (Math.max(Math.abs(dx), Math.abs(dz)) > RADIUS) throw new LuaError(fn + ": nur -" + RADIUS + " bis " + RADIUS + " möglich");
+        return index(dx, dz);
+    }
+
+    @Override
+    public LuaTable createMethods(Computer c, String name) {
+        LuaTable m = new LuaTable();
+        reg(m, "isActive", (s, a) -> ret(status == Status.RUNNING || status == Status.PC_OUTSIDE));
+        reg(m, "getStatus", (s, a) -> ret(status.text));
+        reg(m, "isEnabled", (s, a) -> ret(enabled));
+        reg(m, "setEnabled", (s, a) -> {
+            boolean on = checkBoolean(a, 0, "setEnabled");
+            return c.callMain(() -> {
+                setEnabled(on);
+                return ret();
+            });
+        });
+        reg(m, "getChunkCount", (s, a) -> ret((double) Long.bitCount(selected)));
+        reg(m, "setRadius", (s, a) -> {
+            int r = checkInt(a, 0, "setRadius");
+            if (r < 0 || r > RADIUS) throw new LuaError("setRadius: nur 0 bis " + RADIUS + " möglich");
+            return c.callMain(() -> {
+                select(square(r));
+                return ret((double) Long.bitCount(selected));
+            });
+        });
+        reg(m, "getChunk", (s, a) -> ret((selected & 1L << cell(a, "getChunk")) != 0));
+        reg(m, "setChunk", (s, a) -> {
+            long bit = 1L << cell(a, "setChunk");
+            boolean on = checkBoolean(a, 2, "setChunk");
+            return c.callMain(() -> {
+                select(on ? selected | bit : selected & ~bit);
+                return ret((double) Long.bitCount(selected));
+            });
+        });
+        reg(m, "getEnergy", (s, a) -> ret((double) energy.getAmountAsInt()));
+        reg(m, "getEnergyCapacity", (s, a) -> ret((double) CAPACITY));
+        reg(m, "getEnergyUsage", (s, a) -> ret((double) drain()));
+        return m;
+    }
+
+    // ------------------------------------------------------------------ Speichern
 
     @Override
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         energy.serialize(out.child("Energy"));
-        out.putBoolean("Loaded", loaded);
+        netName.save(out);
+        out.putLong("Selected", selected);
+        out.putLong("Forced", forced);
+        out.putBoolean("Enabled", enabled);
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         in.child("Energy").ifPresent(energy::deserialize);
-        loaded = in.getBooleanOr("Loaded", false);
+        netName.load(in);
+        selected = in.getLongOr("Selected", square(1));
+        forced = in.getLongOr("Forced", in.getBooleanOr("Loaded", false) ? square(1) : 0);   // „Loaded“: Stand bis 0.1.0
+        enabled = in.getBooleanOr("Enabled", true);
+        grace = GRACE;
     }
 }

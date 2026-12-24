@@ -5,13 +5,18 @@ Once you have many servers, you control them from one place. The control comes i
 |---|---|---|
 | Look | rack with a pulled-out console drawer | base with a floating hologram |
 | Servers in the list | up to 16 | all |
+| Power | 10 FE/t + 1 per server | 30 FE/t + 1 per server |
 | Buttons "Alle an" / "Alle aus" (all on/off) | – | yes |
 | Lua `startAll`, `stopAll`, `runAll` | – | yes |
 
 @items crazypc:server_console crazypc:holo_console
 
 ## Setting up
-Connect the console with a **network cable** to the same network as your [server racks](server) and computers. Right-click opens the overview.
+Connect the console with a **network cable** to the same network as your [server racks](server) and computers. A rack, a computer or a second console right next to it connects without a cable. Right-click opens the overview.
+
+The console passes the network on: one cable in on one side, another out on a different side. Different cable colours stay separate.
+
+It also needs **power**. Without power the window stays dark and commands do nothing. The servers keep running and the network stays connected.
 
 ## The overview
 One row for every computer and every blade in the network:
@@ -50,3 +55,5 @@ k.runAll("update")       -- distribute a program to all running servers
 ```
 
 `list()` returns per server: `id`, `label`, `on`, `state` ("off", "running", "crashed"), `cpu` (percent), `temperature`, `water` ("none", "dry", "flowing") and `blade` (blade in a rack). You can't start or stop your own computer.
+
+For power: `isPowered()`, `getEnergy()`, `getEnergyCapacity()` and `getEnergyUsage()` (FE/t). Without power `list()` is empty.

@@ -54,6 +54,7 @@ public final class ClientSetup {
         event.register(ModMenus.SERVER_CONSOLE.get(), ServerConsoleScreen::new);
         event.register(ModMenus.RADIO.get(), RadioScreen::new);
         event.register(ModMenus.NET_DEVICE.get(), NetDeviceScreen::new);
+        event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

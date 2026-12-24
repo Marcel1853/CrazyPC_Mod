@@ -26,4 +26,6 @@ public final class ModMenus {
             MENUS.register("music_radio", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.menu.RadioMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.netdev.NetDeviceMenu>> NET_DEVICE =
             MENUS.register("net_device", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.netdev.NetDeviceMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.ChunkAnchorMenu>> CHUNK_ANCHOR =
+            MENUS.register("chunk_anchor", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.menu.ChunkAnchorMenu(id, inv)));
 }

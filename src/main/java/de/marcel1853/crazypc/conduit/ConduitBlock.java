@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.conduit;
 
+import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -104,6 +105,23 @@ public class ConduitBlock extends BaseEntityBlock {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Mittlere Maustaste: die Leitung, auf die der Spieler zielt (das Bündel selbst hat kein Item). */
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        ConduitGeometry.Arms arms = arms(level, pos);
+        if (arms == null) return ItemStack.EMPTY;
+        Vec3 eye = player.getEyePosition().subtract(pos.getX(), pos.getY(), pos.getZ());
+        int type = ConduitGeometry.hitType(arms, eye, eye.add(player.getViewVector(1).scale(player.blockInteractionRange() + 2)));
+        return new ItemStack(ModItems.CONDUITS.get(type < 0 ? arms.types()[0] : type).get());
+    }
+
+    /** Ohne Spieler (z. B. andere Mods): die erste Leitung im Bündel. */
+    @Override
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+        return level.getBlockEntity(pos) instanceof ConduitBlockEntity be && !be.isEmpty()
+                ? new ItemStack(ModItems.CONDUITS.get(ConduitTypes.ordered(be.types())[0]).get()) : ItemStack.EMPTY;
     }
 
     @Override

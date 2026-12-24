@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.enet;
 
+import de.marcel1853.crazypc.block.BlockShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -22,10 +23,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class MastPartBlock extends Block {
     public static final BooleanProperty RED = BooleanProperty.create("red");
-    private static final VoxelShape SEGMENT = Block.box(2.4, 0, 2.4, 13.6, 16, 13.6);
     /** Nur die Mittelstange ist fest, damit man im Gitter an der Leiter hochklettern kann. */
     private static final VoxelShape POLE = Block.box(6, 0, 6, 10, 16, 10);
-    private static final VoxelShape TOP = Block.box(2, 0, 2, 14, 16, 14);
 
     public final boolean top;
 
@@ -69,12 +68,12 @@ public class MastPartBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return top ? TOP : SEGMENT;
+        return BlockShapes.of(state);
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return top ? TOP : POLE;
+        return top ? BlockShapes.of(state) : POLE;
     }
 
     @Override

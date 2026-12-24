@@ -4,15 +4,19 @@ import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
 import de.marcel1853.crazypc.computer.PeripheralProvider;
+import de.marcel1853.crazypc.conduit.WiredNetworks;
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import static de.marcel1853.crazypc.lua.Args.*;
@@ -21,13 +25,66 @@ import static de.marcel1853.crazypc.lua.Args.*;
  * Server-Konsole bzw. Holo-Steuertisch: Peripherie "server_console" mit der Liste aller Computer im Netz und Befehlen
  * zum Starten, Stoppen, Neustarten und Programmstarten. Das Fenster (Rechtsklick) zeigt dieselbe Liste.
  * Holo-Steuertisch zusätzlich: startAll, stopAll, runAll (Programm auf alle laufenden Server verteilen).
+ * Ohne Strom ist die Liste leer und Befehle bewirken nichts; die Server selbst laufen weiter.
  */
 public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+    /** Grundverbrauch in FE/t; dazu 1 FE/t je verbundenem Server. */
+    public static final int BASE_BASIC = 10, BASE_HOLO = 30, CAPACITY = 20_000;
+
+    public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, CAPACITY / 4, 0) {
+        @Override
+        protected void onEnergyChanged(int previous) {
+            setChanged();
+        }
+    };
     private final NetName netName = new NetName();
+    private volatile boolean powered;
+    private volatile int usage;
+    private int tick;
 
     public ServerConsoleBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SERVER_CONSOLE.get(), pos, state);
     }
+
+    // ------------------------------------------------------------------ Strom
+
+    public boolean isPowered() {
+        return powered;
+    }
+
+    /** Verbrauch in FE/t (auch wenn gerade Strom fehlt). */
+    public int usage() {
+        return usage;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, ServerConsoleBlockEntity be) {
+        if (be.tick++ % 20 == 0) {
+            be.usage = (ServerList.advanced(level, pos) ? BASE_HOLO : BASE_BASIC) + ServerList.connected(level, pos).size();
+        }
+        if (!CrazyConfig.energyEnabled()) {
+            be.powered = true;
+            return;
+        }
+        int have = be.energy.getAmountAsInt();
+        // Nach einem Stromausfall erst mit Vorrat für eine Sekunde wieder an, sonst flackert das Fenster
+        be.powered = have >= (be.powered ? be.usage : Math.min(CAPACITY, be.usage * 20));
+        if (be.powered) be.energy.set(have - be.usage);
+    }
+
+    /** Neu gesetzt, geladen oder entfernt: Nachbarn hängen auch ohne Kabel am Netz. */
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) WiredNetworks.invalidate();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && !level.isClientSide()) WiredNetworks.invalidate();
+    }
+
+    // ------------------------------------------------------------------ Peripherie
 
     @Override
     public @Nullable Peripheral getPeripheral(Direction side) {
@@ -66,6 +123,10 @@ public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralP
             }
             return ret(list);
         })));
+        m.put("isPowered", LuaFunction.of("isPowered", (s, a) -> ret(powered)));
+        m.put("getEnergy", LuaFunction.of("getEnergy", (s, a) -> ret((double) energy.getAmountAsInt())));
+        m.put("getEnergyCapacity", LuaFunction.of("getEnergyCapacity", (s, a) -> ret((double) CAPACITY)));
+        m.put("getEnergyUsage", LuaFunction.of("getEnergyUsage", (s, a) -> ret((double) usage)));
         action(m, c, "start", ServerList.START);
         action(m, c, "stop", ServerList.STOP);
         action(m, c, "reboot", ServerList.REBOOT);
@@ -123,11 +184,15 @@ public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralP
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         netName.save(out);
+        energy.serialize(out.child("Energy"));
+        out.putBoolean("Powered", powered);
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         netName.load(in);
+        in.child("Energy").ifPresent(energy::deserialize);
+        powered = in.getBooleanOr("Powered", false);
     }
 }

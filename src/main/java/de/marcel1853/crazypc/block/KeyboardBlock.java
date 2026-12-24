@@ -26,8 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class KeyboardBlock extends Block {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final VoxelShape SHAPE = Block.box(0.5, 0, 3, 15.5, 2, 13);
-    private static final VoxelShape SHAPE_X = Block.box(3, 0, 0.5, 13, 2, 15.5);
 
     public KeyboardBlock(Properties properties) {
         super(properties);
@@ -56,7 +54,7 @@ public class KeyboardBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return state.getValue(FACING).getAxis() == Direction.Axis.Z ? SHAPE : SHAPE_X;
+        return BlockShapes.of(state);
     }
 
     @Override

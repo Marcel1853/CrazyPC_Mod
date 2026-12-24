@@ -4,7 +4,6 @@ import de.marcel1853.crazypc.block.FacingEntityBlock;
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,14 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-import java.util.EnumMap;
 import java.util.Locale;
-import java.util.Map;
 
 /**
  * Funkmodul, Funkantenne, Sockel des Sendemasts und Ender-Sender. Rechtsklick zeigt den Zustand; beim Ender-Sender
@@ -42,32 +35,11 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
     public static final BooleanProperty ON = BooleanProperty.create("on");
 
     public final RadioKind kind;
-    private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
     public RadioBlock(Properties properties, RadioKind kind) {
         super(properties);
         this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(ON, false));
-        // Umriss im Modell für „Norden“ (x1, z1, x2, z2, Höhe), für die anderen Richtungen gedreht
-        double[] b = switch (kind) {
-            case MODEM -> new double[]{3, 4, 13, 12.5, 14.25};
-            case ANTENNA -> new double[]{2, 1, 14, 16, 13.5};
-            default -> new double[]{0, 0, 16, 16, 16};
-        };
-        for (Direction d : Direction.Plane.HORIZONTAL) shapes.put(d, rotated(b, d));
-    }
-
-    /** Box aus dem Nord-Modell um die Blockmitte drehen (wie die Blockzustände mit y = 90/180/270). */
-    private static VoxelShape rotated(double[] b, Direction facing) {
-        double x1 = b[0], z1 = b[1], x2 = b[2], z2 = b[3];
-        for (int i = 0; i < (facing.get2DDataValue() + 2) % 4; i++) {
-            double nx1 = 16 - z2, nz1 = x1, nx2 = 16 - z1, nz2 = x2;
-            x1 = nx1;
-            z1 = nz1;
-            x2 = nx2;
-            z2 = nz2;
-        }
-        return Block.box(x1, 0, z1, x2, b[4], z2);
     }
 
     @Override
@@ -79,12 +51,6 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return super.getStateForPlacement(ctx).setValue(ON, false);
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        VoxelShape s = shapes.get(state.getValue(FACING));
-        return s != null ? s : Shapes.block();
     }
 
     @Override

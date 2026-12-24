@@ -73,6 +73,11 @@ public final class CrazyGameTests {
             add(r, "enet_treibstoff", EnetTests::treibstoff);
             add(r, "chunk_anker", BunkerTests::chunkAnker);
             add(r, "chunk_anker_ohne_strom", BunkerTests::chunkAnkerOhneStrom);
+            add(r, "chunk_anker_kabel", BunkerTests::chunkAnkerKabel);
+            add(r, "umrisse", BunkerTests::umrisse);
+            add(r, "konsole_weiterleiten", ConsoleTests::weiterleiten);
+            add(r, "konsole_strom", ConsoleTests::strom);
+            add(r, "kabel_aufnehmen", ConsoleTests::kabelAufnehmen);
             add(r, "datenbunker", BunkerTests::datenbunker);
             add(r, "generator_kohle", GeneratorTests::kohle);
             add(r, "generator_abgabe", GeneratorTests::abgabe);

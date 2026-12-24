@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -123,6 +124,35 @@ public final class WiredNetworks {
     public record Port(int color, Object net) {
     }
 
+    /**
+     * Eine Server-Konsole, durch die der Weg führt. Kommt er über ein Kabel, geht er nur in derselben Farbe weiter;
+     * color = −1: direkt aus einem Block daneben oder von der Konsole selbst, dann gelten alle Kabel.
+     */
+    private record Hub(BlockPos pos, int color) {
+    }
+
+    private static boolean isHub(Level level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        return s.getBlock() instanceof ConduitTarget t && t.passesNetwork(s);
+    }
+
+    /** Blöcke, die sich ohne Kabel mit einer Konsole daneben verbinden: Computer, Server-Racks, Netzwerkgeräte. */
+    private static boolean joinsHub(@Nullable BlockEntity be) {
+        return be instanceof ComputerContainer || be instanceof NetDeviceHolder;
+    }
+
+    /** Konsolen direkt neben den Blöcken {@code at}. */
+    private static List<BlockPos> hubsBeside(Level level, Iterable<BlockPos> at) {
+        List<BlockPos> out = new ArrayList<>();
+        for (BlockPos pos : at) {
+            for (Direction d : Direction.values()) {
+                BlockPos n = pos.relative(d);
+                if (level.isLoaded(n) && isHub(level, n) && !out.contains(n)) out.add(n);
+            }
+        }
+        return out;
+    }
+
     /** Blöcke mit Netzwerkgeräten (eigener Block oder Server-Rack). */
     public interface NetDeviceHolder {
         List<NetDevice> netDevices();
@@ -152,7 +182,7 @@ public final class WiredNetworks {
      */
     public static Map<BlockPos, Integer> explore(Level level, List<BlockPos> from) {
         Map<BlockPos, Integer> out = new LinkedHashMap<>();
-        Map<Object, Integer> seen = new java.util.IdentityHashMap<>();
+        Map<Object, Integer> seen = new HashMap<>();   // Schlüssel: Net (vergleicht sich über die Identität) oder Hub
         ArrayDeque<Port> queue = new ArrayDeque<>();
         java.util.function.BiConsumer<Port, Integer> offer = (p, perms) -> {
             int old = seen.getOrDefault(p.net(), 0);
@@ -161,18 +191,46 @@ public final class WiredNetworks {
             queue.add(p);
         };
         java.util.function.BiConsumer<BlockPos, Integer> visit = (p, perms) -> out.merge(p, perms, (a, b) -> a | b);
+        java.util.function.BiConsumer<BlockPos, Integer> enter = (p, perms) -> offer.accept(new Port(-1, new Hub(p, -1)), perms);
+        // Gegenstück einer Funkbrücke: auch Konsolen direkt daneben gehören dazu
+        java.util.function.BiConsumer<BlockPos, Integer> far = (p, perms) -> {
+            visit.accept(p, perms);
+            List<BlockPos> all = level.getBlockEntity(p) instanceof ComputerContainer cc ? cc.connectors(p) : List.of(p);
+            for (BlockPos hub : hubsBeside(level, all)) enter.accept(hub, perms);
+        };
+        BlockEntity first = level.getBlockEntity(from.get(0));
+        if (isHub(level, from.get(0))) enter.accept(from.get(0), ALL);
         for (Port p : ports(level, from)) offer.accept(p, ALL);
+        if (joinsHub(first)) for (BlockPos hub : hubsBeside(level, from)) enter.accept(hub, ALL);
         // Einschübe erreichen eine Funkbrücke im selben Rack auch ohne Kabel
-        if (level.getBlockEntity(from.get(0)) instanceof ComputerContainer && level.getBlockEntity(from.get(0)) instanceof NetDeviceHolder h) {
-            for (NetDevice d : h.netDevices()) d.route(-1, ALL, offer, visit);
+        if (first instanceof ComputerContainer && first instanceof NetDeviceHolder h) {
+            for (NetDevice d : h.netDevices()) d.route(-1, ALL, offer, far);
         }
         while (!queue.isEmpty()) {
             Port p = queue.poll();
             int perms = seen.get(p.net());
+            if (p.net() instanceof Hub hub) {
+                visit.accept(hub.pos(), perms);
+                for (Port q : ports(level, List.of(hub.pos()))) if (hub.color() < 0 || q.color() == hub.color()) offer.accept(q, perms);
+                for (Direction dir : Direction.values()) {
+                    BlockPos n = hub.pos().relative(dir);
+                    if (!level.isLoaded(n)) continue;
+                    if (isHub(level, n)) {
+                        offer.accept(new Port(hub.color(), new Hub(n, hub.color())), perms);
+                        continue;
+                    }
+                    BlockEntity be = level.getBlockEntity(n);
+                    if (!joinsHub(be)) continue;
+                    visit.accept(n, perms);
+                    if (be instanceof NetDeviceHolder h) for (NetDevice d : h.netDevices()) d.route(-1, perms, offer, far);
+                }
+                continue;
+            }
             for (BlockPos at : ((Net) p.net()).devices()) {
                 visit.accept(at, perms);
+                if (isHub(level, at)) offer.accept(new Port(p.color(), new Hub(at, p.color())), perms);
                 if (level.getBlockEntity(at) instanceof NetDeviceHolder h) {
-                    for (NetDevice d : h.netDevices()) d.route(p.color(), perms, offer, visit);
+                    for (NetDevice d : h.netDevices()) d.route(p.color(), perms, offer, far);
                 }
             }
         }
@@ -198,6 +256,7 @@ public final class WiredNetworks {
         List<BlockPos> from = level.getBlockEntity(pos) instanceof ComputerContainer own ? own.connectors(pos) : List.of(pos);
         boolean cable = false;
         for (BlockPos f : from) cable |= hasNetworkCable(level, f);
+        cable |= joinsHub(level.getBlockEntity(pos)) && !hubsBeside(level, from).isEmpty();   // Konsole daneben ersetzt das Kabel
         // Blades im selben Rack sind immer miteinander verbunden (gemeinsame Rückwand)
         List<Computer> inside = level.getBlockEntity(pos) instanceof ComputerContainer own ? own.networkComputers() : List.of();
         List<NetDevice> own = level.getBlockEntity(pos) instanceof NetDeviceHolder holder ? holder.netDevices() : List.of();

@@ -4,12 +4,10 @@ import de.marcel1853.crazypc.block.FacingEntityBlock;
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,14 +17,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /** Switch, Router, Funkbrücke oder Netzwerkspeicher als flacher Block. Rechtsklick öffnet das Fenster. */
 public class NetDeviceBlock extends FacingEntityBlock implements ConduitTarget {
     public static final BooleanProperty ON = BooleanProperty.create("on");
-    private static final VoxelShape X = Block.box(1, 0, 0.5, 15, 11, 15.5), Z = Block.box(0.5, 0, 1, 15.5, 11, 15);
 
     public final NetDeviceKind kind;
 
@@ -45,11 +40,6 @@ public class NetDeviceBlock extends FacingEntityBlock implements ConduitTarget {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(ON);
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return state.getValue(FACING).getAxis() == Direction.Axis.X ? X : Z;
     }
 
     @Override

@@ -126,7 +126,6 @@
   "message.crazypc.radio.fuel": " · fuel: %s",
   "message.crazypc.radio.no_fuel": "empty",
   "block.crazypc.chunk_anchor": "Chunk Anchor",
-  "message.crazypc.chunk_anchor": "Chunk Anchor: %s · keeps %s × %s chunks loaded · energy %s FE (needs %s FE/t)",
   "block.crazypc.generator": "Coal Generator",
   "wiki.crazypc.hint": "Ctrl+F search · ← → browse · Esc close",
   "wiki.crazypc.search": "Search …",

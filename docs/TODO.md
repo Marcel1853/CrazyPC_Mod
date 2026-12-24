@@ -410,6 +410,23 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [x] Fehler behoben: Nach dem Laden der Welt startete ein Computer, bevor sein Monitorverbund stand („Monitor nicht bereit“)
 - [ ] Zu zweit testen
 
+## Boxen und Chunk-Anker (Marcel, 23.12.)
+- [x] Auswahlrahmen und Kollision aller Blöcke folgen den Konturen der Modelle (`block/BlockShapes.java`); nach jeder
+      Modelländerung `python3 tools/assets/check_shapes.py` ausführen
+- [x] Wandmonitore im Verbund: Kabel auf der Rückseite ragte seitlich durch den Rahmen, dunkle Streifen an der Naht
+- [x] Chunk-Anker: Fenster mit Karte 7 × 7, 60 FE/t je Chunk, läuft nur mit laufendem Computer (daneben oder am Kabel),
+      Lua (`chunk_anchor`) und drei Blueprint-Bausteine
+- [x] Im Spiel angesehen (24.12.): Rahmen, Monitorverbund von hinten, Anker-Fenster
+- [x] Neuer Stand auf Testserver, Prism-Instanz und `.mrpack` (24.12., immer zusammen)
+- [ ] Kabel und Leitungen: Boxen und Aussehen später (Marcel)
+
+## Server-Konsole und Kabel (Marcel, 24.12.)
+- [x] Server-Konsole 10 FE/t, Holo-Steuertisch 30 FE/t, dazu 1 FE/t je Server; ohne Strom dunkles Fenster, Server und Netz
+      laufen weiter. Switch, Router, Funkbrücke und Netzwerkspeicher vorerst ohne Strom
+- [x] Konsolen leiten das Netz weiter (Farben getrennt) und verbinden sich direkt mit Konsole, Rack oder Computer daneben
+- [x] Mittlere Maustaste nimmt die angezielte Leitung aus dem Bündel (`ConduitBlock#getCloneItemStack`)
+- [x] Im Spiel angesehen (24.12.)
+
 ## Ingame-Wiki
 - [~] Handbuch-Item „CrazyPC-Handbuch“ (Buch + Redstone, Rechtsklick öffnet das Wiki) und CrazyOS-App „Wiki“
 - [~] 32 Seiten in 6 Kategorien (neu: „Netzwerk und Server“ mit Leitungen, Netzwerk, Server-Rack, Wasserkühlung; dazu `network`) (`assets/crazypc/wiki/`, Index in `index.txt`, Markdown-Auswahl mit Links und Item-Bildern)

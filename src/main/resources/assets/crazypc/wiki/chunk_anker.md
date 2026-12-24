@@ -1,12 +1,15 @@
 # Chunk-Anker und Datenbunker
-Der **Chunk-Anker** hält die **3 × 3 Chunks** um sich herum geladen – auch wenn kein Spieler in der Nähe ist. Maschinen, Computer und Funkgeräte laufen dort weiter.
+Der **Chunk-Anker** hält **1 bis 49 Chunks** um sich herum geladen – auch wenn kein Spieler in der Nähe ist. Maschinen, Computer und Funkgeräte laufen dort weiter.
 
 @items crazypc:chunk_anchor
 
 ## Betrieb
-- Braucht sehr viel [Strom](strom): **500 FE/t**. Ohne Strom schaltet er ab und gibt die Chunks frei.
+- Braucht einen **laufenden Computer**: direkt daneben oder über ein Netzwerkkabel. Ohne Computer schaltet er ab.
+- Braucht viel [Strom](strom): **60 FE/t je Chunk** (9 Chunks = 540 FE/t, 49 Chunks = 2940 FE/t). Ohne Strom schaltet er ab.
+- Der Computer muss selbst in einem gewählten Chunk stehen, sonst geht alles aus, sobald kein Spieler mehr in der Nähe ist.
 - Im Betrieb leuchten Kern und Lämpchen, darüber schwebt ein Raster aus 3 × 3 Feldern.
-- Rechtsklick zeigt den Zustand.
+- Rechtsklick öffnet das Fenster: Chunks auf der Karte anklicken, Größe wählen, an- und ausschalten.
+- Mit Lua: `peripheral.find("chunk_anchor")`, dann zum Beispiel `setRadius(2)`, `setChunk(1, 0, true)`, `setEnabled(false)` oder `getStatus()`.
 
 > Hinweis: Der Chunk-Anker lässt sich **nicht herstellen**. Es gibt ihn nur im Datenbunker.
 

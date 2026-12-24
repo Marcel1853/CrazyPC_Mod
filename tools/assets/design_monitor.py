@@ -7,8 +7,8 @@ Monitore lassen sich zu einem großen Bildschirm zusammenstecken. Damit innen ke
 Modell aus Teilen, die der Blockzustand je nach Lage im Verbund ein- oder ausblendet:
   core            Glas in der Mitte, Rückwand, Gehäusebuckel, Halterung (immer)
   bar_<seite>     Rahmenleiste, wenn auf dieser Seite der Rand des Verbunds ist
-  cap_<a>_<b>     Rahmenecke an einer senkrechten Leiste, wenn dort oben/unten kein Rand ist
-  glass_<seite>   Glasstreifen bis an die Blockkante, wenn dort kein Rand ist
+  cap_<a>_<b>     Rahmenecke (vorn und hinten) an einer senkrechten Leiste, wenn dort oben/unten kein Rand ist
+  glass_<seite>   Glasstreifen und Kabelstück bis an die Blockkante, wenn dort kein Rand ist
   glass_<a>_<b>   Glasecke, wenn an beiden Seiten kein Rand ist
   led             Betriebs-LED (nur unten rechts im Verbund)
   stand           kleiner Standfuß (Zubehör, frei wählbar)
@@ -101,6 +101,16 @@ def with_face(e, side, tex):
     return e
 
 
+def seam(e):
+    """Stück an einer Naht: Ausschnitt aus der Texturmitte, ohne Licht- und Schattenkante."""
+    (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+    for s, f in e["faces"].items():
+        w = z1 - z0 if s in ("east", "west") else x1 - x0
+        h = z1 - z0 if s in ("up", "down") else y1 - y0
+        f["uv"] = [5, 7, 5 + w, 7 + h]
+    return e
+
+
 G0, G1 = 0.5, 2          # Glas: vertieft von z = 0,5 bis 2
 N = ("north",)
 
@@ -113,15 +123,15 @@ def frame_parts(w):
         "bar_bottom": [box((0, 0, 0), (16, a, 2), "#bezel")],
         "bar_left": [box((b, a, 0), (16, b, 2), "#bezel")],
         "bar_right": [box((0, a, 0), (a, b, 2), "#bezel")],
-        "cap_left_top": [box((b, b, 0), (16, 16, 2), "#bezel")],
-        "cap_left_bottom": [box((b, 0, 0), (16, a, 2), "#bezel")],
-        "cap_right_top": [box((0, b, 0), (a, 16, 2), "#bezel")],
-        "cap_right_bottom": [box((0, 0, 0), (a, a, 2), "#bezel")],
+        "cap_left_top": [seam(box((b, b, 0), (16, 16, 2), "#bezel")), seam(box((15, 15, 4), (16, 16, 5.5), "#bezel"))],
+        "cap_left_bottom": [seam(box((b, 0, 0), (16, a, 2), "#bezel")), seam(box((15, 0, 4), (16, 1, 5.5), "#bezel"))],
+        "cap_right_top": [seam(box((0, b, 0), (a, 16, 2), "#bezel")), seam(box((0, 15, 4), (1, 16, 5.5), "#bezel"))],
+        "cap_right_bottom": [seam(box((0, 0, 0), (a, a, 2), "#bezel")), seam(box((0, 0, 4), (1, 1, 5.5), "#bezel"))],
         "glass_center": [box((a, a, G0), (b, b, G1), "#screen", only=N)],
-        "glass_top": [box((a, b, G0), (b, 16, G1), "#screen", only=N)],
-        "glass_bottom": [box((a, 0, G0), (b, a, G1), "#screen", only=N)],
-        "glass_left": [box((b, a, G0), (16, b, G1), "#screen", only=N)],
-        "glass_right": [box((0, a, G0), (a, b, G1), "#screen", only=N)],
+        "glass_top": [box((a, b, G0), (b, 16, G1), "#screen", only=N), box((7.5, 15, 4), (8.5, 16, 5), "#cable")],
+        "glass_bottom": [box((a, 0, G0), (b, a, G1), "#screen", only=N), box((7.5, 0, 4), (8.5, 1, 5), "#cable")],
+        "glass_left": [box((b, a, G0), (16, b, G1), "#screen", only=N), box((15, 3.5, 4), (16, 4.5, 5), "#cable")],
+        "glass_right": [box((0, a, G0), (a, b, G1), "#screen", only=N), box((0, 3.5, 4), (1, 4.5, 5), "#cable")],
         "glass_left_top": [box((b, b, G0), (16, 16, G1), "#screen", only=N)],
         "glass_left_bottom": [box((b, 0, G0), (16, a, G1), "#screen", only=N)],
         "glass_right_top": [box((0, b, G0), (a, 16, G1), "#screen", only=N)],
@@ -148,14 +158,14 @@ SINGLE_BACK = [
 EXT_BACK = {
     "back": [
         with_face(box((0, 0, 2), (16, 16, 4), "#plain"), "south", "#wall"),
-        box((0, 3.5, 4), (16, 4.5, 5), "#cable"),                     # waagerechtes Kabel
-        box((7.5, 0, 4), (8.5, 16, 5), "#cable"),                     # senkrechtes Kabel
+        box((1, 3.5, 4), (15, 4.5, 5), "#cable"),                     # waagerechtes Kabel (bis zum Nachbarn: glass_<seite>)
+        box((7.5, 1, 4), (8.5, 15, 5), "#cable"),                     # senkrechtes Kabel
         with_face(box((6, 2.5, 4), (10, 5.5, 5.75), "#plain"), "south", "#junction"),
     ],
     "rim_top": [box((0, 15, 4), (16, 16, 5.5), "#bezel")],
     "rim_bottom": [box((0, 0, 4), (16, 1, 5.5), "#bezel")],
-    "rim_left": [box((15, 0, 4), (16, 16, 5.5), "#bezel")],
-    "rim_right": [box((0, 0, 4), (1, 16, 5.5), "#bezel")],
+    "rim_left": [box((15, 1, 4), (16, 15, 5.5), "#bezel")],
+    "rim_right": [box((0, 1, 4), (1, 15, 5.5), "#bezel")],
     # Fuß für große Bildschirme: an die Rückwand geschraubte Platte, flacher Fuß nach hinten, zwei Rippen
     "stand": [
         with_face(box((4, 0.75, 4), (12, 7, 5.25), "#bezel"), "south", "#junction"),   # Wandplatte

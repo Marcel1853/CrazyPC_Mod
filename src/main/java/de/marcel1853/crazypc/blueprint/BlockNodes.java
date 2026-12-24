@@ -6,7 +6,7 @@ import de.marcel1853.crazypc.blueprint.NodeDef.PinType;
 
 import static de.marcel1853.crazypc.blueprint.LuaCompiler.Ctx.str;
 
-/** Bausteine zum Auslesen und Steuern von Blöcken: Kisten, Tanks, Strom, Schilder und Adapter-Redstone. */
+/** Bausteine zum Auslesen und Steuern von Blöcken: Kisten, Tanks, Strom, Schilder, Adapter-Redstone und Chunk-Anker. */
 final class BlockNodes {
     private BlockNodes() {
     }
@@ -59,5 +59,20 @@ final class BlockNodes {
         lib.def("da_adapter_get", "Adapter: Redstone lesen", Category.DATA, "Liegt irgendwo am Adapter ein Signal an? Adapter leer = erster gefundener")
                 .in("geraet", "Adapter", PinType.TEXT, "").out("an", "An", PinType.BOOL)
                 .expr((c, n, o) -> "(function(a) return a ~= nil and a.getInput() end)(" + device(c, n, "geraet", "adapter") + ")");
+        lib.def("ac_anchor_size", "Chunk-Anker: Größe", Category.ACTION, "Lädt ein Quadrat um den Anker: Radius 0 = 1 Chunk, 1 = 9, 2 = 25, 3 = 49. Anker leer = erster gefundener")
+                .execIn().in("geraet", "Chunk-Anker", PinType.TEXT, "").in("radius", "Radius", PinType.NUMBER, "1").execOut("then", "")
+                .gen((c, n) -> {
+                    c.line("do local a = " + device(c, n, "geraet", "chunk_anchor") + " if a then a.setRadius(math.max(0, math.min(3, math.floor(" + c.in(n, "radius") + ")))) end end");
+                    c.flow(n, "then");
+                });
+        lib.def("ac_anchor_on", "Chunk-Anker schalten", Category.ACTION, "Schaltet einen Chunk-Anker an oder aus. Anker leer = erster gefundener")
+                .execIn().in("geraet", "Chunk-Anker", PinType.TEXT, "").in("an", "An", PinType.BOOL, "true").execOut("then", "")
+                .gen((c, n) -> {
+                    c.line("do local a = " + device(c, n, "geraet", "chunk_anchor") + " if a then a.setEnabled(" + c.in(n, "an") + ") end end");
+                    c.flow(n, "then");
+                });
+        lib.def("da_anchor", "Chunk-Anker lesen", Category.DATA, "Läuft der Chunk-Anker? Anker leer = erster gefundener")
+                .in("geraet", "Chunk-Anker", PinType.TEXT, "").out("laeuft", "Läuft", PinType.BOOL)
+                .expr((c, n, o) -> "(function(a) return a ~= nil and a.isActive() end)(" + device(c, n, "geraet", "chunk_anchor") + ")");
     }
 }

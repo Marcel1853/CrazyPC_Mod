@@ -30,8 +30,14 @@ public final class ServerList {
         return level.getBlockState(console).getBlock() instanceof ServerConsoleBlock b && b.advanced;
     }
 
-    /** Computer, die die Konsole steuern darf (Server-Konsole: die ersten {@link #BASIC_LIMIT} nach ID). */
+    /** Computer, die die Konsole gerade steuern kann – ohne Strom keine (Server-Konsole: die ersten {@link #BASIC_LIMIT} nach ID). */
     public static List<Computer> computers(Level level, BlockPos console) {
+        if (!(level.getBlockEntity(console) instanceof ServerConsoleBlockEntity be) || !be.isPowered()) return List.of();
+        return connected(level, console);
+    }
+
+    /** Wie {@link #computers}, aber auch ohne Strom (für die Berechnung des Verbrauchs). */
+    static List<Computer> connected(Level level, BlockPos console) {
         List<Computer> all = all(level, console);
         return advanced(level, console) || all.size() <= BASIC_LIMIT ? all : all.subList(0, BASIC_LIMIT);
     }

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -22,6 +23,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public class MonitorBlock extends BaseEntityBlock implements de.marcel1853.crazypc.conduit.ConduitTarget {
@@ -59,6 +63,16 @@ public class MonitorBlock extends BaseEntityBlock implements de.marcel1853.crazy
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    /** Einzeln oder flache Tafel im Verbund, dazu der Standfuß. */
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        Direction facing = state.getValue(FACING);
+        MonitorBlockEntity m = level.getBlockEntity(pos) instanceof MonitorBlockEntity be ? be : null;
+        boolean single = m == null || m.edges() == MonitorBlockEntity.ALL_EDGES;
+        VoxelShape shape = BlockShapes.get(single ? "monitor" : "monitor_wall", facing);
+        return m == null || !m.hasStand() ? shape : Shapes.or(shape, BlockShapes.get(single ? "monitor_stand" : "monitor_wall_stand", facing));
     }
 
     @Override

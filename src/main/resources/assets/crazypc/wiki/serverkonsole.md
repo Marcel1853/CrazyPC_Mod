@@ -5,13 +5,18 @@ Wenn es viele Server werden, steuerst du sie von einem Platz aus. Es gibt die St
 |---|---|---|
 | Aussehen | Rack mit herausgezogener Konsolenschublade | Sockel mit schwebendem Hologramm |
 | Server in der Liste | bis 16 | alle |
+| Strom | 10 FE/t + 1 je Server | 30 FE/t + 1 je Server |
 | Knöpfe „Alle an“ / „Alle aus“ | – | ja |
 | Lua `startAll`, `stopAll`, `runAll` | – | ja |
 
 @items crazypc:server_console crazypc:holo_console
 
 ## Einrichten
-Schließe die Konsole mit einem **Netzwerkkabel** an dasselbe Netz wie deine [Server-Racks](server) und Computer an. Rechtsklick öffnet die Übersicht.
+Schließe die Konsole mit einem **Netzwerkkabel** an dasselbe Netz wie deine [Server-Racks](server) und Computer an. Steht ein Rack, ein Computer oder eine zweite Konsole direkt daneben, geht es auch ohne Kabel. Rechtsklick öffnet die Übersicht.
+
+Die Konsole leitet das Netz weiter: Ein Kabel auf der einen Seite hinein und auf einer anderen wieder hinaus. Verschiedene Kabelfarben bleiben dabei getrennt.
+
+Außerdem braucht sie **Strom**. Ohne Strom bleibt das Fenster dunkel und Befehle bewirken nichts. Die Server laufen weiter und das Netz bleibt verbunden.
 
 ## Die Übersicht
 Für jeden Computer und jeden Einschub im Netz eine Zeile:
@@ -50,3 +55,5 @@ k.runAll("update")       -- Programm auf alle laufenden Server verteilen
 ```
 
 `list()` liefert je Server: `id`, `label`, `on`, `state` ("off", "running", "crashed"), `cpu` (Prozent), `temperature`, `water` ("none", "dry", "flowing") und `blade` (Einschub im Rack). Den eigenen Computer kann man nicht starten oder stoppen.
+
+Zum Strom: `isPowered()`, `getEnergy()`, `getEnergyCapacity()` und `getEnergyUsage()` (FE/t). Ohne Strom ist `list()` leer.

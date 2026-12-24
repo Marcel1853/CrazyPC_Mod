@@ -34,7 +34,10 @@ public class CrazyPC {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public CrazyPC(IEventBus modEventBus, ModContainer container) {
+        de.marcel1853.crazypc.core.init.ModResources.init();
+        de.marcel1853.crazypc.core.init.ModWood.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
+        de.marcel1853.crazypc.core.init.ModRecipes.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);
@@ -51,6 +54,7 @@ public class CrazyPC {
 
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> Computer.killAll());
         de.marcel1853.crazypc.security.Security.register();
+        NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.machine.MachineRecipes::sync);
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
     }
@@ -77,6 +81,10 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.NET_DEVICE.get(), (be, side) -> be.device().kind.usage > 0 ? be.energy : null);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SECURITY.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> be.energy);
+        // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);
     }

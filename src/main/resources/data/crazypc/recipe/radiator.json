@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
-    "B": "minecraft:iron_bars",
-    "K": "minecraft:copper_block"
+    "P": "#c:plates/iron",
+    "T": "minecraft:copper_block",
+    "b": "minecraft:iron_bars"
   },
   "pattern": [
-    "IBI",
-    "BKB",
-    "IBI"
+    "PbP",
+    "bTb",
+    "PbP"
   ],
   "result": {
     "id": "crazypc:radiator"

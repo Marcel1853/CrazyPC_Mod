@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "stone": "minecraft:block/deepslate",
+    "top": "minecraft:block/deepslate_top",
+    "ore": "crazypc:block/silver_ore_overlay",
+    "particle": "minecraft:block/deepslate"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#stone",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#stone",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#stone",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#top",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ore",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#ore",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#ore",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#ore",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#ore",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#ore",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

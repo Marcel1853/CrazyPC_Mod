@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:press",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:iron_plate",
+    "count": 1
+  },
+  "time": 80
+}

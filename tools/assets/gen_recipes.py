@@ -1,124 +1,208 @@
-"""Erzeugt die Rezepte von CrazyPC (nur Vanilla-Zutaten). Aufruf: python3 gen_recipes.py <src/main/resources>"""
-import json, os, sys
+"""Erzeugt alle Rezepte von CrazyPC. Aufruf: python3 gen_recipes.py <src/main/resources>
+
+Weg vom Rohstoff zum Computer: Erze und Harz → Mahlwerk, Ofen, Presse → Kleinteile und Platinen → Montageautomat → Chips und Bauteile.
+Bis zum Montageautomaten reicht die Werkbank. Ob sich alles herstellen lässt, prüft check_recipes.py.
+"""
+import glob
+import json
+import os
+import sys
+
+from design_wood import recipes
 
 OUT = os.path.join(sys.argv[1], "data", "crazypc", "recipe")
 os.makedirs(OUT, exist_ok=True)
+for old in glob.glob(os.path.join(OUT, "*.json")):
+    os.remove(old)
 
-M = "minecraft:"
-I, G, R, Q, D = M + "iron_ingot", M + "gold_ingot", M + "redstone", M + "quartz", M + "diamond"
-P, C = M + "glass_pane", M + "copper_ingot"
-
-
-def shaped(name, pattern, key, count=1, category="redstone", result_name=None):
-    result = {"id": f"crazypc:{result_name or name}"}
-    if count > 1:
-        result["count"] = count
-    write(name, {"type": M + "crafting_shaped", "category": category, "key": key, "pattern": pattern, "result": result})
-
-
-def shapeless(name, ingredients, count=1, category="redstone", result_name=None):
-    result = {"id": f"crazypc:{result_name or name}"}
-    if count > 1:
-        result["count"] = count
-    write(name, {"type": M + "crafting_shapeless", "category": category, "ingredients": ingredients, "result": result})
+M, X = "minecraft:", "crazypc:"
+KEY = {  # Buchstaben in den Mustern unten
+    "I": M + "iron_ingot", "G": M + "gold_ingot", "R": M + "redstone", "D": M + "diamond", "C": M + "copper_ingot", "g": M + "glass_pane",
+    "N": M + "note_block", "O": M + "ender_pearl", "L": M + "lightning_rod", "b": M + "iron_bars", "X": M + "redstone_block", "p": M + "piston",
+    "S": "#c:ingots/silver", "P": "#c:plates/iron", "W": "#c:wires/copper", "U": X + "rubber", "E": X + "plastic_sheet", "K": X + "small_parts",
+    "H": X + "microchip", "1": X + "circuit_board_1", "2": X + "circuit_board_2", "3": X + "circuit_board_3", "Z": X + "solder"}
+names = set()
 
 
 def write(name, obj):
+    assert name not in names, name
+    names.add(name)
     with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2)
         f.write("\n")
 
 
-# ---- Blöcke
-shaped("computer", ["III", "IPI", "IRI"], {"I": I, "P": P, "R": R})
-# Advanced All-in-One: Computer mit Gold und Diamant aufgewertet (bessere Kühlung)
-shaped("advanced_computer", ["GDG", "GCG", "GRG"], {"G": G, "D": D, "C": "crazypc:computer", "R": R})
-# Tower: Gehäuse ohne Bildschirm, braucht einen Monitor
-shaped("tower", ["III", "IRI", "ICI"], {"I": I, "R": R, "C": C})
-shaped("monitor", ["III", "IPI", "III"], {"I": I, "P": P})
-shaped("advanced_monitor", ["GGG", "GPG", "GRG"], {"G": G, "P": P, "R": R})
-shaped("monitor_stand", [" I ", " I ", "III"], {"I": I}, category="misc")
-shaped("keyboard", ["BBB", "IRI"], {"B": M + "stone_button", "I": I, "R": R})
-shaped("disk_drive", ["III", "IRI", "IRI"], {"I": I, "R": R})
-shaped("floppy_array", ["IDI", "GDG", "IDI"], {"I": I, "D": "crazypc:disk_drive", "G": G})
-shaped("usb_hub", ["QDQ", "IRI"], {"Q": Q, "D": "crazypc:disk_drive", "I": I, "R": R})
-shaped("speaker", ["III", "INI", "IRI"], {"I": I, "N": M + "note_block", "R": R})
-shaped("subwoofer", ["ISI", "INI", "IRI"], {"I": I, "S": "crazypc:speaker", "N": M + "note_block", "R": R})
-shapeless("floppy_disk", [M + "paper", R, M + "iron_nugget"], category="misc")
+def res(name, count):
+    r = {"id": name if ":" in name else X + name}
+    if count > 1:
+        r["count"] = count
+    return r
 
-# ---- Handbuch: Buch + Redstone (billig, damit man es als Erstes bauen kann)
-shapeless("manual", [M + "book", R], category="misc")
 
-# ---- USB-Sticks: jede Stufe baut auf der vorigen auf
-shaped("usb_stick_1", [" N ", "RQR", " R "], {"N": M + "iron_nugget", "R": R, "Q": Q}, category="misc")
-shaped("usb_stick_2", [" N ", "GUG", " R "], {"N": M + "iron_nugget", "G": G, "U": "crazypc:usb_stick_1", "R": R}, category="misc")
-shaped("usb_stick_3", [" N ", "DUD", " R "], {"N": M + "iron_nugget", "D": D, "U": "crazypc:usb_stick_2", "R": R}, category="misc")
+def full(i):
+    return i if ":" in i else KEY[i] if i in KEY else X + i
 
-# ---- CPU: jede Stufe baut auf der vorigen auf
-shaped("cpu_1", ["RQR", "QIQ", "RQR"], {"R": R, "Q": Q, "I": I})
-shaped("cpu_2", ["RQR", "QCQ", "RGR"], {"R": R, "Q": Q, "C": "crazypc:cpu_1", "G": G})
-shaped("cpu_3", ["DQD", "QCQ", "DQD"], {"D": D, "Q": Q, "C": "crazypc:cpu_2"})
 
-# ---- Grafikkarte: Glas (Bild) + Gold + Redstone; höhere Stufen bauen auf der vorigen auf
-shaped("gpu_1", ["IPI", "RQR", "NNN"], {"I": I, "P": P, "R": R, "Q": Q, "N": M + "gold_nugget"})
-shaped("gpu_2", ["GPG", "RCR", "GGG"], {"G": G, "P": P, "R": R, "C": "crazypc:gpu_1"})
-shaped("gpu_3", ["DPD", "RCR", "GDG"], {"D": D, "P": P, "R": R, "C": "crazypc:gpu_2", "G": G})
+def shaped(name, pattern, count=1, result=None, category="redstone", **extra):
+    """Muster mit den Buchstaben aus KEY; weitere Buchstaben über extra (z. B. Q="tower")."""
+    key = {c: full(extra[c]) if c in extra else KEY[c] for c in sorted(set("".join(pattern)) - {" "})}
+    write(name, {"type": M + "crafting_shaped", "category": category, "key": key, "pattern": pattern, "result": res(result or name, count)})
 
-# ---- RAM
-shaped("ram_1", ["RRR", "NNN"], {"R": R, "N": M + "gold_nugget"})
-shaped("ram_2", ["RMR", "GGG"], {"R": R, "M": "crazypc:ram_1", "G": G})
-shaped("ram_3", ["DMD", "GGG"], {"D": D, "M": "crazypc:ram_2", "G": G})
 
-# ---- Speicher: HDD (groß, langsam) → SSD (schnell) → NVMe (groß und sehr schnell)
-shaped("hdd", ["III", "IRI", "ICI"], {"I": I, "R": R, "C": M + "comparator"})
-shaped("ssd", ["NQN", "RRR", "NQN"], {"N": M + "iron_nugget", "Q": Q, "R": R})
-shaped("nvme", ["GDG", "SRS"], {"G": G, "D": D, "S": "crazypc:ssd", "R": R})
+def shapeless(name, items, count=1, result=None, category="misc"):
+    write(name, {"type": M + "crafting_shapeless", "category": category, "ingredients": [full(i) for i in items], "result": res(result or name, count)})
 
-# ---- Kühlung
-shaped("fan", ["I I", " R ", "I I"], {"I": I, "R": R})
-shaped("heatsink", ["C C", "CCC"], {"C": C})
 
-# ---- Netzwerk: weißes Kabel aus Faden, Kupfer und Redstone; umfärben mit Farbstoff (1 oder 8 Stück)
+def smelt(name, src, out, xp=0.5, blast=True):
+    base = {"category": "misc", "experience": xp, "ingredient": full(src), "result": res(out, 1)}
+    write(name + "_smelting", {"type": M + "smelting", "cookingtime": 200, **base})
+    if blast:
+        write(name + "_blasting", {"type": M + "blasting", "cookingtime": 100, **base})
+
+
+def machine(kind, name, items, count=1, time=100, result=None):
+    """items: Liste aus (Zutat, Anzahl)."""
+    write(name + "_" + kind, {"type": X + kind, "ingredients": [{"ingredient": full(i), "count": n} for i, n in items],
+                              "result": {"id": res(result or name, 1)["id"], "count": count}, "time": time})
+
+
+# ================ Rohstoffe ================
+for m in ("tin", "silver"):
+    smelt(f"{m}_ingot_from_raw", f"#c:raw_materials/{m}", f"{m}_ingot", 0.7)
+    smelt(f"{m}_ingot_from_ore", f"#c:ores/{m}", f"{m}_ingot", 0.7)
+    smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", f"{m}_ingot")
+for m in ("iron", "copper", "gold"):
+    smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", M + f"{m}_ingot")
+smelt("silicon", "#c:dusts/quartz", "silicon")
+smelt("rubber", "rubber_resin", "rubber", 0.2, blast=False)
+
+# ---- Mahlwerk: verdoppelt Erze
+for m in ("iron", "copper", "gold", "tin", "silver"):
+    machine("crusher", f"{m}_dust", [(f"#c:raw_materials/{m}", 1)], 2, 160)
+machine("crusher", "coal_dust", [(M + "coal", 1)], 2, 80)
+machine("crusher", "coal_dust_from_charcoal", [(M + "charcoal", 1)], 2, 80, "coal_dust")
+machine("crusher", "quartz_dust", [(M + "quartz", 1)], 2, 100)
+machine("crusher", "quartz_dust_from_sand", [("#minecraft:sand", 4)], 1, 160, "quartz_dust")
+
+# ---- Presse
+machine("press", "iron_plate", [(M + "iron_ingot", 1)], 1, 80)
+machine("press", "copper_wire", [(M + "copper_ingot", 1)], 3, 80)
+machine("press", "solder", [("#c:ingots/tin", 1)], 4, 80)
+machine("press", "plastic_sheet", [("plastic_granulate", 1)], 1, 60)
+machine("press", "silicon_wafer", [("#c:silicon", 1)], 2, 120)
+
+# ---- Harzpresse: Harz auch ohne Harzstelle am Baum
+machine("extractor", "rubber_resin", [("#crazypc:rubber_logs", 1)], 1, 160)
+
+# ---- Zwischenteile von Hand
+shaped("resin_knife", [" I", "T "], T=M + "stick", category="equipment")
+for wood_name, wood_recipe in recipes().items():                                 # Bretter, Treppen, Türen … aus Gummibaumholz
+    write(wood_name, wood_recipe)
+shapeless("plastic_granulate", ["rubber_resin", "#c:dusts/coal"], 2)
+shapeless("small_parts", ["W", "W", "E", "R"], 4)
+shaped("circuit_board_1", ["KZK", "WWW", "EEE"], category="misc")
+
+# ---- Montageautomat: Platinen (Stufe 1 hier günstiger) und Chips
+machine("assembler", "circuit_board_1", [("K", 2), ("W", 2), ("Z", 1), ("E", 2)], 2, 100)
+machine("assembler", "circuit_board_2", [("1", 1), ("H", 1), ("S", 1), ("K", 2), ("Z", 1)], 1, 160)
+machine("assembler", "circuit_board_3", [("2", 1), ("H", 2), ("G", 2), ("D", 1), ("Z", 2)], 1, 240)
+machine("assembler", "microchip", [("silicon_wafer", 1), ("Z", 1), ("R", 1), ("W", 1)], 1, 100)
+
+# ================ Maschinen und Strom ================
+shaped("generator", ["III", "CFC", "IRI"], F=M + "furnace")
+shaped("crusher", ["FpF", "IRI", "III"], F=M + "flint")
+shaped("press", ["IpI", "ITI", "IRI"], T=M + "smooth_stone")
+shaped("extractor", ["IpI", "gBg", "IRI"], B=M + "bucket")
+shaped("assembler", ["P1P", "WTW", "UpU"], T=M + "crafting_table")
+shaped("power_cell", ["PXP", "S1S", "PXP"])
+shaped("wrench", ["P P", " U ", " P "], category="equipment")
+
+# ================ Bauteile (Montageautomat, jede Stufe baut auf der vorigen auf) ================
+machine("assembler", "cpu_1", [("H", 2), ("1", 1), ("Z", 1)], 1, 160)
+machine("assembler", "cpu_2", [("cpu_1", 1), ("H", 3), ("2", 1), ("S", 1)], 1, 240)
+machine("assembler", "cpu_3", [("cpu_2", 1), ("H", 4), ("3", 1), ("D", 1)], 1, 400)
+machine("assembler", "ram_1", [("H", 1), ("1", 1), (M + "gold_nugget", 3)], 1, 120)
+machine("assembler", "ram_2", [("ram_1", 1), ("H", 2), ("S", 1), ("Z", 1)], 1, 200)
+machine("assembler", "ram_3", [("ram_2", 1), ("H", 4), ("G", 2), ("D", 1)], 1, 320)
+machine("assembler", "gpu_1", [("H", 2), ("1", 1), ("fan", 1), ("K", 2)], 1, 160)
+machine("assembler", "gpu_2", [("gpu_1", 1), ("H", 3), ("2", 1), ("heatsink", 1)], 1, 240)
+machine("assembler", "gpu_3", [("gpu_2", 1), ("H", 4), ("3", 1), ("D", 1)], 1, 400)
+machine("assembler", "sound_card_1", [("H", 1), ("1", 1), (M + "note_block", 1)], 1, 120)
+machine("assembler", "sound_card_2", [("sound_card_1", 1), ("H", 2), ("S", 1), ("K", 2)], 1, 200)
+machine("assembler", "sound_card_3", [("sound_card_2", 1), ("H", 2), ("2", 1), ("G", 2)], 1, 320)
+machine("assembler", "ssd", [("H", 2), ("1", 1), ("E", 1)], 1, 160)
+machine("assembler", "nvme", [("ssd", 1), ("H", 3), ("2", 1), ("D", 1)], 1, 320)
+machine("assembler", "server_blade", [("2", 1), ("P", 3), ("K", 2)], 1, 200)
+machine("assembler", "conduit_upgrade_1", [("1", 1), ("P", 1), ("U", 1)], 1, 100)
+machine("assembler", "conduit_upgrade_2", [("conduit_upgrade_1", 1), ("H", 1), ("S", 2)], 1, 160)
+machine("assembler", "conduit_upgrade_3", [("conduit_upgrade_2", 1), ("H", 2), ("D", 1)], 1, 240)
+shaped("hdd", ["PPP", "K1K", "PPP"])
+shaped("fan", ["E E", " K ", "E E"])
+shaped("heatsink", ["C C", "CCC"])
+
+# ================ Medien und Oberflächen ================
+shapeless("manual", [M + "book", "R"])
+shapeless("floppy_disk", ["E", "R", M + "iron_nugget"])
+shaped("usb_stick_1", ["K", "H", "E"], category="misc")
+shaped("usb_stick_2", ["SHS", " Q "], Q="usb_stick_1", category="misc")
+shaped("usb_stick_3", ["DHD", " Q "], Q="usb_stick_2", category="misc")
+for t in (1, 2, 3):
+    machine("assembler", f"interface_stick_{t}", [(f"usb_stick_{t}", 1), ("H", t), (str(t), 1)], 1, 120 + 80 * t)
+
+# ================ Computer und Zubehör ================
+shaped("computer", ["EEE", "EgE", "P1P"])
+shaped("advanced_computer", ["GgG", "PQP", "P2P"], Q="computer")
+shaped("tower", ["PEP", "P1P", "PKP"])
+shaped("monitor", ["EEE", "EgE", "KEK"])
+shaped("advanced_monitor", ["EGE", "GQG", "K1K"], Q="monitor")
+shaped("expandable_monitor", ["WKW", "KQK", "WKW"], Q="monitor")
+shaped("advanced_expandable_monitor", ["WKW", "KQK", "WKW"], Q="advanced_monitor")
+shaped("monitor_stand", [" P ", " P ", "PPP"], category="misc")
+shaped("keyboard", ["BBB", "EKE"], B=M + "stone_button")
+shaped("disk_drive", ["PPP", "PKP", "P1P"])
+shaped("floppy_array", ["PQP", "K1K", "PQP"], Q="disk_drive")
+shaped("usb_hub", ["KQK", "E1E"], Q="disk_drive")
+shaped("speaker", ["EEE", "ENE", "WKW"])
+shaped("subwoofer", ["PQP", "PNP", "PKP"], Q="speaker")
+shaped("radio", ["WEE", "KQK", "E1E"], Q="speaker")
+shaped("adapter", ["KWK", "P1P", "KWK"])
+
+# ================ Leitungen ================
+shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)
+shaped("power_cable", ["UUU", "CRC", "UUU"], 8)
+shaped("redstone_conduit", ["UUU", "RWR", "UUU"], 8)
+shaped("water_pipe", ["CUC", "ggg", "CUC"], 8)
+shaped("item_pipe", ["PUP", "gTg", "PUP"], 8, T=M + "hopper")
+shaped("cable_adapter", ["UKU"], 2)
 DYES = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan",
         "purple", "blue", "brown", "green", "red", "black"]
-shaped("network_cable_white", ["SSS", "CRC", "SSS"], {"S": M + "string", "C": C, "R": R}, count=8)
 for dye in DYES:
-    shapeless(f"network_cable_{dye}_dyed", ["#crazypc:network_cables", M + f"{dye}_dye"], category="misc",
-              result_name=f"network_cable_{dye}")
-    shaped(f"network_cable_{dye}_dyed_8", ["NNN", "NDN", "NNN"], {"N": "#crazypc:network_cables", "D": M + f"{dye}_dye"},
-           count=8, category="misc", result_name=f"network_cable_{dye}")
+    cable = f"network_cable_{dye}"
+    shapeless(f"{cable}_dyed", ["#crazypc:network_cables", M + f"{dye}_dye"], result=cable)
+    shaped(f"{cable}_dyed_8", ["QQQ", "QTQ", "QQQ"], 8, cable, "misc", Q="#crazypc:network_cables", T=M + f"{dye}_dye")
 
-# ---- Server
-shaped("server_rack", ["III", "B B", "IXI"], {"I": I, "B": M + "iron_bars", "X": M + "redstone_block"})
-shaped("server_blade", ["NNN", "RQR", "III"], {"N": M + "iron_nugget", "R": R, "Q": Q, "I": I})
+# ================ Netzwerk, Server und Sicherheit ================
+shaped("network_switch", ["PPP", "W1W", "KHK"])
+shaped("network_router", ["PKP", "W2W", "HHH"])
+shaped("network_bridge", ["PQP", "W1W", "KHK"], Q="radio_modem")
+shaped("network_storage", ["PQP", "Q2Q", "PHP"], Q="hdd")
+shaped("security_block", ["PTP", "H2H", "PDP"], T=M + "shield")
+shaped("server_rack", ["PPP", "b1b", "PXP"])
+shaped("server_console", ["PQP", "K1K", "PPP"], Q="monitor")
+shaped("holo_console", ["gHg", "DQD", "G3G"], Q="server_console")
 
-# ---- Wasserkühlung
-shaped("water_pipe", ["CCC", "PPP", "CCC"], {"C": C, "P": P}, count=8)
-shaped("pump", ["CBC", "CXC", "CRC"], {"C": C, "B": M + "bucket", "X": M + "piston", "R": R})
-shaped("radiator", ["IBI", "BKB", "IBI"], {"I": I, "B": M + "iron_bars", "K": M + "copper_block"})
-shaped("water_block", ["CPC", "CHC"], {"C": C, "P": P, "H": "crazypc:heatsink"})
+# ================ Wasserkühlung ================
+shaped("pump", ["CTC", "CpC", "CKC"], T=M + "bucket")
+shaped("radiator", ["PbP", "bTb", "PbP"], T=M + "copper_block")
+shaped("water_block", ["CgC", "CQC"], Q="heatsink")
+shaped("tank", ["IgI", "gTg", "IgI"], 2, T=M + "bucket")
+shapeless("coolant", [M + "water_bucket", M + "snowball", M + "snowball", M + "lapis_lazuli", "E"], 2)
 
-print("Rezepte fertig:", len(os.listdir(OUT)))
-
-# Stromkabel: Kupfer + Redstone in Glas
-shaped("generator", ["III", "CFC", "IRI"], {"I": I, "C": C, "F": M + "furnace", "R": R})
-shaped("power_cable", ["PPP", "CRC", "PPP"], {"P": P, "C": C, "R": R}, count=8)
-# Speicher (erweiterbar bis 10 × 10 × 10)
-shaped("tank", ["IPI", "PBP", "IPI"], {"I": I, "P": M + "glass", "B": M + "bucket"}, count=2)
-shaped("power_cell", ["IRI", "RGR", "IRI"], {"I": I, "R": M + "redstone_block", "G": G})
-
-# ---- Ender-Netz (Funk)
-# Funkmodul: kleines Gerät mit Antenne (Blitzableiter) und Enderperle
-shaped("radio_modem", [" L ", "IEI", "IRI"], {"L": M + "lightning_rod", "I": I, "E": M + "ender_pearl", "R": R})
-# Funkantenne: Funkmodul mit Yagi aus Kupfer
-shaped("radio_antenna", ["CLC", "CMC", "IGI"], {"C": M + "copper_ingot", "L": M + "lightning_rod", "M": "crazypc:radio_modem",
-                                                "I": I, "G": G})
-# Sendemast: Sockel aus Beton mit Schaltschrank, Gitterteile aus Eisenstangen, Spitze mit Sektorantennen
-shaped("radio_mast", ["IAI", "CRC", "CCC"], {"I": I, "A": "crazypc:radio_antenna", "R": M + "redstone_block",
-                                             "C": M + "white_concrete"})
-shaped("radio_mast_segment", ["B B", "BLB", "B B"], {"B": M + "iron_bars", "L": M + "ladder"}, count=4)
-shaped("radio_mast_top", ["LEL", "BAB", "B B"], {"L": M + "lightning_rod", "E": M + "ender_eye", "A": "crazypc:radio_antenna",
-                                                 "B": M + "iron_bars"})
-# Ender-Sender: Obsidian, Purpur, Endstäbe und ein Enderauge
-shaped("ender_transmitter", ["RER", "PAP", "OOO"], {"R": M + "end_rod", "E": M + "ender_eye", "P": M + "purpur_block",
-                                                    "A": "crazypc:radio_antenna", "O": M + "obsidian"})
+# ================ Ender-Netz (Funk) ================
+shaped("radio_modem", [" L ", "KOK", "P1P"])
+shaped("radio_antenna", ["CLC", "CQC", "PGP"], Q="radio_modem")
+shaped("radio_mast", ["PQP", "TXT", "TTT"], Q="radio_antenna", T=M + "white_concrete")
+shaped("radio_mast_segment", ["b b", "bTb", "b b"], 4, T=M + "ladder")
+shaped("radio_mast_top", ["LTL", "bQb", "b b"], T=M + "ender_eye", Q="radio_antenna")
+shaped("ender_transmitter", ["TYT", "VQV", "B3B"], T=M + "end_rod", Y=M + "ender_eye", V=M + "purpur_block", Q="radio_antenna", B=M + "obsidian")
+print("Rezepte fertig:", len(names))

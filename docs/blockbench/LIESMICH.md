@@ -17,3 +17,6 @@ Die Quelle der Wahrheit sind die Python-Skripte in `tools/assets/` (`design_*.py
 Hinweis: Blockbench (Flatpak) darf nicht direkt ins Projekt schreiben – erst nach `~/Dokumente` speichern, dann hierher
 verschieben.
 - `sicherheitsblock.bbmodel` – Sicherheitsblock aus und an
+- `maschinen.bbmodel` – Mahlwerk, Presse, Harzpresse (an und aus) und Montageautomat
+- `gummibaumholz.bbmodel` – alle Teile aus Gummibaumholz samt Laub. **Ausnahme:** Hier ist das Blockbench-Projekt die Quelle der Wahrheit,
+  `design_wood.py` übernimmt die Texturen daraus

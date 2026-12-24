@@ -1,0 +1,30 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:ingots/silver",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:solder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:circuit_board_2",
+    "count": 1
+  },
+  "time": 160
+}

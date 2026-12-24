@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "crazypc:block/rubber_slab"
+    },
+    "type=double": {
+      "model": "crazypc:block/rubber_planks"
+    },
+    "type=top": {
+      "model": "crazypc:block/rubber_slab_top"
+    }
+  }
+}

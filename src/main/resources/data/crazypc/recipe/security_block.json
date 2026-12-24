@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "D": "minecraft:diamond",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "T": "minecraft:shield"
+  },
+  "pattern": [
+    "PTP",
+    "H2H",
+    "PDP"
+  ],
+  "result": {
+    "id": "crazypc:security_block"
+  }
+}

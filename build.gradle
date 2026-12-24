@@ -49,6 +49,8 @@ dependencies {
     jarJar(implementation('com.googlecode.soundlibs:jlayer')) { version { strictly '[1.0.1.4,1.1)'; prefer '1.0.1.4' } }   // gleiche Kennung wie Mouckivile Voice → nur eine Kopie
     // Optional: Radio-Musik über Simple Voice Chat, nur zum Kompilieren (nicht in der Mod-Datei)
     compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.6.27'
+    // Optional: Maschinenrezepte in JEI anzeigen, nur zum Kompilieren (Schnittstelle von JEI, MIT-Lizenz)
+    compileOnly files('libs/jei-api-26.3-31.25.0.136.jar')
 }
 
 var metadata = tasks.register('generateModMetadata', ProcessResources) {

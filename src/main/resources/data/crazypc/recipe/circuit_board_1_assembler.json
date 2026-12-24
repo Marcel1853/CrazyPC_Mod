@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:wires/copper",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:solder",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:plastic_sheet",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:circuit_board_1",
+    "count": 2
+  },
+  "time": 100
+}

@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/tin",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:tin_dust",
+    "count": 2
+  },
+  "time": 160
+}

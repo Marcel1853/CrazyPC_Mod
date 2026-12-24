@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:ssd",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 3
+    },
+    {
+      "ingredient": "crazypc:circuit_board_2",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:nvme",
+    "count": 1
+  },
+  "time": 320
+}

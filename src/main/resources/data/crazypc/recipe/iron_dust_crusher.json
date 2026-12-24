@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/iron",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:iron_dust",
+    "count": 2
+  },
+  "time": 160
+}

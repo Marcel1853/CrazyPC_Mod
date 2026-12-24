@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "P": "minecraft:glass_pane",
     "C": "minecraft:copper_ingot",
-    "R": "minecraft:redstone"
+    "R": "minecraft:redstone",
+    "U": "crazypc:rubber"
   },
   "pattern": [
-    "PPP",
+    "UUU",
     "CRC",
-    "PPP"
+    "UUU"
   ],
   "result": {
     "id": "crazypc:power_cable",

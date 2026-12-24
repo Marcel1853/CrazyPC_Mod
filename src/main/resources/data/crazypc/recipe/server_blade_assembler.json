@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:circuit_board_2",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 3
+    },
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:server_blade",
+    "count": 1
+  },
+  "time": 200
+}

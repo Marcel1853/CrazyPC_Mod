@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "KWK",
+    "P1P",
+    "KWK"
+  ],
+  "result": {
+    "id": "crazypc:adapter"
+  }
+}

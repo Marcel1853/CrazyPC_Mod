@@ -2,15 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
     "L": "minecraft:lightning_rod",
-    "I": "minecraft:iron_ingot",
-    "E": "minecraft:ender_pearl",
-    "R": "minecraft:redstone"
+    "O": "minecraft:ender_pearl",
+    "P": "#c:plates/iron"
   },
   "pattern": [
     " L ",
-    "IEI",
-    "IRI"
+    "KOK",
+    "P1P"
   ],
   "result": {
     "id": "crazypc:radio_modem"

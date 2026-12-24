@@ -3,12 +3,12 @@
   "category": "redstone",
   "key": {
     "B": "minecraft:stone_button",
-    "I": "minecraft:iron_ingot",
-    "R": "minecraft:redstone"
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts"
   },
   "pattern": [
     "BBB",
-    "IRI"
+    "EKE"
   ],
   "result": {
     "id": "crazypc:keyboard"

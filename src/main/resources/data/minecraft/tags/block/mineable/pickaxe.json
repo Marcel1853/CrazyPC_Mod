@@ -35,6 +35,14 @@
     "crazypc:network_bridge",
     "crazypc:network_storage",
     "crazypc:adapter",
-    "crazypc:security_block"
+    "crazypc:security_block",
+    "crazypc:tin_ore",
+    "crazypc:deepslate_tin_ore",
+    "crazypc:silver_ore",
+    "crazypc:deepslate_silver_ore",
+    "crazypc:crusher",
+    "crazypc:press",
+    "crazypc:assembler",
+    "crazypc:extractor"
   ]
 }

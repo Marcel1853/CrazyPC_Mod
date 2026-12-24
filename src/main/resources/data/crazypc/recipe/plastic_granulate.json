@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazypc:rubber_resin",
+    "#c:dusts/coal"
+  ],
+  "result": {
+    "id": "crazypc:plastic_granulate",
+    "count": 2
+  }
+}

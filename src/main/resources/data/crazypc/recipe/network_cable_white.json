@@ -2,14 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "S": "minecraft:string",
-    "C": "minecraft:copper_ingot",
-    "R": "minecraft:redstone"
+    "U": "crazypc:rubber",
+    "W": "#c:wires/copper"
   },
   "pattern": [
-    "SSS",
-    "CRC",
-    "SSS"
+    "UUU",
+    "WWW",
+    "UUU"
   ],
   "result": {
     "id": "crazypc:network_cable_white",

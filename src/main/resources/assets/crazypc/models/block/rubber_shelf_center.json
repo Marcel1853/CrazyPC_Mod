@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_center",
+  "textures": {
+    "all": "crazypc:block/rubber_shelf",
+    "particle": "crazypc:block/stripped_rubber_log"
+  }
+}

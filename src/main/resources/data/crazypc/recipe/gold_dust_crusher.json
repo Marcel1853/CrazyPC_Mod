@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/gold",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:gold_dust",
+    "count": 2
+  },
+  "time": 160
+}

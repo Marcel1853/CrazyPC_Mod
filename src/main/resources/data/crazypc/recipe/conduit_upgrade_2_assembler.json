@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:conduit_upgrade_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:ingots/silver",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:conduit_upgrade_2",
+    "count": 1
+  },
+  "time": 160
+}

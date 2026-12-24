@@ -6,6 +6,7 @@ Kurzbeschreibung: Build real computers from parts and program them in Lua or wit
 Put a processor, memory, a drive and a graphics card into a case, connect power and switch it on. Your computer starts CrazyOS, where you write Lua programs or click them together from blueprint nodes.
 
 ## What you can do
+- **From raw materials to a computer:** mine tin and silver, tap resin from rubber trees and turn it all into circuit boards, chips and parts with crusher, press and assembler.
 - **Computers and servers:** all-in-ones, towers and server racks with exchangeable parts. They need energy (FE), get warm and need cooling, by air or water.
 - **CrazyOS:** editor, files, terminal, system monitor, blueprint editor and an in-game wiki. Choose from four interfaces; new computers start with the classic one, interface sticks add the others.
 - **Monitors:** place monitors side by side to form large touch screens.
@@ -16,7 +17,8 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 
 ## Good to know
 - This is an **alpha version**. Back up your world.
-- **Some blocks and items have no crafting recipe yet** and are only available in creative mode, for example the network devices, the wrench and the interface sticks. Recipes, machines and ores are planned.
+- Ores and rubber trees only appear in newly generated chunks.
+- Machine recipes are listed in the in-game wiki and in JEI (optional).
 - Two or more players on one server have only been tested automatically so far.
 - **Internet access:** computers can download text files when a player asks for it (`import`, `pastebin`, `wget`, `http.get`). Only Pastebin and GitHub are allowed by default, over https and read-only. CrazyPC adds no telemetry. Server owners can turn this off or change the list in the config.
 - **AI disclosure:** large parts of the code, textures, models and texts were created with AI assistance (Claude), directed and tested by the author.
@@ -31,6 +33,7 @@ Requires Minecraft 26.3 and NeoForge 26.3.0.113 or newer, on client and server.
 Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schließe Strom an und schalte ein. Dein Computer startet CrazyOS. Dort schreibst du Programme in Lua oder klickst sie aus Blueprint-Bausteinen zusammen.
 
 ## Das kannst du machen
+- **Vom Rohstoff zum Computer:** Zinn und Silber abbauen, Harz von Gummibäumen zapfen und daraus mit Mahlwerk, Presse und Montageautomat Platinen, Chips und Bauteile machen.
 - **Computer und Server:** All-in-Ones, Tower und Server-Racks mit austauschbaren Teilen. Sie brauchen Strom (FE), werden warm und brauchen Kühlung mit Luft oder Wasser.
 - **CrazyOS:** Editor, Dateien, Terminal, Systemmonitor, Blueprint-Editor und ein Wiki im Spiel. Es gibt vier Oberflächen; neue Computer beginnen mit der klassischen, Oberflächen-Sticks bringen die anderen.
 - **Monitore:** nebeneinander gesetzt werden sie zu großen Touch-Bildschirmen.
@@ -41,7 +44,8 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 
 ## Gut zu wissen
 - Das ist eine **Alpha-Version**. Sichere deine Welt vorher.
-- **Einige Blöcke und Items haben noch kein Rezept** und sind nur im Kreativmodus zu haben, zum Beispiel die Netzwerkgeräte, der Schraubenschlüssel und die Oberflächen-Sticks. Rezepte, Maschinen und Erze sind geplant.
+- Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
+- Die Maschinenrezepte stehen im Wiki im Spiel und in JEI (optional).
 - Mehrere Spieler auf einem Server sind bisher nur automatisch getestet.
 - **Internet:** Computer können Textdateien laden, wenn ein Spieler das auslöst (`import`, `pastebin`, `wget`, `http.get`). Erlaubt sind ab Werk nur Pastebin und GitHub, über https und nur lesend. CrazyPC sendet keine Nutzungsdaten. Serverbetreiber können das abschalten oder die Liste ändern.
 - **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI-Hilfe (Claude) entstanden, angeleitet und getestet vom Autor.

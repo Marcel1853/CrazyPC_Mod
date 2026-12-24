@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "crazypc:block/rubber_log_empty",
+    "south": "crazypc:block/rubber_log",
+    "east": "crazypc:block/rubber_log",
+    "west": "crazypc:block/rubber_log",
+    "up": "crazypc:block/rubber_log_top",
+    "down": "crazypc:block/rubber_log_top",
+    "particle": "crazypc:block/rubber_log"
+  }
+}

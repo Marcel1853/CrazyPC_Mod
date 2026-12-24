@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:ram_2",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:gold_ingot",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:ram_3",
+    "count": 1
+  },
+  "time": 320
+}

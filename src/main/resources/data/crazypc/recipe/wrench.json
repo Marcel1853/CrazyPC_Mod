@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/iron",
+    "U": "crazypc:rubber"
+  },
+  "pattern": [
+    "P P",
+    " U ",
+    " P "
+  ],
+  "result": {
+    "id": "crazypc:wrench"
+  }
+}

@@ -2,15 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": "minecraft:iron_nugget",
     "D": "minecraft:diamond",
-    "U": "crazypc:usb_stick_2",
-    "R": "minecraft:redstone"
+    "H": "crazypc:microchip",
+    "Q": "crazypc:usb_stick_2"
   },
   "pattern": [
-    " N ",
-    "DUD",
-    " R "
+    "DHD",
+    " Q "
   ],
   "result": {
     "id": "crazypc:usb_stick_3"

@@ -3,15 +3,15 @@
   "category": "redstone",
   "key": {
     "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
     "L": "minecraft:lightning_rod",
-    "M": "crazypc:radio_modem",
-    "I": "minecraft:iron_ingot",
-    "G": "minecraft:gold_ingot"
+    "P": "#c:plates/iron",
+    "Q": "crazypc:radio_modem"
   },
   "pattern": [
     "CLC",
-    "CMC",
-    "IGI"
+    "CQC",
+    "PGP"
   ],
   "result": {
     "id": "crazypc:radio_antenna"

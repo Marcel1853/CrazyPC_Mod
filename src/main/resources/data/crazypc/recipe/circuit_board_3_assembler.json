@@ -1,0 +1,30 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:circuit_board_2",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:gold_ingot",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:solder",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:circuit_board_3",
+    "count": 1
+  },
+  "time": 240
+}

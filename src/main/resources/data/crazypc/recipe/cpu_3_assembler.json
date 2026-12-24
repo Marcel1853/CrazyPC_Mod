@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:cpu_2",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 4
+    },
+    {
+      "ingredient": "crazypc:circuit_board_3",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:cpu_3",
+    "count": 1
+  },
+  "time": 400
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "K": "crazypc:small_parts",
+    "U": "crazypc:rubber"
+  },
+  "pattern": [
+    "UKU"
+  ],
+  "result": {
+    "id": "crazypc:cable_adapter",
+    "count": 2
+  }
+}

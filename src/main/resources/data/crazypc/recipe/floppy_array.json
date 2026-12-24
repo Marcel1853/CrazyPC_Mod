@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
-    "D": "crazypc:disk_drive",
-    "G": "minecraft:gold_ingot"
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:disk_drive"
   },
   "pattern": [
-    "IDI",
-    "GDG",
-    "IDI"
+    "PQP",
+    "K1K",
+    "PQP"
   ],
   "result": {
     "id": "crazypc:floppy_array"

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#crazypc:has_rubber_trees",
+  "features": "crazypc:rubber_trees",
+  "step": "vegetal_decoration"
+}

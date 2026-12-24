@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:coal",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:coal_dust",
+    "count": 2
+  },
+  "time": 80
+}

@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:plastic_sheet",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:ssd",
+    "count": 1
+  },
+  "time": 160
+}

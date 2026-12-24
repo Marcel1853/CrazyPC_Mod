@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:quartz",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:quartz_dust",
+    "count": 2
+  },
+  "time": 100
+}

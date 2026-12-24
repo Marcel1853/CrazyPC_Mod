@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "axis=x,facing=north,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=north,resin=none": {
+      "model": "crazypc:block/rubber_log"
+    },
+    "axis=z,facing=north,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=east,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=east,resin=none": {
+      "model": "crazypc:block/rubber_log"
+    },
+    "axis=z,facing=east,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=south,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=south,resin=none": {
+      "model": "crazypc:block/rubber_log"
+    },
+    "axis=z,facing=south,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=west,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=west,resin=none": {
+      "model": "crazypc:block/rubber_log"
+    },
+    "axis=z,facing=west,resin=none": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=north,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=north,resin=empty": {
+      "model": "crazypc:block/rubber_log_empty"
+    },
+    "axis=z,facing=north,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=east,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=east,resin=empty": {
+      "model": "crazypc:block/rubber_log_empty",
+      "y": 90
+    },
+    "axis=z,facing=east,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=south,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=south,resin=empty": {
+      "model": "crazypc:block/rubber_log_empty",
+      "y": 180
+    },
+    "axis=z,facing=south,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=west,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=west,resin=empty": {
+      "model": "crazypc:block/rubber_log_empty",
+      "y": 270
+    },
+    "axis=z,facing=west,resin=empty": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=north,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=north,resin=full": {
+      "model": "crazypc:block/rubber_log_full"
+    },
+    "axis=z,facing=north,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=east,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=east,resin=full": {
+      "model": "crazypc:block/rubber_log_full",
+      "y": 90
+    },
+    "axis=z,facing=east,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=south,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=south,resin=full": {
+      "model": "crazypc:block/rubber_log_full",
+      "y": 180
+    },
+    "axis=z,facing=south,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    },
+    "axis=x,facing=west,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=west,resin=full": {
+      "model": "crazypc:block/rubber_log_full",
+      "y": 270
+    },
+    "axis=z,facing=west,resin=full": {
+      "model": "crazypc:block/rubber_log_horizontal",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:sound_card_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:ingots/silver",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:sound_card_2",
+    "count": 1
+  },
+  "time": 200
+}

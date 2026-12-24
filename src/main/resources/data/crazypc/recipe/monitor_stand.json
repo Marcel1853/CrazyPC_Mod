@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": "minecraft:iron_ingot"
+    "P": "#c:plates/iron"
   },
   "pattern": [
-    " I ",
-    " I ",
-    "III"
+    " P ",
+    " P ",
+    "PPP"
   ],
   "result": {
     "id": "crazypc:monitor_stand"

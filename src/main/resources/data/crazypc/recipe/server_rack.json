@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
-    "B": "minecraft:iron_bars",
-    "X": "minecraft:redstone_block"
+    "1": "crazypc:circuit_board_1",
+    "P": "#c:plates/iron",
+    "X": "minecraft:redstone_block",
+    "b": "minecraft:iron_bars"
   },
   "pattern": [
-    "III",
-    "B B",
-    "IXI"
+    "PPP",
+    "b1b",
+    "PXP"
   ],
   "result": {
     "id": "crazypc:server_rack"

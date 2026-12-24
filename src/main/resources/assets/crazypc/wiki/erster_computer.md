@@ -1,7 +1,7 @@
 # Der erste Computer
-Von der Werkbank zum ersten eigenen Programm – das dauert keine zehn Minuten.
+Von den Rohstoffen bis zum ersten eigenen Programm.
 
-1. **Computer bauen.** Du brauchst Eisen, eine Glasscheibe und Redstone. Stell ihn irgendwo hin, wo du ihn gut erreichst.
+1. **Computer bauen.** Du brauchst Plastikplatten, Eisenplatten, eine Glasscheibe und eine Platine – wie du dahin kommst, steht unter [Maschinen](maschinen). Stell ihn irgendwo hin, wo du ihn gut erreichst.
 2. **Teile einsetzen.** Schleichen + Rechtsklick öffnet das Teile-Fenster. Ohne Prozessor, Arbeitsspeicher und Festplatte startet der Computer nicht.
 3. **Strom anschließen.** Jede Energiequelle mit FE oder RF passt. Im Kreativmodus reicht die [Kreativ-Energiequelle](kreativ) direkt daneben.
 4. **Einschalten.** Ein Rechtsklick öffnet CrazyOS. Ist der Computer noch aus, klickst du auf „Einschalten“.

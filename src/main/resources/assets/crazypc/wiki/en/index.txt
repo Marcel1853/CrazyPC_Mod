@@ -5,6 +5,9 @@ start | Welcome | crazypc:manual
 erster_computer | Your First Computer | crazypc:computer
 strom | Power | crazypc:creative_energy
 generator | Coal Generator | crazypc:generator
+rohstoffe | Ores and Rubber Trees | crazypc:rubber_resin
+maschinen | Machines | crazypc:assembler
+maschinenrezepte | Machine Recipes | crazypc:circuit_board_2
 hitze | Heat and Cooling | crazypc:fan
 ## Blocks
 computer | Computer | crazypc:computer

@@ -2,13 +2,15 @@
 
 Aufruf: python3 to_bbmodel.py <src/main/resources> <ziel.bbmodel> <modell> [<modell> …]
 Jedes Modell wird eine eigene Gruppe; Modelle ab dem zweiten stehen 20 Einheiten weiter rechts (−x), damit sie
-nebeneinander zu sehen sind. Texturen werden eingebettet.
+nebeneinander zu sehen sind. Texturen werden eingebettet; mit BB_PFAD=1 behalten sie den Ordner im Namen (block/…).
 """
 import base64
+import glob
 import json
 import os
 import sys
 import uuid
+import zipfile
 
 RES, OUT, NAMES = sys.argv[1], sys.argv[2], sys.argv[3:]
 DEFAULT_UV = {
@@ -25,10 +27,16 @@ def uid():
     return str(uuid.uuid4())
 
 
-def load(name):
-    m = json.load(open(os.path.join(RES, "assets/crazypc/models/block", name + ".json")))
-    if "parent" in m and "elements" not in m:
-        p = load(m["parent"].split("block/", 1)[1])
+def load(name, ns="crazypc"):
+    path = f"assets/{ns}/models/block/{name}.json"
+    if ns == "minecraft":                                    # Vorlagen von Minecraft (Treppe, Zaun, Tür …)
+        jar = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../build/moddev/artifacts/minecraft-patched-*-merged.jar"))[0]
+        m = json.loads(zipfile.ZipFile(jar).read(path))
+    else:
+        m = json.load(open(os.path.join(RES, path)))
+    if "parent" in m and "elements" not in m and m["parent"] != "minecraft:block/block":
+        parent = m["parent"]
+        p = load(parent.split("block/", 1)[1], parent.split(":")[0] if ":" in parent else "minecraft")
         p["textures"] = {**p.get("textures", {}), **m.get("textures", {})}
         return p
     return m
@@ -44,7 +52,7 @@ def tex(ref):
         from PIL import Image
         w, h = Image.open(path).size
         tex_index[ref] = len(textures)
-        textures.append({"name": p.split("/")[-1], "id": str(len(textures)), "width": w, "height": h,
+        textures.append({"name": p if os.environ.get("BB_PFAD") else p.split("/")[-1], "id": str(len(textures)), "width": w, "height": h,
                          "uv_width": 16, "uv_height": 16, "particle": False, "render_mode": "default",
                          "render_sides": "auto", "internal": True, "saved": False, "uuid": uid(),
                          "source": "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode()})
@@ -59,7 +67,7 @@ for n, name in enumerate(NAMES):
     children = []
     for el in m["elements"]:
         f, t = el["from"], el["to"]
-        faces = {}
+        faces = {s: {"uv": [0, 0, 0, 0], "texture": None} for s in DEFAULT_UV}          # ohne Eintrag lädt Blockbench nicht
         for side, face in el["faces"].items():
             ref = face["texture"]
             while ref.startswith("#"):

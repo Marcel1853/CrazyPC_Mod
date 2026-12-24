@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:silicon_wafer",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:solder",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:wires/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:microchip",
+    "count": 1
+  },
+  "time": 100
+}

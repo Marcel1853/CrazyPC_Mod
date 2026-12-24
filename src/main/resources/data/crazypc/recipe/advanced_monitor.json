@@ -2,14 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
     "G": "minecraft:gold_ingot",
-    "P": "minecraft:glass_pane",
-    "R": "minecraft:redstone"
+    "K": "crazypc:small_parts",
+    "Q": "crazypc:monitor"
   },
   "pattern": [
-    "GGG",
-    "GPG",
-    "GRG"
+    "EGE",
+    "GQG",
+    "K1K"
   ],
   "result": {
     "id": "crazypc:advanced_monitor"

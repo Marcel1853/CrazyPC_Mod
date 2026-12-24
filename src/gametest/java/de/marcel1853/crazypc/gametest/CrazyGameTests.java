@@ -96,6 +96,15 @@ public final class CrazyGameTests {
             add(r, "sicherheit_funk", SecurityTests::funk);
             add(r, "redstone_leitung", RedstoneConduitTests::leitung);
             add(r, "redstone_staub", RedstoneConduitTests::staub);
+            add(r, "maschine_mahlwerk", MachineTests::mahlwerk);
+            add(r, "maschine_presse", MachineTests::presse);
+            add(r, "maschine_harzpresse", MachineTests::harzpresse);
+            add(r, "maschine_montage", MachineTests::montage);
+            add(r, "maschine_trichter", MachineTests::trichter);
+            add(r, "gummibaum", MachineTests::gummibaum);
+            add(r, "gummibaumholz", WoodTests::holz);
+            add(r, "weltgenerierung", MachineTests::welt);
+            add(r, "gelaende", MachineTests::gelaende);
             add(r, "redstone_stein", RedstoneConduitTests::stein);
             add(r, "redstone_computer", RedstoneConduitTests::computer);
             add(r, "anschluss_filter", ConnectorTests::filter);

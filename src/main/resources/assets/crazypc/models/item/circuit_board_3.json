@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crazypc:item/v2/circuit_board_3"
+  }
+}

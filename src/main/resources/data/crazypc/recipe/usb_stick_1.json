@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": "minecraft:iron_nugget",
-    "R": "minecraft:redstone",
-    "Q": "minecraft:quartz"
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "K": "crazypc:small_parts"
   },
   "pattern": [
-    " N ",
-    "RQR",
-    " R "
+    "K",
+    "H",
+    "E"
   ],
   "result": {
     "id": "crazypc:usb_stick_1"

@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
-    "R": "minecraft:redstone",
-    "C": "minecraft:copper_ingot"
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron"
   },
   "pattern": [
-    "III",
-    "IRI",
-    "ICI"
+    "PEP",
+    "P1P",
+    "PKP"
   ],
   "result": {
     "id": "crazypc:tower"

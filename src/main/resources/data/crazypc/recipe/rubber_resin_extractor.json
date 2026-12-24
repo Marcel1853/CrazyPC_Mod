@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:extractor",
+  "ingredients": [
+    {
+      "ingredient": "#crazypc:rubber_logs",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:rubber_resin",
+    "count": 1
+  },
+  "time": 160
+}

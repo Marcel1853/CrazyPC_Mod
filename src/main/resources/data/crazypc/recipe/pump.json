@@ -3,14 +3,14 @@
   "category": "redstone",
   "key": {
     "C": "minecraft:copper_ingot",
-    "B": "minecraft:bucket",
-    "X": "minecraft:piston",
-    "R": "minecraft:redstone"
+    "K": "crazypc:small_parts",
+    "T": "minecraft:bucket",
+    "p": "minecraft:piston"
   },
   "pattern": [
-    "CBC",
-    "CXC",
-    "CRC"
+    "CTC",
+    "CpC",
+    "CKC"
   ],
   "result": {
     "id": "crazypc:pump"

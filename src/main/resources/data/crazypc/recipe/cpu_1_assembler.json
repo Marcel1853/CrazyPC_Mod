@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:solder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:cpu_1",
+    "count": 1
+  },
+  "time": 160
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#crazypc:has_rubber_trees_jungle",
+  "features": "crazypc:rubber_trees_jungle",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:gold_nugget",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "crazypc:ram_1",
+    "count": 1
+  },
+  "time": 120
+}

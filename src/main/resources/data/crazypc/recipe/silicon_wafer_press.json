@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:press",
+  "ingredients": [
+    {
+      "ingredient": "#c:silicon",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:silicon_wafer",
+    "count": 2
+  },
+  "time": 120
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:hdd"
+  },
+  "pattern": [
+    "PQP",
+    "Q2Q",
+    "PHP"
+  ],
+  "result": {
+    "id": "crazypc:network_storage"
+  }
+}

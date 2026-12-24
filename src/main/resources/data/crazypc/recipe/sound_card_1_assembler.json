@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:note_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:sound_card_1",
+    "count": 1
+  },
+  "time": 120
+}

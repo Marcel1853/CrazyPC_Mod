@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts",
+    "Q": "crazypc:speaker",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "WEE",
+    "KQK",
+    "E1E"
+  ],
+  "result": {
+    "id": "crazypc:radio"
+  }
+}

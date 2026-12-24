@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:fan",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:gpu_1",
+    "count": 1
+  },
+  "time": 160
+}

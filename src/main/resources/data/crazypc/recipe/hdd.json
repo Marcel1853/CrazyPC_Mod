@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
-    "R": "minecraft:redstone",
-    "C": "minecraft:comparator"
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron"
   },
   "pattern": [
-    "III",
-    "IRI",
-    "ICI"
+    "PPP",
+    "K1K",
+    "PPP"
   ],
   "result": {
     "id": "crazypc:hdd"

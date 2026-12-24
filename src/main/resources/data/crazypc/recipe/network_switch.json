@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "H": "crazypc:microchip",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PPP",
+    "W1W",
+    "KHK"
+  ],
+  "result": {
+    "id": "crazypc:network_switch"
+  }
+}

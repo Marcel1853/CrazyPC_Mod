@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "minecraft:bucket",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "g": "minecraft:glass_pane",
+    "p": "minecraft:piston"
+  },
+  "pattern": [
+    "IpI",
+    "gBg",
+    "IRI"
+  ],
+  "result": {
+    "id": "crazypc:extractor"
+  }
+}

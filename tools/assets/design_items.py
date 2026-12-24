@@ -107,20 +107,6 @@ def interface_stick(tier):
     return outline(img)
 
 
-def silver():
-    img = new()
-    for y in range(11, 23):
-        inset = (22 - y) // 3
-        for x in range(4 + inset, 28 - inset):
-            c = mix(ALU[5], ALU[2], (y - 11) / 12)
-            if y == 11 or x == 4 + inset:
-                c = (245, 248, 255)
-            px(img, x, y, c)
-    for x, y in ((9, 13), (10, 13), (11, 14)):
-        px(img, x, y, (255, 255, 255))
-    return outline(img)
-
-
 def manual():
     img = new()
     rect(img, 6, 3, 26, 28, (40, 30, 90))
@@ -185,7 +171,7 @@ def save(img, name):
 ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": heatsink(),
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
-         "silber": silver(), "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
+         "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
          "coolant": coolant()}
 for t in (1, 2, 3):
     ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)

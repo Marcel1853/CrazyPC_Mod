@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": "#c:plates/iron",
+    "T": "minecraft:hopper",
+    "U": "crazypc:rubber",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PUP",
+    "gTg",
+    "PUP"
+  ],
+  "result": {
+    "id": "crazypc:item_pipe",
+    "count": 8
+  }
+}

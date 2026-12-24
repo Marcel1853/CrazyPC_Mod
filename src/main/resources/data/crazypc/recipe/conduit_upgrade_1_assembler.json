@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:rubber",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:conduit_upgrade_1",
+    "count": 1
+  },
+  "time": 100
+}

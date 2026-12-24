@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "K": "crazypc:small_parts",
+    "Q": "crazypc:monitor",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "WKW",
+    "KQK",
+    "WKW"
+  ],
+  "result": {
+    "id": "crazypc:expandable_monitor"
+  }
+}

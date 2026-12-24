@@ -3,14 +3,14 @@
   "category": "redstone",
   "key": {
     "L": "minecraft:lightning_rod",
-    "E": "minecraft:ender_eye",
-    "A": "crazypc:radio_antenna",
-    "B": "minecraft:iron_bars"
+    "Q": "crazypc:radio_antenna",
+    "T": "minecraft:ender_eye",
+    "b": "minecraft:iron_bars"
   },
   "pattern": [
-    "LEL",
-    "BAB",
-    "B B"
+    "LTL",
+    "bQb",
+    "b b"
   ],
   "result": {
     "id": "crazypc:radio_mast_top"

@@ -11,6 +11,8 @@ import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.block.SpeakerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -63,6 +65,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.GeneratorBlockEntity>> GENERATOR =
             BLOCK_ENTITIES.register("generator", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.GeneratorBlockEntity::new,
                     ModBlocks.GENERATOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.machine.MachineBlockEntity>> MACHINE =
+            BLOCK_ENTITIES.register("machine", () -> new BlockEntityType<>(de.marcel1853.crazypc.machine.MachineBlockEntity::new,
+                    ModResources.MACHINES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ChunkAnchorBlockEntity>> CHUNK_ANCHOR =
             BLOCK_ENTITIES.register("chunk_anchor", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.ChunkAnchorBlockEntity::new,
                     ModBlocks.CHUNK_ANCHOR.get()));

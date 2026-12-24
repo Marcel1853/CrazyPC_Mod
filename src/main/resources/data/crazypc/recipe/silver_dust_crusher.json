@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/silver",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:silver_dust",
+    "count": 2
+  },
+  "time": 160
+}

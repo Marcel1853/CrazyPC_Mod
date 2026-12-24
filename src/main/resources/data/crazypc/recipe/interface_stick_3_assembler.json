@@ -1,0 +1,22 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:usb_stick_3",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 3
+    },
+    {
+      "ingredient": "crazypc:circuit_board_3",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:interface_stick_3",
+    "count": 1
+  },
+  "time": 360
+}

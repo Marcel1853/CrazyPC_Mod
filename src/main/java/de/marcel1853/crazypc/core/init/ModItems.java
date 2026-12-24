@@ -25,8 +25,6 @@ public final class ModItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CrazyPC.MODID);
 
-    public static final DeferredItem<Item> SILBER = ITEMS.registerSimpleItem("silber");
-
     /** Alle Computerteile, je PartKind ein Item (z. B. crazypc:cpu_1, crazypc:nvme). */
     public static final Map<PartKind, DeferredItem<PartItem>> PARTS = new EnumMap<>(PartKind.class);
 

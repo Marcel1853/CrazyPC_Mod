@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "key": {
+    "#": "crazypc:rubber_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "crazypc:rubber_pressure_plate"
+  }
+}

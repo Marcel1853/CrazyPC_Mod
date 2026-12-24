@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:paper",
+    "crazypc:plastic_sheet",
     "minecraft:redstone",
     "minecraft:iron_nugget"
   ],

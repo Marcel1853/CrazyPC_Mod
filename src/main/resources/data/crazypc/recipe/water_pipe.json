@@ -3,12 +3,13 @@
   "category": "redstone",
   "key": {
     "C": "minecraft:copper_ingot",
-    "P": "minecraft:glass_pane"
+    "U": "crazypc:rubber",
+    "g": "minecraft:glass_pane"
   },
   "pattern": [
-    "CCC",
-    "PPP",
-    "CCC"
+    "CUC",
+    "ggg",
+    "CUC"
   ],
   "result": {
     "id": "crazypc:water_pipe",

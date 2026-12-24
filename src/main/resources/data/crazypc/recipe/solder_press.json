@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:press",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/tin",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:solder",
+    "count": 4
+  },
+  "time": 80
+}

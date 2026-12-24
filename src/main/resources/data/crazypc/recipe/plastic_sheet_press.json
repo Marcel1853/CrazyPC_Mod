@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:press",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:plastic_granulate",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:plastic_sheet",
+    "count": 1
+  },
+  "time": 60
+}

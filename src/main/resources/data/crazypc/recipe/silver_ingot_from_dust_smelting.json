@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "category": "misc",
+  "experience": 0.5,
+  "ingredient": "#c:dusts/silver",
+  "result": {
+    "id": "crazypc:silver_ingot"
+  }
+}

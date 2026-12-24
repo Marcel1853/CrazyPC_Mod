@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": "#crazypc:network_cables",
-    "D": "minecraft:brown_dye"
+    "Q": "#crazypc:network_cables",
+    "T": "minecraft:brown_dye"
   },
   "pattern": [
-    "NNN",
-    "NDN",
-    "NNN"
+    "QQQ",
+    "QTQ",
+    "QQQ"
   ],
   "result": {
     "id": "crazypc:network_cable_brown",

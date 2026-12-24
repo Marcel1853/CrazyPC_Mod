@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts",
+    "W": "#c:wires/copper",
+    "Z": "crazypc:solder"
+  },
+  "pattern": [
+    "KZK",
+    "WWW",
+    "EEE"
+  ],
+  "result": {
+    "id": "crazypc:circuit_board_1"
+  }
+}

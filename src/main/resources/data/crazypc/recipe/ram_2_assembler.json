@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:ram_1",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:ingots/silver",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:solder",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:ram_2",
+    "count": 1
+  },
+  "time": 200
+}

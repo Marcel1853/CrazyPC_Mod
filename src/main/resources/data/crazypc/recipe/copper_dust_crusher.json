@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:copper_dust",
+    "count": 2
+  },
+  "time": 160
+}

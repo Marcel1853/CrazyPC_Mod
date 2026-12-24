@@ -5,10 +5,6 @@ Nur Offenes. Was fertig ist, steht in [ERLEDIGT.md](ERLEDIGT.md). Ist hier etwas
 Stand: 24.12.2026. Ziel: programmierbare Computer für Minecraft **26.3** mit **NeoForge 26.3.0.113**,
 im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
-## Neue Ideen (Marcel, 24.12.)
-
-- [ ] **Eigene Maschinen und Erze** (Erze werden in der Welt erzeugt) – Grundlage für die Rezepte unten
-
 ## Veröffentlichung 0.0.1
 
 - [ ] Modrinth: Regeln verbieten Projekte, die überwiegend aus KI-Inhalten bestehen – Marcel entscheidet, ob und wie er dort anfragt
@@ -16,16 +12,10 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [ ] Mit zwei echten Spielern auf einem Server testen (Sicherheitsblock, private Funkbrücke, gemeinsamer Computer)
 - [ ] Import einmal mit echter Datei von GitHub und Pastebin testen
 
-## Rezepte (Marcels Ideen, erst nach den Maschinen und Erzen)
+## Rezepte und Maschinen
 
-- [ ] Wandmonitor und Erweiterter Wandmonitor
-- [ ] Musik-Radio, Soundkarten I–III
-- [ ] Switch, Router, Funkbrücke, Netzwerkspeicher, Sicherheitsblock
-- [ ] Oberflächen-Sticks: Startseite → Schreibtisch → Kommandozentrale
-- [ ] Server-Konsole und Holo-Steuertisch
-- [ ] Adapter
-- [ ] Schraubenschlüssel, Itemleitung, Redstoneleitung, Leitungs-Upgrades I–III, Farbadapter
-- [ ] Kohlegenerator (Rezept vorläufig)
+- [ ] Marcels Urteil zum Schwierigkeitsgrad: Mahlwerk, Presse, Montageautomat und alle Rezepte einmal ohne Kreativmodus durchspielen
+- [ ] Häufigkeit von Zinn, Silber und Gummibäumen in einer echten Welt beurteilen
 
 ## Im Spiel ansehen
 

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "P": "#c:plates/iron",
+    "T": "minecraft:crafting_table",
+    "U": "crazypc:rubber",
+    "W": "#c:wires/copper",
+    "p": "minecraft:piston"
+  },
+  "pattern": [
+    "P1P",
+    "WTW",
+    "UpU"
+  ],
+  "result": {
+    "id": "crazypc:assembler"
+  }
+}

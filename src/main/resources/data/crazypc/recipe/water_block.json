@@ -3,12 +3,12 @@
   "category": "redstone",
   "key": {
     "C": "minecraft:copper_ingot",
-    "P": "minecraft:glass_pane",
-    "H": "crazypc:heatsink"
+    "Q": "crazypc:heatsink",
+    "g": "minecraft:glass_pane"
   },
   "pattern": [
-    "CPC",
-    "CHC"
+    "CgC",
+    "CQC"
   ],
   "result": {
     "id": "crazypc:water_block"

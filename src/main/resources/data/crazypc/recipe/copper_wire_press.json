@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:press",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:copper_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:copper_wire",
+    "count": 3
+  },
+  "time": 80
+}

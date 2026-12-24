@@ -5,13 +5,18 @@ import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModMenus;
+import de.marcel1853.crazypc.core.init.ModWood;
 import de.marcel1853.crazypc.network.FsResponsePayload;
 import de.marcel1853.crazypc.network.MonitorPayload;
 import de.marcel1853.crazypc.network.KeyboardPayload;
 import de.marcel1853.crazypc.network.TerminalPayload;
 import io.netty.buffer.Unpooled;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -23,14 +28,23 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** Alles, was nur auf dem Client läuft: Bildschirme, Renderer und Paket-Empfang. */
 @Mod(value = CrazyPC.MODID, dist = Dist.CLIENT)
 public final class ClientSetup {
+    private static final ModelLayerLocation BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "boat/rubber"), "main");
+    private static final ModelLayerLocation CHEST_BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "chest_boat/rubber"), "main");
+
     public ClientSetup(IEventBus modBus) {
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
+            e.registerLayerDefinition(BOAT, BoatModel::createBoatModel);
+            e.registerLayerDefinition(CHEST_BOAT, BoatModel::createChestBoatModel);
+        });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
                 de.marcel1853.crazypc.client.music.RadioPlayer.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent e) ->
+                de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeMap()));
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -52,6 +66,7 @@ public final class ClientSetup {
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.COMPUTER.get(), ComputerPartsScreen::new);
         event.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
+        event.register(ModMenus.MACHINE.get(), MachineScreen::new);
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
         event.register(ModMenus.SERVER_CONSOLE.get(), ServerConsoleScreen::new);
         event.register(ModMenus.RADIO.get(), RadioScreen::new);
@@ -63,6 +78,8 @@ public final class ClientSetup {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
+        event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));
+        event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
     }
 
     private static void registerPayloads(RegisterClientPayloadHandlersEvent event) {

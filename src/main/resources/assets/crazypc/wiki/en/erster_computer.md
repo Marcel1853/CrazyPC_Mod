@@ -1,7 +1,7 @@
 # Your First Computer
-From the crafting table to your first own program – it takes less than ten minutes.
+From raw materials to your first own program.
 
-1. **Build a computer.** You need iron, a glass pane and redstone. Place it somewhere you can reach easily.
+1. **Build a computer.** You need plastic sheets, iron plates, a glass pane and a circuit board – see [Machines](maschinen) for how to get there. Place it somewhere you can reach easily.
 2. **Install parts.** Sneak + right-click opens the parts window. Without processor, memory and storage drive the computer won't start.
 3. **Connect power.** Any energy source with FE or RF works. In creative mode the [Creative Energy Source](kreativ) right next to it is enough.
 4. **Switch it on.** A right-click opens CrazyOS. If the computer is still off, click "Power on".

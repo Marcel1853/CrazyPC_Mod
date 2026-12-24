@@ -87,7 +87,7 @@ summon item_frame 315 -58 312 {block_pos:[I;315,-58,312],Tags:["testbench"],Faci
 summon item_frame 314 -58 312 {block_pos:[I;314,-58,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:power_cable",count:1}}
 summon item_frame 313 -58 312 {block_pos:[I;313,-58,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:water_pipe",count:1}}
 summon item_frame 312 -58 312 {block_pos:[I;312,-58,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:manual",count:1}}
-summon item_frame 311 -58 312 {block_pos:[I;311,-58,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silber",count:1}}
+summon item_frame 311 -58 312 {block_pos:[I;311,-58,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silver_ingot",count:1}}
 summon item_frame 310 -58 312 {block_pos:[I;310,-58,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:broken_part",count:1}}
 summon item_frame 323 -59 312 {block_pos:[I;323,-59,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_white",count:1}}
 summon item_frame 322 -59 312 {block_pos:[I;322,-59,312],Tags:["testbench"],Facing:2b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_light_gray",count:1}}

@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts",
     "N": "minecraft:note_block",
-    "R": "minecraft:redstone"
+    "W": "#c:wires/copper"
   },
   "pattern": [
-    "III",
-    "INI",
-    "IRI"
+    "EEE",
+    "ENE",
+    "WKW"
   ],
   "result": {
     "id": "crazypc:speaker"

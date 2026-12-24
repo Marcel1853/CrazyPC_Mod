@@ -2,13 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": "minecraft:iron_ingot",
-    "R": "minecraft:redstone"
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron"
   },
   "pattern": [
-    "III",
-    "IRI",
-    "IRI"
+    "PPP",
+    "PKP",
+    "P1P"
   ],
   "result": {
     "id": "crazypc:disk_drive"

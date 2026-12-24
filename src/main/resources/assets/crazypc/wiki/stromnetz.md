@@ -15,3 +15,6 @@ Ein Stromnetz schafft höchstens **20 000 FE pro Tick**. An jedem Anschluss stel
 Eine Powercell speichert **500 000 FE**. Stellst du mehrere nebeneinander oder übereinander, verschmelzen sie zu einer großen Batterie – bis **10 × 10 × 10** Blöcke. Die Fenster leuchten von unten nach oben, so weit die Batterie geladen ist.
 
 - **Rechtsklick** öffnet das Fenster: Ladung der ganzen Batterie, Laden bzw. Entladen pro Tick und Größe.
+
+## Andere Mods
+Die Stromleitung schließt an alles an, was FE annimmt oder abgibt: Reaktoren, Generatoren, Maschinen und Batterien anderer Mods. Batterien geben ihren Strom an Geräte und Powercells weiter; am Anschluss stellst du mit **nur Einfügen** ein, dass sie nur geladen werden.

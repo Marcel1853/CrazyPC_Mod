@@ -9,7 +9,13 @@ When fans are no longer enough, water helps. A loop of pump, radiator and water 
 3. Install a **water block** in your computers or server blades (cooling slot). In the parts window its slot glows **blue** when coolant arrives and **yellow** when it doesn't.
 4. Connect everything with **water conduits** – see [Laying Conduits](leitungen).
 
-The pump only runs when there is something to cool. A right-click opens its window: it shows the whole loop with pumps, radiators and water blocks, the cooling power, the energy and what is missing.
+The pump runs when there is something to cool or to pump. A right-click opens its window: it shows the whole loop with pumps, radiators and water blocks, the cooling power, the energy and what is missing.
+
+## Pumping fluids
+The pump does not need a cooling loop. It takes the fluid right next to it out of the world and pushes it into tanks and machines, including those of other mods: right next to it or through **water conduits**. That is up to **2 buckets per second** for 8 FE/t.
+
+- **Water** never runs out, one block is enough.
+- **Lava and other fluids** are really pumped out: the sources disappear, up to 16 blocks away.
 
 ## How much does it cool?
 | Part | Performance |

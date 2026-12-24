@@ -25,7 +25,7 @@ final class WikiLayout {
     private WikiLayout() {
     }
 
-    sealed interface Op permits Text, Fill, Card, Item, Area {
+    sealed interface Op permits Text, Fill, Card, Item, Area, Copy {
     }
 
     /** Text; {@code link} ist das Ziel eines Links oder null. */
@@ -48,6 +48,10 @@ final class WikiLayout {
 
     /** Klickbare Fläche (z. B. „Weiter“-Karte); hellt beim Darüberfahren auf. */
     record Area(int x0, int y0, int x1, int y1, String link) implements Op {
+    }
+
+    /** Knopf „Kopieren“ im Kopf eines Codeblocks, rechtsbündig an {@code right}. */
+    record Copy(int right, int y, String code) implements Op {
     }
 
     record Result(List<Op> ops, int height) {

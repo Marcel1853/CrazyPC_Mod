@@ -34,7 +34,7 @@ end
 
 ## Warten und Eingaben
 - `sleep(1)` wartet eine Sekunde.
-- `read()` liest eine Zeile von der Tastatur.
+- `read()` liest eine Zeile von der Tastatur. Mit `read(nil, verlauf, vorschlaege)` gibt es Verlauf und Tab-Vorschläge.
 - `os.pullEvent()` wartet auf ein [Ereignis](ereignisse) – etwa einen Tastendruck.
 
 > Tipp: Im Terminal startet `lua` eine Konsole, in der du einzelne Zeilen sofort ausprobieren kannst.

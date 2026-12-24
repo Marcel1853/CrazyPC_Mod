@@ -31,6 +31,9 @@ public class WikiView {
     private String layoutKey = "";
     private int originX, originY;
     private String hoverText;
+    /** Zuletzt kopierter Codeblock und bis wann der Knopf „Kopiert“ zeigt. */
+    private WikiLayout.Copy copied;
+    private long copiedUntil;
 
     public void layout(int x, int y, int w, int h) {
         this.x = x;
@@ -152,6 +155,13 @@ public class WikiView {
                     Theme.round(g, ox + a.x0() + 1, oy + a.y0() + 1, a.x1() - a.x0() - 2, a.y1() - a.y0() - 2, 4, 0x12FFFFFF);
                 }
             }
+            case WikiLayout.Copy c -> {
+                boolean done = c == copied && System.currentTimeMillis() < copiedUntil, hov = inPage && overCopy(c, mx, my);
+                String label = copyLabel(c);
+                int bw = font.width(label) + 8, bx = ox + c.right() - bw;
+                Theme.card(g, bx, oy + c.y(), bw, 11, 3, hov ? Theme.PANEL_LIGHT : Theme.SLOT, done ? Theme.OK : hov ? Theme.ACCENT : Theme.BORDER);
+                g.text(font, label, bx + 4, oy + c.y() + 2, done ? Theme.OK : hov ? Theme.TEXT : Theme.MUTED, false);
+            }
             case WikiLayout.Text t -> {
                 boolean hov = t.link() != null && inPage && overText(t, mx, my);
                 int color = hov ? Theme.TEXT : t.color();
@@ -172,6 +182,15 @@ public class WikiView {
                 }
             }
         }
+    }
+
+    private String copyLabel(WikiLayout.Copy c) {
+        return WikiPages.tr(c == copied && System.currentTimeMillis() < copiedUntil ? "wiki.crazypc.copied" : "wiki.crazypc.copy");
+    }
+
+    private boolean overCopy(WikiLayout.Copy c, double mx, double my) {
+        int right = originX + c.right();
+        return mx >= right - font.width(copyLabel(c)) - 8 && mx < right && my >= originY + c.y() && my < originY + c.y() + 11;
     }
 
     private boolean overText(WikiLayout.Text t, double mx, double my) {
@@ -197,6 +216,12 @@ public class WikiView {
         }
         if (layout == null || my < y + HEADER) return true;
         for (WikiLayout.Op op : layout.ops()) {
+            if (op instanceof WikiLayout.Copy c && overCopy(c, mx, my)) {
+                Minecraft.getInstance().keyboardHandler.setClipboard(c.code());
+                copied = c;
+                copiedUntil = System.currentTimeMillis() + 1500;
+                return true;
+            }
             if (op instanceof WikiLayout.Text t && t.link() != null && overText(t, mx, my)) {
                 open(t.link());
                 return true;

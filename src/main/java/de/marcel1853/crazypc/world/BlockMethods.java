@@ -152,7 +152,7 @@ final class BlockMethods {
             LuaTable t = new LuaTable();
             StorageBlockEntity.Snapshot s = b.storage();
             if (s != null) {
-                if (s.amount() > 0) t.set(1, tank(s.coolant() ? "crazypc:coolant" : "minecraft:water", s.amount(), s.capacity()));
+                if (s.amount() > 0) t.set(1, tank(s.coolant() ? "crazypc:coolant" : BuiltInRegistries.FLUID.getKey(BuiltInRegistries.FLUID.byId(s.fluid())).toString(), s.amount(), s.capacity()));
                 return ret(t);
             }
             ResourceHandler<FluidResource> h = b.fluids();

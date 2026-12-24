@@ -126,7 +126,7 @@ public class ConduitBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        // Leitungen in der Hand: das erledigt ConduitItem#useOn (Hinzufügen bzw. mit Schleichen Herausnehmen)
+        // Leitungen in der Hand: das erledigt ConduitItem#useOn (Dazulegen bzw. mit Schleichen daneben setzen)
         if (stack.getItem() instanceof ConduitItem) return InteractionResult.PASS;
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }

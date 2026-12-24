@@ -7,12 +7,14 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.Locale;
 
 /** Fenster für Powercell, Wassertank und Solarpanel im CrazyOS-Stil: großer Füllbalken, Inhalt, Fluss und Größe des Multiblocks. */
 public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
-    private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, POWER = 0xFF3DDC97, SUN = 0xFFFFC53D;
+    private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, LAVA = 0xFFFF7A1A, OTHER = 0xFFA78BFA, POWER = 0xFF3DDC97, SUN = 0xFFFFC53D;
     private static final int BAR_X = 8, BAR_Y = 22, BAR_W = 160, BAR_H = 20;
 
     public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
@@ -23,8 +25,12 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
         return Math.min(1, menu.amount() / (double) menu.capacity());
     }
 
+    static int liquid(Fluid f) {
+        return f == Fluids.WATER || f == Fluids.EMPTY ? WATER : f == Fluids.LAVA ? LAVA : OTHER;
+    }
+
     private int color() {
-        return menu.solar() ? SUN : !menu.tank() ? POWER : menu.coolant() ? COOLANT : WATER;
+        return menu.solar() ? SUN : !menu.tank() ? POWER : menu.coolant() ? COOLANT : liquid(menu.fluid());
     }
 
     @Override
@@ -54,7 +60,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
         if (menu.solar()) { state = menu.production() > 0 ? tr("erzeugt Strom") : tr("keine Sonne"); stateColor = menu.production() > 0 ? SUN : Theme.MUTED; }
         else if (amount <= 0) { state = tr("leer"); stateColor = Theme.MUTED; }
         else if (amount >= cap) { state = tr("voll"); stateColor = Theme.ACCENT; }
-        else if (menu.tank()) { state = menu.coolant() ? tr("Kühlflüssigkeit") : tr("Wasser"); stateColor = color(); }
+        else if (menu.tank()) { state = menu.coolant() ? tr("Kühlflüssigkeit") : menu.fluid().getFluidType().getDescription().getString(); stateColor = color(); }
         else if (flow > 0) { state = tr("lädt"); stateColor = Theme.OK; }
         else if (flow < 0) { state = tr("entlädt"); stateColor = Theme.WARN; }
         else { state = tr("bereit"); stateColor = Theme.MUTED; }
@@ -80,7 +86,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
         String size = menu.blocks() == 1 ? "1 Block" : menu.blocks() + tr(" Blöcke · ") + menu.size();
         g.text(font, size, 8, 78, Theme.MUTED, false);
         String hint = menu.solar() ? menu.lit() + tr(" von ") + menu.blocks() + tr(" mit freiem Himmel") : !menu.tank() ? tr("Je Block bis 10.000 FE/t")
-                : amount <= 0 ? tr("Füllen: Eimer anklicken") : menu.coolant() ? tr("Pumpe kühlt 50 % stärker") : tr("Leerer Eimer: Wasser raus");
+                : amount <= 0 ? tr("Füllen: Eimer anklicken") : menu.coolant() ? tr("Pumpe kühlt 50 % stärker") : tr("Leerer Eimer: abfüllen");
         g.text(font, hint, 8, 90, Theme.MUTED, false);
     }
 

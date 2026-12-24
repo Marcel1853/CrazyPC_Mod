@@ -34,9 +34,8 @@ public class ConduitItem extends Item {
         boolean sneaking = player != null && player.isSecondaryUseActive();
 
         if (level.getBlockEntity(clicked) instanceof ConduitBlockEntity be) {
-            if (sneaking) return takeOut(level, clicked, be, type, player);
-            if (!be.has(type)) return addTo(level, clicked, be, ctx.getItemInHand(), player);
-            // Diese Leitung steckt schon drin: wie ein normaler Block daneben setzen
+            if (!sneaking && !be.has(type)) return addTo(level, clicked, be, ctx.getItemInHand(), player);
+            // Diese Leitung steckt schon drin, oder der Spieler schleicht: wie ein normaler Block daneben setzen
         }
 
         BlockPos target = level.getBlockState(clicked).canBeReplaced() ? clicked : clicked.relative(ctx.getClickedFace());
@@ -72,7 +71,7 @@ public class ConduitItem extends Item {
         if (player == null || !player.isCreative()) stack.shrink(1);
     }
 
-    /** Schleichen + Rechtsklick: diese Leitung aus dem Bündel nehmen (ist es danach leer, verschwindet der Block). */
+    /** Schraubenschlüssel mit Schleichen: diese Leitung aus dem Bündel nehmen (ist es danach leer, verschwindet der Block). */
     static InteractionResult takeOut(Level level, BlockPos pos, ConduitBlockEntity be, int type, Player player) {
         if (!be.has(type)) return InteractionResult.FAIL;
         if (level.isClientSide()) return InteractionResult.SUCCESS;

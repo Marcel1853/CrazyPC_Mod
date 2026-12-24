@@ -34,7 +34,7 @@ end
 
 ## Waiting and input
 - `sleep(1)` waits one second.
-- `read()` reads a line from the keyboard.
+- `read()` reads a line from the keyboard. With `read(nil, history, suggestions)` you get history and Tab suggestions.
 - `os.pullEvent()` waits for an [event](ereignisse) – for example a key press.
 
 > Tip: In the terminal, `lua` starts a console where you can try single lines right away.

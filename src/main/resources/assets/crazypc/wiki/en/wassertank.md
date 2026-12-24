@@ -4,13 +4,13 @@ A tank of glass and steel for your [water cooling](wasserkuehlung). If a tank wi
 @items crazypc:tank crazypc:coolant
 
 ## Usage
-- **Water bucket** on the tank: one bucket in.
+- **Bucket** of water, lava or another fluid on the tank: one bucket in.
 - **Coolant** on the tank: one bucket of coolant in.
-- **Empty bucket**: one bucket of water out (coolant stays in).
+- **Empty bucket**: one bucket out (coolant stays in).
 - **Right-click** with an empty hand opens the window: fill level of the whole tank, inflow and outflow, size.
 
 ## Coolant
-A tank holds either water or coolant – they never mix. Through the glass, coolant glows **turquoise**. If a tank with coolant is attached to the pump, the whole loop cools **50 % stronger** (see [water cooling](wasserkuehlung)).
+A tank holds only one fluid at a time – they never mix. Tanks with different contents therefore cannot be joined. Through the glass, coolant glows **turquoise**. If a tank with coolant is attached to the pump, the whole loop cools **50 % stronger** (see [water cooling](wasserkuehlung)).
 
 ## Building bigger
 Tanks next to and on top of each other merge into one big tank – up to **10 × 10 × 10** blocks. Every block holds **16 buckets**. The water settles at the bottom; you see the fill level through the glass.

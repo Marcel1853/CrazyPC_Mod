@@ -66,6 +66,9 @@ public final class CrazyGameTests {
             add(r, "holo_konsole", WallTests::holoKonsole);
             add(r, "stromkabel", StorageTests::stromkabel);
             add(r, "radiator_lang", SolarTests::radiatorLang);
+            add(r, "strom_fremd", ForeignTests::strom);
+            add(r, "pumpe_pumpt", ForeignTests::pumpe);
+            add(r, "shell_vorschlaege", ShellTests::vorschlaege);
             add(r, "solar", SolarTests::solar);
             add(r, "geraete_strom", SolarTests::geraeteStrom);
             add(r, "anzeigen", SolarTests::anzeigen);

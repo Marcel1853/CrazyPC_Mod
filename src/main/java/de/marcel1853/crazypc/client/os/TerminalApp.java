@@ -11,6 +11,7 @@ import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.computer.Pointer;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.network.ComputerActionPayload;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -24,6 +25,8 @@ final class TerminalApp extends OsApp {
     private final FlatButton terminate;
     private int lastX, lastY, sentX, sentY, dragBtn = -1;
     private long lastDrag;
+    private final TerminalSelection selection = new TerminalSelection();
+    private boolean selecting;
     private float tx, ty, termScale = 1;
 
     TerminalApp(DesktopScreen os) {
@@ -80,6 +83,7 @@ final class TerminalApp extends OsApp {
         g.pose().translate(tx, ty);
         g.pose().scale(termScale, termScale);
         TerminalView.draw(g, font(), t, 0, 0, os.computer.isRunning());
+        selection.draw(g, t);
         g.pose().popMatrix();
         if (os.computer.state == ClientComputer.CRASHED) {
             Theme.card(g, x + w / 2 - 90, y + h - 30, 180, 20, 4, Theme.alpha(Theme.BAD, 0x33), Theme.BAD);
@@ -99,6 +103,12 @@ final class TerminalApp extends OsApp {
     public boolean mouseClicked(double mx, double my, int button, boolean doubleClick) {
         if (terminate.click(mx, my)) return true;
         int[] p = at(mx, my);
+        selection.clear();
+        if (p != null && button == InputConstants.MOUSE_BUTTON_LEFT && Minecraft.getInstance().hasShiftDown()) {   // Umschalt + Ziehen: Text markieren
+            selecting = true;
+            selection.start(p[0] / Pointer.STEPS, p[1] / Pointer.STEPS);
+            return true;
+        }
         if (p == null || !os.computer.isRunning()) return false;
         dragBtn = KeyCodes.mouseButton(button);
         lastX = sentX = p[0];
@@ -109,6 +119,11 @@ final class TerminalApp extends OsApp {
 
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
+        if (selecting) {
+            selecting = false;
+            copySelection();
+            return true;
+        }
         if (dragBtn < 0) return false;
         int[] p = at(mx, my);
         if (p != null) {
@@ -124,11 +139,25 @@ final class TerminalApp extends OsApp {
     @Override
     public boolean mouseDragged(double mx, double my, int button) {
         int[] p = at(mx, my);
+        if (selecting) {
+            if (p != null) selection.drag(p[0] / Pointer.STEPS, p[1] / Pointer.STEPS);
+            return true;
+        }
         if (dragBtn < 0 || p == null) return false;
         lastX = p[0];
         lastY = p[1];
         drag(false);
         return true;
+    }
+
+    private void copySelection() {
+        String s = selection.text(term());
+        if (s.isBlank()) {
+            selection.clear();
+            return;
+        }
+        os.setClipboard(s);
+        os.toast(tr("Kopiert"), Theme.OK);
     }
 
     /** Ziehen melden: höchstens 20-mal pro Sekunde, damit die Ereignisliste des Computers nicht überläuft. */
@@ -151,6 +180,10 @@ final class TerminalApp extends OsApp {
 
     @Override
     public boolean keyPressed(KeyEvent e) {
+        if (selection.active() && e.isCopy()) {
+            copySelection();
+            return true;
+        }
         if (!os.computer.isRunning()) return true;
         if (e.hasControlDown() && e.key() == InputConstants.KEY_T) {
             os.send(ComputerActionPayload.TERMINATE);
@@ -163,6 +196,7 @@ final class TerminalApp extends OsApp {
         }
         int key = KeyCodes.toComputer(e.key());
         if (key < 0) return true;
+        if (!e.hasControlDown() && !e.hasShiftDown()) selection.clear();
         boolean repeat = !heldKeys.add(key);
         os.send(ComputerActionPayload.KEY, key, repeat ? 1 : 0, 0, "");
         return true;

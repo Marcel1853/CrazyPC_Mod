@@ -132,7 +132,7 @@ final class StorageTests {
             StorageBlockEntity.Snapshot snap = low.snapshot();
             h.assertTrue(snap.tank() && snap.coolant() && snap.blocks() == 2 && snap.amount() == 2 * TankBlockEntity.BUCKET, "Fenster: " + snap);
             // große Zahlen und negative Raten kommen über die 16-Bit-Fensterwerte heil an
-            StorageBlockEntity.Snapshot big = new StorageBlockEntity.Snapshot(400_000_000L, 500_000_000L, -12_345, 1000, 10, 10, 10, false, false, false, 0, 0);
+            StorageBlockEntity.Snapshot big = new StorageBlockEntity.Snapshot(400_000_000L, 500_000_000L, -12_345, 1000, 10, 10, 10, false, false, false, 0, 0, 0);
             SimpleContainerData data = new SimpleContainerData(StorageMenu.DATA_COUNT);
             for (int i = 0; i < StorageMenu.DATA_COUNT; i++) data.set(i, (short) StorageMenu.encode(big, i));
             StorageMenu m = new StorageMenu(0, null, data, BlockPos.ZERO, null);

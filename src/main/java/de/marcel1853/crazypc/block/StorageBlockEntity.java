@@ -31,7 +31,7 @@ import java.util.WeakHashMap;
  * Nur der erste Block der Gruppe rechnet (alle 10 Ticks): er verteilt den Inhalt und setzt das Aussehen jedes Blocks.
  */
 public abstract class StorageBlockEntity extends BlockEntity {
-    /** Für das Modell: Aussehen (Tank: Wasserhöhe 0–16, Powercell: 1 = Fenster leuchten). */
+    /** Für das Modell: Aussehen (Tank: Füllhöhe 0–16, Bit 32 Kühlflüssigkeit, ab Bit 8 Nummer der Flüssigkeit, 0 = Wasser; Powercell: 1 = Fenster leuchten). */
     public static final ModelProperty<Integer> LOOK = new ModelProperty<>();
 
     public record Group(List<BlockPos> members, int minY, int maxY) {
@@ -39,7 +39,7 @@ public abstract class StorageBlockEntity extends BlockEntity {
 
     /** Für das Fenster: Inhalt und Maße der ganzen Gruppe; flow = Änderung je Tick. */
     public record Snapshot(long amount, long capacity, int flow, int blocks, int dx, int dy, int dz, boolean tank, boolean coolant,
-                           boolean solar, int production, int lit) {
+                           boolean solar, int production, int lit, int fluid) {
     }
 
     private static long version = 1, cacheVersion;
@@ -128,6 +128,11 @@ public abstract class StorageBlockEntity extends BlockEntity {
         return 0;
     }
 
+    /** Tank: Flüssigkeit darin. */
+    protected net.minecraft.world.level.material.Fluid fluid() {
+        return net.minecraft.world.level.material.Fluids.EMPTY;
+    }
+
     protected boolean coolant() {
         return false;
     }
@@ -146,7 +151,7 @@ public abstract class StorageBlockEntity extends BlockEntity {
         }
         return new Snapshot(amount, cap, flow, g.members().size(), x1 - x0 + 1, g.maxY() - g.minY() + 1, z1 - z0 + 1,
                 this instanceof TankBlockEntity, coolant(),
-                this instanceof SolarPanelBlockEntity, production(), lit());
+                this instanceof SolarPanelBlockEntity, production(), lit(), net.minecraft.core.registries.BuiltInRegistries.FLUID.getId(fluid()));
     }
 
     /** Werte fürs Fenster, je Tick einmal berechnet. */

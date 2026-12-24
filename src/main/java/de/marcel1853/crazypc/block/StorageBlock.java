@@ -26,11 +26,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.BlockGetter;
+import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Wassertank, Powercell (bis 10 × 10 × 10) und Solarpanel (flach, bis 10 × 10): erweiterbare Blöcke. Rechtsklick öffnet ein Fenster für den
- * ganzen Speicher; beim Tank füllt ein Wassereimer bzw. Kühlflüssigkeit nach, ein leerer Eimer holt Wasser heraus.
+ * ganzen Speicher; beim Tank füllt ein Eimer (Wasser, Lava, …) oder Kühlflüssigkeit nach, ein leerer Eimer holt etwas heraus.
  */
 public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
     public enum Kind {TANK, POWER_CELL, SOLAR}
@@ -50,6 +51,7 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
                 if (ctx.getLevel().getBlockState(p).is(this)) return null;
             }
         }
+        if (kind == Kind.TANK && !ctx.getLevel().isClientSide() && !TankBlockEntity.canJoin(ctx.getLevel(), ctx.getClickedPos())) return null;
         return Multiblock.fits(ctx.getLevel(), ctx.getClickedPos(), state, (a, b) -> a.getBlock() == b.getBlock()) ? state : null;
     }
 
@@ -101,28 +103,14 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         boolean coolant = stack.is(ModItems.COOLANT.get());
-        if (kind != Kind.TANK || !(stack.is(Items.WATER_BUCKET) || stack.is(Items.BUCKET) || coolant)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (kind != Kind.TANK || !stack.is(Items.BUCKET) && !coolant && FluidUtil.getFirstStackContained(stack).isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level.isClientSide() || !(level.getBlockEntity(pos) instanceof TankBlockEntity tank)) return InteractionResult.SUCCESS;
         boolean creative = player.getAbilities().instabuild;
         if (coolant) {
             if (tank.fill(TankBlockEntity.BUCKET, true) < TankBlockEntity.BUCKET) return InteractionResult.FAIL;
             if (!creative) stack.shrink(1);
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1.3f);
-        } else if (stack.is(Items.WATER_BUCKET)) {
-            if (tank.coolant() && tank.total() > 0) return InteractionResult.FAIL;   // nicht mischen
-            if (tank.fill(TankBlockEntity.BUCKET) < TankBlockEntity.BUCKET) return InteractionResult.FAIL;
-            if (!creative) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
-        } else {
-            if (tank.coolant() || !tank.drain(TankBlockEntity.BUCKET)) return InteractionResult.FAIL;   // Kühlflüssigkeit bleibt drin
-            if (!creative) {
-                stack.shrink(1);
-                ItemStack full = new ItemStack(Items.WATER_BUCKET);
-                if (stack.isEmpty()) player.setItemInHand(hand, full);
-                else if (!player.getInventory().add(full)) net.minecraft.world.level.block.Block.popResource(level, pos, full);
-            }
-            level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1f, 1f);
-        }
+        } else if (!FluidUtil.interactWithFluidHandler(player, hand, pos, tank.fluids, null)) return InteractionResult.FAIL;   // voll, leer oder andere Flüssigkeit
         return InteractionResult.SUCCESS;
     }
 

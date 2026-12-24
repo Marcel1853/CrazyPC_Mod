@@ -15,3 +15,6 @@ A power network handles at most **20,000 FE per tick**. At every connector you s
 A power cell stores **500,000 FE**. If you place several next to or on top of each other, they merge into one big battery – up to **10 × 10 × 10** blocks. The windows light up from bottom to top as far as the battery is charged.
 
 - **Right-click** opens the window: charge of the whole battery, charging or discharging per tick, and size.
+
+## Other mods
+The power conduit connects to anything that accepts or gives FE: reactors, generators, machines and batteries from other mods. Batteries pass their power on to devices and power cells; set the connector to **insert only** if they should only be charged.

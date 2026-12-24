@@ -7,6 +7,16 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
 ## Neu am 24.12.2026
+Verteilt auf Server, Prism und Modpack (Marcels Rückmeldungen, von ihm am Powah-Reaktor bestätigt):
+- [x] Stromleitung schließt an Blöcke anderer Mods an (`PowerNetworks.foreign`, Seite zählt), fremde Batterien laden und liefern. Test `strom_fremd`
+- [x] Pumpe pumpt ohne Kühlkreislauf: Wasser (unendlich), Lava und andere Flüssigkeiten in Tanks und Maschinen, 2 Eimer/s (`PumpIntake`,
+      `Transport.push`). Test `pumpe_pumpt`
+- [x] Tank fasst jede Flüssigkeit und zeigt sie mit der Textur von Minecraft in Biomfarbe (`TankLiquid`)
+- [x] Schleichen + Rechtsklick mit einer Leitung setzt sie daneben, statt die angezielte herauszunehmen
+- [x] Wiki: Codeblöcke mit Knopf „Kopieren“
+- [x] Shell und `lua`: graue Vorschläge, Tab, Verlauf (`history`), `shell.setCompletion`; Text im Terminal mit Umschalt + Maus kopieren.
+      Test `shell_vorschlaege`
+
 Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spieltests bestanden:
 - [x] Roherze, Stäube, Granulat, Platten, Kleinteile und die übrigen Rohstoffe neu im Minecraft-Stil (16 × 16), Quelle
       `docs/blockbench/teile.bbmodel`; Elektronik bleibt 32 × 32

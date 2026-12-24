@@ -1,6 +1,19 @@
 # Befehle im Terminal
 Diese Programme sind auf jedem Computer schon dabei. Tipp einfach den Namen ein und drück Enter.
 
+## Schneller tippen
+Beim Tippen steht der passende Vorschlag **grau** hinter dem Cursor: zuerst Befehle, die du schon einmal eingegeben hast, dann Programme, Dateien und Ordner.
+
+| Taste | Wirkung |
+|---|---|
+| Tab | Vorschlag übernehmen, noch einmal: nächster Vorschlag |
+| → am Zeilenende | Vorschlag übernehmen |
+| ↑ / ↓ | frühere Befehle durchblättern |
+
+**Kopieren:** Halte die **Umschalttaste** und ziehe mit der Maus über den Text, oder klicke mit Umschalt auf eine Zeile. Beim Loslassen liegt er in der Zwischenablage, ohne `lua>` davor. Im Editor fügst du ihn mit **Strg+V** ein. So kommt ein Test aus der Lua-Konsole direkt in dein Programm.
+
+`history` listet alle Befehle seit dem Start auf. In der `lua`-Konsole ergänzt Tab auch Namen wie `redstone.setOutput(`. Eigene Vorschläge für dein Programm: `shell.setCompletion("name", function(wort) return {"enden"} end)`.
+
 ## Dateien
 | Befehl | Wirkung |
 |---|---|

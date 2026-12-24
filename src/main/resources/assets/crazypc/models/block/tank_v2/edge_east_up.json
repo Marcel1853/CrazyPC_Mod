@@ -4,10 +4,6 @@
     "frame": "crazypc:block/tank_v2_frame",
     "glass": "crazypc:block/tank_v2_glass",
     "plate": "crazypc:block/tank_v2_plate",
-    "water": "crazypc:block/tank_v2_water",
-    "surface": "crazypc:block/tank_v2_surface",
-    "coolant": "crazypc:block/tank_v2_coolant",
-    "coolant_surface": "crazypc:block/tank_v2_coolant_surface",
     "particle": "crazypc:block/tank_v2_frame"
   },
   "elements": [

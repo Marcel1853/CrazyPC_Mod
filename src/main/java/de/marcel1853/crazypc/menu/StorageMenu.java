@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  * zwei 16-Bit-Hälften, weil Fensterwerte nur als short übertragen werden.
  */
 public class StorageMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 13;   // Inhalt, Fassung, Fluss (je 2), Blöcke, Maße x/y/z, Merker, Erzeugung, Panels mit Sonne
+    public static final int DATA_COUNT = 14;   // Inhalt, Fassung, Fluss (je 2), Blöcke, Maße x/y/z, Merker, Erzeugung, Panels mit Sonne, Flüssigkeit
 
     private final ContainerData data;
     public final BlockPos pos;
@@ -47,6 +47,7 @@ public class StorageMenu extends AbstractContainerMenu {
             case 10 -> (s.tank() ? 1 : 0) | (s.coolant() ? 2 : 0) | (s.solar() ? 4 : 0);
             case 11 -> s.production();
             case 12 -> s.lit();
+            case 13 -> s.fluid();
             default -> 0;
         };
     }
@@ -85,6 +86,10 @@ public class StorageMenu extends AbstractContainerMenu {
 
     public boolean coolant() {
         return (data.get(10) & 2) != 0;
+    }
+
+    public net.minecraft.world.level.material.Fluid fluid() {
+        return net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(data.get(13));
     }
 
     public boolean solar() {

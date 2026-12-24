@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.material.Fluids;
 
 /** Fenster von Pumpe und Radiator: oben der Kreislauf als Schaubild (Wasser fließt, solange er läuft), darunter die Werte. */
 public class CoolingScreen extends AbstractContainerScreen<CoolingMenu> {
@@ -52,8 +53,10 @@ public class CoolingScreen extends AbstractContainerScreen<CoolingMenu> {
         g.text(font, title, 8, 7, Theme.TEXT, false);
         String state;
         int color = Theme.BAD;
-        if (menu.running()) { state = menu.pump() ? tr("läuft") : tr("kühlt"); color = Theme.OK; }
-        else if (menu.pump() && !menu.water()) state = tr("kein Wasser");
+        boolean fluid = menu.water() || menu.fluid() != Fluids.EMPTY;
+        if (menu.pumping()) { state = tr("pumpt"); color = Theme.OK; }
+        else if (menu.running()) { state = menu.pump() ? tr("läuft") : tr("kühlt"); color = Theme.OK; }
+        else if (menu.pump() && !fluid) state = tr("trocken");
         else if (menu.pump() && !menu.power()) state = tr("kein Strom");
         else if (!menu.pump() && menu.pumps() == 0) state = tr("keine Pumpe");
         else { state = tr("bereit"); color = Theme.MUTED; }
@@ -73,9 +76,12 @@ public class CoolingScreen extends AbstractContainerScreen<CoolingMenu> {
                 need > 0 ? menu.capacity() / need : 0, menu.coolant() ? COOLANT : WATER);
         if (menu.pump()) {
             double fill = menu.energy() / (double) PumpBlockEntity.ENERGY_CAPACITY;
-            Theme.gauge(g, font, 8, 86, 160, tr("Strom") + "  −" + (menu.running() ? PumpBlockEntity.FE_PER_TICK : 0) + " FE/t", String.format(de.marcel1853.crazypc.Lang.locale(), "%,d FE", menu.energy()), fill,
+            Theme.gauge(g, font, 8, 86, 160, tr("Strom") + "  −" + (menu.running() || menu.pumping() ? PumpBlockEntity.FE_PER_TICK : 0) + " FE/t", String.format(de.marcel1853.crazypc.Lang.locale(), "%,d FE", menu.energy()), fill,
                     fill < 0.1 ? Theme.BAD : Theme.ACCENT);
-            g.text(font, !menu.water() ? tr("Braucht Wasser oder Tank") : menu.coolant() ? tr("Kühlmittel: 50 % stärker") : tr("Wasser ist da"), 8, 104,
+            String name = menu.fluid().getFluidType().getDescription().getString();
+            if (menu.pumping()) g.text(font, tr("Pumpt: ") + name, 8, 104, StorageScreen.liquid(menu.fluid()), false);
+            else if (!menu.water() && fluid) g.text(font, tr("Daneben: ") + name, 8, 104, Theme.MUTED, false);
+            else g.text(font, !menu.water() ? tr("Braucht Flüssigkeit daneben") : menu.coolant() ? tr("Kühlmittel: 50 % stärker") : tr("Wasser ist da"), 8, 104,
                     !menu.water() ? Theme.WARN : menu.coolant() ? COOLANT : Theme.MUTED, false);
         } else {
             Theme.gauge(g, font, 8, 86, 160, tr("Dieser Radiator") + (menu.length() > 1 ? " (" + menu.length() + tr(" Blöcke") + ")" : ""), num(menu.radiatorPower()), menu.radiatorPower() / (CoolingLoops.PER_RADIATOR * 2.2 * menu.length()), Theme.ACCENT);
@@ -83,7 +89,8 @@ public class CoolingScreen extends AbstractContainerScreen<CoolingMenu> {
             g.text(font, tr("Hier ") + t + " °C – " + (t < 15 ? tr("kühlt besser") : t <= 25 ? tr("normal") : tr("kühlt schlechter")), 8, 104,
                     t < 15 ? Theme.OK : t <= 25 ? Theme.MUTED : Theme.WARN, false);
         }
-        String hint = !menu.consumers() ? tr("Es fehlt ein Wasserkühler")
+        String hint = menu.pump() && !menu.consumers() ? (menu.pumping() || !fluid ? "" : tr("Kein Ziel oder alles voll"))
+                : !menu.consumers() ? tr("Es fehlt ein Wasserkühler")
                 : menu.radiators() == 0 ? tr("Es fehlt ein Radiator")
                 : menu.radiators() > menu.pumps() * CoolingLoops.RADIATORS_PER_PUMP ? tr("Eine Pumpe je 4 Radiatoren") : "";
         g.text(font, hint, 8, 116, Theme.WARN, false);

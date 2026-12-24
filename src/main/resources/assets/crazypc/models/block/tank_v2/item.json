@@ -4,11 +4,8 @@
     "frame": "crazypc:block/tank_v2_frame",
     "glass": "crazypc:block/tank_v2_glass",
     "plate": "crazypc:block/tank_v2_plate",
-    "water": "crazypc:block/tank_v2_water",
-    "surface": "crazypc:block/tank_v2_surface",
-    "coolant": "crazypc:block/tank_v2_coolant",
-    "coolant_surface": "crazypc:block/tank_v2_coolant_surface",
-    "particle": "crazypc:block/tank_v2_frame"
+    "particle": "minecraft:block/water_still",
+    "water": "minecraft:block/water_still"
   },
   "elements": [
     {
@@ -816,7 +813,8 @@
       ],
       "faces": {
         "up": {
-          "texture": "#surface"
+          "texture": "#water",
+          "tintindex": 0
         }
       }
     },
@@ -926,7 +924,7 @@
       "faces": {
         "east": {
           "texture": "#water",
-          "cullface": "east",
+          "tintindex": 0,
           "uv": [
             0.5,
             6.0,
@@ -950,7 +948,7 @@
       "faces": {
         "east": {
           "texture": "#water",
-          "cullface": "east",
+          "tintindex": 0,
           "uv": [
             1.5,
             14.5,
@@ -1066,7 +1064,7 @@
       "faces": {
         "west": {
           "texture": "#water",
-          "cullface": "west",
+          "tintindex": 0,
           "uv": [
             0.5,
             6.0,
@@ -1090,7 +1088,7 @@
       "faces": {
         "west": {
           "texture": "#water",
-          "cullface": "west",
+          "tintindex": 0,
           "uv": [
             1.5,
             14.5,
@@ -1390,7 +1388,7 @@
       "faces": {
         "north": {
           "texture": "#water",
-          "cullface": "north",
+          "tintindex": 0,
           "uv": [
             0.5,
             6.0,
@@ -1414,7 +1412,7 @@
       "faces": {
         "north": {
           "texture": "#water",
-          "cullface": "north",
+          "tintindex": 0,
           "uv": [
             1.5,
             14.5,
@@ -1530,7 +1528,7 @@
       "faces": {
         "south": {
           "texture": "#water",
-          "cullface": "south",
+          "tintindex": 0,
           "uv": [
             0.5,
             6.0,
@@ -1554,7 +1552,7 @@
       "faces": {
         "south": {
           "texture": "#water",
-          "cullface": "south",
+          "tintindex": 0,
           "uv": [
             1.5,
             14.5,

@@ -1,14 +1,11 @@
 package de.marcel1853.crazypc.block;
 
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/** Der ganze Tank (alle verbundenen Blöcke) als Wasserbehälter für NeoForge. */
+/** Der ganze Tank (alle verbundenen Blöcke) als Flüssigkeitsbehälter für NeoForge. */
 public record TankFluids(TankBlockEntity tank) implements ResourceHandler<FluidResource> {
-    private static final FluidResource WATER = FluidResource.of(Fluids.WATER);
-
     @Override
     public int size() {
         return 1;
@@ -16,7 +13,7 @@ public record TankFluids(TankBlockEntity tank) implements ResourceHandler<FluidR
 
     @Override
     public FluidResource getResource(int index) {
-        return tank.total() == 0 || holdsCoolant() ? FluidResource.EMPTY : WATER;
+        return tank.total() == 0 || holdsCoolant() ? FluidResource.EMPTY : FluidResource.of(tank.fluid());
     }
 
     private boolean holdsCoolant() {
@@ -35,17 +32,17 @@ public record TankFluids(TankBlockEntity tank) implements ResourceHandler<FluidR
 
     @Override
     public boolean isValid(int index, FluidResource resource) {
-        return resource.is(Fluids.WATER);
+        return !resource.isEmpty() && resource.isComponentsPatchEmpty();
     }
 
     @Override
     public int insert(int index, FluidResource resource, int amount, TransactionContext tx) {
-        return isValid(index, resource) ? tank.fill(amount, false, tx) : 0;
+        return isValid(index, resource) ? tank.fill(amount, resource.getFluid(), false, tx) : 0;
     }
 
     @Override
     public int extract(int index, FluidResource resource, int amount, TransactionContext tx) {
-        if (!isValid(index, resource) || holdsCoolant()) return 0;
+        if (!isValid(index, resource) || holdsCoolant() || resource.getFluid() != tank.fluid()) return 0;
         int take = (int) Math.min(amount, tank.total());
         return take > 0 && tank.drain(take, tx) ? take : 0;
     }

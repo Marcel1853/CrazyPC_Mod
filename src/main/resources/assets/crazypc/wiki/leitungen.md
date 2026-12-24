@@ -22,7 +22,7 @@ In einem Block hat also jeweils eine Netzwerkleitung aus jeder Farbgruppe Platz 
 ## Leitungen wieder entfernen
 | Aktion | Wirkung |
 |---|---|
-| Schleichen + Rechtsklick mit einer Leitung | genau diese Leitung herausnehmen |
+| Schleichen + Rechtsklick mit einer Leitung | Leitung daneben setzen, auch an Geräten mit Fenster |
 | Schleichen + Rechtsklick mit dem Schraubenschlüssel | die angezielte Leitung herausnehmen |
 | Abbauen (Linksklick) | nur die umrandete Leitung fällt heraus |
 

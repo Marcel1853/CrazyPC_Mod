@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Fenster von Pumpe und Radiator: zeigt den ganzen Kühlkreislauf, nur Werte. */
 public class CoolingMenu extends AbstractContainerMenu {
-    private static final int PUMP = 1, RUNNING = 2, WATER = 4, COOLANT = 8, CONSUMERS = 16, POWER = 32, DATA = 11;
+    private static final int PUMP = 1, RUNNING = 2, WATER = 4, COOLANT = 8, CONSUMERS = 16, POWER = 32, PUMPING = 64, DATA = 12;
 
     private final ContainerData data;
     private final @Nullable BlockPos pos;   // nur auf dem Server
@@ -64,8 +64,9 @@ public class CoolingMenu extends AbstractContainerMenu {
             CoolingLoops.Status s = CoolingLoops.status(level, pos, 0);
             int flags = (s.runningPumps() > 0 ? RUNNING : 0) | (s.coolant() ? COOLANT : 0) | (s.waterBlocks() > 0 ? CONSUMERS : 0);
             if (level.getBlockEntity(pos) instanceof PumpBlockEntity p) {
-                flags = PUMP | (p.isRunning() ? RUNNING : 0) | (p.hasWater() ? WATER : 0) | (p.hasCoolant() ? COOLANT : 0) | (p.hasConsumers() ? CONSUMERS : 0)
+                flags = PUMP | (p.cools() ? RUNNING : 0) | (p.isPumping() ? PUMPING : 0) | (p.hasWater() ? WATER : 0) | (p.hasCoolant() ? COOLANT : 0) | (p.hasConsumers() ? CONSUMERS : 0)
                         | (!CrazyConfig.energyEnabled() || p.energy.getAmountAsInt() >= PumpBlockEntity.FE_PER_TICK ? POWER : 0);
+                v[11] = net.minecraft.core.registries.BuiltInRegistries.FLUID.getId(p.fluid());
                 v[1] = p.energy.getAmountAsInt();
             } else {
                 var all = de.marcel1853.crazypc.block.RadiatorBlock.members(level, pos);
@@ -111,6 +112,16 @@ public class CoolingMenu extends AbstractContainerMenu {
 
     public boolean running() {
         return flag(RUNNING);
+    }
+
+    /** Pumpe: holt gerade Flüssigkeit aus der Welt. */
+    public boolean pumping() {
+        return flag(PUMPING);
+    }
+
+    /** Pumpe: was sie pumpt bzw. was direkt daneben steht. */
+    public net.minecraft.world.level.material.Fluid fluid() {
+        return net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(data.get(11));
     }
 
     public boolean water() {

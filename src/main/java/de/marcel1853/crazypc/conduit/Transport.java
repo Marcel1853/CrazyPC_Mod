@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.conduit;
 
 import de.marcel1853.crazypc.block.TankBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -40,6 +41,38 @@ public final class Transport {
 
     static void fluids(ServerLevel level, BlockPos pos) {
         run(level, pos, ConduitTypes.WATER, FLUID, l -> level.getCapability(Capabilities.Fluid.BLOCK, l.pos(), l.side()), Transport::moveFluid);
+    }
+
+    /**
+     * Pumpe: drückt ihren Inhalt in Tanks und Maschinen direkt daneben und in alle Anschlüsse ihrer Wasserleitungen, die
+     * „Einfügen“ erlauben. Am Anschluss der Pumpe selbst zählen „Entnehmen“, Redstone, Filter und Reihenfolge. Liefert die Menge.
+     */
+    public static int push(ServerLevel level, BlockPos pump, ResourceHandler<FluidResource> content, int max) {
+        int moved = 0;
+        for (Direction d : Direction.values()) {
+            BlockPos n = pump.relative(d);
+            if (moved >= max || !level.isLoaded(n)) continue;
+            if (!(level.getBlockEntity(n) instanceof ConduitBlockEntity c)) {
+                ResourceHandler<FluidResource> h = level.getCapability(Capabilities.Fluid.BLOCK, n, d.getOpposite());
+                if (h != null) moved += ResourceHandlerUtil.move(content, h, r -> true, max - moved, null);
+                continue;
+            }
+            if (!c.works(ConduitTypes.WATER, d.getOpposite())) continue;
+            End<ResourceHandler<FluidResource>> src = null;
+            List<End<ResourceHandler<FluidResource>>> to = new ArrayList<>();
+            for (WiredNetworks.Link l : WiredNetworks.net(level, n, ConduitTypes.WATER).links()) {
+                ConnectorSettings set = l.active(level);
+                if (set == null) continue;
+                if (l.pos().equals(pump)) {
+                    if (l.conduit().equals(n) && (l.rights() & WiredNetworks.EXTRACT) != 0) src = new End<>(l, set, content, false);
+                } else if ((l.rights() & WiredNetworks.INSERT) != 0) {
+                    ResourceHandler<FluidResource> h = level.getCapability(Capabilities.Fluid.BLOCK, l.pos(), l.side());
+                    if (h != null) to.add(new End<>(l, set, h, false));
+                }
+            }
+            if (src != null) moved += send(level, src, to, max - moved, Transport::moveFluid);
+        }
+        return moved;
     }
 
     private static int moveItems(End<ResourceHandler<ItemResource>> from, End<ResourceHandler<ItemResource>> to, int max) {

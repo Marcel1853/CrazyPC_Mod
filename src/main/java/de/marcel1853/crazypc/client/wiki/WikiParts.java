@@ -99,7 +99,7 @@ final class WikiParts {
     }
 
     /**
-     * Codeblock wie im CrazyOS-Editor: Kopfleiste mit Sprache, Zeilennummern, Lua-Syntaxfarben.
+     * Codeblock wie im CrazyOS-Editor: Kopfleiste mit Sprache und Knopf zum Kopieren, Zeilennummern, Lua-Syntaxfarben.
      * {@code shell}-Blöcke zeigen stattdessen eine Eingabeaufforderung vor jeder Zeile.
      */
     static int code(Font font, List<WikiLayout.Op> ops, String text, int y, int width) {
@@ -115,7 +115,8 @@ final class WikiParts {
         int[] dots = {Theme.BAD, Theme.WARN, Theme.OK};
         for (int i = 0; i < 3; i++) ops.add(new WikiLayout.Card(7 + i * 7, y + 5, 4, 4, 2, Theme.alpha(dots[i], 0xCC), Theme.alpha(dots[i], 0xCC)));
         Component tag = Component.literal(shown);
-        ops.add(new WikiLayout.Text(width - 7 - font.width(tag), y + 3, tag, Theme.MUTED, null, font.width(tag)));
+        ops.add(new WikiLayout.Text(32, y + 3, tag, Theme.MUTED, null, font.width(tag)));
+        if (lines.length > 0) ops.add(new WikiLayout.Copy(width - 4, y + 2, String.join("\n", lines)));
         int gutter = shell ? 14 : font.width(String.valueOf(lines.length)) + 12, state = 0;
         for (int i = 0; i < lines.length; i++) {
             String line = lines[i].replace("\t", "  ");

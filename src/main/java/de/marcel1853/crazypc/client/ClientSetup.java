@@ -40,6 +40,8 @@ public final class ClientSetup {
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);
         modBus.addListener(MachineRenderer::registerModels);
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
+                e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
             e.registerLayerDefinition(BOAT, BoatModel::createBoatModel);
             e.registerLayerDefinition(CHEST_BOAT, BoatModel::createChestBoatModel);

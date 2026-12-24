@@ -110,28 +110,72 @@ function printError(...)
   term.setTextColor(old)
 end
 
--- Zeile einlesen (mit Verlauf, Einfügen, Cursorbewegung).
+-- Zeile einlesen (mit Verlauf, Vorschlägen, Einfügen, Cursorbewegung).
+-- complete(zeile): liefert Endungen, die zur Zeile passen. Der erste Vorschlag (zuerst aus dem Verlauf) steht grau dahinter;
+-- Tab oder Pfeil rechts übernimmt ihn, noch einmal Tab blättert weiter.
 -- acceptRun: Startbefehle aus dem Editor („Ausführen“) als Eingabe übernehmen (nur die Shell)
-function read(replaceChar, history, _, default, acceptRun)
+function read(replaceChar, history, complete, default, acceptRun)
   term.setCursorBlink(true)
   local line = default or ""
   local pos = #line
   local histIndex
+  local tabs   -- beim Blättern mit Tab: {base = getippte Zeile, list = Endungen, at = Nummer}
   local w = term.getSize()
   local sx, sy = term.getCursorPos()
 
-  local function redraw(clear)
+  local function suggestions()
+    local out, seen = {}, {}
+    if replaceChar or pos < #line or not line:find("%S") then return out end
+    local function add(s)
+      if type(s) == "string" and s ~= "" and not seen[s] then seen[s] = true; out[#out + 1] = s end
+    end
+    for i = history and #history or 0, 1, -1 do
+      if history[i]:sub(1, #line) == line then add(history[i]:sub(#line + 1)) end
+    end
+    if complete then
+      local ok, list = pcall(complete, line)
+      if ok and type(list) == "table" then for _, s in ipairs(list) do add(s) end end
+    end
+    return out
+  end
+
+  local function redraw(plain)
     local scroll = math.max(0, sx + pos - w)
+    local room = w - sx + 1
     term.setCursorPos(sx, sy)
-    local shown = line:sub(scroll + 1, scroll + w - sx + 1)
+    local shown = line:sub(scroll + 1, scroll + room)
     if replaceChar then shown = string.rep(replaceChar, #shown) end
     term.write(shown)
-    if clear then term.write(string.rep(" ", w - sx - #shown + 1)) end
+    local ghost = not plain and not tabs and suggestions()[1] or ""
+    ghost = ghost:sub(1, room - #shown)
+    if ghost ~= "" then
+      local old = term.getTextColor()
+      term.setTextColor(colors.gray)
+      term.write(ghost)
+      term.setTextColor(old)
+    end
+    term.write(string.rep(" ", room - #shown - #ghost))
     term.setCursorPos(sx + pos - scroll, sy)
+  end
+
+  local function accept()
+    if not tabs then
+      local list = suggestions()
+      if #list == 0 then return end
+      tabs = {base = line, list = list, at = 0}
+    end
+    tabs.at = tabs.at % #tabs.list + 1
+    line = tabs.base .. tabs.list[tabs.at]
+    pos = #line
   end
 
   while true do
     local ev, p1 = os.pullEvent()
+    if ev == "char" or ev == "paste" or ev == "key" and p1 ~= keys.tab then
+      local open = tabs ~= nil
+      tabs = nil
+      if open and ev == "key" then redraw() end
+    end
     if ev == "char" then
       line = line:sub(1, pos) .. p1 .. line:sub(pos + 1)
       pos = pos + 1
@@ -143,13 +187,14 @@ function read(replaceChar, history, _, default, acceptRun)
     elseif ev == "key" then
       if p1 == keys.enter or p1 == keys.numPadEnter then break
       elseif p1 == keys.left then if pos > 0 then pos = pos - 1; redraw() end
-      elseif p1 == keys.right then if pos < #line then pos = pos + 1; redraw() end
+      elseif p1 == keys.right then if pos < #line then pos = pos + 1 else accept(); tabs = nil end redraw()
+      elseif p1 == keys.tab then accept(); redraw()
       elseif p1 == keys.home then pos = 0; redraw()
       elseif p1 == keys["end"] then pos = #line; redraw()
       elseif p1 == keys.backspace then
-        if pos > 0 then line = line:sub(1, pos - 1) .. line:sub(pos + 1); pos = pos - 1; redraw(true) end
+        if pos > 0 then line = line:sub(1, pos - 1) .. line:sub(pos + 1); pos = pos - 1; redraw() end
       elseif p1 == keys.delete then
-        if pos < #line then line = line:sub(1, pos) .. line:sub(pos + 2); redraw(true) end
+        if pos < #line then line = line:sub(1, pos) .. line:sub(pos + 2); redraw() end
       elseif (p1 == keys.up or p1 == keys.down) and history and #history > 0 then
         if p1 == keys.up then
           histIndex = histIndex and math.max(1, histIndex - 1) or #history
@@ -159,16 +204,31 @@ function read(replaceChar, history, _, default, acceptRun)
         end
         line = histIndex and history[histIndex] or ""
         pos = #line
-        redraw(true)
+        redraw()
       end
     elseif ev == "term_resize" then
       w = term.getSize()
-      redraw(true)
+      redraw()
     elseif ev == "crazyos_run" and acceptRun and type(p1) == "string" then
       line = p1
       pos = #line
-      redraw(true)
+      redraw()
       break
+    end
+  end
+  redraw(true)
+  -- Lange Zeilen am Ende ganz zeigen, damit man sie lesen und kopieren kann
+  local room = w - sx + 1
+  if #line > room and not replaceChar then
+    local rest, _, h = line, term.getSize()
+    term.setCursorPos(sx, sy)
+    while true do
+      term.write(rest:sub(1, room))
+      rest, room = rest:sub(room + 1), w
+      if rest == "" then break end
+      local _, y = term.getCursorPos()
+      if y >= h then term.scroll(1) else y = y + 1 end
+      term.setCursorPos(1, y)
     end
   end
   term.setCursorBlink(false)

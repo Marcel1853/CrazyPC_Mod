@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +25,7 @@ import java.util.List;
 /**
  * Modell von Wassertank und Powercell: Außenwand (face_&lt;seite&gt;) nur, wo kein gleicher Block angrenzt, Rahmenkante
  * (edge_&lt;a&gt;_&lt;b&gt;), wo zwei Außenseiten zusammenstoßen. Dazu der Inhalt aus {@link StorageBlockEntity#LOOK}:
- * Tank = water_&lt;höhe&gt; (Bit 32: coolant_&lt;höhe&gt;), Powercell = leuchtende Seitenfenster (face_&lt;seite&gt;_on). Teile aus design_storage.py.
+ * Tank = Flüssigkeit mit ihrer eigenen Textur, wie Minecraft sie in der Welt zeichnet ({@link TankLiquid}), Powercell = leuchtende Seitenfenster (face_&lt;seite&gt;_on). Teile aus design_storage.py.
  */
 public final class StorageModel implements DynamicBlockStateModel {
     static final Direction[][] EDGES = {
@@ -36,8 +37,7 @@ public final class StorageModel implements DynamicBlockStateModel {
     private final boolean tank;
     private final BlockStateModelPart[] faces = new BlockStateModelPart[6], facesOn = new BlockStateModelPart[6];
     private final BlockStateModelPart[] edges = new BlockStateModelPart[EDGES.length];
-    /** Tank: Wasser je Höhe 2, 4 … 16 (Index = Höhe / 2). */
-    private final BlockStateModelPart[] water = new BlockStateModelPart[9], coolant = new BlockStateModelPart[9];
+    private final TankLiquid liquid = new TankLiquid();
 
     private StorageModel(ModelBaker baker, String prefix, boolean tank) {
         this.tank = tank;
@@ -46,10 +46,6 @@ public final class StorageModel implements DynamicBlockStateModel {
             if (!tank && d.getAxis().isHorizontal()) facesOn[d.ordinal()] = part(baker, prefix + "/face_" + d.getSerializedName() + "_on");
         }
         for (int i = 0; i < EDGES.length; i++) edges[i] = part(baker, edgeName(prefix, i));
-        if (tank) for (int h = 2; h <= 16; h += 2) {
-            water[h / 2] = part(baker, prefix + "/water_" + h);
-            coolant[h / 2] = part(baker, prefix + "/coolant_" + h);
-        }
     }
 
     private static String edgeName(String prefix, int i) {
@@ -81,7 +77,7 @@ public final class StorageModel implements DynamicBlockStateModel {
         for (int i = 0; i < EDGES.length; i++) {
             if ((outer & (1 << EDGES[i][0].ordinal())) != 0 && (outer & (1 << EDGES[i][1].ordinal())) != 0) parts.add(edges[i]);
         }
-        if (tank && (look & 31) >= 2) parts.add(((look & 32) != 0 ? coolant : water)[Math.min(8, (look & 31) / 2)]);
+        if (tank && (look & 31) >= 2) parts.add(liquid.part(look));
     }
 
     @Override
@@ -93,7 +89,7 @@ public final class StorageModel implements DynamicBlockStateModel {
     public int materialFlags() {
         int f = 0;
         for (BlockStateModelPart p : faces) f |= p.materialFlags();
-        if (tank) f |= water[8].materialFlags();
+        if (tank) f |= BakedQuad.FLAG_TRANSLUCENT | BakedQuad.FLAG_ANIMATED;
         return f;
     }
 
@@ -115,10 +111,6 @@ public final class StorageModel implements DynamicBlockStateModel {
                 if (!tank && d.getAxis().isHorizontal()) resolver.markDependency(id(prefix + "/face_" + d.getSerializedName() + "_on"));
             }
             for (int i = 0; i < EDGES.length; i++) resolver.markDependency(id(edgeName(prefix, i)));
-            if (tank) for (int h = 2; h <= 16; h += 2) {
-                resolver.markDependency(id(prefix + "/water_" + h));
-                resolver.markDependency(id(prefix + "/coolant_" + h));
-            }
         }
 
         @Override

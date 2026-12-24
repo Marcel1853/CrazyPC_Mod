@@ -120,7 +120,7 @@ public class ConduitBlockEntity extends BlockEntity {
         return true;
     }
 
-    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung), dazu Redstone von Hand (Bits 12–17). */
+    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung), Redstone von Hand (12–17), Strom anderer Mods (18–23). */
     public int handlerSides() {
         return sides;
     }
@@ -131,13 +131,14 @@ public class ConduitBlockEntity extends BlockEntity {
         for (Direction d : Direction.values()) {
             BlockPos n = worldPosition.relative(d);
             if (!sl.isLoaded(n)) {   // nicht geladen: Stand behalten
-                found |= sides & (1 | 1 << 6 | 1 << 12) << d.ordinal();
+                found |= sides & (1 | 1 << 6 | 1 << 12 | 1 << 18) << d.ordinal();
                 continue;
             }
             if (has(ConduitTypes.REDSTONE) && !sl.isEmptyBlock(n)) found |= sides & 1 << d.ordinal() + 12;
             Direction to = d.getOpposite();
             if (has(ConduitTypes.ITEMS) && sl.getCapability(Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
             if (has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
+            if (has(ConduitTypes.POWER) && PowerNetworks.foreign(sl, n, to) != null) found |= 1 << d.ordinal() + 18;
         }
         return found;
     }
@@ -306,12 +307,10 @@ public class ConduitBlockEntity extends BlockEntity {
         if (be.has(ConduitTypes.POWER)) PowerNetworks.tick(sl, pos);
         if (be.has(ConduitTypes.REDSTONE)) RedstoneNetworks.tick(sl, pos, be);
         be.checkSignal();
-        boolean items = be.has(ConduitTypes.ITEMS), water = be.has(ConduitTypes.WATER);
-        if (!items && !water) return;
-        // Inventare anderer Mods können auch ohne Blockänderung kommen und gehen: einmal pro Sekunde nachsehen
+        // Anschlüsse anderer Mods können auch ohne Blockänderung kommen und gehen: einmal pro Sekunde nachsehen
         if ((sl.getGameTime() + pos.asLong()) % 20 == 0) be.refreshSides();
-        if (items) Transport.items(sl, pos);
-        if (water) Transport.fluids(sl, pos);
+        if (be.has(ConduitTypes.ITEMS)) Transport.items(sl, pos);
+        if (be.has(ConduitTypes.WATER)) Transport.fluids(sl, pos);
     }
 
     @Override

@@ -96,9 +96,9 @@ for name, prefix, on in (("tank", "tank_v2", ""), ("power_cell", "powercell_v2",
               "south_up", "west_down", "west_up", "east_down", "east_up"):
         parts.append(json.load(open(f"{A}/models/block/{prefix}/edge_{e}.json"))["elements"])
     if name == "tank":
-        parts.append(json.load(open(f"{A}/models/block/{prefix}/water_10.json"))["elements"])
+        parts.append(json.load(open(f"{A}/models/block/{prefix}/water_item.json"))["elements"])
     tex = {}
-    for f in ("face_north" + on, "face_up", "edge_north_west") + (("water_10",) if name == "tank" else ()):
+    for f in ("face_north" + on, "face_up", "edge_north_west") + (("water_item",) if name == "tank" else ()):
         tex.update(json.load(open(f"{A}/models/block/{prefix}/{f}.json"))["textures"])
     write(f"{A}/models/block/{prefix}/item.json", {"parent": "minecraft:block/block", "textures": tex,
                                                    "elements": [el for p in parts for el in p]})
@@ -193,7 +193,8 @@ BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "compute
                     "ender_transmitter": "radio_v2/ender_on", "chunk_anchor": "chunkloader_v2/anchor_on",
                     "generator": "generator_v2/off", "server_console": "console_v2/kvm", "holo_console": "console_v2/holo", "radio": "music_radio/off"}
 for name in BLOCKS:
-    write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": b(BLOCK_ITEM_MODEL[name])}})
+    tint = {"tints": [{"type": "minecraft:constant", "value": 0x3F76E4}]} if name == "tank" else {}   # Wasserfarbe von Minecraft
+    write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": b(BLOCK_ITEM_MODEL[name]), **tint}})
 for name in ITEMS:
     write(f"{A}/models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/v2/{name}"}})
     write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})

@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "crazypc:block/tank_v2/item"
+    "model": "crazypc:block/tank_v2/item",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 4159204
+      }
+    ]
   }
 }

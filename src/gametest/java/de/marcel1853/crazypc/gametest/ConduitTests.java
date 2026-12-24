@@ -91,6 +91,11 @@ final class ConduitTests {
         h.assertTrue(!be.has(ConduitTypes.POWER) && be.has(RED), "falsche Leitung ausgebaut");
         be.add(ConduitTypes.POWER);
         h.assertTrue(ConduitGeometry.blocked(be.blocked(), power, Direction.EAST) == 0, "neue Leitung erbt alte Sperre");
+        // Schleichen mit einer Leitung in der Hand setzt sie daneben und nimmt nie etwas heraus
+        ItemStack cable = new ItemStack(ModItems.CONDUITS.get(ConduitTypes.POWER).get());
+        p.setItemInHand(InteractionHand.MAIN_HAND, cable);
+        cable.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(target, Direction.UP, h.absolutePos(line), false)));
+        h.assertTrue(be.has(ConduitTypes.POWER) && h.getBlockEntity(line.above(), ConduitBlockEntity.class).has(ConduitTypes.POWER), "Leitung verschwindet beim Schleichen");
         h.succeed();
     }
 

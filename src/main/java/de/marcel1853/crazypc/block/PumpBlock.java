@@ -20,8 +20,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Pumpe für die Wasserkühlung: braucht Strom und Wasser direkt daneben (Quelle oder fließend) und treibt den
- * Kreislauf an, an den sie über Wasserleitungen angeschlossen ist. Rechtsklick öffnet das Fenster des Kreislaufs.
+ * Pumpe: braucht Strom, pumpt die Flüssigkeit direkt daneben in Tanks und Maschinen und treibt Kühlkreisläufe an,
+ * an denen sie über Wasserleitungen hängt. Rechtsklick öffnet das Fenster des Kreislaufs.
  */
 public class PumpBlock extends FacingEntityBlock implements ConduitTarget {
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");

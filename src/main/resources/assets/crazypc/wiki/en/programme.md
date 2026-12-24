@@ -1,6 +1,19 @@
 # Terminal Commands
 These programs come with every computer. Just type the name and press Enter.
 
+## Type faster
+While you type, the matching suggestion appears in **gray** behind the cursor: first commands you have entered before, then programs, files and folders.
+
+| Key | Effect |
+|---|---|
+| Tab | accept the suggestion, again: next suggestion |
+| → at the end of the line | accept the suggestion |
+| ↑ / ↓ | browse earlier commands |
+
+**Copy:** Hold **Shift** and drag the mouse over the text, or Shift-click a line. When you let go it is in the clipboard, without the `lua>` in front. In the editor, paste it with **Ctrl+V**. That way a test from the Lua console goes straight into your program.
+
+`history` lists all commands since startup. In the `lua` console, Tab also completes names like `redstone.setOutput(`. Your own suggestions for your program: `shell.setCompletion("name", function(word) return {"endings"} end)`.
+
 ## Files
 | Command | Effect |
 |---|---|

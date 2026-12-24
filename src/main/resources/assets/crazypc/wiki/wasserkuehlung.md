@@ -9,7 +9,13 @@ Wenn Lüfter nicht mehr reichen, hilft Wasser. Ein Kreislauf aus Pumpe, Radiator
 3. Baue in deine Computer oder Server-Einschübe einen **Wasserkühler** ein (Kühlungsplatz). Im Teile-Fenster leuchtet sein Platz **blau**, wenn Kühlwasser ankommt, und **gelb**, wenn nicht.
 4. Verbinde alles mit **Wasserleitungen** – siehe [Leitungen verlegen](leitungen).
 
-Die Pumpe läuft nur, wenn es etwas zu kühlen gibt. Ein Rechtsklick öffnet ihr Fenster: Es zeigt den ganzen Kreislauf mit Pumpen, Radiatoren und Wasserkühlern, die Kühlleistung, den Strom und was gerade fehlt.
+Die Pumpe läuft, wenn es etwas zu kühlen oder zu pumpen gibt. Ein Rechtsklick öffnet ihr Fenster: Es zeigt den ganzen Kreislauf mit Pumpen, Radiatoren und Wasserkühlern, die Kühlleistung, den Strom und was gerade fehlt.
+
+## Flüssigkeiten pumpen
+Die Pumpe braucht keinen Kühlkreislauf. Sie holt die Flüssigkeit direkt neben sich aus der Welt und drückt sie in Tanks und Maschinen, auch von anderen Mods: direkt daneben oder über **Wasserleitungen**. Das sind bis zu **2 Eimer pro Sekunde** für 8 FE/t.
+
+- **Wasser** geht nie aus, ein Block genügt.
+- **Lava und andere Flüssigkeiten** werden wirklich abgepumpt: Die Quellen verschwinden, bis 16 Blöcke weit.
 
 ## Wie viel kühlt das?
 | Teil | Leistung |

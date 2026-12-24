@@ -5,7 +5,7 @@ Aufruf: python3 design_storage.py <src/main/resources>
 Ein Quader aus gleichen Blöcken verschmilzt zu einem großen Speicher. Jeder Block setzt sich aus Teilen zusammen:
   face_<seite>      Außenwand, nur wo kein Nachbar des Speichers ist
   edge_<a>_<b>      Rahmenkante, wo zwei Außenseiten zusammenstoßen (12 mögliche Kanten)
-  Inhalt            Tank: water_<höhe> (2 … 16, Füllstand des ganzen Tanks von unten nach oben)
+  Inhalt            Tank: zeichnet das Spiel (client/TankLiquid), hier nur water_item für die Item-Ansicht
                     Powercell: Seitenwände face_<seite>_on, wenn der Block unterhalb des Ladestands liegt
 Erzeugt models/block/tank_v2/… und models/block/powercell_v2/….
 """
@@ -86,37 +86,18 @@ def tank_plate():
     return img
 
 
-TEAL = [(6, 48, 52), (10, 92, 96), (18, 140, 140), (47, 211, 192), (130, 240, 225), (215, 255, 248)]
-
-
-def tank_water(top, pal=BLUE):
-    img = new()
-    for y in range(32):
-        for x in range(32):
-            c = mix(pal[3], pal[1], 0.4)                                   # ohne Verlauf, sonst Streifen je Block
-            if top and (x * 2 + y) % 11 == 0:
-                c = pal[5]                                                 # kleine Wellen an der Oberfläche
-            px(img, x, y, c, 200)
-    return img
-
-
 def tank():
     b = "crazypc:block/tank_v2_"
-    t = {"frame": b + "frame", "glass": b + "glass", "plate": b + "plate", "water": b + "water",
-         "surface": b + "surface", "coolant": b + "coolant", "coolant_surface": b + "coolant_surface"}
+    t = {"frame": b + "frame", "glass": b + "glass", "plate": b + "plate"}
     faces = {s: {"": ("#glass", 0.5, False)} for s in ("north", "south", "west", "east")}
     faces["up"] = {"": ("#plate", 1.0, False)}
     faces["down"] = {"": ("#plate", 1.0, False)}
     write_shell("tank_v2", t, faces)
-    for h in range(2, 17, 2):
-        top = min(h, 15.99)
-        for name, tex in (("water", "#water"), ("coolant", "#coolant")):   # Wasser bzw. Kühlflüssigkeit (türkis)
-            e = box((0, 0, 0), (16, top, 16), tex, only=("north", "south", "west", "east"))
-            for side, f in e["faces"].items():
-                f["cullface"] = side                                       # keine Wände im Inneren (StorageBlock.skipRendering)
-            if h < 16:
-                e["faces"]["up"] = {"texture": "#surface" if name == "water" else "#coolant_surface"}
-            write_model(RES, f"tank_v2/{name}_{h}", t, [e])
+    # Inhalt zeichnet das Spiel selbst (TankLiquid); nur die Item-Ansicht zeigt festes Wasser mit der Minecraft-Textur
+    e = box((0, 0, 0), (16, 10, 16), "#water", only=("north", "south", "west", "east", "up"))
+    for f in e["faces"].values():
+        f["tintindex"] = 0
+    write_model(RES, "tank_v2/water_item", {"water": "minecraft:block/water_still"}, [e])
     frame = tex_steel()
     for y in range(0, 32, 4):                                              # Füllstands-Skala auf den Kanten
         rect(frame, 4, y, 27 if y % 16 == 0 else (19 if y % 8 == 0 else 13), y, GRAPHITE[1])
@@ -124,10 +105,6 @@ def tank():
     save_tex(RES, frame, "tank_v2_frame")
     save_tex(RES, tank_glass(), "tank_v2_glass")
     save_tex(RES, tank_plate(), "tank_v2_plate")
-    save_tex(RES, tank_water(False), "tank_v2_water")
-    save_tex(RES, tank_water(True), "tank_v2_surface")
-    save_tex(RES, tank_water(False, TEAL), "tank_v2_coolant")
-    save_tex(RES, tank_water(True, TEAL), "tank_v2_coolant_surface")
 
 
 # ---------------- Powercell ----------------

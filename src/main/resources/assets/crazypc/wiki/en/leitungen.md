@@ -22,7 +22,7 @@ So one network conduit from each colour group fits into a block – for example 
 ## Removing lines
 | Action | Effect |
 |---|---|
-| Sneak + right-click with a line | take out exactly this line |
+| Sneak + right-click with a line | place the line next to it, also at devices with a window |
 | Sneak + right-click with the wrench | take out the line you are aiming at |
 | Break it (left-click) | only the outlined line drops out |
 

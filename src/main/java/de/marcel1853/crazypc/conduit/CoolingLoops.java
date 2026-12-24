@@ -82,7 +82,7 @@ public final class CoolingLoops {
             BlockState st = level.getBlockState(p);
             if (be instanceof PumpBlockEntity pump) {
                 pumps++;
-                if (pump.isRunning()) running++;
+                if (pump.cools()) running++;
                 if (pump.usesCoolant()) coolant = true;
             } else if (st.getBlock() instanceof RadiatorBlock) {
                 radiators++;

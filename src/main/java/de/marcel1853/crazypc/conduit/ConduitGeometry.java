@@ -130,6 +130,7 @@ public final class ConduitGeometry {
     static boolean accepts(int type, BlockState state, int sides, Direction d) {
         if (type == ConduitTypes.ITEMS) return (sides & 1 << d.ordinal()) != 0;
         if (type == ConduitTypes.REDSTONE && (sides & 1 << d.ordinal() + 12) != 0 && !state.isAir()) return true;   // von Hand angeschlossen
+        if (type == ConduitTypes.POWER && (sides & 1 << d.ordinal() + 18) != 0) return true;   // Strom anderer Mods
         return type == ConduitTypes.WATER && (sides & 1 << d.ordinal() + 6) != 0 || deviceAccepts(type, state);
     }
 

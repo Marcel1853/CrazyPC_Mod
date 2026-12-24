@@ -49,6 +49,49 @@ function shell.programs()
   return list
 end
 
+function shell.history() return history end
+
+-- Dateien und Ordner, die zum angefangenen Pfad passen (nur die fehlenden Enden)
+local function completePath(word, onlyDirs)
+  local folder, start = word:match("^(.*/)([^/]*)$")
+  if not folder then folder, start = "", word end
+  local base = shell.resolve(folder)
+  local out = {}
+  if not fs.exists(base) or not fs.isDir(base) then return out end
+  for _, f in ipairs(fs.list(base)) do
+    if f:sub(1, #start) == start and not f:find("%s") and (start ~= "" or f:sub(1, 1) ~= ".") then
+      local isDir = fs.isDir(fs.combine(base, f))
+      if isDir or not onlyDirs then out[#out + 1] = f:sub(#start + 1) .. (isDir and "/" or "") end
+    end
+  end
+  table.sort(out)
+  return out
+end
+
+-- Eigene Vorschläge für ein Programm: fn(wort, zeile) liefert die Enden, die passen
+local completions = {
+  cd = function(word) return completePath(word, true) end,
+}
+function shell.setCompletion(program, fn) completions[program] = fn end
+
+function shell.complete(line)
+  local program, rest = line:match("^%s*(%S+)%s+(.*)$")
+  if program then
+    local word = rest:match("%S*$")
+    if completions[program] then return completions[program](word, line) end
+    return completePath(word)
+  end
+  local start = line:match("^%s*(%S*)$") or ""
+  local out = {}
+  if not start:find("/") then
+    for _, n in ipairs(shell.programs()) do
+      if n:sub(1, #start) == start then out[#out + 1] = n:sub(#start + 1) end
+    end
+  end
+  for _, f in ipairs(completePath(start)) do out[#out + 1] = f end
+  return out
+end
+
 local function tokenize(line)
   local words = {}
   local i = 1
@@ -112,7 +155,7 @@ while running do
   if term.isColor() then term.setTextColor(colors.purple) end
   write(" ❯ ")
   term.setTextColor(colors.white)
-  local okRead, line = pcall(read, nil, history, nil, nil, true)
+  local okRead, line = pcall(read, nil, history, shell.complete, nil, true)
   if not okRead then
     print()
     line = ""

@@ -70,7 +70,7 @@ public class RailSensor extends StationBlockEntity {
         return c.getUUID().toString().substring(0, 8);
     }
 
-    private static String name(AbstractMinecart c) {
+    static String name(AbstractMinecart c) {
         return c.hasCustomName() ? c.getCustomName().getString() : "";
     }
 
@@ -90,7 +90,7 @@ public class RailSensor extends StationBlockEntity {
         return Math.round(c.getDeltaMovement().horizontalDistance() * 200) / 10.0;
     }
 
-    private static LuaTable describe(AbstractMinecart c) {
+    static LuaTable describe(AbstractMinecart c) {
         LuaTable t = new LuaTable();
         t.put("id", id(c));
         t.put("name", name(c));

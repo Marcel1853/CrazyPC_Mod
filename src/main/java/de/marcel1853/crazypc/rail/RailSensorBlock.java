@@ -63,18 +63,20 @@ public class RailSensorBlock extends BaseRailBlock implements EntityBlock, Condu
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide() ? null : (l, p, s, be) -> {
             if (be instanceof RailSensor r) r.tick();
+            else if (be instanceof RailStop r) r.tick();
         };
     }
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
         super.setPlacedBy(level, pos, state, by, stack);
-        if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof RailSensor be) be.setOwner(PlayerRef.of(p));
+        if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof de.marcel1853.crazypc.station.StationBlockEntity be) be.setOwner(PlayerRef.of(p));
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof RailSensor be) be.use(sp);
+        else if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof RailStop be) be.use(sp);
         return InteractionResult.SUCCESS;
     }
 

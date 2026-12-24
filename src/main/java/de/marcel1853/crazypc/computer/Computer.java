@@ -371,15 +371,28 @@ public final class Computer extends ComputerIO {
             }
         });
         try {
-            return f.get(10, TimeUnit.SECONDS);
+            long since = ticks();
+            while (true) {
+                try {
+                    return f.get(10, TimeUnit.SECONDS);
+                } catch (TimeoutException e) {
+                    // Ist niemand in der Nähe, ruht der Block: dann geht es später weiter, das ist kein Fehler
+                    if (ticks() - since > 100) throw new LuaError(tr("Zeitüberschreitung"));
+                    since = ticks();
+                }
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new LuaKilled();
         } catch (ExecutionException e) {
             if (e.getCause() instanceof LuaError le) throw le;
             throw new LuaError(tr("Fehler: ") + e.getCause());
-        } catch (TimeoutException e) {
-            throw new LuaError(tr("Zeitüberschreitung"));
+        }
+    }
+
+    private long ticks() {
+        synchronized (budgetLock) {
+            return tickCounter;
         }
     }
 

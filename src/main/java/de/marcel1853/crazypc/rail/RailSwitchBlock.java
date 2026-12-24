@@ -121,26 +121,17 @@ public class RailSwitchBlock extends BaseRailBlock implements EntityBlock, Condu
         if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof RailSwitch be) be.setOwner(PlayerRef.of(p));
     }
 
-    /** Rechtsklick stellt die Weiche, mit Schleichen wechselt der Abzweig die Seite. */
+    /** Gestellt wird nur am Computer. Rechtsklick zeigt die Stellung, mit Schleichen wechselt der Abzweig die Seite. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(player instanceof ServerPlayer p) || !(level.getBlockEntity(pos) instanceof RailSwitch be)) return InteractionResult.SUCCESS;
-        if (!Track.carts(level, pos).isEmpty()) {
-            p.sendOverlayMessage(Component.translatable("message.crazypc.rail_switch_locked"));
-        } else if (p.isSecondaryUseActive()) {
-            level.setBlock(pos, state.cycle(LEFT), Block.UPDATE_ALL);
-            RailSignal.trackChanged();
+        if (p.isSecondaryUseActive()) {
+            if (Track.carts(level, pos).isEmpty()) level.setBlock(pos, state.cycle(LEFT), Block.UPDATE_ALL);
+            else p.sendOverlayMessage(Component.translatable("message.crazypc.rail_switch_locked"));
         } else {
-            be.want(!state.getValue(BRANCH));
             p.sendOverlayMessage(Component.translatable("message.crazypc.rail_switch_" + (be.branch() ? "branch" : "straight")));
         }
         return InteractionResult.SUCCESS;
-    }
-
-    /** Redstone an = Abzweig, aus = geradeaus; zählt nur, wenn sich das Signal ändert. */
-    @Override
-    protected void updateState(BlockState state, Level level, BlockPos pos, Block block) {
-        if (level.getBlockEntity(pos) instanceof RailSwitch be) be.redstone(level.hasNeighborSignal(pos));
     }
 
     @Override

@@ -23,11 +23,10 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [ ] Marcels Urteil: Farbadapter, Switch und Router mit Strom, neue Namen, englische Fassung (von Claude am 24.12. angesehen)
 - [ ] Radio: Einstieg mitten im Lied; eigene Lieder über Simple Voice Chat
 - [ ] Übriges gründlich durchgehen
-- [ ] Eisenbahn: Weiche, Gleismelder und Signal im Spiel ansehen; auch mit dem neuen Lorenverhalten (Experiment) probieren
+- [ ] Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal im Spiel ansehen; auch mit dem neuen Lorenverhalten (Experiment) probieren
 
 ## Zu mehreren testen
 
-- [ ] Ausstellung: Türen dort brauchen jetzt einen Computer mit dem Programm `tuer`
 - [ ] Telefon: zwei Spieler mit Simple Voice Chat reden miteinander
 - [ ] Zu zweit auf dem Testserver
 - [ ] Monitore, Touch, Musik, Funk und Blueprint-Programme müssen bei allen gleich ankommen, auch bei Spielern, die später

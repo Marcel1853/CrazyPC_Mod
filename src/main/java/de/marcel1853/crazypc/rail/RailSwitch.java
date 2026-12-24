@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /** Merkt sich, wie die Weiche stehen soll, und stellt sie um, sobald keine Lore mehr darauf ist. */
 public class RailSwitch extends StationBlockEntity {
-    private boolean wanted, redstone;
+    private boolean wanted;
 
     public RailSwitch(BlockPos pos, BlockState state) {
         super(ModBlockEntities.RAIL_SWITCH.get(), "rail_switch", pos, state);
@@ -31,13 +31,7 @@ public class RailSwitch extends StationBlockEntity {
         return getBlockState().getValue(RailSwitchBlock.BRANCH);
     }
 
-    void redstone(boolean on) {
-        if (on == redstone) return;
-        redstone = on;
-        want(on);
-    }
-
-    void want(boolean branch) {
+    public void want(boolean branch) {
         wanted = branch;
         setChanged();
         apply();
@@ -51,7 +45,6 @@ public class RailSwitch extends StationBlockEntity {
         }
         level.setBlock(worldPosition, getBlockState().setValue(RailSwitchBlock.BRANCH, wanted), Block.UPDATE_ALL);
         level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 1.4f);
-        RailSignal.trackChanged();
         event("rail_switch", wanted);
     }
 
@@ -75,13 +68,11 @@ public class RailSwitch extends StationBlockEntity {
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         out.putBoolean("Wanted", wanted);
-        out.putBoolean("Redstone", redstone);
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         wanted = in.getBooleanOr("Wanted", wanted);
-        redstone = in.getBooleanOr("Redstone", false);
     }
 }

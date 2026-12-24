@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "T": "minecraft:rail",
+    "p": "minecraft:piston"
+  },
+  "pattern": [
+    "PpP",
+    "KTK",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:rail_stop"
+  }
+}

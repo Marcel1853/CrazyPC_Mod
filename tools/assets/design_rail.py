@@ -1,4 +1,4 @@
-"""Eisenbahn: Weiche, Gleismelder und Signal – Texturen, Modelle, Blockzustände, Items und Beute.
+"""Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal – Texturen, Modelle, Blockzustände, Items und Beute.
 
 Aufruf: python3 design_rail.py <src/main/resources>
 Gleise liegen nach Süden/Norden, Spurweite wie bei Minecraft, damit alles zusammenpasst.
@@ -83,6 +83,21 @@ def sensor(on):
     return coarse(img)
 
 
+def stop(on):
+    """Vanilla-Schiene mit gelb-schwarzer Bremsplatte; der Balken ist rot beim Anhalten, sonst grün."""
+    img = new()
+    sleepers(img)
+    rect(img, 8, 6, 23, 25, IRON[0])
+    for y in range(6, 26):
+        for x in range(8, 24):
+            if y < 10 or y > 21:
+                px(img, x, y, (226, 176, 44) if (x // 2 + y // 2) % 4 < 2 else (34, 34, 38))
+    rect(img, 8, 12, 23, 19, IRON[2])
+    rect(img, 10, 14, 21, 17, RED[3] if on else GREEN[2])
+    straight(img)
+    return coarse(img)
+
+
 def lamp(ramp, on):
     img = new()
     rect(img, 0, 0, 31, 31, GRAPHITE[1])
@@ -109,7 +124,7 @@ def solid(c):
     return img
 
 
-TEX = {"case": plate(GRAPHITE, 2, 302), "metal": plate(ALU, 2, 303), "switch": switch(False), "switch_branch": switch(True), "sensor": sensor(False), "sensor_on": sensor(True),
+TEX = {"case": plate(GRAPHITE, 2, 302), "metal": plate(ALU, 2, 303), "switch": switch(False), "switch_branch": switch(True), "sensor": sensor(False), "sensor_on": sensor(True), "stop": stop(False), "stop_on": stop(True),
        "red": lamp(RED, False), "red_on": lamp(RED, True), "green": lamp(GREEN, False), "green_on": lamp(GREEN, True), "led_green": solid(GREEN[3]),
        "led_violet": solid(VIOLET[4]), "accent": solid(BLUE[3])}
 for n, i in TEX.items():
@@ -170,15 +185,16 @@ for left in (False, True):
             var[f"branch={str(branch).lower()},facing={f},left={str(left).lower()}"] = ref(m, r)
 dump("assets/crazypc/blockstates/rail_switch.json", {"variants": var})
 
-var = {}
-for on in (False, True):
-    s = "sensor" + ("_on" if on else "")
-    for m, e in ((s, [flat()]), (s + "_ne", slope(45)), (s + "_sw", slope(-45))):
-        write_model(RES, "rail_v1/" + m, {"rail": B + s}, e, particle=B + "case")
-    for shape, m, r in (("north_south", s, 0), ("east_west", s, 90), ("ascending_north", s + "_ne", 0), ("ascending_east", s + "_ne", 90),
-                        ("ascending_south", s + "_sw", 0), ("ascending_west", s + "_sw", 90)):
-        var[f"on={str(on).lower()},shape={shape}"] = ref(m, r)
-dump("assets/crazypc/blockstates/rail_sensor.json", {"variants": var})
+for kind in ("sensor", "stop"):
+    var = {}
+    for on in (False, True):
+        s = kind + ("_on" if on else "")
+        for m, e in ((s, [flat()]), (s + "_ne", slope(45)), (s + "_sw", slope(-45))):
+            write_model(RES, "rail_v1/" + m, {"rail": B + s}, e, particle=B + "case")
+        for shape, m, r in (("north_south", s, 0), ("east_west", s, 90), ("ascending_north", s + "_ne", 0), ("ascending_east", s + "_ne", 90),
+                            ("ascending_south", s + "_sw", 0), ("ascending_west", s + "_sw", 90)):
+            var[f"on={str(on).lower()},shape={shape}"] = ref(m, r)
+    dump(f"assets/crazypc/blockstates/rail_{kind}.json", {"variants": var})
 
 var = {}
 for on in (False, True):
@@ -189,7 +205,7 @@ for on in (False, True):
         var[f"facing={f},on={str(on).lower()}"] = ref(m, r)
 dump("assets/crazypc/blockstates/rail_signal.json", {"variants": var})
 
-for n, t in (("rail_switch", "switch"), ("rail_sensor", "sensor_on")):
+for n, t in (("rail_switch", "switch"), ("rail_sensor", "sensor_on"), ("rail_stop", "stop_on")):
     dump(f"assets/crazypc/models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": B + t}})
     dump(f"assets/crazypc/items/{n}.json", {"model": {"type": "minecraft:model", "model": "crazypc:item/" + n}})
 dump("assets/crazypc/items/rail_signal.json", {"model": {"type": "minecraft:model", "model": "crazypc:block/rail_v1/signal_on"}})
@@ -202,10 +218,10 @@ def tag(path, values):
     dump(path, data)
 
 
-ALL = ["crazypc:rail_switch", "crazypc:rail_sensor", "crazypc:rail_signal"]
+ALL = ["crazypc:rail_switch", "crazypc:rail_sensor", "crazypc:rail_stop", "crazypc:rail_signal"]
 tag("data/minecraft/tags/block/mineable/pickaxe.json", ALL)
-tag("data/minecraft/tags/block/rails.json", ALL[:2])
-tag("data/minecraft/tags/item/rails.json", ALL[:2])
+tag("data/minecraft/tags/block/rails.json", ALL[:3])
+tag("data/minecraft/tags/item/rails.json", ALL[:3])
 for n in ALL:
     n = n.split(":")[1]
     dump(f"data/crazypc/loot_table/blocks/{n}.json", {"type": "minecraft:block", "pools": [{

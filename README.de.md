@@ -1,0 +1,51 @@
+# CrazyPC
+
+[English](README.md) · **Deutsch**
+
+Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schließe Strom an und programmiere in Lua oder mit Blueprint-Bausteinen.
+
+> **Mit KI erstellt.** Große Teile von Code, Texturen, Modellen, Texten und Vorführ-Programmen wurden mit **Claude Opus 5.6** von Anthropic über Claude Code erzeugt. Ideen, Anleitung und Testen im Spiel: Marcel1853.
+
+![Blöcke](docs/veroeffentlichung/screenshots/blocks.png)
+
+## Was drin ist
+- **Computer und Server** mit austauschbaren Teilen, Strom (FE), Wärme und Kühlung mit Luft oder Wasser
+- **CrazyOS** mit Editor, Dateien, Terminal, Blueprint-Editor und Wiki im Spiel, in vier Oberflächen
+- **Monitore**, die zu großen Touch-Bildschirmen zusammenwachsen, mit Pixelgrafik
+- **Netzwerke**: farbige Leitungen, Switch, Router, Funkbrücke, Netzwerkspeicher, Funk
+- **Geräte für Programme**: Drucker, Telefon, Tablet, Chat-Gerät, Sensor-Station, Stromzähler, Kartenleser, Nummernpad und mehr
+- **Eisenbahn**: Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles steuert dein Programm
+- **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
+
+## Alles auf einmal sehen: die Ausstellung
+Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen und 18 laufenden Computern:
+
+```
+/crazypc showcase
+```
+
+- Stell dich vorher auf eine leere, ebene Fläche. Gebraucht werden 81 × 124 Blöcke, von dir aus nach **Norden**. Ideal ist eine Flachwelt im Kreativmodus.
+- Vor dem Bauen wird der Platz geprüft. Steht etwas im Weg, wird nichts gebaut und du erfährst, wo.
+- Du brauchst Cheats oder Operator-Rechte.
+- `/crazypc showcase remove confirm` räumt sie wieder ab, **samt allem, was du dort gebaut oder hineingelegt hast**.
+
+Die Programme sind Beispiele zum Abgucken: ein Spiel im Stil von Flappy Bird, Vier gewinnt, Apfelmännchen, Wetterstation, Bilderdrucker, Chat-Roboter, Eisenbahn-Leitstelle und mehr. Jeder Computer hat sein Programm als änderbare Datei auf der eigenen Festplatte. Außerdem liegen sie auf Disketten am Eingang und auf jedem Computer in `/rom/demos`, zum Beispiel:
+
+```
+cp /rom/demos/flatter.lua /spiel.lua
+spiel
+```
+
+## Voraussetzungen
+Minecraft **26.3** und NeoForge **26.3.0.113** oder neuer, auf Client und Server. JEI und Simple Voice Chat werden unterstützt, sind aber nicht nötig.
+
+Das ist eine **Alpha-Version**. Sichere deine Welt vorher. Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
+
+## Selbst bauen
+```
+./gradlew build
+```
+Die Mod-Datei liegt danach in `build/libs`. `./gradlew runGameTestServer` startet die automatischen Tests.
+
+## Lizenz
+Alle Rechte vorbehalten, siehe [LICENSE](LICENSE). Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.

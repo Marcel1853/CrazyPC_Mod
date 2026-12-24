@@ -27,7 +27,7 @@ public final class Recent {
     private Recent() {
     }
 
-    private static String key(ClientComputer c) {
+    static String key(ClientComputer c) {
         var level = Minecraft.getInstance().level;
         return (level == null ? "" : level.dimension().toString()) + c.pos.asLong() + "/" + c.slot;
     }
@@ -45,5 +45,6 @@ public final class Recent {
 
     public static void clear() {
         ITEMS.clear();
+        DeskShell.forget();
     }
 }

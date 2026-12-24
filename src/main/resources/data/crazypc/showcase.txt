@@ -1,0 +1,1189 @@
+fill ~-3 ~-1 ~-114 ~3 ~-1 ~6 smooth_stone
+fill ~-4 ~-1 ~-114 ~-4 ~-1 ~6 gray_concrete
+fill ~4 ~-1 ~-114 ~4 ~-1 ~6 gray_concrete
+setblock ~ ~-1 ~-112 minecraft:sea_lantern
+setblock ~ ~-1 ~-105 minecraft:sea_lantern
+setblock ~ ~-1 ~-98 minecraft:sea_lantern
+setblock ~ ~-1 ~-91 minecraft:sea_lantern
+setblock ~ ~-1 ~-84 minecraft:sea_lantern
+setblock ~ ~-1 ~-77 minecraft:sea_lantern
+setblock ~ ~-1 ~-70 minecraft:sea_lantern
+setblock ~ ~-1 ~-63 minecraft:sea_lantern
+setblock ~ ~-1 ~-56 minecraft:sea_lantern
+setblock ~ ~-1 ~-49 minecraft:sea_lantern
+setblock ~ ~-1 ~-42 minecraft:sea_lantern
+setblock ~ ~-1 ~-35 minecraft:sea_lantern
+setblock ~ ~-1 ~-28 minecraft:sea_lantern
+setblock ~ ~-1 ~-21 minecraft:sea_lantern
+setblock ~ ~-1 ~-14 minecraft:sea_lantern
+setblock ~ ~-1 ~-7 minecraft:sea_lantern
+setblock ~ ~-1 ~ minecraft:sea_lantern
+setblock ~-5 ~ ~-104 minecraft:flowering_azalea
+setblock ~5 ~ ~-104 minecraft:flowering_azalea
+setblock ~-5 ~ ~-90 minecraft:flowering_azalea
+setblock ~5 ~ ~-90 minecraft:flowering_azalea
+setblock ~-5 ~ ~-76 minecraft:flowering_azalea
+setblock ~5 ~ ~-76 minecraft:flowering_azalea
+setblock ~-5 ~ ~-62 minecraft:flowering_azalea
+setblock ~5 ~ ~-62 minecraft:flowering_azalea
+setblock ~-5 ~ ~-48 minecraft:flowering_azalea
+setblock ~5 ~ ~-48 minecraft:flowering_azalea
+setblock ~-5 ~ ~-34 minecraft:flowering_azalea
+setblock ~5 ~ ~-34 minecraft:flowering_azalea
+setblock ~-5 ~ ~-20 minecraft:flowering_azalea
+setblock ~5 ~ ~-20 minecraft:flowering_azalea
+setblock ~-5 ~ ~-6 minecraft:flowering_azalea
+setblock ~5 ~ ~-6 minecraft:flowering_azalea
+fill ~-5 ~ ~2 ~-5 ~6 ~2 quartz_pillar
+fill ~5 ~ ~2 ~5 ~6 ~2 quartz_pillar
+fill ~-5 ~7 ~2 ~5 ~7 ~2 purple_concrete
+setblock ~-3 ~6 ~2 minecraft:sea_lantern
+setblock ~ ~6 ~2 minecraft:sea_lantern
+setblock ~3 ~6 ~2 minecraft:sea_lantern
+summon text_display ~0.5 ~8.4 ~2.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.crazypc_showcase",color:"light_purple"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]}}
+summon text_display ~0.5 ~4.4 ~2.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.left_games_right_programs_straight_ahead",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.1f,1.1f,1.1f]}}
+fill ~-39 ~-1 ~-16 ~-5 ~-1 ~-8 polished_andesite
+fill ~-39 ~-1 ~-8 ~-5 ~-1 ~-8 purple_concrete
+fill ~-4 ~-1 ~-10 ~-4 ~-1 ~-8 polished_andesite
+fill ~-39 ~ ~-16 ~-5 ~5 ~-16 white_concrete
+fill ~-39 ~5 ~-16 ~-5 ~5 ~-16 purple_concrete
+fill ~-39 ~6 ~-16 ~-5 ~6 ~-14 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-16 ~-39 ~5 ~-14 quartz_pillar
+fill ~-5 ~ ~-16 ~-5 ~5 ~-14 quartz_pillar
+setblock ~-34 ~5 ~-15 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-9 minecraft:sea_lantern
+setblock ~-28 ~5 ~-15 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-9 minecraft:sea_lantern
+setblock ~-22 ~5 ~-15 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-9 minecraft:sea_lantern
+setblock ~-16 ~5 ~-15 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-9 minecraft:sea_lantern
+setblock ~-10 ~5 ~-15 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-9 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-14.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.games",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-38 ~-1 ~-14 crazypc:creative_energy
+setblock ~-38 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:flatter%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-37 ~ ~-14 crazypc:speaker[facing=south]
+setblock ~-38 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-38 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-37 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-37 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-36.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.flutter_bird",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-36.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_flap",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-31 ~-1 ~-14 crazypc:creative_energy
+setblock ~-31 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:viergewinnt%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-31 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-31 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-30 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-30 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-29 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-29 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-29.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.four_in_a_row",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-29.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_a_column_you_are_yellow",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-24 ~-1 ~-14 crazypc:creative_energy
+setblock ~-24 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:wuerfel%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-24 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-24 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-23 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-23 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-22 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-22 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-22.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.spinning_cube",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-22.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_to_change_the_spin",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-17 ~-1 ~-14 crazypc:creative_energy
+setblock ~-17 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:apfel%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_3",count:1},{}]}
+setblock ~-17 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-17 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-16 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-16 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-15 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-15 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-15.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.mandelbrot_set",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-15.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_to_zoom_in_top_left_to_go_back",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-10 ~-1 ~-14 crazypc:creative_energy
+setblock ~-10 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:klavier%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-9 ~ ~-14 crazypc:speaker[facing=south]
+setblock ~-10 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-10 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-9 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-9 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-8 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-8 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-8.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.piano",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-8.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_the_keys",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+fill ~5 ~-1 ~-16 ~39 ~-1 ~-8 polished_andesite
+fill ~5 ~-1 ~-8 ~39 ~-1 ~-8 light_blue_concrete
+fill ~4 ~-1 ~-10 ~4 ~-1 ~-8 polished_andesite
+fill ~5 ~ ~-16 ~39 ~5 ~-16 white_concrete
+fill ~5 ~5 ~-16 ~39 ~5 ~-16 light_blue_concrete
+fill ~5 ~6 ~-16 ~39 ~6 ~-14 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-16 ~5 ~5 ~-14 quartz_pillar
+fill ~39 ~ ~-16 ~39 ~5 ~-14 quartz_pillar
+setblock ~10 ~5 ~-15 minecraft:sea_lantern
+setblock ~10 ~-1 ~-9 minecraft:sea_lantern
+setblock ~16 ~5 ~-15 minecraft:sea_lantern
+setblock ~16 ~-1 ~-9 minecraft:sea_lantern
+setblock ~22 ~5 ~-15 minecraft:sea_lantern
+setblock ~22 ~-1 ~-9 minecraft:sea_lantern
+setblock ~28 ~5 ~-15 minecraft:sea_lantern
+setblock ~28 ~-1 ~-9 minecraft:sea_lantern
+setblock ~34 ~5 ~-15 minecraft:sea_lantern
+setblock ~34 ~-1 ~-9 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-14.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.programs_to_tap",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~6 ~-1 ~-14 crazypc:creative_energy
+setblock ~6 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:touch%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~6 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~6 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~7 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~7 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~8 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~8 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~7.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.touch_monitor",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~7.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_the_button",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~13 ~-1 ~-14 crazypc:creative_energy
+setblock ~13 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:nachrichten links%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~13 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~13 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~14 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~14 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~15 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~15 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~14.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.messages_left",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~14.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.send_greetings_to_the_computer_on_the_ri",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~20 ~-1 ~-14 crazypc:creative_energy
+setblock ~20 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:nachrichten rechts%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~20 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~20 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~21 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~21 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~22 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~22 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~21.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.messages_right",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~21.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.connected_by_switch_and_network_storage",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~13 ~ ~-15 crazypc:conduit{Types:16384}
+setblock ~14 ~ ~-15 crazypc:conduit{Types:16384}
+setblock ~15 ~ ~-15 crazypc:conduit{Types:16384}
+setblock ~16 ~ ~-15 crazypc:conduit{Types:16384}
+setblock ~17 ~-1 ~-15 crazypc:creative_energy
+setblock ~17 ~ ~-15 crazypc:network_switch[facing=south]
+setblock ~18 ~ ~-15 crazypc:conduit{Types:32}
+setblock ~19 ~ ~-15 crazypc:conduit{Types:32}
+setblock ~20 ~ ~-15 crazypc:conduit{Types:32}
+setblock ~15 ~-1 ~-14 crazypc:creative_energy
+setblock ~15 ~ ~-14 crazypc:network_storage[facing=south]{Items:[{Slot:0b,id:"crazypc:ssd",count:1}]}
+setblock ~27 ~-1 ~-14 crazypc:creative_energy
+setblock ~27 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:chatbot%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~28 ~ ~-14 crazypc:chat_station[facing=south]{%OWNER%}
+setblock ~27 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~27 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~28 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~28 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~29 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~29 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~28.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.chat_robot",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~28.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.write_in_the_chat_help",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~34 ~-1 ~-14 crazypc:creative_energy
+setblock ~34 ~ ~-14 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:geheim%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~35 ~ ~-14 crazypc:accelerator[facing=south]{%OWNER%}
+setblock ~34 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~34 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~35 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~35 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~36 ~1 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~36 ~2 ~-14 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~35.5 ~3.75 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.secret_writing",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~35.5 ~3.25 ~-13.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.the_accelerator_encrypts",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+fill ~-39 ~-1 ~-30 ~-5 ~-1 ~-22 polished_andesite
+fill ~-39 ~-1 ~-22 ~-5 ~-1 ~-22 red_concrete
+fill ~-4 ~-1 ~-24 ~-4 ~-1 ~-22 polished_andesite
+fill ~-39 ~ ~-30 ~-5 ~5 ~-30 white_concrete
+fill ~-39 ~5 ~-30 ~-5 ~5 ~-30 red_concrete
+fill ~-39 ~6 ~-30 ~-5 ~6 ~-28 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-30 ~-39 ~5 ~-28 quartz_pillar
+fill ~-5 ~ ~-30 ~-5 ~5 ~-28 quartz_pillar
+setblock ~-34 ~5 ~-29 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-23 minecraft:sea_lantern
+setblock ~-28 ~5 ~-29 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-23 minecraft:sea_lantern
+setblock ~-22 ~5 ~-29 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-23 minecraft:sea_lantern
+setblock ~-16 ~5 ~-29 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-23 minecraft:sea_lantern
+setblock ~-10 ~5 ~-29 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-23 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-28.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.doors",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+fill ~-36 ~ ~-29 ~-32 ~3 ~-26 light_gray_concrete
+fill ~-35 ~ ~-29 ~-33 ~2 ~-27 air
+setblock ~-34 ~3 ~-28 minecraft:sea_lantern
+setblock ~-34 ~ ~-26 minecraft:iron_door[half=lower,facing=south] strict
+setblock ~-34 ~1 ~-26 minecraft:iron_door[half=upper,facing=south] strict
+setblock ~-34 ~ ~-29 minecraft:gold_block
+setblock ~-34 ~1 ~-29 minecraft:cake
+setblock ~-32 ~ ~-25 crazypc:creative_energy
+setblock ~-32 ~1 ~-25 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:tuer%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-33 ~1 ~-25 crazypc:card_reader[facing=south]{Cards:[{Id:%CARD%,Name:"Demo",Owner:""}],%OWNER%}
+summon text_display ~-33.5 ~4.7 ~-25.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.door_with_card_reader",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-33.5 ~4.25 ~-25.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.hold_up_the_test_card_from_the_barrel",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+fill ~-25 ~ ~-29 ~-21 ~3 ~-26 light_gray_concrete
+fill ~-24 ~ ~-29 ~-22 ~2 ~-27 air
+setblock ~-23 ~3 ~-28 minecraft:sea_lantern
+setblock ~-23 ~ ~-26 minecraft:iron_door[half=lower,facing=south] strict
+setblock ~-23 ~1 ~-26 minecraft:iron_door[half=upper,facing=south] strict
+setblock ~-23 ~ ~-29 minecraft:gold_block
+setblock ~-23 ~1 ~-29 minecraft:cake
+setblock ~-21 ~ ~-25 crazypc:creative_energy
+setblock ~-21 ~1 ~-25 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:tuer%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-22 ~1 ~-25 crazypc:keypad[facing=south]{Code:"1234",%OWNER%}
+summon text_display ~-22.5 ~4.7 ~-25.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.door_with_keypad",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-22.5 ~4.25 ~-25.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.code_1234_demo",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+setblock ~-29 ~ ~-24 minecraft:barrel[facing=up]
+summon text_display ~-28.5 ~1.55 ~-23.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.cards",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~-29 ~ ~-24 container.0 with crazypc:keycard[custom_name={translate:"showcase.crazypc.test_card"},crazypc:card_id=%CARD%] 1
+item replace block ~-29 ~ ~-24 container.1 with crazypc:keycard 16
+setblock ~-15 ~-1 ~-28 crazypc:creative_energy
+setblock ~-15 ~ ~-28 crazypc:security_block[facing=south]{%OWNER%}
+summon text_display ~-14.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.security_block",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-11 ~ ~-28 crazypc:card_reader[facing=south]{%OWNER%}
+summon text_display ~-10.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.card_reader",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-8 ~ ~-28 crazypc:keypad[facing=south]{%OWNER%}
+summon text_display ~-7.5 ~2 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.keypad",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~5 ~-1 ~-30 ~39 ~-1 ~-22 polished_andesite
+fill ~5 ~-1 ~-22 ~39 ~-1 ~-22 orange_concrete
+fill ~4 ~-1 ~-24 ~4 ~-1 ~-22 polished_andesite
+fill ~5 ~ ~-30 ~39 ~5 ~-30 white_concrete
+fill ~5 ~5 ~-30 ~39 ~5 ~-30 orange_concrete
+fill ~5 ~6 ~-30 ~39 ~6 ~-28 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-30 ~5 ~5 ~-28 quartz_pillar
+fill ~39 ~ ~-30 ~39 ~5 ~-28 quartz_pillar
+setblock ~10 ~5 ~-29 minecraft:sea_lantern
+setblock ~10 ~-1 ~-23 minecraft:sea_lantern
+setblock ~16 ~5 ~-29 minecraft:sea_lantern
+setblock ~16 ~-1 ~-23 minecraft:sea_lantern
+setblock ~22 ~5 ~-29 minecraft:sea_lantern
+setblock ~22 ~-1 ~-23 minecraft:sea_lantern
+setblock ~28 ~5 ~-29 minecraft:sea_lantern
+setblock ~28 ~-1 ~-23 minecraft:sea_lantern
+setblock ~34 ~5 ~-29 minecraft:sea_lantern
+setblock ~34 ~-1 ~-23 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-28.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.office_and_storage",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~6 ~-1 ~-28 crazypc:creative_energy
+setblock ~6 ~ ~-28 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:druck%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~7 ~ ~-28 crazypc:printer[facing=south]{%OWNER%,Inks:[I;0,0,0,0,96,0,0,0,0,0,0,96,0,0,96,96],Items:[{Slot:0b,id:"minecraft:paper",count:64}]}
+setblock ~6 ~1 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~6 ~2 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~7 ~1 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~7 ~2 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~8 ~1 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~8 ~2 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~7.5 ~3.75 ~-27.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.picture_printer",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~7.5 ~3.25 ~-27.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tap_a_picture_take_it_out_of_the_printer",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~6 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~7 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~8 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~9 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~10 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~11 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~12 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~13 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~14 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~15 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~16 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~17 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~18 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~19 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~20 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~21 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~22 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~23 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~24 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~25 ~ ~-29 crazypc:conduit{Types:16384}
+setblock ~14 ~ ~-28 crazypc:printer[facing=south]{%OWNER%,Inks:[I;0,0,0,0,96,0,0,0,0,0,0,96,0,0,96,96],Items:[{Slot:0b,id:"minecraft:paper",count:64}]}
+summon text_display ~14.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.printer_2_fax",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~19 ~ ~-28 crazypc:phone[facing=south]{%OWNER%}
+summon text_display ~19.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.phone_1",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~25 ~ ~-28 crazypc:phone[facing=south]{%OWNER%}
+summon text_display ~25.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.phone_2",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~31 ~-1 ~-28 crazypc:creative_energy
+setblock ~31 ~ ~-28 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:lager%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~32 ~ ~-28 crazypc:player_locker[facing=south]{%OWNER%,Items:[{Slot:0b,id:"minecraft:torch",count:64},{Slot:1b,id:"minecraft:bread",count:64},{Slot:2b,id:"minecraft:rail",count:64},{Slot:3b,id:"minecraft:minecart",count:1}]}
+setblock ~31 ~1 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~31 ~2 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~32 ~1 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~32 ~2 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~33 ~1 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~33 ~2 ~-28 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~32.5 ~3.75 ~-27.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.player_locker",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~32.5 ~3.25 ~-27.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.first_share_your_inventory_in_the_locker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~36 ~ ~-28 minecraft:barrel[facing=up]
+summon text_display ~36.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.paper_and_dyes",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~36 ~ ~-28 container.0 with minecraft:paper 64
+item replace block ~36 ~ ~-28 container.1 with minecraft:black_dye 16
+item replace block ~36 ~ ~-28 container.2 with minecraft:red_dye 16
+item replace block ~36 ~ ~-28 container.3 with minecraft:yellow_dye 16
+item replace block ~36 ~ ~-28 container.4 with minecraft:blue_dye 16
+item replace block ~36 ~ ~-28 container.5 with minecraft:green_dye 16
+item replace block ~36 ~ ~-28 container.6 with minecraft:lime_dye 16
+item replace block ~36 ~ ~-28 container.7 with minecraft:orange_dye 16
+item replace block ~36 ~ ~-28 container.8 with minecraft:pink_dye 16
+item replace block ~36 ~ ~-28 container.9 with minecraft:purple_dye 16
+item replace block ~36 ~ ~-28 container.10 with minecraft:cyan_dye 16
+item replace block ~36 ~ ~-28 container.11 with minecraft:light_blue_dye 16
+item replace block ~36 ~ ~-28 container.12 with minecraft:magenta_dye 16
+item replace block ~36 ~ ~-28 container.13 with minecraft:gray_dye 16
+item replace block ~36 ~ ~-28 container.14 with minecraft:light_gray_dye 16
+item replace block ~36 ~ ~-28 container.15 with minecraft:brown_dye 16
+item replace block ~36 ~ ~-28 container.16 with minecraft:item_frame 16
+item replace block ~36 ~ ~-28 container.17 with crazypc:tablet 1
+fill ~-39 ~-1 ~-44 ~-5 ~-1 ~-36 polished_andesite
+fill ~-39 ~-1 ~-36 ~-5 ~-1 ~-36 lime_concrete
+fill ~-4 ~-1 ~-38 ~-4 ~-1 ~-36 polished_andesite
+fill ~-39 ~ ~-44 ~-5 ~5 ~-44 white_concrete
+fill ~-39 ~5 ~-44 ~-5 ~5 ~-44 lime_concrete
+fill ~-39 ~6 ~-44 ~-5 ~6 ~-42 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-44 ~-39 ~5 ~-42 quartz_pillar
+fill ~-5 ~ ~-44 ~-5 ~5 ~-42 quartz_pillar
+setblock ~-34 ~5 ~-43 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-37 minecraft:sea_lantern
+setblock ~-28 ~5 ~-43 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-37 minecraft:sea_lantern
+setblock ~-22 ~5 ~-43 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-37 minecraft:sea_lantern
+setblock ~-16 ~5 ~-43 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-37 minecraft:sea_lantern
+setblock ~-10 ~5 ~-43 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-37 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-42.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.measuring_and_switching",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-38 ~-1 ~-42 crazypc:creative_energy
+setblock ~-38 ~ ~-42 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:wetter%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-37 ~ ~-42 crazypc:sensor_station[facing=south]{%OWNER%}
+setblock ~-38 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-38 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-37 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-37 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-36 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-36.5 ~3.75 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.weather_station",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-36.5 ~3.25 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.reads_the_sensor_station",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-31 ~-1 ~-42 crazypc:creative_energy
+setblock ~-31 ~ ~-42 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:strom%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-30 ~ ~-42 crazypc:power_meter[facing=south]{%OWNER%}
+setblock ~-31 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-31 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-30 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-30 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-29 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-29 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-29.5 ~3.75 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.power_display",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-29.5 ~3.25 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.reads_and_switches_the_power_meter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-30 ~ ~-43 crazypc:creative_energy
+setblock ~-30 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-29 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-28 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-27 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-26 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-25 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-24 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-23 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-22 ~ ~-41 crazypc:conduit{Types:131072}
+setblock ~-26 ~ ~-42 crazypc:ender_transmitter
+summon text_display ~-25.5 ~1.55 ~-41.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.consumer_1",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-22 ~ ~-42 crazypc:holo_console[facing=south]
+summon text_display ~-21.5 ~2 ~-41.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.consumer_2",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-18 ~-1 ~-42 crazypc:creative_energy
+setblock ~-18 ~ ~-42 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:faesser%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-18 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-18 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-17 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-17 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-16 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~-16 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-16.5 ~3.75 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.barrels_and_redstone",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-16.5 ~3.25 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.move_items_switch_the_lamp_flip_the_leve",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~-18 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-17 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-16 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-15 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-14 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-13 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-12 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-11 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-10 ~ ~-43 crazypc:conduit{Types:16384}
+setblock ~-14 ~ ~-41 minecraft:barrel[facing=up]
+setblock ~-14 ~ ~-42 crazypc:adapter[facing=south]
+setblock ~-12 ~ ~-41 minecraft:barrel[facing=up]
+setblock ~-12 ~ ~-42 crazypc:adapter[facing=south]
+setblock ~-10 ~ ~-41 minecraft:redstone_lamp
+setblock ~-10 ~ ~-42 crazypc:adapter[facing=south]
+item replace block ~-14 ~ ~-41 container.0 with minecraft:diamond 64
+setblock ~-9 ~ ~-42 minecraft:smooth_stone
+setblock ~-9 ~1 ~-42 minecraft:lever[face=floor,facing=south]
+fill ~5 ~-1 ~-44 ~39 ~-1 ~-36 polished_andesite
+fill ~5 ~-1 ~-36 ~39 ~-1 ~-36 yellow_concrete
+fill ~4 ~-1 ~-38 ~4 ~-1 ~-36 polished_andesite
+fill ~5 ~ ~-44 ~39 ~5 ~-44 white_concrete
+fill ~5 ~5 ~-44 ~39 ~5 ~-44 yellow_concrete
+fill ~5 ~6 ~-44 ~39 ~6 ~-42 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-44 ~5 ~5 ~-42 quartz_pillar
+fill ~39 ~ ~-44 ~39 ~5 ~-42 quartz_pillar
+setblock ~10 ~5 ~-43 minecraft:sea_lantern
+setblock ~10 ~-1 ~-37 minecraft:sea_lantern
+setblock ~16 ~5 ~-43 minecraft:sea_lantern
+setblock ~16 ~-1 ~-37 minecraft:sea_lantern
+setblock ~22 ~5 ~-43 minecraft:sea_lantern
+setblock ~22 ~-1 ~-37 minecraft:sea_lantern
+setblock ~28 ~5 ~-43 minecraft:sea_lantern
+setblock ~28 ~-1 ~-37 minecraft:sea_lantern
+setblock ~34 ~5 ~-43 minecraft:sea_lantern
+setblock ~34 ~-1 ~-37 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-42.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.railroad",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~25 ~-1 ~-42 crazypc:creative_energy
+setblock ~25 ~ ~-42 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:bahn%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~25 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~25 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~26 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~26 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~27 ~1 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+setblock ~27 ~2 ~-42 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~26.5 ~3.75 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.control_center",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~26.5 ~3.25 ~-41.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.set_the_switch_give_departure_count_laps",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
+setblock ~26 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~27 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~28 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~29 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~30 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~31 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~32 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~33 ~ ~-42 crazypc:conduit{Types:16384}
+setblock ~12 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~12 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~13 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~13 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~14 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~14 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~15 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~15 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~16 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~16 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~17 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~17 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~18 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~18 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~19 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~19 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~20 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~20 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~21 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~21 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~22 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~22 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~23 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~23 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~24 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~24 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~25 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~25 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~26 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~26 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~27 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~27 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~28 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~28 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~29 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~29 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~30 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~30 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~31 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~31 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~32 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~32 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~33 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~33 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~34 ~ ~-41 minecraft:rail[shape=east_west] strict
+setblock ~34 ~ ~-37 minecraft:rail[shape=east_west] strict
+setblock ~11 ~ ~-40 minecraft:rail[shape=north_south] strict
+setblock ~35 ~ ~-40 minecraft:rail[shape=north_south] strict
+setblock ~11 ~ ~-39 minecraft:rail[shape=north_south] strict
+setblock ~35 ~ ~-39 minecraft:rail[shape=north_south] strict
+setblock ~11 ~ ~-38 minecraft:rail[shape=north_south] strict
+setblock ~35 ~ ~-38 minecraft:rail[shape=north_south] strict
+setblock ~11 ~ ~-41 minecraft:rail[shape=south_east] strict
+setblock ~35 ~ ~-41 minecraft:rail[shape=south_west] strict
+setblock ~11 ~ ~-37 minecraft:rail[shape=north_east] strict
+setblock ~35 ~ ~-37 minecraft:rail[shape=north_west] strict
+setblock ~33 ~ ~-41 crazypc:rail_sensor[shape=east_west] strict
+setblock ~29 ~ ~-41 crazypc:rail_switch[facing=west,left=true,shape=east_west] strict
+setblock ~16 ~ ~-41 crazypc:rail_switch[facing=east,left=false,shape=east_west] strict
+setblock ~29 ~ ~-40 minecraft:rail[shape=north_west] strict
+setblock ~16 ~ ~-40 minecraft:rail[shape=north_east] strict
+setblock ~17 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~18 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~19 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~20 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~21 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~22 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~23 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~24 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~25 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~26 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~27 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~28 ~ ~-40 minecraft:rail[shape=east_west] strict
+setblock ~21 ~-1 ~-41 minecraft:redstone_block
+setblock ~21 ~ ~-41 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~22 ~-1 ~-41 minecraft:redstone_block
+setblock ~22 ~ ~-41 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~21 ~-1 ~-40 minecraft:redstone_block
+setblock ~21 ~ ~-40 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~22 ~-1 ~-40 minecraft:redstone_block
+setblock ~22 ~ ~-40 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~17 ~-1 ~-37 minecraft:redstone_block
+setblock ~17 ~ ~-37 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~18 ~-1 ~-37 minecraft:redstone_block
+setblock ~18 ~ ~-37 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~29 ~-1 ~-37 minecraft:redstone_block
+setblock ~29 ~ ~-37 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~30 ~-1 ~-37 minecraft:redstone_block
+setblock ~30 ~ ~-37 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~13 ~-1 ~-41 minecraft:redstone_block
+setblock ~13 ~ ~-41 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~14 ~-1 ~-41 minecraft:redstone_block
+setblock ~14 ~ ~-41 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~30 ~-1 ~-41 minecraft:redstone_block
+setblock ~30 ~ ~-41 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~31 ~-1 ~-41 minecraft:redstone_block
+setblock ~31 ~ ~-41 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~23 ~-1 ~-37 minecraft:redstone_block
+setblock ~23 ~ ~-37 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~24 ~-1 ~-37 minecraft:redstone_block
+setblock ~24 ~ ~-37 minecraft:powered_rail[powered=true,shape=east_west] strict
+setblock ~11 ~-1 ~-39 minecraft:redstone_block
+setblock ~11 ~ ~-39 minecraft:powered_rail[powered=true,shape=north_south] strict
+setblock ~35 ~-1 ~-39 minecraft:redstone_block
+setblock ~35 ~ ~-39 minecraft:powered_rail[powered=true,shape=north_south] strict
+setblock ~26 ~ ~-37 crazypc:rail_stop[shape=east_west,on=true] strict
+setblock ~26 ~-1 ~-42 crazypc:conduit{Types:16384}
+setblock ~26 ~-2 ~-42 crazypc:conduit{Types:16384}
+setblock ~26 ~-2 ~-41 crazypc:conduit{Types:16384}
+setblock ~26 ~-2 ~-40 crazypc:conduit{Types:16384}
+setblock ~26 ~-2 ~-39 crazypc:conduit{Types:16384}
+setblock ~26 ~-2 ~-38 crazypc:conduit{Types:16384}
+setblock ~26 ~-1 ~-38 crazypc:conduit{Types:16384}
+setblock ~26 ~ ~-38 crazypc:conduit{Types:16384}
+setblock ~25 ~ ~-38 crazypc:rail_signal[facing=west]
+summon minecart ~17.5 ~0.1 ~-36.5 {Tags:["crazypc_showcase"],Motion:[0.4d,0d,0d],CustomName:{translate:"showcase.crazypc.round_trip"}}
+summon text_display ~23 ~1.1 ~-38.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.back_two_tracks_with_a_switch_front_stat",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+setblock ~7 ~ ~-42 minecraft:barrel[facing=up]
+summon text_display ~7.5 ~1.55 ~-41.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.rails",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~7 ~ ~-42 container.0 with crazypc:rail_switch 8
+item replace block ~7 ~ ~-42 container.1 with crazypc:rail_sensor 8
+item replace block ~7 ~ ~-42 container.2 with crazypc:rail_stop 8
+item replace block ~7 ~ ~-42 container.3 with crazypc:rail_signal 8
+item replace block ~7 ~ ~-42 container.4 with minecraft:rail 64
+item replace block ~7 ~ ~-42 container.5 with minecraft:powered_rail 32
+item replace block ~7 ~ ~-42 container.6 with minecraft:minecart 1
+item replace block ~7 ~ ~-42 container.7 with minecraft:redstone_torch 16
+fill ~-39 ~-1 ~-58 ~-5 ~-1 ~-50 polished_andesite
+fill ~-39 ~-1 ~-50 ~-5 ~-1 ~-50 blue_concrete
+fill ~-4 ~-1 ~-52 ~-4 ~-1 ~-50 polished_andesite
+fill ~-39 ~ ~-58 ~-5 ~5 ~-58 white_concrete
+fill ~-39 ~5 ~-58 ~-5 ~5 ~-58 blue_concrete
+fill ~-39 ~6 ~-58 ~-5 ~6 ~-56 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-58 ~-39 ~5 ~-56 quartz_pillar
+fill ~-5 ~ ~-58 ~-5 ~5 ~-56 quartz_pillar
+setblock ~-34 ~5 ~-57 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-51 minecraft:sea_lantern
+setblock ~-28 ~5 ~-57 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-51 minecraft:sea_lantern
+setblock ~-22 ~5 ~-57 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-51 minecraft:sea_lantern
+setblock ~-16 ~5 ~-57 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-51 minecraft:sea_lantern
+setblock ~-10 ~5 ~-57 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-51 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-56.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.computers_and_screens",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-35 ~-1 ~-56 crazypc:creative_energy
+setblock ~-35 ~ ~-56 crazypc:computer[facing=south]
+summon text_display ~-34.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.computer",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-32 ~-1 ~-56 crazypc:creative_energy
+setblock ~-32 ~ ~-56 crazypc:advanced_computer[facing=south]
+summon text_display ~-31.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.advanced_computer",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-29 ~-1 ~-56 crazypc:creative_energy
+setblock ~-29 ~ ~-56 crazypc:tower[facing=south]
+summon text_display ~-28.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.tower",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-26 ~-1 ~-56 crazypc:creative_energy
+setblock ~-26 ~ ~-56 crazypc:server_rack[facing=south]
+summon text_display ~-25.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.server_rack",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-23 ~-1 ~-56 crazypc:creative_energy
+setblock ~-23 ~ ~-56 crazypc:server_console[facing=south]
+summon text_display ~-22.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.server_console",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-20 ~-1 ~-56 crazypc:creative_energy
+setblock ~-20 ~ ~-56 crazypc:holo_console[facing=south]
+summon text_display ~-19.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.holo_console",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-17 ~ ~-56 crazypc:monitor[facing=south]
+summon text_display ~-16.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.monitor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-14 ~ ~-56 crazypc:advanced_monitor[facing=south]
+summon text_display ~-13.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.advanced_monitor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-11 ~ ~-56 crazypc:expandable_monitor[facing=south]
+summon text_display ~-10.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.expandable_monitor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-8 ~ ~-56 crazypc:advanced_expandable_monitor[facing=south]
+summon text_display ~-7.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.advanced_expandable_monitor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~5 ~-1 ~-58 ~39 ~-1 ~-50 polished_andesite
+fill ~5 ~-1 ~-50 ~39 ~-1 ~-50 pink_concrete
+fill ~4 ~-1 ~-52 ~4 ~-1 ~-50 polished_andesite
+fill ~5 ~ ~-58 ~39 ~5 ~-58 white_concrete
+fill ~5 ~5 ~-58 ~39 ~5 ~-58 pink_concrete
+fill ~5 ~6 ~-58 ~39 ~6 ~-56 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-58 ~5 ~5 ~-56 quartz_pillar
+fill ~39 ~ ~-58 ~39 ~5 ~-56 quartz_pillar
+setblock ~10 ~5 ~-57 minecraft:sea_lantern
+setblock ~10 ~-1 ~-51 minecraft:sea_lantern
+setblock ~16 ~5 ~-57 minecraft:sea_lantern
+setblock ~16 ~-1 ~-51 minecraft:sea_lantern
+setblock ~22 ~5 ~-57 minecraft:sea_lantern
+setblock ~22 ~-1 ~-51 minecraft:sea_lantern
+setblock ~28 ~5 ~-57 minecraft:sea_lantern
+setblock ~28 ~-1 ~-51 minecraft:sea_lantern
+setblock ~34 ~5 ~-57 minecraft:sea_lantern
+setblock ~34 ~-1 ~-51 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-56.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.devices",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~8 ~ ~-56 crazypc:keyboard[facing=south]
+summon text_display ~8.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.keyboard",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~12 ~ ~-56 crazypc:disk_drive[facing=south]{Disk:{id:"crazypc:floppy_disk",count:1}}
+summon text_display ~12.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.disk_drive",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~16 ~ ~-56 crazypc:floppy_array[facing=south]{Disk0:{id:"crazypc:floppy_disk",count:1},Disk1:{id:"crazypc:floppy_disk",count:1}}
+summon text_display ~16.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.floppy_array",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~20 ~ ~-56 crazypc:usb_hub[facing=south]{Disk0:{id:"crazypc:usb_stick_1",count:1}}
+summon text_display ~20.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.usb_hub",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~24 ~ ~-56 crazypc:speaker[facing=south]
+summon text_display ~24.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~28 ~ ~-56 crazypc:subwoofer[facing=south]
+summon text_display ~28.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.subwoofer",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~32 ~-1 ~-56 crazypc:creative_energy
+setblock ~32 ~ ~-56 crazypc:radio[facing=south]{Play:0b}
+summon text_display ~32.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~36 ~-1 ~-56 crazypc:creative_energy
+setblock ~36 ~ ~-56 crazypc:chunk_anchor[facing=south]
+summon text_display ~36.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.chunk_anchor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~-39 ~-1 ~-72 ~-5 ~-1 ~-64 polished_andesite
+fill ~-39 ~-1 ~-64 ~-5 ~-1 ~-64 cyan_concrete
+fill ~-4 ~-1 ~-66 ~-4 ~-1 ~-64 polished_andesite
+fill ~-39 ~ ~-72 ~-5 ~5 ~-72 white_concrete
+fill ~-39 ~5 ~-72 ~-5 ~5 ~-72 cyan_concrete
+fill ~-39 ~6 ~-72 ~-5 ~6 ~-70 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-72 ~-39 ~5 ~-70 quartz_pillar
+fill ~-5 ~ ~-72 ~-5 ~5 ~-70 quartz_pillar
+setblock ~-34 ~5 ~-71 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-65 minecraft:sea_lantern
+setblock ~-28 ~5 ~-71 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-65 minecraft:sea_lantern
+setblock ~-22 ~5 ~-71 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-65 minecraft:sea_lantern
+setblock ~-16 ~5 ~-71 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-65 minecraft:sea_lantern
+setblock ~-10 ~5 ~-71 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-65 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-70.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.network_and_radio",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-38 ~-1 ~-70 crazypc:creative_energy
+setblock ~-38 ~ ~-70 crazypc:network_switch[facing=south]
+summon text_display ~-37.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_switch",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-34 ~-1 ~-70 crazypc:creative_energy
+setblock ~-34 ~ ~-70 crazypc:network_router[facing=south]
+summon text_display ~-33.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_router",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-30 ~ ~-70 crazypc:network_bridge[facing=south]
+summon text_display ~-29.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_bridge",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-26 ~-1 ~-70 crazypc:creative_energy
+setblock ~-26 ~ ~-70 crazypc:network_storage[facing=south]{Items:[{Slot:0b,id:"crazypc:ssd",count:1}]}
+summon text_display ~-25.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.network_storage",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-22 ~ ~-70 crazypc:adapter[facing=south]
+summon text_display ~-21.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.adapter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-18 ~-1 ~-70 crazypc:creative_energy
+setblock ~-18 ~ ~-70 crazypc:radio_modem[facing=south]
+summon text_display ~-17.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio_modem",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-14 ~-1 ~-70 crazypc:creative_energy
+setblock ~-14 ~ ~-70 crazypc:radio_antenna[facing=south]
+summon text_display ~-13.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio_antenna",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-10 ~-1 ~-70 crazypc:creative_energy
+setblock ~-10 ~ ~-70 crazypc:ender_transmitter
+summon text_display ~-9.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.ender_transmitter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-7 ~-1 ~-67 crazypc:creative_energy
+setblock ~-7 ~ ~-67 crazypc:radio_mast
+setblock ~-7 ~1 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~2 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~3 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~4 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~5 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~6 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~7 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~8 ~-67 crazypc:radio_mast_segment
+setblock ~-7 ~9 ~-67 crazypc:radio_mast_top
+summon text_display ~-6.5 ~1.6 ~-65.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.radio_mast_tower",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~5 ~-1 ~-72 ~39 ~-1 ~-64 polished_andesite
+fill ~5 ~-1 ~-64 ~39 ~-1 ~-64 yellow_concrete
+fill ~4 ~-1 ~-66 ~4 ~-1 ~-64 polished_andesite
+fill ~5 ~ ~-72 ~39 ~5 ~-72 white_concrete
+fill ~5 ~5 ~-72 ~39 ~5 ~-72 yellow_concrete
+fill ~5 ~6 ~-72 ~39 ~6 ~-70 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-72 ~5 ~5 ~-70 quartz_pillar
+fill ~39 ~ ~-72 ~39 ~5 ~-70 quartz_pillar
+setblock ~10 ~5 ~-71 minecraft:sea_lantern
+setblock ~10 ~-1 ~-65 minecraft:sea_lantern
+setblock ~16 ~5 ~-71 minecraft:sea_lantern
+setblock ~16 ~-1 ~-65 minecraft:sea_lantern
+setblock ~22 ~5 ~-71 minecraft:sea_lantern
+setblock ~22 ~-1 ~-65 minecraft:sea_lantern
+setblock ~28 ~5 ~-71 minecraft:sea_lantern
+setblock ~28 ~-1 ~-65 minecraft:sea_lantern
+setblock ~34 ~5 ~-71 minecraft:sea_lantern
+setblock ~34 ~-1 ~-65 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-70.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.power",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~7 ~ ~-70 crazypc:creative_energy
+summon text_display ~7.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.creative_energy",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~11 ~ ~-70 crazypc:generator[facing=south]
+summon text_display ~11.5 ~2 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.generator",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~13 ~ ~-70 minecraft:barrel[facing=up]
+summon text_display ~13.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.coal",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~13 ~ ~-70 container.0 with minecraft:coal 64
+setblock ~16 ~-1 ~-70 crazypc:creative_energy
+setblock ~16 ~ ~-70 crazypc:power_cell
+summon text_display ~16.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.power_cell",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~20 ~-1 ~-70 crazypc:creative_energy
+setblock ~20 ~ ~-70 crazypc:power_cell
+setblock ~21 ~ ~-70 crazypc:power_cell
+setblock ~20 ~1 ~-70 crazypc:power_cell
+setblock ~21 ~1 ~-70 crazypc:power_cell
+setblock ~20 ~2 ~-70 crazypc:power_cell
+setblock ~21 ~2 ~-70 crazypc:power_cell
+summon text_display ~21 ~3.5 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.large_power_cell_2_3",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~25 ~ ~-70 crazypc:power_meter[facing=south]{%OWNER%}
+summon text_display ~25.5 ~1.55 ~-69.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.power_meter",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~30 ~ ~-70 crazypc:solar_panel
+setblock ~30 ~ ~-69 crazypc:solar_panel
+setblock ~30 ~ ~-68 crazypc:solar_panel
+setblock ~30 ~ ~-67 crazypc:solar_panel
+setblock ~31 ~ ~-70 crazypc:solar_panel
+setblock ~31 ~ ~-69 crazypc:solar_panel
+setblock ~31 ~ ~-68 crazypc:solar_panel
+setblock ~31 ~ ~-67 crazypc:solar_panel
+setblock ~32 ~ ~-70 crazypc:solar_panel
+setblock ~32 ~ ~-69 crazypc:solar_panel
+setblock ~32 ~ ~-68 crazypc:solar_panel
+setblock ~32 ~ ~-67 crazypc:solar_panel
+setblock ~33 ~ ~-70 crazypc:solar_panel
+setblock ~33 ~ ~-69 crazypc:solar_panel
+setblock ~33 ~ ~-68 crazypc:solar_panel
+setblock ~33 ~ ~-67 crazypc:solar_panel
+setblock ~34 ~ ~-70 crazypc:conduit{Types:131072}
+setblock ~35 ~ ~-70 crazypc:conduit{Types:131072}
+setblock ~36 ~ ~-70 crazypc:power_cell
+summon text_display ~33 ~1.7 ~-69 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.solar_field_4_4_charging_a_power_cell",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~-39 ~-1 ~-86 ~-5 ~-1 ~-78 polished_andesite
+fill ~-39 ~-1 ~-78 ~-5 ~-1 ~-78 blue_concrete
+fill ~-4 ~-1 ~-80 ~-4 ~-1 ~-78 polished_andesite
+fill ~-39 ~ ~-86 ~-5 ~5 ~-86 white_concrete
+fill ~-39 ~5 ~-86 ~-5 ~5 ~-86 blue_concrete
+fill ~-39 ~6 ~-86 ~-5 ~6 ~-84 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-86 ~-39 ~5 ~-84 quartz_pillar
+fill ~-5 ~ ~-86 ~-5 ~5 ~-84 quartz_pillar
+setblock ~-34 ~5 ~-85 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-79 minecraft:sea_lantern
+setblock ~-28 ~5 ~-85 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-79 minecraft:sea_lantern
+setblock ~-22 ~5 ~-85 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-79 minecraft:sea_lantern
+setblock ~-16 ~5 ~-85 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-79 minecraft:sea_lantern
+setblock ~-10 ~5 ~-85 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-79 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-84.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.water_and_cooling",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-37 ~ ~-84 crazypc:tank{Water:9000}
+summon text_display ~-36.5 ~1.55 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.tank",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-32 ~ ~-84 crazypc:tank{Water:16000}
+setblock ~-32 ~ ~-83 crazypc:tank{Water:16000}
+setblock ~-31 ~ ~-84 crazypc:tank{Water:16000}
+setblock ~-31 ~ ~-83 crazypc:tank{Water:16000}
+setblock ~-30 ~ ~-84 crazypc:tank{Water:16000}
+setblock ~-30 ~ ~-83 crazypc:tank{Water:16000}
+setblock ~-32 ~1 ~-84 crazypc:tank{Water:8000}
+setblock ~-32 ~1 ~-83 crazypc:tank{Water:8000}
+setblock ~-31 ~1 ~-84 crazypc:tank{Water:8000}
+setblock ~-31 ~1 ~-83 crazypc:tank{Water:8000}
+setblock ~-30 ~1 ~-84 crazypc:tank{Water:8000}
+setblock ~-30 ~1 ~-83 crazypc:tank{Water:8000}
+summon text_display ~-30.5 ~2.6 ~-83 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.large_tank_3_2_2",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-25 ~-1 ~-84 crazypc:creative_energy
+setblock ~-25 ~ ~-84 crazypc:pump[facing=south]
+summon text_display ~-24.5 ~1.55 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.pump",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-20 ~ ~-84 crazypc:radiator
+summon text_display ~-19.5 ~1.55 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radiator",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-16 ~ ~-84 crazypc:radiator[axis=x,prev=false,next=true] strict
+setblock ~-15 ~ ~-84 crazypc:radiator[axis=x,prev=true,next=true] strict
+setblock ~-14 ~ ~-84 crazypc:radiator[axis=x,prev=true,next=false] strict
+summon text_display ~-14.5 ~1.7 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.long_radiator_3_blocks",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-10 ~ ~-84 crazypc:conduit{Types:65536}
+setblock ~-9 ~ ~-84 crazypc:conduit{Types:65536}
+setblock ~-8 ~ ~-84 crazypc:conduit{Types:65536}
+setblock ~-7 ~ ~-84 crazypc:conduit{Types:65536}
+summon text_display ~-8 ~1.4 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.water_conduit",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~5 ~-1 ~-86 ~39 ~-1 ~-78 polished_andesite
+fill ~5 ~-1 ~-78 ~39 ~-1 ~-78 brown_concrete
+fill ~4 ~-1 ~-80 ~4 ~-1 ~-78 polished_andesite
+fill ~5 ~ ~-86 ~39 ~5 ~-86 white_concrete
+fill ~5 ~5 ~-86 ~39 ~5 ~-86 brown_concrete
+fill ~5 ~6 ~-86 ~39 ~6 ~-84 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-86 ~5 ~5 ~-84 quartz_pillar
+fill ~39 ~ ~-86 ~39 ~5 ~-84 quartz_pillar
+setblock ~10 ~5 ~-85 minecraft:sea_lantern
+setblock ~10 ~-1 ~-79 minecraft:sea_lantern
+setblock ~16 ~5 ~-85 minecraft:sea_lantern
+setblock ~16 ~-1 ~-79 minecraft:sea_lantern
+setblock ~22 ~5 ~-85 minecraft:sea_lantern
+setblock ~22 ~-1 ~-79 minecraft:sea_lantern
+setblock ~28 ~5 ~-85 minecraft:sea_lantern
+setblock ~28 ~-1 ~-79 minecraft:sea_lantern
+setblock ~34 ~5 ~-85 minecraft:sea_lantern
+setblock ~34 ~-1 ~-79 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-84.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.machines_and_ores",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~7 ~-1 ~-84 crazypc:creative_energy
+setblock ~7 ~ ~-84 crazypc:crusher[facing=south]
+summon text_display ~7.5 ~1.75 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.crusher",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~7 ~ ~-84 container.0 with crazypc:raw_tin 64
+setblock ~11 ~-1 ~-84 crazypc:creative_energy
+setblock ~11 ~ ~-84 crazypc:press[facing=south]
+summon text_display ~11.5 ~1.75 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.press",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~11 ~ ~-84 container.0 with minecraft:copper_ingot 64
+setblock ~15 ~-1 ~-84 crazypc:creative_energy
+setblock ~15 ~ ~-84 crazypc:extractor[facing=south]
+summon text_display ~15.5 ~1.75 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.extractor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~15 ~ ~-84 container.0 with crazypc:rubber_log 64
+setblock ~19 ~-1 ~-84 crazypc:creative_energy
+setblock ~19 ~ ~-84 crazypc:assembler[facing=south]
+summon text_display ~19.5 ~1.75 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.assembler",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~19 ~ ~-84 container.0 with crazypc:circuit_board_1 64
+item replace block ~19 ~ ~-84 container.1 with crazypc:microchip 64
+item replace block ~19 ~ ~-84 container.2 with crazypc:solder 64
+setblock ~23 ~ ~-84 minecraft:barrel[facing=up]
+summon text_display ~23.5 ~1.55 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.materials",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~23 ~ ~-84 container.0 with crazypc:resin_knife 1
+item replace block ~23 ~ ~-84 container.1 with crazypc:rubber_resin 16
+item replace block ~23 ~ ~-84 container.2 with crazypc:rubber 16
+item replace block ~23 ~ ~-84 container.3 with crazypc:raw_tin 16
+item replace block ~23 ~ ~-84 container.4 with crazypc:raw_silver 16
+item replace block ~23 ~ ~-84 container.5 with crazypc:tin_ingot 16
+item replace block ~23 ~ ~-84 container.6 with crazypc:silver_ingot 16
+item replace block ~23 ~ ~-84 container.7 with crazypc:tin_nugget 16
+item replace block ~23 ~ ~-84 container.8 with crazypc:silver_nugget 16
+item replace block ~23 ~ ~-84 container.9 with crazypc:iron_dust 16
+item replace block ~23 ~ ~-84 container.10 with crazypc:copper_dust 16
+item replace block ~23 ~ ~-84 container.11 with crazypc:gold_dust 16
+item replace block ~23 ~ ~-84 container.12 with crazypc:tin_dust 16
+item replace block ~23 ~ ~-84 container.13 with crazypc:silver_dust 16
+item replace block ~23 ~ ~-84 container.14 with crazypc:coal_dust 16
+item replace block ~23 ~ ~-84 container.15 with crazypc:quartz_dust 16
+item replace block ~23 ~ ~-84 container.16 with crazypc:silicon 16
+item replace block ~23 ~ ~-84 container.17 with crazypc:silicon_wafer 16
+item replace block ~23 ~ ~-84 container.18 with crazypc:plastic_granulate 16
+item replace block ~23 ~ ~-84 container.19 with crazypc:plastic_sheet 16
+item replace block ~23 ~ ~-84 container.20 with crazypc:iron_plate 16
+item replace block ~23 ~ ~-84 container.21 with crazypc:copper_wire 16
+item replace block ~23 ~ ~-84 container.22 with crazypc:solder 16
+item replace block ~23 ~ ~-84 container.23 with crazypc:small_parts 16
+item replace block ~23 ~ ~-84 container.24 with crazypc:microchip 16
+item replace block ~23 ~ ~-84 container.25 with crazypc:circuit_board_1 16
+item replace block ~23 ~ ~-84 container.26 with crazypc:circuit_board_2 16
+setblock ~27 ~ ~-84 crazypc:tin_ore
+summon text_display ~27.5 ~1.5 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.tin_ore",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~30 ~ ~-84 crazypc:deepslate_tin_ore
+summon text_display ~30.5 ~1.95 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.deepslate_tin_ore",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~33 ~ ~-84 crazypc:silver_ore
+summon text_display ~33.5 ~1.5 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.silver_ore",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~36 ~ ~-84 crazypc:deepslate_silver_ore
+summon text_display ~36.5 ~1.95 ~-83.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.deepslate_silver_ore",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~-39 ~-1 ~-100 ~-5 ~-1 ~-92 polished_andesite
+fill ~-39 ~-1 ~-92 ~-5 ~-1 ~-92 green_concrete
+fill ~-4 ~-1 ~-94 ~-4 ~-1 ~-92 polished_andesite
+fill ~-39 ~ ~-100 ~-5 ~5 ~-100 white_concrete
+fill ~-39 ~5 ~-100 ~-5 ~5 ~-100 green_concrete
+fill ~-39 ~6 ~-100 ~-5 ~6 ~-98 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-100 ~-39 ~5 ~-98 quartz_pillar
+fill ~-5 ~ ~-100 ~-5 ~5 ~-98 quartz_pillar
+setblock ~-34 ~5 ~-99 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-93 minecraft:sea_lantern
+setblock ~-28 ~5 ~-99 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-93 minecraft:sea_lantern
+setblock ~-22 ~5 ~-99 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-93 minecraft:sea_lantern
+setblock ~-16 ~5 ~-99 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-93 minecraft:sea_lantern
+setblock ~-10 ~5 ~-99 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-93 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-98.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.all_parts_look_at_one_to_see_its_name",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+summon item_frame ~-38 ~4 ~-99 {block_pos:[I;%P -38 4 -99%],Pos:[%D -38 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:cpu_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.cpu_1",italic:false}}}}
+summon item_frame ~-37 ~4 ~-99 {block_pos:[I;%P -37 4 -99%],Pos:[%D -37 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:cpu_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.cpu_2",italic:false}}}}
+summon item_frame ~-36 ~4 ~-99 {block_pos:[I;%P -36 4 -99%],Pos:[%D -36 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:cpu_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.cpu_3",italic:false}}}}
+summon item_frame ~-35 ~4 ~-99 {block_pos:[I;%P -35 4 -99%],Pos:[%D -35 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:ram_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.ram_1",italic:false}}}}
+summon item_frame ~-34 ~4 ~-99 {block_pos:[I;%P -34 4 -99%],Pos:[%D -34 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:ram_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.ram_2",italic:false}}}}
+summon item_frame ~-33 ~4 ~-99 {block_pos:[I;%P -33 4 -99%],Pos:[%D -33 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:ram_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.ram_3",italic:false}}}}
+summon item_frame ~-32 ~4 ~-99 {block_pos:[I;%P -32 4 -99%],Pos:[%D -32 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:gpu_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.gpu_1",italic:false}}}}
+summon item_frame ~-31 ~4 ~-99 {block_pos:[I;%P -31 4 -99%],Pos:[%D -31 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:gpu_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.gpu_2",italic:false}}}}
+summon item_frame ~-30 ~4 ~-99 {block_pos:[I;%P -30 4 -99%],Pos:[%D -30 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:gpu_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.gpu_3",italic:false}}}}
+summon item_frame ~-29 ~4 ~-99 {block_pos:[I;%P -29 4 -99%],Pos:[%D -29 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:sound_card_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.sound_card_1",italic:false}}}}
+summon item_frame ~-28 ~4 ~-99 {block_pos:[I;%P -28 4 -99%],Pos:[%D -28 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:sound_card_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.sound_card_2",italic:false}}}}
+summon item_frame ~-27 ~4 ~-99 {block_pos:[I;%P -27 4 -99%],Pos:[%D -27 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:sound_card_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.sound_card_3",italic:false}}}}
+summon item_frame ~-26 ~4 ~-99 {block_pos:[I;%P -26 4 -99%],Pos:[%D -26 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:fan",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.fan",italic:false}}}}
+summon item_frame ~-25 ~4 ~-99 {block_pos:[I;%P -25 4 -99%],Pos:[%D -25 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:heatsink",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.heatsink",italic:false}}}}
+summon item_frame ~-24 ~4 ~-99 {block_pos:[I;%P -24 4 -99%],Pos:[%D -24 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:water_block",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.water_block",italic:false}}}}
+summon item_frame ~-23 ~4 ~-99 {block_pos:[I;%P -23 4 -99%],Pos:[%D -23 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:coolant",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.coolant",italic:false}}}}
+summon item_frame ~-22 ~4 ~-99 {block_pos:[I;%P -22 4 -99%],Pos:[%D -22 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:hdd",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.hdd",italic:false}}}}
+summon item_frame ~-21 ~4 ~-99 {block_pos:[I;%P -21 4 -99%],Pos:[%D -21 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:ssd",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.ssd",italic:false}}}}
+summon item_frame ~-20 ~4 ~-99 {block_pos:[I;%P -20 4 -99%],Pos:[%D -20 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:nvme",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.nvme",italic:false}}}}
+summon item_frame ~-19 ~4 ~-99 {block_pos:[I;%P -19 4 -99%],Pos:[%D -19 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:floppy_disk",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.floppy_disk",italic:false}}}}
+summon item_frame ~-18 ~4 ~-99 {block_pos:[I;%P -18 4 -99%],Pos:[%D -18 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:usb_stick_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.usb_stick_1",italic:false}}}}
+summon item_frame ~-17 ~4 ~-99 {block_pos:[I;%P -17 4 -99%],Pos:[%D -17 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:usb_stick_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.usb_stick_2",italic:false}}}}
+summon item_frame ~-16 ~4 ~-99 {block_pos:[I;%P -16 4 -99%],Pos:[%D -16 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:usb_stick_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.usb_stick_3",italic:false}}}}
+summon item_frame ~-15 ~4 ~-99 {block_pos:[I;%P -15 4 -99%],Pos:[%D -15 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:interface_stick_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.interface_stick_1",italic:false}}}}
+summon item_frame ~-14 ~4 ~-99 {block_pos:[I;%P -14 4 -99%],Pos:[%D -14 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:interface_stick_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.interface_stick_2",italic:false}}}}
+summon item_frame ~-13 ~4 ~-99 {block_pos:[I;%P -13 4 -99%],Pos:[%D -13 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:interface_stick_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.interface_stick_3",italic:false}}}}
+summon item_frame ~-12 ~4 ~-99 {block_pos:[I;%P -12 4 -99%],Pos:[%D -12 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:server_blade",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.server_blade",italic:false}}}}
+summon item_frame ~-11 ~4 ~-99 {block_pos:[I;%P -11 4 -99%],Pos:[%D -11 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tablet",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tablet",italic:false}}}}
+summon item_frame ~-10 ~4 ~-99 {block_pos:[I;%P -10 4 -99%],Pos:[%D -10 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:keycard",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.keycard",italic:false}}}}
+summon item_frame ~-9 ~4 ~-99 {block_pos:[I;%P -9 4 -99%],Pos:[%D -9 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:printout",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.printout",italic:false}}}}
+summon item_frame ~-8 ~4 ~-99 {block_pos:[I;%P -8 4 -99%],Pos:[%D -8 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:manual",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.manual",italic:false}}}}
+summon item_frame ~-7 ~4 ~-99 {block_pos:[I;%P -7 4 -99%],Pos:[%D -7 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wrench",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wrench",italic:false}}}}
+summon item_frame ~-6 ~4 ~-99 {block_pos:[I;%P -6 4 -99%],Pos:[%D -6 4 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:facade",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.facade",italic:false}}}}
+summon item_frame ~-38 ~3 ~-99 {block_pos:[I;%P -38 3 -99%],Pos:[%D -38 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:pipe_computer",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.pipe_computer",italic:false}}}}
+summon item_frame ~-37 ~3 ~-99 {block_pos:[I;%P -37 3 -99%],Pos:[%D -37 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:conduit_upgrade_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.conduit_upgrade_1",italic:false}}}}
+summon item_frame ~-36 ~3 ~-99 {block_pos:[I;%P -36 3 -99%],Pos:[%D -36 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:conduit_upgrade_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.conduit_upgrade_2",italic:false}}}}
+summon item_frame ~-35 ~3 ~-99 {block_pos:[I;%P -35 3 -99%],Pos:[%D -35 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:conduit_upgrade_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.conduit_upgrade_3",italic:false}}}}
+summon item_frame ~-34 ~3 ~-99 {block_pos:[I;%P -34 3 -99%],Pos:[%D -34 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_black",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_black",italic:false}}}}
+summon item_frame ~-33 ~3 ~-99 {block_pos:[I;%P -33 3 -99%],Pos:[%D -33 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_blue",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_blue",italic:false}}}}
+summon item_frame ~-32 ~3 ~-99 {block_pos:[I;%P -32 3 -99%],Pos:[%D -32 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_brown",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_brown",italic:false}}}}
+summon item_frame ~-31 ~3 ~-99 {block_pos:[I;%P -31 3 -99%],Pos:[%D -31 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_cyan",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_cyan",italic:false}}}}
+summon item_frame ~-30 ~3 ~-99 {block_pos:[I;%P -30 3 -99%],Pos:[%D -30 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_gray",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_gray",italic:false}}}}
+summon item_frame ~-29 ~3 ~-99 {block_pos:[I;%P -29 3 -99%],Pos:[%D -29 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_green",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_green",italic:false}}}}
+summon item_frame ~-28 ~3 ~-99 {block_pos:[I;%P -28 3 -99%],Pos:[%D -28 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_light_blue",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_light_blue",italic:false}}}}
+summon item_frame ~-27 ~3 ~-99 {block_pos:[I;%P -27 3 -99%],Pos:[%D -27 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_light_gray",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_light_gray",italic:false}}}}
+summon item_frame ~-26 ~3 ~-99 {block_pos:[I;%P -26 3 -99%],Pos:[%D -26 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_lime",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_lime",italic:false}}}}
+summon item_frame ~-25 ~3 ~-99 {block_pos:[I;%P -25 3 -99%],Pos:[%D -25 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_magenta",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_magenta",italic:false}}}}
+summon item_frame ~-24 ~3 ~-99 {block_pos:[I;%P -24 3 -99%],Pos:[%D -24 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_orange",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_orange",italic:false}}}}
+summon item_frame ~-23 ~3 ~-99 {block_pos:[I;%P -23 3 -99%],Pos:[%D -23 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_pink",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_pink",italic:false}}}}
+summon item_frame ~-22 ~3 ~-99 {block_pos:[I;%P -22 3 -99%],Pos:[%D -22 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_purple",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_purple",italic:false}}}}
+summon item_frame ~-21 ~3 ~-99 {block_pos:[I;%P -21 3 -99%],Pos:[%D -21 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_red",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_red",italic:false}}}}
+summon item_frame ~-20 ~3 ~-99 {block_pos:[I;%P -20 3 -99%],Pos:[%D -20 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_white",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_white",italic:false}}}}
+summon item_frame ~-19 ~3 ~-99 {block_pos:[I;%P -19 3 -99%],Pos:[%D -19 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:network_cable_yellow",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.network_cable_yellow",italic:false}}}}
+summon item_frame ~-18 ~3 ~-99 {block_pos:[I;%P -18 3 -99%],Pos:[%D -18 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:power_cable",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.power_cable",italic:false}}}}
+summon item_frame ~-17 ~3 ~-99 {block_pos:[I;%P -17 3 -99%],Pos:[%D -17 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:water_pipe",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.water_pipe",italic:false}}}}
+summon item_frame ~-16 ~3 ~-99 {block_pos:[I;%P -16 3 -99%],Pos:[%D -16 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:item_pipe",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.item_pipe",italic:false}}}}
+summon item_frame ~-15 ~3 ~-99 {block_pos:[I;%P -15 3 -99%],Pos:[%D -15 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:redstone_conduit",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.redstone_conduit",italic:false}}}}
+summon item_frame ~-14 ~3 ~-99 {block_pos:[I;%P -14 3 -99%],Pos:[%D -14 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:broken_part",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.broken_part",italic:false}}}}
+summon item_frame ~-13 ~3 ~-99 {block_pos:[I;%P -13 3 -99%],Pos:[%D -13 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:cable_adapter",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.cable_adapter",italic:false}}}}
+summon item_frame ~-12 ~3 ~-99 {block_pos:[I;%P -12 3 -99%],Pos:[%D -12 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:circuit_board_1",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.circuit_board_1",italic:false}}}}
+summon item_frame ~-11 ~3 ~-99 {block_pos:[I;%P -11 3 -99%],Pos:[%D -11 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:circuit_board_2",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.circuit_board_2",italic:false}}}}
+summon item_frame ~-10 ~3 ~-99 {block_pos:[I;%P -10 3 -99%],Pos:[%D -10 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:circuit_board_3",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.circuit_board_3",italic:false}}}}
+summon item_frame ~-9 ~3 ~-99 {block_pos:[I;%P -9 3 -99%],Pos:[%D -9 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:coal_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.coal_dust",italic:false}}}}
+summon item_frame ~-8 ~3 ~-99 {block_pos:[I;%P -8 3 -99%],Pos:[%D -8 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:copper_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.copper_dust",italic:false}}}}
+summon item_frame ~-7 ~3 ~-99 {block_pos:[I;%P -7 3 -99%],Pos:[%D -7 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:copper_wire",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.copper_wire",italic:false}}}}
+summon item_frame ~-6 ~3 ~-99 {block_pos:[I;%P -6 3 -99%],Pos:[%D -6 3 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:gold_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.gold_dust",italic:false}}}}
+summon item_frame ~-38 ~2 ~-99 {block_pos:[I;%P -38 2 -99%],Pos:[%D -38 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:iron_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.iron_dust",italic:false}}}}
+summon item_frame ~-37 ~2 ~-99 {block_pos:[I;%P -37 2 -99%],Pos:[%D -37 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:iron_plate",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.iron_plate",italic:false}}}}
+summon item_frame ~-36 ~2 ~-99 {block_pos:[I;%P -36 2 -99%],Pos:[%D -36 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:microchip",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.microchip",italic:false}}}}
+summon item_frame ~-35 ~2 ~-99 {block_pos:[I;%P -35 2 -99%],Pos:[%D -35 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:monitor_stand",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.monitor_stand",italic:false}}}}
+summon item_frame ~-34 ~2 ~-99 {block_pos:[I;%P -34 2 -99%],Pos:[%D -34 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:plastic_granulate",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.plastic_granulate",italic:false}}}}
+summon item_frame ~-33 ~2 ~-99 {block_pos:[I;%P -33 2 -99%],Pos:[%D -33 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:plastic_sheet",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.plastic_sheet",italic:false}}}}
+summon item_frame ~-32 ~2 ~-99 {block_pos:[I;%P -32 2 -99%],Pos:[%D -32 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:quartz_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.quartz_dust",italic:false}}}}
+summon item_frame ~-31 ~2 ~-99 {block_pos:[I;%P -31 2 -99%],Pos:[%D -31 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:raw_silver",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.raw_silver",italic:false}}}}
+summon item_frame ~-30 ~2 ~-99 {block_pos:[I;%P -30 2 -99%],Pos:[%D -30 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:raw_tin",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.raw_tin",italic:false}}}}
+summon item_frame ~-29 ~2 ~-99 {block_pos:[I;%P -29 2 -99%],Pos:[%D -29 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:resin_knife",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.resin_knife",italic:false}}}}
+summon item_frame ~-28 ~2 ~-99 {block_pos:[I;%P -28 2 -99%],Pos:[%D -28 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:rubber",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.rubber",italic:false}}}}
+summon item_frame ~-27 ~2 ~-99 {block_pos:[I;%P -27 2 -99%],Pos:[%D -27 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:rubber_boat",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.rubber_boat",italic:false}}}}
+summon item_frame ~-26 ~2 ~-99 {block_pos:[I;%P -26 2 -99%],Pos:[%D -26 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:rubber_chest_boat",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.rubber_chest_boat",italic:false}}}}
+summon item_frame ~-25 ~2 ~-99 {block_pos:[I;%P -25 2 -99%],Pos:[%D -25 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:rubber_resin",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.rubber_resin",italic:false}}}}
+summon item_frame ~-24 ~2 ~-99 {block_pos:[I;%P -24 2 -99%],Pos:[%D -24 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silicon",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.silicon",italic:false}}}}
+summon item_frame ~-23 ~2 ~-99 {block_pos:[I;%P -23 2 -99%],Pos:[%D -23 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silicon_wafer",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.silicon_wafer",italic:false}}}}
+summon item_frame ~-22 ~2 ~-99 {block_pos:[I;%P -22 2 -99%],Pos:[%D -22 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silver_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.silver_dust",italic:false}}}}
+summon item_frame ~-21 ~2 ~-99 {block_pos:[I;%P -21 2 -99%],Pos:[%D -21 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silver_ingot",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.silver_ingot",italic:false}}}}
+summon item_frame ~-20 ~2 ~-99 {block_pos:[I;%P -20 2 -99%],Pos:[%D -20 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silver_nugget",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.silver_nugget",italic:false}}}}
+summon item_frame ~-19 ~2 ~-99 {block_pos:[I;%P -19 2 -99%],Pos:[%D -19 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:small_parts",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.small_parts",italic:false}}}}
+summon item_frame ~-18 ~2 ~-99 {block_pos:[I;%P -18 2 -99%],Pos:[%D -18 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:solder",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.solder",italic:false}}}}
+summon item_frame ~-17 ~2 ~-99 {block_pos:[I;%P -17 2 -99%],Pos:[%D -17 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_dust",italic:false}}}}
+summon item_frame ~-16 ~2 ~-99 {block_pos:[I;%P -16 2 -99%],Pos:[%D -16 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_ingot",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_ingot",italic:false}}}}
+summon item_frame ~-15 ~2 ~-99 {block_pos:[I;%P -15 2 -99%],Pos:[%D -15 2 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_nugget",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_nugget",italic:false}}}}
+fill ~5 ~-1 ~-100 ~39 ~-1 ~-92 polished_andesite
+fill ~5 ~-1 ~-92 ~39 ~-1 ~-92 light_gray_concrete
+fill ~4 ~-1 ~-94 ~4 ~-1 ~-92 polished_andesite
+fill ~5 ~ ~-100 ~39 ~5 ~-100 white_concrete
+fill ~5 ~5 ~-100 ~39 ~5 ~-100 light_gray_concrete
+fill ~5 ~6 ~-100 ~39 ~6 ~-98 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-100 ~5 ~5 ~-98 quartz_pillar
+fill ~39 ~ ~-100 ~39 ~5 ~-98 quartz_pillar
+setblock ~10 ~5 ~-99 minecraft:sea_lantern
+setblock ~10 ~-1 ~-93 minecraft:sea_lantern
+setblock ~16 ~5 ~-99 minecraft:sea_lantern
+setblock ~16 ~-1 ~-93 minecraft:sea_lantern
+setblock ~22 ~5 ~-99 minecraft:sea_lantern
+setblock ~22 ~-1 ~-93 minecraft:sea_lantern
+setblock ~28 ~5 ~-99 minecraft:sea_lantern
+setblock ~28 ~-1 ~-93 minecraft:sea_lantern
+setblock ~34 ~5 ~-99 minecraft:sea_lantern
+setblock ~34 ~-1 ~-93 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-98.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.conduits_and_facades",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~7 ~ ~-98 crazypc:conduit{Types:16384}
+setblock ~8 ~ ~-98 crazypc:conduit{Types:16384}
+setblock ~9 ~ ~-98 crazypc:conduit{Types:16384}
+summon text_display ~8.5 ~1.3 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.network",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~12 ~ ~-98 crazypc:conduit{Types:65536}
+setblock ~13 ~ ~-98 crazypc:conduit{Types:65536}
+setblock ~14 ~ ~-98 crazypc:conduit{Types:65536}
+summon text_display ~13.5 ~1.65 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.water",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~17 ~ ~-98 crazypc:conduit{Types:131072}
+setblock ~18 ~ ~-98 crazypc:conduit{Types:131072}
+setblock ~19 ~ ~-98 crazypc:conduit{Types:131072}
+summon text_display ~18.5 ~1.3 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.power",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~22 ~ ~-98 crazypc:conduit{Types:262144}
+setblock ~23 ~ ~-98 crazypc:conduit{Types:262144}
+setblock ~24 ~ ~-98 crazypc:conduit{Types:262144}
+summon text_display ~23.5 ~1.65 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.item_conduit",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~27 ~ ~-98 crazypc:conduit{Types:524288}
+setblock ~28 ~ ~-98 crazypc:conduit{Types:524288}
+setblock ~29 ~ ~-98 crazypc:conduit{Types:524288}
+summon text_display ~28.5 ~1.3 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.redstone_conduit",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~32 ~ ~-98 crazypc:conduit{Types:475136}
+setblock ~33 ~ ~-98 crazypc:conduit{Types:475136}
+setblock ~34 ~ ~-98 crazypc:conduit{Types:475136}
+summon text_display ~33.5 ~1.65 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.four_in_one_bundle",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~8 ~ ~-95 crazypc:conduit{Types:212992}
+setblock ~9 ~ ~-95 crazypc:conduit{Types:212992}
+setblock ~10 ~ ~-95 crazypc:conduit{Types:212992}
+setblock ~11 ~ ~-95 crazypc:conduit{Types:212992}
+summon text_display ~10 ~1.4 ~-94.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.without_facade",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~15 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:stone_bricks"}}
+setblock ~16 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:stone_bricks"}}
+setblock ~17 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:stone_bricks"}}
+setblock ~18 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:stone_bricks"}}
+summon text_display ~17 ~1.4 ~-94.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.stone_bricks",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~22 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:oak_planks"}}
+setblock ~23 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:oak_planks"}}
+setblock ~24 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:oak_planks"}}
+setblock ~25 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:oak_planks"}}
+summon text_display ~24 ~1.4 ~-94.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.oak_planks",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~29 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:glass"}}
+setblock ~30 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:glass"}}
+setblock ~31 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:glass"}}
+setblock ~32 ~ ~-95 crazypc:conduit{Types:212992,Facade:{id:"minecraft:glass"}}
+summon text_display ~31 ~1.4 ~-94.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.glass",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~37 ~ ~-98 minecraft:barrel[facing=up]
+summon text_display ~37.5 ~1.55 ~-97.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.conduits",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~37 ~ ~-98 container.0 with crazypc:wrench 1
+item replace block ~37 ~ ~-98 container.1 with crazypc:network_cable_blue 64
+item replace block ~37 ~ ~-98 container.2 with crazypc:power_cable 64
+item replace block ~37 ~ ~-98 container.3 with crazypc:water_pipe 64
+item replace block ~37 ~ ~-98 container.4 with crazypc:item_pipe 64
+item replace block ~37 ~ ~-98 container.5 with crazypc:redstone_conduit 64
+item replace block ~37 ~ ~-98 container.6 with crazypc:facade 64
+item replace block ~37 ~ ~-98 container.7 with crazypc:pipe_computer 4
+item replace block ~37 ~ ~-98 container.8 with crazypc:conduit_upgrade_1 8
+item replace block ~37 ~ ~-98 container.9 with crazypc:conduit_upgrade_2 8
+item replace block ~37 ~ ~-98 container.10 with crazypc:conduit_upgrade_3 8
+fill ~-39 ~-1 ~-114 ~-5 ~-1 ~-106 polished_andesite
+fill ~-39 ~-1 ~-106 ~-5 ~-1 ~-106 brown_concrete
+fill ~-4 ~-1 ~-108 ~-4 ~-1 ~-106 polished_andesite
+fill ~-39 ~ ~-114 ~-5 ~5 ~-114 white_concrete
+fill ~-39 ~5 ~-114 ~-5 ~5 ~-114 brown_concrete
+fill ~-39 ~6 ~-114 ~-5 ~6 ~-112 smooth_quartz_slab[type=bottom]
+fill ~-39 ~ ~-114 ~-39 ~5 ~-112 quartz_pillar
+fill ~-5 ~ ~-114 ~-5 ~5 ~-112 quartz_pillar
+setblock ~-34 ~5 ~-113 minecraft:sea_lantern
+setblock ~-34 ~-1 ~-107 minecraft:sea_lantern
+setblock ~-28 ~5 ~-113 minecraft:sea_lantern
+setblock ~-28 ~-1 ~-107 minecraft:sea_lantern
+setblock ~-22 ~5 ~-113 minecraft:sea_lantern
+setblock ~-22 ~-1 ~-107 minecraft:sea_lantern
+setblock ~-16 ~5 ~-113 minecraft:sea_lantern
+setblock ~-16 ~-1 ~-107 minecraft:sea_lantern
+setblock ~-10 ~5 ~-113 minecraft:sea_lantern
+setblock ~-10 ~-1 ~-107 minecraft:sea_lantern
+summon text_display ~-21.5 ~7.3 ~-112.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.rubber_wood",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+setblock ~-37 ~ ~-112 crazypc:rubber_log
+summon text_display ~-36.5 ~1.55 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_log",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-34 ~ ~-112 crazypc:rubber_wood
+summon text_display ~-33.5 ~2 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_wood",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-31 ~ ~-112 crazypc:stripped_rubber_log
+summon text_display ~-30.5 ~1.55 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.stripped_rubber_log",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-28 ~ ~-112 crazypc:stripped_rubber_wood
+summon text_display ~-27.5 ~2 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.stripped_rubber_wood",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-25 ~ ~-112 crazypc:rubber_planks
+summon text_display ~-24.5 ~1.55 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_planks",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-22 ~ ~-112 crazypc:rubber_stairs[facing=south]
+summon text_display ~-21.5 ~2 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_stairs",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-19 ~ ~-112 crazypc:rubber_slab
+summon text_display ~-18.5 ~1.55 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_slab",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-16 ~ ~-112 crazypc:rubber_fence
+summon text_display ~-15.5 ~2 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_fence",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-13 ~ ~-112 crazypc:rubber_fence_gate[facing=south]
+summon text_display ~-12.5 ~1.55 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_fence_gate",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-10 ~ ~-112 crazypc:rubber_trapdoor[facing=south]
+summon text_display ~-9.5 ~2 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_trapdoor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-7 ~ ~-112 crazypc:rubber_pressure_plate
+summon text_display ~-6.5 ~1.55 ~-111.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.rubber_pressure_plate",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+fill ~-31 ~ ~-108 ~-25 ~2 ~-108 crazypc:rubber_planks
+setblock ~-28 ~ ~-108 crazypc:rubber_door[half=lower,facing=south] strict
+setblock ~-28 ~1 ~-108 crazypc:rubber_door[half=upper,facing=south] strict
+setblock ~-27 ~1 ~-107 crazypc:rubber_button[face=wall,facing=south]
+setblock ~-30 ~1 ~-107 crazypc:rubber_wall_sign[facing=south]{front_text:{messages:[{text:""},{translate:"block.crazypc.rubber_planks"},{text:""},{text:""}]}}
+setblock ~-25 ~1 ~-107 crazypc:rubber_shelf[facing=south]
+setblock ~-21 ~ ~-108 crazypc:rubber_sign[rotation=0]
+setblock ~-18 ~2 ~-108 crazypc:rubber_planks
+setblock ~-18 ~1 ~-108 crazypc:rubber_hanging_sign[rotation=0,attached=false]
+setblock ~-14 ~1 ~-109 crazypc:rubber_planks
+setblock ~-14 ~1 ~-108 crazypc:rubber_wall_hanging_sign[facing=east]
+summon crazypc:rubber_boat ~-11 ~ ~-108 {Tags:["crazypc_showcase"],Rotation:[200f,0f]}
+summon crazypc:rubber_chest_boat ~-8 ~ ~-108 {Tags:["crazypc_showcase"],Rotation:[200f,0f]}
+fill ~5 ~-1 ~-114 ~39 ~-1 ~-106 polished_andesite
+fill ~5 ~-1 ~-106 ~39 ~-1 ~-106 green_concrete
+fill ~4 ~-1 ~-108 ~4 ~-1 ~-106 polished_andesite
+fill ~5 ~ ~-114 ~39 ~5 ~-114 white_concrete
+fill ~5 ~5 ~-114 ~39 ~5 ~-114 green_concrete
+fill ~5 ~6 ~-114 ~39 ~6 ~-112 smooth_quartz_slab[type=bottom]
+fill ~5 ~ ~-114 ~5 ~5 ~-112 quartz_pillar
+fill ~39 ~ ~-114 ~39 ~5 ~-112 quartz_pillar
+setblock ~10 ~5 ~-113 minecraft:sea_lantern
+setblock ~10 ~-1 ~-107 minecraft:sea_lantern
+setblock ~16 ~5 ~-113 minecraft:sea_lantern
+setblock ~16 ~-1 ~-107 minecraft:sea_lantern
+setblock ~22 ~5 ~-113 minecraft:sea_lantern
+setblock ~22 ~-1 ~-107 minecraft:sea_lantern
+setblock ~28 ~5 ~-113 minecraft:sea_lantern
+setblock ~28 ~-1 ~-107 minecraft:sea_lantern
+setblock ~34 ~5 ~-113 minecraft:sea_lantern
+setblock ~34 ~-1 ~-107 minecraft:sea_lantern
+summon text_display ~22.5 ~7.3 ~-112.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.rubber_trees",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
+fill ~6 ~-1 ~-113 ~38 ~-1 ~-108 grass_block
+place feature crazypc:rubber_tree ~10 ~ ~-109
+place feature crazypc:rubber_tree ~20 ~ ~-109
+place feature crazypc:rubber_tree ~35 ~ ~-109
+setblock ~26 ~ ~-111 crazypc:rubber_log
+setblock ~26 ~1 ~-111 crazypc:rubber_log[facing=south,resin=full]
+summon text_display ~26.5 ~2.7 ~-110.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.resin_right_click_with_the_tapping_knife",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~28 ~ ~-111 minecraft:barrel[facing=up]
+summon text_display ~28.5 ~1.55 ~-110.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tapping_knife",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~28 ~ ~-111 container.0 with crazypc:resin_knife 1
+item replace block ~28 ~ ~-111 container.1 with crazypc:rubber_sapling 16
+item replace block ~28 ~ ~-111 container.2 with minecraft:bone_meal 64
+setblock ~30 ~ ~-108 crazypc:rubber_sapling
+setblock ~-1 ~ ~-6 minecraft:barrel[facing=up]
+summon text_display ~-0.5 ~1.55 ~-5.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.all_programs_on_floppy_disks",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+item replace block ~-1 ~ ~-6 container.0 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.flutter_bird"},crazypc:drive_id=%DISK:flatter%] 1
+item replace block ~-1 ~ ~-6 container.1 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.four_in_a_row"},crazypc:drive_id=%DISK:viergewinnt%] 1
+item replace block ~-1 ~ ~-6 container.2 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.cube"},crazypc:drive_id=%DISK:wuerfel%] 1
+item replace block ~-1 ~ ~-6 container.3 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.mandelbrot_set"},crazypc:drive_id=%DISK:apfel%] 1
+item replace block ~-1 ~ ~-6 container.4 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.chat_robot"},crazypc:drive_id=%DISK:chatbot%] 1
+item replace block ~-1 ~ ~-6 container.5 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.secret_writing"},crazypc:drive_id=%DISK:geheim%] 1
+item replace block ~-1 ~ ~-6 container.6 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.weather_station"},crazypc:drive_id=%DISK:wetter%] 1
+item replace block ~-1 ~ ~-6 container.7 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.power_display"},crazypc:drive_id=%DISK:strom%] 1
+item replace block ~-1 ~ ~-6 container.8 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.picture_printer"},crazypc:drive_id=%DISK:druck%] 1
+item replace block ~-1 ~ ~-6 container.9 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.player_locker"},crazypc:drive_id=%DISK:lager%] 1
+item replace block ~-1 ~ ~-6 container.10 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.control_center"},crazypc:drive_id=%DISK:bahn%] 1
+item replace block ~-1 ~ ~-6 container.11 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.piano"},crazypc:drive_id=%DISK:klavier%] 1
+item replace block ~-1 ~ ~-6 container.12 with crazypc:floppy_disk[custom_name={translate:"showcase.crazypc.touch_monitor"},crazypc:drive_id=%DISK:touch%] 1
+setblock ~1 ~ ~-6 crazypc:disk_drive[facing=south]
+summon text_display ~1.5 ~2 ~-5.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.disk_drive",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}

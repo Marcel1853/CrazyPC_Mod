@@ -48,6 +48,10 @@ final class RailTests {
         if (!ok) throw h.assertionException(Component.literal(text));
     }
 
+    private static void stelle(GameTestHelper h, BlockPos sw, boolean branch) {
+        ((de.marcel1853.crazypc.rail.RailSwitch) h.getLevel().getBlockEntity(h.absolutePos(sw))).want(branch);
+    }
+
     /** Geradeaus, Abzweig, von hinten durch die falsch stehende Weiche und die Verriegelung. */
     static void weiche(GameTestHelper h) {
         BlockPos sw = new BlockPos(3, 1, 4);
@@ -60,22 +64,22 @@ final class RailTests {
                 .thenWaitUntil(() -> check(h, at(h, c[0]).z < 3 && Math.abs(at(h, c[0]).x - 3.5) < 0.1, "geradeaus: " + at(h, c[0])))
                 .thenExecute(() -> {
                     c[0].discard();
-                    h.setBlock(sw.below(), Blocks.REDSTONE_BLOCK);
-                    check(h, h.getBlockState(sw).getValue(RailSwitchBlock.BRANCH), "Redstone stellt nicht um");
+                    stelle(h, sw, true);
+                    check(h, h.getBlockState(sw).getValue(RailSwitchBlock.BRANCH), "stellt nicht um");
                     c[0] = cart(h, 3.5, 6.5, 0, -0.4);
                 })
                 .thenWaitUntil(() -> check(h, at(h, c[0]).x > 5 && Math.abs(at(h, c[0]).z - 4.5) < 0.1, "Abzweig: " + at(h, c[0])))
                 .thenExecute(() -> {
                     c[0].discard();
-                    h.setBlock(sw.below(), Blocks.STONE);
-                    check(h, !h.getBlockState(sw).getValue(RailSwitchBlock.BRANCH), "Redstone aus stellt nicht zurück");
+                    stelle(h, sw, false);
+                    check(h, !h.getBlockState(sw).getValue(RailSwitchBlock.BRANCH), "stellt nicht zurück");
                     c[0] = cart(h, 6.5, 4.5, -0.4, 0);
                 })
                 .thenWaitUntil(() -> check(h, at(h, c[0]).z > 5.2 && Math.abs(at(h, c[0]).x - 3.5) < 0.1, "von hinten: " + at(h, c[0])))
                 .thenExecute(() -> {
                     c[0].discard();
                     c[0] = cart(h, 3.5, 4.5, 0, 0);
-                    h.setBlock(sw.below(), Blocks.REDSTONE_BLOCK);
+                    stelle(h, sw, true);
                 })
                 .thenExecuteAfter(12, () -> {
                     check(h, !h.getBlockState(sw).getValue(RailSwitchBlock.BRANCH), "unter der Lore umgestellt");
@@ -85,33 +89,55 @@ final class RailTests {
                 .thenSucceed();
     }
 
-    /** Rot hält, freier Abschnitt lässt weiterfahren, Gegenrichtung bleibt unbehelligt. */
+    /** Signal ist nur Anzeige und misst den Abschnitt; die Halteschiene hält genau in der Mitte und schickt in beide Richtungen los. */
     static void signal(GameTestHelper h) {
-        for (int z = 0; z < 8; z++) rail(h, 3, z, rail(RailShape.NORTH_SOUTH));
-        BlockState south = ModBlocks.RAIL_SIGNAL.get().defaultBlockState().setValue(StationBlock.FACING, Direction.SOUTH);
-        BlockPos first = new BlockPos(4, 1, 5);
-        h.setBlock(first, south);
-        h.setBlock(new BlockPos(4, 1, 1), south);
-        AbstractMinecart[] c = {null, null};
-        h.startSequence()
-                .thenWaitUntil(() -> check(h, h.getBlockState(first).getValue(StationBlock.ON), "freier Abschnitt ist nicht grün"))
-                .thenExecute(() -> c[0] = cart(h, 3.5, 3.5, 0, 0))
-                .thenWaitUntil(() -> check(h, !h.getBlockState(first).getValue(StationBlock.ON), "besetzter Abschnitt ist nicht rot"))
-                .thenExecute(() -> c[1] = cart(h, 3.5, 7.2, 0, -0.3))
-                .thenExecuteAfter(40, () -> {
-                    Vec3 p = at(h, c[1]);
-                    check(h, p.z >= 5 && p.z < 6, "Lore hält nicht am Signal: " + p);
-                    c[0].discard();
-                })
-                .thenWaitUntil(() -> check(h, at(h, c[1]).z < 4, "Lore fährt bei Grün nicht weiter: " + at(h, c[1])))
-                .thenExecute(() -> {
-                    c[1].discard();
-                    c[0] = cart(h, 3.5, 1.5, 0, 0);
-                })
-                .thenWaitUntil(() -> check(h, !h.getBlockState(first).getValue(StationBlock.ON), "nicht wieder rot"))
-                .thenExecute(() -> c[1] = cart(h, 3.5, 4.5, 0, 0.3))
-                .thenWaitUntil(() -> check(h, at(h, c[1]).z > 6.2, "Gegenrichtung wird angehalten: " + at(h, c[1])))
-                .thenSucceed();
+        BlockPos pc = new BlockPos(4, 1, 4);
+        for (int z = 0; z < 8; z++) rail(h, 3, z, z == 4 ? ModBlocks.RAIL_STOP.get().defaultBlockState() : rail(RailShape.NORTH_SOUTH));
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9931);
+        TestRig.power(h, pc);
+        h.setBlock(pc.south(), ModBlocks.RAIL_SIGNAL.get().defaultBlockState().setValue(StationBlock.FACING, Direction.SOUTH));
+        TestRig.script(h, 9931, """
+                local halt, si = peripheral.find("rail_stop"), peripheral.find("rail_signal")
+                local function lore(datei) local f = fs.open(datei, "w") f.write("ja") f.close() end
+                check("Rotes Signal hält nicht", function()
+                  si.setGreen(false) assert(not halt.isStopping() and not halt.send(), "Anfang") lore("a.txt")
+                  while not si.isOccupied() do sleep(0.1) end while si.isOccupied() do sleep(0.1) end
+                end)
+                check("Halten", function()
+                  halt.stop() lore("b.txt")
+                  local _, id, name, dev = os.pullEvent("rail_stopped")
+                  assert(name == "Kohle" and dev and halt.isWaiting() and halt.getCart().id == id, "Ereignis")
+                  sleep(1) assert(halt.isWaiting() and si.isOccupied(), "wartet nicht") assert(not pcall(halt.send, "east"), "quer") lore("c.txt") sleep(0.5)
+                  assert(halt.send() and halt.isStopping(), "Abfahrt") while si.isOccupied() do sleep(0.1) end
+                end)
+                check("Zurück", function()
+                  lore("d.txt") os.pullEvent("rail_stopped") assert(halt.send("south") and not halt.isWaiting(), "zurück")
+                end)
+                """);
+        for (String f : List.of("a", "b", "c", "d")) try {
+            java.nio.file.Files.deleteIfExists(TestRig.driveDir(h, 9931).resolve(f + ".txt"));
+        } catch (java.io.IOException e) {
+            throw h.assertionException(Component.literal("Laufwerk: " + e));
+        }
+        AbstractMinecart[] c = {null};
+        java.util.Set<String> done = new java.util.HashSet<>();
+        h.onEachTick(() -> {
+            for (String f : List.of("a", "b", "c", "d")) {
+                if (done.contains(f) || TestRig.readFile(h, 9931, f + ".txt") == null) continue;
+                done.add(f);
+                if (f.equals("c")) {
+                    check(h, at(h, c[0]).distanceToSqr(3.5, at(h, c[0]).y, 4.5) < 1.0e-4, "nicht in der Mitte: " + at(h, c[0]));
+                    continue;
+                }
+                if (c[0] != null) c[0].discard();
+                c[0] = cart(h, 3.5, 7.2, 0, f.equals("d") ? -0.15 : -0.4);
+                c[0].setCustomName(Component.literal("Kohle"));
+            }
+            if (done.contains("c") && !done.contains("d") && at(h, c[0]).z < 0.8) c[0].discard();
+            if (done.contains("a") && !done.contains("b") && at(h, c[0]).z < 0.8) c[0].discard();
+        });
+        CrazyGameTests.bootLater(h, be);
+        TestRig.succeedWhenScriptPassed(h, 9931, be);
     }
 
     /** Alle Befehle stehen im Nachschlagewerk, dazu Ereignisse einer benannten Lore. */
@@ -122,7 +148,8 @@ final class RailTests {
         ComputerBlockEntity be = TestRig.computer(h, pc, 9927);
         TestRig.power(h, pc);
         h.setBlock(pc.north(), ModBlocks.RAIL_SIGNAL.get().defaultBlockState().setValue(StationBlock.FACING, Direction.SOUTH));
-        String want = List.of("rail_switch", "rail_sensor", "rail_signal").stream().map(t -> t + " = {" + LuaLibrary.tables().get("@" + t).stream()
+        rail(h, 4, 5, ModBlocks.RAIL_STOP.get().defaultBlockState());
+        String want = List.of("rail_switch", "rail_sensor", "rail_stop", "rail_signal").stream().map(t -> t + " = {" + LuaLibrary.tables().get("@" + t).stream()
                 .map(e -> "[\"" + e.name() + "\"] = true").collect(Collectors.joining(", ")) + "}").collect(Collectors.joining(",\n"));
         TestRig.script(h, 9927, "local want = {" + want + "}\n" + """
                 for t, list in pairs(want) do
@@ -138,9 +165,8 @@ final class RailTests {
                   assert(sw.setBranch(true) == true and sw.isBranch(), "Abzweig") assert(sw.toggle() and not sw.isBranch(), "zurück")
                 end)
                 check("Signal", function()
-                  assert(si.getMode() == "auto" and si.getLength() == 3, "Länge " .. tostring(si.getLength()))
-                  si.setMode("red") sleep(0.5) assert(not si.isGreen(), "rot") si.setMode("green") sleep(0.5) assert(si.isGreen(), "grün")
-                  assert(not pcall(si.setMode, "blau"), "Unsinn") assert(not si.isOccupied() and not si.isWaiting(), "leer")
+                  assert(si.getLength() == 3, "Länge " .. tostring(si.getLength())) assert(not si.isGreen() and not si.isOccupied(), "Anfang")
+                  si.setGreen(true) assert(si.isGreen(), "grün") si.setGreen(false) assert(not si.isGreen(), "rot")
                 end)
                 check("Lore", function()
                   local f = fs.open("bereit.txt", "w") f.write("ja") f.close()

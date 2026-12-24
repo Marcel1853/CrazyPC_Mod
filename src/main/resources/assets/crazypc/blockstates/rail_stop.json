@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "on=false,shape=north_south": {
+      "model": "crazypc:block/rail_v1/stop"
+    },
+    "on=false,shape=east_west": {
+      "model": "crazypc:block/rail_v1/stop",
+      "y": 90
+    },
+    "on=false,shape=ascending_north": {
+      "model": "crazypc:block/rail_v1/stop_ne"
+    },
+    "on=false,shape=ascending_east": {
+      "model": "crazypc:block/rail_v1/stop_ne",
+      "y": 90
+    },
+    "on=false,shape=ascending_south": {
+      "model": "crazypc:block/rail_v1/stop_sw"
+    },
+    "on=false,shape=ascending_west": {
+      "model": "crazypc:block/rail_v1/stop_sw",
+      "y": 90
+    },
+    "on=true,shape=north_south": {
+      "model": "crazypc:block/rail_v1/stop_on"
+    },
+    "on=true,shape=east_west": {
+      "model": "crazypc:block/rail_v1/stop_on",
+      "y": 90
+    },
+    "on=true,shape=ascending_north": {
+      "model": "crazypc:block/rail_v1/stop_on_ne"
+    },
+    "on=true,shape=ascending_east": {
+      "model": "crazypc:block/rail_v1/stop_on_ne",
+      "y": 90
+    },
+    "on=true,shape=ascending_south": {
+      "model": "crazypc:block/rail_v1/stop_on_sw"
+    },
+    "on=true,shape=ascending_west": {
+      "model": "crazypc:block/rail_v1/stop_on_sw",
+      "y": 90
+    }
+  }
+}

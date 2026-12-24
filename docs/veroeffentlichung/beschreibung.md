@@ -21,7 +21,7 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - Machine recipes are listed in the in-game wiki and in JEI (optional).
 - Two or more players on one server have only been tested automatically so far.
 - **Internet access:** computers can download text files when a player asks for it (`import`, `pastebin`, `wget`, `http.get`). Only Pastebin and GitHub are allowed by default, over https and read-only. CrazyPC adds no telemetry. Server owners can turn this off or change the list in the config.
-- **AI disclosure:** large parts of the code, textures, models and texts were created with AI assistance (Claude), directed and tested by the author.
+- **AI disclosure:** large parts of the code, textures, models and texts were created with AI (Claude Opus 5.6 by Anthropic, using Claude Code), directed and tested by the author.
 - Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.
 
 Requires Minecraft 26.3 and NeoForge 26.3.0.113 or newer, on client and server.
@@ -48,7 +48,7 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - Die Maschinenrezepte stehen im Wiki im Spiel und in JEI (optional).
 - Mehrere Spieler auf einem Server sind bisher nur automatisch getestet.
 - **Internet:** Computer können Textdateien laden, wenn ein Spieler das auslöst (`import`, `pastebin`, `wget`, `http.get`). Erlaubt sind ab Werk nur Pastebin und GitHub, über https und nur lesend. CrazyPC sendet keine Nutzungsdaten. Serverbetreiber können das abschalten oder die Liste ändern.
-- **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI-Hilfe (Claude) entstanden, angeleitet und getestet vom Autor.
+- **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI (Claude Opus 5.6 von Anthropic, über Claude Code) entstanden, angeleitet und getestet vom Autor.
 - Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.
 
 Benötigt Minecraft 26.3 und NeoForge 26.3.0.113 oder neuer, auf Client und Server.

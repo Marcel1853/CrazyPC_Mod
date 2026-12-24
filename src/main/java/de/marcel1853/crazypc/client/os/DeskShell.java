@@ -9,7 +9,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Oberfläche „Schreibtisch“: Hintergrundbild, Dateien als Symbole, verschiebbare Fenster, Leiste mit Startmenü. */
 final class DeskShell extends Shell {
@@ -18,8 +20,8 @@ final class DeskShell extends Shell {
     private record Place(String app, int x, int y, int w, int h, boolean minimized, boolean maximized) {
     }
 
-    /** Fensteranordnung merken, bis das Spiel beendet wird. */
-    private static List<Place> saved = List.of();
+    /** Fensteranordnung je Computer, solange man in der Welt ist. */
+    private static final Map<String, List<Place>> SAVED = new HashMap<>();
 
     /** Von hinten nach vorn. */
     private final List<DeskWindow> windows = new ArrayList<>();
@@ -32,7 +34,7 @@ final class DeskShell extends Shell {
 
     DeskShell(DesktopScreen os) {
         super(os);
-        for (Place p : saved) {
+        for (Place p : SAVED.getOrDefault(Recent.key(os.computer), List.of())) {
             for (OsApp app : os.apps) {
                 if (!app.title().equals(p.app)) continue;
                 DeskWindow win = new DeskWindow(app, p.x, p.y, p.w, p.h);
@@ -45,7 +47,11 @@ final class DeskShell extends Shell {
 
     @Override
     void close() {
-        saved = windows.stream().map(w -> new Place(w.app.title(), w.x, w.y, w.w, w.h, w.minimized, w.maximized)).toList();
+        SAVED.put(Recent.key(os.computer), windows.stream().map(w -> new Place(w.app.title(), w.x, w.y, w.w, w.h, w.minimized, w.maximized)).toList());
+    }
+
+    static void forget() {
+        SAVED.clear();
     }
 
     private int areaH() {

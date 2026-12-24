@@ -95,6 +95,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("rail_switch", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSwitch::new, ModBlocks.RAIL_SWITCH.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSensor>> RAIL_SENSOR =
             BLOCK_ENTITIES.register("rail_sensor", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSensor::new, ModBlocks.RAIL_SENSOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailStop>> RAIL_STOP =
+            BLOCK_ENTITIES.register("rail_stop", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailStop::new, ModBlocks.RAIL_STOP.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSignal>> RAIL_SIGNAL =
             BLOCK_ENTITIES.register("rail_signal", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSignal::new, ModBlocks.RAIL_SIGNAL.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.CardReader>> CARD_READER =

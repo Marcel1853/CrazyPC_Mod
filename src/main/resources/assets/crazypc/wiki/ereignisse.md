@@ -33,6 +33,7 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `printed`, `fax` | der Drucker ist fertig oder hat ein Fax bekommen – siehe [Drucker und Fax](drucker) |
 | `phone_ring`, `phone_message`, `phone_end` | das Telefon klingelt, jemand schreibt, Gespräch zu Ende – siehe [Telefon](telefon) |
 | `rail_cart`, `rail_cart_left` | eine Lore fährt über den Gleismelder oder verlässt ihn – siehe [Eisenbahn](eisenbahn) |
+| `rail_stopped` | eine Lore wartet auf der Halteschiene – siehe [Eisenbahn](eisenbahn) |
 | `rail_switch`, `rail_signal` | Weiche oder Signal hat gewechselt – siehe [Eisenbahn](eisenbahn) |
 | `player_enter`, `player_leave` | ein Spieler kommt oder geht – siehe [Sensor-Station](sensorstation) |
 | `terminate` | jemand hat Strg+T gedrückt |

@@ -518,12 +518,17 @@ getCarts()||Loren auf der Schiene: id, name, kind, direction, speed, player, ite
 isOccupied()||steht eine Lore darauf?|is a minecart on it?
 getCount()||wie viele Loren schon vorbeikamen|how many minecarts have passed
 resetCount()||Zähler auf 0|reset the counter
+[@rail_stop]
+stop()||ab jetzt jede Lore anhalten|stop every minecart from now on
+open()||Loren durchlassen, die wartende fährt weiter|let minecarts pass, the waiting one moves on
+send(richtung)|send(direction)|wartende Lore losschicken; ohne Richtung wie vorher weiter. Liefert false, wenn keine da ist|send the waiting minecart off; without direction it continues as before. Returns false if there is none
+isStopping()||hält sie Loren an?|does it stop minecarts?
+isWaiting()||wartet eine Lore darauf?|is a minecart waiting on it?
+getCart()||wartende Lore: id, name, kind, player, items|waiting minecart: id, name, kind, player, items
 [@rail_signal]
-setMode(modus)|setMode(mode)|"auto", "red" oder "green"|"auto", "red" or "green"
-getMode()||eingestellter Modus|current mode
+setGreen(ja)|setGreen(yes)|true = grün, false = rot; nur Anzeige|true = green, false = red; display only
 isGreen()||ist es grün?|is it green?
-isOccupied()||ist eine Lore im Abschnitt?|is a minecart in the section?
-isWaiting()||wartet eine Lore vor dem Signal?|is a minecart waiting at the signal?
+isOccupied()||ist eine Lore im Abschnitt dahinter?|is a minecart in the section behind it?
 getLength()||Länge des Abschnitts in Schienen|length of the section in rails
 [event]
 key||Taste gedrückt: Nummer|key pressed: number
@@ -556,6 +561,7 @@ phone_ring||Telefon klingelt: Nummer, Name, Gerät|phone rings: number, name, de
 phone_message||Text am Telefon: Text, Name, Gerät|text on the phone: text, name, device
 phone_end||Gespräch zu Ende: Gerät|call ended: device
 rail_cart||Lore am Gleismelder: Kennung, Name, Art, Richtung, Tempo, Gerät|minecart at the track sensor: id, name, kind, direction, speed, device
+rail_stopped||Lore hält auf der Halteschiene: Kennung, Name, Gerät|minecart waits on the stop rail: id, name, device
 rail_cart_left||Lore ist weitergefahren: Kennung, Name, Gerät|minecart has moved on: id, name, device
 rail_switch||Weiche umgestellt: Abzweig?, Gerät|switch changed: branch?, device
 rail_signal||Signal hat gewechselt: grün?, Gerät|signal changed: green?, device

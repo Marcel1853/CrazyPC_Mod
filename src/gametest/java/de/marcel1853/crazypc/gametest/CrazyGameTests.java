@@ -87,6 +87,7 @@ public final class CrazyGameTests {
             add(r, "eisenbahn_weiche", RailTests::weiche);
             add(r, "eisenbahn_melder", RailTests::melder);
             add(r, "eisenbahn_signal", RailTests::signal);
+            add(r, "ausstellung", ShowcaseTests::bauen);
             add(r, "drucker_farben", PanelTests::farben);
             add(r, "geraete_fenster", PanelTests::fenster);
             add(r, "tuer_karte", DoorTests::karte);

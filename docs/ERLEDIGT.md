@@ -6,6 +6,11 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Fehler behoben (24.12.2026)
+
+- [x] Oberfläche „Schreibtisch“: offene Fenster galten für alle Computer gemeinsam, jetzt merkt sie sich jeder PC einzeln
+- [x] Programme brachen mit „Zeitüberschreitung“ ab, wenn das Gebiet ruhte, während sie auf ein Gerät warteten; jetzt laufen sie weiter
+
 ## Keycard, Nummernpad und Fassaden (24.12.2026)
 
 - [x] Kartenleser und Keycard: Karte einmal davorhalten, fertig; Karten sperren, benennen, Öffnungszeit einstellen
@@ -545,9 +550,11 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [x] Spieltests `geraete_fenster`, `drucker_farben`; `tuer_*` auf die neue Steuerung umgestellt
 
 ## Eisenbahn, Stufe 1 und 2 (Marcel, 24.12.)
-- [x] Weiche `crazypc:rail_switch`: von Hand, mit Redstone, Lua oder Blueprint; verriegelt, solange eine Lore darauf ist
+- [x] Weiche `crazypc:rail_switch`: Lua oder Blueprint (Hand und Redstone am 24.12. auf Marcels Wunsch entfernt); verriegelt, solange eine Lore darauf ist
 - [x] Gleismelder `crazypc:rail_sensor`: meldet und zählt Loren mit Name, Art, Richtung und Tempo
-- [x] Signal `crazypc:rail_signal`: automatisch, rot oder grün; hält Loren bei Rot an und lässt sie bei Grün weiterfahren
+- [x] Halteschiene `crazypc:rail_stop`: hält Loren genau in der Mitte an und schickt sie auf Befehl los (`stop`, `open`, `send`)
+- [x] Signal `crazypc:rail_signal`: nur eine Lampe, die das Programm stellt; misst, ob der Abschnitt frei ist. Es hielt erst selbst
+      Loren an, das war für Minecraft unlogisch – Marcel wollte dafür eine eigene Schiene und alles über den PC
 - [x] Normale Minecraft-Schienen und Loren bleiben unverändert
 
 ## Bürogeräte, Tablet und Unicode (Marcel, 24.12.)
@@ -564,3 +571,7 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 ## Ausstellung zum Ansehen
 - Welt „CrazyPC Flach“, bei x = 30–62, z = 20–31: fast alle Blöcke nebeneinander. Neu aufbauen: `/function schau:schau`
   (Datenpaket `schau` in der Welt). Das Radio dort ist absichtlich aus.
+- [x] In der Mod: `/crazypc showcase` baut die Ausstellung mit allen Blöcken, Teilen und 18 laufenden Computern, `/crazypc showcase
+  build <spieler>` für einen anderen Besitzer (auch von der Konsole), `/crazypc showcase remove confirm` räumt ab. Baut nur auf leerer Fläche.
+  Bauplan ändern: `tools/assets/gen_showcase.py`; Programme (auch die Spiele): `rom/demos`, zweisprachig. Test: `ausstellung`
+- Testserver: Eingang bei 330 −60 560

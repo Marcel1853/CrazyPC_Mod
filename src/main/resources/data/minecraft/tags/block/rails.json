@@ -1,6 +1,7 @@
 {
   "values": [
     "crazypc:rail_switch",
-    "crazypc:rail_sensor"
+    "crazypc:rail_sensor",
+    "crazypc:rail_stop"
   ]
 }

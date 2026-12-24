@@ -58,6 +58,7 @@ public class CrazyPC {
         de.marcel1853.crazypc.station.ChatStation.register();
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.machine.MachineRecipes::sync);
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
+        de.marcel1853.crazypc.showcase.ShowcaseCommand.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
     }
 

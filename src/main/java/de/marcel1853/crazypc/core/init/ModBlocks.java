@@ -148,6 +148,7 @@ public final class ModBlocks {
     /** Eisenbahn: Weiche, Gleismelder und Signal. */
     public static final DeferredBlock<de.marcel1853.crazypc.rail.RailSwitchBlock> RAIL_SWITCH = BLOCKS.registerBlock("rail_switch", de.marcel1853.crazypc.rail.RailSwitchBlock::new, ModBlocks::rail);
     public static final DeferredBlock<de.marcel1853.crazypc.rail.RailSensorBlock> RAIL_SENSOR = BLOCKS.registerBlock("rail_sensor", de.marcel1853.crazypc.rail.RailSensorBlock::new, ModBlocks::rail);
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailStopBlock> RAIL_STOP = BLOCKS.registerBlock("rail_stop", de.marcel1853.crazypc.rail.RailStopBlock::new, ModBlocks::rail);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> RAIL_SIGNAL =
             BLOCKS.registerBlock("rail_signal", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.rail.RailSignal::new, false), p -> machine(p).lightLevel(s -> 4));
 

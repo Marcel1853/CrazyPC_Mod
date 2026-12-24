@@ -116,6 +116,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ACCELERATOR = ITEMS.registerSimpleBlockItem(ModBlocks.ACCELERATOR);
     public static final DeferredItem<BlockItem> RAIL_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SWITCH);
     public static final DeferredItem<BlockItem> RAIL_SENSOR = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SENSOR);
+    public static final DeferredItem<BlockItem> RAIL_STOP = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_STOP);
     public static final DeferredItem<BlockItem> RAIL_SIGNAL = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SIGNAL);
     /** Tablet: Bildschirm eines gekoppelten Computers für unterwegs. */
     public static final DeferredItem<de.marcel1853.crazypc.tablet.TabletItem> TABLET = ITEMS.registerItem("tablet", de.marcel1853.crazypc.tablet.TabletItem::new, p -> p.stacksTo(1));

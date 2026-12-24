@@ -187,6 +187,7 @@ shaped("tablet", ["EgE", "WHW", "EQE"], Q="radio_modem")
 
 shaped("rail_switch", ["KpK", "TRT", "P1P"], T=M + "rail")
 shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
+shaped("rail_stop", ["PpP", "KTK", "P1P"], T=M + "rail")
 shaped("rail_signal", ["PgP", "WHW", " I "])
 
 # ================ Leitungen ================

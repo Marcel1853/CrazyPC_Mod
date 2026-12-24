@@ -1,0 +1,51 @@
+# CrazyPC
+
+**English** · [Deutsch](README.de.md)
+
+Real computers for Minecraft: put a processor, memory, a drive and a graphics card into a case, connect power and program it in Lua or with visual blueprint nodes.
+
+> **Made with AI.** Large parts of the code, textures, models, texts and demo programs were generated with **Claude Opus 5.6** by Anthropic, using Claude Code. Ideas, direction and testing in the game: Marcel1853.
+
+![Blocks](docs/veroeffentlichung/screenshots/blocks.png)
+
+## What is in it
+- **Computers and servers** with exchangeable parts, energy (FE), heat and cooling by air or water
+- **CrazyOS** with editor, files, terminal, blueprint editor and in-game wiki, in four interface styles
+- **Monitors** that join into large touch screens, with pixel graphics
+- **Networks**: colored conduits, switch, router, wireless bridge, network storage, radio
+- **Devices for programs**: printer, phone, tablet, chat station, sensor station, power meter, card reader, keypad and more
+- **Railroad**: switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program
+- **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
+
+## See everything at once: the showcase
+One command builds an exhibition with all blocks, all parts and 18 running computers:
+
+```
+/crazypc showcase
+```
+
+- Stand on an empty, flat area first. It needs 81 × 124 blocks and goes **north** from you. A superflat creative world is ideal.
+- It checks the space before building. If something is in the way, it builds nothing and tells you where.
+- You need cheats or operator rights.
+- `/crazypc showcase remove confirm` removes it again, **including everything you built or stored there**.
+
+The programs are meant as examples to learn from: a flappy-bird-style game, Four in a Row, a Mandelbrot viewer, weather station, picture printer, chat robot, railroad control and more. Every computer has its program as an editable file on its own drive. They are also on floppy disks at the entrance and on every computer in `/rom/demos`, for example:
+
+```
+cp /rom/demos/flatter.lua /game.lua
+game
+```
+
+## Requirements
+Minecraft **26.3** and NeoForge **26.3.0.113** or newer, on client and server. JEI and Simple Voice Chat are supported but optional.
+
+This is an **alpha version**. Back up your world. Ores and rubber trees only appear in newly generated chunks.
+
+## Building
+```
+./gradlew build
+```
+The mod file ends up in `build/libs`. `./gradlew runGameTestServer` runs the automated tests.
+
+## License
+All rights reserved, see [LICENSE](LICENSE). Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.

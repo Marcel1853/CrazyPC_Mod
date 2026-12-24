@@ -11,6 +11,8 @@ import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.core.init.ModBlocks;
 import de.marcel1853.crazypc.menu.StorageMenu;
 import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.inventory.SimpleContainerData;
 
@@ -43,6 +45,42 @@ final class StorageTests {
             h.assertTrue(low.group().members().size() == 2, "Gruppe nicht erkannt");
             StorageBlockEntity.Snapshot snap = high.snapshot();   // Fenster zeigt die ganze Batterie
             h.assertTrue(snap.blocks() == 2 && snap.dy() == 2 && snap.capacity() == 2L * PowerCellBlockEntity.CAPACITY, "Fenster: " + snap);
+        });
+    }
+
+    /** Batterie 2 × 3: Andere Mods (Jade, Leitungen) sehen an jedem Block alle 3 Millionen FE; beim Tank genauso. */
+    static void verbundAnzeige(GameTestHelper h) {
+        var level = h.getLevel();
+        for (int x = 1; x <= 2; x++) for (int y = 1; y <= 3; y++) {
+            h.setBlock(new BlockPos(x, y, 1), ModBlocks.POWER_CELL.get());
+            h.setBlock(new BlockPos(x + 3, y, 1), ModBlocks.TANK.get());
+        }
+        h.runAfterDelay(2, () -> {
+            for (int x = 1; x <= 2; x++) for (int y = 1; y <= 3; y++) {
+                h.getBlockEntity(new BlockPos(x, y, 1), PowerCellBlockEntity.class).energy.set(x == 1 && y == 1 ? 0 : PowerCellBlockEntity.CAPACITY);
+            }
+            h.getBlockEntity(new BlockPos(4, 1, 1), TankBlockEntity.class).fill(40 * TankBlockEntity.BUCKET);
+            for (int x = 1; x <= 2; x++) for (int y = 1; y <= 3; y++) {
+                var e = level.getCapability(Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(x, y, 1)), null);
+                h.assertTrue(e.getAmountAsLong() == 2_500_000 && e.getCapacityAsLong() == 3_000_000, "Batterie: " + e.getAmountAsLong() + " / " + e.getCapacityAsLong());
+                var f = level.getCapability(Capabilities.Fluid.BLOCK, h.absolutePos(new BlockPos(x + 3, y, 1)), null);
+                h.assertTrue(f.getAmountAsLong(0) == 40_000 && f.getCapacityAsLong(0, f.getResource(0)) == 96_000, "Tank: " + f.getAmountAsLong(0));
+            }
+            // Licht geht durch den Tank wie durch Glas, durch die Powercell nicht
+            var glass = level.getBlockState(h.absolutePos(new BlockPos(4, 1, 1)));
+            h.assertTrue(glass.getLightDampening() == 0 && glass.getShadeBrightness(level, h.absolutePos(new BlockPos(4, 1, 1))) == 1, "Tank wirft Schatten");
+            // Am leeren Block kommt der Strom aus der übrigen Batterie, abgebrochene Übertragungen ändern nichts
+            var e = level.getCapability(Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(1, 1, 1)), null);
+            try (Transaction tx = Transaction.openRoot()) {
+                h.assertTrue(e.extract(50_000, tx) == PowerCellBlockEntity.RATE, "Entnahme");
+            }
+            h.assertTrue(e.getAmountAsLong() == 2_500_000, "Abbruch: " + e.getAmountAsLong());
+            try (Transaction tx = Transaction.openRoot()) {
+                e.extract(5_000, tx);
+                tx.commit();
+            }
+            h.assertTrue(e.getAmountAsLong() == 2_495_000, "Nach Entnahme: " + e.getAmountAsLong());
+            h.succeed();
         });
     }
 

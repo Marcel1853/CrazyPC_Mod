@@ -32,11 +32,23 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Behoben: Redstoneleitung unter Signal gab es nicht weiter, wenn man sie erst danach anschloss (Test `redstone_stein`)
 - [x] Version 0.0.1, Logo, Lizenzhinweise, Texte und englische Screenshots in `docs/veroeffentlichung/`
 
-- [x] Erze Zinn und Silber (je Stein und Tiefenschiefer), Gummibaum mit Harzstellen, Zapfmesser, 26 Zwischenteile
+- [x] Erze Zinn und Silber (je Stein und Tiefenschiefer), Gummibaum mit Harzstellen, Zapfmesser, 28 Zwischenteile (Barren und Nuggets im Stil von Minecraft)
       (`design_resources.py`). Harz läuft in etwa 7 Minuten nach, nur etwa jeder dritte Baum hat welches. Nur in neu erzeugten Chunks. Tests `gummibaum`, `weltgenerierung`,
       `gelaende` (erzeugt echte Landschaft und zählt nach)
 - [x] Gummibaumholz als vollständige Holzart (`ModWood`, `design_wood.py`): Bretter, Treppe, Stufe, Zaun, Zauntor, Tür, Falltür, Druckplatte,
       Knopf, Schilder, Regal, Boote; entrindbar, brennbar, in allen Holz-Tags. Neue Rinde und neues Laub. Test `gummibaumholz`
+- [x] Ein neu gesetztes Radio bleibt still, bis jemand Play drückt, etwas einlegt oder auf Empfang stellt
+- [x] Powercell meldet nach außen (Jade, Leitungen, andere Mods) die ganze Batterie statt nur den einen Block (`PowerCellEnergy`);
+      der Tank konnte das schon (`TankFluids`)
+- [x] Großer Tank ohne Schatten in der Mitte: lässt Licht durch wie Glas (`StorageBlock`)
+- [x] Tank: keine Wasserwände mehr zwischen den Blöcken, Wasser ohne Streifen · im Spiel gesehen
+- [x] Funknachrichten (`enet`) verschlüsselt: automatisch mit Sicherheitsblock im Netz oder mit `enet.setKey` (`enet/EnetCrypt`);
+      Musik und `broadcast` bleiben öffentlich · getestet (`enet_verschluesselt`)
+- [x] Fenster für den Ender-Sender (`enet/EnderMenu`, `client/EnderScreen`): Strom, Sender, Briefkasten, Weiterleiten, Treibstoff · getestet (`enet_fenster`)
+- [x] Netzwerkspeicher braucht Strom (5 FE/t und die Festplatten). Verbrauch aller Geräte im Netz: `network.getEnergyUsage()`,
+      `getEnergyDevices()`, Programm `strom`, Blueprint-Baustein (`conduit/PowerReport`) · getestet (`netz_strom`)
+- [x] Maschinen bewegen sich beim Arbeiten (`client/MachineRenderer`): Walzen, Stempel, Greifarm, Spindel mit Stamm und Harzstand. Stehende
+      Maschinen sind normale Blöcke ohne Renderer; nur beim Start geht ein Paket an die Spieler
 - [x] Harzpresse (1 Harz je Stamm, Test `maschine_harzpresse`), Zapfmesser mit Glück, Haltbarkeit und Reparatur (Test `gummibaum`)
 - [x] Maschinen Mahlwerk, Presse, Montageautomat (`machine/`, `design_machines.py`), eigene Rezeptarten `crazypc:crusher`, `press`,
       `assembler` für Datenpakete, Anzeige in JEI (optional, `compat/JeiCompat`). Trichter und Itemleitungen. Tests `maschine_*`

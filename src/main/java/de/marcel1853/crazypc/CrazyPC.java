@@ -74,7 +74,7 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.COMPUTER.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_RACK.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.energy);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.battery);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.RADIO.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_CONSOLE.get(), (be, side) -> be.energy);

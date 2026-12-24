@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.menu.StorageMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -21,6 +22,10 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.level.BlockGetter;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -41,6 +46,29 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockState state = defaultBlockState();
         return Multiblock.fits(ctx.getLevel(), ctx.getClickedPos(), state, (a, b) -> a.getBlock() == b.getBlock()) ? state : null;
+    }
+
+    // Der Tank lässt Licht durch wie Glas, sonst liegt in großen Tanks ein dunkler Schatten in der Mitte
+
+    @Override
+    protected boolean propagatesSkylightDown(BlockState state) {
+        return kind == Kind.TANK || super.propagatesSkylightDown(state);
+    }
+
+    @Override
+    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return kind == Kind.TANK ? 1 : super.getShadeBrightness(state, level, pos);
+    }
+
+    /** Zwischen den Blöcken eines Tanks keine Wasserwände zeichnen. */
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState neighbor, Direction direction) {
+        return kind == Kind.TANK && neighbor.is(this) || super.skipRendering(state, neighbor, direction);
+    }
+
+    @Override
+    protected VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return kind == Kind.TANK ? Shapes.empty() : super.getVisualShape(state, level, pos, context);
     }
 
     @Override

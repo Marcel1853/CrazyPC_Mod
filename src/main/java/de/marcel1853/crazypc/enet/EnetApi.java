@@ -15,7 +15,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
 /**
  * Lua-API {@code enet}: Funknachrichten über das Ender-Netz. Braucht ein Funkgerät am Computer (an einer Seite oder
  * übers Kabel) und {@code enet.open()}. Ankommende Nachrichten lösen {@code enet_message(absenderId, nachricht,
- * protokoll)} aus. {@code enet.receive} kommt aus /rom/apis/enet.lua.
+ * protokoll, verschlüsselt)} aus. Wer mitlesen kann, regelt {@link EnetCrypt}. {@code enet.receive} kommt aus /rom/apis/enet.lua.
  */
 public final class EnetApi {
     private EnetApi() {
@@ -49,6 +49,7 @@ public final class EnetApi {
             st.key = key == null || key.isEmpty() ? null : key;
             return ret();
         });
+        reg(api, "isEncrypted", (s, a) -> c.callMain(() -> ret(EnetCrypt.encrypts(c))));
         reg(api, "send", (s, a) -> {
             int id = checkInt(a, 0, "send");
             Object msg = NetworkApi.copy(a.length > 1 ? a[1] : null);
@@ -76,7 +77,7 @@ public final class EnetApi {
             String hostname = optString(a, 1, "lookup", null);
             List<Integer> ids = c.callMain(() -> {
                 requireOpen(c, st);
-                EnetNetwork.Message m = EnetNetwork.message(c.getId(), -1, null, protocol, st.key);
+                EnetNetwork.Message m = EnetNetwork.message(c, -1, null, protocol);
                 return EnetNetwork.lookup(c, EnetNetwork.radiosOf(c), m, hostname);
             });
             if (hostname != null) {
@@ -99,7 +100,7 @@ public final class EnetApi {
     private static Object[] send(Computer c, EnetState st, int target, Object msg, String protocol) {
         return c.callMain(() -> {
             requireOpen(c, st);
-            EnetNetwork.Message m = EnetNetwork.message(c.getId(), target, msg, protocol, st.key);
+            EnetNetwork.Message m = EnetNetwork.message(c, target, msg, protocol);
             int n = EnetNetwork.transmit(c, EnetNetwork.radiosOf(c), m, true);
             return target < 0 ? ret((double) n) : ret(n > 0);
         });

@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.computer;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.conduit.CoolingLoops;
+import de.marcel1853.crazypc.conduit.PowerReport;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.lua.Lua;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -11,6 +12,7 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.world.level.Level;
 
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static de.marcel1853.crazypc.lua.Args.*;
@@ -71,6 +73,24 @@ public final class NetworkApi {
             }
             return ret((double) n);
         });
+        reg(api, "getEnergyUsage", (s, a) -> c.callMain(() -> {
+            double sum = 0;
+            for (PowerReport.Entry e : power(c)) sum += e.usage();
+            return ret(round(sum));
+        }));
+        reg(api, "getEnergyDevices", (s, a) -> c.callMain(() -> {
+            LuaTable list = new LuaTable();
+            int i = 1;
+            for (PowerReport.Entry e : power(c)) {
+                LuaTable t = new LuaTable();
+                t.put("name", e.name());
+                t.put("type", e.type());
+                t.put("usage", round(e.usage()));
+                t.put("on", e.on());
+                list.set(i++, t);
+            }
+            return ret(list);
+        }));
         reg(api, "getCooling", (s, a) -> c.callMain(() -> {
             Level level = c.host.getLevel();
             if (level == null) return ret((Object) null);
@@ -84,6 +104,15 @@ public final class NetworkApi {
             return ret(t);
         }));
         return api;
+    }
+
+    private static List<PowerReport.Entry> power(Computer c) {
+        Level level = c.host.getLevel();
+        return level == null ? List.of() : PowerReport.of(level, c.host.getBlockPos());
+    }
+
+    private static double round(double v) {
+        return Math.round(v * 10) / 10.0;
     }
 
     /** Kopiert eine Nachricht (Zahlen, Text, Wahrheitswerte, Tabellen); Funktionen gehen nicht übers Kabel. */

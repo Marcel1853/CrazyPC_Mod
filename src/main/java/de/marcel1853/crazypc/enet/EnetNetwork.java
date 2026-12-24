@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.enet;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetworkApi;
 import de.marcel1853.crazypc.computer.Peripheral;
+import de.marcel1853.crazypc.security.SecurityBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -37,11 +38,19 @@ public final class EnetNetwork {
 
     /** Eine Nachricht; {@code target} &lt; 0 = an alle. */
     public record Message(long id, int sender, int target, @Nullable Object payload, @Nullable String protocol,
-                          @Nullable String key) {
+                          @Nullable String key, List<SecurityBlockEntity> locks) {
+        public boolean encrypted() {
+            return key != null || !locks.isEmpty();
+        }
     }
 
     public static Message message(int sender, int target, @Nullable Object payload, @Nullable String protocol, @Nullable String key) {
-        return new Message(NEXT_ID.incrementAndGet(), sender, target, payload, protocol, key);
+        return new Message(NEXT_ID.incrementAndGet(), sender, target, payload, protocol, key, List.of());
+    }
+
+    /** Nachricht eines Computers mit seinem Schlüssel und dem Schutz seines Sicherheitsblocks. */
+    static Message message(Computer from, int target, @Nullable Object payload, @Nullable String protocol) {
+        return new Message(NEXT_ID.incrementAndGet(), from.getId(), target, payload, protocol, EnetState.of(from).key, EnetCrypt.locks(from));
     }
 
     static void add(RadioBlockEntity r) {
@@ -51,6 +60,13 @@ public final class EnetNetwork {
     static void remove(RadioBlockEntity r) {
         Set<RadioBlockEntity> set = RADIOS.get(r.dimension());
         if (set != null) set.remove(r);
+    }
+
+    /** Andere laufende Ender-Sender in allen Dimensionen (geladene). */
+    static int otherEnders(RadioBlockEntity self) {
+        int n = 0;
+        for (Set<RadioBlockEntity> set : RADIOS.values()) for (RadioBlockEntity r : set) if (r != self && r.kind() == RadioKind.ENDER && r.isActive()) n++;
+        return n;
     }
 
     /** Aktive Funkgeräte, die an einem Computer hängen (an einer Seite oder übers Kabel). */
@@ -112,9 +128,9 @@ public final class EnetNetwork {
         return out;
     }
 
-    /** Nimmt der Computer diese Nachricht an? (an, enet geöffnet, Empfänger passt) */
+    /** Nimmt der Computer diese Nachricht an? (an, enet geöffnet, Empfänger passt, kann sie entschlüsseln) */
     static boolean accepts(Computer c, Message m) {
-        return c.isOn() && EnetState.of(c).open && (m.target() < 0 || c.getId() == m.target());
+        return c.isOn() && EnetState.of(c).open && (m.target() < 0 || c.getId() == m.target()) && EnetCrypt.readable(m, c);
     }
 
     /**
@@ -131,7 +147,7 @@ public final class EnetNetwork {
         for (RadioBlockEntity r : reached) {
             for (Computer c : r.computers()) {
                 if (c == from || !accepts(c, m) || !got.add(c)) continue;
-                c.queueEvent("enet_message", (double) m.sender(), NetworkApi.copy(m.payload()), m.protocol());
+                c.queueEvent("enet_message", (double) m.sender(), NetworkApi.copy(m.payload()), m.protocol(), m.encrypted());
                 if (c.getId() == m.target()) toTarget = true;
             }
         }
@@ -154,7 +170,7 @@ public final class EnetNetwork {
                 if (c == from || !c.isOn() || !seen.add(c)) continue;
                 EnetState st = EnetState.of(c);
                 String name = st.hosts.get(m.protocol());
-                if (st.open && name != null && (hostname == null || hostname.equals(name))) out.add(c.getId());
+                if (st.open && name != null && EnetCrypt.readable(m, c) && (hostname == null || hostname.equals(name))) out.add(c.getId());
             }
         }
         out.sort(null);

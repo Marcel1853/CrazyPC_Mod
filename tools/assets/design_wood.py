@@ -4,7 +4,6 @@ Aufruf: python3 design_wood.py <src/main/resources>
 Gezeichnet wird in docs/blockbench/gummibaumholz.bbmodel; die Texturen werden von dort übernommen. Texturnamen im Projekt enthalten
 den Ordner mit (z. B. „block/rubber_planks“). Aufbau und Beute folgen der Schwarzeiche von Minecraft, nur die JSON-Struktur wird gelesen.
 """
-import base64
 import glob
 import json
 import os
@@ -12,9 +11,10 @@ import re
 import sys
 import zipfile
 
+from bb_textures import textures_from
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-PROJECT = os.path.join(ROOT, "docs/blockbench/gummibaumholz.bbmodel")
 JARS = glob.glob(os.path.join(ROOT, "build/moddev/artifacts/minecraft-patched-*-merged.jar"))
 JARS += glob.glob(os.path.expanduser("~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/*/*/neoforge-*-universal.jar"))
 OAK = re.compile(r"minecraft:((?:block|item|blocks)/)?(stripped_)?dark_oak(?=_)")
@@ -53,12 +53,7 @@ def main(res):
             json.dump(obj, f, indent=2, ensure_ascii=False)
             f.write("\n")
 
-    if os.path.exists(PROJECT):
-        for t in json.load(open(PROJECT, encoding="utf-8"))["textures"]:
-            path = os.path.join(assets, "textures", t["name"].removesuffix(".png") + ".png")
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "wb") as f:
-                f.write(base64.b64decode(t["source"].split(",", 1)[1]))
+    textures_from("gummibaumholz", res)
 
     # Modelle, Blockzustände und Gegenstände; der Stamm mit Harzstelle und das Laub kommen aus design_resources.py
     own = r"(?!dark_oak_(log|leaves|sapling)(\.|_horizontal))"

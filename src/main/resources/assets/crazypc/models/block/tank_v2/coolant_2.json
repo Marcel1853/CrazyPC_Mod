@@ -24,16 +24,20 @@
       ],
       "faces": {
         "north": {
-          "texture": "#coolant"
+          "texture": "#coolant",
+          "cullface": "north"
         },
         "south": {
-          "texture": "#coolant"
+          "texture": "#coolant",
+          "cullface": "south"
         },
         "west": {
-          "texture": "#coolant"
+          "texture": "#coolant",
+          "cullface": "west"
         },
         "east": {
-          "texture": "#coolant"
+          "texture": "#coolant",
+          "cullface": "east"
         },
         "up": {
           "texture": "#coolant_surface"

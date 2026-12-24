@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Spieltest für das Gummibaumholz und seine Bauteile. */
+/** Spieltest für das Gummibaumholz und seine Bauteile, dazu die Nuggets. */
 final class WoodTests {
     private WoodTests() {
     }
@@ -90,6 +90,12 @@ final class WoodTests {
         craft(h, 2, 1, List.of(new ItemStack(Items.CHEST), new ItemStack(ModWood.BOAT_ITEM.get())), "rubber_chest_boat", 1);
         CraftingInput table = CraftingInput.of(2, 2, List.of(plank, plank, plank, plank));
         h.assertTrue(h.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, table, h.getLevel()).get().value().assemble(table).is(Items.CRAFTING_TABLE), "keine Werkbank");
+
+        // Barren ↔ neun Nuggets
+        for (String metal : new String[]{"tin", "silver"}) {
+            craft(h, 1, 1, List.of(new ItemStack(ModResources.MATERIALS.get(metal + "_ingot").get())), metal + "_nugget", 9);
+            craft(h, 3, 3, java.util.Collections.nCopies(9, new ItemStack(ModResources.MATERIALS.get(metal + "_nugget").get())), metal + "_ingot", 1);
+        }
 
         // Boote geben beim Zerschlagen ihren eigenen Gegenstand
         h.setBlock(P, Blocks.AIR);

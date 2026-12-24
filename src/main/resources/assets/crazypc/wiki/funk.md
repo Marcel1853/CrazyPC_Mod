@@ -29,7 +29,7 @@ ant.setRelay(false)                  -- nichts mehr weiterleiten
 ant.setProtocols({"lager", "chat"})  -- nur diese Protokolle (nil = alle)
 ant.setPassword("geheim")            -- nur Nachrichten mit diesem Schlüssel
 ```
-Der Absender setzt den Schlüssel mit `enet.setKey("geheim")`. Die Einstellungen bleiben im Gerät gespeichert.
+Der Absender setzt den Schlüssel mit `enet.setKey("geheim")`. Damit ist die Nachricht auch verschlüsselt: Lesen kann sie nur, wer denselben Schlüssel hat – siehe [enet](enet). Die Einstellungen bleiben im Gerät gespeichert.
 
 ## Musik senden
 Über dieselben Geräte sendet ein Computer auch Musik, siehe [music](music), oder Bilder und Daten, siehe [broadcast](broadcast). Das kostet jedes beteiligte Gerät zusätzlich 1 FE/t je 16 Blöcke Reichweite.
@@ -40,7 +40,9 @@ Der Mast besteht aus dem **Sockel** unten, **0 bis 16 Gitterteilen** und der **S
 @items crazypc:radio_mast crazypc:radio_mast_segment crazypc:radio_mast_top
 
 ## Ender-Sender
-Ender-Sender erreichen alle anderen Ender-Sender: in derselben Dimension kostenlos, in anderen Dimensionen gegen **Treibstoff**. Rechtsklick mit dem Item füllt nach, Schleichen + Rechtsklick holt alles wieder heraus.
+Ender-Sender erreichen alle anderen Ender-Sender: in derselben Dimension kostenlos, in anderen Dimensionen gegen **Treibstoff**. Rechtsklick öffnet das Fenster: Dort siehst du Strom, andere Ender-Sender, den Briefkasten und wie viele Nachrichten der Treibstoff noch reicht. Du legst Treibstoff ein, nimmst ihn heraus und schaltest das Weiterleiten an und aus.
+
+Schneller geht es ohne Fenster: Rechtsklick mit dem Item füllt nach, Schleichen + Rechtsklick holt alles wieder heraus.
 
 | Zieldimension | Treibstoff |
 |---|---|

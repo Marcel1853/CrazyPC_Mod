@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.netdev;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.DirMount;
 import de.marcel1853.crazypc.computer.FileSystem;
@@ -18,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +44,7 @@ import java.util.function.BiConsumer;
  * Ein Netzwerkgerät – egal ob als Block oder als Einschub im Server-Rack. Seine Anschlüsse sind die Kabelfarben, die
  * am Block (oder an der Serverwand) hängen. {@link WiredNetworks#explore} fragt {@link #route}, wohin es weitergeht.
  */
-public final class NetDevice implements Peripheral {
+public final class NetDevice implements Peripheral, PowerUser {
     public static final int DISKS = 4;
     /** Reichweite der Funkbrücke in Blöcken. */
     public static final int BRIDGE_RANGE = 128;
@@ -114,9 +116,20 @@ public final class NetDevice implements Peripheral {
         if (!(owner.netLevel() instanceof ServerLevel)) return;
         active = true;
         if (kind == NetDeviceKind.BRIDGE) BRIDGES.add(this);
+        powered = hasEnergy(usage() * 20);
         updatePool();
-        powered = hasEnergy(kind.usage * 20);
         WiredNetworks.invalidate();
+    }
+
+    /** Verbrauch in FE/t: Grundverbrauch und die eingesetzten Festplatten. */
+    public int usage() {
+        return usage(kind, disks);
+    }
+
+    public static int usage(NetDeviceKind kind, Container disks) {
+        double n = kind.usage;
+        for (int i = 0; kind == NetDeviceKind.STORAGE && i < DISKS; i++) if (disks.getItem(i).getItem() instanceof PartItem p) n += p.kind.feIdle;
+        return (int) Math.ceil(n);
     }
 
     private boolean hasEnergy(int amount) {
@@ -126,11 +139,22 @@ public final class NetDevice implements Peripheral {
     /** Jeden Tick: Strom verbrauchen. Nach einem Ausfall geht es erst mit Vorrat für eine Sekunde weiter, sonst flackert das Netz. */
     public void tick() {
         if (kind.usage == 0) return;
-        boolean now = hasEnergy(powered ? kind.usage : kind.usage * 20);
-        if (now && CrazyConfig.energyEnabled()) owner.netEnergy().set(owner.netEnergy().getAmountAsInt() - kind.usage);
+        boolean now = hasEnergy(powered ? usage() : usage() * 20);
+        if (now && CrazyConfig.energyEnabled()) owner.netEnergy().set(owner.netEnergy().getAmountAsInt() - usage());
         if (now == powered) return;
         powered = now;
+        updatePool();   // ohne Strom ist der gemeinsame Ordner leer
         WiredNetworks.invalidate();
+    }
+
+    @Override
+    public boolean powerOn() {
+        return isPowered();
+    }
+
+    @Override
+    public double powerUse() {
+        return usage();
     }
 
     public boolean isPowered() {
@@ -255,7 +279,7 @@ public final class NetDevice implements Peripheral {
             if (ids.add(id)) now.add(mounts.computeIfAbsent(id, k -> new DirMount(Ids.driveDir(sl.getServer(), k), p.kind.capacity)));
         }
         mounts.keySet().retainAll(ids);
-        pool.set(now);
+        pool.set(now, isPowered());
     }
 
     // ------------------------------------------------------------------ Peripherie

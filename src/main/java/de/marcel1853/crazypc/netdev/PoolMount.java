@@ -18,9 +18,16 @@ import java.util.Set;
  */
 public final class PoolMount implements FileSystem.Mount {
     private List<DirMount> disks = List.of();
+    private boolean powered = true;
 
-    synchronized void set(List<DirMount> now) {
-        disks = List.copyOf(now);
+    /** Ohne Strom ist der Ordner leer und Lesen und Schreiben melden einen Fehler; die Dateien bleiben auf den Platten. */
+    synchronized void set(List<DirMount> now, boolean on) {
+        disks = on ? List.copyOf(now) : List.of();
+        powered = on;
+    }
+
+    private void needPower() {
+        if (!powered) throw new LuaError(tr("Netzwerkspeicher: kein Strom"));
     }
 
     private @Nullable DirMount holder(String path) {
@@ -29,6 +36,7 @@ public final class PoolMount implements FileSystem.Mount {
     }
 
     private DirMount emptiest() {
+        needPower();
         DirMount best = null;
         for (DirMount d : disks) if (best == null || d.freeSpace() > best.freeSpace()) best = d;
         if (best == null) throw new LuaError(tr("Netzwerkspeicher: keine Festplatte eingebaut"));
@@ -56,6 +64,7 @@ public final class PoolMount implements FileSystem.Mount {
 
     @Override
     public synchronized String read(String path) {
+        needPower();
         DirMount d = holder(path);
         if (d == null) throw new LuaError("/" + path + tr(": Datei nicht gefunden"));
         return d.read(path);
@@ -93,6 +102,7 @@ public final class PoolMount implements FileSystem.Mount {
     @Override
     public synchronized void delete(String path) {
         if (path.isEmpty()) throw new LuaError(tr("Zugriff verweigert"));
+        needPower();
         for (DirMount d : disks) if (d.exists(path)) d.delete(path);   // Ordner können auf mehreren Platten liegen
     }
 

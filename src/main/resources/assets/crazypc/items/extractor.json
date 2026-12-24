@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "crazypc:block/machines_v1/extractor_on"
+    "model": "crazypc:block/machines_v1/extractor_item"
   }
 }

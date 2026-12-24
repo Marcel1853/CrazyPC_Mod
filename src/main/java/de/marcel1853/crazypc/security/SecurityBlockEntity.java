@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.security;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.marcel1853.crazypc.computer.Computer;
@@ -33,7 +34,7 @@ import static de.marcel1853.crazypc.lua.Args.checkString;
 import static de.marcel1853.crazypc.lua.Args.ret;
 
 /** Besitzer, Spielerliste und Strom eines Sicherheitsblocks. Ohne Strom darf nur noch der Besitzer hinein. */
-public class SecurityBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class SecurityBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     public static final int USAGE = 5, CAPACITY = 10_000, MAX_PLAYERS = 100;
 
     /** Eintrag der Liste: erlaubt oder gesperrt. */
@@ -87,6 +88,16 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
 
     public boolean isPowered() {
         return powered;
+    }
+
+    @Override
+    public boolean powerOn() {
+        return powered;
+    }
+
+    @Override
+    public double powerUse() {
+        return USAGE;
     }
 
     public List<Entry> players() {

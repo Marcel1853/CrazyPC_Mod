@@ -80,7 +80,7 @@ public final class ModResources {
     public static final Map<String, DeferredItem<Item>> MATERIALS = new LinkedHashMap<>();
 
     static {
-        for (String name : new String[]{"rubber", "raw_tin", "raw_silver", "tin_ingot", "silver_ingot", "iron_dust", "copper_dust", "gold_dust",
+        for (String name : new String[]{"rubber", "raw_tin", "raw_silver", "tin_ingot", "silver_ingot", "tin_nugget", "silver_nugget", "iron_dust", "copper_dust", "gold_dust",
                 "tin_dust", "silver_dust", "coal_dust", "quartz_dust", "silicon", "silicon_wafer", "plastic_granulate", "plastic_sheet",
                 "iron_plate", "copper_wire", "solder", "small_parts", "microchip", "circuit_board_1", "circuit_board_2", "circuit_board_3"}) {
             MATERIALS.put(name, ModItems.ITEMS.registerSimpleItem(name));

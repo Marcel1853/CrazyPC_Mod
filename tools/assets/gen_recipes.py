@@ -71,6 +71,9 @@ for m in ("tin", "silver"):
     smelt(f"{m}_ingot_from_raw", f"#c:raw_materials/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_ore", f"#c:ores/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", f"{m}_ingot")
+for m in ("tin", "silver"):                                                          # Nuggets wie bei Eisen und Gold
+    shaped(f"{m}_ingot_from_nuggets", ["QQQ", "QQQ", "QQQ"], result=f"{m}_ingot", category="misc", Q=f"#c:nuggets/{m}")
+    shapeless(f"{m}_nugget", [f"#c:ingots/{m}"], 9)
 for m in ("iron", "copper", "gold"):
     smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", M + f"{m}_ingot")
 smelt("silicon", "#c:dusts/quartz", "silicon")

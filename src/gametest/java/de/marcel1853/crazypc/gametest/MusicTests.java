@@ -72,6 +72,7 @@ final class MusicTests {
         h.setBlock(pos, ModBlocks.RADIO.get());
         h.runAfterDelay(2, () -> {
             MusicRadioBlockEntity r = h.getBlockEntity(pos, MusicRadioBlockEntity.class);
+            h.assertTrue(!r.saveWithoutMetadata(h.getLevel().registryAccess()).getBooleanOr("Play", true), "Neues Radio spielt ungefragt");
             r.setFrequency(31);
             SoundGroup g = new SoundGroup(0, new Tone());
             java.util.List<BlockPos> spots = java.util.List.of(h.absolutePos(pos));

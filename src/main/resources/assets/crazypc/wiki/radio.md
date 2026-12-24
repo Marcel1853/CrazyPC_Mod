@@ -12,6 +12,8 @@ Rechtsklick öffnet das Radio-Fenster. Oben steht das laufende Lied (beim Empfan
 | USB-Stick | alle Lieder auf dem Stick, eins nach dem anderen |
 | nichts | den Musikordner der Welt |
 
+Ein neu hingestelltes Radio ist still. Es spielt, sobald du Play drückst oder etwas einlegst.
+
 **Musikordner:** Kopiere deine Dateien in den Ordner `crazypc/musik` im Weltordner (im Einzelspieler `saves/<Welt>/crazypc/musik`). Das Radio findet sie nach einer Sekunde, Unterordner gehen auch.
 
 **USB-Stick:** Ein Stick hat seinen eigenen Ordner `crazypc/drives/<Nummer>` im Weltordner. Die Nummer steht im Tooltip des Sticks.

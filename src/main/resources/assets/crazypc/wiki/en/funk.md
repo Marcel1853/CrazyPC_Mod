@@ -29,7 +29,7 @@ ant.setRelay(false)                     -- stop forwarding
 ant.setProtocols({"storage", "chat"})   -- only these protocols (nil = all)
 ant.setPassword("secret")               -- only messages with this key
 ```
-The sender sets the key with `enet.setKey("secret")`. The settings stay stored in the device.
+The sender sets the key with `enet.setKey("secret")`. This also encrypts the message: only computers with the same key can read it – see [enet](enet). The settings stay stored in the device.
 
 ## Sending music
 A computer can also send music through the same devices, see [music](music), or pictures and data, see [broadcast](broadcast). This costs every device involved an extra 1 FE/t per 16 blocks of range.
@@ -40,7 +40,9 @@ The mast consists of the **base** at the bottom, **0 to 16 lattice parts** and t
 @items crazypc:radio_mast crazypc:radio_mast_segment crazypc:radio_mast_top
 
 ## Ender transmitter
-Ender transmitters reach all other ender transmitters: free in the same dimension, in other dimensions for **fuel**. Right-click with the item to refill, sneak + right-click takes everything out again.
+Ender transmitters reach all other ender transmitters: free in the same dimension, in other dimensions for **fuel**. Right-click opens the window: it shows power, other ender transmitters, the mailbox and how many messages the fuel still lasts. You put fuel in, take it out and turn relaying on and off.
+
+Faster without the window: right-click with the item to refill, sneak + right-click takes everything out again.
 
 | Target dimension | Fuel |
 |---|---|

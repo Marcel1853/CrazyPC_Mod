@@ -33,7 +33,7 @@ local topics = {
   netzwerk = "Netzwerk: Netzwerkleitungen verlegen (bis 4 Leitungen pro Block), gleiche Farbe = gleiches Netz. Geräte an der Leitung "
     .. "heißen z. B. monitor_0 (peripheral.getNames). Nachrichten: network.send(id, nachricht[, protokoll]), "
     .. "network.broadcast(nachricht), network.receive([protokoll][, sek]) -> von, nachricht; network.getComputers(), "
-    .. "network.lookup(name). Rechtsklick mit Schraubenschlüssel auf einen Anschluss öffnet sein Fenster, "
+    .. "network.lookup(name). Verbrauch aller Geräte: 'strom' oder network.getEnergyUsage(). Rechtsklick mit Schraubenschlüssel auf einen Anschluss öffnet sein Fenster, "
     .. "Schleichen + Rechtsklick baut die Leitung aus.",
   server = "Server-Rack: 4 Einschübe, jeder ein Computer ohne Bildschirm mit 4 RAM-Plätzen. Rechtsklick mit Einschub "
     .. "setzt ihn ein, Rechtsklick öffnet CrazyOS, Schleichen + Rechtsklick die Teile (dort 'Entnehmen'). "
@@ -76,7 +76,7 @@ if os.getLanguage() == "en" then
     network = "Network: lay network conduits (up to 4 conduits per block), same color = same network. Devices on the conduit "
       .. "are called e.g. monitor_0 (peripheral.getNames). Messages: network.send(id, message[, protocol]), "
       .. "network.broadcast(message), network.receive([protocol][, sec]) -> from, message; network.getComputers(), "
-      .. "network.lookup(name). Right-click a connector with the wrench to open its window, "
+      .. "network.lookup(name). Usage of all devices: 'strom' or network.getEnergyUsage(). Right-click a connector with the wrench to open its window, "
       .. "sneak + right-click removes the conduit.",
     server = "Server rack: 4 bays, each a computer without a screen and with 4 RAM slots. Right-click with a blade "
       .. "inserts it, right-click opens CrazyOS, sneak + right-click opens the parts (take the blade out there). "

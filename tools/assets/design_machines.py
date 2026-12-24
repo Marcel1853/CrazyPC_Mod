@@ -1,4 +1,4 @@
-"""Maschinen: Mahlwerk, Presse, Montageautomat und Harzpresse – Texturen, Modelle (aus/an), Blockzustände, Beute.
+"""Maschinen: Mahlwerk, Presse, Montageautomat und Harzpresse – Texturen, Modelle (aus/an, bewegliche Teile einzeln), Blockzustände, Beute.
 
 Aufruf: python3 design_machines.py <src/main/resources>
 Alle teilen Sockel, Rahmen und Farbstreifen: Mahlwerk orange mit Trichter und Walzen, Presse blau mit Stempel
@@ -114,18 +114,18 @@ def base(on):
     return e
 
 
+# Jede Maschine: feste Teile und bewegliche Teile in Ruhestellung. Läuft sie, zeichnet MachineRenderer die beweglichen Teile.
 def crusher(on):
     e = base(on)
     e += [box((1, 7.5, 1), (3, 12, 15), "#case", uv=[0, 0, 14, 4]), box((13, 7.5, 1), (15, 12, 15), "#case", uv=[0, 0, 14, 4]),
           box((3, 7.5, 13), (13, 12, 15), "#case", uv=[0, 0, 10, 4]),
-          box((3, 8, 4), (13, 11, 7), "#roller"), box((3, 8, 8.5), (13, 11, 11.5), "#roller"),       # zwei Walzen
           box((0.5, 12, 0.5), (15.5, 13, 3), "#frame", uv=[0, 0, 15, 1]), box((0.5, 12, 13), (15.5, 13, 15.5), "#frame", uv=[0, 0, 15, 1]),
           box((0.5, 12, 3), (3, 13, 13), "#frame", uv=[0, 0, 10, 1]), box((13, 12, 3), (15.5, 13, 13), "#frame", uv=[0, 0, 10, 1]),
           # Trichter
           box((1.5, 13, 1.5), (14.5, 16, 2.5), "#dark", uv=[0, 0, 13, 3]), box((1.5, 13, 13.5), (14.5, 16, 14.5), "#dark", uv=[0, 0, 13, 3]),
           box((1.5, 13, 2.5), (2.5, 16, 13.5), "#dark", uv=[0, 0, 11, 3]), box((13.5, 13, 2.5), (14.5, 16, 13.5), "#dark", uv=[0, 0, 11, 3]),
           box((1.25, 14.5, 1.25), (14.75, 15, 1.5), "#accent", glow=on)]
-    return e
+    return e, {"roller_front": [box((3, 8, 4), (13, 11, 7), "#roller")], "roller_back": [box((3, 8, 8.5), (13, 11, 11.5), "#roller")]}
 
 
 def press(on):
@@ -133,12 +133,10 @@ def press(on):
     for x in (1, 13):
         for z in (1, 13):
             e.append(box((x, 7.5, z), (x + 2, 13, z + 2), "#frame", uv=[0, 0, 2, 6]))
-    y = 9 if on else 10.5                                                                          # Stempel unten oder oben
-    e += [box((0.5, 13, 0.5), (15.5, 16, 15.5), "#case", uv=[0, 0, 15, 3]), box((0.25, 14, 0.25), (15.75, 14.5, 15.75), "#accent", glow=on),
-          box((6.5, y + 1.5, 6.5), (9.5, 13, 9.5), "#frame", uv=[0, 0, 3, 2]), box((3.5, y, 3.5), (12.5, y + 1.5, 12.5), "#dark", uv=[0, 0, 9, 1.5]),
-          box((4, 7.5, 4), (12, 8.25, 12), "#frame", uv=[0, 0, 8, 1])]
-    with_face(e[-1], "up", "#frame"); with_face(e[-5], "up", "#case")
-    return e
+    e += [with_face(box((0.5, 13, 0.5), (15.5, 16, 15.5), "#case", uv=[0, 0, 15, 3]), "up", "#case"),
+          box((0.25, 14, 0.25), (15.75, 14.5, 15.75), "#accent", glow=on),
+          with_face(box((4, 7.5, 4), (12, 8.25, 12), "#frame", uv=[0, 0, 8, 1]), "up", "#frame")]
+    return e, {"stamp": [box((6.5, 12, 6.5), (9.5, 15.5, 9.5), "#frame", uv=[0, 0, 3, 3.5]), box((3.5, 10.5, 3.5), (12.5, 12, 12.5), "#dark", uv=[0, 0, 9, 1.5])]}
 
 
 def assembler(on):
@@ -146,28 +144,35 @@ def assembler(on):
     e += [box((1, 7.5, 12.5), (15, 14.5, 15), "#case", uv=[0, 0, 14, 7]), box((0.75, 14.5, 3), (15.25, 16, 15.25), "#dark", uv=[0, 0, 14, 1.5]),
           box((0.6, 15, 2.75), (15.4, 15.4, 3), "#accent", glow=on),
           box((1, 7.5, 3), (2, 14.5, 4), "#frame", uv=[0, 0, 1, 7]), box((14, 7.5, 3), (15, 14.5, 4), "#frame", uv=[0, 0, 1, 7]),
-          box((3, 7.5, 2), (13, 8, 11), "#hole"), box((4.5, 8, 3.5), (11.5, 8.5, 9.5), "#frame", uv=[0, 0, 7, 0.5]),    # Band und Platine
+          box((3, 7.5, 2), (13, 8, 11), "#hole"),
+          with_face(box((4.5, 8, 3.5), (11.5, 8.5, 9.5), "#frame", uv=[0, 0, 7, 0.5]), "up", "#pcb"),                     # Platine
           box((2, 12.75, 5.5), (14, 13.75, 7), "#frame", uv=[0, 0, 12, 1])]
-    with_face(e[-2], "up", "#pcb")
-    x, y = (6, 9.25) if on else (9, 10.5)                                                          # Greifarm über der Platine
-    e += [box((x, 12, 5), (x + 2.5, 14.25, 7.5), "#dark", uv=[0, 0, 3, 2]), box((x + 0.75, y, 5.75), (x + 1.75, 12, 6.75), "#frame", uv=[0, 0, 1, 3]),
-          box((x + 0.95, y - 0.75, 5.95), (x + 1.55, y, 6.55), "#accent", glow=on)]
-    return e
+    return e, {"carriage": [box((9, 12, 5), (11.5, 14.25, 7.5), "#dark", uv=[0, 0, 3, 2])],                                # Greifarm
+               "needle": [box((9.75, 10.5, 5.75), (10.75, 14, 6.75), "#frame", uv=[0, 0, 1, 3.5]),
+                          box((9.95, 9.75, 5.95), (10.55, 10.5, 6.55), "#accent", glow=on)]}
+
+
+def ring(y):
+    """Offener Reifen um den Stammkorb."""
+    return [box((4, y, 4), (12, y + 0.75, 4.5), "#frame", uv=[0, 0, 8, 1]), box((4, y, 11.5), (12, y + 0.75, 12), "#frame", uv=[0, 0, 8, 1]),
+            box((4, y, 4.5), (4.5, y + 0.75, 11.5), "#frame", uv=[0, 0, 7, 1]), box((11.5, y, 4.5), (12, y + 0.75, 11.5), "#frame", uv=[0, 0, 7, 1])]
 
 
 def extractor(on):
     e = base(on)
-    y = 11.5 if on else 12.5                                                                       # Stempel drückt auf den Stamm
     e += [box((1, 7.5, 6), (3, 14, 10), "#frame", uv=[0, 0, 4, 7]), box((13, 7.5, 6), (15, 14, 10), "#frame", uv=[0, 0, 4, 7]),
-          box((0.5, 14, 5.5), (15.5, 16, 10.5), "#case", uv=[0, 0, 15, 2]), box((0.25, 14.75, 5.25), (15.75, 15.25, 10.75), "#accent", glow=on),
-          with_face(box((4.5, 7.5, 4.5), (11.5, y, 11.5), "#log", uv=[0, 0, 16, 9]), "up", "#log_top"),
-          box((4, 8, 4), (12, 8.75, 12), "#frame", uv=[0, 0, 8, 1]), box((4, 10, 4), (12, 10.75, 12), "#frame", uv=[0, 0, 8, 1]),    # Reifen
-          box((4, y, 4), (12, y + 1, 12), "#dark", uv=[0, 0, 8, 1]), box((7, y + 1, 7), (9, 14, 9), "#roller", uv=[0, 0, 4, 4]),
-          box((5, 7.5, 0.5), (11, 8.75, 3.75), "#frame", uv=[0, 0, 6, 1]), box((6.5, 8.75, 3), (9.5, 9.25, 4.5), "#frame", uv=[0, 0, 3, 1])]
-    with_face(e[-2], "up", "#resin", (2, 2, 14, 9)); with_face(e[6], "up", "#case")
+          with_face(box((0.5, 14, 5.5), (15.5, 16, 10.5), "#case", uv=[0, 0, 15, 2]), "up", "#case"),
+          box((0.25, 14.75, 5.25), (15.75, 15.25, 10.75), "#accent", glow=on), *ring(8), *ring(10.25),
+          # Wanne mit Auslauf
+          box((5, 7.5, 0.5), (11, 7.75, 3.75), "#dark"), box((5, 7.75, 0.5), (11, 8.75, 1), "#frame", uv=[0, 0, 6, 1]),
+          box((5, 7.75, 3.25), (11, 8.75, 3.75), "#frame", uv=[0, 0, 6, 1]), box((5, 7.75, 1), (5.5, 8.75, 3.25), "#frame", uv=[0, 0, 2, 1]),
+          box((10.5, 7.75, 1), (11, 8.75, 3.25), "#frame", uv=[0, 0, 2, 1]), box((7, 8.75, 3), (9, 9.25, 4.25), "#frame", uv=[0, 0, 2, 1])]
     if on:
-        e.append(box((7.25, 9.25, 2.9), (8.75, 9.5, 4), "#resin", uv=[4, 4, 8, 8]))
-    return e
+        e.append(box((7.4, 9.25, 2.9), (8.6, 9.45, 4.25), "#resin", uv=[4, 4, 8, 8]))
+    return e, {"log": [with_face(box((4.6, 7.5, 4.6), (11.4, 12.5, 11.4), "#log", uv=[0, 0, 16, 11]), "up", "#log_top")],
+               "plate": [box((4.55, 12.5, 4.55), (11.45, 13.5, 11.45), "#dark", uv=[0, 0, 7, 1])],
+               "screw": [box((7, 13.5, 7), (9, 17.5, 9), "#roller", uv=[0, 0, 4, 8])],
+               "resin": [with_face(box((5.5, 7.7, 1), (10.5, 8.5, 3.25), "#resin", uv=[4, 4, 9, 5]), "up", "#resin", (3, 4, 13, 9))]}
 
 
 tag = "data/minecraft/tags/block/mineable/pickaxe.json"
@@ -179,11 +184,18 @@ for kind, build in (("crusher", crusher), ("press", press), ("assembler", assemb
         t["log"], t["log_top"] = "crazypc:block/rubber_log", "crazypc:block/rubber_log_top"
         t["accent"] = B + kind + ("_accent" if on else "_accent_off")
         t["panel"] = B + kind + ("_panel_on" if on else "_panel")
-        write_model(RES, f"machines_v1/{kind}_" + ("on" if on else "off"), t, build(on), particle=B + "case")
+        fixed, moving = build(on)
+        rest = [b for part in moving.values() for b in part]
+        name = f"machines_v1/{kind}_"
+        write_model(RES, name + ("on" if on else "off"), t, fixed if on else fixed + rest, particle=B + "case")
+        if on:
+            write_model(RES, name + "item", t, fixed + rest, particle=B + "case")
+            for part, boxes in moving.items():
+                write_model(RES, name + part, t, boxes, particle=B + "case")
         for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
             var[f"facing={facing},on={str(on).lower()}"] = {"model": f"crazypc:block/machines_v1/{kind}_" + ("on" if on else "off"), **({"y": rot} if rot else {})}
     dump(f"assets/crazypc/blockstates/{kind}.json", {"variants": dict(sorted(var.items()))})
-    dump(f"assets/crazypc/items/{kind}.json", {"model": {"type": "minecraft:model", "model": f"crazypc:block/machines_v1/{kind}_on"}})
+    dump(f"assets/crazypc/items/{kind}.json", {"model": {"type": "minecraft:model", "model": f"crazypc:block/machines_v1/{kind}_item"}})
     dump(f"data/crazypc/loot_table/blocks/{kind}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "name": "crazypc:" + kind}]}],
         "random_sequence": "crazypc:blocks/" + kind})

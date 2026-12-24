@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "case": "crazypc:block/machine_case",
+    "dark": "crazypc:block/machine_dark",
+    "frame": "crazypc:block/machine_frame",
+    "roller": "crazypc:block/machine_roller",
+    "pcb": "crazypc:block/machine_pcb",
+    "hole": "crazypc:block/machine_hole",
+    "resin": "crazypc:block/machine_resin",
+    "log": "crazypc:block/rubber_log",
+    "log_top": "crazypc:block/rubber_log_top",
+    "accent": "crazypc:block/machine_extractor_accent",
+    "panel": "crazypc:block/machine_extractor_panel_on",
+    "particle": "crazypc:block/machine_case"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        13.5,
+        7
+      ],
+      "to": [
+        9,
+        17.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roller",
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#roller",
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#roller",
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#roller",
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#roller",
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#roller",
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

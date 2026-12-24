@@ -23,6 +23,8 @@ end
 | `send(id, nachricht[, protokoll])` | an einen Computer schicken, liefert `true` bei Erfolg |
 | `broadcast(nachricht[, protokoll])` | an alle schicken, liefert die Anzahl |
 | `receive([protokoll][, sekunden])` | warten, liefert `von, nachricht, protokoll` – oder `nil` nach der Wartezeit |
+| `getEnergyUsage()` | Stromverbrauch aller Geräte im Netz zusammen, in FE pro Tick |
+| `getEnergyDevices()` | dieselben Geräte einzeln: Liste mit `{name, type, usage, on}` |
 | `getCooling()` | Zustand der [Wasserkühlung](wasserkuehlung) am Computer |
 
 > Tipp: Das Protokoll ist ein frei gewählter Name. Damit hält ein Programm seine Nachrichten von anderen getrennt.

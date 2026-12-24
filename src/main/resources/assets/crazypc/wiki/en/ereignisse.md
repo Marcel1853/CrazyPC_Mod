@@ -23,7 +23,7 @@ With a name it waits for a specific one: `os.pullEvent("key")`.
 | `peripheral`, `peripheral_detach` | a device was attached or removed |
 | `disk`, `disk_eject` | medium inserted into or ejected from the [drive](laufwerk) |
 | `overheat` | the computer is too hot – see [Heat](hitze) |
-| `network_message` | a [message](network) arrived – with sender, message and protocol |
+| `network_message` | a [message](network) arrived – with sender, message, protocol and whether it was encrypted |
 | `enet_message` | a [radio message](enet) arrived – with sender, message and protocol |
 | `broadcast_message` | a [broadcast](broadcast) arrived – with frequency, data, signal and sender |
 | `music_end` | a song has ended – with the file name, see [music](music) |

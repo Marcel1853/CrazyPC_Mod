@@ -37,6 +37,8 @@ final class BlockNodes {
                 .in("geraet", "Gerät", PinType.TEXT, "").out("prozent", "%", PinType.NUMBER)
                 .expr((c, n, o) -> "(function(g) if not g then return 0 end return math.floor(100 * g.getEnergy() / math.max(1, g.getEnergyCapacity())) end)("
                         + device(c, n, "geraet", "energy_storage") + ")");
+        lib.def("da_net_energy", "Netz-Verbrauch lesen", Category.DATA, "So viel Strom verbrauchen alle Geräte im Netzwerk zusammen, in FE pro Tick")
+                .out("verbrauch", "FE/t", PinType.NUMBER).expr((c, n, o) -> "network.getEnergyUsage()");
         lib.def("da_fluid", "Tank lesen", Category.DATA, "Flüssigkeit in einem Tank in mB (1 Eimer = 1000). Gerät leer = erster gefundener")
                 .in("geraet", "Tank", PinType.TEXT, "").out("menge", "mB", PinType.NUMBER)
                 .expr((c, n, o) -> "(function(g) local s = 0 if g then for _, t in pairs(g.tanks()) do s = s + t.amount end end return s end)("

@@ -12,6 +12,8 @@ Right-click opens the radio window. The top shows the current song (and the freq
 | USB stick | every song on the stick, one after another |
 | nothing | the world's music folder |
 
+A newly placed radio is silent. It plays as soon as you press play or insert something.
+
 **Music folder:** Copy your files into the folder `crazypc/musik` inside the world folder (in single player `saves/<world>/crazypc/musik`). The radio picks them up within a second; subfolders work too.
 
 **USB stick:** Each stick has its own folder `crazypc/drives/<number>` inside the world folder. The number is shown in the stick's tooltip.

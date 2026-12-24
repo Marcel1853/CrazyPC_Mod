@@ -12,9 +12,10 @@ You can simply place each device – or click a [server rack](server) with it to
 | Switch | 5 FE/t |
 | Router | 10 FE/t |
 | Security block | 5 FE/t |
-| Wireless bridge, network storage | none |
+| Network storage | 5 FE/t, plus 3 per HDD, 2 per NVMe and 1 FE/t per SSD |
+| Wireless bridge | none |
 
-Connect the block to a [power conduit](stromnetz); in a server rack the power comes from the rack. Without power, switch and router pass nothing on. Each network on its own keeps running. Just changing the color works without power using the [color adapter](netzwerk).
+Connect the block to a [power conduit](stromnetz); in a server rack the power comes from the rack. Without power, switch and router pass nothing on, and the folder of the network storage is empty. The files stay on the disks and are back as soon as there is power. Each network on its own keeps running. Just changing the color works without power using the [color adapter](netzwerk).
 
 ## Switch
 Different conduit colors are normally separate. A switch joins all colors attached to it into one network. In the window you turn each color on and off.
@@ -44,6 +45,7 @@ The security block decides who may use the devices in its network: computers, ra
 - The rule above the list applies to everyone else: **Only allowed players** or **Everyone except blocked players**.
 - A blocked player is thrown out of an open computer at once.
 - Strangers cannot break protected devices either.
+- [Radio messages](enet) from the network are encrypted automatically. Only your protected networks can read them, and those of players where you both allowed each other.
 - Wireless bridges in the network only connect to bridges of players who are allowed in.
 
 Without power only the owner gets in. If there are several security blocks in the network, the oldest one is in charge. Operators always get in.
@@ -64,7 +66,7 @@ In the network the devices are called `switch_0`, `router_0`, `bridge_0` and `na
 
 | Device | Methods |
 |---|---|
-| the four network devices | `isWorking()`, `isPowered()` |
+| the four network devices | `isWorking()`, `isPowered()`, `getEnergyUsage()` |
 | Switch | `getPorts()`, `setPort(color, on)` |
 | Router | `getPorts()`, `setPort(color, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", allowed)` |
 | Bridge | `getCode()`, `setCode(code)`, `getDistance()` |

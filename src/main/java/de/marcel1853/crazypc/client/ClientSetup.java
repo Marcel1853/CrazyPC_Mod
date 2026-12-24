@@ -36,6 +36,7 @@ public final class ClientSetup {
         modBus.addListener(ClientSetup::registerScreens);
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);
+        modBus.addListener(MachineRenderer::registerModels);
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
             e.registerLayerDefinition(BOAT, BoatModel::createBoatModel);
             e.registerLayerDefinition(CHEST_BOAT, BoatModel::createChestBoatModel);
@@ -68,6 +69,7 @@ public final class ClientSetup {
         event.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
         event.register(ModMenus.MACHINE.get(), MachineScreen::new);
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
+        event.register(ModMenus.ENDER.get(), EnderScreen::new);
         event.register(ModMenus.SERVER_CONSOLE.get(), ServerConsoleScreen::new);
         event.register(ModMenus.RADIO.get(), RadioScreen::new);
         event.register(ModMenus.NET_DEVICE.get(), NetDeviceScreen::new);
@@ -78,6 +80,7 @@ public final class ClientSetup {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
     }

@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.enet;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
+import de.marcel1853.crazypc.security.Security;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -36,7 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Funkgerät des Ender-Netzes (Funkmodul, Funkantenne, Sockel des Sendemasts, Ender-Sender). Braucht Strom, meldet
  * sich im {@link EnetNetwork} an und ist Peripherie für angeschlossene Computer (Methoden in {@link RadioPeripheral}).
  */
-public class RadioBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class RadioBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     /** Briefkasten: so lange (Ticks) und so viele Nachrichten hebt ein Mast auf. */
     public static final int MAIL_TICKS = 5 * 60 * 20, MAIL_MAX = 64;
     /** Höchstens so viele Treibstoff-Items je Sorte. */
@@ -115,6 +117,16 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         return d + (chunkLoaded ? RadioKind.CHUNK_DRAIN : 0) + (onAir() ? Math.max(1, range() / RadioKind.AIR_BLOCKS_PER_FE) : 0);
     }
 
+    @Override
+    public boolean powerOn() {
+        return active;
+    }
+
+    @Override
+    public double powerUse() {
+        return drain();
+    }
+
     /** Strahlt gerade Musik ab? */
     public boolean onAir() {
         return level != null && level.getGameTime() < onAirUntil;
@@ -127,6 +139,11 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
 
     Set<Computer> computers() {
         return computers;
+    }
+
+    /** Ein Sicherheitsblock schützt das Netz dieses Geräts. */
+    boolean secured() {
+        return level != null && !Security.locks(level, worldPosition).isEmpty();
     }
 
     public void setOwner(@Nullable UUID owner) {
@@ -242,6 +259,12 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         fuel.clear();
         setChanged();
         return out;
+    }
+
+    /** So viele Nachrichten in die Dimension gehen noch mit dem Treibstoff; −1 = kostenlos. */
+    int messagesLeft(ResourceKey<Level> dim) {
+        EnetFuel.Rule rule = EnetFuel.rule(dim);
+        return rule.free() ? -1 : charges.getOrDefault(rule.item(), 0) + fuel.getOrDefault(rule.item(), 0) / rule.count() * rule.messages();
     }
 
     /** Einmal Treibstoff für eine Nachricht in die Dimension {@code dim} bezahlen. */

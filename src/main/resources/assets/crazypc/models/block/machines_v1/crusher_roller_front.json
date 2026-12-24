@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "case": "crazypc:block/machine_case",
+    "dark": "crazypc:block/machine_dark",
+    "frame": "crazypc:block/machine_frame",
+    "roller": "crazypc:block/machine_roller",
+    "pcb": "crazypc:block/machine_pcb",
+    "hole": "crazypc:block/machine_hole",
+    "resin": "crazypc:block/machine_resin",
+    "log": "crazypc:block/rubber_log",
+    "log_top": "crazypc:block/rubber_log_top",
+    "accent": "crazypc:block/machine_crusher_accent",
+    "panel": "crazypc:block/machine_crusher_panel_on",
+    "particle": "crazypc:block/machine_case"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        8,
+        4
+      ],
+      "to": [
+        13,
+        11,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roller"
+        },
+        "south": {
+          "texture": "#roller"
+        },
+        "east": {
+          "texture": "#roller"
+        },
+        "west": {
+          "texture": "#roller"
+        },
+        "up": {
+          "texture": "#roller"
+        },
+        "down": {
+          "texture": "#roller"
+        }
+      }
+    }
+  ]
+}

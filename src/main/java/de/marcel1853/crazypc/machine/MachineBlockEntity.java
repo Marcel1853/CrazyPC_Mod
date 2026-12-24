@@ -1,11 +1,16 @@
 package de.marcel1853.crazypc.machine;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
@@ -31,7 +36,7 @@ import java.util.stream.IntStream;
  * Gemeinsame Technik der Maschinen: Eingangsplätze, ein Ausgang, Strompuffer und Fortschritt.
  * Nach dem passenden Rezept wird nur gesucht, wenn sich der Inhalt geändert hat. Fehlt Strom, bleibt der Fortschritt stehen.
  */
-public class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+public class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, PowerUser {
     public static final int CAPACITY = 20_000, INPUT = 1_000;
 
     public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, INPUT, 0) {
@@ -44,6 +49,11 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
     private @Nullable MachineRecipe recipe;
     private boolean search = true;
     private int progress;
+    /** Was gerade läuft; geht nur beim Start und bei Rezeptwechsel an den Client, der die Bewegung selbst weiterrechnet. */
+    private @Nullable MachineRecipe shown;
+    public ItemStack showInput = ItemStack.EMPTY, showResult = ItemStack.EMPTY;
+    private int showTime;
+    private long showStart;
 
     /** Für das Fenster: Fortschritt, Dauer, Strom/10. */
     private final ContainerData data = new ContainerData() {
@@ -84,6 +94,40 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
             if (++be.progress >= be.recipe.time()) be.finish(be.recipe);
         }
         if (state.getValue(MachineBlock.ON) != run) sl.setBlock(pos, state.setValue(MachineBlock.ON, run), Block.UPDATE_ALL);
+        MachineRecipe now = run ? be.recipe : null;
+        if (now != be.shown) {
+            be.shown = now;
+            if (now != null) sl.sendBlockUpdated(pos, be.getBlockState(), be.getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        if (shown == null) return tag;
+        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
+        ItemStack in = inputs().stream().filter(s -> !s.isEmpty()).findFirst().orElse(ItemStack.EMPTY);
+        if (!in.isEmpty()) tag.store("ShowInput", ItemStack.CODEC, ops, in.copyWithCount(1));
+        tag.store("ShowResult", ItemStack.CODEC, ops, shown.result().create().copyWithCount(1));
+        tag.putInt("ShowTime", shown.time());
+        tag.putInt("Progress", progress);
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** Client: Fortschritt 0 bis 1 für die Bewegung; läuft ohne weitere Pakete von Durchgang zu Durchgang. */
+    public float motion(float partialTicks) {
+        if (level == null || showTime <= 0) return 0;
+        return (Math.floorMod(level.getGameTime() - showStart, showTime) + partialTicks) / showTime;
+    }
+
+    /** Client: Dauer eines Durchgangs in Ticks. */
+    public int motionTime() {
+        return Math.max(1, showTime);
     }
 
     private void find(ServerLevel level) {
@@ -118,6 +162,16 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
         else items.get(slot).grow(add.getCount());
         progress = 0;
         setChanged();
+    }
+
+    @Override
+    public boolean powerOn() {
+        return getBlockState().getValue(MachineBlock.ON);
+    }
+
+    @Override
+    public double powerUse() {
+        return kind().usage;
     }
 
     public int progress() {
@@ -200,5 +254,11 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
         in.child("Energy").ifPresent(energy::deserialize);
         progress = in.getIntOr("Progress", 0);
         search = true;
+        showTime = in.getIntOr("ShowTime", 0);
+        if (showTime > 0) {
+            showInput = in.read("ShowInput", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+            showResult = in.read("ShowResult", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+            showStart = (level == null ? 0 : level.getGameTime()) - progress;
+        }
     }
 }

@@ -43,6 +43,11 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
         super(ModBlockEntities.ADAPTER.get(), pos, state);
     }
 
+    /** Der Block vor dem Messkopf. */
+    public BlockPos frontPos() {
+        return worldPosition.relative(facing());
+    }
+
     private Direction facing() {
         return getBlockState().getValue(AdapterBlock.FACING);
     }

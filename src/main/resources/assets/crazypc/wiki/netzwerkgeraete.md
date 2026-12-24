@@ -12,9 +12,10 @@ Du kannst jedes Gerät einfach hinstellen – oder damit auf ein [Server-Rack](s
 | Switch | 5 FE/t |
 | Router | 10 FE/t |
 | Sicherheitsblock | 5 FE/t |
-| Funkbrücke, Netzwerkspeicher | keiner |
+| Netzwerkspeicher | 5 FE/t, dazu je HDD 3, je NVMe 2 und je SSD 1 FE/t |
+| Funkbrücke | keiner |
 
-Schließe den Block an eine [Stromleitung](stromnetz) an; im Server-Rack kommt der Strom aus dem Rack. Ohne Strom leiten Switch und Router nichts weiter. Jedes Netz für sich läuft weiter. Nur die Farbe wechseln geht auch ohne Strom mit dem [Farbadapter](netzwerk).
+Schließe den Block an eine [Stromleitung](stromnetz) an; im Server-Rack kommt der Strom aus dem Rack. Ohne Strom leiten Switch und Router nichts weiter, und der Ordner des Netzwerkspeichers ist leer. Die Dateien bleiben auf den Platten und sind mit Strom wieder da. Jedes Netz für sich läuft weiter. Nur die Farbe wechseln geht auch ohne Strom mit dem [Farbadapter](netzwerk).
 
 ## Switch
 Verschiedene Leitungsfarben sind normalerweise getrennt. Ein Switch verbindet alle Farben, die an ihm hängen, zu einem Netz. Im Fenster schaltest du jede Farbe einzeln an und aus.
@@ -44,6 +45,7 @@ Der Sicherheitsblock regelt, wer die Geräte in seinem Netz benutzen darf: Compu
 - Die Regel darüber gilt für alle anderen: **Nur erlaubte Spieler** oder **Alle dürfen, außer Gesperrte**.
 - Wer gesperrt wird, fliegt sofort aus einem offenen Computer.
 - Geschützte Geräte können Fremde auch nicht abbauen.
+- [Funknachrichten](enet) aus dem Netz sind automatisch verschlüsselt. Lesen können sie nur deine geschützten Netze und die von Spielern, die ihr euch gegenseitig erlaubt habt.
 - Funkbrücken im Netz koppeln nur mit Brücken von Spielern, die hinein dürfen.
 
 Ohne Strom kommt nur noch der Besitzer hinein. Stehen mehrere Sicherheitsblöcke im Netz, hat der älteste das Sagen. Operatoren kommen immer hinein.
@@ -64,7 +66,7 @@ Die Geräte heißen im Netz `switch_0`, `router_0`, `bridge_0` und `nas_0`. Farb
 
 | Gerät | Methoden |
 |---|---|
-| die vier Netzwerkgeräte | `isWorking()`, `isPowered()` |
+| die vier Netzwerkgeräte | `isWorking()`, `isPowered()`, `getEnergyUsage()` |
 | Switch | `getPorts()`, `setPort(farbe, an)` |
 | Router | `getPorts()`, `setPort(farbe, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", erlaubt)` |
 | Funkbrücke | `getCode()`, `setCode(code)`, `getDistance()` |

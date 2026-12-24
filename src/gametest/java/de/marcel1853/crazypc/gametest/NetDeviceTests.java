@@ -134,6 +134,7 @@ final class NetDeviceTests {
         BlockPos nas = new BlockPos(3, 1, 2);
         h.setBlock(nas, ModBlocks.NETWORK_STORAGE.get());
         NetDevice d = device(h, nas);
+        h.getBlockEntity(nas, NetDeviceBlockEntity.class).energy.set(NetDeviceBlockEntity.CAPACITY);
         d.disks.setItem(0, TestRig.part(PartKind.SSD));
         d.disks.setItem(2, TestRig.part(PartKind.HDD));
         String find = """
@@ -226,6 +227,53 @@ final class NetDeviceTests {
         });
     }
 
+    /** Netzwerkspeicher braucht Strom, und der Computer kennt den Verbrauch aller Geräte im Netz. */
+    static void strom(GameTestHelper h) {
+        ComputerBlockEntity a = TestRig.computer(h, A, 9890);
+        TestRig.power(h, A);
+        for (int x = 2; x <= 5; x++) NetTests.conduit(h, new BlockPos(x, 1, 1), RED);
+        BlockPos nas = new BlockPos(3, 1, 2), sw = new BlockPos(5, 1, 2);
+        h.setBlock(nas, ModBlocks.NETWORK_STORAGE.get());
+        h.setBlock(sw, ModBlocks.NETWORK_SWITCH.get());
+        NetDeviceBlockEntity store = h.getBlockEntity(nas, NetDeviceBlockEntity.class);
+        store.device().disks.setItem(0, TestRig.part(PartKind.SSD));
+        store.device().disks.setItem(1, TestRig.part(PartKind.HDD));
+        h.getBlockEntity(sw, NetDeviceBlockEntity.class).energy.set(NetDeviceBlockEntity.CAPACITY);
+        h.assertTrue(store.device().usage() == 9, "Verbrauch: " + store.device().usage());
+        h.assertTrue(!store.device().isPowered() && store.device().pool().capacity() == 0, "Speicher läuft ohne Strom");
+        try {
+            store.device().pool().write("a.txt", "x", false);
+            h.fail("Schreiben ohne Strom");
+        } catch (de.marcel1853.crazypc.lua.LuaError expected) {
+            // so soll es sein
+        }
+        store.energy.set(NetDeviceBlockEntity.CAPACITY);
+        TestRig.script(h, 9890, """
+                check("verbrauch", function()
+                  local by, sum
+                  for i = 1, 60 do
+                    by, sum = {}, 0
+                    for _, d in ipairs(network.getEnergyDevices()) do by[d.type] = d sum = sum + d.usage end
+                    if by.network_storage and by.network_storage.on and by.network_switch and by.network_switch.on and by.computer.usage > 0 then break end
+                    sleep(0.1)
+                  end
+                  assert(by.network_storage.usage == 9, "Speicher " .. by.network_storage.usage)
+                  assert(by.network_storage.name:match("^nas_%d+$"), by.network_storage.name)
+                  assert(by.network_switch.usage == 5, "Switch " .. by.network_switch.usage)
+                  assert(by.computer.on and by.computer.usage > 0, "Computer fehlt")
+                  assert(network.getEnergyUsage() > 14, "Summe " .. network.getEnergyUsage())
+                end)
+                check("programm", function() shell.run("strom") end)
+                """);
+        h.runAfterDelay(3, () -> {
+            int have = store.energy.getAmountAsInt();
+            h.assertTrue(have < NetDeviceBlockEntity.CAPACITY && store.device().isPowered(), "Speicher verbraucht nichts");
+            h.assertTrue(store.device().pool().capacity() == 3 * 1024 * 1024, "Platten fehlen mit Strom");
+            a.getComputer().turnOn();
+        });
+        TestRig.succeedWhenScriptPassed(h, 9890, a);
+    }
+
     /** Abbauen und wieder hinstellen: Einstellungen und Festplatten bleiben. */
     static void item(GameTestHelper h) {
         h.setBlock(MID, ModBlocks.NETWORK_STORAGE.get());
@@ -241,6 +289,8 @@ final class NetDeviceTests {
         again.applyComponentsFromItemStack(drops.get(0));
         h.assertTrue(again.device().disks.getItem(1).is(ModItems.PARTS.get(PartKind.HDD).get()), "Festplatte weg");
         h.assertTrue(again.device().networkName().equals(name), "Name geändert: " + again.device().networkName());
+        again.energy.set(NetDeviceBlockEntity.CAPACITY);
+        again.device().tick();
         h.assertTrue(again.device().pool().capacity() > 0, "Speicher nicht bereit");
         h.succeed();
     }

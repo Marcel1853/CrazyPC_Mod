@@ -176,7 +176,14 @@ final class MachineTests {
         ItemStack log = new ItemStack(ModResources.RUBBER_LOG.get(), 2);
         h.assertTrue(be.canPlaceItemThroughFace(0, log, Direction.UP) && !be.canPlaceItemThroughFace(0, new ItemStack(Items.OAK_LOG), Direction.UP), "Filter falsch");
         be.setItem(0, log);
+        var registries = h.getLevel().registryAccess();
+        h.runAfterDelay(50, () -> {                            // Angaben für die Bewegung beim Client
+            var tag = be.getUpdateTag(registries);
+            h.assertTrue(tag.getIntOr("ShowTime", 0) == 160 && tag.getIntOr("Progress", 0) > 40 && tag.contains("ShowInput") && tag.contains("ShowResult")
+                    && !tag.contains("Items"), "Angaben zur Bewegung: " + tag);
+        });
         h.runAfterDelay(335, () -> {
+            h.assertTrue(be.getUpdateTag(registries).isEmpty(), "bewegt sich ohne Arbeit");
             expect(h, be, ModResources.RUBBER_RESIN.get(), 2);
             h.assertTrue(be.energy.getAmountAsInt() == 20_000 - 320 * 20, "Verbrauch: " + be.energy.getAmountAsInt());
             h.succeed();

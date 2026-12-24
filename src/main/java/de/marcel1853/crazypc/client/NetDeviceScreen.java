@@ -156,8 +156,10 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
                 g.centeredText(font, c.locked() ? tr("Privat – nur deine Brücken") : tr("Öffentlich – privat machen"), 88, LOCK_Y + 4, c.locked() ? Theme.OK : Theme.TEXT);
             }
             case STORAGE -> {
-                String text = menu.total() == 0 ? tr("Festplatten einsetzen") : size(menu.used()) + tr(" von ") + size(menu.total()) + tr(" belegt");
+                String text = !menu.powered() ? tr("Ohne Strom keine Dateien") : menu.total() == 0 ? tr("Festplatten einsetzen") : size(menu.used()) + tr(" von ") + size(menu.total()) + tr(" belegt");
                 g.text(font, text, 8, 38, Theme.TEXT, false);
+                String use = NetDevice.usage(menu.kind, menu.getSlot(0).container) + " FE/t";
+                g.text(font, use, 168 - font.width(use), 38, Theme.MUTED, false);
                 g.text(font, tr("Gemeinsamer Ordner für alle"), 8, 74, Theme.MUTED, false);
                 g.text(font, tr("Computer im Netz"), 8, 84, Theme.MUTED, false);
                 g.text(font, playerInventoryTitle, 8, 97, Theme.MUTED, false);

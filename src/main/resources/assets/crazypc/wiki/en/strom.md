@@ -15,6 +15,13 @@ Your first own power comes from the [Coal Generator](generator). Over longer dis
 
 `hw` in the terminal shows how much your computer currently draws. In Lua you ask with `hw.getEnergyUsage()` (FE per tick).
 
+## Usage in the whole network
+`strom` in the terminal shows all devices in the [network](netzwerk) with their usage and the total: computers, servers, switch, router, network storage, consoles, radio devices and more. Machines and pumps count too if an adapter faces them.
+
+- `strom watch` updates every second.
+- `monitor left strom watch` shows it on a [monitor](monitor), here the one on the left side.
+- In Lua: `network.getEnergyUsage()` for the total, `network.getEnergyDevices()` for the list. In the [Blueprint](blueprint) the node is called **Read Network Usage**.
+
 ## When the battery is empty
 Then the computer shuts down. Don't worry: your files are kept. As soon as power flows again, just switch it back on.
 

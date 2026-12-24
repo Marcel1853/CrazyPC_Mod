@@ -66,11 +66,14 @@ public final class CrazyGameTests {
             add(r, "holo_konsole", WallTests::holoKonsole);
             add(r, "stromkabel", StorageTests::stromkabel);
             add(r, "powercell", StorageTests::powercell);
+            add(r, "speicher_verbund", StorageTests::verbundAnzeige);
             add(r, "wassertank", StorageTests::wassertank);
             add(r, "enet_funk", EnetTests::funk);
             add(r, "enet_reichweite", EnetTests::reichweite);
             add(r, "enet_mast", EnetTests::mast);
             add(r, "enet_treibstoff", EnetTests::treibstoff);
+            add(r, "enet_verschluesselt", EnetTests::verschluesselt);
+            add(r, "enet_fenster", EnetTests::enderFenster);
             add(r, "chunk_anker", BunkerTests::chunkAnker);
             add(r, "chunk_anker_ohne_strom", BunkerTests::chunkAnkerOhneStrom);
             add(r, "chunk_anker_kabel", BunkerTests::chunkAnkerKabel);
@@ -136,6 +139,7 @@ public final class CrazyGameTests {
         add(r, "netz_router", NetDeviceTests::router);
         add(r, "netz_bruecke", NetDeviceTests::bruecke);
         add(r, "netz_speicher", NetDeviceTests::speicher);
+        add(r, "netz_strom", NetDeviceTests::strom);
         add(r, "netz_rack", NetDeviceTests::rack);
         add(r, "netz_item", NetDeviceTests::item);
         add(r, "os_geraete", OsTests::geraete);

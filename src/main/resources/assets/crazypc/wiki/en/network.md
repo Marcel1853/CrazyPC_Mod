@@ -23,6 +23,8 @@ end
 | `send(id, message[, protocol])` | send to one computer, returns `true` on success |
 | `broadcast(message[, protocol])` | send to everyone, returns the count |
 | `receive([protocol][, seconds])` | wait, returns `from, message, protocol` – or `nil` after the timeout |
+| `getEnergyUsage()` | power usage of all devices in the network together, in FE per tick |
+| `getEnergyDevices()` | the same devices one by one: list of `{name, type, usage, on}` |
 | `getCooling()` | state of the [water cooling](wasserkuehlung) at the computer |
 
 > Tip: The protocol is a freely chosen name. It lets a program keep its messages apart from others.

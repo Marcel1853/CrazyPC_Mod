@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
 /** Pumpe: läuft, wenn Wasser daneben ist, Strom da ist und im Kreislauf etwas zu kühlen ist. Tank mit Kühlflüssigkeit: kühlt stärker. */
-public class PumpBlockEntity extends BlockEntity {
+public class PumpBlockEntity extends BlockEntity implements PowerUser {
     public static final int ENERGY_CAPACITY = 20_000;
     /** Stromverbrauch im Betrieb (FE/Tick). */
     public static final int FE_PER_TICK = 8;
@@ -37,6 +38,16 @@ public class PumpBlockEntity extends BlockEntity {
 
     public boolean isRunning() {
         return running;
+    }
+
+    @Override
+    public boolean powerOn() {
+        return running;
+    }
+
+    @Override
+    public double powerUse() {
+        return FE_PER_TICK;
     }
 
     /** Läuft mit Kühlflüssigkeit aus einem Tank. */

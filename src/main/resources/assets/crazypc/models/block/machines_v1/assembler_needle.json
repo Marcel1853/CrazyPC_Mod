@@ -1,0 +1,121 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "case": "crazypc:block/machine_case",
+    "dark": "crazypc:block/machine_dark",
+    "frame": "crazypc:block/machine_frame",
+    "roller": "crazypc:block/machine_roller",
+    "pcb": "crazypc:block/machine_pcb",
+    "hole": "crazypc:block/machine_hole",
+    "resin": "crazypc:block/machine_resin",
+    "log": "crazypc:block/rubber_log",
+    "log_top": "crazypc:block/rubber_log_top",
+    "accent": "crazypc:block/machine_assembler_accent",
+    "panel": "crazypc:block/machine_assembler_panel_on",
+    "particle": "crazypc:block/machine_case"
+  },
+  "elements": [
+    {
+      "from": [
+        9.75,
+        10.5,
+        5.75
+      ],
+      "to": [
+        10.75,
+        14,
+        6.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            0,
+            1,
+            3.5
+          ]
+        },
+        "south": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            0,
+            1,
+            3.5
+          ]
+        },
+        "east": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            0,
+            1,
+            3.5
+          ]
+        },
+        "west": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            0,
+            1,
+            3.5
+          ]
+        },
+        "up": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            0,
+            1,
+            3.5
+          ]
+        },
+        "down": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            0,
+            1,
+            3.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.95,
+        9.75,
+        5.95
+      ],
+      "to": [
+        10.55,
+        10.5,
+        6.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#accent"
+        },
+        "south": {
+          "texture": "#accent"
+        },
+        "east": {
+          "texture": "#accent"
+        },
+        "west": {
+          "texture": "#accent"
+        },
+        "up": {
+          "texture": "#accent"
+        },
+        "down": {
+          "texture": "#accent"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

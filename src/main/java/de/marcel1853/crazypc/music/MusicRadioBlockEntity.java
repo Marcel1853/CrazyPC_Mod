@@ -48,7 +48,8 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
     private final SoundGroup sound = new SoundGroup(0, new Tone());
     private final RadioPeripheral peripheral = new RadioPeripheral(this);
     int frequency = MIN_FREQ, mode = SOURCE, index;
-    boolean wantPlay = true;
+    /** Ein frisch hingestelltes Radio bleibt still, bis jemand Play drückt, etwas einlegt oder auf Empfang stellt. */
+    boolean wantPlay;
     MusicFiles.@Nullable Track current;
     long trackStart;
     private int tick;
@@ -131,6 +132,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
     public void setMode(int m) {
         if (m == mode) return;
         mode = m == RECEIVE ? RECEIVE : SOURCE;
+        if (mode == RECEIVE) wantPlay = true;
         silence();
         if (mode == SOURCE && wantPlay) startSource(index);
         setChanged();
@@ -140,6 +142,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
         if (level == null || level.isClientSide()) return;
         cached = null;
         index = 0;
+        if (!slot.getItem(0).isEmpty()) wantPlay = true;
         if (mode == SOURCE) {
             silence();
             if (wantPlay) startSource(0);

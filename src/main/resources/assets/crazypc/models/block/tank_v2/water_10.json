@@ -24,16 +24,20 @@
       ],
       "faces": {
         "north": {
-          "texture": "#water"
+          "texture": "#water",
+          "cullface": "north"
         },
         "south": {
-          "texture": "#water"
+          "texture": "#water",
+          "cullface": "south"
         },
         "west": {
-          "texture": "#water"
+          "texture": "#water",
+          "cullface": "west"
         },
         "east": {
-          "texture": "#water"
+          "texture": "#water",
+          "cullface": "east"
         },
         "up": {
           "texture": "#surface"

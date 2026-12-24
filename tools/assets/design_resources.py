@@ -9,6 +9,7 @@ import os
 import random
 import sys
 
+from bb_textures import textures_from
 from items_parts import COPPER, GOLD, PCB, TIER, outline, pips
 from pixel import *
 
@@ -67,16 +68,6 @@ def raw(ramp, seed):
                 continue
             i = min(range(9), key=lambda k: (pts[k][0] - x) ** 2 + (pts[k][1] - y) ** 2)
             px(img, x, y, ramp[max(0, min(5, round(2.6 - (pts[i][0] + pts[i][1] - 32) / 6)))])
-    return outline(img)
-
-
-def ingot(ramp):
-    img = new()
-    for y in range(11, 23):
-        inset = (22 - y) // 3
-        for x in range(4 + inset, 28 - inset):
-            px(img, x, y, ramp[5] if y == 11 or x == 4 + inset else mix(ramp[4], ramp[1], (y - 11) / 12))
-    rect(img, 9, 13, 12, 13, ramp[5])
     return outline(img)
 
 
@@ -264,14 +255,17 @@ def knife():
 
 
 ITEMS = {
-    "rubber_resin": blob(RESIN), "rubber": rubber(), "raw_tin": raw(TIN, 3), "raw_silver": raw(SILVER, 8), "tin_ingot": ingot(TIN),
-    "silver_ingot": ingot(SILVER), "iron_dust": dust(IRON, 1), "copper_dust": dust(COPPER, 2), "gold_dust": dust(GOLD, 3), "tin_dust": dust(TIN, 4),
+    "rubber_resin": blob(RESIN), "rubber": rubber(), "raw_tin": raw(TIN, 3), "raw_silver": raw(SILVER, 8),
+    "iron_dust": dust(IRON, 1), "copper_dust": dust(COPPER, 2), "gold_dust": dust(GOLD, 3), "tin_dust": dust(TIN, 4),
     "silver_dust": dust(SILVER, 5), "coal_dust": dust(COAL, 6), "quartz_dust": dust(QUARTZ, 7), "silicon": silicon(), "silicon_wafer": wafer(),
     "plastic_granulate": granulate(), "plastic_sheet": sheet(), "iron_plate": plate(ALU), "copper_wire": wire(), "solder": solder(),
     "small_parts": small_parts(), "microchip": microchip(), "circuit_board_1": board(1), "circuit_board_2": board(2), "circuit_board_3": board(3),
     "resin_knife": knife()}
-for name, img in ITEMS.items():
-    save(img, "item/v2/" + name)
+# Barren und Nuggets sind wie bei Minecraft 16 × 16 und werden in Blockbench gezeichnet (docs/blockbench/barren.bbmodel)
+DRAWN = [n.split("/")[-1] for n in textures_from("barren", RES)]
+for name in [*ITEMS, *DRAWN]:
+    if name in ITEMS:
+        save(ITEMS[name], "item/v2/" + name)
     parent = "minecraft:item/handheld" if name == "resin_knife" else "minecraft:item/generated"
     dump(A + f"models/item/{name}.json", {"parent": parent, "textures": {"layer0": NS + "item/v2/" + name}})
     dump(A + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": NS + "item/" + name}})
@@ -395,8 +389,10 @@ tag("minecraft/tags/block/overworld_natural_logs", "crazypc:rubber_log")
 tag("minecraft/tags/block/mineable/hoe", "crazypc:rubber_leaves")
 for metal in ("tin", "silver"):
     tag(f"c/tags/item/ingots/{metal}", f"crazypc:{metal}_ingot")
+    tag(f"c/tags/item/nuggets/{metal}", f"crazypc:{metal}_nugget")
     tag(f"c/tags/item/raw_materials/{metal}", f"crazypc:raw_{metal}")
 tag("c/tags/item/ingots", "#c:ingots/tin", "#c:ingots/silver")
+tag("c/tags/item/nuggets", "#c:nuggets/tin", "#c:nuggets/silver")
 tag("c/tags/item/raw_materials", "#c:raw_materials/tin", "#c:raw_materials/silver")
 for d in ("iron", "copper", "gold", "tin", "silver", "coal", "quartz"):
     tag(f"c/tags/item/dusts/{d}", f"crazypc:{d}_dust")
@@ -462,4 +458,4 @@ for name, chance, count, biomes in (("rubber_trees", 2, 5, ["#minecraft:is_fores
                                                       "step": "vegetal_decoration"})
 dump(D + "neoforge/biome_modifier/ores.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
                                                "features": ["crazypc:tin_ore", "crazypc:silver_ore"], "step": "underground_ores"})
-print("Rohstoffe fertig:", len(ITEMS), "Items")
+print("Rohstoffe fertig:", len(ITEMS) + len(DRAWN), "Items")

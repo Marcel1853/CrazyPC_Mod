@@ -28,8 +28,8 @@ import org.jspecify.annotations.Nullable;
 import java.util.Locale;
 
 /**
- * Funkmodul, Funkantenne, Sockel des Sendemasts und Ender-Sender. Rechtsklick zeigt den Zustand; beim Ender-Sender
- * füllt ein Treibstoff-Item nach, Schleichen + Rechtsklick mit leerer Hand holt den Treibstoff wieder heraus.
+ * Funkmodul, Funkantenne, Sockel des Sendemasts und Ender-Sender. Rechtsklick zeigt den Zustand, beim Ender-Sender
+ * öffnet er ein Fenster ({@link EnderMenu}); dort füllt ein Treibstoff-Item nach, Schleichen + Rechtsklick mit leerer Hand holt den Treibstoff wieder heraus.
  */
 public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
     public static final BooleanProperty ON = BooleanProperty.create("on");
@@ -101,6 +101,9 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RadioBlockEntity r) {
             if (kind == RadioKind.ENDER && player.isShiftKeyDown()) {
                 for (ItemStack s : r.takeAllFuel()) Block.popResource(level, pos.above(), s);
+            } else if (kind == RadioKind.ENDER && player instanceof ServerPlayer sp) {
+                EnderMenu.open(sp, r);
+                return InteractionResult.SUCCESS;
             }
             if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(describe(r));
         }
@@ -115,6 +118,7 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
                 Component.translatable("message.crazypc.radio." + status),
                 String.format(Locale.ROOT, "%,d", r.range()),
                 String.format(Locale.ROOT, "%,d", r.energy.getAmountAsInt()));
+        if (r.secured()) text = text.copy().append(Component.translatable("message.crazypc.radio.secured"));
         if (r.kind() != RadioKind.ENDER) return text;
         StringBuilder sb = new StringBuilder();
         r.fuel.forEach((item, n) -> sb.append(sb.isEmpty() ? "" : ", ").append(n).append("× ")

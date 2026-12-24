@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -27,7 +28,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
  * Holo-Steuertisch zusätzlich: startAll, stopAll, runAll (Programm auf alle laufenden Server verteilen).
  * Ohne Strom ist die Liste leer und Befehle bewirken nichts; die Server selbst laufen weiter.
  */
-public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     /** Grundverbrauch in FE/t; dazu 1 FE/t je verbundenem Server. */
     public static final int BASE_BASIC = 10, BASE_HOLO = 30, CAPACITY = 20_000;
 
@@ -50,6 +51,16 @@ public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralP
 
     public boolean isPowered() {
         return powered;
+    }
+
+    @Override
+    public boolean powerOn() {
+        return powered;
+    }
+
+    @Override
+    public double powerUse() {
+        return usage;
     }
 
     /** Verbrauch in FE/t (auch wenn gerade Strom fehlt). */

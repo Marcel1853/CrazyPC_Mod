@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Ender-Netz-Zustand eines Computers: geöffnet?, Schlüssel für Relais mit Passwort, angebotene Dienste (host). */
+/** Ender-Netz-Zustand eines Computers: geöffnet?, Schlüssel zum Verschlüsseln und für Relais mit Passwort, angebotene Dienste (host). */
 public final class EnetState {
     private static final Map<Computer, EnetState> STATES = Collections.synchronizedMap(new WeakHashMap<>());
 

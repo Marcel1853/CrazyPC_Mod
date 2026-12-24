@@ -24,6 +24,9 @@ public class PowerCellBlockEntity extends StorageBlockEntity {
         }
     };
 
+    /** Die ganze Batterie, für Leitungen und andere Mods. */
+    public final PowerCellEnergy battery = new PowerCellEnergy(this);
+
     public PowerCellBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POWER_CELL.get(), pos, state);
     }

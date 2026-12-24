@@ -27,6 +27,7 @@ final class NetDeviceLua {
         LuaTable m = new LuaTable();
         reg(m, "isWorking", (s, a) -> c.callMain(() -> ret(d.working())));
         reg(m, "isPowered", (s, a) -> c.callMain(() -> ret(d.isPowered())));
+        reg(m, "getEnergyUsage", (s, a) -> c.callMain(() -> ret((double) d.usage())));
         switch (d.kind) {
             case SWITCH -> {
                 ports(m, d, c);

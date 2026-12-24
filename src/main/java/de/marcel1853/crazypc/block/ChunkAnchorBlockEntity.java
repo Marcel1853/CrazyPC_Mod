@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.conduit.PowerUser;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.computer.Computer;
@@ -33,7 +34,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
  * daneben oder am Netzwerkkabel) und je Chunk {@link #PER_CHUNK} FE/t. Einstellbar im Fenster und mit Lua.
  * Nicht herstellbar – nur als seltene Beute im Datenbunker zu finden.
  */
-public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     public static final int PER_CHUNK = 60, CAPACITY = 200_000, RADIUS = 3, SIZE = 2 * RADIUS + 1;
     /** Nach dem Laden der Welt brauchen Computer und Kabel einen Moment, bis sie sich melden. */
     private static final int GRACE = 100;
@@ -114,6 +115,16 @@ public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralPro
 
     public boolean hasComputer() {
         return !links.isEmpty();
+    }
+
+    @Override
+    public boolean powerOn() {
+        return status == Status.RUNNING || status == Status.PC_OUTSIDE;
+    }
+
+    @Override
+    public double powerUse() {
+        return drain();
     }
 
     /** Verbrauch der aktuellen Auswahl in FE/t. */

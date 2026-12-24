@@ -25,6 +25,7 @@ Als Adresse geht ein Pastebin-Code, eine GitHub-Seite oder kurz `nutzer/projekt/
 | Befehl | Wirkung |
 |---|---|
 | `hw` | Teile, Strom und Temperatur – `hw watch` aktualisiert laufend |
+| `strom` | Verbrauch aller Geräte im Netzwerk – `strom watch` aktualisiert laufend |
 | `id`, `label <name>` | Nummer und Name des Computers |
 | `peripherals` | welche Geräte angeschlossen sind |
 | `time`, `clear`, `echo` | Uhrzeit, Bildschirm leeren, Text ausgeben |

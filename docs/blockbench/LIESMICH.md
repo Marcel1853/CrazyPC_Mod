@@ -18,5 +18,6 @@ Hinweis: Blockbench (Flatpak) darf nicht direkt ins Projekt schreiben – erst n
 verschieben.
 - `sicherheitsblock.bbmodel` – Sicherheitsblock aus und an
 - `maschinen.bbmodel` – Mahlwerk, Presse, Harzpresse (an und aus) und Montageautomat
-- `gummibaumholz.bbmodel` – alle Teile aus Gummibaumholz samt Laub. **Ausnahme:** Hier ist das Blockbench-Projekt die Quelle der Wahrheit,
+- `gummibaumholz.bbmodel` – alle Teile aus Gummibaumholz samt Laub. **Ausnahme:** Hier und bei `barren.bbmodel` ist das Blockbench-Projekt die Quelle der Wahrheit,
   `design_wood.py` übernimmt die Texturen daraus
+- `barren.bbmodel` – Zinn- und Silberbarren und Nuggets, übernommen von `design_resources.py`

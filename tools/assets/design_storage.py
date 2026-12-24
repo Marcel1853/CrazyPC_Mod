@@ -93,7 +93,7 @@ def tank_water(top, pal=BLUE):
     img = new()
     for y in range(32):
         for x in range(32):
-            c = mix(pal[3], pal[1], y / 40)
+            c = mix(pal[3], pal[1], 0.4)                                   # ohne Verlauf, sonst Streifen je Block
             if top and (x * 2 + y) % 11 == 0:
                 c = pal[5]                                                 # kleine Wellen an der Oberfläche
             px(img, x, y, c, 200)
@@ -112,6 +112,8 @@ def tank():
         top = min(h, 15.99)
         for name, tex in (("water", "#water"), ("coolant", "#coolant")):   # Wasser bzw. Kühlflüssigkeit (türkis)
             e = box((0, 0, 0), (16, top, 16), tex, only=("north", "south", "west", "east"))
+            for side, f in e["faces"].items():
+                f["cullface"] = side                                       # keine Wände im Inneren (StorageBlock.skipRendering)
             if h < 16:
                 e["faces"]["up"] = {"texture": "#surface" if name == "water" else "#coolant_surface"}
             write_model(RES, f"tank_v2/{name}_{h}", t, [e])

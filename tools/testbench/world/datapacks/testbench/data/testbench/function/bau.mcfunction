@@ -42,6 +42,8 @@ setblock 322 -60 299 crazypc:network_switch[facing=south]
 setblock 323 -60 299 crazypc:conduit{Types:32}
 setblock 324 -60 299 crazypc:conduit{Types:32}
 setblock 320 -60 300 crazypc:network_storage[facing=south]{Items:[{Slot:0b,id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":40010}}]}
+setblock 320 -61 300 crazypc:creative_energy
+setblock 322 -61 299 crazypc:creative_energy
 setblock 319 -60 300 oak_sign[rotation=0]{front_text:{messages:["Einer links,", "einer rechts:", "Grüße schicken", ""]}}
 setblock 318 -61 300 crazypc:creative_energy
 setblock 318 -60 300 crazypc:computer[facing=south]

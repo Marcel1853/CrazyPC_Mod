@@ -61,13 +61,18 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
     @Override
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
-        String state = menu.playing() ? (menu.receiving() ? tr("empfängt") : tr("spielt")) : tr("still");
+        String state = menu.playing() ? (menu.receiving() ? tr("empfängt") : tr("spielt")) 
+                : menu.wantPlay() && menu.energy() >= 0 && menu.energy() < MusicRadioBlockEntity.USE * 20 ? tr("kein Strom") : tr("still");
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, menu.playing() ? Theme.OK : Theme.MUTED);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
         // Anzeige: Frequenz groß, darunter Lied
         String freq = menu.receiving() ? "FM " + menu.frequency() : tr("Eigene Musik");
         g.text(font, freq, 13, 25, AMBER, false);
+        if (menu.energy() >= 0) {   // Strom rechts oben in der Anzeige
+            String fe = String.format(de.marcel1853.crazypc.Lang.locale(), "%,d FE", menu.energy());
+            g.text(font, fe, 163 - font.width(fe), 25, menu.energy() < MusicRadioBlockEntity.USE * 20 ? Theme.BAD : Theme.MUTED, false);
+        }
         if (menu.receiving()) g.text(font, tr("Empfang"), 13 + font.width(freq) + 6, 25, Theme.MUTED, false);
         String t = titleNow();
         if (t.isEmpty()) t = menu.receiving() ? tr("kein Sender auf dieser Frequenz") : "–";

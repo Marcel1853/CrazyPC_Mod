@@ -1,13 +1,16 @@
 package de.marcel1853.crazypc.config;
 
+import de.marcel1853.crazypc.Lang;
+import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.TranslatableEnum;
 
 /** Aussehen von CrazyOS – gilt nur für den eigenen Spieler (Datei: config/crazypc-client.toml). */
 public final class OsSettings {
     private OsSettings() {
     }
 
-    public enum Style {
+    public enum Style implements TranslatableEnum {
         SCHREIBTISCH("Schreibtisch"), STARTSEITE("Startseite"), KOMMANDOZENTRALE("Kommandozentrale"), KLASSISCH("Klassisch");
 
         public final String title;
@@ -15,10 +18,15 @@ public final class OsSettings {
         Style(String title) {
             this.title = title;
         }
+
+        @Override
+        public Component getTranslatedName() {
+            return Component.literal(Lang.tr(title));
+        }
     }
 
     /** Hintergrundbild des Schreibtischs: Himmel oben/unten, Hügel hinten/Mitte/vorn, Sonne oder Mond. */
-    public enum Wallpaper {
+    public enum Wallpaper implements TranslatableEnum {
         DAEMMERUNG("Dämmerung", 0xFF1B2450, 0xFF4A3A78, 0xFF33306A, 0xFF28285A, 0xFF1D1F48, 0xFFF0D9B8),
         WALD("Wald", 0xFF3E7C8C, 0xFFB9D8B0, 0xFF5E9A78, 0xFF3F7A5C, 0xFF24523F, 0xFFFFF3C4),
         NETHER("Nether", 0xFF2A0A10, 0xFF8C2F1E, 0xFF6A1F1C, 0xFF471418, 0xFF260A10, 0xFFFFB04A),
@@ -36,10 +44,15 @@ public final class OsSettings {
             this.near = near;
             this.sun = sun;
         }
+
+        @Override
+        public Component getTranslatedName() {
+            return Component.literal(Lang.tr(title));
+        }
     }
 
     /** Leuchtfarbe der Kommandozentrale. */
-    public enum Glow {
+    public enum Glow implements TranslatableEnum {
         BERNSTEIN("Bernstein", 0xFFFFB347), GRUEN("Grün", 0xFF5CE07A), BLAU("Blau", 0xFF5CC8FF), WEISS("Weiß", 0xFFD5DBE6);
 
         public final String title;
@@ -48,6 +61,11 @@ public final class OsSettings {
         Glow(String title, int color) {
             this.title = title;
             this.color = color;
+        }
+
+        @Override
+        public Component getTranslatedName() {
+            return Component.literal(Lang.tr(title));
         }
     }
 

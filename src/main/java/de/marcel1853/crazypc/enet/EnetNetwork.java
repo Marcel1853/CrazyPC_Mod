@@ -69,6 +69,16 @@ public final class EnetNetwork {
         return n;
     }
 
+    /** Andere laufende Funkgeräte in Reichweite dieses Geräts (gleiche Dimension). */
+    static int inRange(RadioBlockEntity self) {
+        int n = 0;
+        double max = (double) self.range() * self.range();
+        for (RadioBlockEntity r : RADIOS.getOrDefault(self.dimension(), Set.of())) {
+            if (r != self && r.isActive() && r.getBlockPos().distSqr(self.getBlockPos()) <= max) n++;
+        }
+        return n;
+    }
+
     /** Aktive Funkgeräte, die an einem Computer hängen (an einer Seite oder übers Kabel). */
     public static List<RadioBlockEntity> radiosOf(Computer c) {
         Set<RadioBlockEntity> out = new LinkedHashSet<>();

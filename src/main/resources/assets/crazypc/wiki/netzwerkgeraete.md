@@ -11,6 +11,7 @@ Du kannst jedes Gerät einfach hinstellen – oder damit auf ein [Server-Rack](s
 |---|---|
 | Switch | 5 FE/t |
 | Router | 10 FE/t |
+| Funkbrücke | 10 FE/t (beide Seiten) |
 | Sicherheitsblock | 5 FE/t |
 | Netzwerkspeicher | 5 FE/t, dazu je HDD 3, je NVMe 2 und je SSD 1 FE/t |
 | Funkbrücke | keiner |

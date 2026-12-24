@@ -104,7 +104,7 @@ final class NetDeviceTests {
         TestRig.computer(h, pc2, 9806);
         NetTests.conduit(h, new BlockPos(2, 1, 1), RED);
         NetTests.conduit(h, new BlockPos(4, 1, 5), LIME);
-        for (BlockPos p : List.of(b1, b2, extra)) h.setBlock(p, ModBlocks.NETWORK_BRIDGE.get());
+        for (BlockPos p : List.of(b1, b2, extra)) TestRig.bridge(h, p);
         h.runAfterDelay(2, () -> {
             NetDevice one = device(h, b1), two = device(h, b2), three = device(h, extra);
             sees(h, A, 0, false, "Ohne Code");
@@ -187,7 +187,7 @@ final class NetDeviceTests {
         line(h, ModBlocks.SERVER_RACK.get(), 9809);
         ServerRackBlockEntity rack = h.getBlockEntity(MID, ServerRackBlockEntity.class);
         BlockPos far = new BlockPos(3, 1, 6), pc3 = new BlockPos(5, 1, 6);
-        h.setBlock(far, ModBlocks.NETWORK_BRIDGE.get());
+        TestRig.bridge(h, far);
         NetTests.conduit(h, new BlockPos(4, 1, 6), BLUE);
         TestRig.computer(h, pc3, 9811);
         h.runAfterDelay(2, () -> {

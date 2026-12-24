@@ -7,6 +7,19 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
 ## Neu am 24.12.2026
+Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spieltests bestanden:
+- [x] Roherze, Stäube, Granulat, Platten, Kleinteile und die übrigen Rohstoffe neu im Minecraft-Stil (16 × 16), Quelle
+      `docs/blockbench/teile.bbmodel`; Elektronik bleibt 32 × 32
+- [x] Solarpanel `solar_panel`: Multiblock bis 10 × 10, 8 FE/t je Panel am Mittag, Strom an jeder Stelle abnehmbar
+- [x] Fenster für Pumpe und Radiator (`CoolingMenu`) sowie Funkmodul, Funkantenne und Sendemast (`RadioStatusMenu`)
+- [x] Langer Radiator: bis zu 3 Blöcke in einer waagerechten Reihe (`RadiatorBlock`), Wasser fließt hindurch
+- [x] Adapter schlanker, Stutzen nur dort, wo ein Netzwerkkabel ankommt
+- [x] Strom: Monitor, Laufwerk, Disketten-Array, USB-Hub, Lautsprecher und Subwoofer zahlt der Computer (`BusPower`),
+      Funkbrücke 10 FE/t und Radio 2 FE/t (beim Spielen) aus eigenem Anschluss
+- [x] Flackern übereinanderliegender Flächen (Motor der Pumpe und andere): `fix_flicker.py`
+- [x] Einstellungen im Spiel ändern: Mods → CrazyPC → Konfiguration (Bildschirm von NeoForge, deutsch und englisch)
+- [x] Lizenz: gehört Marcel1853, benutzen erlaubt, verändern nur mit Erlaubnis (`LICENSE`)
+
 
 - [x] Einheitliche Namen: Wasserleitung, Stromleitung, Itemleitung, Netzwerkleitung (Item-IDs unverändert)
 - [~] Ganze Mod auf Deutsch und Englisch: Fenster, CrazyOS, Blueprint-Bausteine, Meldungen, Lua-Programme und Hilfe. Fenster
@@ -467,8 +480,8 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 
 ## Server-Konsole und Kabel (Marcel, 24.12.)
 - [x] Server-Konsole 10 FE/t, Holo-Steuertisch 30 FE/t, dazu 1 FE/t je Server; ohne Strom dunkles Fenster, Server und Netz
-      laufen weiter. Switch 5 FE/t und Router 10 FE/t (Marcel, 24.12.; im Rack aus dem Rack), Funkbrücke und
-      Netzwerkspeicher vorerst ohne Strom
+      laufen weiter. Switch 5 FE/t und Router 10 FE/t (Marcel, 24.12.; im Rack aus dem Rack), Funkbrücke 10 FE/t,
+      Netzwerkspeicher 5 FE/t plus Festplatten
 - [x] Konsolen leiten das Netz weiter (Farben getrennt) und verbinden sich direkt mit Konsole, Rack oder Computer daneben
 - [x] Mittlere Maustaste nimmt die angezielte Leitung aus dem Bündel (`ConduitBlock#getCloneItemStack`)
 - [x] Im Spiel angesehen (24.12.)

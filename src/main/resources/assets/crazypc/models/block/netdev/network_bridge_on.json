@@ -467,15 +467,6 @@
             1
           ]
         },
-        "up": {
-          "texture": "#led",
-          "uv": [
-            0,
-            0,
-            1,
-            1
-          ]
-        },
         "down": {
           "texture": "#led",
           "uv": [
@@ -637,15 +628,6 @@
             1
           ]
         },
-        "up": {
-          "texture": "#led",
-          "uv": [
-            0,
-            0,
-            1,
-            1
-          ]
-        },
         "down": {
           "texture": "#led",
           "uv": [
@@ -708,6 +690,206 @@
       },
       "light_emission": 15,
       "shade": false
+    },
+    {
+      "from": [
+        12.75,
+        16,
+        11.75
+      ],
+      "to": [
+        13.75,
+        16,
+        12
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.75,
+        16,
+        12.5
+      ],
+      "to": [
+        13.75,
+        16,
+        12.75
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.0,
+            0.75,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.75,
+        16,
+        12
+      ],
+      "to": [
+        13.0,
+        16,
+        12.5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.0,
+            0.25,
+            0.25,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        16,
+        12
+      ],
+      "to": [
+        13.75,
+        16,
+        12.5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.75,
+            0.25,
+            1.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.25,
+        16,
+        11.75
+      ],
+      "to": [
+        3.25,
+        16,
+        12
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.25,
+        16,
+        12.5
+      ],
+      "to": [
+        3.25,
+        16,
+        12.75
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.0,
+            0.75,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.25,
+        16,
+        12
+      ],
+      "to": [
+        2.5,
+        16,
+        12.5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.0,
+            0.25,
+            0.25,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        16,
+        12
+      ],
+      "to": [
+        3.25,
+        16,
+        12.5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#led",
+          "uv": [
+            0.75,
+            0.25,
+            1.0,
+            0.75
+          ]
+        }
+      }
     }
   ]
 }

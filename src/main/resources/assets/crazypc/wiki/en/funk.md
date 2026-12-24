@@ -21,6 +21,8 @@ enet.broadcast("Hello!")
 ```
 More under [enet – Radio Messages](enet).
 
+**Right-click** a radio device to open its window: power, range, other radio devices in range and connected computers. On the antenna and the mast you can also toggle relaying there.
+
 ## Relaying
 Radio antenna, radio mast and ender transmitter **forward messages by themselves**. With several antennas you cover great distances. A computer attached to the device can control this:
 ```lua

@@ -18,7 +18,7 @@ MODEL = {
     "speaker": ["speaker_v2"], "subwoofer": ["subwoofer_v2"], "radio": ["music_radio/off"], "creative_energy": ["creative_energy_v2"],
     "generator": ["generator_v2/off"], "crusher": ["machines_v1/crusher_off"], "press": ["machines_v1/press_off"], "assembler": ["machines_v1/assembler_off"], "extractor": ["machines_v1/extractor_off"], "pump": ["pump_v2/off"], "radiator": ["radiator_v2/off"], "chunk_anchor": ["chunkloader_v2/anchor"],
     "network_switch": ["netdev/network_switch"], "network_router": ["netdev/network_router"], "network_storage": ["netdev/network_storage"],
-    "network_bridge": ["netdev/network_bridge"], "adapter": ["adapter"], "security_block": ["security_v1/off"], "server_rack": ["server_rack_v2/frame", "server_rack_v2/side_east", "server_rack_v2/side_west"],
+    "network_bridge": ["netdev/network_bridge"], "adapter": ["adapter"], "solar_panel": ["solar_v1/item"], "security_block": ["security_v1/off"], "server_rack": ["server_rack_v2/frame", "server_rack_v2/side_east", "server_rack_v2/side_west"],
     "server_console": ["console_v2/kvm"], "holo_console+holo_screens": ["console_v2/holo"], "radio_modem": ["radio_v2/modem"], "radio_antenna": ["radio_v2/antenna"],
     "radio_mast": ["radio_v2/mast_base"], "radio_mast_segment": ["radio_v2/mast_segment"], "radio_mast_top": ["radio_v2/mast_top"], "ender_transmitter": ["radio_v2/ender"],
 }

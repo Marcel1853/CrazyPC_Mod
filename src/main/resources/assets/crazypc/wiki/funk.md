@@ -21,6 +21,8 @@ enet.broadcast("Hallo!")
 ```
 Mehr dazu unter [enet – Funknachrichten](enet).
 
+**Rechtsklick** auf ein Funkgerät öffnet sein Fenster: Strom, Reichweite, andere Funkgeräte in Reichweite und angeschlossene Computer. Bei Funkantenne und Sendemast schaltest du dort auch das Weiterleiten um.
+
 ## Weiterleiten (Relais)
 Funkantenne, Sendemast und Ender-Sender leiten Nachrichten **von selbst weiter**. So kommst du mit mehreren Antennen über große Strecken. Hängt ein Computer am Gerät, kann er das steuern:
 ```lua

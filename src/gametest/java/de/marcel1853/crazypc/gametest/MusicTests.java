@@ -69,7 +69,7 @@ final class MusicTests {
             public boolean near(net.minecraft.server.level.ServerLevel l, java.util.List<BlockPos> spots, int range) { return near[0]; }
         });
         BlockPos pos = new BlockPos(2, 1, 2);
-        h.setBlock(pos, ModBlocks.RADIO.get());
+        TestRig.radio(h, pos);
         h.runAfterDelay(2, () -> {
             MusicRadioBlockEntity r = h.getBlockEntity(pos, MusicRadioBlockEntity.class);
             h.assertTrue(!r.saveWithoutMetadata(h.getLevel().registryAccess()).getBooleanOr("Play", true), "Neues Radio spielt ungefragt");
@@ -121,7 +121,7 @@ final class MusicTests {
         h.assertTrue(Math.abs(mp3 - 2612) < 30, "MP3-Länge: " + mp3);
         h.assertTrue(Math.abs(wav - 1000) < 5, "WAV-Länge: " + wav);
         BlockPos send = new BlockPos(1, 1, 1), recv = new BlockPos(4, 1, 1), disc = new BlockPos(1, 1, 4), other = new BlockPos(4, 1, 4);
-        for (BlockPos p : new BlockPos[]{send, recv, disc, other}) h.setBlock(p, ModBlocks.RADIO.get());
+        for (BlockPos p : new BlockPos[]{send, recv, disc, other}) TestRig.radio(h, p);
         h.runAfterDelay(2, () -> {
             MusicRadioBlockEntity s = h.getBlockEntity(send, MusicRadioBlockEntity.class);
             s.setFrequency(7);

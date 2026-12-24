@@ -25,7 +25,7 @@ public class PowerCellBlockEntity extends StorageBlockEntity {
     };
 
     /** Die ganze Batterie, für Leitungen und andere Mods. */
-    public final PowerCellEnergy battery = new PowerCellEnergy(this);
+    public final StorageEnergy battery = new StorageEnergy(this, RATE);
 
     public PowerCellBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POWER_CELL.get(), pos, state);
@@ -49,6 +49,11 @@ public class PowerCellBlockEntity extends StorageBlockEntity {
             double layer = (c.worldPosition.getY() - g.minY() + 0.5) / height;
             c.setLook(fill > 0 && layer <= fill + 0.5 / height ? 1 : 0);
         }
+    }
+
+    @Override
+    protected SimpleEnergyHandler energy() {
+        return energy;
     }
 
     @Override

@@ -5,6 +5,8 @@ Music for your base: the radio plays music discs and your own music as MP3, OGG 
 
 Right-click opens the radio window. The top shows the current song (and the frequency while receiving); below is the slot for a music disc or a USB stick.
 
+While it plays, the radio needs **2 FE/t** – from a [power conduit](stromnetz) or a power source right next to it. The built-in buffer lasts for a good minute and a half. When it is empty, the radio falls silent and continues by itself once power is back.
+
 ## Where does the music come from?
 | In the slot | The radio plays |
 |---|---|
@@ -44,7 +46,7 @@ print(r.getState().title)
 | `next()` / `previous()` | next / previous song |
 | `select(n)` | play song number n from `list()` |
 | `list()` | titles of all songs in the source |
-| `getState()` | table with `playing`, `title`, `frequency`, `mode`, `source`, `track`, and for your own songs also `position` and `length` in seconds |
+| `getState()` | table with `playing`, `powered`, `title`, `frequency`, `mode`, `source`, `track`, and for your own songs also `position` and `length` in seconds |
 | `setFrequency(f)` / `getFrequency()` | frequency 1–99 |
 | `setMode("play"/"receive")` | own music or receive |
 

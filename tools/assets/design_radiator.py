@@ -1,7 +1,7 @@
 """Neues Design: Radiator im Industriestil passend zur Pumpe (Texturen + Blockmodelle).
 
 Aufruf: python3 design_radiator.py <src/main/resources>
-Erzeugt models/block/radiator_v2/{off,on}.json:
+Erzeugt models/block/radiator_v2/{off,on}.json, dazu off_prev, off_next und off_both für lange Radiatoren (verbunden nach Westen, Osten, beidseitig):
   Stahlrahmen mit Eckpfosten und Schrauben, Lamellenblock (Alu) vorn und hinten sichtbar,
   oben zwei große Lüfter hinter Schutzgittern (im Betrieb: verwischte Flügel, leuchtende Nabe),
   seitlich blau lackierte Wasserkästen mit Flansch-Stutzen (blau Zulauf, rot Rücklauf), Typenschild.
@@ -88,18 +88,21 @@ def tex_solid(ramp, base=3, seed=105):
     return img
 
 
-def model(on):
+def model(on, prev=False, nxt=False):
+    """prev/nxt: Dort geht der Radiator im Nachbarblock weiter – ohne Wasserkasten, Pfosten und Stutzen."""
     t = {"fins": B + "fins", "frame": B + "frame", "tank": B + "tank", "fan": B + "fan" + ("_on" if on else ""),
          "flange": B + "flange", "blue": B + "blue", "red": B + "red", "dark": B + "dark"}
     e = [
         box((0, 0, 0), (16, 1.5, 16), "#frame"),                                              # Sockelrahmen
         with_face(box((0, 13, 0), (16, 14, 16), "#frame"), "up", "#dark"),                    # Deckelrahmen
-        box((3, 1.5, 0.5), (13, 13, 15.5), "#fins"),                                         # Lamellenblock
-        # Wasserkästen links/rechts
-        box((0.5, 1.5, 0.5), (3, 13, 15.5), "#tank"),
-        box((13, 1.5, 0.5), (15.5, 13, 15.5), "#tank"),
+        box((0 if prev else 3, 1.5, 0.5), (16 if nxt else 13, 13, 15.5), "#fins",
+            only=[s for s in ("north", "south", "west", "east", "up", "down") if not (s == "west" and prev or s == "east" and nxt)]),                                         # Lamellenblock
     ]
-    for x in (0, 14.5):                                                                      # Eckpfosten
+    if not prev:                                                                             # Wasserkästen links/rechts
+        e.append(box((0.5, 1.5, 0.5), (3, 13, 15.5), "#tank"))
+    if not nxt:
+        e.append(box((13, 1.5, 0.5), (15.5, 13, 15.5), "#tank"))
+    for x in [0] * (not prev) + [14.5] * (not nxt):                                                                      # Eckpfosten
         for z in (0, 14.5):
             e.append(box((x, 1.5, z), (x + 1.5, 13, z + 1.5), "#frame"))
     for cz in (4, 12):                                                                       # zwei Lüfter oben
@@ -108,9 +111,11 @@ def model(on):
               box((3, 15.25, cz + 3.5), (13, 15.5, cz + 4), "#frame")]
     # Stutzen mit Flansch an den Wasserkästen: Zulauf blau (West), Rücklauf rot (Ost)
     for x0, x1, fx0, fx1, col, side in ((-0.0, 0.5, -0.5, 0.0, "#blue", "west"), (15.5, 16, 16, 16.5, "#red", "east")):
+        if side == "west" and prev or side == "east" and nxt:
+            continue
         e += [box((x0, 3.5, 6.5), (x1, 6.5, 9.5), col),
               with_face(box((fx0, 3, 6), (fx1, 7, 10), "#frame"), side, "#flange")]
-    write_model(RES, "radiator_v2/" + ("on" if on else "off"), t, e, particle=B + "frame")
+    write_model(RES, "radiator_v2/" + ("on" if on else "off") + {(0, 0): "", (1, 0): "_prev", (0, 1): "_next", (1, 1): "_both"}[prev, nxt], t, e, particle=B + "frame")
 
 
 save_tex(RES, tex_fins(), "radiator_v2_fins")
@@ -123,4 +128,6 @@ save_tex(RES, tex_solid(GRAPHITE, base=1), "radiator_v2_dark")
 for on in (False, True):
     save_tex(RES, tex_fan(on), "radiator_v2_fan" + ("_on" if on else ""))
     model(on)
+for p, n in ((True, False), (False, True), (True, True)):
+    model(False, p, n)
 print("Radiator-Entwurf fertig")

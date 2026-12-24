@@ -199,7 +199,7 @@ public final class NetDevice implements Peripheral, PowerUser {
             }
             case BRIDGE -> {
                 NetDevice other = partner();
-                if (other == null) return;
+                if (other == null || !other.isPowered()) return;
                 List<Port> theirs = other.ports();
                 boolean any = color < 0 || single(theirs) && single(ports());   // nur je ein Kabel: Farbe egal
                 for (Port p : theirs) if (any || p.color() == color) out.accept(p, perms);
@@ -236,9 +236,10 @@ public final class NetDevice implements Peripheral, PowerUser {
         return safe.isEmpty() ? out : safe;
     }
 
-    /** Entfernung zum Gegenstück, −1 = keines, −2 = Code mehrfach vergeben, −3 = Gegenstück gesperrt. */
+    /** Entfernung zum Gegenstück, −1 = keines, −2 = Code mehrfach vergeben, −3 = Gegenstück gesperrt, −4 = Gegenstück ohne Strom. */
     public int distance() {
         NetDevice p = partner();
+        if (p != null && !p.isPowered()) return -4;
         if (p != null) return (int) Math.round(Math.sqrt(p.owner.netPos().distSqr(owner.netPos())));
         return !sameCode(true).isEmpty() ? -2 : sameCode(false).isEmpty() ? -1 : -3;
     }
@@ -257,7 +258,7 @@ public final class NetDevice implements Peripheral, PowerUser {
         return switch (kind) {
             case SWITCH -> Integer.bitCount(on) >= 2;
             case ROUTER -> (on & config.sideB()) != 0 && (on & ~config.sideB()) != 0;
-            case BRIDGE -> partner() != null;
+            case BRIDGE -> distance() >= 0;
             case STORAGE -> !disks.isEmpty();
         };
     }

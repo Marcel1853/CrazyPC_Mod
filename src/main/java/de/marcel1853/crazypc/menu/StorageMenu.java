@@ -13,11 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Fenster für Powercell und Wassertank: zeigt den ganzen Multiblock. Ohne Plätze, nur Werte. Große Zahlen gehen als
+ * Fenster für Powercell, Wassertank und Solarpanel: zeigt den ganzen Multiblock. Ohne Plätze, nur Werte. Große Zahlen gehen als
  * zwei 16-Bit-Hälften, weil Fensterwerte nur als short übertragen werden.
  */
 public class StorageMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 11;   // Inhalt, Fassung, Fluss (je 2), Blöcke, Maße x/y/z, Merker
+    public static final int DATA_COUNT = 13;   // Inhalt, Fassung, Fluss (je 2), Blöcke, Maße x/y/z, Merker, Erzeugung, Panels mit Sonne
 
     private final ContainerData data;
     public final BlockPos pos;
@@ -44,7 +44,9 @@ public class StorageMenu extends AbstractContainerMenu {
             case 7 -> s.dx();
             case 8 -> s.dy();
             case 9 -> s.dz();
-            case 10 -> (s.tank() ? 1 : 0) | (s.coolant() ? 2 : 0);
+            case 10 -> (s.tank() ? 1 : 0) | (s.coolant() ? 2 : 0) | (s.solar() ? 4 : 0);
+            case 11 -> s.production();
+            case 12 -> s.lit();
             default -> 0;
         };
     }
@@ -83,6 +85,19 @@ public class StorageMenu extends AbstractContainerMenu {
 
     public boolean coolant() {
         return (data.get(10) & 2) != 0;
+    }
+
+    public boolean solar() {
+        return (data.get(10) & 4) != 0;
+    }
+
+    /** Solarpanel: Erzeugung in FE/t und Panels mit Sonne. */
+    public int production() {
+        return data.get(11);
+    }
+
+    public int lit() {
+        return data.get(12);
     }
 
     @Override

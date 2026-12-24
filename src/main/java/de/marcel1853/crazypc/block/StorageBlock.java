@@ -29,11 +29,11 @@ import net.minecraft.world.level.BlockGetter;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Wassertank und Powercell: erweiterbare Speicherblöcke (bis 10 × 10 × 10). Rechtsklick öffnet ein Fenster für den
+ * Wassertank, Powercell (bis 10 × 10 × 10) und Solarpanel (flach, bis 10 × 10): erweiterbare Blöcke. Rechtsklick öffnet ein Fenster für den
  * ganzen Speicher; beim Tank füllt ein Wassereimer bzw. Kühlflüssigkeit nach, ein leerer Eimer holt Wasser heraus.
  */
 public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
-    public enum Kind {TANK, POWER_CELL}
+    public enum Kind {TANK, POWER_CELL, SOLAR}
 
     public final Kind kind;
 
@@ -45,7 +45,17 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockState state = defaultBlockState();
+        if (kind == Kind.SOLAR) {   // liegt immer flach: nicht auf oder unter ein anderes Panel
+            for (BlockPos p : new BlockPos[]{ctx.getClickedPos().above(), ctx.getClickedPos().below()}) {
+                if (ctx.getLevel().getBlockState(p).is(this)) return null;
+            }
+        }
         return Multiblock.fits(ctx.getLevel(), ctx.getClickedPos(), state, (a, b) -> a.getBlock() == b.getBlock()) ? state : null;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return kind == Kind.SOLAR ? BlockShapes.of(state) : super.getShape(state, level, pos, ctx);
     }
 
     // Der Tank lässt Licht durch wie Glas, sonst liegt in großen Tanks ein dunkler Schatten in der Mitte
@@ -73,7 +83,11 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return kind == Kind.TANK ? new TankBlockEntity(pos, state) : new PowerCellBlockEntity(pos, state);
+        return switch (kind) {
+            case TANK -> new TankBlockEntity(pos, state);
+            case POWER_CELL -> new PowerCellBlockEntity(pos, state);
+            case SOLAR -> new SolarPanelBlockEntity(pos, state);
+        };
     }
 
     @Override
@@ -133,6 +147,6 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
 
     @Override
     public boolean connectsPower(BlockState state) {
-        return kind == Kind.POWER_CELL;
+        return kind != Kind.TANK;
     }
 }

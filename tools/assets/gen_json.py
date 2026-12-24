@@ -85,8 +85,9 @@ write(f"{A}/blockstates/creative_energy.json", {"variants": {"": {"model": b("cr
 # Wassertank und Powercell: eigenes Modell in Java (StorageModel) – Wände nur außen, Inhalt je Block
 write(f"{A}/blockstates/tank.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "tank_v2", "tank": True}}})
 write(f"{A}/blockstates/power_cell.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "powercell_v2"}}})
+write(f"{A}/blockstates/solar_panel.json", {"variants": {"": {"type": f"{NS}:storage", "prefix": "solar_v1"}}})
 # Einzelblock für die Item-Ansicht: alle Wände und Kanten
-for name, prefix, on in (("tank", "tank_v2", ""), ("power_cell", "powercell_v2", "_on")):
+for name, prefix, on in (("tank", "tank_v2", ""), ("power_cell", "powercell_v2", "_on"), ("solar_panel", "solar_v1", "_on")):
     parts = []
     for side in ("north", "south", "west", "east", "down", "up"):
         suffix = on if side not in ("down", "up") else ""
@@ -109,7 +110,10 @@ for name, m in models_net.all_models().items():
 write(f"{A}/blockstates/server_rack.json", models_net.rack_blockstate(ROT))
 write(f"{A}/blockstates/pump.json", facing_variants(
     lambda: [(",running=false", b("pump_v2/off")), (",running=true", b("pump_v2/on"))]))
-write(f"{A}/blockstates/radiator.json", {"variants": {"": {"model": b("radiator_v2/off")}}})
+write(f"{A}/blockstates/radiator.json", {"variants": {   # bis zu drei in einer Reihe, axis = Längsrichtung
+    f"axis={axis},next={str(n).lower()},prev={str(p).lower()}": {
+        "model": b("radiator_v2/off" + {(0, 0): "", (1, 0): "_prev", (0, 1): "_next", (1, 1): "_both"}[p, n]), **rot}
+    for axis, rot in (("x", {}), ("z", {"y": 90})) for p in (False, True) for n in (False, True)}})
 # Leitungsbündel: eigenes Modell in Java (ConduitModel), setzt sich aus dem Inhalt zusammen
 write(f"{A}/blockstates/conduit.json", {"variants": {"": {"type": f"{NS}:conduit"}}})
 
@@ -167,7 +171,7 @@ write(f"{A}/models/item/cable_adapter.json", {
 write(f"{A}/items/cable_adapter.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/cable_adapter"}})
 
 BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
-          "server_rack", "pump", "radiator", "tank", "power_cell",
+          "server_rack", "pump", "radiator", "tank", "power_cell", "solar_panel",
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
 ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part",
@@ -183,7 +187,7 @@ BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "compute
                     "disk_drive": "disk_drive_v2/base", "floppy_array": "floppy_array_v2/base",
                     "usb_hub": "usb_hub_v2/base", "speaker": "speaker_v2", "subwoofer": "subwoofer_v2", "creative_energy": "creative_energy_v2",
                     "server_rack": "server_rack_v2/single", "pump": "pump_v2/off", "radiator": "radiator_v2/off",
-                    "tank": "tank_v2/item", "power_cell": "powercell_v2/item",
+                    "tank": "tank_v2/item", "power_cell": "powercell_v2/item", "solar_panel": "solar_v1/item",
                     "radio_modem": "radio_v2/modem", "radio_antenna": "radio_v2/antenna", "radio_mast": "radio_v2/mast_base",
                     "radio_mast_segment": "radio_v2/mast_segment_red", "radio_mast_top": "radio_v2/mast_top",
                     "ender_transmitter": "radio_v2/ender_on", "chunk_anchor": "chunkloader_v2/anchor_on",

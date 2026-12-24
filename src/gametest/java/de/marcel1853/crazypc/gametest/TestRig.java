@@ -45,6 +45,20 @@ final class TestRig {
         h.setBlock(computerPos.below(), ModBlocks.CREATIVE_ENERGY.get());
     }
 
+    /** Radio mit vollem Strompuffer. */
+    static void radio(GameTestHelper h, BlockPos pos) {
+        h.setBlock(pos, ModBlocks.RADIO.get());
+        h.getBlockEntity(pos, de.marcel1853.crazypc.music.MusicRadioBlockEntity.class).energy.set(de.marcel1853.crazypc.music.MusicRadioBlockEntity.CAPACITY);
+    }
+
+    /** Funkbrücke mit Strom, sofort betriebsbereit. */
+    static void bridge(GameTestHelper h, BlockPos pos) {
+        h.setBlock(pos, ModBlocks.NETWORK_BRIDGE.get());
+        var be = h.getBlockEntity(pos, de.marcel1853.crazypc.netdev.NetDeviceBlockEntity.class);
+        be.energy.set(be.energy.getCapacityAsInt());
+        be.device().tick();
+    }
+
     static Path driveDir(GameTestHelper h, int driveId) {
         return Ids.driveDir(h.getLevel().getServer(), driveId);
     }

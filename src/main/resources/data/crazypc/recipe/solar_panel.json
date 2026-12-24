@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": "#c:plates/iron",
+    "Q": "crazypc:silicon_wafer",
+    "W": "#c:wires/copper",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "ggg",
+    "QQQ",
+    "PWP"
+  ],
+  "result": {
+    "id": "crazypc:solar_panel",
+    "count": 2
+  }
+}

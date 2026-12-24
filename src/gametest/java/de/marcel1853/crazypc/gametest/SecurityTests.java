@@ -40,7 +40,7 @@ final class SecurityTests {
     }
 
     private static NetDevice bridge(GameTestHelper h, BlockPos pos, PlayerRef owner, int code) {
-        h.setBlock(pos, ModBlocks.NETWORK_BRIDGE.get());
+        TestRig.bridge(h, pos);
         NetDevice d = h.getBlockEntity(pos, NetDeviceBlockEntity.class).device();
         d.setConfig(d.config().withCode(code).withOwner(owner));
         return d;

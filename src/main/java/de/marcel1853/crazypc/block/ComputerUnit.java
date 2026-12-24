@@ -82,7 +82,7 @@ public final class ComputerUnit implements ComputerHost {
     public int interfaces;
     boolean wasOn;
     double temperature = ComputerHeat.AMBIENT;
-    double energyUsage, energyDebt;
+    volatile double energyUsage, energyDebt, busUsage;   // busUsage: davon für angeschlossene Geräte
     double envCooling, envHeat, ambient = ComputerHeat.AMBIENT, waterCooling;
     int tickCount;
     private boolean firstTick = true;
@@ -180,6 +180,11 @@ public final class ComputerUnit implements ComputerHost {
     @Override
     public double getEnergyUsage() {
         return energyUsage;
+    }
+
+    @Override
+    public double getDeviceUsage() {
+        return busUsage;
     }
 
     @Override

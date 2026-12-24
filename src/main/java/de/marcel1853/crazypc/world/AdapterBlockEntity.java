@@ -34,6 +34,7 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
     /** Index = Direction.ordinal(). Ausgänge setzt der Lua-Thread, der Tick gibt sie weiter. */
     private final AtomicIntegerArray out = new AtomicIntegerArray(6), in = new AtomicIntegerArray(6);
     private volatile boolean dirty;
+    private boolean first = true;
     /** Beim Messen schweigt der eigene Ausgang, sonst käme er über feste Blöcke als Eingang zurück. */
     private boolean measuring;
     private final Map<Computer, String> attached = new ConcurrentHashMap<>();
@@ -59,6 +60,10 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
     // ------------------------------------------------------------------ Welt
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AdapterBlockEntity be) {
+        if (be.first) {   // Adapter aus älteren Welten kennen ihre Stutzen noch nicht
+            be.first = false;
+            be.updateCables();
+        }
         if (be.dirty) {
             be.dirty = false;
             be.setChanged();
@@ -71,6 +76,7 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
 
     void neighborChanged() {
         if (level == null) return;
+        updateCables();
         boolean changed = false;
         measuring = true;
         try {
@@ -91,6 +97,12 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
             front = now;
             WiredNetworks.invalidate();
         }
+    }
+
+    private void updateCables() {
+        if (level == null || isRemoved() || !(level.getBlockState(worldPosition).getBlock() instanceof AdapterBlock)) return;
+        BlockState s = getBlockState(), now = AdapterBlock.withCables(s, level, worldPosition);
+        if (now != s) level.setBlock(worldPosition, now, Block.UPDATE_CLIENTS);
     }
 
     private void updateLamp() {

@@ -1,50 +1,175 @@
 {
-  "variants": {
-    "facing=north,powered=false": {
-      "model": "crazypc:block/adapter"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter"
+      }
     },
-    "facing=north,powered=true": {
-      "model": "crazypc:block/adapter_on"
+    {
+      "when": {
+        "facing": "north",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_on"
+      }
     },
-    "facing=east,powered=false": {
-      "model": "crazypc:block/adapter",
-      "y": 90
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_stub"
+      }
     },
-    "facing=east,powered=true": {
-      "model": "crazypc:block/adapter_on",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter",
+        "y": 90
+      }
     },
-    "facing=south,powered=false": {
-      "model": "crazypc:block/adapter",
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_on",
+        "y": 90
+      }
     },
-    "facing=south,powered=true": {
-      "model": "crazypc:block/adapter_on",
-      "y": 180
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_stub",
+        "y": 90
+      }
     },
-    "facing=west,powered=false": {
-      "model": "crazypc:block/adapter",
-      "y": 270
+    {
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter",
+        "y": 180
+      }
     },
-    "facing=west,powered=true": {
-      "model": "crazypc:block/adapter_on",
-      "y": 270
+    {
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_on",
+        "y": 180
+      }
     },
-    "facing=up,powered=false": {
-      "model": "crazypc:block/adapter",
-      "x": 270
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_stub",
+        "y": 180
+      }
     },
-    "facing=up,powered=true": {
-      "model": "crazypc:block/adapter_on",
-      "x": 270
+    {
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter",
+        "y": 270
+      }
     },
-    "facing=down,powered=false": {
-      "model": "crazypc:block/adapter",
-      "x": 90
+    {
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_on",
+        "y": 270
+      }
     },
-    "facing=down,powered=true": {
-      "model": "crazypc:block/adapter_on",
-      "x": 90
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_stub",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_on",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_stub",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_on",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/adapter_stub",
+        "x": 90
+      }
     }
-  }
+  ]
 }

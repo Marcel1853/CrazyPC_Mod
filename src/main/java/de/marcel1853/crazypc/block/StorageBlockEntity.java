@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Gemeinsame Grundlage für Wassertank und Powercell: Gleiche Blöcke, die sich berühren, bilden einen großen Speicher.
+ * Gemeinsame Grundlage für Wassertank, Powercell und Solarpanel: Gleiche Blöcke, die sich berühren, bilden einen großen Speicher.
  * Die Gruppe wird einmal gesucht und zwischengespeichert, bis irgendwo ein Speicherblock dazukommt oder wegfällt.
  * Nur der erste Block der Gruppe rechnet (alle 10 Ticks): er verteilt den Inhalt und setzt das Aussehen jedes Blocks.
  */
@@ -38,7 +38,8 @@ public abstract class StorageBlockEntity extends BlockEntity {
     }
 
     /** Für das Fenster: Inhalt und Maße der ganzen Gruppe; flow = Änderung je Tick. */
-    public record Snapshot(long amount, long capacity, int flow, int blocks, int dx, int dy, int dz, boolean tank, boolean coolant) {
+    public record Snapshot(long amount, long capacity, int flow, int blocks, int dx, int dy, int dz, boolean tank, boolean coolant,
+                           boolean solar, int production, int lit) {
     }
 
     private static long version = 1, cacheVersion;
@@ -89,6 +90,7 @@ public abstract class StorageBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, StorageBlockEntity be) {
+        be.everyTick();
         if (be.tick++ % 10 != 0) return;
         Group g = be.group();
         if (!g.members().get(0).equals(pos)) return;
@@ -101,6 +103,14 @@ public abstract class StorageBlockEntity extends BlockEntity {
         for (StorageBlockEntity m : all) m.flow = f;
     }
 
+    protected void everyTick() {
+    }
+
+    /** Stromspeicher dieses Blocks (beim Tank keiner). */
+    protected net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler energy() {
+        throw new UnsupportedOperationException();
+    }
+
     /** Nur auf dem ersten Block der Gruppe: Inhalt verteilen und Aussehen setzen. */
     protected abstract void settle(Group g);
 
@@ -108,6 +118,15 @@ public abstract class StorageBlockEntity extends BlockEntity {
     protected abstract int amount();
 
     protected abstract int capacityEach();
+
+    /** Solarpanel: Erzeugung des Verbunds in FE/t und Panels mit Sonne. */
+    protected int production() {
+        return 0;
+    }
+
+    protected int lit() {
+        return 0;
+    }
 
     protected boolean coolant() {
         return false;
@@ -126,7 +145,8 @@ public abstract class StorageBlockEntity extends BlockEntity {
             z0 = Math.min(z0, p.getZ()); z1 = Math.max(z1, p.getZ());
         }
         return new Snapshot(amount, cap, flow, g.members().size(), x1 - x0 + 1, g.maxY() - g.minY() + 1, z1 - z0 + 1,
-                this instanceof TankBlockEntity, coolant());
+                this instanceof TankBlockEntity, coolant(),
+                this instanceof SolarPanelBlockEntity, production(), lit());
     }
 
     /** Werte fürs Fenster, je Tick einmal berechnet. */

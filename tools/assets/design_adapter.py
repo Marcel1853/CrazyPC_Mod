@@ -30,6 +30,10 @@ def side():
     return img
 
 
+def case():
+    return shell(94)
+
+
 def back():
     img = shell(92)
     rect(img, 10, 10, 21, 21, ALU[2]); bevel(img, 10, 10, 21, 21, ALU)
@@ -61,25 +65,27 @@ def dump(path, data):
         f.write("\n")
 
 
-for name, img in (("side", side()), ("back", back()), ("probe", probe()), ("on", solid((255, 60, 50))), ("off", solid((70, 20, 20)))):
+for name, img in (("side", side()), ("case", case()), ("back", back()), ("probe", probe()), ("on", solid((255, 60, 50))), ("off", solid((70, 20, 20)))):
     save_tex(RES, img, "adapter_" + name)
+STUB = {"side": B + "side", "back": B + "back"}
 for on in (False, True):
-    t = {"side": B + "side", "back": B + "back", "probe": B + "probe", "led": B + ("on" if on else "off")}
-    body = box((3, 3, 4), (13, 13, 15), "#side")
-    with_face(body, "south", "#back")
-    e = [body, box((4.5, 4.5, 1.5), (11.5, 11.5, 4), "#probe"), box((2.5, 2.5, 0), (13.5, 13.5, 1.5), "#probe"),
-         box((5, 5, 15), (11, 11, 16), "#back")]
-    for lo, hi in ((0, 3), (13, 16)):                             # Stutzen bis zum Blockrand, damit Kabel seitlich anschließen
-        e += [box((lo, 5, 5), (hi, 11, 11), "#back"), box((5, lo, 5), (11, hi, 11), "#back")]
-    for x in (3.5, 11.5):                                         # Redstone-Lämpchen oben und unten
-        for y0, y1 in ((13, 13.4), (2.6, 3)):
-            e.append(box((x, y0, 6), (x + 1, y1, 13), "#led", uv=[0, 0, 2, 2], glow=on))
+    t = {"case": B + "case", "side": B + "side", "back": B + "back", "probe": B + "probe", "led": B + ("on" if on else "off")}
+    # schlanker Messkopf am Block, schmaler Hals, kleines Gehäuse mit gestuften Kanten
+    e = [box((4.5, 4.5, 0), (11.5, 11.5, 1), "#probe"), box((6, 6, 1), (10, 10, 4), "#back"),
+         box((4.75, 5.5, 4), (11.25, 10.5, 11), {"up": "#case", "down": "#case", "*": "#side"}), box((5.5, 4.75, 4), (10.5, 11.25, 11), {"up": "#case", "down": "#case", "*": "#side"}),
+         box((6.5, 6.5, 11), (9.5, 9.5, 11.75), "#back")]
+    for y0, y1 in ((11.25, 11.5), (4.5, 4.75)):                    # Redstone-Lämpchen oben und unten
+        e.append(box((7.5, y0, 5.25), (8.5, y1, 9.75), "#led", uv=[0, 0, 2, 2], glow=on))
     write_model(RES, "adapter" + ("_on" if on else ""), t, e, particle=B + "side")
-var = {}
-for facing, rot in (("north", {}), ("east", {"y": 90}), ("south", {"y": 180}), ("west", {"y": 270}), ("up", {"x": 270}), ("down", {"x": 90})):
+# Stutzen zum Blockrand: nur an Seiten, an denen wirklich ein Netzwerkkabel ankommt (hier nach Norden)
+write_model(RES, "adapter_stub", STUB, [box((6.5, 6.5, 0.75), (9.5, 9.5, 5), "#back"), box((5.75, 5.75, 0), (10.25, 10.25, 0.75), "#back")])
+parts = []
+ROT = (("north", {}), ("east", {"y": 90}), ("south", {"y": 180}), ("west", {"y": 270}), ("up", {"x": 270}), ("down", {"x": 90}))
+for facing, rot in ROT:
     for on in (False, True):
-        var[f"facing={facing},powered={str(on).lower()}"] = {"model": "crazypc:block/adapter" + ("_on" if on else ""), **rot}
-dump("assets/crazypc/blockstates/adapter.json", {"variants": var})
+        parts.append({"when": {"facing": facing, "powered": str(on).lower()}, "apply": {"model": "crazypc:block/adapter" + ("_on" if on else ""), **rot}})
+    parts.append({"when": {facing: "true"}, "apply": {"model": "crazypc:block/adapter_stub", **rot}})
+dump("assets/crazypc/blockstates/adapter.json", {"multipart": parts})
 dump("assets/crazypc/items/adapter.json", {"model": {"type": "minecraft:model", "model": "crazypc:block/adapter"}})
 dump("data/crazypc/loot_table/blocks/adapter.json", {"type": "minecraft:block", "pools": [{
     "rolls": 1, "condition": {"type": "minecraft:survives_explosion"},

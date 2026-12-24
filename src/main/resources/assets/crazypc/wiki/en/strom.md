@@ -3,7 +3,7 @@ Nothing runs without power. Computers accept FE (also called RF) from every side
 
 The computer itself contains a small battery for **50,000 FE**. It bridges short gaps without switching off right away.
 
-Your first own power comes from the [Coal Generator](generator). Over longer distances you carry power with [power conduits](stromnetz); you can store it in power cells.
+Your first own power comes from the [Coal Generator](generator); [solar panels](solar) work without fuel. Over longer distances you carry power with [power conduits](stromnetz); you can store it in power cells.
 
 ## Who needs how much?
 | Part | Consumption |
@@ -12,8 +12,13 @@ Your first own power comes from the [Coal Generator](generator). Over longer dis
 | [RAM](ram), [storage](speicher) | a small fixed share |
 | [Fans](kuehlung) | a little, while they run |
 | [Graphics card](gpu) | more, the more it draws |
+| [Monitor](monitor) | 0.5 FE/t per block, advanced 1 FE/t |
+| [Drive](laufwerk), [floppy array, USB hub](mehrfachlaufwerke) | 1, 3 and 2 FE/t |
+| [Speaker](lautsprecher), [subwoofer](subwoofer) | 0.5 and 1 FE/t, plus the sound card's share for music |
 
-`hw` in the terminal shows how much your computer currently draws. In Lua you ask with `hw.getEnergyUsage()` (FE per tick).
+Monitors, drives and speakers need **no power connection of their own**: they run on the power of the computer they stand next to or are wired to with a network cable. If several running computers share a device, they share its usage too.
+
+`hw` in the terminal shows how much your computer currently draws. In Lua you ask with `hw.getEnergyUsage()` (FE per tick), and for the devices' share with `hw.getDeviceEnergyUsage()`.
 
 ## Usage in the whole network
 `strom` in the terminal shows all devices in the [network](netzwerk) with their usage and the total: computers, servers, switch, router, network storage, consoles, radio devices and more. Machines and pumps count too if an adapter faces them.

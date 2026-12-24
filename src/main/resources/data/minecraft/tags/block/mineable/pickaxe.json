@@ -43,6 +43,7 @@
     "crazypc:crusher",
     "crazypc:press",
     "crazypc:assembler",
-    "crazypc:extractor"
+    "crazypc:extractor",
+    "crazypc:solar_panel"
   ]
 }

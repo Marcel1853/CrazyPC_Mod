@@ -1,7 +1,32 @@
 {
   "variants": {
-    "": {
+    "axis=x,next=false,prev=false": {
       "model": "crazypc:block/radiator_v2/off"
+    },
+    "axis=x,next=true,prev=false": {
+      "model": "crazypc:block/radiator_v2/off_next"
+    },
+    "axis=x,next=false,prev=true": {
+      "model": "crazypc:block/radiator_v2/off_prev"
+    },
+    "axis=x,next=true,prev=true": {
+      "model": "crazypc:block/radiator_v2/off_both"
+    },
+    "axis=z,next=false,prev=false": {
+      "model": "crazypc:block/radiator_v2/off",
+      "y": 90
+    },
+    "axis=z,next=true,prev=false": {
+      "model": "crazypc:block/radiator_v2/off_next",
+      "y": 90
+    },
+    "axis=z,next=false,prev=true": {
+      "model": "crazypc:block/radiator_v2/off_prev",
+      "y": 90
+    },
+    "axis=z,next=true,prev=true": {
+      "model": "crazypc:block/radiator_v2/off_both",
+      "y": 90
     }
   }
 }

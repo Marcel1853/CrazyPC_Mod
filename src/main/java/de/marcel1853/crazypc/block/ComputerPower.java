@@ -30,10 +30,11 @@ final class ComputerPower {
     static void tickEnergy(ComputerUnit be, Computer c) {
         Hardware hw = c.hardware();
         if (!c.isOn() || hw == null) {
-            be.energyUsage = 0;
+            be.energyUsage = be.busUsage = 0;
             return;
         }
-        be.energyUsage = hw.energyPerTick(c.getCpuLoadForEnergy(), c.gpu.load(), c.music.activeBoxes());
+        if (be.tickCount % 20 == 0 && be.getLevel() != null) be.busUsage = BusPower.share(c, be.getLevel().getGameTime());
+        be.energyUsage = hw.energyPerTick(c.getCpuLoadForEnergy(), c.gpu.load(), c.music.activeBoxes()) + be.busUsage;
         if (!CrazyConfig.energyEnabled()) return;
         be.energyDebt += be.energyUsage;
         int whole = (int) be.energyDebt;

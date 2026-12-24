@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "frame": "crazypc:block/solar_v1_frame",
+    "cells": "crazypc:block/solar_v1_cells",
+    "wall": "crazypc:block/solar_v1_wall",
+    "plate": "crazypc:block/solar_v1_plate",
+    "lamp": "crazypc:block/solar_v1_lamp",
+    "lamp_on": "crazypc:block/solar_v1_lamp_on",
+    "particle": "crazypc:block/solar_v1_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        14.5,
+        5.4,
+        14.5
+      ],
+      "to": [
+        16.12,
+        10.6,
+        16.12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            5.4,
+            1.5,
+            10.6
+          ]
+        },
+        "south": {
+          "texture": "#frame",
+          "uv": [
+            14.5,
+            5.4,
+            16,
+            10.6
+          ]
+        },
+        "east": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            5.4,
+            1.5,
+            10.6
+          ]
+        },
+        "west": {
+          "texture": "#frame",
+          "uv": [
+            14.5,
+            5.4,
+            16,
+            10.6
+          ]
+        },
+        "up": {
+          "texture": "#frame",
+          "uv": [
+            14.5,
+            14.5,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#frame",
+          "uv": [
+            14.5,
+            0,
+            16,
+            1.5
+          ]
+        }
+      }
+    }
+  ]
+}

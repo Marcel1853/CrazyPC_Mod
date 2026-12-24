@@ -39,9 +39,14 @@ public class AdapterBlock extends BaseEntityBlock implements ConduitTarget {
     /** Lämpchen: liegt ein Redstone-Signal an oder wird eines ausgegeben? */
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
+    /** Seiten, an denen ein Netzwerkkabel ankommt: Nur dort hat das Modell einen Stutzen. */
+    private static final java.util.Map<Direction, BooleanProperty> CABLES = net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION;
+
     public AdapterBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
+        BlockState s = stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false);
+        for (BooleanProperty p : CABLES.values()) s = s.setValue(p, false);
+        registerDefaultState(s);
     }
 
     @Override
@@ -52,17 +57,36 @@ public class AdapterBlock extends BaseEntityBlock implements ConduitTarget {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED);
+        CABLES.values().forEach(builder::add);
+    }
+
+    /** Kommt an Seite d ein (nicht abgeklemmtes) Netzwerkkabel heraus? */
+    private static boolean hasNetwork(de.marcel1853.crazypc.conduit.ConduitBlockEntity c, Direction d) {
+        for (int t = 0; t < 16; t++) if (c.isOpen(t, d)) return true;
+        return false;
+    }
+
+    /** Stutzen passend zu den Kabeln daneben. */
+    static BlockState withCables(BlockState state, BlockGetter level, BlockPos pos) {
+        for (Direction d : Direction.values()) {
+            boolean on = d != state.getValue(FACING) && level.getBlockEntity(pos.relative(d)) instanceof de.marcel1853.crazypc.conduit.ConduitBlockEntity c
+                    && hasNetwork(c, d.getOpposite());
+            state = state.setValue(CABLES.get(d), on);
+        }
+        return state;
     }
 
     /** Der Messkopf zeigt auf den Block, an den man ihn setzt. */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getClickedFace().getOpposite());
+        return withCables(defaultBlockState().setValue(FACING, ctx.getClickedFace().getOpposite()), ctx.getLevel(), ctx.getClickedPos());
     }
 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+        BlockState s = state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+        for (Direction d : Direction.values()) s = s.setValue(CABLES.get(rotation.rotate(d)), state.getValue(CABLES.get(d)));
+        return s;
     }
 
     @Override

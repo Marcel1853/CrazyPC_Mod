@@ -15,14 +15,8 @@ from pixel import *
 
 RES = sys.argv[1]
 A, D, NS = "assets/crazypc/", "data/crazypc/", "crazypc:"
-TIN = [(70, 82, 92), (104, 120, 132), (142, 160, 172), (178, 196, 206), (210, 224, 231), (240, 248, 252)]
-SILVER = [(84, 88, 112), (124, 130, 158), (164, 170, 198), (202, 208, 230), (228, 233, 247), (255, 255, 255)]
-IRON = [(92, 74, 64), (136, 112, 98), (176, 150, 134), (208, 186, 170), (230, 214, 202), (250, 240, 234)]
-COAL = [(14, 14, 18), (26, 26, 32), (42, 42, 50), (60, 60, 70), (84, 84, 96), (120, 120, 132)]
-QUARTZ = [(150, 138, 132), (184, 172, 164), (212, 202, 194), (232, 225, 218), (244, 240, 236), (255, 255, 255)]
-RUBBER = [(14, 13, 14), (26, 24, 26), (40, 38, 40), (58, 55, 58), (82, 78, 82), (120, 116, 120)]
-RESIN = [(120, 78, 20), (172, 120, 38), (214, 166, 70), (238, 202, 112), (250, 228, 160), (255, 246, 214)]
-PLASTIC = [(64, 92, 110), (96, 130, 150), (138, 172, 190), (178, 206, 220), (212, 232, 241), (245, 252, 255)]
+TIN = [(63, 83, 88), (93, 117, 123), (127, 153, 158), (165, 189, 193), (203, 223, 224), (242, 251, 250)]
+SILVER = [(84, 84, 124), (122, 122, 164), (163, 163, 203), (201, 201, 230), (228, 228, 246), (255, 255, 255)]
 
 
 def dump(path, data):
@@ -39,167 +33,7 @@ def save(img, path):
     img.save(path)
 
 
-# ---------------- Item-Texturen (32 × 32) ----------------
-def dust(ramp, seed):
-    """Kleiner Haufen Pulver."""
-    rnd = random.Random(seed)
-    img = new()
-    for y in range(12, 27):
-        half = 3 + (y - 12) * 0.75 + rnd.choice((0, 0, 0.6))
-        for x in range(32):
-            d = abs(x - 15.5)
-            if d <= half:
-                t = 3 - (x - 15.5) / half * 1.2 - (y - 12) / 15 * 1.2 + rnd.choice((-1, 0, 0, 0, 1))
-                px(img, x, y, ramp[max(0, min(5, round(t)))])
-    for x, y in ((5, 25), (27, 24), (23, 14)):
-        px(img, x, y, ramp[3])
-    return outline(img)
-
-
-def raw(ramp, seed):
-    """Rohes Erz: kantiger Brocken."""
-    rnd = random.Random(seed)
-    img = new()
-    pts = [(rnd.uniform(9, 23), rnd.uniform(9, 23)) for _ in range(9)]
-    for y in range(32):
-        for x in range(32):
-            a = math.atan2(y - 16, x - 16)
-            if math.hypot(x - 16, y - 16) > 10 + 1.6 * math.sin(3 * a + seed) + 1.1 * math.cos(5 * a):
-                continue
-            i = min(range(9), key=lambda k: (pts[k][0] - x) ** 2 + (pts[k][1] - y) ** 2)
-            px(img, x, y, ramp[max(0, min(5, round(2.6 - (pts[i][0] + pts[i][1] - 32) / 6)))])
-    return outline(img)
-
-
-def plate(ramp, bolts=True):
-    img = new()
-    for i in range(18):
-        rect(img, 5 + i // 6, 7 + i, 26 - i // 9, 7 + i, mix(ramp[4], ramp[2], i / 17))
-    rect(img, 5, 7, 26, 7, ramp[5]); rect(img, 7, 25, 25, 26, ramp[1])
-    for k in range(4):
-        px(img, 10 + k, 15 - k, ramp[5]); px(img, 15 + k, 18 - k, ramp[5])
-    if bolts:
-        for x, y in ((7, 9), (23, 9), (9, 22), (22, 22)):
-            screw(img, x, y, ramp)
-    return outline(img)
-
-
-def sheet():
-    """Zwei dünne, halb durchscheinende Kunststoffplatten."""
-    img = new()
-    rect(img, 9, 5, 27, 21, PLASTIC[1]); bevel(img, 9, 5, 27, 21, PLASTIC, hi=3)
-    rect(img, 4, 10, 22, 26, PLASTIC[3]); bevel(img, 4, 10, 22, 26, PLASTIC, hi=5, lo=1)
-    for k in range(9):
-        px(img, 8 + k, 20 - k, PLASTIC[5]); px(img, 9 + k, 20 - k, PLASTIC[4]); px(img, 13 + k // 2, 23 - k // 2, PLASTIC[4])
-    return outline(img)
-
-
-def granulate():
-    img = new()
-    rnd = random.Random(5)
-    for cy in range(12, 27, 4):
-        n = (cy - 8) // 4 + 1
-        for k in range(n):
-            cx = 16 - n * 5 // 2 + k * 5 + rnd.choice((0, 1))
-            rect(img, cx, cy, cx + 3, cy + 3, PLASTIC[3]); rect(img, cx, cy, cx + 3, cy, PLASTIC[5])
-            rect(img, cx, cy + 3, cx + 3, cy + 3, PLASTIC[1]); px(img, cx + 3, cy, PLASTIC[3])
-    return outline(img)
-
-
-def blob(ramp, shine=True):
-    """Harztropfen."""
-    img = new()
-    for y in range(32):
-        for x in range(32):
-            r = 9 if y >= 16 else 9 - (16 - y) * 0.72
-            cx = 16
-            if r > 0 and abs(x - cx) <= (math.sqrt(max(0, 81 - (y - 17) ** 2)) if y >= 16 else r):
-                px(img, x, y, ramp[max(0, min(5, round(3.4 - (x - cx) / 5 - (y - 15) / 6)))])
-    if shine:
-        rect(img, 11, 14, 12, 18, ramp[5]); px(img, 13, 12, ramp[5])
-    return outline(img)
-
-
-def rubber():
-    """Gummimatte, eingerollt."""
-    img = new()
-    rect(img, 5, 17, 27, 25, RUBBER[2]); bevel(img, 5, 17, 27, 25, RUBBER, hi=4)
-    for x in range(8, 27, 3):
-        rect(img, x, 19, x, 23, RUBBER[1])
-    for y in range(6, 20):
-        for x in range(4, 18):
-            d = math.hypot(x + 0.5 - 11, y + 0.5 - 13)
-            if d <= 6.8:
-                px(img, x, y, RUBBER[4] if d > 5.8 else RUBBER[1] if int(d) % 2 else RUBBER[3])
-    return outline(img)
-
-
-def silicon():
-    img = new()
-    for y in range(5, 28):
-        w = min(8, (y - 3) * 2, 8 if y < 25 else 27 - y + 5)
-        for x in range(16 - w, 16 + w):
-            c = GRAPHITE[4] if x < 11 else GRAPHITE[5] if x < 14 else GRAPHITE[3] if x < 20 else GRAPHITE[2]
-            px(img, x, y, mix(c, BLUE[2], 0.22))
-    rect(img, 12, 8, 12, 23, (190, 205, 230))
-    return outline(img)
-
-
-def wafer():
-    img = new()
-    for y in range(32):
-        for x in range(32):
-            d = math.hypot(x + 0.5 - 16, y + 0.5 - 16)
-            if d > 12 or y > 26:
-                continue
-            c = mix(VIOLET[2], BLUE[3], (x + y - 14) / 36) if (x % 4 and y % 4) else GRAPHITE[2]
-            if (x - y) % 13 in (0, 1) and x % 4 and y % 4:
-                c = mix(c, GREEN[4], 0.55)
-            px(img, x, y, ALU[4] if d > 11 else c)
-    return outline(img)
-
-
-def wire():
-    """Spule Kupferdraht."""
-    img = new()
-    rect(img, 7, 6, 24, 8, GRAPHITE[4]); rect(img, 7, 23, 24, 25, GRAPHITE[3])
-    rect(img, 7, 6, 24, 6, GRAPHITE[5]); rect(img, 7, 25, 24, 25, GRAPHITE[1])
-    for y in range(9, 23):
-        for x in range(9, 23):
-            px(img, x, y, COPPER[(4 if x < 12 else 3 if x < 17 else 2) - (1 if y % 2 else 0)])
-    for x, y in ((23, 20), (24, 20), (25, 19), (26, 18), (26, 17), (26, 16), (27, 15)):
-        px(img, x, y, COPPER[4])
-    return outline(img)
-
-
-def solder():
-    """Lötzinn: helle Spirale mit abstehendem Ende."""
-    img = new()
-    for y in range(32):
-        for x in range(32):
-            d = math.hypot((x + 0.5 - 15) * 0.92, (y + 0.5 - 18) * 1.15)
-            if 4 <= d <= 11:
-                px(img, x, y, TIN[(5 if x + y < 28 else 3) - (2 if int(d) % 2 else 0)])
-    for k in range(9):
-        px(img, 21 + k // 2, 11 - k, TIN[4]); px(img, 22 + k // 2, 11 - k, TIN[2])
-    return outline(img)
-
-
-def small_parts():
-    """Kleinteile: Widerstand, Kondensator, Spule."""
-    img = new()
-    rect(img, 3, 10, 17, 10, ALU[3]); rect(img, 6, 7, 14, 13, RESIN[3]); bevel(img, 6, 7, 14, 13, RESIN, hi=5, lo=1)
-    for x, c in ((8, (200, 50, 40)), (10, (40, 60, 160)), (12, (60, 30, 20))):
-        rect(img, x, 7, x, 13, c)
-    rect(img, 20, 6, 26, 16, BLUE[2]); bevel(img, 20, 6, 26, 16, BLUE, hi=4, lo=0); rect(img, 20, 5, 26, 6, ALU[4])
-    rect(img, 24, 7, 25, 15, BLUE[5]); rect(img, 21, 17, 21, 21, ALU[3]); rect(img, 25, 17, 25, 21, ALU[3])
-    rect(img, 6, 18, 16, 26, GRAPHITE[1])
-    for x in range(6, 17, 2):
-        rect(img, x, 17, x, 27, COPPER[4]); rect(img, x + 1, 17, x + 1, 27, COPPER[2]) if x < 16 else None
-    rect(img, 21, 24, 26, 27, GRAPHITE[3]); rect(img, 22, 28, 22, 29, ALU[3]); rect(img, 25, 28, 25, 29, ALU[3])
-    return outline(img)
-
-
+# ---------------- Item-Texturen (32 × 32, Elektronik) ----------------
 def microchip():
     img = new()
     for k in range(8, 25, 4):
@@ -237,32 +71,9 @@ def board(tier):
     return outline(img)
 
 
-def knife():
-    """Zapfmesser: Holzgriff, gebogene Klinge, ein Tropfen Harz."""
-    wood = [(50, 30, 16), (78, 48, 26), (108, 70, 38), (140, 94, 54), (172, 122, 76), (204, 158, 108)]
-    img = new()
-    for k in range(12):
-        for w in range(4):
-            px(img, 5 + k + w // 2, 27 - k + (w + 1) // 2 - 1, wood[4 - w])
-    for k in range(3):
-        px(img, 16 + k, 16 - k + 1, ALU[1]); px(img, 17 + k, 17 - k, ALU[1]); px(img, 15 + k, 15 - k + 1, ALU[3])
-    for k in range(11):
-        c = (17.5 + k * 0.85, 14 - k - 0.045 * k * k + 2)
-        for w in range(5 if k < 8 else 11 - k + 1):
-            px(img, int(c[0]) + w, int(c[1]) + w // 3, ALU[5] if w == 0 else ALU[4] if w < 3 else ALU[2])
-    rect(img, 27, 14, 28, 17, RESIN[3]); px(img, 27, 14, RESIN[5]); px(img, 28, 18, RESIN[2])
-    return outline(img)
-
-
-ITEMS = {
-    "rubber_resin": blob(RESIN), "rubber": rubber(), "raw_tin": raw(TIN, 3), "raw_silver": raw(SILVER, 8),
-    "iron_dust": dust(IRON, 1), "copper_dust": dust(COPPER, 2), "gold_dust": dust(GOLD, 3), "tin_dust": dust(TIN, 4),
-    "silver_dust": dust(SILVER, 5), "coal_dust": dust(COAL, 6), "quartz_dust": dust(QUARTZ, 7), "silicon": silicon(), "silicon_wafer": wafer(),
-    "plastic_granulate": granulate(), "plastic_sheet": sheet(), "iron_plate": plate(ALU), "copper_wire": wire(), "solder": solder(),
-    "small_parts": small_parts(), "microchip": microchip(), "circuit_board_1": board(1), "circuit_board_2": board(2), "circuit_board_3": board(3),
-    "resin_knife": knife()}
-# Barren und Nuggets sind wie bei Minecraft 16 × 16 und werden in Blockbench gezeichnet (docs/blockbench/barren.bbmodel)
-DRAWN = [n.split("/")[-1] for n in textures_from("barren", RES)]
+ITEMS = {"microchip": microchip(), "circuit_board_1": board(1), "circuit_board_2": board(2), "circuit_board_3": board(3)}
+# Alle Rohstoffe sind wie bei Minecraft 16 × 16 und werden in Blockbench gezeichnet (docs/blockbench/barren.bbmodel, teile.bbmodel)
+DRAWN = [n.split("/")[-1] for n in textures_from("barren", RES) + textures_from("teile", RES)]
 for name in [*ITEMS, *DRAWN]:
     if name in ITEMS:
         save(ITEMS[name], "item/v2/" + name)

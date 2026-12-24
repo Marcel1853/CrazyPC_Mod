@@ -29,7 +29,7 @@ final class BroadcastTests {
     }
 
     private static MusicRadioBlockEntity radio(GameTestHelper h, BlockPos pos, int frequency, int mode) {
-        h.setBlock(pos, ModBlocks.RADIO.get());
+        TestRig.radio(h, pos);
         MusicRadioBlockEntity r = h.getBlockEntity(pos, MusicRadioBlockEntity.class);
         r.setFrequency(frequency);
         r.setMode(mode);

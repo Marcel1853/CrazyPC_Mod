@@ -45,6 +45,23 @@ public final class CoolingLoops {
     public record Status(int pumps, int runningPumps, int radiators, double capacity, int waterBlocks, boolean coolant) {
     }
 
+    /** Alles, was über Wasserleitungen erreichbar ist. Durch Radiatoren (auch lange) fließt das Wasser hindurch. */
+    private static java.util.Set<BlockPos> loop(Level level, java.util.List<BlockPos> starts) {
+        java.util.Set<BlockPos> out = new java.util.LinkedHashSet<>();
+        java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
+        for (BlockPos s : starts) todo.addAll(RadiatorBlock.members(level, s));
+        while (!todo.isEmpty()) {
+            for (BlockPos p : WiredNetworks.reachable(level, todo.poll(), true)) {
+                if (!out.add(p) || !(level.getBlockState(p).getBlock() instanceof RadiatorBlock)) continue;
+                for (BlockPos m : RadiatorBlock.members(level, p)) {
+                    out.add(m);
+                    todo.add(m);
+                }
+            }
+        }
+        return out;
+    }
+
     /** Kreislauf an der Stelle pos auswerten; ownBlocks = Wasserkühler des fragenden Geräts selbst. */
     public static Status status(Level level, BlockPos pos, int ownBlocks) {
         int pumps = 0, running = 0, radiators = 0, blocks = ownBlocks;
@@ -56,9 +73,10 @@ public final class CoolingLoops {
             self = own.coolingPositions(pos);
             counted.add(own.coolingKey(pos));
         }
-        java.util.Set<BlockPos> reach = new java.util.LinkedHashSet<>();
-        for (BlockPos f : self) reach.addAll(WiredNetworks.reachable(level, f, true));
+        java.util.Set<BlockPos> reach = loop(level, self);
         reach.removeAll(self);
+        if (level.getBlockEntity(pos) instanceof PumpBlockEntity) reach.add(pos);
+        else if (level.getBlockState(pos).getBlock() instanceof RadiatorBlock) reach.addAll(RadiatorBlock.members(level, pos));
         for (BlockPos p : reach) {
             BlockEntity be = level.getBlockEntity(p);
             BlockState st = level.getBlockState(p);
@@ -100,7 +118,7 @@ public final class CoolingLoops {
 
     /** Hängt an pos ein Wasserkühler-Verbraucher (für die Pumpe: nur laufen, wenn es etwas zu kühlen gibt)? */
     public static boolean hasConsumers(Level level, BlockPos pos) {   // Rack meldet die Kühler der ganzen Wand
-        for (BlockPos p : WiredNetworks.reachable(level, pos, true)) {
+        for (BlockPos p : loop(level, java.util.List.of(pos))) {
             if (level.getBlockEntity(p) instanceof WaterCooled w && w.waterBlocks() > 0) return true;
         }
         return false;

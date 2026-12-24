@@ -1,0 +1,203 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "frame": "crazypc:block/solar_v1_frame",
+    "cells": "crazypc:block/solar_v1_cells",
+    "wall": "crazypc:block/solar_v1_wall",
+    "plate": "crazypc:block/solar_v1_plate",
+    "lamp": "crazypc:block/solar_v1_lamp",
+    "lamp_on": "crazypc:block/solar_v1_lamp_on",
+    "particle": "crazypc:block/solar_v1_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6,
+        15.25
+      ],
+      "to": [
+        16,
+        9.75,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#wall"
+        },
+        "east": {
+          "texture": "#wall"
+        },
+        "west": {
+          "texture": "#wall"
+        },
+        "up": {
+          "texture": "#wall"
+        },
+        "down": {
+          "texture": "#wall"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        8.5,
+        15.25
+      ],
+      "to": [
+        13.75,
+        9.25,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        15.25
+      ],
+      "to": [
+        16,
+        8.5,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wall",
+          "uv": [
+            0.0,
+            7.5,
+            16.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        9.25,
+        15.25
+      ],
+      "to": [
+        16,
+        9.75,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wall",
+          "uv": [
+            0.0,
+            6.25,
+            16.0,
+            6.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8.5,
+        15.25
+      ],
+      "to": [
+        12.5,
+        9.25,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wall",
+          "uv": [
+            3.5,
+            6.75,
+            16.0,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.75,
+        8.5,
+        15.25
+      ],
+      "to": [
+        16,
+        9.25,
+        15.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wall",
+          "uv": [
+            0.0,
+            6.75,
+            2.25,
+            7.5
+          ]
+        }
+      }
+    }
+  ]
+}

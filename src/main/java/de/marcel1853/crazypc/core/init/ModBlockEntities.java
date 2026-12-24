@@ -62,6 +62,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.enet.RadioBlockEntity>> RADIO =
             BLOCK_ENTITIES.register("radio", () -> new BlockEntityType<>(de.marcel1853.crazypc.enet.RadioBlockEntity::new,
                     ModBlocks.RADIO_MODEM.get(), ModBlocks.RADIO_ANTENNA.get(), ModBlocks.RADIO_MAST.get(), ModBlocks.ENDER_TRANSMITTER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.SolarPanelBlockEntity>> SOLAR_PANEL =
+            BLOCK_ENTITIES.register("solar_panel", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.SolarPanelBlockEntity::new,
+                    ModBlocks.SOLAR_PANEL.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.GeneratorBlockEntity>> GENERATOR =
             BLOCK_ENTITIES.register("generator", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.GeneratorBlockEntity::new,
                     ModBlocks.GENERATOR.get()));

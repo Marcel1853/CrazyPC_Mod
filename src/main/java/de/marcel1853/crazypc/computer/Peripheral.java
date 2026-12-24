@@ -20,6 +20,11 @@ public interface Peripheral {
     default void detach(Computer computer, String side) {
     }
 
+    /** Strom in FE/t, den das Gerät vom Computer bezieht (übers Kabel wie bei USB); 0 = keiner oder eigener Anschluss. */
+    default double busPower() {
+        return 0;
+    }
+
     /** Name im Netzwerk (z. B. "monitor_0"); null = über Kabel nicht erreichbar. Nur auf dem Server-Thread. */
     default @org.jspecify.annotations.Nullable String networkName() {
         return null;

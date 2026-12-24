@@ -97,6 +97,7 @@ public final class ModItems {
             p -> p.rarity(Rarity.EPIC));
 
     public static final DeferredItem<BlockItem> GENERATOR = ITEMS.registerSimpleBlockItem(ModBlocks.GENERATOR);
+    public static final DeferredItem<BlockItem> SOLAR_PANEL = ITEMS.registerSimpleBlockItem(ModBlocks.SOLAR_PANEL);
     public static final DeferredItem<BlockItem> CHUNK_ANCHOR = ITEMS.registerSimpleBlockItem(ModBlocks.CHUNK_ANCHOR,
             p -> p.rarity(Rarity.EPIC));
 

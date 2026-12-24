@@ -9,7 +9,7 @@ When fans are no longer enough, water helps. A loop of pump, radiator and water 
 3. Install a **water block** in your computers or server blades (cooling slot). In the parts window its slot glows **blue** when coolant arrives and **yellow** when it doesn't.
 4. Connect everything with **water conduits** – see [Laying Conduits](leitungen).
 
-The pump only runs when there is something to cool. A right-click on it shows how the loop is doing.
+The pump only runs when there is something to cool. A right-click opens its window: it shows the whole loop with pumps, radiators and water blocks, the cooling power, the energy and what is missing.
 
 ## How much does it cool?
 | Part | Performance |
@@ -22,6 +22,11 @@ The performance of all radiators is split evenly across all water blocks. More r
 
 **Coolant:** If the pump draws it from a [water tank](wassertank), everything cools **50 % stronger** – a single water block manages more as well.
 
+## Long radiator
+Place radiators in a horizontal row and they merge into one long radiator, at most **3 blocks**. It never grows wider or taller. Click the end of the first one with a radiator in your hand; while **sneaking** the new one stays separate.
+
+Each block cools as much as a single radiator and also counts separately for the pump. But **one water conduit at any of the blocks** is enough. Water flows through the radiator, so in at the front and out at the back to the next device works too.
+
 ## Climate matters
 Radiators give off heat to the air – and that isn't equally warm everywhere:
 
@@ -32,6 +37,6 @@ Radiators give off heat to the air – and that isn't equally warm everywhere:
 | Desert and savanna | up to 38 °C | cools worse |
 | Nether | even hotter | barely cools |
 
-> Tip: Ice or snow right next to the radiator gets a little more out of it. A right-click on the radiator shows its local performance.
+> Tip: Ice or snow right next to the radiator gets a little more out of it. A right-click on the radiator opens its window with its own cooling power and the local temperature.
 
 More about temperature under [Heat and Cooling](hitze).

@@ -10,9 +10,9 @@ import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
 
-/** Fenster für Powercell und Wassertank im CrazyOS-Stil: großer Füllbalken, Inhalt, Fluss und Größe des Multiblocks. */
+/** Fenster für Powercell, Wassertank und Solarpanel im CrazyOS-Stil: großer Füllbalken, Inhalt, Fluss und Größe des Multiblocks. */
 public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
-    private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, POWER = 0xFF3DDC97;
+    private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, POWER = 0xFF3DDC97, SUN = 0xFFFFC53D;
     private static final int BAR_X = 8, BAR_Y = 22, BAR_W = 160, BAR_H = 20;
 
     public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
@@ -24,7 +24,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
     }
 
     private int color() {
-        return !menu.tank() ? POWER : menu.coolant() ? COOLANT : WATER;
+        return menu.solar() ? SUN : !menu.tank() ? POWER : menu.coolant() ? COOLANT : WATER;
     }
 
     @Override
@@ -51,7 +51,8 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
         long amount = menu.amount(), cap = menu.capacity(), flow = menu.flow();
         String state;
         int stateColor;
-        if (amount <= 0) { state = tr("leer"); stateColor = Theme.MUTED; }
+        if (menu.solar()) { state = menu.production() > 0 ? tr("erzeugt Strom") : tr("keine Sonne"); stateColor = menu.production() > 0 ? SUN : Theme.MUTED; }
+        else if (amount <= 0) { state = tr("leer"); stateColor = Theme.MUTED; }
         else if (amount >= cap) { state = tr("voll"); stateColor = Theme.ACCENT; }
         else if (menu.tank()) { state = menu.coolant() ? tr("Kühlflüssigkeit") : tr("Wasser"); stateColor = color(); }
         else if (flow > 0) { state = tr("lädt"); stateColor = Theme.OK; }
@@ -70,11 +71,15 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
         String flowText = flow == 0 ? "±0" : (flow > 0 ? "+" : "−") + num(Math.abs(flow));
         String flowLabel = (flow < 0 ? tr("Entnahme ") : tr("Zufluss ")) + flowText + (menu.tank() ? " mB/t" : " FE/t");
+        if (menu.solar()) {
+            flow = menu.production();
+            flowLabel = tr("Erzeugung ") + num(flow) + " FE/t";
+        }
         g.text(font, flowLabel, 8, 66, flow > 0 ? Theme.OK : flow < 0 ? Theme.WARN : Theme.MUTED, false);
 
         String size = menu.blocks() == 1 ? "1 Block" : menu.blocks() + tr(" Blöcke · ") + menu.size();
         g.text(font, size, 8, 78, Theme.MUTED, false);
-        String hint = !menu.tank() ? tr("Je Block bis 10.000 FE/t")
+        String hint = menu.solar() ? menu.lit() + tr(" von ") + menu.blocks() + tr(" mit freiem Himmel") : !menu.tank() ? tr("Je Block bis 10.000 FE/t")
                 : amount <= 0 ? tr("Füllen: Eimer anklicken") : menu.coolant() ? tr("Pumpe kühlt 50 % stärker") : tr("Leerer Eimer: Wasser raus");
         g.text(font, hint, 8, 90, Theme.MUTED, false);
     }

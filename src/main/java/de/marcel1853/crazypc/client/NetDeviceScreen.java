@@ -150,6 +150,7 @@ public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
                     case -1 -> tr("Kein Gegenstück bis ") + NetDevice.BRIDGE_RANGE + tr(" Blöcke");
                     case -2 -> tr("Code ist mehrfach vergeben");
                     case -3 -> tr("Gegenstück ist gesperrt");
+                    case -4 -> tr("Gegenstück hat keinen Strom");
                     default -> tr("Gegenstück in ") + menu.distance() + tr(" Blöcken");
                 };
                 g.centeredText(font, info, 88, 84, menu.working() ? Theme.OK : menu.distance() <= -2 ? Theme.WARN : Theme.MUTED);

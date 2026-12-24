@@ -43,6 +43,11 @@ public interface ComputerHost {
 
     double getEnergyUsage();
 
+    /** Anteil von {@link #getEnergyUsage}, den Monitore, Laufwerke und andere Geräte am Computer brauchen. */
+    default double getDeviceUsage() {
+        return 0;
+    }
+
     /** -1 = eigener Computerblock, 0–3 = Einschub im Server-Rack. */
     int hostSlot();
 

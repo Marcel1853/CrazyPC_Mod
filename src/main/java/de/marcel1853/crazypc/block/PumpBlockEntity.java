@@ -88,7 +88,20 @@ public class PumpBlockEntity extends BlockEntity implements PowerUser {
         if (state.getValue(PumpBlock.RUNNING) != run) level.setBlock(pos, state.setValue(PumpBlock.RUNNING, run), Block.UPDATE_CLIENTS);
     }
 
-    /** Kurzer Zustandstext für Rechtsklick. */
+    /** Fürs Fenster: Wasser da?, etwas zu kühlen?, Kühlflüssigkeit statt Wasser? */
+    public boolean hasWater() {
+        return hasWater;
+    }
+
+    public boolean hasConsumers() {
+        return hasConsumers;
+    }
+
+    public boolean hasCoolant() {
+        return coolant;
+    }
+
+    /** Kurzer Zustandstext (für die Tests). */
     public Component describe() {
         if (!hasWater) return Component.translatable("message.crazypc.pump_no_water");
         if (CrazyConfig.energyEnabled() && energy.getAmountAsInt() < FE_PER_TICK) return Component.translatable("message.crazypc.pump_no_power");

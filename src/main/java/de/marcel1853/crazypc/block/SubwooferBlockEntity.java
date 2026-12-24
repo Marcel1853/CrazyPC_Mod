@@ -94,6 +94,11 @@ public class SubwooferBlockEntity extends BlockEntity implements PeripheralProvi
     }
 
     @Override
+    public double busPower() {
+        return 1;
+    }
+
+    @Override
     public String getPeripheralType() {
         return "subwoofer";
     }

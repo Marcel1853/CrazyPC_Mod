@@ -30,6 +30,10 @@ public final class ModMenus {
             MENUS.register("net_device", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.netdev.NetDeviceMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.ChunkAnchorMenu>> CHUNK_ANCHOR =
             MENUS.register("chunk_anchor", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.menu.ChunkAnchorMenu(id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.enet.RadioStatusMenu>> RADIO_STATUS =
+            MENUS.register("radio_status", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.enet.RadioStatusMenu(id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.CoolingMenu>> COOLING =
+            MENUS.register("cooling", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.menu.CoolingMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.enet.EnderMenu>> ENDER =
             MENUS.register("ender_transmitter", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.enet.EnderMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.security.SecurityMenu>> SECURITY =

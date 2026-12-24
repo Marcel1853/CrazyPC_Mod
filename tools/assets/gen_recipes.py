@@ -113,6 +113,7 @@ machine("assembler", "microchip", [("silicon_wafer", 1), ("Z", 1), ("R", 1), ("W
 
 # ================ Maschinen und Strom ================
 shaped("generator", ["III", "CFC", "IRI"], F=M + "furnace")
+shaped("solar_panel", ["ggg", "QQQ", "PWP"], 2, Q="silicon_wafer")
 shaped("crusher", ["FpF", "IRI", "III"], F=M + "flint")
 shaped("press", ["IpI", "ITI", "IRI"], T=M + "smooth_stone")
 shaped("extractor", ["IpI", "gBg", "IRI"], B=M + "bucket")

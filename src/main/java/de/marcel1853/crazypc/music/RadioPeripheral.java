@@ -58,6 +58,7 @@ final class RadioPeripheral implements Peripheral {
         m.put("getState", LuaFunction.of("getState", (s, a) -> c.callMain(() -> {
             LuaTable t = new LuaTable();
             t.put("playing", radio.isPlaying());
+            t.put("powered", radio.hasPower());
             t.put("title", radio.title());
             t.put("frequency", (double) radio.frequency);
             t.put("mode", radio.mode == MusicRadioBlockEntity.RECEIVE ? "receive" : "play");

@@ -11,6 +11,7 @@ You can simply place each device – or click a [server rack](server) with it to
 |---|---|
 | Switch | 5 FE/t |
 | Router | 10 FE/t |
+| Wireless bridge | 10 FE/t (both ends) |
 | Security block | 5 FE/t |
 | Network storage | 5 FE/t, plus 3 per HDD, 2 per NVMe and 1 FE/t per SSD |
 | Wireless bridge | none |

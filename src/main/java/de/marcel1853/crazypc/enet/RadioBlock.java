@@ -104,6 +104,9 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
             } else if (kind == RadioKind.ENDER && player instanceof ServerPlayer sp) {
                 EnderMenu.open(sp, r);
                 return InteractionResult.SUCCESS;
+            } else if (player instanceof ServerPlayer sp) {
+                RadioStatusMenu.open(sp, r);
+                return InteractionResult.SUCCESS;
             }
             if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(describe(r));
         }

@@ -1,2 +1,43 @@
-Copyright (c) 2024 Marcel1853
-All rights reserved.
+CrazyPC – Lizenz / License
+Copyright (c) 2024–2026 Marcel1853. Alle Rechte vorbehalten / All rights reserved.
+
+================ Deutsch ================
+
+CrazyPC (Programm, Quelltext, Texturen, Modelle, Klänge, Texte und Lua-Programme) gehört Marcel1853.
+
+Erlaubt ist ohne Nachfrage:
+- die unveränderte Mod kostenlos zu benutzen, allein, mit anderen und auf Servern
+- Videos, Streams und Bilder davon zu machen, auch wenn damit Geld verdient wird
+- die unveränderte Mod in Modpacks zu verwenden, wenn CrazyPC und Marcel1853 genannt werden
+- Einstellungen zu ändern und eigene Lua-Programme, Blueprints, Datenpakete, Ressourcenpakete und Zusatzmods zu
+  schreiben, die keine Dateien aus CrazyPC enthalten. Diese gehören dem, der sie gemacht hat.
+
+Nur mit vorheriger schriftlicher Erlaubnis von Marcel1853 erlaubt ist:
+- die Mod oder Teile davon zu verändern oder veränderte Fassungen weiterzugeben
+- Quelltext, Texturen, Modelle, Klänge oder Texte in anderen Projekten zu verwenden
+- die Mod außerhalb eines Modpacks erneut hochzuladen, zu verkaufen oder als eigene auszugeben
+
+================ English ================
+
+CrazyPC (program, source code, textures, models, sounds, texts and Lua programs) belongs to Marcel1853.
+
+Allowed without asking:
+- using the unmodified mod free of charge, alone, with others and on servers
+- making videos, streams and pictures of it, also if you earn money with them
+- using the unmodified mod in modpacks if CrazyPC and Marcel1853 are credited
+- changing settings and writing your own Lua programs, blueprints, data packs, resource packs and add-on mods
+  that contain no files from CrazyPC. These belong to whoever made them.
+
+Only allowed with prior written permission from Marcel1853:
+- modifying the mod or parts of it, or passing on modified versions
+- using source code, textures, models, sounds or texts in other projects
+- re-uploading the mod outside of a modpack, selling it, or presenting it as your own
+
+================
+
+Mitgelieferte Bibliotheken anderer Autoren behalten ihre eigene Lizenz, siehe THIRD_PARTY_crazypc.txt. Rechte, die
+diese Lizenzen oder zwingende Gesetze geben, bleiben unberührt.
+Bundled libraries by other authors keep their own license, see THIRD_PARTY_crazypc.txt. Rights granted by those
+licenses or by mandatory law remain unaffected.
+
+Die Mod wird ohne Gewähr bereitgestellt. / The mod is provided without warranty.

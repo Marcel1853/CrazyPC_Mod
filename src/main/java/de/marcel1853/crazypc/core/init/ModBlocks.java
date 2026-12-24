@@ -108,8 +108,12 @@ public final class ModBlocks {
             BLOCKS.registerBlock("network_bridge", p -> new de.marcel1853.crazypc.netdev.NetDeviceBlock(p, de.marcel1853.crazypc.netdev.NetDeviceKind.BRIDGE), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.netdev.NetDeviceBlock> NETWORK_STORAGE =
             BLOCKS.registerBlock("network_storage", p -> new de.marcel1853.crazypc.netdev.NetDeviceBlock(p, de.marcel1853.crazypc.netdev.NetDeviceKind.STORAGE), ModBlocks::machine);
-    /** Adapter: Block auslesen und Redstone über das Netzwerkkabel. */
-    public static final DeferredBlock<de.marcel1853.crazypc.world.AdapterBlock> ADAPTER = BLOCKS.registerBlock("adapter", de.marcel1853.crazypc.world.AdapterBlock::new, ModBlocks::machine);
+    /** Adapter: Block auslesen und Redstone über das Netzwerkkabel. Trotz schlanker Form „fest“, damit Schilder darauf stehen bleiben. */
+    public static final DeferredBlock<de.marcel1853.crazypc.world.AdapterBlock> ADAPTER = BLOCKS.registerBlock("adapter", de.marcel1853.crazypc.world.AdapterBlock::new, p -> machine(p).forceSolidOn());
+    /** Solarpanel: bis 10 × 10 Panels bilden eine Anlage. */
+    public static final DeferredBlock<de.marcel1853.crazypc.block.StorageBlock> SOLAR_PANEL =
+            BLOCKS.registerBlock("solar_panel", p -> new de.marcel1853.crazypc.block.StorageBlock(p,
+                    de.marcel1853.crazypc.block.StorageBlock.Kind.SOLAR), ModBlocks::machine);
     /** Kohlegenerator: verbrennt Brennstoff, erzeugt FE. */
     public static final DeferredBlock<de.marcel1853.crazypc.block.GeneratorBlock> GENERATOR =
             BLOCKS.registerBlock("generator", de.marcel1853.crazypc.block.GeneratorBlock::new,

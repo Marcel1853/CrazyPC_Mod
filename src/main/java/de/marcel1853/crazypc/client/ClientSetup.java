@@ -31,7 +31,10 @@ public final class ClientSetup {
     private static final ModelLayerLocation BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "boat/rubber"), "main");
     private static final ModelLayerLocation CHEST_BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "chest_boat/rubber"), "main");
 
-    public ClientSetup(IEventBus modBus) {
+    public ClientSetup(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        // Mods → CrazyPC → Konfiguration: Einstellungen im Spiel ändern
+        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                (mod, parent) -> new net.neoforged.neoforge.client.gui.ConfigurationScreen(mod, parent));
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
         modBus.addListener(ClientSetup::registerRenderers);
@@ -69,6 +72,8 @@ public final class ClientSetup {
         event.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
         event.register(ModMenus.MACHINE.get(), MachineScreen::new);
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
+        event.register(ModMenus.RADIO_STATUS.get(), RadioStatusScreen::new);
+        event.register(ModMenus.COOLING.get(), CoolingScreen::new);
         event.register(ModMenus.ENDER.get(), EnderScreen::new);
         event.register(ModMenus.SERVER_CONSOLE.get(), ServerConsoleScreen::new);
         event.register(ModMenus.RADIO.get(), RadioScreen::new);

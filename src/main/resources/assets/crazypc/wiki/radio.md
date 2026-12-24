@@ -5,6 +5,8 @@ Musik für deine Basis: Das Radio spielt Schallplatten und deine eigene Musik al
 
 Rechtsklick öffnet das Radio-Fenster. Oben steht das laufende Lied (beim Empfang auch die Frequenz), darunter liegt der Platz für eine Schallplatte oder einen USB-Stick.
 
+Solange es spielt, braucht das Radio **2 FE/t** – aus einer [Stromleitung](stromnetz) oder einer Stromquelle direkt daneben. Der eingebaute Speicher reicht für gut anderthalb Minuten. Ist er leer, schweigt das Radio und spielt mit neuem Strom von selbst weiter.
+
 ## Woher kommt die Musik?
 | Im Platz | Das Radio spielt |
 |---|---|
@@ -44,7 +46,7 @@ print(r.getState().title)
 | `next()` / `previous()` | nächstes / voriges Lied |
 | `select(n)` | Lied Nummer n aus `list()` spielen |
 | `list()` | Titel aller Lieder der Quelle |
-| `getState()` | Tabelle mit `playing`, `title`, `frequency`, `mode`, `source`, `track`, bei eigenen Liedern auch `position` und `length` in Sekunden |
+| `getState()` | Tabelle mit `playing`, `powered`, `title`, `frequency`, `mode`, `source`, `track`, bei eigenen Liedern auch `position` und `length` in Sekunden |
 | `setFrequency(f)` / `getFrequency()` | Frequenz 1–99 |
 | `setMode("play"/"receive")` | eigene Musik oder Empfang |
 

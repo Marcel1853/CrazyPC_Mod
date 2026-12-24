@@ -60,6 +60,11 @@ public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvide
     }
 
     @Override
+    public double busPower() {
+        return 0.5;
+    }
+
+    @Override
     public String getPeripheralType() {
         return "speaker";
     }

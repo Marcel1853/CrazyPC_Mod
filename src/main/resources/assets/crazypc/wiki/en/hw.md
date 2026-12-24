@@ -14,5 +14,6 @@ print(("Power: %d / %d FE"):format(hw.getEnergy(), hw.getEnergyCapacity()))
 | `getStorageType()` | `"hdd"`, `"ssd"` or `"nvme"` |
 | `getTemperature()`, `getMaxTemperature()` | temperature in °C |
 | `getEnergy()`, `getEnergyCapacity()`, `getEnergyUsage()` | power |
+| `getDeviceEnergyUsage()` | share of the connected devices (monitors, drives …) in FE/t |
 | `isHeatEnabled()`, `isEnergyEnabled()` | are heat and power switched on? |
 | `getParts()` | table of all installed parts |

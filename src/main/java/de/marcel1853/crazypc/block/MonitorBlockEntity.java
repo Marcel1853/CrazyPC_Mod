@@ -265,6 +265,11 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
     }
 
     @Override
+    public double busPower() {
+        return (isAdvanced() ? 1 : 0.5) * width * height;
+    }
+
+    @Override
     public String getPeripheralType() {
         return "monitor";
     }

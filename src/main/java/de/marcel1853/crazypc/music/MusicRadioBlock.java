@@ -47,6 +47,11 @@ public class MusicRadioBlock extends FacingEntityBlock implements de.marcel1853.
     }
 
     @Override
+    public boolean connectsPower(BlockState state) {
+        return true;
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof MusicRadioBlockEntity be) {
             sp.openMenu(new SimpleMenuProvider((id, inv, p) -> new RadioMenu(id, inv, be.slot, be.menuData(), pos, be), getName()),

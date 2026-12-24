@@ -267,6 +267,7 @@ public final class Apis {
         reg(api, "getEnergy", (s, a) -> ret((double) c.host.getEnergyStored()));
         reg(api, "getEnergyCapacity", (s, a) -> ret((double) c.host.getEnergyCapacity()));
         reg(api, "getEnergyUsage", (s, a) -> ret(Math.round(c.host.getEnergyUsage() * 10) / 10.0));
+        reg(api, "getDeviceEnergyUsage", (s, a) -> ret(Math.round(c.host.getDeviceUsage() * 10) / 10.0));
         reg(api, "isEnergyEnabled", (s, a) -> ret(CrazyConfig.energyEnabled()));
         reg(api, "getParts", (s, a) -> {
             Hardware hw = c.hardware();

@@ -21,3 +21,6 @@ verschieben.
 - `gummibaumholz.bbmodel` – alle Teile aus Gummibaumholz samt Laub. **Ausnahme:** Hier und bei `barren.bbmodel` ist das Blockbench-Projekt die Quelle der Wahrheit,
   `design_wood.py` übernimmt die Texturen daraus
 - `barren.bbmodel` – Zinn- und Silberbarren und Nuggets, übernommen von `design_resources.py`
+- `solarpanel.bbmodel` – Solarpanel (Einzelblock), gebaut von `design_solar.py`
+- `teile.bbmodel` – alle Rohstoffe und Zwischenteile im Minecraft-Stil (Roherze, Stäube, Platten, Granulat, Kleinteile …), ebenfalls Quelle der
+  Wahrheit für `design_resources.py`

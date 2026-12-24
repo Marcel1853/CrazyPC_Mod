@@ -9,7 +9,7 @@ Wenn Lüfter nicht mehr reichen, hilft Wasser. Ein Kreislauf aus Pumpe, Radiator
 3. Baue in deine Computer oder Server-Einschübe einen **Wasserkühler** ein (Kühlungsplatz). Im Teile-Fenster leuchtet sein Platz **blau**, wenn Kühlwasser ankommt, und **gelb**, wenn nicht.
 4. Verbinde alles mit **Wasserleitungen** – siehe [Leitungen verlegen](leitungen).
 
-Die Pumpe läuft nur, wenn es etwas zu kühlen gibt. Ein Rechtsklick auf sie zeigt, wie es um den Kreislauf steht.
+Die Pumpe läuft nur, wenn es etwas zu kühlen gibt. Ein Rechtsklick öffnet ihr Fenster: Es zeigt den ganzen Kreislauf mit Pumpen, Radiatoren und Wasserkühlern, die Kühlleistung, den Strom und was gerade fehlt.
 
 ## Wie viel kühlt das?
 | Teil | Leistung |
@@ -22,6 +22,11 @@ Die Leistung aller Radiatoren wird gleichmäßig auf alle Wasserkühler verteilt
 
 **Kühlflüssigkeit:** Holt die Pumpe sie aus einem [Wassertank](wassertank), kühlt alles **50 % stärker** – auch ein einzelner Wasserkühler schafft dann mehr.
 
+## Langer Radiator
+Setzt du Radiatoren in einer waagerechten Reihe aneinander, verschmelzen sie zu einem langen Radiator, höchstens **3 Blöcke**. In die Breite oder Höhe wächst er nicht. Klicke dafür mit einem Radiator in der Hand an das Ende des ersten; mit **Schleichen** bleibt der neue einzeln.
+
+Jeder Block kühlt so viel wie ein einzelner Radiator und zählt auch bei der Pumpe einzeln. Dafür genügt **eine Wasserleitung an einem der Blöcke**. Das Wasser fließt durch den Radiator hindurch: Vorne hinein, hinten weiter zum nächsten Gerät geht also auch.
+
 ## Das Klima zählt
 Radiatoren geben Wärme an die Luft ab – und die ist nicht überall gleich warm:
 
@@ -32,6 +37,6 @@ Radiatoren geben Wärme an die Luft ab – und die ist nicht überall gleich war
 | Wüste und Savanne | bis 38 °C | kühlt schlechter |
 | Nether | noch heißer | kühlt kaum |
 
-> Tipp: Eis oder Schnee direkt neben dem Radiator holt noch etwas mehr heraus. Ein Rechtsklick auf den Radiator zeigt seine Leistung vor Ort.
+> Tipp: Eis oder Schnee direkt neben dem Radiator holt noch etwas mehr heraus. Ein Rechtsklick auf den Radiator öffnet sein Fenster mit seiner Leistung und der Temperatur vor Ort.
 
 Mehr zur Temperatur unter [Hitze und Kühlung](hitze).

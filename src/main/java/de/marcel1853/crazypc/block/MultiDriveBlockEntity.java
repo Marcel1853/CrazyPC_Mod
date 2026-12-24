@@ -134,6 +134,11 @@ public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProv
     }
 
     @Override
+    public double busPower() {
+        return kind() == MultiDriveBlock.Kind.HUB ? 2 : 3;
+    }
+
+    @Override
     public String getPeripheralType() {
         return kind() == MultiDriveBlock.Kind.HUB ? "usb_hub" : "drive_array";
     }

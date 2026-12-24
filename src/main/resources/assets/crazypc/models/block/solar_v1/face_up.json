@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "frame": "crazypc:block/solar_v1_frame",
+    "cells": "crazypc:block/solar_v1_cells",
+    "wall": "crazypc:block/solar_v1_wall",
+    "plate": "crazypc:block/solar_v1_plate",
+    "lamp": "crazypc:block/solar_v1_lamp",
+    "lamp_on": "crazypc:block/solar_v1_lamp_on",
+    "particle": "crazypc:block/solar_v1_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        9.5,
+        0
+      ],
+      "to": [
+        16,
+        10.25,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cells"
+        }
+      }
+    }
+  ]
+}

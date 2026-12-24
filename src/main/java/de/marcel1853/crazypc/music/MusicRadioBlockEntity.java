@@ -33,7 +33,10 @@ import java.util.List;
  * Auf Empfang gestellt, spielt es mit, was ein Computer auf der Frequenz (1–99) sendet ({@link MusicBroadcast}).
  * Eigene Lieder gehen über {@link SoundGroup} an die Spieler in Hörweite.
  */
-public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.crazypc.computer.PeripheralProvider {
+public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.crazypc.computer.PeripheralProvider,
+        de.marcel1853.crazypc.conduit.PowerUser {
+    /** Strom, solange es spielt (FE/t), und Puffer. */
+    public static final int USE = 2, CAPACITY = 4_000;
     public static final int MIN_FREQ = MusicBroadcast.MIN_FREQ, MAX_FREQ = MusicBroadcast.MAX_FREQ;
     public static final int SOURCE = 0, RECEIVE = 1, HEAR = 48;   // HEAR wie attenuation_distance von radio_stream
 
@@ -42,6 +45,12 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
         public void setChanged() {
             super.setChanged();
             onSlotChanged();
+        }
+    };
+    public final net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler energy = new net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler(CAPACITY, CAPACITY / 10, 0) {
+        @Override
+        protected void onEnergyChanged(int previous) {
+            setChanged();
         }
     };
     final JukeboxSongPlayer disc = new JukeboxSongPlayer(this::setChanged, getBlockPos());
@@ -99,6 +108,29 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
         if (current != null) return current.title();
         JukeboxSong s = disc.getSong();
         return s == null ? "" : s.description().getString();
+    }
+
+    // ---------------- Strom ----------------
+
+    /** Reicht der Strom? Zum Anfangen braucht es Vorrat für eine Sekunde, sonst ginge die Musik ständig an und aus. */
+    public boolean hasPower() {
+        return !de.marcel1853.crazypc.config.CrazyConfig.energyEnabled() || energy.getAmountAsInt() >= (isPlaying() ? USE : USE * 20);
+    }
+
+    private void usePower() {
+        if (!isPlaying() || !de.marcel1853.crazypc.config.CrazyConfig.energyEnabled()) return;
+        if (hasPower()) energy.set(energy.getAmountAsInt() - USE);
+        else silence();   // wantPlay bleibt: Mit Strom geht es von selbst weiter
+    }
+
+    @Override
+    public boolean powerOn() {
+        return isPlaying();
+    }
+
+    @Override
+    public double powerUse() {
+        return USE;
     }
 
     // ---------------- Steuerung ----------------
@@ -161,6 +193,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
     void startSource(int i) {
         if (level == null || level.isClientSide()) return;
         silence();
+        if (!hasPower()) return;
         ItemStack s = slot.getItem(0);
         JukeboxPlayable p = s.get(DataComponents.JUKEBOX_PLAYABLE);
         if (p != null) {
@@ -198,6 +231,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
     // ---------------- Tick ----------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MusicRadioBlockEntity be) {
+        be.usePower();
         be.disc.tick(level, state);
         if (be.tick++ % 20 != 0) return;
         if (be.mode == RECEIVE) be.receive();
@@ -209,7 +243,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
 
     /** Empfang: dasselbe spielen wie die nächste Sendung eines Computers auf der Frequenz. */
     private void receive() {
-        MusicBroadcast.Station s = wantPlay && level instanceof ServerLevel sl ? MusicBroadcast.at(sl, worldPosition, frequency) : null;
+        MusicBroadcast.Station s = wantPlay && hasPower() && level instanceof ServerLevel sl ? MusicBroadcast.at(sl, worldPosition, frequency) : null;
         if (s == null) {
             if (isPlaying()) silence();
         } else if (current == null || !current.key().equals(s.track().key()) || trackStart != s.start()) {
@@ -242,7 +276,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
         super.preRemoveSideEffects(pos, state);
     }
 
-    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl. */
+    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl, Play gedrückt?, Strom (−1 = Strom ist ausgeschaltet). */
     public net.minecraft.world.inventory.ContainerData menuData() {
         return new net.minecraft.world.inventory.ContainerData() {
             @Override
@@ -254,7 +288,8 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
                     case 3 -> sourceKind();
                     case 4 -> index;
                     case 5 -> sourceKind() == 1 ? 1 : playlist().size();
-                    default -> wantPlay ? 1 : 0;
+                    case 6 -> wantPlay ? 1 : 0;
+                    default -> de.marcel1853.crazypc.config.CrazyConfig.energyEnabled() ? energy.getAmountAsInt() : -1;
                 };
             }
 
@@ -264,7 +299,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
 
             @Override
             public int getCount() {
-                return 7;
+                return de.marcel1853.crazypc.menu.RadioMenu.DATA_COUNT;
             }
         };
     }
@@ -273,6 +308,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         out.putInt("Frequency", frequency);
+        energy.serialize(out.child("Energy"));
         out.putInt("Mode", mode);
         out.putInt("Index", index);
         out.putBoolean("Play", wantPlay);
@@ -284,6 +320,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         frequency = in.getIntOr("Frequency", MIN_FREQ);
+        in.child("Energy").ifPresent(energy::deserialize);
         mode = in.getIntOr("Mode", SOURCE);
         index = in.getIntOr("Index", 0);
         wantPlay = in.getBooleanOr("Play", true);

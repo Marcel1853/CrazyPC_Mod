@@ -7,6 +7,13 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
 ## Neu am 24.12.2026
+Im Spiel angesehen, Spieltests bestanden, verteilt auf Server, Prism und Modpack:
+- [x] Leitungs-Upgrade I–III auch am Stromanschluss: ganzes Netz 30/40/60 k FE/t, Powercell-Batterie 15/20/30 k (`PowerNetworks.speed`).
+      Test `strom_upgrade`
+- [x] Editor: Vorschlagsliste mit Erklärung und Klammerhilfe (`LuaCompletion`, `EditorHints`), Nachschlagewerk
+      `assets/crazypc/editor/lua.txt`. Test `editor_vorschlaege` vergleicht es mit einem echten Computer – neue Lua-Funktionen dort eintragen
+- [x] Wiki im Computer: voller Seitenname erscheint an der Maus statt weit daneben
+
 Verteilt auf Server, Prism und Modpack (Marcels Rückmeldungen, von ihm am Powah-Reaktor bestätigt):
 - [x] Stromleitung schließt an Blöcke anderer Mods an (`PowerNetworks.foreign`, Seite zählt), fremde Batterien laden und liefern. Test `strom_fremd`
 - [x] Pumpe pumpt ohne Kühlkreislauf: Wasser (unendlich), Lava und andere Flüssigkeiten in Tanks und Maschinen, 2 Eimer/s (`PumpIntake`,

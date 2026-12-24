@@ -11,6 +11,18 @@ With **power conduits** you bring power (FE) to your devices without them standi
 
 A power network handles at most **20,000 FE per tick**. At every connector you set insert and extract separately – see [conduits](leitungen).
 
+## Faster transfer
+Put a **conduit upgrade** into the power conduit's tab at any connector. One is enough for the whole network, the best one counts.
+
+| Upgrade | Power network | each power cell battery |
+|---|---|---|
+| none | 20,000 FE/t | 10,000 FE/t |
+| I | 30,000 FE/t | 15,000 FE/t |
+| II | 40,000 FE/t | 20,000 FE/t |
+| III | 60,000 FE/t | 30,000 FE/t |
+
+> Note: Devices from other mods have their own limits. If a small reactor only gives a little per tick, even the best upgrade does not help.
+
 ## Power cell
 A power cell stores **500,000 FE**. If you place several next to or on top of each other, they merge into one big battery – up to **10 × 10 × 10** blocks. The windows light up from bottom to top as far as the battery is charged.
 

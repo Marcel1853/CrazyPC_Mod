@@ -36,6 +36,18 @@ Unter **Einstellungen** wählst du dann das Aussehen. Es gilt nur für dich. Feh
 
 In der Kommandozentrale wechselst du mit **Alt+1** bis **Alt+6** den Bereich.
 
+## Vorschläge beim Schreiben
+In Lua-Dateien zeigt der Editor beim Tippen eine Liste mit passenden Funktionen, Variablen und Bausteinen, daneben eine kurze Erklärung.
+
+| Taste | Wirkung |
+|---|---|
+| **↑** / **↓** | auswählen |
+| **Tab** oder **Enter** | einsetzen, auch per Mausklick |
+| **Esc** | Liste schließen |
+| **Strg+Leertaste** | Liste jederzeit öffnen |
+
+Hinter einem Punkt stehen die Funktionen der Bibliothek oder des Geräts: Nach `local m = peripheral.find("monitor")` schlägt `m.` alles vor, was ein Monitor kann. In Anführungszeichen gibt es Seiten, Gerätearten und [Ereignisse](ereignisse). In den Klammern siehst du, welche Angaben die Funktion braucht.
+
 ## Tastenkürzel im Editor
 | Taste | Wirkung |
 |---|---|

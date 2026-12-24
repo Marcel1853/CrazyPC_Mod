@@ -26,6 +26,8 @@ final class WikiSidebar {
     private boolean focus;
     private int scroll, contentHeight, x, y, h;
     private final List<Hit> hits = new ArrayList<>();
+    /** Voller Name der abgeschnittenen Seite unter der Maus; zeichnen muss ihn das Fenster (es kennt seinen Maßstab). */
+    String hoverText;
     private final Map<String, ItemStack> icons = new HashMap<>();
 
     private record Hit(int y0, int y1, String target) {
@@ -73,6 +75,7 @@ final class WikiSidebar {
         // Liste
         int top = y + 28, bottom = y + h - 4;
         hits.clear();
+        hoverText = null;
         g.enableScissor(x, top, x + WIDTH - 1, bottom);
         int ry = top - scroll;
         for (String cat : WikiPages.categories()) {
@@ -107,7 +110,7 @@ final class WikiSidebar {
                 boolean cut = font.width(title) > WIDTH - 30;
                 if (cut) title = font.plainSubstrByWidth(title, WIDTH - 30 - font.width("…")) + "…";
                 g.text(font, title, x + 24, ry + 3, sel ? Theme.TEXT : 0xFFB9C1CE, false);
-                if (cut && hover) g.setTooltipForNextFrame(font, Component.literal(p.title()), mx, my);
+                if (cut && hover) hoverText = p.title();
                 hits.add(new Hit(Math.max(ry, top), Math.min(ry + ROW, bottom), p.id()));
                 ry += ROW;
             }

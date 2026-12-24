@@ -41,9 +41,13 @@ public final class ConnectorSettings {
         return redstone == Redstone.ALWAYS || ConduitBlockEntity.powered(level, conduit) == (redstone == Redstone.WITH_SIGNAL);
     }
 
-    /** Vielfaches der Grundmenge: 1, 4, 16 oder 64. */
+    /** Vielfaches der Grundmenge bei Items und Wasser: 1, 4, 16 oder 64. */
     int factor() {
-        return 1 << 2 * tier(items.get(UPGRADE));
+        return 1 << 2 * tier();
+    }
+
+    int tier() {
+        return tier(items.get(UPGRADE));
     }
 
     /** Stufe des Upgrades 1–3, 0 = keines. */

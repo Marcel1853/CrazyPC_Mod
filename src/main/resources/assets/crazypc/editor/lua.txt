@@ -1,0 +1,410 @@
+# Nachschlagewerk für die Vorschläge im Editor: Funktion deutsch|englisch (leer = gleich)|Erklärung deutsch|englisch
+# [name] = Tabelle, [@typ] = Gerät, [file] = offene Datei, [event] = Ereignisse. Der Spieltest editor_vorschlaege vergleicht alles mit einem echten Computer.
+[global]
+print(…)||Text ausgeben, danach neue Zeile|print text, then a new line
+write(text)||Text ausgeben ohne neue Zeile|print text without a new line
+printError(…)||Text in Rot ausgeben|print text in red
+read()||Eingabe des Spielers lesen|read a line from the player
+sleep(sekunden)|sleep(seconds)|kurz warten|wait a moment
+pairs(tabelle)|pairs(table)|alle Einträge einer Tabelle durchgehen|loop over all entries of a table
+ipairs(liste)|ipairs(list)|Liste der Reihe nach durchgehen|loop over a list in order
+type(wert)|type(value)|Art des Werts: "number", "string", "table" …|kind of a value: "number", "string", "table" …
+tostring(wert)|tostring(value)|in Text umwandeln|turn into text
+tonumber(text)||in eine Zahl umwandeln, sonst nil|turn into a number, otherwise nil
+pcall(funktion, …)|pcall(func, …)|Funktion aufrufen und Fehler abfangen|call a function and catch errors
+xpcall(funktion, beiFehler)|xpcall(func, onError)|wie pcall, mit eigener Fehlerfunktion|like pcall, with your own error handler
+error(text)||mit einer Fehlermeldung abbrechen|stop with an error message
+assert(bedingung, text)|assert(condition, text)|Fehler, wenn die Bedingung nicht stimmt|error if the condition is false
+select(nummer, …)|select(index, …)|Werte ab dieser Nummer, "#" zählt sie|values from this index on, "#" counts them
+next(tabelle, schlüssel)|next(table, key)|nächster Eintrag einer Tabelle|next entry of a table
+require(name)||Bibliothek laden, z. B. "ui"|load a library, e.g. "ui"
+load(code)||Lua-Text in eine Funktion verwandeln|turn Lua text into a function
+loadstring(code)||wie load|same as load
+loadfile(pfad)|loadfile(path)|Datei als Funktion laden|load a file as a function
+dofile(pfad)|dofile(path)|Datei ausführen|run a file
+setmetatable(tabelle, meta)|setmetatable(table, meta)|Metatabelle setzen|set the metatable
+getmetatable(tabelle)|getmetatable(table)|Metatabelle abfragen|get the metatable
+rawget(tabelle, schlüssel)|rawget(table, key)|lesen ohne Metatabelle|read without the metatable
+rawset(tabelle, schlüssel, wert)|rawset(table, key, value)|schreiben ohne Metatabelle|write without the metatable
+rawequal(a, b)||vergleichen ohne Metatabelle|compare without the metatable
+rawlen(tabelle)|rawlen(table)|Länge ohne Metatabelle|length without the metatable
+unpack(liste)|unpack(list)|Liste in einzelne Werte zerlegen|split a list into single values
+collectgarbage()||Arbeitsspeicher aufräumen|clean up memory
+[peripheral]
+getNames()||alle Seiten und Geräte im Netzwerk|all sides and devices in the network
+getType(seite)|getType(side)|Art des Geräts, z. B. "monitor"|kind of device, e.g. "monitor"
+getMethods(seite)|getMethods(side)|Liste der Funktionen des Geräts|list of the device's functions
+hasType(seite, typ)|hasType(side, type)|ist das Gerät von dieser Art?|is the device of this kind?
+isPresent(seite)|isPresent(side)|ist dort ein Gerät?|is there a device?
+wrap(seite)|wrap(side)|Gerät an dieser Seite benutzen|use the device on this side
+find(typ)|find(type)|erstes Gerät dieser Art, sonst nil|first device of this kind, otherwise nil
+call(seite, funktion, …)|call(side, function, …)|Funktion eines Geräts direkt aufrufen|call a device function directly
+[term]
+write(text)||Text an der Cursorposition|text at the cursor position
+blit(text, farben, hintergrund)|blit(text, colors, background)|Text mit Farbe je Zeichen (0–f)|text with a color per character (0–f)
+clear()||Bildschirm leeren|clear the screen
+clearLine()||Zeile leeren|clear the line
+setCursorPos(x, y)||Cursor setzen|move the cursor
+getCursorPos()||Cursorposition: x, y|cursor position: x, y
+setCursorBlink(an)|setCursorBlink(on)|Cursor blinken lassen|let the cursor blink
+getCursorBlink()||blinkt der Cursor?|does the cursor blink?
+getSize()||Breite und Höhe in Zeichen|width and height in characters
+setTextColor(farbe)|setTextColor(color)|Schriftfarbe, z. B. colors.red|text color, e.g. colors.red
+getTextColor()||aktuelle Schriftfarbe|current text color
+setBackgroundColor(farbe)|setBackgroundColor(color)|Hintergrundfarbe|background color
+getBackgroundColor()||aktuelle Hintergrundfarbe|current background color
+getLine(zeile)|getLine(line)|Inhalt einer Zeile|content of a line
+scroll(zeilen)|scroll(lines)|Inhalt nach oben schieben|move the content up
+isColor()||sind Farben möglich?|are colors possible?
+redirect(ziel)|redirect(target)|Ausgabe umleiten, z. B. auf einen Monitor|redirect output, e.g. to a monitor
+current()||worauf gerade geschrieben wird|what is written to right now
+native()||der eigene Bildschirm des Computers|the computer's own screen
+[fs]
+open(pfad, modus)|open(path, mode)|Datei öffnen: "r" lesen, "w" schreiben, "a" anhängen|open a file: "r" read, "w" write, "a" append
+list(ordner)|list(folder)|Inhalt eines Ordners|content of a folder
+exists(pfad)|exists(path)|gibt es das?|does it exist?
+isDir(pfad)|isDir(path)|ist das ein Ordner?|is it a folder?
+isReadOnly(pfad)|isReadOnly(path)|ist es schreibgeschützt?|is it read-only?
+makeDir(pfad)|makeDir(path)|Ordner anlegen|create a folder
+delete(pfad)|delete(path)|löschen|delete
+copy(von, nach)|copy(from, to)|kopieren|copy
+move(von, nach)|move(from, to)|verschieben oder umbenennen|move or rename
+combine(ordner, name)|combine(folder, name)|Pfad zusammensetzen|join a path
+getName(pfad)|getName(path)|Dateiname ohne Ordner|file name without folder
+getDir(pfad)|getDir(path)|Ordner der Datei|folder of the file
+getDrive(pfad)|getDrive(path)|auf welchem Medium liegt das?|which medium holds it?
+getSize(pfad)|getSize(path)|Größe in Byte|size in bytes
+getFreeSpace(pfad)|getFreeSpace(path)|freier Platz in Byte|free space in bytes
+getCapacity(pfad)|getCapacity(path)|gesamter Platz in Byte|total space in bytes
+[file]
+readAll()||alles lesen|read everything
+readLine()||nächste Zeile, am Ende nil|next line, nil at the end
+read(anzahl)|read(count)|einige Zeichen lesen|read some characters
+write(text)||Text schreiben|write text
+writeLine(text)||Zeile schreiben|write a line
+flush()||sofort speichern|save right away
+close()||Datei schließen – nicht vergessen!|close the file – don't forget!
+[os]
+pullEvent(ereignis)|pullEvent(event)|auf ein Ereignis warten|wait for an event
+pullEventRaw(ereignis)|pullEventRaw(event)|wie pullEvent, auch Strg+T|like pullEvent, including Ctrl+T
+queueEvent(name, …)||eigenes Ereignis auslösen|trigger your own event
+startTimer(sekunden)|startTimer(seconds)|Wecker stellen, meldet sich als "timer"|set a timer, reports as "timer"
+cancelTimer(id)||Wecker abstellen|cancel a timer
+sleep(sekunden)|sleep(seconds)|kurz warten|wait a moment
+time()||Uhrzeit in Minecraft (0–24)|time in Minecraft (0–24)
+day()||Tag in Minecraft|day in Minecraft
+clock()||Sekunden seit dem Einschalten|seconds since the computer was turned on
+epoch(art)|epoch(kind)|Zeit in Millisekunden, "utc" = echte Zeit|time in milliseconds, "utc" = real time
+getComputerID()||Nummer des Computers|number of the computer
+computerID()||wie getComputerID|same as getComputerID
+getComputerLabel()||Name des Computers|name of the computer
+computerLabel()||wie getComputerLabel|same as getComputerLabel
+setComputerLabel(name)||Computer benennen|name the computer
+getLanguage()||Sprache des Computers|language of the computer
+translate(text)||Systemtext übersetzen|translate a system text
+run(umgebung, pfad, …)|run(environment, path, …)|Programm mit eigener Umgebung starten|start a program with its own environment
+loadAPI(pfad)|loadAPI(path)|alte Bibliothek laden, besser require|load an old library, better use require
+version()||Version von CrazyOS|CrazyOS version
+reboot()||neu starten|restart
+shutdown()||ausschalten|turn off
+[redstone]
+getInput(seite)|getInput(side)|liegt ein Signal an?|is there a signal?
+setOutput(seite, an)|setOutput(side, on)|Signal ein- oder ausschalten|switch a signal on or off
+getOutput(seite)|getOutput(side)|gibt der Computer dort ein Signal ab?|does the computer send a signal there?
+getAnalogInput(seite)|getAnalogInput(side)|Signalstärke 0–15|signal strength 0–15
+setAnalogOutput(seite, stärke)|setAnalogOutput(side, strength)|Signalstärke 0–15 ausgeben|send signal strength 0–15
+getAnalogOutput(seite)|getAnalogOutput(side)|ausgegebene Signalstärke|signal strength being sent
+getSides()||Namen aller Seiten|names of all sides
+[string]
+format(muster, …)|format(pattern, …)|Text zusammensetzen, z. B. "%d Stück"|build text, e.g. "%d pieces"
+len(text)||Länge|length
+sub(text, von, bis)|sub(text, from, to)|Ausschnitt|part of a text
+upper(text)||in Großbuchstaben|to upper case
+lower(text)||in Kleinbuchstaben|to lower case
+rep(text, anzahl)|rep(text, count)|wiederholen|repeat
+reverse(text)||umdrehen|reverse
+find(text, muster)|find(text, pattern)|suchen, liefert Anfang und Ende|search, returns start and end
+match(text, muster)|match(text, pattern)|passenden Teil holen|get the matching part
+gmatch(text, muster)|gmatch(text, pattern)|alle passenden Teile durchgehen|loop over all matching parts
+gsub(text, muster, ersatz)|gsub(text, pattern, replacement)|ersetzen|replace
+byte(text, stelle)|byte(text, position)|Zeichennummer|character code
+char(nummer, …)|char(code, …)|Zeichen aus Nummer|character from code
+[table]
+insert(liste, wert)|insert(list, value)|hinten anfügen|add to the end
+remove(liste, stelle)|remove(list, position)|entfernen, ohne Stelle das letzte|remove, without position the last one
+concat(liste, trenner)|concat(list, separator)|Liste zu einem Text verbinden|join a list into text
+sort(liste, vergleich)|sort(list, compare)|sortieren|sort
+pack(…)||Werte in eine Liste packen|pack values into a list
+unpack(liste)|unpack(list)|Liste in einzelne Werte zerlegen|split a list into single values
+[math]
+random(von, bis)|random(from, to)|Zufallszahl|random number
+randomseed(zahl)|randomseed(number)|Startwert für den Zufall|seed for random numbers
+floor(x)||abrunden|round down
+ceil(x)||aufrunden|round up
+abs(x)||Betrag, immer positiv|absolute value
+max(…)||größte Zahl|largest number
+min(…)||kleinste Zahl|smallest number
+sqrt(x)||Wurzel|square root
+pow(x, y)||x hoch y|x to the power of y
+exp(x)||e hoch x|e to the power of x
+log(x)||Logarithmus|logarithm
+log10(x)||Logarithmus zur Basis 10|logarithm to base 10
+fmod(x, y)||Rest beim Teilen|remainder of a division
+modf(x)||ganze Zahl und Rest|whole part and fraction
+sin(x)||Sinus (Bogenmaß)|sine (radians)
+cos(x)||Kosinus (Bogenmaß)|cosine (radians)
+tan(x)||Tangens (Bogenmaß)|tangent (radians)
+asin(x)||Arkussinus|arc sine
+acos(x)||Arkuskosinus|arc cosine
+atan(x)||Arkustangens|arc tangent
+atan2(y, x)||Winkel eines Punktes|angle of a point
+deg(x)||Bogenmaß in Grad|radians to degrees
+rad(x)||Grad in Bogenmaß|degrees to radians
+pi||Kreiszahl 3,14159…|3.14159…
+huge||unendlich|infinity
+maxinteger||größte ganze Zahl|largest integer
+mininteger||kleinste ganze Zahl|smallest integer
+[colors]
+white||Weiß|white
+orange||Orange|orange
+magenta||Magenta|magenta
+lightBlue||Hellblau|light blue
+yellow||Gelb|yellow
+lime||Hellgrün|lime
+pink||Rosa|pink
+gray||Grau|gray
+lightGray||Hellgrau|light gray
+cyan||Türkis|cyan
+purple||Violett|purple
+blue||Blau|blue
+brown||Braun|brown
+green||Grün|green
+red||Rot|red
+black||Schwarz|black
+combine(…)||Farben zusammenfassen|combine colors
+subtract(farben, …)|subtract(colors, …)|Farben herausnehmen|take colors out
+test(farben, farbe)|test(colors, color)|ist die Farbe dabei?|is the color included?
+toBlit(farbe)|toBlit(color)|Zeichen 0–f für term.blit|character 0–f for term.blit
+[textutils]
+serialize(wert)|serialize(value)|Tabelle in Text verwandeln|turn a table into text
+unserialize(text)||Text wieder in eine Tabelle verwandeln|turn text back into a table
+serializeJSON(wert)|serializeJSON(value)|Tabelle als JSON|table as JSON
+formatTime(zeit, 24h)|formatTime(time, 24h)|Uhrzeit schön schreiben|format a time
+slowPrint(text)||Text langsam tippen|type text slowly
+slowWrite(text)||wie slowPrint ohne neue Zeile|like slowPrint without a new line
+pagedPrint(text)||langen Text seitenweise zeigen|show long text page by page
+tabulate(…)||Listen als Tabelle ausgeben|print lists as a table
+[parallel]
+waitForAll(funktion, …)|waitForAll(func, …)|mehrere gleichzeitig, bis alle fertig sind|run several at once until all are done
+waitForAny(funktion, …)|waitForAny(func, …)|mehrere gleichzeitig, bis eine fertig ist|run several at once until one is done
+[coroutine]
+create(funktion)|create(func)|Koroutine anlegen|create a coroutine
+resume(co, …)||fortsetzen|continue
+yield(…)||pausieren|pause
+status(co)||Zustand: "suspended", "running", "dead"|state: "suspended", "running", "dead"
+running()||laufende Koroutine|the running coroutine
+wrap(funktion)|wrap(func)|Koroutine als Funktion|coroutine as a function
+isyieldable()||darf hier pausiert werden?|can it pause here?
+[shell]
+run(programm, …)|run(program, …)|Programm starten|start a program
+exit()||Shell beenden|leave the shell
+dir()||aktueller Ordner|current folder
+setDir(ordner)|setDir(folder)|Ordner wechseln|change the folder
+path()||Suchpfad der Programme|program search path
+setPath(pfad)|setPath(path)|Suchpfad setzen|set the search path
+resolve(pfad)|resolve(path)|ganzer Pfad einer Datei|full path of a file
+resolveProgram(name)||Pfad eines Programms|path of a program
+programs()||alle Programme|all programs
+history()||frühere Befehle|earlier commands
+complete(zeile)|complete(line)|Vorschläge für eine Zeile|suggestions for a line
+setCompletion(programm, funktion)|setCompletion(program, func)|eigene Vorschläge für ein Programm|your own suggestions for a program
+[hw]
+getCpuUsage()||Auslastung der CPU (0–1)|CPU load (0–1)
+getCpuSpeed()||Tempo der CPU|CPU speed
+getRamUsed()||belegter Arbeitsspeicher|memory in use
+getRamTotal()||gesamter Arbeitsspeicher|total memory
+getRamUsage()||Arbeitsspeicher (0–1)|memory load (0–1)
+getStorageType()||"hdd", "ssd" oder "nvme"|"hdd", "ssd" or "nvme"
+getTemperature()||Temperatur in °C|temperature in °C
+getMaxTemperature()||höchste erlaubte Temperatur|highest allowed temperature
+getEnergy()||gespeicherter Strom in FE|stored energy in FE
+getEnergyCapacity()||Stromspeicher in FE|energy storage in FE
+getEnergyUsage()||Verbrauch in FE/t|usage in FE/t
+getDeviceEnergyUsage()||Verbrauch der angeschlossenen Geräte|usage of the connected devices
+isHeatEnabled()||ist Hitze eingeschaltet?|is heat enabled?
+isEnergyEnabled()||ist Strom eingeschaltet?|is energy enabled?
+getParts()||alle eingebauten Teile|all installed parts
+[gpu]
+bind(seite)|bind(side)|auf diesen Monitor zeichnen|draw on this monitor
+getBound()||welcher Monitor ist gewählt?|which monitor is selected?
+getResolution()||Breite und Höhe in Pixeln|width and height in pixels
+clear(farbe)|clear(color)|alles löschen oder einfärben|clear or fill everything
+setPixel(x, y, farbe)|setPixel(x, y, color)|Pixel setzen|set a pixel
+getPixel(x, y)||Farbe eines Pixels|color of a pixel
+fillRect(x, y, breite, höhe, farbe)|fillRect(x, y, width, height, color)|gefülltes Rechteck|filled rectangle
+drawRect(x, y, breite, höhe, farbe)|drawRect(x, y, width, height, color)|Rahmen|frame
+drawLine(x1, y1, x2, y2, farbe)|drawLine(x1, y1, x2, y2, color)|Linie|line
+drawCircle(x, y, radius, farbe, gefüllt)|drawCircle(x, y, radius, color, filled)|Kreis|circle
+drawImage(x, y, bild, faktor)|drawImage(x, y, image, scale)|kleines Bild|small image
+color(platz)|color(slot)|Farbe von Palettenplatz 0–254|color of palette slot 0–254
+setPaletteColor(platz, rgb)|setPaletteColor(slot, rgb)|Farbe auf der Palette ändern|change a palette color
+getPaletteColor(platz)|getPaletteColor(slot)|Farbe auf der Palette abfragen|get a palette color
+resetPalette()||Palette zurücksetzen|reset the palette
+getCellSize()||Pixel je Zeichen|pixels per character
+getMaxMonitors()||so viele Monitore schafft die Karte|monitors this card can handle
+getTier()||Stufe der Grafikkarte|tier of the graphics card
+getUsage()||Auslastung in Prozent|load in percent
+[network]
+isConnected()||hängt der Computer an einer Netzwerkleitung?|is the computer on a network conduit?
+getID()||eigene Computer-ID|own computer ID
+getComputers()||andere Computer im Netz|other computers in the network
+lookup(name)||ID zu einem Computernamen|ID for a computer name
+send(id, nachricht, protokoll)|send(id, message, protocol)|an einen Computer schicken|send to one computer
+broadcast(nachricht, protokoll)|broadcast(message, protocol)|an alle schicken|send to everyone
+receive(protokoll, sekunden)|receive(protocol, seconds)|auf eine Nachricht warten|wait for a message
+getEnergyUsage()||Verbrauch aller Geräte in FE/t|usage of all devices in FE/t
+getEnergyDevices()||Verbrauch je Gerät|usage per device
+getCooling()||Zustand der Wasserkühlung|state of the water cooling
+[enet]
+open()||Funkempfang einschalten|start receiving radio
+close()||Funkempfang ausschalten|stop receiving radio
+isOpen()||ist der Empfang an?|is receiving on?
+isAvailable()||ist ein Funkgerät mit Strom da?|is a powered radio connected?
+getRange()||größte Reichweite in Blöcken|longest range in blocks
+send(id, nachricht, protokoll)|send(id, message, protocol)|an einen Computer funken|send to one computer
+broadcast(nachricht, protokoll)|broadcast(message, protocol)|an alle in Reichweite|send to everyone in range
+receive(protokoll, sekunden)|receive(protocol, seconds)|auf eine Funknachricht warten|wait for a radio message
+host(protokoll, name)|host(protocol, name)|Dienst anbieten|offer a service
+unhost(protokoll)|unhost(protocol)|Dienst nicht mehr anbieten|stop offering a service
+lookup(protokoll, name)|lookup(protocol, name)|Computer mit diesem Dienst suchen|find computers with this service
+setKey(schlüssel)|setKey(key)|Funk verschlüsseln, nil = aus|encrypt radio, nil = off
+isEncrypted()||wird verschlüsselt?|is it encrypted?
+[broadcast]
+send(frequenz, daten)|send(frequency, data)|Daten auf einer Frequenz senden|send data on a frequency
+receive(frequenz, sekunden)|receive(frequency, seconds)|auf eine Sendung warten|wait for a broadcast
+open(frequenz)|open(frequency)|Frequenz abhören|listen to a frequency
+close(frequenz)|close(frequency)|nicht mehr abhören|stop listening
+isOpen(frequenz)|isOpen(frequency)|wird sie abgehört?|is it being listened to?
+getBandwidth()||Bytes pro Sekunde|bytes per second
+getSize(daten)|getSize(data)|Größe der Sendung in Byte|size of the broadcast in bytes
+[music]
+play(datei)|play(file)|Musikdatei abspielen|play a music file
+stop()||Musik beenden|stop the music
+pause()||anhalten|pause
+resume()||weiterspielen|continue
+getState()||was läuft gerade?|what is playing?
+isMusic(name)||ist das eine Musikdatei?|is this a music file?
+setVolume(lautstärke)|setVolume(volume)|Lautstärke 0–100|volume 0–100
+getVolume()||eingestellte Lautstärke|current volume
+setBass(wert)|setBass(value)|Bass 0–100, 50 = neutral|bass 0–100, 50 = neutral
+getBass()||eingestellter Bass|current bass
+setTreble(wert)|setTreble(value)|Höhen 0–100, 50 = neutral|treble 0–100, 50 = neutral
+getTreble()||eingestellte Höhen|current treble
+broadcast(frequenz)|broadcast(frequency)|Musik auf einer Frequenz senden|send music on a frequency
+tune(frequenz)|tune(frequency)|Frequenz empfangen|receive a frequency
+getTier()||Stufe der Soundkarte|tier of the sound card
+getMaxSpeakers()||so viele Lautsprecher schafft die Karte|speakers this card can handle
+[http]
+get(adresse)|get(address)|Text aus dem Internet holen|fetch text from the internet
+checkURL(adresse)|checkURL(address)|ist die Adresse erlaubt?|is the address allowed?
+resolve(adresse)|resolve(address)|Adresse des Rohtexts finden|find the address of the raw text
+[@monitor]
+write(text)||Text an der Cursorposition|text at the cursor position
+blit(text, farben, hintergrund)|blit(text, colors, background)|Text mit Farbe je Zeichen (0–f)|text with a color per character (0–f)
+clear()||Bildschirm leeren|clear the screen
+clearLine()||Zeile leeren|clear the line
+setCursorPos(x, y)||Cursor setzen|move the cursor
+getCursorPos()||Cursorposition: x, y|cursor position: x, y
+setCursorBlink(an)|setCursorBlink(on)|Cursor blinken lassen|let the cursor blink
+getCursorBlink()||blinkt der Cursor?|does the cursor blink?
+getSize()||Breite und Höhe in Zeichen|width and height in characters
+setTextScale(größe)|setTextScale(size)|Schriftgröße 0,5–5|text size 0.5–5
+getTextScale()||aktuelle Schriftgröße|current text size
+setTextColor(farbe)|setTextColor(color)|Schriftfarbe|text color
+getTextColor()||aktuelle Schriftfarbe|current text color
+setBackgroundColor(farbe)|setBackgroundColor(color)|Hintergrundfarbe|background color
+getBackgroundColor()||aktuelle Hintergrundfarbe|current background color
+getLine(zeile)|getLine(line)|Inhalt einer Zeile|content of a line
+scroll(zeilen)|scroll(lines)|Inhalt nach oben schieben|move the content up
+isColor()||sind Farben möglich?|are colors possible?
+[@speaker]
+playNote(instrument, lautstärke, note)|playNote(instrument, volume, note)|Ton wie beim Notenblock, Note 0–24|note block sound, note 0–24
+playSound(name, lautstärke, tonhöhe)|playSound(name, volume, pitch)|Minecraft-Geräusch abspielen|play a Minecraft sound
+[@subwoofer]
+setBass(wert)|setBass(value)|Bass einstellen|set the bass
+getBass()||eingestellter Bass|current bass
+[@radio]
+play()||Wiedergabe an|start playing
+stop()||Wiedergabe aus|stop playing
+next()||nächstes Lied|next song
+previous()||voriges Lied|previous song
+select(nummer)|select(number)|Lied aus list() spielen|play a song from list()
+list()||Titel aller Lieder|titles of all songs
+getState()||was läuft gerade?|what is playing?
+setFrequency(frequenz)|setFrequency(frequency)|Frequenz 1–99|frequency 1–99
+getFrequency()||eingestellte Frequenz|current frequency
+setMode(modus)|setMode(mode)|"play" oder "receive"|"play" or "receive"
+[@drive]
+isDiskPresent()||steckt ein Medium drin?|is a medium inserted?
+hasData()||kann man darauf speichern?|can it store data?
+getMountPath()||Ordner des Mediums, z. B. "disk"|folder of the medium, e.g. "disk"
+getDiskLabel()||Name des Mediums|name of the medium
+setDiskLabel(name)||Medium benennen|name the medium
+getDiskID()||Nummer des Mediums|number of the medium
+getMediaType()||"floppy" oder "usb"|"floppy" or "usb"
+getCapacity()||Größe in Byte|size in bytes
+ejectDisk()||auswerfen|eject
+[@inventory]
+size()||Anzahl der Plätze|number of slots
+list()||Inhalt: {name, count} je Platz|content: {name, count} per slot
+getItemDetail(platz)|getItemDetail(slot)|genaue Angaben zu einem Item|details about an item
+pushItems(ziel, platz, anzahl, zielplatz)|pushItems(target, slot, count, targetSlot)|Items in ein anderes Inventar schieben|move items to another inventory
+pullItems(quelle, platz, anzahl, zielplatz)|pullItems(source, slot, count, targetSlot)|Items aus einem anderen Inventar holen|get items from another inventory
+[@crazypc:tank]
+tanks()||Inhalt: {name, amount, capacity}|content: {name, amount, capacity}
+pushFluid(ziel, menge)|pushFluid(target, amount)|Flüssigkeit in einen anderen Tank pumpen|pump fluid to another tank
+pullFluid(quelle, menge)|pullFluid(source, amount)|Flüssigkeit aus einem anderen Tank holen|get fluid from another tank
+getBlock()||Name und Zustand des Blocks|name and state of the block
+getComparator()||Signal eines Komparators|signal of a comparator
+[@crazypc:creative_energy]
+getEnergy()||gespeicherter Strom in FE|stored energy in FE
+getEnergyCapacity()||Stromspeicher in FE|energy storage in FE
+getBlock()||Name und Zustand des Blocks|name and state of the block
+getComparator()||Signal eines Komparators|signal of a comparator
+[@router]
+getPorts()||Einstellungen der Farben|settings of the colors
+setPort(farbe, seite)|setPort(color, side)|Farbe auf "off", "a" oder "b"|set a color to "off", "a" or "b"
+getRules()||was darf durch?|what may pass?
+setRule(regel, erlaubt)|setRule(rule, allowed)|"messages", "devices" oder "storage"|"messages", "devices" or "storage"
+isWorking()||arbeitet das Gerät?|is the device working?
+isPowered()||hat es Strom?|does it have power?
+getEnergyUsage()||Verbrauch in FE/t|usage in FE/t
+[@chunk_anchor]
+setEnabled(an)|setEnabled(on)|ein- oder ausschalten|switch on or off
+isEnabled()||ist er eingeschaltet?|is it switched on?
+isActive()||hält er gerade Chunks geladen?|is it keeping chunks loaded?
+getStatus()||Zustand als Text|state as text
+getEnergy()||gespeicherter Strom in FE|stored energy in FE
+[event]
+key||Taste gedrückt: Nummer|key pressed: number
+key_up||Taste losgelassen|key released
+char||Zeichen getippt|character typed
+paste||Text eingefügt|text pasted
+mouse_click||Mausklick: Taste, x, y|mouse click: button, x, y
+mouse_up||Maustaste losgelassen|mouse button released
+mouse_drag||mit der Maus gezogen|mouse dragged
+mouse_scroll||Mausrad: Richtung, x, y|mouse wheel: direction, x, y
+monitor_touch||Monitor berührt: Seite, x, y|monitor touched: side, x, y
+monitor_resize||Monitor hat eine neue Größe|monitor changed size
+timer||Wecker abgelaufen: ID|timer finished: ID
+redstone||Redstone hat sich geändert|redstone changed
+peripheral||Gerät angeschlossen: Seite|device connected: side
+peripheral_detach||Gerät entfernt: Seite|device removed: side
+disk||Medium eingesteckt|medium inserted
+disk_eject||Medium ausgeworfen|medium ejected
+overheat||Computer ist zu heiß|computer is too hot
+network_message||Netzwerknachricht: Absender, Text|network message: sender, text
+enet_message||Funknachricht: Absender, Text|radio message: sender, text
+broadcast_message||Sendung empfangen|broadcast received
+music_end||Lied ist zu Ende|song has ended
+terminate||Strg+T gedrückt|Ctrl+T pressed

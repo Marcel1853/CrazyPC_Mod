@@ -112,7 +112,7 @@ public final class ModItems {
     public static final DeferredItem<de.marcel1853.crazypc.conduit.AdapterItem> CABLE_ADAPTER =
             ITEMS.registerItem("cable_adapter", de.marcel1853.crazypc.conduit.AdapterItem::new);
 
-    /** Upgrades für Anschlüsse von Item-Pipe und Wasserleitung: 4-, 16- und 64-fache Menge. */
+    /** Upgrades für Leitungsanschlüsse: 4-, 16- und 64-fache Menge bei Items und Wasser, 1,5-, 2- und 3-faches Tempo beim Strom. */
     public static final java.util.List<DeferredItem<Item>> CONDUIT_UPGRADES = java.util.stream.IntStream.rangeClosed(1, 3)
             .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
                     p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();

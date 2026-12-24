@@ -21,7 +21,9 @@ final class EditorApp extends OsApp {
     private final CodeView view = new CodeView();
     private final List<CodeView.Tab> tabs = new ArrayList<>();
     private CodeView.Tab current;
-    private final FlatButton run, save, welcomeNew, welcomeFiles;
+    private final EditorHints hints = new EditorHints();
+    private final FlatButton run, save;
+    private final EditorWelcome welcome;
     private boolean selecting, mapDrag;
 
     EditorApp(DesktopScreen os) {
@@ -29,8 +31,7 @@ final class EditorApp extends OsApp {
         explorer = new ExplorerPanel(os, this::open, this::create);
         run = new FlatButton(tr("   Ausführen"), Theme.OK, true, this::runCurrent);
         save = new FlatButton(tr("Speichern"), Theme.ACCENT, false, () -> save(current, null));
-        welcomeNew = new FlatButton(tr("Neue Datei"), Theme.ACCENT, true, explorer::newFile);
-        welcomeFiles = new FlatButton(tr("Dateien öffnen"), Theme.ACCENT, false, () -> os.show(os.files));
+        welcome = new EditorWelcome(explorer::newFile, () -> os.show(os.files));
     }
 
     @Override
@@ -71,13 +72,10 @@ final class EditorApp extends OsApp {
     }
 
     boolean hasUnsaved() {
-        for (CodeView.Tab t : tabs) if (t.buf.modified) return true;
-        return false;
+        return tabs.stream().anyMatch(t -> t.buf.modified);
     }
 
-    // ==================================================================
-    // Dateien
-    // ==================================================================
+    // ---------------- Dateien ----------------
 
     void open(String path) {
         for (CodeView.Tab t : tabs) {
@@ -113,6 +111,7 @@ final class EditorApp extends OsApp {
 
     private void select(CodeView.Tab t) {
         current = t;
+        hints.clear();
         if (t != null) explorer.reveal(t.path);
     }
 
@@ -149,9 +148,7 @@ final class EditorApp extends OsApp {
         else doClose.run();
     }
 
-    // ==================================================================
-    // Zeichnen
-    // ==================================================================
+    // ---------------- Zeichnen ----------------
 
     @Override
     public void render(GuiGraphicsExtractor g, int mx, int my) {
@@ -160,12 +157,13 @@ final class EditorApp extends OsApp {
         g.fill(ex, y, ex + ew, y + TABS, Theme.PANEL);
         g.fill(ex, y + TABS - 1, ex + ew, y + TABS, Theme.BORDER);
         if (current == null) {
-            drawWelcome(g, ex, ew, mx, my);
+            welcome.render(g, font(), ex, y + TABS, ew, h - TABS - 1, mx, my);
             return;
         }
         drawTabs(g, ex, ew, mx, my);
         view.render(g, font(), current, mx, my);
-        drawStatus(g, ex, ew);
+        EditorWelcome.status(g, font(), current, ex, y + h - STATUS - 1, ew, STATUS);
+        hints.render(g, font(), view, current, mx, my);
     }
 
     private void drawTabs(GuiGraphicsExtractor g, int ex, int ew, int mx, int my) {
@@ -195,45 +193,17 @@ final class EditorApp extends OsApp {
         Icons.play(g, run.x + 6, run.y + 3, 0xFF0B0E13);
     }
 
-    private void drawStatus(GuiGraphicsExtractor g, int ex, int ew) {
-        int sy = y + h - STATUS - 1;
-        g.fill(ex, sy, ex + ew, sy + STATUS, Theme.PANEL);
-        g.fill(ex, sy, ex + ew, sy + 1, Theme.BORDER);
-        EditorBuffer b = current.buf;
-        String left = (current.isLua() ? "Lua" : "Text") + tr("   Zeile ") + (b.line + 1) + tr(", Spalte ") + (b.col + 1);
-        if (b.hasSelection()) left += "   (" + b.selectedText().length() + tr(" ausgewählt)");
-        g.text(font(), left, ex + 6, sy + 3, Theme.MUTED, false);
-        String right = b.modified ? tr("● Nicht gespeichert") : tr("✓ Gespeichert");
-        g.text(font(), right, ex + ew - 6 - font().width(right), sy + 3, b.modified ? Theme.WARN : Theme.OK, false);
-    }
-
-    private void drawWelcome(GuiGraphicsExtractor g, int ex, int ew, int mx, int my) {
-        g.fill(ex, y + TABS, ex + ew, y + h - 1, CodeView.BG);
-        int cx = ex + ew / 2, cy = y + h / 2 - 50;
-        g.centeredText(font(), "CrazyOS Editor", cx, cy, Theme.TEXT);
-        g.centeredText(font(), tr("Programme in Lua schreiben und starten"), cx, cy + 12, Theme.MUTED);
-        welcomeNew.at(cx - 86, cy + 30, 82, 16);
-        welcomeFiles.at(cx + 4, cy + 30, 82, 16);
-        welcomeNew.draw(g, font(), mx, my);
-        welcomeFiles.draw(g, font(), mx, my);
-        String[][] keys = {{tr("Strg+S"), tr("Speichern")}, {"F5", tr("Ausführen")}, {tr("Strg+Z / Strg+Y"), tr("Rückgängig / Wiederholen")},
-                {tr("Strg+/"), tr("Auskommentieren")}, {"Tab / Shift+Tab", tr("Einrücken / Ausrücken")}, {tr("Strg+W"), tr("Tab schließen")}};
-        int ky = cy + 62;
-        for (String[] k : keys) {
-            g.text(font(), k[0], cx - 4 - font().width(k[0]), ky, Theme.ACCENT, false);
-            g.text(font(), k[1], cx + 4, ky, Theme.MUTED, false);
-            ky += 11;
-        }
-    }
-
-    // ==================================================================
-    // Eingabe
-    // ==================================================================
+    // ---------------- Eingabe ----------------
 
     @Override
     public boolean mouseClicked(double mx, double my, int button, boolean doubleClick) {
+        if (current != null && hints.contains(mx, my)) {
+            hints.click(current.buf, my);
+            return edited();
+        }
+        hints.clear();
         if (explorer.mouseClicked(mx, my)) return true;
-        if (current == null) return welcomeNew.click(mx, my) || welcomeFiles.click(mx, my);
+        if (current == null) return welcome.click(mx, my);
         if (run.click(mx, my) || save.click(mx, my)) return true;
         if (my >= y && my < y + TABS) {
             int tx = x + EXPLORER_W;
@@ -292,7 +262,7 @@ final class EditorApp extends OsApp {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double amount) {
-        if (explorer.mouseScrolled(mx, my, amount)) return true;
+        if (hints.mouseScrolled(mx, my, amount) || explorer.mouseScrolled(mx, my, amount)) return true;
         if (current != null && view.contains(mx, my)) view.scroll(current, amount);
         return true;
     }
@@ -309,6 +279,14 @@ final class EditorApp extends OsApp {
         }
         if (current == null || current.loading) return false;
         EditorBuffer b = current.buf;
+        if (!ctrl && !shift && hints.keyPressed(b, k)) {
+            return edited();
+        }
+        if (ctrl && k == InputConstants.KEY_SPACE) {
+            hints.update(view, current, true, true);
+            return true;
+        }
+        int before = b.version;
         if (ctrl) {
             switch (letter) {
                 case 's' -> save(current, null);
@@ -343,9 +321,24 @@ final class EditorApp extends OsApp {
         } else if (!navigate(b, k, shift, false)) {
             return false;
         }
-        view.touched();
-        if (current != null) view.reveal(font(), current);
+        if (current == null) return true;
+        edited();
+        // Löschen passt die offene Liste an, alles andere schließt sie
+        hints.update(view, current, k == InputConstants.KEY_BACKSPACE && !ctrl && hints.open() && b.version != before, false);
         return true;
+    }
+
+    private boolean edited() {
+        view.touched();
+        view.reveal(font(), current);
+        return true;
+    }
+
+    /** Esc schließt zuerst die Vorschläge. */
+    boolean escape() {
+        boolean open = hints.open();
+        hints.clear();
+        return open;
     }
 
     /** Cursortasten, Löschen, Enter, Tab. */
@@ -401,8 +394,8 @@ final class EditorApp extends OsApp {
         int cp = e.codepoint();
         if (cp < 32 || cp == 127) return false;
         current.buf.insert(e.codepointAsString());
-        view.touched();
-        view.reveal(font(), current);
+        edited();
+        hints.update(view, current, true, false);
         return true;
     }
 }

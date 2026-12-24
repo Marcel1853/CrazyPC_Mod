@@ -84,6 +84,7 @@ public class WikiView {
         hoverText = null;
         g.fill(x, y, x + w, y + h, Theme.SCREEN);
         sidebar.render(g, x, y, h, current, mx, my);
+        hoverText = sidebar.hoverText;
         WikiPages.Page page = page();
         if (page == null) {
             g.text(font, WikiPages.tr("wiki.crazypc.no_pages"), pageLeft() + PAD, y + PAD, Theme.MUTED, false);

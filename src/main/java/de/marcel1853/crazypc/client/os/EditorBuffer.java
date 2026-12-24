@@ -150,6 +150,22 @@ final class EditorBuffer {
         lines.set(line, cur() + tail);
     }
 
+    /** Ersetzt den Text der Zeile ab Spalte from bis zum Cursor; „¦“ im neuen Text ist die Stelle für den Cursor. */
+    void replaceBefore(int from, String text) {
+        String indent = cur().substring(0, cur().length() - cur().stripLeading().length());
+        if (indent.length() > from) indent = indent.substring(0, from);
+        text = text.replace("\n", "\n" + indent);
+        int mark = text.indexOf('¦');
+        anchorLine = line;
+        anchorCol = from;
+        breakUndoGroup();
+        insert(text.replace("¦", ""));
+        breakUndoGroup();
+        if (mark < 0) return;
+        String rest = text.substring(mark + 1);
+        for (int i = 0; i < rest.length(); i++) left(false);
+    }
+
     /** Neue Zeile mit gleicher Einrückung (nach do/then/function/{ eine Stufe mehr). */
     void newline() {
         String before = cur().substring(0, col);

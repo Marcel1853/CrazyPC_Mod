@@ -15,7 +15,7 @@ record ConnectorContainer(ConduitBlockEntity conduit, Direction side, IntSupplie
     }
 
     private boolean usable() {
-        return ConduitMenu.filters(type.getAsInt());
+        return ConduitMenu.filters(type.getAsInt()) || type.getAsInt() == ConduitTypes.POWER;
     }
 
     @Override

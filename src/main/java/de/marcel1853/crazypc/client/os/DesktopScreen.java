@@ -349,6 +349,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         if (dialog != null) return dialog.keyPressed(e);
         if (e.isEscape()) {
             if (shell.focused() == wiki && wiki.keyPressed(e)) return true; // Esc leert zuerst die Wiki-Suche
+            if (shell.focused() == editor && editor.escape()) return true;   // … und schließt zuerst die Vorschläge
             return super.keyPressed(e);
         }
         if (computer.state == ClientComputer.OFF) return true;

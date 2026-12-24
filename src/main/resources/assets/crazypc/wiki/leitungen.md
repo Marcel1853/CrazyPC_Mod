@@ -43,6 +43,7 @@ Der Pfeil am Kästchen zeigt die Richtung. Sind beide Schalter aus, ist die Leit
 | **Verteilung** (Items, Wasser) | welches Ziel beim Entnehmen zuerst dran ist: *reihum*, *nächstes*, *fernstes* oder *zufällig* |
 | **Filter** (Items, Wasser) | bis zu 9 Items; *Nur diese* oder *Alles außer*. Bei Wasser klickst du mit einem vollen Eimer hinein. Das Item wird nicht verbraucht. |
 | **Upgrade** (Items, Wasser) | Leitungs-Upgrade I, II oder III am Entnahme-Anschluss: 4-, 16- oder 64-fache Menge |
+| **Upgrade** (Strom) | ein Leitungs-Upgrade an einem Anschluss macht das ganze [Stromnetz](stromnetz) 1,5-, 2- oder 3-mal so schnell |
 
 > Tipp: So trennst du einzelne Geräte vom Netz, ohne die Leitung umzulegen.
 

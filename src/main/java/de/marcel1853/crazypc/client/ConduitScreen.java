@@ -111,6 +111,8 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         for (Button b : buttons()) draw(g, b, hover != null && hover.action == b.action);
         if (menu.hasFilter()) {
             for (int i = 0; i < ConnectorSettings.FILTER; i++) slot(g, ConduitMenu.FILTER_X + i * 18, ConduitMenu.FILTER_Y, Theme.alpha(Theme.ACCENT, 0x66));
+        }
+        if (menu.hasUpgrade()) {
             slot(g, ConduitMenu.UPGRADE_X, ConduitMenu.UPGRADE_Y, Theme.alpha(Theme.WARN, 0x99));
         }
         g.fill(leftPos + 8, topPos + 139, leftPos + imageWidth - 8, topPos + 140, Theme.BORDER);
@@ -142,6 +144,10 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         g.text(font, icon(type).getHoverName(), 8, 22, Theme.MUTED, false);
         boolean closed = off == ConduitGeometry.OFF, redstone = type == ConduitTypes.REDSTONE;
         if (redstone) g.text(font, tr("Signalstärke: ") + menu.signal(), 8, 82, menu.signal() > 0 ? Theme.TEXT : Theme.MUTED, false);
+        if (type == ConduitTypes.POWER) {
+            g.text(font, tr("Upgrade fürs Stromnetz"), 8, 98, Theme.TEXT, false);
+            g.text(font, tr("höchstens ") + String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", menu.powerLimit()) + " FE/t", 8, 109, Theme.MUTED, false);
+        }
         String state = closed ? tr("getrennt") : !menu.directional(now) ? "" : off == 0 ? tr("beides")
                 : redstone ? off == ConduitGeometry.NO_INSERT ? tr("nur aufnehmen") : tr("nur ausgeben")
                 : off == ConduitGeometry.NO_INSERT ? tr("nur Entnehmen") : tr("nur Einfügen");
@@ -156,10 +162,15 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         if (tab >= 0) g.setTooltipForNextFrame(font, icon(menu.type(tab)).getHoverName(), mouseX, mouseY);
         else if (b != null) g.setTooltipForNextFrame(font, Component.literal(b.help), mouseX, mouseY);
         else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index <= ConnectorSettings.UPGRADE) {
-            String help = hoveredSlot.index == ConnectorSettings.UPGRADE ? tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge")
+            String help = hoveredSlot.index == ConnectorSettings.UPGRADE ? upgradeHelp()
                     : menu.type(menu.selected()) == ConduitTypes.WATER ? tr("Filter: mit einem vollen Eimer anklicken") : tr("Filter: mit einem Item anklicken (es wird nicht verbraucht)");
             g.setTooltipForNextFrame(font, Component.literal(help), mouseX, mouseY);
         }
+    }
+
+    private String upgradeHelp() {
+        return menu.type(menu.selected()) == ConduitTypes.POWER ? tr("Leitungs-Upgrade: 1,5-, 2- oder 3-faches Tempo, eines reicht fürs ganze Netz")
+                : tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge");
     }
 
     private void press(int slot, int action) {

@@ -54,6 +54,11 @@ public final class LuaHighlighter {
         }
     }
 
+    /** Zustand an dieser Stelle, siehe {@link #states}. */
+    int stateAfter(EditorBuffer buf, int line, int col) {
+        return scan(buf.lines.get(line).substring(0, col), line < states.length ? states[line] : 0, null);
+    }
+
     List<Span> spans(EditorBuffer buf, int lineIndex) {
         List<Span> out = new ArrayList<>();
         scan(buf.lines.get(lineIndex), lineIndex < states.length ? states[lineIndex] : 0, out);

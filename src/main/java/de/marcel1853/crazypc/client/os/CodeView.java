@@ -272,6 +272,17 @@ final class CodeView {
         return new int[]{l, col};
     }
 
+    /** Bildschirmposition des Cursors (obere linke Ecke). */
+    int[] caret(Font font, Tab t) {
+        return new int[]{x + gutter(font, t) - t.scrollX + font.width(t.buf.cur().substring(0, t.buf.col)), y + PAD + (t.buf.line - t.scrollY) * LINE_H};
+    }
+
+    /** Steht der Cursor in einem Kommentar oder Text über mehrere Zeilen? */
+    boolean insideLongText(Tab t) {
+        highlighter.update(t.buf);
+        return highlighter.stateAfter(t.buf, t.buf.line, t.buf.col) != 0;
+    }
+
     boolean contains(double mx, double my) {
         return mx >= x && mx < x + w && my >= y && my < y + h;
     }

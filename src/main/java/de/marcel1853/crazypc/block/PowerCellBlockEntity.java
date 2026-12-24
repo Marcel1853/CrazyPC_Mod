@@ -17,7 +17,8 @@ import java.util.List;
 public class PowerCellBlockEntity extends StorageBlockEntity {
     public static final int CAPACITY = 500_000, RATE = 10_000;
 
-    public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, RATE, RATE) {
+    /** Inhalt dieses Blocks; das Tempo begrenzt erst {@link #battery}. */
+    public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, CAPACITY, CAPACITY) {
         @Override
         protected void onEnergyChanged(int previous) {
             setChanged();

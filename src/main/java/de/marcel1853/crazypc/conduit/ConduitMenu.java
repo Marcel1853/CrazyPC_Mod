@@ -5,6 +5,7 @@ import de.marcel1853.crazypc.conduit.ConnectorSettings.Spread;
 import de.marcel1853.crazypc.core.init.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -23,16 +24,16 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Fenster eines Geräteanschlusses (wie bei Ender IO): ein Reiter je Leitung. Strom, Items und Wasser am Tank haben Einfügen
- * und Entnehmen, Netzwerk und Kühlkreislauf nur verbunden oder getrennt. Redstone gibt es überall außer an der Redstone-Leitung selbst, Verteilung, Filter und
- * Upgrade bei Items und Wasser.
+ * und Entnehmen, Netzwerk und Kühlkreislauf nur verbunden oder getrennt. Redstone gibt es überall außer an der Redstone-Leitung selbst, Verteilung und
+ * Filter bei Items und Wasser, das Upgrade dort und beim Strom.
  */
 public class ConduitMenu extends AbstractContainerMenu {
     /** Knöpfe, siehe {@link #button}. */
     public static final int INSERT = 0, EXTRACT = 1, CONNECT = 2, REDSTONE = 3, SPREAD = 4, DENY = 5, EXACT = 6, SELECT = 7;
     /** Lage der Plätze im Fenster. */
     public static final int FILTER_X = 12, FILTER_Y = 119, UPGRADE_X = 158, UPGRADE_Y = 99, INV_X = 12, INV_Y = 144;
-    /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5 | Richtung &lt;&lt; 7, dann der offene Reiter und seine Einstellungen. */
-    private static final int DATA = 6;
+    /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5 | Richtung &lt;&lt; 7, dann der offene Reiter, seine Einstellungen und das Tempo des Stromnetzes. */
+    private static final int DATA = 7;
 
     private final ContainerData data;
     private final @Nullable ConduitBlockEntity conduit;   // nur auf dem Server
@@ -56,6 +57,7 @@ public class ConduitMenu extends AbstractContainerMenu {
                     ConnectorSettings s = be.settings(selected, side);
                     return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0) | be.signalPower() << 6;
                 }
+                if (i == 6) return selectedType() == ConduitTypes.POWER && be.getLevel() instanceof ServerLevel sl ? PowerNetworks.limit(sl, be.getBlockPos()) / 100 : 0;
                 int type = ConduitGeometry.slotType(be.slots(), i);
                 if (type < 0 || !be.accepted(type, side)) return 0;
                 boolean directional = type == ConduitTypes.POWER || type == ConduitTypes.ITEMS || type == ConduitTypes.REDSTONE || type == ConduitTypes.WATER && be.tankAt(side);
@@ -86,7 +88,7 @@ public class ConduitMenu extends AbstractContainerMenu {
 
             @Override
             public boolean isActive() {
-                return hasFilter();
+                return hasUpgrade();
             }
         });
         addStandardInventorySlots(inv, INV_X, INV_Y);
@@ -157,7 +159,17 @@ public class ConduitMenu extends AbstractContainerMenu {
         return type == ConduitTypes.ITEMS || type == ConduitTypes.WATER;
     }
 
-    /** Zeigt der offene Reiter Verteilung, Filter und Upgrade? */
+    /** Zeigt der offene Reiter den Upgrade-Platz? */
+    public boolean hasUpgrade() {
+        return hasFilter() || selectedType() == ConduitTypes.POWER;
+    }
+
+    /** Strom: So viel FE pro Tick schafft das Netz höchstens. */
+    public int powerLimit() {
+        return data.get(6) * 100;
+    }
+
+    /** Zeigt der offene Reiter Verteilung und Filter? */
     public boolean hasFilter() {
         return filters(selectedType()) && directional(selected());
     }
@@ -241,7 +253,7 @@ public class ConduitMenu extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
-        if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasFilter()) return ItemStack.EMPTY;
+        if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasUpgrade()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         int first = ConnectorSettings.SIZE;
         if (index == ConnectorSettings.UPGRADE || ConnectorSettings.tier(stack) > 0) {

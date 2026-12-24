@@ -36,6 +36,18 @@ Then choose the look under **Settings**. It only applies to you. If a computer d
 
 In the command center, **Alt+1** to **Alt+6** switch between areas.
 
+## Suggestions while writing
+In Lua files the editor shows a list of matching functions, variables and building blocks while you type, with a short explanation next to it.
+
+| Key | Effect |
+|---|---|
+| **↑** / **↓** | select |
+| **Tab** or **Enter** | insert, a mouse click works too |
+| **Esc** | close the list |
+| **Ctrl+Space** | open the list at any time |
+
+After a dot you get the functions of the library or device: after `local m = peripheral.find("monitor")`, typing `m.` suggests everything a monitor can do. Inside quotes you get sides, device types and [events](ereignisse). Inside the parentheses you see what the function needs.
+
 ## Editor shortcuts
 | Key | Effect |
 |---|---|

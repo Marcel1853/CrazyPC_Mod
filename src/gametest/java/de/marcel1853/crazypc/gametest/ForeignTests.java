@@ -65,6 +65,31 @@ final class ForeignTests {
         });
     }
 
+    /** Leitungs-Upgrade am Stromanschluss: Powercell lädt mit Stufe II doppelt so schnell, das Item kommt beim Abbau zurück. */
+    static void upgrade(GameTestHelper h) {
+        BlockPos a = new BlockPos(2, 1, 1), b = new BlockPos(2, 1, 4);
+        for (BlockPos p : new BlockPos[]{a, b}) {
+            h.setBlock(p.west(), ModBlocks.CREATIVE_ENERGY.get());
+            h.setBlock(p.east(), ModBlocks.POWER_CELL.get());
+            ConduitTests.line(h, p, ConduitTypes.POWER);
+        }
+        ConduitBlockEntity fast = h.getBlockEntity(b, ConduitBlockEntity.class);
+        fast.editSettings(ConduitTypes.POWER, Direction.WEST).items.set(de.marcel1853.crazypc.conduit.ConnectorSettings.UPGRADE,
+                new net.minecraft.world.item.ItemStack(de.marcel1853.crazypc.core.init.ModItems.CONDUIT_UPGRADES.get(1).get()));
+        fast.settingsChanged();
+        PowerCellBlockEntity slow = h.getBlockEntity(a.east(), PowerCellBlockEntity.class), quick = h.getBlockEntity(b.east(), PowerCellBlockEntity.class);
+        h.runAfterDelay(2, () -> {
+            int s = slow.energy.getAmountAsInt(), q = quick.energy.getAmountAsInt();
+            h.runAfterDelay(10, () -> {
+                int ds = slow.energy.getAmountAsInt() - s, dq = quick.energy.getAmountAsInt() - q;
+                h.assertTrue(ds == 10 * PowerCellBlockEntity.RATE && dq == 2 * ds, "ohne " + ds + ", mit Upgrade " + dq);
+                h.destroyBlock(b);
+                h.assertItemEntityPresent(de.marcel1853.crazypc.core.init.ModItems.CONDUIT_UPGRADES.get(1).get(), b, 2);
+                h.succeed();
+            });
+        });
+    }
+
     /** Ohne Radiator und Kühler: Lava wird abgepumpt (Quellen verschwinden), Wasser bleibt stehen; nichts mischt sich. */
     static void pumpe(GameTestHelper h) {
         BlockPos lava = new BlockPos(1, 1, 1), pump = lava.east(2), far = pump.east(2), water = new BlockPos(1, 1, 5), pump2 = water.east();

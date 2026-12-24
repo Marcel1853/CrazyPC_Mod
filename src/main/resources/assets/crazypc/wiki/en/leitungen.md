@@ -43,6 +43,7 @@ The arrow on the box shows the direction. With both switches off, the line is di
 | **Distribution** (items, water) | which target comes first when extracting: *in turn*, *nearest*, *farthest* or *random* |
 | **Filter** (items, water) | up to 9 items; *only these* or *all except*. For water, click with a full bucket. The item is not used up. |
 | **Upgrade** (items, water) | conduit upgrade I, II or III at the extracting connector: 4, 16 or 64 times the amount |
+| **Upgrade** (power) | one conduit upgrade at one connector makes the whole [power network](stromnetz) 1.5, 2 or 3 times as fast |
 
 > Tip: This way you cut single devices off the network without relaying the line.
 

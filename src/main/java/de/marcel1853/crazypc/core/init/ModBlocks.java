@@ -26,7 +26,7 @@ public final class ModBlocks {
     private ModBlocks() {
     }
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CrazyPC.MODID);
+    public static final de.marcel1853.crazypc.port.PortBlocks BLOCKS = new de.marcel1853.crazypc.port.PortBlocks(CrazyPC.MODID);
 
     private static BlockBehaviour.Properties machine(BlockBehaviour.Properties p) {
         return p.mapColor(MapColor.STONE).strength(2.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops()
@@ -153,7 +153,7 @@ public final class ModBlocks {
             BLOCKS.registerBlock("rail_signal", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.rail.RailSignal::new, false), p -> machine(p).lightLevel(s -> 4));
 
     private static BlockBehaviour.Properties rail(BlockBehaviour.Properties p) {
-        return p.noCollision().strength(0.7f).sound(SoundType.METAL);
+        return p.noCollission().strength(0.7f).sound(SoundType.METAL);
     }
 
     /** Türschlösser: Kartenleser und Nummernpad, so schwer abzubauen wie der Sicherheitsblock. */

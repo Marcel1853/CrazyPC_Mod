@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Block;
  * Standfuß für Monitore: Rechtsklick auf einen Monitorblock setzt den Fuß unten hinter den Bildschirm, Schleichen +
  * Rechtsklick nimmt ihn wieder ab. Bei großen Bildschirmen wählst du selbst, unter welchen Blöcken ein Fuß steht.
  */
-public class MonitorStandItem extends Item {
+public class MonitorStandItem extends de.marcel1853.crazypc.port.PortItem {
     public MonitorStandItem(Properties properties) {
         super(properties);
     }

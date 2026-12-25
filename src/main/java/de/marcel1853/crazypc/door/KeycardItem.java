@@ -12,13 +12,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
 import java.util.function.Consumer;
 
 /** Keycard: Ihre feste Nummer bekommt sie, wenn sie zum ersten Mal an einen Kartenleser gehalten wird. */
-public class KeycardItem extends Item {
+public class KeycardItem extends de.marcel1853.crazypc.port.PortItem {
     public KeycardItem(Properties properties) {
         super(properties);
     }
@@ -29,7 +29,7 @@ public class KeycardItem extends Item {
 
     /** Schleichen + Rechtsklick: Karte an sich binden, noch einmal löst sie wieder. */
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult portUse(Level level, Player player, InteractionHand hand) {
         if (!player.isSecondaryUseActive()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         ItemStack stack = player.getItemInHand(hand);
@@ -43,7 +43,7 @@ public class KeycardItem extends Item {
             else {
                 ItemStack one = stack.split(1);
                 one.set(ModComponents.CARD_OWNER.get(), PlayerRef.of(player));
-                player.handleExtraItemsCreatedOnUse(one);
+                player.getInventory().placeItemBackInInventory(one);
             }
             DoorLock.say(sp, "card_bound", player.getScoreboardName());
         }
@@ -61,7 +61,7 @@ public class KeycardItem extends Item {
         }
         ItemStack one = stack.split(1);
         one.set(ModComponents.CARD_ID.get(), fresh);
-        player.handleExtraItemsCreatedOnUse(one);
+        player.getInventory().placeItemBackInInventory(one);
         return fresh;
     }
 

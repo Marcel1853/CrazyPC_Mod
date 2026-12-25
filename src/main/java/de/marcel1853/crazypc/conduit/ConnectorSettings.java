@@ -7,10 +7,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.FluidUtil;
+import de.marcel1853.crazypc.port.ItemResource;
 
 /** Was man am Anschluss einer Leitung außer Einfügen/Entnehmen einstellt: Redstone, Verteilung, Filter, Upgrade. */
 public final class ConnectorSettings {
@@ -101,7 +101,7 @@ public final class ConnectorSettings {
         out.putInt("Spread", spread.ordinal());
         out.putBoolean("Deny", deny);
         out.putBoolean("Exact", exact);
-        net.minecraft.world.ContainerHelper.saveAllItems(out, items);
+        de.marcel1853.crazypc.port.ContainerHelper.saveAllItems(out, items);
     }
 
     static ConnectorSettings load(ValueInput in) {
@@ -110,7 +110,7 @@ public final class ConnectorSettings {
         s.spread = Spread.values()[Math.floorMod(in.getIntOr("Spread", 0), 4)];
         s.deny = in.getBooleanOr("Deny", false);
         s.exact = in.getBooleanOr("Exact", false);
-        net.minecraft.world.ContainerHelper.loadAllItems(in, s.items);
+        de.marcel1853.crazypc.port.ContainerHelper.loadAllItems(in, s.items);
         return s;
     }
 }

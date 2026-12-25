@@ -3,7 +3,7 @@ package de.marcel1853.crazypc.client.os;
 import de.marcel1853.crazypc.client.TerminalView;
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.computer.Terminal;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 import java.util.regex.Pattern;
 

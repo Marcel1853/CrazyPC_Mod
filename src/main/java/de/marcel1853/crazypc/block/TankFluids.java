@@ -2,9 +2,9 @@ package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.core.init.ModFluids;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.FluidResource;
+import de.marcel1853.crazypc.port.TransactionContext;
 
 /** Der ganze Tank (alle verbundenen Blöcke) als Flüssigkeitsbehälter für NeoForge. */
 public record TankFluids(TankBlockEntity tank) implements ResourceHandler<FluidResource> {

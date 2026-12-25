@@ -17,19 +17,19 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.security.PlayerRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.component.DataComponentGetter;
+import de.marcel1853.crazypc.port.DataComponentGetter;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
+import de.marcel1853.crazypc.port.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 
 import java.util.ArrayList;
 import java.util.Collections;

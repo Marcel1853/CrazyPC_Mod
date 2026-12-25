@@ -11,7 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  * Weiche: Von der Spitze aus geht es geradeaus oder auf den Abzweig. Wer von hinten kommt, fährt immer zur Spitze durch.
  * Solange eine Lore darauf ist, bleibt sie verriegelt und stellt sich erst danach um.
  */
-public class RailSwitchBlock extends BaseRailBlock implements EntityBlock, ConduitTarget {
+public class RailSwitchBlock extends de.marcel1853.crazypc.port.PortRailBlock implements EntityBlock, ConduitTarget {
     /** Fahrtrichtung geradeaus, von der Spitze weg. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
@@ -127,9 +127,9 @@ public class RailSwitchBlock extends BaseRailBlock implements EntityBlock, Condu
         if (!(player instanceof ServerPlayer p) || !(level.getBlockEntity(pos) instanceof RailSwitch be)) return InteractionResult.SUCCESS;
         if (p.isSecondaryUseActive()) {
             if (Track.carts(level, pos).isEmpty()) level.setBlock(pos, state.cycle(LEFT), Block.UPDATE_ALL);
-            else p.sendOverlayMessage(Component.translatable("message.crazypc.rail_switch_locked"));
+            else p.displayClientMessage(Component.translatable("message.crazypc.rail_switch_locked"), true);
         } else {
-            p.sendOverlayMessage(Component.translatable("message.crazypc.rail_switch_" + (be.branch() ? "branch" : "straight")));
+            p.displayClientMessage(Component.translatable("message.crazypc.rail_switch_" + (be.branch() ? "branch" : "straight")), true);
         }
         return InteractionResult.SUCCESS;
     }

@@ -19,7 +19,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.BooleanSupplier;
 
 /** Menü zum Ein- und Ausbauen der Teile – für den Computerblock (8 Plätze) und Server-Blades (10 Plätze, 4 × RAM). */
-public class ComputerMenu extends AbstractContainerMenu {
+public class ComputerMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int DATA_COUNT = 7;
     /** Knopf „Einschub entnehmen“ (nur bei Blades). */
     public static final int BUTTON_EJECT = 0;

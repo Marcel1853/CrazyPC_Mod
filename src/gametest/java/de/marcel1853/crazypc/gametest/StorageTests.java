@@ -11,8 +11,8 @@ import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.core.init.ModBlocks;
 import de.marcel1853.crazypc.menu.StorageMenu;
 import net.minecraft.core.BlockPos;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.Transaction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.inventory.SimpleContainerData;
 
@@ -36,8 +36,8 @@ final class StorageTests {
         h.setBlock(new BlockPos(4, 1, 1), ModBlocks.POWER_CELL.get());
         h.setBlock(new BlockPos(4, 2, 1), ModBlocks.POWER_CELL.get());
         h.succeedWhen(() -> {
-            PowerCellBlockEntity low = h.getBlockEntity(new BlockPos(4, 1, 1), PowerCellBlockEntity.class);
-            PowerCellBlockEntity high = h.getBlockEntity(new BlockPos(4, 2, 1), PowerCellBlockEntity.class);
+            PowerCellBlockEntity low = de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(4, 1, 1), PowerCellBlockEntity.class);
+            PowerCellBlockEntity high = de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(4, 2, 1), PowerCellBlockEntity.class);
             h.assertTrue(low.energy.getAmountAsInt() > 0 && high.energy.getAmountAsInt() > 0, "Ladung nicht verteilt");
             h.assertTrue(Math.abs(low.energy.getAmountAsInt() - high.energy.getAmountAsInt()) <= PowerCellBlockEntity.RATE,
                     "ungleich: " + low.energy.getAmountAsInt() + " / " + high.energy.getAmountAsInt());
@@ -57,20 +57,20 @@ final class StorageTests {
         }
         h.runAfterDelay(2, () -> {
             for (int x = 1; x <= 2; x++) for (int y = 1; y <= 3; y++) {
-                h.getBlockEntity(new BlockPos(x, y, 1), PowerCellBlockEntity.class).energy.set(x == 1 && y == 1 ? 0 : PowerCellBlockEntity.CAPACITY);
+                de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(x, y, 1), PowerCellBlockEntity.class).energy.set(x == 1 && y == 1 ? 0 : PowerCellBlockEntity.CAPACITY);
             }
-            h.getBlockEntity(new BlockPos(4, 1, 1), TankBlockEntity.class).fill(40 * TankBlockEntity.BUCKET);
+            de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(4, 1, 1), TankBlockEntity.class).fill(40 * TankBlockEntity.BUCKET);
             for (int x = 1; x <= 2; x++) for (int y = 1; y <= 3; y++) {
-                var e = level.getCapability(Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(x, y, 1)), null);
+                var e = Capabilities.find(level, Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(x, y, 1)), null);
                 h.assertTrue(e.getAmountAsLong() == 2_500_000 && e.getCapacityAsLong() == 3_000_000, "Batterie: " + e.getAmountAsLong() + " / " + e.getCapacityAsLong());
-                var f = level.getCapability(Capabilities.Fluid.BLOCK, h.absolutePos(new BlockPos(x + 3, y, 1)), null);
+                var f = Capabilities.find(level, Capabilities.Fluid.BLOCK, h.absolutePos(new BlockPos(x + 3, y, 1)), null);
                 h.assertTrue(f.getAmountAsLong(0) == 40_000 && f.getCapacityAsLong(0, f.getResource(0)) == 96_000, "Tank: " + f.getAmountAsLong(0));
             }
             // Licht geht durch den Tank wie durch Glas, durch die Powercell nicht
             var glass = level.getBlockState(h.absolutePos(new BlockPos(4, 1, 1)));
-            h.assertTrue(glass.getLightDampening() == 0 && glass.getShadeBrightness(level, h.absolutePos(new BlockPos(4, 1, 1))) == 1, "Tank wirft Schatten");
+            h.assertTrue(glass.getLightBlock(level, h.absolutePos(new BlockPos(4, 1, 1))) == 0 && glass.getShadeBrightness(level, h.absolutePos(new BlockPos(4, 1, 1))) == 1, "Tank wirft Schatten");
             // Am leeren Block kommt der Strom aus der übrigen Batterie, abgebrochene Übertragungen ändern nichts
-            var e = level.getCapability(Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(1, 1, 1)), null);
+            var e = Capabilities.find(level, Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(1, 1, 1)), null);
             try (Transaction tx = Transaction.openRoot()) {
                 h.assertTrue(e.extract(50_000, tx) == PowerCellBlockEntity.RATE, "Entnahme");
             }
@@ -90,12 +90,12 @@ final class StorageTests {
         h.setBlock(low, ModBlocks.TANK.get());
         h.setBlock(high, ModBlocks.TANK.get());
         h.runAfterDelay(2, () -> {
-            TankBlockEntity top = h.getBlockEntity(high, TankBlockEntity.class);
+            TankBlockEntity top = de.marcel1853.crazypc.gametest.PortTests.be(h, high, TankBlockEntity.class);
             h.assertTrue(top.fill(20 * TankBlockEntity.BUCKET) == 20 * TankBlockEntity.BUCKET, "nicht alles passte hinein");
         });
         h.runAfterDelay(4, () -> h.succeedWhen(() -> {
-            TankBlockEntity bottom = h.getBlockEntity(low, TankBlockEntity.class);
-            TankBlockEntity top = h.getBlockEntity(high, TankBlockEntity.class);
+            TankBlockEntity bottom = de.marcel1853.crazypc.gametest.PortTests.be(h, low, TankBlockEntity.class);
+            TankBlockEntity top = de.marcel1853.crazypc.gametest.PortTests.be(h, high, TankBlockEntity.class);
             h.assertTrue(bottom.water() == TankBlockEntity.CAPACITY, "unten: " + bottom.water());
             h.assertTrue(top.water() == 4 * TankBlockEntity.BUCKET, "oben: " + top.water());
             h.assertTrue(bottom.look() == 16 && top.look() == 4, "Füllstand: " + bottom.look() + " / " + top.look());
@@ -116,25 +116,25 @@ final class StorageTests {
         h.setBlock(tank, ModBlocks.TANK.get());
         h.setBlock(tank.above(), ModBlocks.TANK.get());
         h.runAfterDelay(2, () -> {
-            TankBlockEntity t = h.getBlockEntity(tank.above(), TankBlockEntity.class);
+            TankBlockEntity t = de.marcel1853.crazypc.gametest.PortTests.be(h, tank.above(), TankBlockEntity.class);
             h.assertTrue(t.fill(2 * TankBlockEntity.BUCKET, true) == 2 * TankBlockEntity.BUCKET, "Kühlflüssigkeit passte nicht");
             h.assertTrue(t.fill(TankBlockEntity.BUCKET, false) == 0, "Wasser mischt sich mit Kühlflüssigkeit");
         });
         h.runAfterDelay(4, () -> h.succeedWhen(() -> {
-            PumpBlockEntity p = h.getBlockEntity(pump, PumpBlockEntity.class);
+            PumpBlockEntity p = de.marcel1853.crazypc.gametest.PortTests.be(h, pump, PumpBlockEntity.class);
             h.assertTrue(p.usesCoolant(), "Pumpe nutzt keine Kühlflüssigkeit: " + p.describe().getString());
             CoolingLoops.Status s = CoolingLoops.status(h.getLevel(), h.absolutePos(pc), 1);
             double radiator = CoolingLoops.radiatorPower(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 2)));
             double want = Math.min(radiator, CoolingLoops.RADIATORS_PER_PUMP * CoolingLoops.PER_RADIATOR) * CoolingLoops.COOLANT;
             h.assertTrue(s.coolant() && Math.abs(s.capacity() - want) < 1e-6, "Kreislauf: " + s + ", erwartet " + want);
-            TankBlockEntity low = h.getBlockEntity(tank, TankBlockEntity.class);
+            TankBlockEntity low = de.marcel1853.crazypc.gametest.PortTests.be(h, tank, TankBlockEntity.class);
             h.assertTrue((low.look() & 32) != 0, "Tank zeigt keine Kühlflüssigkeit: " + low.look());
             StorageBlockEntity.Snapshot snap = low.snapshot();
             // Nach außen (Jade, Rohre anderer Mods) ist es eine eigene Flüssigkeit, die sich entnehmen und einfüllen lässt
-            var coolant = net.neoforged.neoforge.transfer.fluid.FluidResource.of(de.marcel1853.crazypc.core.init.ModFluids.COOLANT.get());
+            var coolant = de.marcel1853.crazypc.port.FluidResource.of(de.marcel1853.crazypc.core.init.ModFluids.COOLANT.get());
             h.assertTrue(low.fluids.getResource(0).equals(coolant) && low.fluids.getAmountAsLong(0) == 2 * TankBlockEntity.BUCKET, "von außen: " + low.fluids.getResource(0));
-            try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
-                var water = net.neoforged.neoforge.transfer.fluid.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER);
+            try (var tx = de.marcel1853.crazypc.port.Transaction.openRoot()) {
+                var water = de.marcel1853.crazypc.port.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER);
                 h.assertTrue(low.fluids.extract(0, water, 500, tx) == 0 && low.fluids.insert(0, water, 500, tx) == 0, "Wasser mischt sich mit Kühlflüssigkeit");
                 h.assertTrue(low.fluids.extract(0, coolant, 500, tx) == 500 && low.fluids.insert(0, coolant, 300, tx) == 300 && low.total() == 1800 && low.coolant(), "Entnehmen: " + low.total());
             }

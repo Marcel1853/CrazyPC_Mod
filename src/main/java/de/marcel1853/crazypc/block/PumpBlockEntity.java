@@ -14,21 +14,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.FluidResource;
+import de.marcel1853.crazypc.port.FluidStacksResourceHandler;
+import de.marcel1853.crazypc.port.TransactionContext;
 
 /**
  * Pumpe mit zwei Aufgaben: Sie pumpt Flüssigkeiten aus der Welt (Wasser, Lava, …) in Tanks und Maschinen, direkt daneben oder
  * über Wasserleitungen. Und sie treibt den Kühlkreislauf an, wenn es dort etwas zu kühlen gibt; Kühlflüssigkeit kühlt stärker.
  */
-public class PumpBlockEntity extends BlockEntity implements PowerUser {
+public class PumpBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PowerUser {
     public static final int ENERGY_CAPACITY = 20_000;
     /** Stromverbrauch im Betrieb (FE/Tick). */
     public static final int FE_PER_TICK = 8;

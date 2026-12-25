@@ -89,7 +89,7 @@ final class Powah {
     /** Was Powah nicht direkt verrät: Leistung von Öfen und Solarpanels (voll oder gar nicht) und der Brennstoff der Öfen. */
     private static void derive(LuaTable t, Object m) {
         if (t.get("running") == null && t.get("seesSky") != null && m instanceof BlockEntity be && be.getLevel() != null) {
-            boolean light = Boolean.TRUE.equals(t.get("seesSky")) && be.getLevel().isBrightOutside();
+            boolean light = Boolean.TRUE.equals(t.get("seesSky")) && be.getLevel().isDay();
             t.put("running", (light || Boolean.TRUE.equals(call(m, "hasLensOfEnder"))) && !Boolean.FALSE.equals(call(m, "checkRedstone")));
         }
         if (t.get("generation") == null && t.get("running") != null && t.get("maxGeneration") != null) {

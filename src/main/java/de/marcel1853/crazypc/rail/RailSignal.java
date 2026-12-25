@@ -13,7 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -93,7 +93,7 @@ public class RailSignal extends StationBlockEntity {
     private boolean occupied() {
         measure();
         if (bounds == null) return false;
-        return !level.getEntitiesOfClass(AbstractMinecart.class, bounds, c -> c.isAlive() && section.contains(c.getCurrentBlockPosOrRailBelow())).isEmpty();
+        return !level.getEntitiesOfClass(AbstractMinecart.class, bounds, c -> c.isAlive() && section.contains(de.marcel1853.crazypc.port.PortUtil.railPos(c))).isEmpty();
     }
 
     @Override
@@ -104,7 +104,7 @@ public class RailSignal extends StationBlockEntity {
 
     @Override
     protected void use(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.rail_signal_" + (green() ? "green" : "red")));
+        p.displayClientMessage(Component.translatable("message.crazypc.rail_signal_" + (green() ? "green" : "red")), true);
     }
 
     @Override

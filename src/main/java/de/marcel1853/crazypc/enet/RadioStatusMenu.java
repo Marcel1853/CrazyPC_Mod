@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster von Funkmodul, Funkantenne und Sendemast: Zustand, Strom, Reichweite und (außer beim Modul) Weiterleiten an/aus. */
-public class RadioStatusMenu extends AbstractContainerMenu {
+public class RadioStatusMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int RELAY = 0;
     private static final int DATA = 11;
     private static final int ACTIVE = 1, RELAYS = 2, CHUNK = 4, PASSWORD = 8, SECURED = 16, COMPLETE = 32, ON_AIR = 64;

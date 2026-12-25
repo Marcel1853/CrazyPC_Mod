@@ -9,9 +9,9 @@ import de.marcel1853.crazypc.blueprint.Node;
 import de.marcel1853.crazypc.blueprint.NodeLibrary;
 import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

@@ -6,13 +6,14 @@ plugins {
 version = mod_version
 group = mod_group_id
 base { archivesName = "${mod_id}-${minecraft_version}" }   // ergibt crazypc-26.3-0.0.1.jar
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // Automatische Spieltests (src/gametest), landen nicht in der fertigen Mod-Datei
 sourceSets { gametest }
 
 neoForge {
-    version = project.neo_version
+    // Ohne Zurückübersetzen des Quelltexts: braucht viel weniger Arbeitsspeicher
+    enable { version = project.neo_version; disableRecompilation = true }
     addModdingDependenciesTo(sourceSets.gametest)
     runs {
         client { client() }
@@ -27,12 +28,19 @@ neoForge {
                         '--quickPlayMultiplayer', System.getenv('CRAZYPC_SERVER') ?: 'localhost:25565')
             }
         }
+        // ./gradlew runData: prüft alle Modelle ohne Fenster (ModelCheck)
+        data {
+            data()
+            gameDirectory = file('run-gametest')
+            programArguments.addAll('--mod', mod_id, '--existing', layout.buildDirectory.dir('generated/port/main').get().asFile.path, '--existing', file('src/port/resources').path, '--client', '--output', layout.buildDirectory.dir('modellpruefung').get().asFile.path)
+            jvmArgument '-Xmx2G'
+        }
         // ./gradlew runGameTestServer: startet eine leere Testwelt, führt alle crazypc-Tests aus und beendet sich
         gameTestServer {
-            server()
-            mainClass = 'net.neoforged.fml.startup.GameTestServer'
+            type = 'gameTestServer'
             gameDirectory = file('run-gametest')
-            programArguments.addAll('--tests', System.getenv('CRAZYPC_TESTS') ?: 'crazypc:*', '--report', file('build/gametest-report.xml').absolutePath)
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'crazypc'   // Auswahl: CRAZYPC_TESTS=crazypc:a,crazypc:b
+            jvmArgument '-Xmx2G'
         }
     }
     mods { "${mod_id}" { sourceSet(sourceSets.main); sourceSet(sourceSets.gametest) } }
@@ -47,10 +55,13 @@ dependencies {
     gametestImplementation sourceSets.main.output
     // MP3-Decoder: wird in die Mod-Datei eingepackt (Jar-in-Jar) und läuft auf Client und Server
     jarJar(implementation('com.googlecode.soundlibs:jlayer')) { version { strictly '[1.0.1.4,1.1)'; prefer '1.0.1.4' } }   // gleiche Kennung wie Mouckivile Voice → nur eine Kopie
+    additionalRuntimeClasspath 'com.googlecode.soundlibs:jlayer:1.0.1.4'   // in der Entwicklungsumgebung lädt das Spiel ihn sonst nicht
     // Optional: Radio-Musik über Simple Voice Chat, nur zum Kompilieren (nicht in der Mod-Datei)
+    compileOnly 'org.jspecify:jspecify:1.0.1'
+    gametestCompileOnly 'org.jspecify:jspecify:1.0.1'
     compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.6.27'
     // Optional: Maschinenrezepte in JEI anzeigen, nur zum Kompilieren (Schnittstelle von JEI, MIT-Lizenz)
-    compileOnly files('libs/jei-api-26.3-31.25.0.136.jar')
+    compileOnly files('libs/jei-api-1.21.1-19.76.1.484.jar')
 }
 
 var metadata = tasks.register('generateModMetadata', ProcessResources) {
@@ -65,6 +76,20 @@ var metadata = tasks.register('generateModMetadata', ProcessResources) {
     from 'src/main/templates'
     into 'build/generated/sources/modMetadata'
 }
+// Daten und Modelle liegen im Format von 26.3 vor und werden hier für 1.21.1 übersetzt; Eigenes für 1.21.1 steht in src/port/resources
+def portData = { name, from, to -> tasks.register(name, Exec) {
+    dependsOn 'createMinecraftArtifacts'
+    inputs.dir from
+    inputs.dir 'tools/port'
+    environment 'PYTHONDONTWRITEBYTECODE', '1'
+    commandLine 'python3', 'tools/port/daten.py', from, layout.buildDirectory.dir(to).get().asFile.path,
+            "build/moddev/artifacts/neoforge-${neo_version}-client-extra-aka-minecraft-resources.jar"
+    outputs.dir layout.buildDirectory.dir(to)
+} }
+var portMain = portData('portMainData', 'src/main/resources', 'generated/port/main')
+var portTest = portData('portTestData', 'src/gametest/resources', 'generated/port/gametest')
+sourceSets.main.resources.srcDirs = [files(layout.buildDirectory.dir('generated/port/main')).builtBy(portMain), 'src/port/resources']
+sourceSets.gametest.resources.srcDirs = [files(layout.buildDirectory.dir('generated/port/gametest')).builtBy(portTest)]
 sourceSets.main.resources.srcDir metadata
 
 // Liste aller Betriebssystem-Dateien (rom/index.txt) automatisch erzeugen
@@ -83,7 +108,7 @@ var romIndex = tasks.register('generateRomIndex') {
 sourceSets.main.resources.srcDir(files(layout.buildDirectory.dir('generated/romIndex')).builtBy(romIndex))
 neoForge.ideSyncTask metadata
 
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs', '5000'] }
 
 // ./gradlew deploy: baut die Mod und kopiert sie ins Modrinth-Testprofil „CrazyPC Test“.
 // Erst als Zwischendatei kopieren, dann umbenennen – so sieht ein laufendes Spiel nie eine halbe Jar.
@@ -104,3 +129,6 @@ tasks.register('deploy') {
         println "Mod kopiert nach ${mods}/${jar.name} – Spiel neu starten, damit sie geladen wird."
     }
 }
+
+// Jeder Testlauf beginnt mit einer frischen Welt, sonst stören Dateien vom letzten Mal
+tasks.named('runGameTestServer') { doFirst { delete 'run-gametest/world' } }

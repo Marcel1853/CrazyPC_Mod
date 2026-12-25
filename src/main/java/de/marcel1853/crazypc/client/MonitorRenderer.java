@@ -4,18 +4,15 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.computer.PixelBuffer;
 import de.marcel1853.crazypc.computer.Terminal;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import de.marcel1853.crazypc.port.model.SubmitNodeCollector;
+import de.marcel1853.crazypc.port.model.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -29,18 +26,18 @@ public class MonitorRenderer implements BlockEntityRenderer<MonitorBlockEntity, 
     /** Schriftpixel pro Zelle; 96 Schriftpixel = 1 Block bei Textgröße 1. */
     static final int CELL_W = 6, CELL_H = 9;
 
-    public static class State extends BlockEntityRenderState {
+    public static class State extends BlockEntityRenderer.State {
         Direction facing = Direction.NORTH;
         int width = 1, height = 1;
         double scale = 1;
         @Nullable Terminal terminal;
-        @Nullable Identifier pixels;
+        @Nullable ResourceLocation pixels;
     }
 
     private final Font font;
 
     public MonitorRenderer(BlockEntityRendererProvider.Context context) {
-        this.font = context.font();
+        this.font = context.getFont();
     }
 
     @Override
@@ -50,7 +47,7 @@ public class MonitorRenderer implements BlockEntityRenderer<MonitorBlockEntity, 
 
     @Override
     public void extractRenderState(MonitorBlockEntity be, State state, float partialTicks, Vec3 cameraPosition,
-                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+                                   @Nullable Object breakProgress) {
         BlockEntityRenderer.super.extractRenderState(be, state, partialTicks, cameraPosition, breakProgress);
         state.facing = be.getFacing();
         state.width = be.width;
@@ -65,10 +62,10 @@ public class MonitorRenderer implements BlockEntityRenderer<MonitorBlockEntity, 
     }
 
     @Override
-    public void submit(State state, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+    public void submit(State state, PoseStack pose, SubmitNodeCollector out, @Nullable Object camera) {
         Terminal t = state.terminal;
         if (t == null) return;
-        int light = LightCoordsUtil.FULL_BRIGHT;
+        int light = LightTexture.FULL_BRIGHT;
         pose.pushPose();
         pose.mulPose(faceMatrix(state.facing));
         // Glasfläche (zwischen den Rahmen) im Bildschirm-Dunkel
@@ -89,7 +86,7 @@ public class MonitorRenderer implements BlockEntityRenderer<MonitorBlockEntity, 
         if (state.pixels != null) {
             float pw = w * CELL_W, ph = h * CELL_H;
             pose.translate(0, 0, 0.25f);
-            out.submitCustomGeometry(pose, RenderTypes.textPolygonOffset(state.pixels), (m, buf) -> {
+            out.submitCustomGeometry(pose, RenderType.textPolygonOffset(state.pixels), (m, buf) -> {
                 buf.addVertex(m, 0, ph, 0).setColor(-1).setUv(0, 1).setLight(light);
                 buf.addVertex(m, pw, ph, 0).setColor(-1).setUv(1, 1).setLight(light);
                 buf.addVertex(m, pw, 0, 0).setColor(-1).setUv(1, 0).setLight(light);

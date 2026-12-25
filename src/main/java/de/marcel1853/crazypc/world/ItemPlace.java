@@ -1,7 +1,7 @@
 package de.marcel1853.crazypc.world;
 
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.ItemResource;
 
 /** Gerät mit Inventar, das Computer lesen, füllen und leeren dürfen (nur Server-Thread). */
 public interface ItemPlace {

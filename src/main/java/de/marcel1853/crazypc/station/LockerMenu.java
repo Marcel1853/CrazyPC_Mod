@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster des Spieler-Lagers: die Ablage und der Schalter, mit dem der Besitzer sein Inventar freigibt. */
-public class LockerMenu extends AbstractContainerMenu {
+public class LockerMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int BOX_Y = 48, INV_Y = 116, TOGGLE = 0;
 
     private final Container box;

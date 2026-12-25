@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ public record SecurityListPayload(BlockPos pos, PlayerRef owner, int status, boo
                 ByteBufCodecs.VAR_INT, Row::state, ByteBufCodecs.BOOL, Row::online, Row::new);
     }
 
-    public static final Type<SecurityListPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "security_list"));
+    public static final Type<SecurityListPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "security_list"));
     public static final StreamCodec<ByteBuf, SecurityListPayload> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, SecurityListPayload::pos, PlayerRef.STREAM_CODEC, SecurityListPayload::owner,
             ByteBufCodecs.VAR_INT, SecurityListPayload::status, ByteBufCodecs.BOOL, SecurityListPayload::open,

@@ -1,32 +1,26 @@
 package de.marcel1853.crazypc.client;
 
-import net.minecraft.resources.Identifier;
-import de.marcel1853.crazypc.core.init.ModFluids;
-import com.mojang.blaze3d.platform.Transparency;
-import com.mojang.math.Quadrant;
 import de.marcel1853.crazypc.block.StorageBlockEntity;
+import de.marcel1853.crazypc.core.init.ModFluids;
+import de.marcel1853.crazypc.port.model.BlockStateModelPart;
+import de.marcel1853.crazypc.port.model.Cuboids;
+import de.marcel1853.crazypc.port.model.Material;
+import de.marcel1853.crazypc.port.model.QuadCollection;
+import de.marcel1853.crazypc.port.model.SimpleModelWrapper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.ModelState;
-import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
-import net.minecraft.client.resources.model.cuboid.CuboidFace;
-import net.minecraft.client.resources.model.cuboid.FaceBakery;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.geometry.QuadCollection;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import org.joml.Vector3f;
-import org.joml.Vector3fc;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -38,21 +32,30 @@ import java.util.concurrent.ConcurrentHashMap;
 final class TankLiquid {
     private static final int COOLANT = 0xFF2FD3C0;
 
-    private final ModelState still = new Variant.SimpleModelState(Quadrant.R0, Quadrant.R0, Quadrant.R0, false).asModelState();
     private final Map<Integer, BlockStateModelPart> cache = new ConcurrentHashMap<>();
 
     /** Kühlflüssigkeit in Anzeigen und Tanks anderer Mods: Wasser in Türkis. */
-    static void registerFluids(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent e) {
-        Material still = new Material(Identifier.withDefaultNamespace("block/water_still")), flow = new Material(Identifier.withDefaultNamespace("block/water_flow"));
-        e.register(new FluidModel.Unbaked(still, flow, null, net.neoforged.neoforge.client.fluid.FluidTintSources.constant(COOLANT)), ModFluids.COOLANT, ModFluids.FLOWING_COOLANT);
+    static void registerFluids(RegisterClientExtensionsEvent e) {
+        e.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_still");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_flow");
+            }
+
+            @Override
+            public int getTintColor() {
+                return COOLANT;
+            }
+        }, ModFluids.COOLANT.get().getFluidType());
     }
 
     private static Fluid fluid(int look) {
         return look >> 8 == 0 ? Fluids.WATER : BuiltInRegistries.FLUID.byId(look >> 8);
-    }
-
-    private static FluidModel model(Fluid f) {
-        return Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(f.defaultFluidState());
     }
 
     BlockStateModelPart part(int look) {
@@ -61,48 +64,23 @@ final class TankLiquid {
 
     private BlockStateModelPart build(int look) {
         Fluid f = fluid(look);
-        Material.Baked mat = model(f).stillMaterial();
-        Transparency see = mat.forceTranslucent() ? Transparency.TRANSLUCENT : mat.sprite().transparency();
-        var info = BakedQuad.MaterialInfo.of(mat, see, 0, null, f.getFluidType().getLightLevel(), false);
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(IClientFluidTypeExtensions.of(f).getStillTexture());
         float h = Math.min(look & 31, 15.99f);
         Vector3f from = new Vector3f(0, 0, 0), to = new Vector3f(16, h, 16);
         QuadCollection.Builder out = new QuadCollection.Builder();
         for (Direction d : Direction.Plane.HORIZONTAL) {   // zum Nachbartank hin entfällt die Wand (StorageBlock.skipRendering)
-            out.addCulledFace(d, FaceBakery.bakeQuad(PLAIN, from, to, new CuboidFace.UVs(0, 16 - h, 16, 16), Quadrant.R0, info, d, still, null));
+            out.addCulledFace(d, Cuboids.face(from, to, new float[]{0, 16 - h, 16, 16}, 0, sprite, d, 0, false));
         }
-        if ((look & 31) < 16) {
-            out.addUnculledFace(FaceBakery.bakeQuad(PLAIN, from, to, new CuboidFace.UVs(0, 0, 16, 16), Quadrant.R0, info, Direction.UP, still, null));
-        }
-        return new SimpleModelWrapper(out.build(), false, mat);
+        if ((look & 31) < 16) out.addUnculledFace(Cuboids.face(from, to, new float[]{0, 0, 16, 16}, 0, sprite, Direction.UP, 0, false));
+        return new SimpleModelWrapper(out.build(), ChunkRenderTypeSet.of(ItemBlockRenderTypes.getRenderLayer(f.defaultFluidState())), new Material.Baked(sprite));
     }
 
     /** Farbe der Flüssigkeit im Tank an dieser Stelle. */
-    static final BlockTintSource TINT = new BlockTintSource() {
-        @Override
-        public int color(BlockState state) {
-            return -1;
-        }
-
-        @Override
-        public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-            Integer look = level.getModelData(pos).get(StorageBlockEntity.LOOK);
-            if (look == null) return -1;
-            if ((look & 32) != 0) return COOLANT;
-            Fluid f = fluid(look);
-            var tint = model(f).fluidTintSource();
-            return tint == null ? -1 : tint.colorInWorld(f.defaultFluidState(), state, level, pos);
-        }
-    };
-
-    private static final ModelBaker.Interner PLAIN = new ModelBaker.Interner() {
-        @Override
-        public Vector3fc vector(Vector3fc v) {
-            return v;
-        }
-
-        @Override
-        public BakedQuad.MaterialInfo materialInfo(BakedQuad.MaterialInfo m) {
-            return m;
-        }
+    static final BlockColor TINT = (state, level, pos, index) -> {
+        Integer look = level == null || pos == null ? null : level.getModelData(pos).get(StorageBlockEntity.LOOK);
+        if (look == null) return -1;
+        if ((look & 32) != 0) return COOLANT;
+        Fluid f = fluid(look);
+        return IClientFluidTypeExtensions.of(f).getTintColor(f.defaultFluidState(), level, pos);
     };
 }

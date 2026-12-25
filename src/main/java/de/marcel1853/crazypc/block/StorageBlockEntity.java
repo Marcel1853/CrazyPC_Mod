@@ -13,10 +13,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ import java.util.WeakHashMap;
  * Die Gruppe wird einmal gesucht und zwischengespeichert, bis irgendwo ein Speicherblock dazukommt oder wegfällt.
  * Nur der erste Block der Gruppe rechnet (alle 10 Ticks): er verteilt den Inhalt und setzt das Aussehen jedes Blocks.
  */
-public abstract class StorageBlockEntity extends BlockEntity {
+public abstract class StorageBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity {
     /** Für das Modell: Aussehen (Tank: Füllhöhe 0–16, Bit 32 Kühlflüssigkeit, ab Bit 8 Nummer der Flüssigkeit, 0 = Wasser; Powercell: 1 = Fenster leuchten). */
     public static final ModelProperty<Integer> LOOK = new ModelProperty<>();
 
@@ -107,7 +107,7 @@ public abstract class StorageBlockEntity extends BlockEntity {
     }
 
     /** Stromspeicher dieses Blocks (beim Tank keiner). */
-    protected net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler energy() {
+    protected de.marcel1853.crazypc.port.SimpleEnergyHandler energy() {
         throw new UnsupportedOperationException();
     }
 

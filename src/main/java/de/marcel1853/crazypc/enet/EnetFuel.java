@@ -5,15 +5,15 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.marcel1853.crazypc.CrazyPC;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import de.marcel1853.crazypc.port.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,8 +46,8 @@ public final class EnetFuel extends SimpleJsonResourceReloadListener<EnetFuel.Ru
         super(Rule.CODEC, FileToIdConverter.json("crazypc/enet_fuel"));
     }
 
-    public static void register(AddServerReloadListenersEvent event) {
-        event.addListener(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "enet_fuel"), new EnetFuel());
+    public static void register(AddReloadListenerEvent event) {
+        event.addListener(new EnetFuel());
     }
 
     private static Map<String, Rule> defaults() {
@@ -59,7 +59,7 @@ public final class EnetFuel extends SimpleJsonResourceReloadListener<EnetFuel.Ru
     }
 
     @Override
-    protected void apply(Map<Identifier, Rule> loaded, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(Map<ResourceLocation, Rule> loaded, ResourceManager manager, ProfilerFiller profiler) {
         Map<String, Rule> m = defaults();
         for (Rule r : loaded.values()) m.put(r.dimension(), r);
         rules = m;
@@ -67,7 +67,7 @@ public final class EnetFuel extends SimpleJsonResourceReloadListener<EnetFuel.Ru
 
     public static Rule rule(ResourceKey<Level> dim) {
         Map<String, Rule> m = rules;
-        Rule r = m.get(dim.identifier().toString());
+        Rule r = m.get(dim.location().toString());
         return r != null ? r : m.getOrDefault("*", FALLBACK);
     }
 

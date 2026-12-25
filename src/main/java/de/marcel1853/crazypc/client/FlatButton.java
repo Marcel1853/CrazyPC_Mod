@@ -1,7 +1,7 @@
 package de.marcel1853.crazypc.client;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 /** Flacher Button im CrazyPC-Stil. Wird vom Screen selbst gezeichnet und abgefragt. */
 public final class FlatButton {

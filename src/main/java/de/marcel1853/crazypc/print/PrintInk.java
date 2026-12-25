@@ -34,7 +34,7 @@ final class PrintInk {
 
     static @Nullable DyeColor color(ItemStack s) {
         if (s.is(Items.INK_SAC) || s.is(Items.GLOW_INK_SAC)) return DyeColor.BLACK;
-        return s.get(DataComponents.DYE);
+        return s.getItem() instanceof net.minecraft.world.item.DyeItem d ? d.getDyeColor() : null;
     }
 
     boolean accepts(ItemStack s) {

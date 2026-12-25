@@ -6,7 +6,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -16,7 +16,7 @@ import java.util.UUID;
 public record SecurityActionPayload(int action, UUID player) implements CustomPacketPayload {
     public static final int ALLOW = 0, BLOCK = 1, REMOVE = 2, MODE = 3;
 
-    public static final Type<SecurityActionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "security_action"));
+    public static final Type<SecurityActionPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "security_action"));
     public static final StreamCodec<ByteBuf, SecurityActionPayload> CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, SecurityActionPayload::action, UUIDUtil.STREAM_CODEC, SecurityActionPayload::player, SecurityActionPayload::new);
 

@@ -3,7 +3,7 @@ package de.marcel1853.crazypc.core.init;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.print.Poster;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -20,11 +20,10 @@ public final class ModEntities {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, CrazyPC.MODID);
     private static final DeferredRegister<MapDecorationType> DECORATIONS = DeferredRegister.create(Registries.MAP_DECORATION_TYPE, CrazyPC.MODID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Poster>> POSTER = ENTITIES.register("poster", id -> EntityType.Builder.<Poster>of(Poster::new, MobCategory.MISC)
-            .noLootTable().sized(0.5f, 0.5f).eyeHeight(0).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<Poster>> POSTER = ENTITIES.register("poster", id -> EntityType.Builder.<Poster>of(Poster::new, MobCategory.MISC).sized(0.5f, 0.5f).eyeHeight(0).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build(id.toString()));
 
     public static final DeferredHolder<MapDecorationType, MapDecorationType> PRINT_TEXT = DECORATIONS.register("print_text",
-            () -> new MapDecorationType(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "print_text"), true, false));
+            () -> new MapDecorationType(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "print_text"), true, -1, false, false));
 
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);

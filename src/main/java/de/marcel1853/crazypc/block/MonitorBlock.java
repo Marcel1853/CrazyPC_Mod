@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class MonitorBlock extends BaseEntityBlock implements de.marcel1853.crazypc.conduit.ConduitTarget {
+public class MonitorBlock extends de.marcel1853.crazypc.port.PortEntityBlock implements de.marcel1853.crazypc.conduit.ConduitTarget {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public final boolean advanced;
     /** Wächst mit Nachbarn gleicher Art zu einem großen Bildschirm zusammen (sonst immer einzeln). */
@@ -121,13 +121,13 @@ public class MonitorBlock extends BaseEntityBlock implements de.marcel1853.crazy
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         // Standfuß: das Item soll selbst wirken, nicht die Konsole öffnen
         if (stack.getItem() instanceof de.marcel1853.crazypc.item.MonitorStandItem) return InteractionResult.PASS;
         // Blöcke (z. B. weitere Monitore) sollen sich daransetzen lassen statt Touch/Konsole auszulösen
         if (stack.getItem() instanceof net.minecraft.world.item.BlockItem) return InteractionResult.PASS;
-        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        return super.portUseItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override
@@ -141,7 +141,7 @@ public class MonitorBlock extends BaseEntityBlock implements de.marcel1853.crazy
         if (level.isClientSide() || !(player instanceof net.minecraft.server.level.ServerPlayer sp)) return InteractionResult.SUCCESS;
         ComputerUnit computer = computerFor(level, pos);
         if (computer != null) computer.openTerminal(sp);
-        else sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.crazypc.no_computer"));
+        else sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.crazypc.no_computer"), true);
         return InteractionResult.SUCCESS;
     }
 }

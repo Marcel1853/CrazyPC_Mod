@@ -5,7 +5,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -110,7 +110,7 @@ public interface DevicePanel {
 
     /** Server → Client: alle Zeilen eines Fensters. */
     record State(int menu, String page, List<Row> rows) implements CustomPacketPayload {
-        public static final Type<State> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "device_state"));
+        public static final Type<State> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "device_state"));
         public static final StreamCodec<ByteBuf, State> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, State::menu, ByteBufCodecs.STRING_UTF8, State::page,
                 Row.CODEC.apply(ByteBufCodecs.list(32)), State::rows, State::new);
 
@@ -123,7 +123,7 @@ public interface DevicePanel {
     /** Client → Server: Eingabe im offenen Fenster; welches Gerät gemeint ist, weiß der Server selbst. */
     record Action(int id, String value) implements CustomPacketPayload {
         public static final int MAX = 1024;
-        public static final Type<Action> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "device_action"));
+        public static final Type<Action> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "device_action"));
         public static final StreamCodec<ByteBuf, Action> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Action::id, ByteBufCodecs.stringUtf8(MAX), Action::value, Action::new);
 
         public static void handle(Action a, IPayloadContext ctx) {

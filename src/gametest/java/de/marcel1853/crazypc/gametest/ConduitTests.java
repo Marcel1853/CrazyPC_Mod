@@ -37,7 +37,7 @@ final class ConduitTests {
     static void richtung(GameTestHelper h) {
         BlockPos cell = new BlockPos(1, 1, 1), line = new BlockPos(2, 1, 1), pc = new BlockPos(3, 1, 1);
         h.setBlock(cell, ModBlocks.POWER_CELL.get());
-        PowerCellBlockEntity c = h.getBlockEntity(cell, PowerCellBlockEntity.class);
+        PowerCellBlockEntity c = de.marcel1853.crazypc.gametest.PortTests.be(h, cell, PowerCellBlockEntity.class);
         c.energy.set(100_000);
         ConduitBlockEntity be = line(h, line, ConduitTypes.POWER);
         be.setBlocked(ConduitTypes.POWER, Direction.WEST, ConduitGeometry.NO_EXTRACT);
@@ -95,7 +95,7 @@ final class ConduitTests {
         ItemStack cable = new ItemStack(ModItems.CONDUITS.get(ConduitTypes.POWER).get());
         p.setItemInHand(InteractionHand.MAIN_HAND, cable);
         cable.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(target, Direction.UP, h.absolutePos(line), false)));
-        h.assertTrue(be.has(ConduitTypes.POWER) && h.getBlockEntity(line.above(), ConduitBlockEntity.class).has(ConduitTypes.POWER), "Leitung verschwindet beim Schleichen");
+        h.assertTrue(be.has(ConduitTypes.POWER) && de.marcel1853.crazypc.gametest.PortTests.be(h, line.above(), ConduitBlockEntity.class).has(ConduitTypes.POWER), "Leitung verschwindet beim Schleichen");
         h.succeed();
     }
 
@@ -152,7 +152,7 @@ final class ConduitTests {
             p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, target);
             boolean last = be.count() == 1;
             state.getBlock().playerWillDestroy(h.getLevel(), abs, state, p);
-            boolean gone = state.onDestroyedByPlayer(h.getLevel(), abs, p, ItemStack.EMPTY, true, state.getFluidState());
+            boolean gone = state.onDestroyedByPlayer(h.getLevel(), abs, p, true, state.getFluidState());
             h.assertTrue(gone == last && (last || !be.has(t)), "falsch abgebaut bei Leitung " + t);
             h.assertItemEntityCountIs(ModItems.CONDUITS.get(t).get(), pos, 2, 1);
         }
@@ -165,14 +165,14 @@ final class ConduitTests {
         BlockPos src = new BlockPos(1, 2, 2), a = new BlockPos(2, 2, 2), b = new BlockPos(3, 2, 2), dst = new BlockPos(4, 2, 2), oven = new BlockPos(3, 1, 2);
         h.setBlock(src, Blocks.CHEST);
         h.setBlock(oven, Blocks.FURNACE);
-        ChestBlockEntity from = h.getBlockEntity(src, ChestBlockEntity.class);
+        ChestBlockEntity from = de.marcel1853.crazypc.gametest.PortTests.be(h, src, ChestBlockEntity.class);
         from.setItem(0, new ItemStack(Items.RAW_IRON, 40));
         from.setItem(1, new ItemStack(Items.DIRT, 5));
         ConduitBlockEntity first = line(h, a, ConduitTypes.ITEMS);
         ConduitBlockEntity last = line(h, b, ConduitTypes.ITEMS, ConduitTypes.POWER);
         h.setBlock(dst, Blocks.CHEST);   // kommt nachträglich dazu
-        ChestBlockEntity to = h.getBlockEntity(dst, ChestBlockEntity.class);
-        FurnaceBlockEntity furnace = h.getBlockEntity(oven, FurnaceBlockEntity.class);
+        ChestBlockEntity to = de.marcel1853.crazypc.gametest.PortTests.be(h, dst, ChestBlockEntity.class);
+        FurnaceBlockEntity furnace = de.marcel1853.crazypc.gametest.PortTests.be(h, oven, FurnaceBlockEntity.class);
         h.assertTrue(first.handlerSides() == 1 << Direction.WEST.ordinal(), "Kiste nicht erkannt: " + first.handlerSides());
         h.assertTrue(last.handlerSides() == (1 << Direction.EAST.ordinal() | 1 << Direction.DOWN.ordinal()), "Ziele nicht erkannt: " + last.handlerSides());
         h.assertFalse(last.add(RED), "Rot und Item-Pipe teilen sich einen Platz");
@@ -201,6 +201,6 @@ final class ConduitTests {
 
     static ConduitBlockEntity line(GameTestHelper h, BlockPos pos, int... types) {
         NetTests.conduit(h, pos, types);
-        return h.getBlockEntity(pos, ConduitBlockEntity.class);
+        return de.marcel1853.crazypc.gametest.PortTests.be(h, pos, ConduitBlockEntity.class);
     }
 }

@@ -4,7 +4,7 @@ import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
 import net.neoforged.neoforge.common.world.chunk.TicketController;
@@ -24,7 +24,7 @@ public final class EnetChunks {
     private EnetChunks() {
     }
 
-    public static final TicketController TICKETS = new TicketController(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "enet"));
+    public static final TicketController TICKETS = new TicketController(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "enet"));
     /** Für Blöcke ohne bekannten Besitzer (z. B. per Befehl gesetzt). */
     private static final UUID NOBODY = new UUID(0, 0);
     private static final Map<UUID, Set<GlobalPos>> CLAIMS = new ConcurrentHashMap<>();

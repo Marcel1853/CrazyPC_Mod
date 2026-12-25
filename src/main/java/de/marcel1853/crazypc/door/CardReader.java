@@ -15,8 +15,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

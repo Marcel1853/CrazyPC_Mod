@@ -32,10 +32,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
@@ -49,7 +49,7 @@ import java.util.Set;
  * Monitor (normal = Graustufen, erweitert = Farben + Touch). Benachbarte Monitore gleicher Art
  * und Ausrichtung bilden ein Rechteck (max. 8×6) mit gemeinsamem Bildschirm im „Ursprung“ (oben links).
  */
-public class MonitorBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class MonitorBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral {
     public static final int MAX_W = 8, MAX_H = 6;
     public static final double BORDER = 1.0 / 16.0;
     /** Zeichengröße in Blöcken bei Textgröße 1. */
@@ -227,7 +227,7 @@ public class MonitorBlockEntity extends BlockEntity implements PeripheralProvide
         if (be.terminal.pollDirty()) {
             be.syncCooldown = 1;
             be.setChanged();
-            ChunkPos chunk = ChunkPos.containing(pos);
+            ChunkPos chunk = new ChunkPos(pos);
             if (((ServerLevel) level).getChunkSource().chunkMap.getPlayers(chunk, false).isEmpty()) {
                 be.sync.reset();   // niemand schaut zu: nichts packen
                 return;

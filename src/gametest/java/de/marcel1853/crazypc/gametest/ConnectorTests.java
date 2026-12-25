@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -36,7 +36,7 @@ final class ConnectorTests {
     static void tanks(GameTestHelper h) {
         h.setBlock(A, ModBlocks.TANK.get());
         h.setBlock(B, ModBlocks.TANK.get());
-        TankBlockEntity a = h.getBlockEntity(A, TankBlockEntity.class), b = h.getBlockEntity(B, TankBlockEntity.class);
+        TankBlockEntity a = de.marcel1853.crazypc.gametest.PortTests.be(h, A, TankBlockEntity.class), b = de.marcel1853.crazypc.gametest.PortTests.be(h, B, TankBlockEntity.class);
         ConduitBlockEntity left = ConduitTests.line(h, L1, ConduitTypes.WATER), right = ConduitTests.line(h, L2, ConduitTypes.WATER);
         a.fill(3000);
         h.runAfterDelay(25, () -> {
@@ -62,7 +62,7 @@ final class ConnectorTests {
     /** Redstone am Leitungsblock schaltet Strom und Netzwerk ein und aus, jede Leitung für sich. */
     static void redstone(GameTestHelper h) {
         h.setBlock(A, ModBlocks.POWER_CELL.get());
-        h.getBlockEntity(A, PowerCellBlockEntity.class).energy.set(400_000);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, A, PowerCellBlockEntity.class).energy.set(400_000);
         ConduitBlockEntity left = ConduitTests.line(h, L1, ConduitTypes.POWER);
         ConduitBlockEntity right = ConduitTests.line(h, L2, ConduitTypes.POWER, RED);
         left.setBlocked(ConduitTypes.POWER, Direction.WEST, ConduitGeometry.NO_INSERT);
@@ -147,8 +147,8 @@ final class ConnectorTests {
     static void filter(GameTestHelper h) {
         BlockPos near = new BlockPos(2, 1, 3);
         for (BlockPos p : new BlockPos[]{A, B, near}) h.setBlock(p, Blocks.CHEST);
-        ChestBlockEntity from = h.getBlockEntity(A, ChestBlockEntity.class), far = h.getBlockEntity(B, ChestBlockEntity.class),
-                close = h.getBlockEntity(near, ChestBlockEntity.class);
+        ChestBlockEntity from = de.marcel1853.crazypc.gametest.PortTests.be(h, A, ChestBlockEntity.class), far = de.marcel1853.crazypc.gametest.PortTests.be(h, B, ChestBlockEntity.class),
+                close = de.marcel1853.crazypc.gametest.PortTests.be(h, near, ChestBlockEntity.class);
         ConduitBlockEntity left = ConduitTests.line(h, L1, ConduitTypes.ITEMS);
         ConduitTests.line(h, L2, ConduitTypes.ITEMS);
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
@@ -157,15 +157,15 @@ final class ConnectorTests {
         int slot = left.slotOf(ConduitTypes.ITEMS);
         ConduitMenu menu = new ConduitMenu(1, p.getInventory(), left, Direction.WEST, slot);
         menu.setCarried(new ItemStack(Items.IRON_INGOT, 7));
-        menu.clicked(0, 0, ContainerInput.PICKUP, p);
+        menu.clicked(0, 0, ClickType.PICKUP, p);
         h.assertTrue(menu.getCarried().getCount() == 7 && menu.getSlot(0).getItem().getCount() == 1, "Filter verbraucht das Item");
-        menu.clicked(0, 0, ContainerInput.QUICK_CRAFT, p);
-        menu.clicked(0, 0, ContainerInput.THROW, p);
+        menu.clicked(0, 0, ClickType.QUICK_CRAFT, p);
+        menu.clicked(0, 0, ClickType.THROW, p);
         h.assertTrue(menu.getSlot(0).hasItem() && menu.getCarried().getCount() == 7, "Filteritem lässt sich herausholen");
         menu.setCarried(ItemStack.EMPTY);
         ItemStack ups = new ItemStack(ModItems.CONDUIT_UPGRADES.get(1).get(), 2);
         p.getInventory().setItem(9, ups);
-        menu.clicked(ConnectorSettings.SIZE, 0, ContainerInput.QUICK_MOVE, p);
+        menu.clicked(ConnectorSettings.SIZE, 0, ClickType.QUICK_MOVE, p);
         h.assertTrue(ConnectorSettings.tier(menu.getSlot(ConnectorSettings.UPGRADE).getItem()) == 2
                 && menu.getSlot(ConnectorSettings.UPGRADE).getItem().getCount() == 1 && p.getInventory().getItem(9).getCount() == 1, "Upgrade nicht eingesetzt");
         menu.clickMenuButton(p, ConduitMenu.button(slot, ConduitMenu.SPREAD));

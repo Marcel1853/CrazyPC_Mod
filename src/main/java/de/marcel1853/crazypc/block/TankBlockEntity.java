@@ -4,15 +4,15 @@ import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SnapshotJournal;
+import de.marcel1853.crazypc.port.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -202,8 +202,8 @@ public class TankBlockEntity extends StorageBlockEntity {
         super.loadAdditional(in);
         water = in.getIntOr("Water", 0);
         coolant = in.getBooleanOr("Coolant", false);
-        Identifier id = Identifier.tryParse(in.getStringOr("Fluid", "minecraft:water"));
-        fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getValue(id);
+        ResourceLocation id = ResourceLocation.tryParse(in.getStringOr("Fluid", "minecraft:water"));
+        fluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
         if (fluid == Fluids.EMPTY) {   // Mod mit dieser Flüssigkeit fehlt
             fluid = Fluids.WATER;
             water = 0;

@@ -20,7 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import de.marcel1853.crazypc.port.Capabilities;
 
 import java.util.List;
 
@@ -39,15 +39,15 @@ final class SolarTests {
         h.setBlock(hidden.above(), Blocks.STONE);
         for (int x = 4; x <= 5; x++) NetTests.conduit(h, new BlockPos(x, 1, 3), ConduitTypes.POWER);
         h.setBlock(far, ModBlocks.POWER_CELL.get());
-        h.getBlockEntity(hidden, SolarPanelBlockEntity.class).energy.set(SolarPanelBlockEntity.CAPACITY);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, hidden, SolarPanelBlockEntity.class).energy.set(SolarPanelBlockEntity.CAPACITY);
         h.succeedWhen(() -> {
-            StorageBlockEntity.Snapshot s = h.getBlockEntity(new BlockPos(3, 1, 3), SolarPanelBlockEntity.class).snapshot();
+            StorageBlockEntity.Snapshot s = de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(3, 1, 3), SolarPanelBlockEntity.class).snapshot();
             h.assertTrue(s.solar() && s.blocks() == 9 && s.dy() == 1 && s.capacity() == 9L * SolarPanelBlockEntity.CAPACITY, "Anlage: " + s);
             h.assertTrue(s.lit() == 0 || s.lit() == 8, "Panels mit Sonne: " + s.lit());
             h.assertTrue(s.production() <= 8 * SolarPanelBlockEntity.PER_PANEL && (s.lit() == 0) == (s.production() == 0), "Erzeugung: " + s.production());
-            var cap = h.getLevel().getCapability(Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(2, 1, 2)), null);
+            var cap = Capabilities.find(h.getLevel(), Capabilities.Energy.BLOCK, h.absolutePos(new BlockPos(2, 1, 2)), null);
             h.assertTrue(cap != null && cap.getCapacityAsLong() == s.capacity(), "Speicher der Anlage");
-            h.assertTrue(h.getBlockEntity(far, PowerCellBlockEntity.class).energy.getAmountAsInt() >= SolarPanelBlockEntity.CAPACITY, "Powercell nicht geladen");
+            h.assertTrue(de.marcel1853.crazypc.gametest.PortTests.be(h, far, PowerCellBlockEntity.class).energy.getAmountAsInt() >= SolarPanelBlockEntity.CAPACITY, "Powercell nicht geladen");
         });
     }
 
@@ -65,15 +65,15 @@ final class SolarTests {
         NetTests.conduit(h, b2.east(), 14);
         h.runAfterDelay(5, () -> {
             pc.getComputer().turnOn();
-            MusicRadioBlockEntity r = h.getBlockEntity(radio, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, radio, MusicRadioBlockEntity.class);
             h.assertFalse(r.hasPower(), "Radio spielt ohne Strom");
             r.energy.set(MusicRadioBlockEntity.CAPACITY);
             h.assertTrue(r.hasPower(), "Radio trotz Strom aus");
-            NetDevice one = h.getBlockEntity(b1, NetDeviceBlockEntity.class).device(), two = h.getBlockEntity(b2, NetDeviceBlockEntity.class).device();
+            NetDevice one = de.marcel1853.crazypc.gametest.PortTests.be(h, b1, NetDeviceBlockEntity.class).device(), two = de.marcel1853.crazypc.gametest.PortTests.be(h, b2, NetDeviceBlockEntity.class).device();
             one.setConfig(one.config().withCode(7461));
             two.setConfig(two.config().withCode(7461));
             h.assertTrue(one.working() && one.distance() == 3, "Brücken nicht gekoppelt: " + one.distance());
-            h.getBlockEntity(b2, NetDeviceBlockEntity.class).energy.set(0);
+            de.marcel1853.crazypc.gametest.PortTests.be(h, b2, NetDeviceBlockEntity.class).energy.set(0);
             two.tick();
             h.assertTrue(!one.working() && one.distance() == -4, "Gegenstück ohne Strom: " + one.distance());
         });
@@ -125,7 +125,7 @@ final class SolarTests {
         NetTests.conduit(h, adapter.south(), ConduitTypes.POWER);
         h.runAfterDelay(25, () -> {
             var player = h.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
-            RadioBlockEntity r = h.getBlockEntity(ant, RadioBlockEntity.class);
+            RadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, ant, RadioBlockEntity.class);
             r.energy.set(r.energy.getCapacityAsInt());
             RadioStatusMenu m = new RadioStatusMenu(1, r);
             h.assertTrue(m.kind() == RadioKind.ANTENNA && m.range() == 256 && m.relay() && m.energy() > 0 && m.complete(), "Funkfenster");
@@ -135,7 +135,7 @@ final class SolarTests {
                     "Pumpenfenster: " + p.pumps() + " / " + p.radiators() + " / " + p.waterBlocks());
             h.assertTrue(!c.pump() && c.pumps() == 1 && c.radiators() == 1 && c.radiatorPower() > 0,
                     "Radiatorfenster: " + c.pumps() + " / " + c.radiators() + " / " + c.radiatorPower());
-            h.assertTrue(h.getBlockEntity(pump, PumpBlockEntity.class).hasWater() == p.water(), "Wasser");
+            h.assertTrue(de.marcel1853.crazypc.gametest.PortTests.be(h, pump, PumpBlockEntity.class).hasWater() == p.water(), "Wasser");
             var s = h.getBlockState(adapter);
             h.assertTrue(s.getValue(BlockStateProperties.EAST) && !s.getValue(BlockStateProperties.SOUTH) && !s.getValue(BlockStateProperties.WEST), "Stutzen am Adapter: " + s);
             h.succeed();

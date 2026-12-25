@@ -12,7 +12,6 @@ import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
@@ -21,8 +20,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -38,6 +37,8 @@ import java.util.function.Predicate;
  * Eine Suche zieht {@link #SCAN_TIME} Ticks lang deutlich mehr Strom; so lange ist keine zweite möglich.
  */
 public class SensorStation extends StationBlockEntity implements DevicePanel {
+    /** Namen der Mondphasen, 0 = Vollmond. */
+    private static final String[] MOON = {"full_moon", "waning_gibbous", "third_quarter", "waning_crescent", "new_moon", "waxing_crescent", "first_quarter", "waxing_gibbous"};
     public static final int MAX_SCAN = 10, SCAN_TIME = 60, MAX_RESULTS = 256, MAX_ENTITIES = 100;
     private static final double USAGE = 3;
 
@@ -72,10 +73,10 @@ public class SensorStation extends StationBlockEntity implements DevicePanel {
     @Override
     public void rows(Rows r, DeviceMenu menu) {
         r.text("Misst Wetter, Zeit und Licht und meldet deinem Computer, wer kommt und geht. Auf Befehl sucht sie Tiere, Monster und Erze.");
-        long t = Math.floorMod(server().getOverworldClockTime() + 6000, 24000L);
+        long t = Math.floorMod(server().getDayTime() + 6000, 24000L);
         r.info("Uhrzeit", String.format("%02d:%02d", t / 1000, t % 1000 * 60 / 1000));
         r.word("Wetter", server().isThundering() ? "Gewitter" : server().isRaining() ? "Regen" : "klar");
-        r.info("Biom", server().getBiome(worldPosition).unwrapKey().map(k -> k.identifier().getPath()).orElse("?"));
+        r.info("Biom", server().getBiome(worldPosition).unwrapKey().map(k -> k.location().getPath()).orElse("?"));
         r.info("Licht", server().getMaxLocalRawBrightness(worldPosition.above()) + " / 15");
         r.step(1, "Umkreis für Spieler", Math.min(watch, CrazyConfig.stationRange()) + " m");
         List<ServerPlayer> near = players(Math.min(watch, CrazyConfig.stationRange()));
@@ -115,14 +116,14 @@ public class SensorStation extends StationBlockEntity implements DevicePanel {
     public LuaTable createMethods(Computer c, String side) {
         LuaTable m = new LuaTable();
         BlockMethods.main(m, c, "getWeather", a -> ret(server().isThundering() ? "thunder" : server().isRaining() ? "rain" : "clear"));
-        BlockMethods.main(m, c, "getTime", a -> ret((double) Math.floorMod(server().getOverworldClockTime(), 24000L)));
-        BlockMethods.main(m, c, "isDay", a -> ret(server().isBrightOutside()));
+        BlockMethods.main(m, c, "getTime", a -> ret((double) Math.floorMod(server().getDayTime(), 24000L)));
+        BlockMethods.main(m, c, "isDay", a -> ret(server().isDay()));
         BlockMethods.main(m, c, "getMoon", a -> {
-            var phase = server().environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Vec3.atCenterOf(worldPosition));
-            return ret(phase.getSerializedName(), (double) phase.index());
+            int phase = server().getMoonPhase();
+            return ret(MOON[phase], (double) phase);
         });
-        BlockMethods.main(m, c, "getBiome", a -> ret(server().getBiome(worldPosition).unwrapKey().map(k -> k.identifier().toString()).orElse("?")));
-        BlockMethods.main(m, c, "getDimension", a -> ret(server().dimension().identifier().toString()));
+        BlockMethods.main(m, c, "getBiome", a -> ret(server().getBiome(worldPosition).unwrapKey().map(k -> k.location().toString()).orElse("?")));
+        BlockMethods.main(m, c, "getDimension", a -> ret(server().dimension().location().toString()));
         // Licht über der Station: von Lampen und vom Himmel
         BlockMethods.main(m, c, "getLight", a -> ret((double) server().getBrightness(LightLayer.BLOCK, worldPosition.above()),
                 (double) Math.max(0, server().getBrightness(LightLayer.SKY, worldPosition.above()) - server().getSkyDarken())));

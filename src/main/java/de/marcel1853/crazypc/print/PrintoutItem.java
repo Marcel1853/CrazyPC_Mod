@@ -11,14 +11,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
 
-import java.util.function.Consumer;
+import java.util.List;
 
 /** Ausdruck: verhält sich in Hand und Rahmen wie eine Karte und lässt sich mit Rechtsklick an die Wand kleben. */
 public class PrintoutItem extends MapItem {
@@ -54,7 +53,7 @@ public class PrintoutItem extends MapItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tip, TooltipFlag flag) {
-        tip.accept(Component.translatable("tooltip.crazypc.printout").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tip, TooltipFlag flag) {
+        tip.add(Component.translatable("tooltip.crazypc.printout").withStyle(ChatFormatting.GRAY));
     }
 }

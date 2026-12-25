@@ -15,7 +15,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** Fenster des Kohlegenerators: ein Brennstoffplatz, Flamme und Ladebalken. */
-public class GeneratorMenu extends AbstractContainerMenu {
+public class GeneratorMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int DATA_COUNT = 4;
     public static final int FUEL_X = 44, FUEL_Y = 42;
 

@@ -5,11 +5,11 @@ import de.marcel1853.crazypc.core.init.ModComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -46,7 +46,7 @@ public final class RackDevices implements NetDevice.Owner {
     }
 
     @Override
-    public net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler netEnergy() {
+    public de.marcel1853.crazypc.port.SimpleEnergyHandler netEnergy() {
         return rack.energy;
     }
 
@@ -65,7 +65,7 @@ public final class RackDevices implements NetDevice.Owner {
         NetDeviceKind kind = NetDeviceBlock.kindOf(stack);
         if (kind == null) return false;
         NetDevice d = new NetDevice(kind, this);
-        d.read(stack);
+        d.read(stack::get);
         bays[bay] = d;
         d.start();
         return true;
@@ -76,7 +76,7 @@ public final class RackDevices implements NetDevice.Owner {
         if (d == null) return ItemStack.EMPTY;
         d.stop();
         bays[bay] = null;
-        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("crazypc", d.kind.type)));
+        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("crazypc", d.kind.type)));
         NetConfig c = d.itemConfig();
         if (c != null) out.set(ModComponents.NET_CONFIG.get(), c);
         if (d.diskContents() != null) out.set(DataComponents.CONTAINER, d.diskContents());

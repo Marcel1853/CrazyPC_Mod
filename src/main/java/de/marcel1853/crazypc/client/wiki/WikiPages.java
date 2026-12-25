@@ -3,7 +3,7 @@ package de.marcel1853.crazypc.client.wiki;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 
 import java.io.BufferedReader;
@@ -121,7 +121,7 @@ public final class WikiPages {
     }
 
     private static List<String> readFile(String path) {
-        Identifier id = Identifier.fromNamespaceAndPath(CrazyPC.MODID, path);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, path);
         Optional<Resource> res = Minecraft.getInstance().getResourceManager().getResource(id);
         if (res.isEmpty()) return List.of();
         try (BufferedReader r = res.get().openAsReader()) {

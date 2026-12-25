@@ -7,16 +7,16 @@ import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.print.Fax;
 import de.marcel1853.crazypc.print.Printer;
 import de.marcel1853.crazypc.print.PrinterMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
 
 /** Fenster des Druckers: Vorräte links, fertige Seiten oben, darunter Kopieren und Faxen. */
-public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
+public class PrinterScreen extends de.marcel1853.crazypc.port.PortContainerScreen<PrinterMenu> {
     private static final int W = 176, FIELD_X = 98, INK_X = 28, INK_Y = 48, ROW_Y = 79, ROW_H = 18;
     private String number = "";
     private final FlatButton copy = new FlatButton(tr("Kopie"), Theme.ACCENT, false, () -> press(PrinterMenu.COPY));

@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.Consumer;
 
 /** Fassade: Schleichen + Rechtsklick übernimmt das Aussehen eines Blocks, Rechtsklick auf Leitungen verdeckt sie damit. */
-public class FacadeItem extends Item {
+public class FacadeItem extends de.marcel1853.crazypc.port.PortItem {
     public FacadeItem(Properties properties) {
         super(properties);
     }
@@ -57,7 +57,7 @@ public class FacadeItem extends Item {
     }
 
     private static void say(Player player, Component text) {
-        if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(text);
+        if (player instanceof ServerPlayer sp) sp.displayClientMessage(text, true);
     }
 
     @Override

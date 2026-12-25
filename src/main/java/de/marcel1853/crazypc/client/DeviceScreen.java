@@ -8,14 +8,14 @@ import de.marcel1853.crazypc.station.DevicePanel.Action;
 import de.marcel1853.crazypc.station.DevicePanel.Kind;
 import de.marcel1853.crazypc.station.DevicePanel.Row;
 import de.marcel1853.crazypc.station.DevicePanel.State;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Zeichnet jedes Gerätefenster aus den Zeilen, die der Server schickt (siehe DevicePanel). */
-public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
+public class DeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen<DeviceMenu> {
     private static final int W = 220, H = 208, X = 8, INNER = W - 16;
 
     private static @Nullable State data;
@@ -165,7 +165,7 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
                 g.text(font, label, x, y + 5, Theme.TEXT, false);
                 EditBox f = field(r, ry);
                 Theme.card(g, x + INNER - 116, y, 116, 18, 3, Theme.SLOT, f.isFocused() ? Theme.ACCENT : Theme.BORDER);
-                f.extractRenderState(g, mx, my, a);
+                f.render(g.real, mx, my, a);
             }
             case BUTTON -> {
                 card(g, y, hover);
@@ -221,14 +221,14 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
             if (hit(e.x(), e.y(), ry, height(r) - 2) && !r.locked()) {
                 int rx = (int) e.x() - leftPos - X;
                 if (r.type() == Kind.SWITCH || r.type() == Kind.BUTTON) send(r.id(), "");
-                else if (r.type() == Kind.STEP && rx >= INNER - 82 && (rx < INNER - 66 || rx >= INNER - 16)) send(r.id(), (rx >= INNER - 16 ? "+" : "-") + (minecraft.hasShiftDown() ? 10 : 1));
+                else if (r.type() == Kind.STEP && rx >= INNER - 82 && (rx < INNER - 66 || rx >= INNER - 16)) send(r.id(), (rx >= INNER - 16 ? "+" : "-") + (net.minecraft.client.gui.screens.Screen.hasShiftDown() ? 10 : 1));
                 else if (r.type() == Kind.RESULT && !r.value().isEmpty()) {
                     minecraft.keyboardHandler.setClipboard(r.value());
                     copied = System.currentTimeMillis();
                 } else if (r.type() == Kind.INPUT && rx >= INNER - 116) {
                     EditBox f = field(r, ry);
                     setFocused(f);
-                    f.mouseClicked(e, doubleClick);
+                    f.mouseClicked(e.x(), e.y(), e.button());
                     f.setFocused(true);
                 }
                 return true;
@@ -246,7 +246,7 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
                 flush();
                 f.setFocused(false);
                 setFocused(null);
-            } else f.keyPressed(e);
+            } else f.keyPressed(e.key(), e.scancode(), e.modifiers());
             return true;   // Buchstaben gehören dem Feld, nicht den Tasten von Minecraft
         }
         return super.keyPressed(e);

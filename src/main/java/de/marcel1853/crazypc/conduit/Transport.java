@@ -4,11 +4,11 @@ import de.marcel1853.crazypc.block.TankBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.ResourceHandlerUtil;
+import de.marcel1853.crazypc.port.FluidResource;
+import de.marcel1853.crazypc.port.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -37,11 +37,11 @@ public final class Transport {
 
     static void items(ServerLevel level, BlockPos pos) {
         if (level.getGameTime() % INTERVAL != 0 || !PipeController.auto(level, WiredNetworks.net(level, pos, ConduitTypes.ITEMS))) return;
-        run(level, pos, ConduitTypes.ITEMS, ITEMS, l -> level.getCapability(Capabilities.Item.BLOCK, l.pos(), l.side()), Transport::moveItems);
+        run(level, pos, ConduitTypes.ITEMS, ITEMS, l -> Capabilities.find(level, Capabilities.Item.BLOCK, l.pos(), l.side()), Transport::moveItems);
     }
 
     static void fluids(ServerLevel level, BlockPos pos) {
-        run(level, pos, ConduitTypes.WATER, FLUID, l -> level.getCapability(Capabilities.Fluid.BLOCK, l.pos(), l.side()), Transport::moveFluid);
+        run(level, pos, ConduitTypes.WATER, FLUID, l -> Capabilities.find(level, Capabilities.Fluid.BLOCK, l.pos(), l.side()), Transport::moveFluid);
     }
 
     /**
@@ -54,7 +54,7 @@ public final class Transport {
             BlockPos n = pump.relative(d);
             if (moved >= max || !level.isLoaded(n)) continue;
             if (!(level.getBlockEntity(n) instanceof ConduitBlockEntity c)) {
-                ResourceHandler<FluidResource> h = level.getCapability(Capabilities.Fluid.BLOCK, n, d.getOpposite());
+                ResourceHandler<FluidResource> h = Capabilities.find(level, Capabilities.Fluid.BLOCK, n, d.getOpposite());
                 if (h != null) moved += ResourceHandlerUtil.move(content, h, r -> true, max - moved, null);
                 continue;
             }
@@ -67,7 +67,7 @@ public final class Transport {
                 if (l.pos().equals(pump)) {
                     if (l.conduit().equals(n) && (l.rights() & WiredNetworks.EXTRACT) != 0) src = new End<>(l, set, content, false);
                 } else if ((l.rights() & WiredNetworks.INSERT) != 0) {
-                    ResourceHandler<FluidResource> h = level.getCapability(Capabilities.Fluid.BLOCK, l.pos(), l.side());
+                    ResourceHandler<FluidResource> h = Capabilities.find(level, Capabilities.Fluid.BLOCK, l.pos(), l.side());
                     if (h != null) to.add(new End<>(l, set, h, false));
                 }
             }
@@ -140,7 +140,7 @@ public final class Transport {
             case ROUND_ROBIN -> java.util.Collections.rotate(out, -(int) (level.getGameTime() / INTERVAL % out.size()));
             case NEAREST -> out.sort(near);
             case FARTHEST -> out.sort(near.reversed());
-            case RANDOM -> net.minecraft.util.Util.shuffle(out, level.getRandom());
+            case RANDOM -> net.minecraft.Util.shuffle(out, level.getRandom());
         }
         return out;
     }

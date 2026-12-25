@@ -63,7 +63,7 @@ public final class MonitorTouch {
             if (s != null) end(level, player.getUUID(), s, player.getScoreboardName());
             return;
         }
-        if (!player.isWithinBlockInteractionRange(pos, 1) || !level.isLoaded(pos)) return;
+        if (!player.canInteractWithBlock(pos, 1) || !level.isLoaded(pos)) return;
         if (!(level.getBlockEntity(pos) instanceof MonitorBlockEntity m) || !m.isAdvanced()) return;
         MonitorBlockEntity o = m.getOrigin();
         if (o == null || o.terminal == null) return;

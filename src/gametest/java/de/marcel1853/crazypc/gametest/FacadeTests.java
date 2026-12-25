@@ -54,7 +54,7 @@ final class FacadeTests {
 
     private static boolean hit(GameTestHelper h, Player p) {
         BlockState s = h.getBlockState(LINE);
-        return s.onDestroyedByPlayer(h.getLevel(), h.absolutePos(LINE), p, p.getMainHandItem(), true, Fluids.EMPTY.defaultFluidState());
+        return s.onDestroyedByPlayer(h.getLevel(), h.absolutePos(LINE), p, true, Fluids.EMPTY.defaultFluidState());
     }
 
     static void fassade(GameTestHelper h) {

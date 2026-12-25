@@ -22,8 +22,8 @@ final class WallTests {
         h.setBlock(a, ModBlocks.SERVER_RACK.get());
         h.setBlock(b, ModBlocks.SERVER_RACK.get());
         TestRig.power(h, a);                                                      // Strom nur unter A
-        ServerRackBlockEntity rackA = h.getBlockEntity(a, ServerRackBlockEntity.class);
-        ServerRackBlockEntity rackB = h.getBlockEntity(b, ServerRackBlockEntity.class);
+        ServerRackBlockEntity rackA = de.marcel1853.crazypc.gametest.PortTests.be(h, a, ServerRackBlockEntity.class);
+        ServerRackBlockEntity rackB = de.marcel1853.crazypc.gametest.PortTests.be(h, b, ServerRackBlockEntity.class);
         rackA.insert(0, NetTests.blade(9741));
         rackB.insert(0, NetTests.blade(9742, true));                             // B hat einen Wasserkühler
         // Wasserkreislauf nur an A: Leitung südlich, Radiator, Pumpe mit Wasser
@@ -78,7 +78,7 @@ final class WallTests {
         NetTests.conduit(h, new BlockPos(3, 1, 2), 14);
         h.setBlock(rack, ModBlocks.SERVER_RACK.get());
         TestRig.power(h, rack);
-        ServerRackBlockEntity r = h.getBlockEntity(rack, ServerRackBlockEntity.class);
+        ServerRackBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, rack, ServerRackBlockEntity.class);
         r.insert(0, NetTests.blade(drive + 1));
         r.insert(1, NetTests.blade(drive + 2));
         h.setBlock(new BlockPos(3, 1, 3), (holo ? ModBlocks.HOLO_CONSOLE : ModBlocks.SERVER_CONSOLE).get());

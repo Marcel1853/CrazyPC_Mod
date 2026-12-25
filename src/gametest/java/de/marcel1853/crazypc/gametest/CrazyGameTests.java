@@ -11,13 +11,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
 import java.util.function.Consumer;
 
@@ -30,8 +30,8 @@ public final class CrazyGameTests {
     private static final BlockPos PC = new BlockPos(2, 1, 2);
 
     @SubscribeEvent
-    static void register(RegisterEvent event) {
-        event.register(Registries.TEST_FUNCTION, r -> {
+    static void register(RegisterGameTestsEvent event) {
+        PortTests.register(event, r -> {
             add(r, "computer_lua", CrazyGameTests::computerLua);
             add(r, "monitor", CrazyGameTests::monitor);
             add(r, "monitor_verbund", CrazyGameTests::monitorVerbund);
@@ -183,8 +183,8 @@ public final class CrazyGameTests {
         });
     }
 
-    private static void add(RegisterEvent.RegisterHelper<Consumer<GameTestHelper>> r, String name, Consumer<GameTestHelper> test) {
-        r.register(Identifier.fromNamespaceAndPath(CrazyPC.MODID, name), test);
+    private static void add(java.util.Map<String, Consumer<GameTestHelper>> r, String name, Consumer<GameTestHelper> test) {
+        r.put(name, test);
     }
 
     /** Startet den Computer nach ein paar Ticks (Monitore müssen sich erst zusammensetzen). */
@@ -271,11 +271,11 @@ public final class CrazyGameTests {
         bootLater(h, be);
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
-            if (res == null || !res.contains("FERTIG")) throw h.assertionException(Component.literal("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal)));
-            if (res.contains("FEHLER")) throw h.assertionException(Component.literal(res));
-            MonitorBlockEntity mon = h.getBlockEntity(PC.east(), MonitorBlockEntity.class);
+            if (res == null || !res.contains("FERTIG")) throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal));
+            if (res.contains("FEHLER")) throw new net.minecraft.gametest.framework.GameTestAssertException(res);
+            MonitorBlockEntity mon = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(), MonitorBlockEntity.class);
             if (mon.terminal == null || !TestRig.screenContains(mon.terminal, "Hallo")) {
-                throw h.assertionException(Component.literal("Text fehlt auf dem Monitor"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Text fehlt auf dem Monitor");
             }
         });
     }
@@ -287,14 +287,14 @@ public final class CrazyGameTests {
             h.setBlock(start.east(i).above(), ModBlocks.ADVANCED_EXPANDABLE_MONITOR.get());
         }
         h.succeedWhen(() -> {
-            MonitorBlockEntity any = h.getBlockEntity(start, MonitorBlockEntity.class);
+            MonitorBlockEntity any = de.marcel1853.crazypc.gametest.PortTests.be(h, start, MonitorBlockEntity.class);
             MonitorBlockEntity origin = any.getOrigin();
-            if (origin == null) throw h.assertionException(Component.literal("Kein Ursprung gefunden"));
+            if (origin == null) throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Ursprung gefunden");
             if (origin.width != 3 || origin.height != 2) {
-                throw h.assertionException(Component.literal("Verbund ist " + origin.width + "×" + origin.height + " statt 3×2"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Verbund ist " + origin.width + "×" + origin.height + " statt 3×2");
             }
             // Farbe gibt es erst mit einem Computer mit Grafikkarte (siehe gpu_monitore)
-            if (origin.terminal == null || !origin.isAdvanced()) throw h.assertionException(Component.literal("Erweiterter Monitor ohne Bildschirm"));
+            if (origin.terminal == null || !origin.isAdvanced()) throw new net.minecraft.gametest.framework.GameTestAssertException("Erweiterter Monitor ohne Bildschirm");
         });
     }
 
@@ -305,7 +305,7 @@ public final class CrazyGameTests {
         h.setBlock(start.east(), ModBlocks.MONITOR.get());
         h.runAfterDelay(5, () -> {
             for (BlockPos p : new BlockPos[]{start, start.east()}) {
-                MonitorBlockEntity m = h.getBlockEntity(p, MonitorBlockEntity.class);
+                MonitorBlockEntity m = de.marcel1853.crazypc.gametest.PortTests.be(h, p, MonitorBlockEntity.class);
                 h.assertTrue(m.width == 1 && m.height == 1 && m.isOrigin(), "Monitor nicht einzeln: " + m.width + "×" + m.height);
             }
             h.succeed();
@@ -323,7 +323,7 @@ public final class CrazyGameTests {
         h.setBlock(PC.east(), ModBlocks.DISK_DRIVE.get());
         ItemStack disk = new ItemStack(ModItems.FLOPPY_DISK.get());
         disk.set(ModComponents.DRIVE_ID.get(), floppy);
-        h.getBlockEntity(PC.east(), DiskDriveBlockEntity.class).insert(disk);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(), DiskDriveBlockEntity.class).insert(disk);
         TestRig.script(h, drive, """
                 check("Diskette erkannt", function()
                   local d = peripheral.find("drive") assert(d, "kein Laufwerk")
@@ -340,10 +340,10 @@ public final class CrazyGameTests {
         bootLater(h, be);
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
-            if (res == null || !res.contains("FERTIG")) throw h.assertionException(Component.literal("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal)));
-            if (res.contains("FEHLER")) throw h.assertionException(Component.literal(res));
+            if (res == null || !res.contains("FERTIG")) throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal));
+            if (res.contains("FEHLER")) throw new net.minecraft.gametest.framework.GameTestAssertException(res);
             if (!"von der Diskette".equals(TestRig.readFile(h, floppy, "hallo.txt"))) {
-                throw h.assertionException(Component.literal("Datei fehlt auf der Diskette"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Datei fehlt auf der Diskette");
             }
         });
     }
@@ -381,7 +381,7 @@ public final class CrazyGameTests {
         bootLater(h, be);
         h.succeedWhen(() -> {
             if (!h.getBlockState(PC.above()).getValue(RedstoneLampBlock.LIT)) {
-                throw h.assertionException(Component.literal("Lampe leuchtet nicht. Bildschirm: " + TestRig.screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Lampe leuchtet nicht. Bildschirm: " + TestRig.screen(be.getComputer().terminal));
             }
         });
     }

@@ -69,8 +69,8 @@ public class NetDeviceBlock extends FacingEntityBlock implements ConduitTarget {
 
     /** Ein Diamant macht die Funkbrücke privat. */
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (kind != NetDeviceKind.BRIDGE || !stack.is(Items.DIAMOND)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (kind != NetDeviceKind.BRIDGE || !stack.is(Items.DIAMOND)) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (player instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof NetDeviceBlockEntity be) BridgeAccess.lock(be.device(), p, stack);
         return InteractionResult.SUCCESS;
     }

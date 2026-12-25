@@ -4,7 +4,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.client.ClientComputer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 
 import java.util.ArrayList;
 import java.util.HashMap;

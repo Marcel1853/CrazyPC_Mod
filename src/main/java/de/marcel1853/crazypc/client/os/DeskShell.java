@@ -6,7 +6,7 @@ import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.config.OsSettings;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
 import java.util.HashMap;

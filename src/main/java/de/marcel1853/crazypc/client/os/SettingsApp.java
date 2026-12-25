@@ -5,7 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.config.OsSettings;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 /** Einstellungen: Oberfläche, Hintergrundbild und Leuchtfarbe. Gilt nur für den eigenen Spieler. */
 final class SettingsApp extends OsApp {

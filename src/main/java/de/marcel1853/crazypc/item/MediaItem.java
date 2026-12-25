@@ -7,12 +7,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 
 import java.util.function.Consumer;
 
 /** Speichermedium fürs Laufwerk: Diskette (128 KB) oder USB-Stick (512 KB, 2 MB, 8 MB). */
-public class MediaItem extends Item {
+public class MediaItem extends de.marcel1853.crazypc.port.PortItem {
     public final Media media;
 
     public MediaItem(Properties properties, Media media) {

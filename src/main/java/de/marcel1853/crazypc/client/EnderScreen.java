@@ -4,16 +4,16 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.enet.EnderMenu;
 import de.marcel1853.crazypc.enet.RadioBlockEntity;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster des Ender-Senders: oben Zustand und Weiterleiten, darunter der Treibstoff je Zieldimension. */
-public class EnderScreen extends AbstractContainerScreen<EnderMenu> {
+public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<EnderMenu> {
     private static final int RELAY_Y = 62, FUEL_Y = 102, ROW = 18, TAKE_Y = 126;
 
     public EnderScreen(EnderMenu menu, Inventory inventory, Component title) {

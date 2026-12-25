@@ -88,7 +88,7 @@ final class EnetTests {
         h.setBlock(base.above(2), ModBlocks.RADIO_MAST_TOP.get());
         for (int y = 1; y <= 3; y++) h.setBlock(new BlockPos(5, y, 5), ModBlocks.RADIO_MAST_SEGMENT.get());
         h.succeedWhen(() -> {
-            RadioBlockEntity r = h.getBlockEntity(base, RadioBlockEntity.class);
+            RadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, base, RadioBlockEntity.class);
             h.assertTrue(r.isComplete() && r.segments() == 1, "Mast nicht erkannt: " + r.segments());
             h.assertTrue(r.isActive() && r.range() == 512, "aktiv/Reichweite: " + r.isActive() + " " + r.range());
             boolean c1 = h.getBlockState(new BlockPos(5, 1, 5)).getValue(MastPartBlock.RED);
@@ -103,7 +103,7 @@ final class EnetTests {
         BlockPos pos = new BlockPos(2, 1, 2);
         h.setBlock(pos, ModBlocks.ENDER_TRANSMITTER.get());
         h.runAfterDelay(2, () -> {
-            RadioBlockEntity r = h.getBlockEntity(pos, RadioBlockEntity.class);
+            RadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, RadioBlockEntity.class);
             h.assertTrue(r.addFuel(new ItemStack(Items.DIRT)) == 0, "Erde ist kein Treibstoff");
             h.assertTrue(r.addFuel(new ItemStack(Items.BLAZE_ROD)) == 1, "Lohenrute nicht angenommen");
             for (int i = 0; i < 16; i++) h.assertTrue(r.payFuel(Level.NETHER), "Nachricht " + (i + 1));
@@ -120,7 +120,7 @@ final class EnetTests {
         BlockPos pos = new BlockPos(2, 1, 2);
         h.setBlock(pos, ModBlocks.ENDER_TRANSMITTER.get());
         h.runAfterDelay(2, () -> {
-            RadioBlockEntity r = h.getBlockEntity(pos, RadioBlockEntity.class);
+            RadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, RadioBlockEntity.class);
             var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
             EnderMenu menu = new EnderMenu(1, player.getInventory(), r);
             h.assertTrue(!menu.getSlot(0).mayPlace(new ItemStack(Items.DIRT)), "Erde passt in den Treibstoffplatz");
@@ -153,7 +153,7 @@ final class EnetTests {
         for (int i = 0; i < 2; i++) {   // zwei Netze mit Sicherheitsblock, der dritte Computer hat keinen
             NetTests.conduit(h, pcs[i].east(), 14);
             h.setBlock(pcs[i].east(2), ModBlocks.SECURITY_BLOCK.get());
-            lock[i] = h.getBlockEntity(pcs[i].east(2), SecurityBlockEntity.class);
+            lock[i] = de.marcel1853.crazypc.gametest.PortTests.be(h, pcs[i].east(2), SecurityBlockEntity.class);
             lock[i].energy.set(SecurityBlockEntity.CAPACITY);
             lock[i].setOwner(i == 0 ? me : other);
         }

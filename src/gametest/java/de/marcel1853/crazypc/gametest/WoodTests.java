@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
-import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -38,9 +37,9 @@ final class WoodTests {
 
     private static void craft(GameTestHelper h, int w, int height, List<ItemStack> in, String result, int count) {
         CraftingInput input = CraftingInput.of(w, height, in);
-        var recipe = h.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel());
+        var recipe = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel());
         h.assertTrue(recipe.isPresent(), "kein Rezept für " + result);
-        ItemStack out = recipe.get().value().assemble(input);
+        ItemStack out = recipe.get().value().assemble(input, h.getLevel().registryAccess());
         h.assertTrue(BuiltInRegistries.ITEM.getKey(out.getItem()).toString().equals("crazypc:" + result) && out.getCount() == count, result + ": " + out);
     }
 
@@ -59,13 +58,11 @@ final class WoodTests {
             h.setBlock(P, Blocks.AIR);
             blocks++;
         }
-        h.assertTrue(blocks == 18, "Holzblöcke: " + blocks);
+        h.assertTrue(blocks == 17, "Holzblöcke: " + blocks);
         h.setBlock(P, ModWood.SIGN.get());
-        h.getBlockEntity(P, SignBlockEntity.class);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, P, SignBlockEntity.class);
         h.setBlock(P, ModWood.HANGING_SIGN.get());
-        h.getBlockEntity(P, HangingSignBlockEntity.class);
-        h.setBlock(P, ModWood.SHELF.get());
-        h.getBlockEntity(P, ShelfBlockEntity.class);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, P, HangingSignBlockEntity.class);
 
         // Entrinden mit der Axt, die Lage bleibt – auch mit Harzstelle
         ServerPlayer p = h.makeMockServerPlayerInLevel();
@@ -89,7 +86,7 @@ final class WoodTests {
         craft(h, 3, 2, List.of(plank, none, plank, plank, plank, plank), "rubber_boat", 1);
         craft(h, 2, 1, List.of(new ItemStack(Items.CHEST), new ItemStack(ModWood.BOAT_ITEM.get())), "rubber_chest_boat", 1);
         CraftingInput table = CraftingInput.of(2, 2, List.of(plank, plank, plank, plank));
-        h.assertTrue(h.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, table, h.getLevel()).get().value().assemble(table).is(Items.CRAFTING_TABLE), "keine Werkbank");
+        h.assertTrue(h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, table, h.getLevel()).get().value().assemble(table, h.getLevel().registryAccess()).is(Items.CRAFTING_TABLE), "keine Werkbank");
 
         // Barren ↔ neun Nuggets
         for (String metal : new String[]{"tin", "silver"}) {

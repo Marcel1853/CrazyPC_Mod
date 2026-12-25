@@ -4,7 +4,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.computer.RomMount;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
@@ -33,7 +33,7 @@ public final class CrazyPcApi {
 
     /** Eigene Lua-Befehle für einen Block, an der Seite des Computers oder über einen Adapter im Netz. */
     public static final BlockCapability<ApiPeripheral, @Nullable Direction> PERIPHERAL =
-            BlockCapability.createSided(Identifier.fromNamespaceAndPath("crazypc", "peripheral"), ApiPeripheral.class);
+            BlockCapability.createSided(ResourceLocation.fromNamespaceAndPath("crazypc", "peripheral"), ApiPeripheral.class);
 
     private static final Map<String, Consumer<LuaMethods>> LIBRARIES = new ConcurrentHashMap<>();
     private static final Set<String> RESERVED = Set.of("term", "fs", "os", "redstone", "rs", "peripheral", "hw", "gpu", "network", "music",

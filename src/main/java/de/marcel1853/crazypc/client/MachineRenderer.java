@@ -8,24 +8,18 @@ import de.marcel1853.crazypc.machine.MachineBlockEntity;
 import de.marcel1853.crazypc.machine.MachineKind;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import de.marcel1853.crazypc.port.model.SubmitNodeCollector;
+import de.marcel1853.crazypc.port.model.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -40,28 +34,23 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
     private static final Map<MachineKind, List<String>> PARTS = Map.of(
             MachineKind.CRUSHER, List.of("roller_front", "roller_back"), MachineKind.PRESS, List.of("stamp"),
             MachineKind.ASSEMBLER, List.of("carriage", "needle"), MachineKind.EXTRACTOR, List.of("log", "plate", "screw", "resin"));
-    private static final Map<String, StandaloneModelKey<BlockStateModelPart>> KEYS = new HashMap<>();
-    private static final int[] NO_TINT = new int[0];
+    private static final Map<String, ModelResourceLocation> KEYS = new HashMap<>();
 
-    public static class State extends BlockEntityRenderState {
+    public static class State extends BlockEntityRenderer.State {
         boolean on;
         MachineKind kind = MachineKind.CRUSHER;
         float angle, progress, ticks;
         int time = 1;
-        final ItemStackRenderState input = new ItemStackRenderState(), result = new ItemStackRenderState();
+        ItemStack input = ItemStack.EMPTY, result = ItemStack.EMPTY;
     }
-
-    private final ItemModelResolver items;
 
     public MachineRenderer(BlockEntityRendererProvider.Context context) {
-        items = context.itemModelResolver();
     }
 
-    public static void registerModels(ModelEvent.RegisterStandalone event) {
+    public static void registerModels(ModelEvent.RegisterAdditional event) {
         PARTS.forEach((kind, parts) -> parts.forEach(part -> {
             String name = kind.getSerializedName() + "_" + part;
-            StandaloneModelKey<BlockStateModelPart> key = KEYS.computeIfAbsent(name, n -> new StandaloneModelKey<>(() -> "crazypc " + n));
-            event.register(key, SimpleUnbakedStandaloneModel.simpleModelWrapper(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "block/machines_v1/" + name)));
+            event.register(KEYS.computeIfAbsent(name, n -> ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "block/machines_v1/" + n))));
         }));
     }
 
@@ -76,7 +65,7 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
     }
 
     @Override
-    public void extractRenderState(MachineBlockEntity be, State s, float partialTicks, Vec3 camera, ModelFeatureRenderer.@Nullable CrumblingOverlay breaking) {
+    public void extractRenderState(MachineBlockEntity be, State s, float partialTicks, Vec3 camera, @Nullable Object breaking) {
         BlockEntityRenderer.super.extractRenderState(be, s, partialTicks, camera, breaking);
         s.on = be.getBlockState().getValue(MachineBlock.ON);
         s.kind = be.kind();
@@ -84,20 +73,16 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
         s.progress = be.motion(partialTicks);
         s.time = be.motionTime();
         s.ticks = s.progress * s.time;
-        item(be, s.input, be.showInput);
-        item(be, s.result, be.showResult);
-    }
-
-    private void item(MachineBlockEntity be, ItemStackRenderState out, ItemStack stack) {
-        items.updateForTopItem(out, stack, ItemDisplayContext.FIXED, be.getLevel(), null, 0);
+        s.input = be.showInput;
+        s.result = be.showResult;
     }
 
     @Override
-    public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+    public void submit(State s, PoseStack pose, SubmitNodeCollector out, @Nullable Object camera) {
         if (!s.on) return;
         pose.pushPose();
         pose.translate(0.5f, 0, 0.5f);
-        pose.rotateDegrees(Axis.YP, s.angle);
+        pose.mulPose(Axis.YP.rotationDegrees(s.angle));
         pose.translate(-0.5f, 0, -0.5f);
         pose.scale(1 / 16f, 1 / 16f, 1 / 16f);                 // ab hier in Modellpixeln
         switch (s.kind) {
@@ -121,7 +106,7 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
     private static void roller(State s, PoseStack pose, SubmitNodeCollector out, String part, float z, float turn) {
         pose.pushPose();
         pose.translate(0, 9.5f, z);
-        pose.rotateDegrees(Axis.XP, turn);
+        pose.mulPose(Axis.XP.rotationDegrees(turn));
         pose.translate(0, -9.5f, -z);
         part(s, pose, out, part);
         pose.popPose();
@@ -156,7 +141,7 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
         moved(s, pose, out, "plate", 0, -travel * down, 0);
         pose.pushPose();
         pose.translate(8, -travel * down, 8);
-        pose.rotateDegrees(Axis.YP, -down * 720);
+        pose.mulPose(Axis.YP.rotationDegrees(-down * 720));
         pose.translate(-8, 0, -8);
         part(s, pose, out, "screw");
         pose.popPose();
@@ -185,23 +170,22 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
     }
 
     private static void part(State s, PoseStack pose, SubmitNodeCollector out, String part) {
-        BlockStateModelPart model = Minecraft.getInstance().getModelManager().getStandaloneModel(KEYS.get(s.kind.getSerializedName() + "_" + part));
-        if (model == null) return;
+        BakedModel model = Minecraft.getInstance().getModelManager().getModel(KEYS.get(s.kind.getSerializedName() + "_" + part));
         pose.pushPose();
         pose.scale(16, 16, 16);
-        out.submitBlockModel(pose, Sheets.cutoutBlockItemSheet(), List.of(model), NO_TINT, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        out.submitBlockModel(pose, Sheets.cutoutBlockSheet(), model, s.lightCoords, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }
 
     /** Gegenstand an einer Stelle (Mitte), size in Pixeln; tilt 90 = liegend. */
-    private static void flat(State s, ItemStackRenderState item, PoseStack pose, SubmitNodeCollector out, float x, float y, float z, float size, float tilt, float turn) {
+    private static void flat(State s, ItemStack item, PoseStack pose, SubmitNodeCollector out, float x, float y, float z, float size, float tilt, float turn) {
         if (item.isEmpty()) return;
         pose.pushPose();
         pose.translate(x, y, z);
-        pose.rotateDegrees(Axis.YP, turn);
-        pose.rotateDegrees(Axis.XP, tilt);
+        pose.mulPose(Axis.YP.rotationDegrees(turn));
+        pose.mulPose(Axis.XP.rotationDegrees(tilt));
         pose.scale(size, size, size);
-        item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, s.lightCoords, OverlayTexture.NO_OVERLAY, pose, out.buffers(), Minecraft.getInstance().level, 0);
         pose.popPose();
     }
 }

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
  * Teil des Sendemasts: Gitterteil (rot und weiß im Wechsel, mit Leiter – man kann daran hochklettern) oder Spitze.
  * Der Mast besteht aus Sockel ({@link RadioBlock} mit {@link RadioKind#MAST}), 0–16 Gitterteilen und der Spitze.
  */
-public class MastPartBlock extends Block {
+public class MastPartBlock extends de.marcel1853.crazypc.port.PortBlock {
     public static final BooleanProperty RED = BooleanProperty.create("red");
     /** Nur die Mittelstange ist fest, damit man im Gitter an der Leiter hochklettern kann. */
     private static final VoxelShape POLE = Block.box(6, 0, 6, 10, 16, 10);
@@ -53,7 +53,7 @@ public class MastPartBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
+    protected BlockState updateShape(BlockState state, LevelReader level, LevelAccessor ticks, BlockPos pos, Direction dir,
                                      BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
         return dir == Direction.DOWN ? colored(state, neighbourState) : state;
     }

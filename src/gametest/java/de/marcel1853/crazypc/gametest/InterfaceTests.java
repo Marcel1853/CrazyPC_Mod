@@ -12,11 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -53,13 +51,13 @@ final class InterfaceTests {
         // Speichern und Laden; ein Computer von früher (ohne den Eintrag) behält alle
         var reg = h.getLevel().registryAccess();
         var tag = be.saveWithoutMetadata(reg);
-        h.assertTrue(tag.getIntOr("Interfaces", -1) == be.unit().interfaces, "Nicht gespeichert");
+        h.assertTrue(tag.getInt("Interfaces") == be.unit().interfaces, "Nicht gespeichert");
         tag.remove("Interfaces");
-        be.unit().load(TagValueInput.create(ProblemReporter.DISCARDING, reg, tag));
+        be.unit().load(de.marcel1853.crazypc.port.ValueInput.of(tag, reg));
         h.assertTrue(be.unit().interfaces == Interfaces.ALL, "Alter Computer hat Oberflächen verloren");
         // Einschub behält sie beim Herausnehmen
         h.setBlock(rackPos, ModBlocks.SERVER_RACK.get());
-        ServerRackBlockEntity rack = h.getBlockEntity(rackPos, ServerRackBlockEntity.class);
+        ServerRackBlockEntity rack = de.marcel1853.crazypc.gametest.PortTests.be(h, rackPos, ServerRackBlockEntity.class);
         rack.insert(0, new ItemStack(ModItems.SERVER_BLADE.get()));
         ComputerUnit u = rack.unit(0);
         h.assertTrue(u.interfaces == 0, "Neuer Einschub: " + u.interfaces);

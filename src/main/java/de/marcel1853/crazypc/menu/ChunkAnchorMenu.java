@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster des Chunk-Ankers: zeigt nur an, eingestellt wird per Programm. */
-public class ChunkAnchorMenu extends AbstractContainerMenu {
+public class ChunkAnchorMenu extends de.marcel1853.crazypc.port.PortMenu {
     private static final int DATA = 7, BITS = 13;
 
     private final ContainerData data;

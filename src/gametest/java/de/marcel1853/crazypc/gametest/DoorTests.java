@@ -81,10 +81,10 @@ final class DoorTests {
     /** Ohne Computer bleibt zu; mit Programm öffnen bekannte Karten, fremde und gesperrte nicht. */
     static void karte(GameTestHelper h) {
         ServerPlayer p = build(h, ModBlocks.CARD_READER.get());
-        CardReader r = h.getBlockEntity(LOCK, CardReader.class);
+        CardReader r = de.marcel1853.crazypc.gametest.PortTests.be(h, LOCK, CardReader.class);
         r.setOwner(PlayerRef.of(p));
         hold(h, p, new ItemStack(ModItems.KEYCARD.get(), 5));
-        ItemStack card = p.getInventory().getNonEquipmentItems().stream().filter(s -> s.has(ModComponents.CARD_ID.get())).findFirst().orElse(ItemStack.EMPTY);
+        ItemStack card = p.getInventory().items.stream().filter(s -> s.has(ModComponents.CARD_ID.get())).findFirst().orElse(ItemStack.EMPTY);
         h.assertTrue(card.getCount() == 1 && r.cards().containsKey(card.get(ModComponents.CARD_ID.get())), "Karte nicht angelernt");
         ItemStack mine = card.copy();
         r.setOwner(OTHER);
@@ -146,7 +146,7 @@ final class DoorTests {
     /** Code festlegen darf nur der Besitzer; drei falsche Versuche sperren, danach hilft auch der richtige Code nicht. */
     static void code(GameTestHelper h) {
         ServerPlayer p = build(h, ModBlocks.KEYPAD.get());
-        Keypad k = h.getBlockEntity(LOCK, Keypad.class);
+        Keypad k = de.marcel1853.crazypc.gametest.PortTests.be(h, LOCK, Keypad.class);
         k.setOwner(OTHER);
         h.useBlock(LOCK, p);
         act(p, DoorActionPayload.NEW_CODE, 0, "1111");
@@ -203,8 +203,8 @@ final class DoorTests {
         h.setBlock(pad, ModBlocks.KEYPAD.get().defaultBlockState().setValue(StationBlock.FACING, Direction.NORTH));
         ComputerBlockEntity be = TestRig.computer(h, pc, 9919);
         TestRig.power(h, pc);
-        CardReader r = h.getBlockEntity(LOCK, CardReader.class);
-        Keypad k = h.getBlockEntity(pad, Keypad.class);
+        CardReader r = de.marcel1853.crazypc.gametest.PortTests.be(h, LOCK, CardReader.class);
+        Keypad k = de.marcel1853.crazypc.gametest.PortTests.be(h, pad, Keypad.class);
         r.setOwner(PlayerRef.of(p));
         k.setOwner(PlayerRef.of(p));
         r.couple(java.util.List.of(999999));

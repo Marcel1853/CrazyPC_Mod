@@ -13,13 +13,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
-import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.FluidResource;
+import de.marcel1853.crazypc.port.ItemResource;
+import de.marcel1853.crazypc.port.Transaction;
 
 import java.util.function.Supplier;
 
@@ -41,7 +40,7 @@ public final class BlockMethods {
         main(m, c, "getComparator", a -> {
             Level l = b.level();
             BlockState st = l.getBlockState(b.pos());
-            return ret(st.hasAnalogOutputSignal() ? (double) st.getAnalogOutputSignal(l, b.pos(), net.minecraft.core.Direction.NORTH) : 0.0);
+            return ret(st.hasAnalogOutputSignal() ? (double) st.getAnalogOutputSignal(l, b.pos()) : 0.0);
         });
         if (b.has(BlockPeripheral.INVENTORY)) inventory(m, b, c);
         if (b.has("power_plant")) Powah.add(m, b, c);
@@ -223,19 +222,19 @@ public final class BlockMethods {
             LuaTable t = new LuaTable();
             if (b.level().getBlockEntity(b.pos()) instanceof SignBlockEntity s) {
                 int i = 1;
-                for (Component line : s.getText(SignTextSlot.FRONT).getMessages(false)) t.set(i++, line.getString());
+                for (Component line : s.getFrontText().getMessages(false)) t.set(i++, line.getString());
             }
             return ret(t);
         });
         main(m, c, "setSignText", a -> {
             if (!(b.level().getBlockEntity(b.pos()) instanceof SignBlockEntity s)) return ret(false);
             if (s.isWaxed()) throw new LuaError(tr("Das Schild ist gewachst"));
-            SignText.Mutable text = s.getText(SignTextSlot.FRONT).asMutable();
+            SignText text = s.getFrontText();
             for (int i = 0; i < SignText.LINES; i++) {
                 String line = optString(a, i, "setSignText", "");
-                text.setLine(i, Component.literal(line.length() > 60 ? line.substring(0, 60) : line));
+                text = text.setMessage(i, Component.literal(line.length() > 60 ? line.substring(0, 60) : line));
             }
-            s.setText(text.asImmutable(), SignTextSlot.FRONT);
+            s.setText(text, true);
             return ret(true);
         });
     }

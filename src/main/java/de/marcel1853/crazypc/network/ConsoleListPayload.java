@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
 public record ConsoleListPayload(BlockPos pos, List<Integer> values, List<String> labels, int total,
                                  boolean powered, int usage) implements CustomPacketPayload {
     public static final int FIELDS = 6;
-    public static final Type<ConsoleListPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "console_list"));
+    public static final Type<ConsoleListPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "console_list"));
     public static final StreamCodec<ByteBuf, ConsoleListPayload> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, ConsoleListPayload::pos,
             ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(FIELDS * 1024)), ConsoleListPayload::values,

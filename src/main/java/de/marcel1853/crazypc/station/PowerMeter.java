@@ -12,12 +12,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.EnergyHandler;
+import de.marcel1853.crazypc.port.EnergyHandlerUtil;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -86,7 +86,7 @@ public class PowerMeter extends StationBlockEntity implements DevicePanel {
         Direction front = getBlockState().getValue(StationBlock.FACING);
         BlockPos p = worldPosition.relative(front);
         if (out.getAmountAsInt() <= 0 || !server().isLoaded(p)) return;
-        EnergyHandler to = server().getCapability(Capabilities.Energy.BLOCK, p, front.getOpposite());
+        EnergyHandler to = Capabilities.find(server(), Capabilities.Energy.BLOCK, p, front.getOpposite());
         if (to != null) EnergyHandlerUtil.move(out, to, out.getAmountAsInt(), null);
     }
 

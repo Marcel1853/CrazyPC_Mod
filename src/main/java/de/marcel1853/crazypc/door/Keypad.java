@@ -11,8 +11,8 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 
 /** Nummernpad: meldet den Code dem Computer. Lehnt der dreimal ab, sperrt es sich, jedes Mal doppelt so lange. */
 public class Keypad extends DoorLock {

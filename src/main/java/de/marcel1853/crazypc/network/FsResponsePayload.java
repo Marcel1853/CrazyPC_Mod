@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
@@ -17,8 +17,8 @@ import java.util.List;
  */
 public record FsResponsePayload(BlockPos pos, int slot, int req, int op, String path, boolean ok, String text, List<String> entries)
         implements CustomPacketPayload {
-    public static final Type<FsResponsePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "fs_response"));
-    public static final StreamCodec<ByteBuf, FsResponsePayload> CODEC = StreamCodec.composite(
+    public static final Type<FsResponsePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "fs_response"));
+    public static final StreamCodec<ByteBuf, FsResponsePayload> CODEC = de.marcel1853.crazypc.port.PortCodecs.composite(
             BlockPos.STREAM_CODEC, FsResponsePayload::pos,
             ByteBufCodecs.VAR_INT, FsResponsePayload::slot,
             ByteBufCodecs.VAR_INT, FsResponsePayload::req,

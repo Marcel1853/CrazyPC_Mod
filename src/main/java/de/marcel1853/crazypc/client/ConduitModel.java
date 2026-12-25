@@ -1,6 +1,5 @@
 package de.marcel1853.crazypc.client;
 
-import com.mojang.math.Quadrant;
 import com.mojang.serialization.MapCodec;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.conduit.ConduitBlockEntity;
@@ -10,26 +9,24 @@ import de.marcel1853.crazypc.conduit.ConduitGeometry.Part;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import de.marcel1853.crazypc.conduit.Facades;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.ModelState;
-import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
-import net.minecraft.client.resources.model.cuboid.CuboidFace;
-import net.minecraft.client.resources.model.cuboid.FaceBakery;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.geometry.QuadCollection;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.world.level.BlockAndTintGetter;
+import de.marcel1853.crazypc.port.model.BlockStateModel;
+import de.marcel1853.crazypc.port.model.BlockStateModelPart;
+import de.marcel1853.crazypc.port.model.Cuboids;
+import de.marcel1853.crazypc.port.model.FacadePart;
+import de.marcel1853.crazypc.port.model.ModelBaker;
+import de.marcel1853.crazypc.port.model.SimpleModelWrapper;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import de.marcel1853.crazypc.port.model.QuadCollection;
+import de.marcel1853.crazypc.port.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.model.data.ModelData;
+import de.marcel1853.crazypc.port.model.DynamicBlockStateModel;
+import de.marcel1853.crazypc.port.model.CustomUnbakedBlockStateModel;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Vector3f;
 
 import java.util.Arrays;
@@ -55,7 +52,6 @@ public final class ConduitModel implements DynamicBlockStateModel {
 
     private final Material.Baked[] lines = new Material.Baked[ConduitTypes.COUNT];
     private final Material.Baked shared;
-    private final ModelState still = new Variant.SimpleModelState(Quadrant.R0, Quadrant.R0, Quadrant.R0, false).asModelState();
     private final Map<Key, BlockStateModelPart> cache = new ConcurrentHashMap<>();
 
     private ConduitModel(ModelBaker baker) {
@@ -64,7 +60,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
     }
 
     private static Material.Baked material(ModelBaker baker, String name) {
-        return baker.materials().get(new Material(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "block/conduit_v3/" + name)), () -> "crazypc:conduit");
+        return baker.materials().get(new Material(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "block/conduit_v3/" + name)), () -> "crazypc:conduit");
     }
 
     @Override
@@ -73,7 +69,7 @@ public final class ConduitModel implements DynamicBlockStateModel {
         BlockState facade = data.get(ConduitBlockEntity.FACADE);
         int view = ConduitView.mask;
         if (facade != null && view == 0) {
-            Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(facade).collectParts(level, pos, facade, random, parts);
+            parts.add(new FacadePart(Minecraft.getInstance().getBlockRenderer().getBlockModel(facade), facade, level, pos));
             if (facade.canOcclude()) return;   // hinter Glas bleiben die Leitungen zu sehen
         }
         Integer types = data.get(ConduitBlockEntity.CONTENT), slots = data.get(ConduitBlockEntity.SLOTS);
@@ -182,28 +178,14 @@ public final class ConduitModel implements DynamicBlockStateModel {
         return d == right ? 0 : d == right.getOpposite() ? 180 : d == down ? 90 : 270;
     }
 
-    /** Merkt sich nichts – die fertigen Teile liegen schon im Zwischenspeicher. */
-    private static final ModelBaker.Interner PLAIN = new ModelBaker.Interner() {
-        @Override
-        public org.joml.Vector3fc vector(org.joml.Vector3fc v) {
-            return v;
-        }
-
-        @Override
-        public BakedQuad.MaterialInfo materialInfo(BakedQuad.MaterialInfo m) {
-            return m;
-        }
-    };
-
     /**
      * Eine Fläche. Ab 180° wird längs gespiegelt statt gedreht: So liegt die helle Kante der Rohre auf beiden Seiten
      * einer Blockkante gleich und die Leitung läuft ohne Sprung durch. Ohne Umgebungsschatten, der je Block Stufen macht.
      */
     private void quad(QuadCollection.Builder out, float[] b, Direction f, Material.Baked mat, float[] uv, int turn) {
-        var info = BakedQuad.MaterialInfo.of(mat, com.mojang.blaze3d.platform.Transparency.NONE, CuboidFace.NO_TINT, null, 0, false);
         boolean mirror = turn >= 180;
-        out.addUnculledFace(FaceBakery.bakeQuad(PLAIN, new Vector3f(b[0], b[1], b[2]), new Vector3f(b[3], b[4], b[5]),
-                new CuboidFace.UVs(mirror ? uv[2] : uv[0], uv[1], mirror ? uv[0] : uv[2], uv[3]), Quadrant.values()[turn % 180 / 90], info, f, still, null));
+        out.addUnculledFace(Cuboids.face(new Vector3f(b[0], b[1], b[2]), new Vector3f(b[3], b[4], b[5]),
+                new float[]{mirror ? uv[2] : uv[0], uv[1], mirror ? uv[0] : uv[2], uv[3]}, turn % 180, mat.sprite(), f, -1, false));
     }
 
     @Override

@@ -44,7 +44,7 @@ public final class ClientComputer {
     /** Tippmodus starten (Rechtsklick auf eine Tastatur): Computer merken und die schmale Tipp-Leiste öffnen. */
     public static void startTyping(BlockPos pos, int slot) {
         if (current == null || !current.is(pos, slot)) current = new ClientComputer(pos, slot);
-        Minecraft.getInstance().gui.setScreen(new KeyboardScreen(current));
+        Minecraft.getInstance().setScreen(new KeyboardScreen(current));
     }
 
     /** Verarbeitet ein Paket vom Server; öffnet bei Bedarf den Bildschirm. */
@@ -55,8 +55,8 @@ public final class ClientComputer {
         }
         current.update(p);
         Minecraft mc = Minecraft.getInstance();
-        if (p.open() && !(mc.gui.screen() instanceof DesktopScreen ds && ds.computer == current)) {
-            mc.gui.setScreen(new DesktopScreen(current));
+        if (p.open() && !(mc.screen instanceof DesktopScreen ds && ds.computer == current)) {
+            mc.setScreen(new DesktopScreen(current));
         }
     }
 

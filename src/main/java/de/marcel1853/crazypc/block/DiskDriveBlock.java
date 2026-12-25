@@ -49,9 +49,9 @@ public class DiskDriveBlock extends FacingEntityBlock implements de.marcel1853.c
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (Media.of(stack) == Media.NONE) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (Media.of(stack) == Media.NONE) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DiskDriveBlockEntity be && !be.hasDisk()) {
             be.insert(stack);
             if (!player.getAbilities().instabuild) stack.shrink(1);

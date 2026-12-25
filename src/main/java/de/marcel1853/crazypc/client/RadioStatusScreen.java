@@ -5,14 +5,14 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.enet.RadioBlockEntity;
 import de.marcel1853.crazypc.enet.RadioKind;
 import de.marcel1853.crazypc.enet.RadioStatusMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Fenster von Funkmodul, Funkantenne und Sendemast: oben die Reichweite mit laufenden Funkwellen, darunter Zustand und Weiterleiten. */
-public class RadioStatusScreen extends AbstractContainerScreen<RadioStatusMenu> {
+public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerScreen<RadioStatusMenu> {
     private static final int WAVE_Y = 21, WAVE_H = 30, RELAY_Y = 98;
 
     public RadioStatusScreen(RadioStatusMenu menu, Inventory inventory, Component title) {

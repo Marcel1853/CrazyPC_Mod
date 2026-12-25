@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 /** Ziehen (Rechtsklick halten) und Scrollen (Schleichen + Mausrad) mit dem Fadenkreuz auf erweiterten Monitoren. */
@@ -50,7 +50,7 @@ final class MonitorInput {
             last = null;
             return;
         }
-        if (!mc.options.keyUse.isDown() || mc.gui.screen() != null) {
+        if (!mc.options.keyUse.isDown() || mc.screen != null) {
             send(BlockPos.ZERO, Vec3.ZERO, MonitorTouch.UP, 0);
             touching = false;
             last = null;
@@ -64,7 +64,7 @@ final class MonitorInput {
 
     private static void scroll(InputEvent.MouseScrollingEvent e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.screen() != null || mc.player == null || !mc.player.isShiftKeyDown() || e.getScrollDeltaY() == 0) return;
+        if (mc.screen != null || mc.player == null || !mc.player.isShiftKeyDown() || e.getScrollDeltaY() == 0) return;
         BlockHitResult hit = target();
         if (hit == null) return;
         send(hit.getBlockPos(), hit.getLocation(), MonitorTouch.SCROLL, e.getScrollDeltaY() > 0 ? -1 : 1);

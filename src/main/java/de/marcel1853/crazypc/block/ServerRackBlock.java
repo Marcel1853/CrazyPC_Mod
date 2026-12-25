@@ -97,7 +97,7 @@ public class ServerRackBlock extends FacingEntityBlock implements ConduitTarget 
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (stack.is(net.minecraft.world.item.Items.DIAMOND) && level.getBlockEntity(pos) instanceof ServerRackBlockEntity rack) {   // Funkbrücke privat machen
             NetDevice d = rack.device(bayAt(hit, pos));
@@ -106,12 +106,12 @@ public class ServerRackBlock extends FacingEntityBlock implements ConduitTarget 
                 return InteractionResult.SUCCESS;
             }
         }
-        if (!(stack.getItem() instanceof ServerBladeItem) && NetDeviceBlock.kindOf(stack) == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!(stack.getItem() instanceof ServerBladeItem) && NetDeviceBlock.kindOf(stack) == null) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (!(level.getBlockEntity(pos) instanceof ServerRackBlockEntity be)) return InteractionResult.PASS;
         int bay = bayAt(hit, pos);
         if (!be.isFree(bay)) bay = be.firstFreeBay();
         if (bay < 0) {
-            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable("message.crazypc.rack_full"));
+            if (player instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.crazypc.rack_full"), true);
             return InteractionResult.FAIL;
         }
         if (!level.isClientSide()) {
@@ -137,7 +137,7 @@ public class ServerRackBlock extends FacingEntityBlock implements ConduitTarget 
         if (be.device(bay) != null) {
             be.openParts(sp, bay);
         } else if (unit == null) {
-            sp.sendOverlayMessage(Component.translatable("message.crazypc.rack_bay_empty", bay + 1));
+            sp.displayClientMessage(Component.translatable("message.crazypc.rack_bay_empty", bay + 1), true);
         } else if (player.isShiftKeyDown()) {
             be.openParts(sp, bay);
         } else {

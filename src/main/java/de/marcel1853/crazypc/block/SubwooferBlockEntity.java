@@ -19,8 +19,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Bassstufe (0–3) stellt man per Rechtsklick am Drehregler oder über Lua ein. Damit Lautsprecher nicht die Welt
  * absuchen müssen, meldet sich jeder Subwoofer beim Laden in einer kleinen Liste pro Dimension an.
  */
-public class SubwooferBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class SubwooferBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral {
     public static final int RANGE = 8, MAX_BASS = 3;
     private static final Map<ResourceKey<Level>, Set<BlockPos>> LOADED = new ConcurrentHashMap<>();
 

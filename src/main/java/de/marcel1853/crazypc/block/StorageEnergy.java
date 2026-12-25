@@ -2,8 +2,8 @@ package de.marcel1853.crazypc.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import de.marcel1853.crazypc.port.EnergyHandler;
+import de.marcel1853.crazypc.port.TransactionContext;
 
 /**
  * Der ganze Verbund (alle verbundenen Powercells bzw. Solarpanels) als Stromspeicher für NeoForge – Leitungen, Adapter und andere Mods

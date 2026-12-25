@@ -26,7 +26,7 @@ final class VoiceTests {
         List<String> before = CrazyConfig.voicePlayers();
         int[] calls = new int[2];
         ServerPlayer p = h.makeMockServerPlayerInLevel();
-        String name = p.getGameProfile().name();
+        String name = p.getGameProfile().getName();
         BlockPos spot = new BlockPos(2, 1, 2);
         Vec3 at = h.absoluteVec(new Vec3(3.5, 1, 3.5));
         p.setPos(at.x, at.y, at.z);

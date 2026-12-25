@@ -4,7 +4,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 /** Systemmonitor: Verlaufsdiagramme für CPU, RAM, Temperatur und Energie. */
 final class SystemApp extends OsApp {

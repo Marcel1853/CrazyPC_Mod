@@ -30,7 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Stamm des Gummibaums. Gewachsene Stämme haben manchmal eine Harzstelle: Mit dem Zapfmesser holt man das Harz heraus,
  * danach läuft es langsam nach. Selbst gesetzte Stämme haben keine Harzstelle.
  */
-public class RubberLogBlock extends RotatedPillarBlock {
+public class RubberLogBlock extends de.marcel1853.crazypc.port.PortPillarBlock {
     public enum Resin implements StringRepresentable {
         NONE, EMPTY, FULL;
 
@@ -57,15 +57,15 @@ public class RubberLogBlock extends RotatedPillarBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(ModResources.RESIN_KNIFE.get()) || state.getValue(RESIN) != Resin.FULL) {
-            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+            return super.portUseItemOn(stack, state, level, pos, player, hand, hit);
         }
         if (level instanceof ServerLevel sl) {
             sl.setBlock(pos, state.setValue(RESIN, Resin.EMPTY), Block.UPDATE_ALL);
             popResourceFromFace(sl, pos, state.getValue(FACING), new ItemStack(ModResources.RUBBER_RESIN.get(), amount(sl, stack)));
             sl.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 1, 0.9f);
-            stack.hurtAndBreak(1, player, hand);
+            stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
         }
         return InteractionResult.SUCCESS;
     }

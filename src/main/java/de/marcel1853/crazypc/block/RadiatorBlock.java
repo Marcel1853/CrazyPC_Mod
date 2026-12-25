@@ -13,7 +13,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -35,7 +35,7 @@ import java.util.List;
  * Bis zu {@link #MAX_LENGTH} Radiatoren in einer waagerechten Reihe verschmelzen zu einem langen (nur längs, nie breit
  * oder hoch); das Wasser fließt durch alle hindurch.
  */
-public class RadiatorBlock extends Block implements ConduitTarget {
+public class RadiatorBlock extends de.marcel1853.crazypc.port.PortBlock implements ConduitTarget {
     public static final int MAX_LENGTH = 3;
     /** Längsrichtung. */
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
@@ -115,7 +115,7 @@ public class RadiatorBlock extends Block implements ConduitTarget {
 
     /** Der Nachbar hat sich verbunden oder ist weg. */
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction d, BlockPos neighborPos,
+    protected BlockState updateShape(BlockState state, LevelReader level, LevelAccessor ticks, BlockPos pos, Direction d, BlockPos neighborPos,
                                      BlockState neighbor, RandomSource random) {
         if (!d.getAxis().isHorizontal()) return state;
         if (joined(neighbor, d.getOpposite()) && (single(state) || state.getValue(AXIS) == d.getAxis())) return state.setValue(AXIS, d.getAxis()).setValue(side(d), true);
@@ -136,8 +136,8 @@ public class RadiatorBlock extends Block implements ConduitTarget {
 
     /** Mit einem Radiator in der Hand: anbauen statt das Fenster öffnen. */
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return stack.is(asItem()) && hit.getDirection().getAxis().isHorizontal() ? InteractionResult.PASS : super.useItemOn(stack, state, level, pos, player, hand, hit);
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return stack.is(asItem()) && hit.getDirection().getAxis().isHorizontal() ? InteractionResult.PASS : super.portUseItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     // ------------------------------------------------------------------ Form, Anschluss, Fenster

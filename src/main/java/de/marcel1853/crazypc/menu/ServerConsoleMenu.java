@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster der Server-Konsole: ohne Plätze; der Server schickt jede Sekunde die Liste (ConsoleListPayload). */
-public class ServerConsoleMenu extends AbstractContainerMenu {
+public class ServerConsoleMenu extends de.marcel1853.crazypc.port.PortMenu {
     public final BlockPos pos;
     public final boolean advanced;   // Holo-Steuertisch
     private final @Nullable ServerPlayer player;   // nur auf dem Server

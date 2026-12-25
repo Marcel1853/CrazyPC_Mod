@@ -35,7 +35,7 @@ final class NetTests {
     /** Leitungsbündel mit den angegebenen Leitungen setzen. */
     static void conduit(GameTestHelper h, BlockPos pos, int... types) {
         h.setBlock(pos, ModBlocks.CONDUIT.get());
-        ConduitBlockEntity be = h.getBlockEntity(pos, ConduitBlockEntity.class);
+        ConduitBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, ConduitBlockEntity.class);
         for (int t : types) be.add(t);
     }
 
@@ -45,12 +45,12 @@ final class NetTests {
         conduit(h, new BlockPos(2, 1, 1), lime);
         conduit(h, new BlockPos(2, 1, 2), ConduitTypes.WATER, ConduitTypes.POWER, lime, red);
         conduit(h, new BlockPos(3, 1, 2), red);
-        ConduitBlockEntity alone = h.getBlockEntity(new BlockPos(2, 1, 1), ConduitBlockEntity.class);
-        ConduitBlockEntity bundle = h.getBlockEntity(new BlockPos(2, 1, 2), ConduitBlockEntity.class);
+        ConduitBlockEntity alone = de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(2, 1, 1), ConduitBlockEntity.class);
+        ConduitBlockEntity bundle = de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(2, 1, 2), ConduitBlockEntity.class);
         h.assertTrue(alone.slotOf(lime) == 2 && bundle.slotOf(lime) == 2, "Limette nicht auf Platz 3");
         h.assertTrue(bundle.slotOf(ConduitTypes.WATER) == 0 && bundle.slotOf(ConduitTypes.POWER) == 1 && bundle.slotOf(red) == 3,
                 "Bündel: Wasser " + bundle.slotOf(ConduitTypes.WATER) + ", Strom " + bundle.slotOf(ConduitTypes.POWER) + ", Rot " + bundle.slotOf(red));
-        h.assertTrue(h.getBlockEntity(new BlockPos(3, 1, 2), ConduitBlockEntity.class).slotOf(red) == 3, "Rot allein nicht auf Platz 4");
+        h.assertTrue(de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(3, 1, 2), ConduitBlockEntity.class).slotOf(red) == 3, "Rot allein nicht auf Platz 4");
         h.assertTrue(!alone.canAdd(yellow) && !alone.add(yellow), "Gelb passt neben Limette");
         h.assertTrue(alone.add(red), "Rot passt nicht neben Limette");
         h.succeed();
@@ -112,22 +112,22 @@ final class NetTests {
             var level = h.getLevel();
             BlockPos absA = h.absolutePos(a);
             if (!WiredNetworks.view(level, absA, null).computers().isEmpty()) {
-                throw h.assertionException(Component.literal("Rot und Limette sind verbunden"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Rot und Limette sind verbunden");
             }
             // Jetzt Rot zum Limette-Stück dazulegen → verbunden
-            h.getBlockEntity(new BlockPos(4, 1, 1), ConduitBlockEntity.class).add(RED);
+            de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(4, 1, 1), ConduitBlockEntity.class).add(RED);
             if (WiredNetworks.view(level, absA, null).computers().size() != 1) {
-                throw h.assertionException(Component.literal("Gleiche Farbe verbindet nicht"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Gleiche Farbe verbindet nicht");
             }
             // Abklemmen an der Seite zum Computer B trennt wieder
-            ConduitBlockEntity last = h.getBlockEntity(new BlockPos(4, 1, 1), ConduitBlockEntity.class);
+            ConduitBlockEntity last = de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(4, 1, 1), ConduitBlockEntity.class);
             last.setBlocked(LIME, net.minecraft.core.Direction.EAST, de.marcel1853.crazypc.conduit.ConduitGeometry.OFF);
             if (WiredNetworks.view(level, absA, null).computers().size() != 1) {
-                throw h.assertionException(Component.literal("Rot muss trotz abgeklemmter Limette verbunden bleiben"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Rot muss trotz abgeklemmter Limette verbunden bleiben");
             }
             last.setBlocked(RED, net.minecraft.core.Direction.EAST, de.marcel1853.crazypc.conduit.ConduitGeometry.OFF);
             if (!WiredNetworks.view(level, absA, null).computers().isEmpty()) {
-                throw h.assertionException(Component.literal("Abgeklemmte Seite ist noch verbunden"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Abgeklemmte Seite ist noch verbunden");
             }
             h.succeed();
         });
@@ -150,21 +150,21 @@ final class NetTests {
         h.setBlock(new BlockPos(6, 1, 2), Blocks.WATER);
         h.runAfterDelay(2, () -> TestAccess.setTemperature(be, 90));
         h.succeedWhen(() -> {
-            PumpBlockEntity p = h.getBlockEntity(pump, PumpBlockEntity.class);
-            if (!p.isRunning()) throw h.assertionException(Component.literal("Pumpe läuft nicht: " + p.describe().getString()));
+            PumpBlockEntity p = de.marcel1853.crazypc.gametest.PortTests.be(h, pump, PumpBlockEntity.class);
+            if (!p.isRunning()) throw new net.minecraft.gametest.framework.GameTestAssertException("Pumpe läuft nicht: " + p.describe().getString());
             CoolingLoops.Status s = CoolingLoops.status(h.getLevel(), h.absolutePos(pc), 1);
-            if (s.radiators() != 1 || s.capacity() <= 0) throw h.assertionException(Component.literal("Kreislauf: " + s));
+            if (s.radiators() != 1 || s.capacity() <= 0) throw new net.minecraft.gametest.framework.GameTestAssertException("Kreislauf: " + s);
             // Ein Radiator für einen Wasserkühler: die volle Radiatorleistung (hängt vom Biom ab), höchstens MAX_PER_BLOCK
             double perBlock = CoolingLoops.coolingPerBlock(h.getLevel(), h.absolutePos(pc), 1);
             double radiator = CoolingLoops.radiatorPower(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 2)));
             double ambient = de.marcel1853.crazypc.computer.ComputerHeat.ambient(h.getLevel(), h.absolutePos(pc));
             if (Math.abs(perBlock - Math.min(CoolingLoops.MAX_PER_BLOCK, radiator)) > 1e-6 || perBlock <= 0) {
-                throw h.assertionException(Component.literal("Kühlung " + perBlock + ", Radiator " + radiator + ", Umgebung " + ambient));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Kühlung " + perBlock + ", Radiator " + radiator + ", Umgebung " + ambient);
             }
             if (be.getTemperature() > ambient + 15) {
-                throw h.assertionException(Component.literal("Noch zu warm: " + Math.round(be.getTemperature()) + " °C bei " + ambient + " °C Umgebung"));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Noch zu warm: " + Math.round(be.getTemperature()) + " °C bei " + ambient + " °C Umgebung");
             }
-            if ((be.unit().data.get(5) & 12) != 12) throw h.assertionException(Component.literal("Teile-Fenster zeigt kein fließendes Wasser"));
+            if ((be.unit().data.get(5) & 12) != 12) throw new net.minecraft.gametest.framework.GameTestAssertException("Teile-Fenster zeigt kein fließendes Wasser");
         });
     }
 
@@ -193,7 +193,7 @@ final class NetTests {
         BlockPos pos = new BlockPos(2, 1, 2);
         h.setBlock(pos, ModBlocks.SERVER_RACK.get());
         TestRig.power(h, pos);
-        ServerRackBlockEntity rack = h.getBlockEntity(pos, ServerRackBlockEntity.class);
+        ServerRackBlockEntity rack = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, ServerRackBlockEntity.class);
         rack.insert(0, blade(9731));
         rack.insert(2, blade(9732));
         // Anblick fürs Blockmodell: CPU 1, zwei RAM-Riegel (Platz 1 und 3), SSD, keine GPU
@@ -201,7 +201,7 @@ final class NetTests {
         if (de.marcel1853.crazypc.block.RackLook.cpu(look) != 1 || de.marcel1853.crazypc.block.RackLook.ram(look, 0) != 1
                 || de.marcel1853.crazypc.block.RackLook.ram(look, 2) != 1 || de.marcel1853.crazypc.block.RackLook.ram(look, 1) != 0
                 || de.marcel1853.crazypc.block.RackLook.storage(look) != 2 || de.marcel1853.crazypc.block.RackLook.gpu(look) != 0) {
-            throw h.assertionException(Component.literal("Anblick falsch: " + Integer.toBinaryString(look)));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Anblick falsch: " + Integer.toBinaryString(look));
         }
         TestRig.script(h, 9731, """
                 local peers
@@ -226,20 +226,20 @@ final class NetTests {
             passed(h, 9731, rack.unit(0).getComputer().terminal);
             passed(h, 9732, rack.unit(2).getComputer().terminal);
             ItemStack out = rack.extract(2);
-            if (rack.unit(2) != null) throw h.assertionException(Component.literal("Einschub steckt noch"));
-            long parts = out.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItemCopyStream().count();
-            if (parts != 4) throw h.assertionException(Component.literal("Teile verloren: " + parts));
-            if (out.get(ModComponents.BLADE_ID.get()) == null) throw h.assertionException(Component.literal("ID verloren"));
+            if (rack.unit(2) != null) throw new net.minecraft.gametest.framework.GameTestAssertException("Einschub steckt noch");
+            long parts = out.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().count();
+            if (parts != 4) throw new net.minecraft.gametest.framework.GameTestAssertException("Teile verloren: " + parts);
+            if (out.get(ModComponents.BLADE_ID.get()) == null) throw new net.minecraft.gametest.framework.GameTestAssertException("ID verloren");
         }));
     }
 
     static void passed(GameTestHelper h, int driveId, de.marcel1853.crazypc.computer.Terminal term) {
         String res = TestRig.readFile(h, driveId, "ergebnis.txt");
         if (res == null || !res.contains("FERTIG")) {
-            throw h.assertionException(Component.literal("Kein Ergebnis " + driveId + ": " + TestRig.screen(term)));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Ergebnis " + driveId + ": " + TestRig.screen(term));
         }
         if (res.contains("FEHLER")) {
-            throw h.assertionException(Component.literal(res.lines().filter(l -> l.startsWith("FEHLER")).reduce((x, y) -> x + " | " + y).orElse("")));
+            throw new net.minecraft.gametest.framework.GameTestAssertException(res.lines().filter(l -> l.startsWith("FEHLER")).reduce((x, y) -> x + " | " + y).orElse(""));
         }
     }
 }

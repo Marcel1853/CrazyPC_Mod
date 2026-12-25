@@ -25,9 +25,9 @@ final class EnergyHeatTests {
         ComputerBlockEntity be = TestRig.computer(h, PC, 9201);
         h.runAfterDelay(2, () -> be.getComputer().turnOn());
         h.runAfterDelay(5, () -> {
-            if (state(be) != Computer.State.OFF) throw h.assertionException(Component.literal("Computer läuft ohne Strom"));
+            if (state(be) != Computer.State.OFF) throw new net.minecraft.gametest.framework.GameTestAssertException("Computer läuft ohne Strom");
             if (!TestRig.screenContains(be.getComputer().terminal, "Kein Strom")) {
-                throw h.assertionException(Component.literal("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal));
             }
             h.succeed();
         });
@@ -39,9 +39,9 @@ final class EnergyHeatTests {
         TestRig.power(h, PC);
         h.runAfterDelay(3, () -> be.getComputer().turnOn());
         h.succeedWhen(() -> {
-            if (state(be) != Computer.State.RUNNING) throw h.assertionException(Component.literal("Computer läuft nicht: " + state(be)));
-            if (be.getEnergyStored() <= 0) throw h.assertionException(Component.literal("Kein Strom gespeichert"));
-            if (be.getEnergyUsage() <= 0) throw h.assertionException(Component.literal("Verbrauch ist 0"));
+            if (state(be) != Computer.State.RUNNING) throw new net.minecraft.gametest.framework.GameTestAssertException("Computer läuft nicht: " + state(be));
+            if (be.getEnergyStored() <= 0) throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Strom gespeichert");
+            if (be.getEnergyUsage() <= 0) throw new net.minecraft.gametest.framework.GameTestAssertException("Verbrauch ist 0");
         });
     }
 
@@ -52,13 +52,13 @@ final class EnergyHeatTests {
         h.runAfterDelay(2, () -> {
             be.getComputer().turnOn();
             if (state(be) != Computer.State.RUNNING) {
-                throw h.assertionException(Component.literal("Start mit Reststrom klappte nicht: " + TestRig.screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Start mit Reststrom klappte nicht: " + TestRig.screen(be.getComputer().terminal));
             }
         });
         h.runAfterDelay(4, () -> h.succeedWhen(() -> {
-            if (state(be) != Computer.State.OFF) throw h.assertionException(Component.literal("Läuft noch, Strom: " + be.getEnergyStored()));
+            if (state(be) != Computer.State.OFF) throw new net.minecraft.gametest.framework.GameTestAssertException("Läuft noch, Strom: " + be.getEnergyStored());
             if (!TestRig.screenContains(be.getComputer().terminal, "Kein Strom mehr")) {
-                throw h.assertionException(Component.literal("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal));
             }
         }));
     }
@@ -70,9 +70,9 @@ final class EnergyHeatTests {
         h.runAfterDelay(3, () -> {
             TestAccess.setTemperature(be, 130);
             be.getComputer().turnOn();
-            if (state(be) != Computer.State.OFF) throw h.assertionException(Component.literal("Überhitzter Computer ist angegangen"));
+            if (state(be) != Computer.State.OFF) throw new net.minecraft.gametest.framework.GameTestAssertException("Überhitzter Computer ist angegangen");
             if (!TestRig.screenContains(be.getComputer().terminal, "Zu heiß")) {
-                throw h.assertionException(Component.literal("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal));
             }
             h.succeed();
         });
@@ -85,8 +85,8 @@ final class EnergyHeatTests {
         h.runAfterDelay(2, () -> TestAccess.setTemperature(be, 80));
         h.runAfterDelay(100, () -> {
             double t = be.getTemperature();
-            if (t >= 70) throw h.assertionException(Component.literal("Kühlt nicht ab, noch " + Math.round(t) + " °C"));
-            if (t < 20) throw h.assertionException(Component.literal("Kälter als die Umgebung: " + Math.round(t) + " °C"));
+            if (t >= 70) throw new net.minecraft.gametest.framework.GameTestAssertException("Kühlt nicht ab, noch " + Math.round(t) + " °C");
+            if (t < 20) throw new net.minecraft.gametest.framework.GameTestAssertException("Kälter als die Umgebung: " + Math.round(t) + " °C");
             h.succeed();
         });
     }
@@ -104,10 +104,10 @@ final class EnergyHeatTests {
             for (int i = 0; i < ComputerBlockEntity.SLOTS; i++) {
                 if (be.getParts().getItem(i).is(ModItems.BROKEN_PART.get())) broken = true;
             }
-            if (!broken) throw h.assertionException(Component.literal("Noch kein Teil durchgebrannt"));
-            if (state(be) == Computer.State.RUNNING) throw h.assertionException(Component.literal("Computer läuft trotz Schaden weiter"));
+            if (!broken) throw new net.minecraft.gametest.framework.GameTestAssertException("Noch kein Teil durchgebrannt");
+            if (state(be) == Computer.State.RUNNING) throw new net.minecraft.gametest.framework.GameTestAssertException("Computer läuft trotz Schaden weiter");
             if (!TestRig.screenContains(be.getComputer().terminal, "Überhitzung")) {
-                throw h.assertionException(Component.literal("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Meldung fehlt: " + TestRig.screen(be.getComputer().terminal));
             }
         }));
     }

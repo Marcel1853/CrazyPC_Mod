@@ -2,8 +2,8 @@ package de.marcel1853.crazypc.computer;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 
 /**
  * Fester Name eines Geräts im Netzwerk, z. B. "monitor_3" oder "drive_0". Die Nummer wird beim ersten Bedarf

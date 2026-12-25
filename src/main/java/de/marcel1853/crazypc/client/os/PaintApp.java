@@ -7,8 +7,8 @@ import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.network.FsRequestPayload;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 import java.util.ArrayList;
 import java.util.List;

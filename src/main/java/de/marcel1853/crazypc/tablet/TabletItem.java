@@ -21,7 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -37,7 +37,7 @@ import java.util.function.Consumer;
  * Tablet: zeigt nur den Bildschirm eines gekoppelten Computers und rechnet selbst nichts. Der Computer muss laufen und
  * ein Funkgerät haben, dessen Netz bis zum Spieler reicht.
  */
-public class TabletItem extends Item {
+public class TabletItem extends de.marcel1853.crazypc.port.PortItem {
     /** So lange (Ticks) bleibt das Bild nach einem Funkloch oder Neustart stehen. */
     private static final int GRACE = 100, CHECK = 20;
 
@@ -74,7 +74,7 @@ public class TabletItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult portUse(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer p) open(p, player.getItemInHand(hand));
         return InteractionResult.SUCCESS;
     }
@@ -100,7 +100,7 @@ public class TabletItem extends Item {
     }
 
     private static void say(ServerPlayer p, String key, Object... args) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.tablet_" + key, args));
+        p.displayClientMessage(Component.translatable("message.crazypc.tablet_" + key, args), true);
     }
 
     // ------------------------------------------------------------------ Verbindung

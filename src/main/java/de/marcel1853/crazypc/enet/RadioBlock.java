@@ -82,16 +82,16 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (kind != RadioKind.ENDER || !EnetFuel.isFuel(stack.getItem())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (kind != RadioKind.ENDER || !EnetFuel.isFuel(stack.getItem())) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RadioBlockEntity r) {
             int n = r.addFuel(stack);
             if (n > 0) {
                 if (!player.getAbilities().instabuild) stack.shrink(n);
                 level.playSound(null, pos, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 1.2f);
             }
-            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(describe(r));
+            if (player instanceof ServerPlayer sp) sp.displayClientMessage(describe(r), true);
         }
         return InteractionResult.SUCCESS;
     }
@@ -108,7 +108,7 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
                 RadioStatusMenu.open(sp, r);
                 return InteractionResult.SUCCESS;
             }
-            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(describe(r));
+            if (player instanceof ServerPlayer sp) sp.displayClientMessage(describe(r), true);
         }
         return InteractionResult.SUCCESS;
     }

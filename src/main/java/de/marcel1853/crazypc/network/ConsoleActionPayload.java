@@ -10,13 +10,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Client → Server: Knopf in der Server-Konsole (Start, Stopp, Neustart, Konsole öffnen) für den Computer id; id ALL = alle (nur Holo). */
 public record ConsoleActionPayload(BlockPos pos, int id, int action) implements CustomPacketPayload {
-    public static final Type<ConsoleActionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "console_action"));
+    public static final Type<ConsoleActionPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "console_action"));
     public static final StreamCodec<ByteBuf, ConsoleActionPayload> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, ConsoleActionPayload::pos,
             ByteBufCodecs.VAR_INT, ConsoleActionPayload::id,

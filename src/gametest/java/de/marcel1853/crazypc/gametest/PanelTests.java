@@ -101,7 +101,7 @@ final class PanelTests {
         ComputerBlockEntity be = TestRig.computer(h, AT, 9930);
         TestRig.power(h, AT);
         h.setBlock(AT.east(), ModBlocks.PRINTER.get().defaultBlockState().setValue(StationBlock.FACING, Direction.NORTH));
-        Printer d = h.getBlockEntity(AT.east(), Printer.class);
+        Printer d = de.marcel1853.crazypc.gametest.PortTests.be(h, AT.east(), Printer.class);
         d.box.setItem(Printer.PAPER, new ItemStack(Items.PAPER, 4));
         d.box.setItem(Printer.INK, new ItemStack(Items.INK_SAC));
         TestRig.script(h, 9930, """
@@ -122,9 +122,9 @@ final class PanelTests {
         CrazyGameTests.bootLater(h, be);
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue("farbe".equals(TestRig.readFile(h, 9930, "stand.txt")), TestRig.screen(be.getComputer().terminal)))
-                .thenExecute(() -> d.box.setItem(Printer.INK, new ItemStack(Items.DYE.pick(DyeColor.YELLOW))))
+                .thenExecute(() -> d.box.setItem(Printer.INK, new ItemStack(net.minecraft.world.item.DyeItem.byColor(DyeColor.YELLOW))))
                 .thenIdle(10)
-                .thenExecute(() -> d.box.setItem(Printer.INK, new ItemStack(Items.DYE.pick(DyeColor.BLUE))));
+                .thenExecute(() -> d.box.setItem(Printer.INK, new ItemStack(net.minecraft.world.item.DyeItem.byColor(DyeColor.BLUE))));
         TestRig.succeedWhenScriptPassed(h, 9930, be);
     }
 }

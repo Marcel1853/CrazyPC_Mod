@@ -10,26 +10,21 @@ import de.marcel1853.crazypc.network.FsResponsePayload;
 import de.marcel1853.crazypc.network.MonitorPayload;
 import de.marcel1853.crazypc.network.KeyboardPayload;
 import de.marcel1853.crazypc.network.TerminalPayload;
+import de.marcel1853.crazypc.port.model.CustomUnbakedBlockStateModel;
 import io.netty.buffer.Unpooled;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.object.boat.BoatModel;
-import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Alles, was nur auf dem Client läuft: Bildschirme, Renderer und Paket-Empfang. */
 @Mod(value = CrazyPC.MODID, dist = Dist.CLIENT)
 public final class ClientSetup {
-    private static final ModelLayerLocation BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "boat/rubber"), "main");
-    private static final ModelLayerLocation CHEST_BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "chest_boat/rubber"), "main");
 
     public ClientSetup(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         // Mods → CrazyPC → Konfiguration: Einstellungen im Spiel ändern
@@ -37,25 +32,23 @@ public final class ClientSetup {
                 (mod, parent) -> new net.neoforged.neoforge.client.gui.ConfigurationScreen(mod, parent));
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) ->   // Bilder der Schilder
+                e.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(ModWood.TYPE)));
         modBus.addListener(TankLiquid::registerFluids);
         modBus.addListener(ClientSetup::registerRenderers);
-        modBus.addListener(ClientSetup::registerPayloads);
+        registerPayloads(new de.marcel1853.crazypc.port.ClientPayloads());
         modBus.addListener(MachineRenderer::registerModels);
         PrintRenderer.register(modBus);
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
-                e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
-                e.getBlockColors().register(java.util.List.of(ConduitView.tint(0), ConduitView.tint(1)), de.marcel1853.crazypc.core.init.ModBlocks.CONDUIT.get()));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
+                e.register((stack, layer) -> layer == 0 ? 0xFF3F76E4 : -1, de.marcel1853.crazypc.core.init.ModItems.TANK.get()));   // Wasserfarbe
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(TankLiquid.TINT, de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(ConduitView.TINT, de.marcel1853.crazypc.core.init.ModBlocks.CONDUIT.get()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> ConduitView.tick());
-        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
-            e.registerLayerDefinition(BOAT, BoatModel::createBoatModel);
-            e.registerLayerDefinition(CHEST_BOAT, BoatModel::createChestBoatModel);
-        });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
                 de.marcel1853.crazypc.client.music.RadioPlayer.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent e) ->
-                de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeMap()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) ->
+                de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeManager()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlockTips::add);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
@@ -63,16 +56,17 @@ public final class ClientSetup {
                     de.marcel1853.crazypc.client.music.RadioPlayer.reset();
                     de.marcel1853.crazypc.client.os.Recent.clear();
                 });   // eigene Musik beim Verlassen stoppen
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "conduit"), ConduitModel.Unbaked.CODEC));
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "server_rack"), ServerRackModel.Unbaked.CODEC));
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "monitor"), MonitorModel.Unbaked.CODEC));
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "multi_drive"), MultiDriveModel.Unbaked.CODEC));
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath(CrazyPC.MODID, "storage"), StorageModel.Unbaked.CODEC));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders e) -> {
+            e.register(id("conduit"), CustomUnbakedBlockStateModel.loader(ConduitModel.Unbaked.CODEC));
+            e.register(id("server_rack"), CustomUnbakedBlockStateModel.loader(ServerRackModel.Unbaked.CODEC));
+            e.register(id("monitor"), CustomUnbakedBlockStateModel.loader(MonitorModel.Unbaked.CODEC));
+            e.register(id("multi_drive"), CustomUnbakedBlockStateModel.loader(MultiDriveModel.Unbaked.CODEC));
+            e.register(id("storage"), CustomUnbakedBlockStateModel.loader(StorageModel.Unbaked.CODEC));
+        });
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, path);
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -99,13 +93,13 @@ public final class ClientSetup {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineRenderer::new);
-        event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));
-        event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
+        event.registerEntityRenderer(ModWood.BOAT.get(), c -> new RubberBoatRenderer(c, false));
+        event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new RubberBoatRenderer(c, true));
     }
 
     private static final net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId TOAST = new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(8000L);
 
-    private static void registerPayloads(RegisterClientPayloadHandlersEvent event) {
+    private static void registerPayloads(de.marcel1853.crazypc.port.ClientPayloads event) {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
@@ -117,9 +111,9 @@ public final class ClientSetup {
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
         event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));
         event.register(de.marcel1853.crazypc.station.ToastPayload.TYPE, (p, ctx) -> net.minecraft.client.gui.components.toasts.SystemToast.add(
-                Minecraft.getInstance().gui.toastManager(), TOAST, net.minecraft.network.chat.Component.literal(p.title()), net.minecraft.network.chat.Component.literal(p.text())));
+                Minecraft.getInstance().getToasts(), TOAST, net.minecraft.network.chat.Component.literal(p.title()), net.minecraft.network.chat.Component.literal(p.text())));
         event.register(FsResponsePayload.TYPE, (p, ctx) -> {
-            if (Minecraft.getInstance().gui.screen() instanceof FileReceiver r) r.receiveFile(p);
+            if (Minecraft.getInstance().screen instanceof FileReceiver r) r.receiveFile(p);
         });
     }
 

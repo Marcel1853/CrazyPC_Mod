@@ -13,18 +13,18 @@ import de.marcel1853.crazypc.core.init.ModTabs;
 import de.marcel1853.crazypc.network.ModNetwork;
 import de.marcel1853.crazypc.block.ComputerBlock;
 import de.marcel1853.crazypc.block.ServerRackBlock;
-import net.minecraft.util.TriState;
+import net.neoforged.neoforge.common.util.TriState;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import de.marcel1853.crazypc.port.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
-import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler;
+import de.marcel1853.crazypc.port.InfiniteEnergyHandler;
 import org.slf4j.Logger;
 
 @Mod(CrazyPC.MODID)
@@ -52,13 +52,13 @@ public class CrazyPC {
         modEventBus.addListener(CrazyPC::registerCapabilities);
         modEventBus.addListener(de.marcel1853.crazypc.enet.EnetChunks::register);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.enet.EnetFuel::register);
-        container.registerConfig(ModConfig.Type.SYNCED, CrazyConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, CrazyConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, de.marcel1853.crazypc.config.OsSettings.SPEC);
 
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> Computer.killAll());
         de.marcel1853.crazypc.security.Security.register();
         de.marcel1853.crazypc.station.ChatStation.register();
-        NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.machine.MachineRecipes::sync);
+
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
         de.marcel1853.crazypc.showcase.ShowcaseCommand.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.music.VoiceCommand.register(NeoForge.EVENT_BUS);
@@ -77,28 +77,28 @@ public class CrazyPC {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.TANK.get(), (be, side) -> be.fluids);
-        event.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.content);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.COMPUTER.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_RACK.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.battery);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.RADIO.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.MUSIC_RADIO.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_CONSOLE.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.NET_DEVICE.get(), (be, side) -> be.device().kind.usage > 0 ? be.energy : null);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SECURITY.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SOLAR_PANEL.get(), (be, side) -> be.array);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> be.energy);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.POWER_METER.get(), (be, side) -> be.energy(side));
-        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PLAYER_LOCKER.get(), (be, side) -> be.items);
-        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
+        Capabilities.register(event, Capabilities.Fluid.BLOCK, ModBlockEntities.TANK.get(), (be, side) -> be.fluids);
+        Capabilities.register(event, Capabilities.Fluid.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.content);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.COMPUTER.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_RACK.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.battery);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.RADIO.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.MUSIC_RADIO.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_CONSOLE.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.NET_DEVICE.get(), (be, side) -> be.device().kind.usage > 0 ? be.energy : null);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SECURITY.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SOLAR_PANEL.get(), (be, side) -> be.array);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.GENERATOR.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.POWER_METER.get(), (be, side) -> be.energy(side));
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.PLAYER_LOCKER.get(), (be, side) -> be.items);
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
-        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
-        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), de.marcel1853.crazypc.port.WorldlyContainerWrapper::new);
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), de.marcel1853.crazypc.port.WorldlyContainerWrapper::new);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);
     }
 }

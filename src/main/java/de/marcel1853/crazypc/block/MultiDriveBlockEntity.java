@@ -30,10 +30,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 
 
@@ -42,7 +42,7 @@ import org.jspecify.annotations.Nullable;
  * nehmen die Schachtnummer (1 …) als erstes Argument. Was steckt und wie die LEDs stehen, bekommt das Modell als
  * {@link #LOOK} (je Schacht 5 Bit: Medium 0–4, LED 0–2).
  */
-public class MultiDriveBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class MultiDriveBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral {
     public static final ModelProperty<Integer> LOOK = new ModelProperty<>();
 
     private final MediaSlot[] slots;

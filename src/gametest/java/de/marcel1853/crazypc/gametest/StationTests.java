@@ -24,7 +24,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -32,11 +32,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import de.marcel1853.crazypc.port.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ServerChatEvent;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import de.marcel1853.crazypc.port.ResourceHandlerUtil;
+import de.marcel1853.crazypc.port.ItemResource;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -120,7 +120,7 @@ final class StationTests {
         TestRig.power(h, PC);
         station(h, PC.west(), ModBlocks.CHAT_STATION.get(), Direction.NORTH);
         station(h, PC.east(), ModBlocks.SENSOR_STATION.get(), Direction.NORTH);
-        ChatStation station = h.getBlockEntity(PC.west(), ChatStation.class);
+        ChatStation station = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.west(), ChatStation.class);
         TestRig.script(h, 9911, """
                 local c, s = peripheral.find("chat_station"), peripheral.find("sensor_station")
                 c.setSecretPrefix("!") c.setName("Test") s.setWatchRange(8)
@@ -182,7 +182,7 @@ final class StationTests {
                 end)
                 """);
         CrazyGameTests.bootLater(h, be);
-        h.runAfterDelay(1, () -> h.assertTrue(h.getBlockEntity(cell, PowerCellBlockEntity.class).energy.getAmountAsInt() < 20_000, "Strom läuft am Zähler vorbei"));
+        h.runAfterDelay(1, () -> h.assertTrue(de.marcel1853.crazypc.gametest.PortTests.be(h, cell, PowerCellBlockEntity.class).energy.getAmountAsInt() < 20_000, "Strom läuft am Zähler vorbei"));
         TestRig.succeedWhenScriptPassed(h, 9912, be);
     }
 
@@ -191,7 +191,7 @@ final class StationTests {
         ComputerBlockEntity be = TestRig.computer(h, PC, 9913);
         TestRig.power(h, PC);
         station(h, PC.east(), ModBlocks.PLAYER_LOCKER.get(), Direction.NORTH);
-        PlayerLocker box = h.getBlockEntity(PC.east(), PlayerLocker.class);
+        PlayerLocker box = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(), PlayerLocker.class);
         box.box.setItem(0, new ItemStack(Items.TORCH, 40));
         ServerPlayer p = player(h);
         p.getInventory().clearContent();
@@ -232,7 +232,7 @@ final class StationTests {
         ComputerBlockEntity be = TestRig.computer(h, line.north(), 9914);
         TestRig.power(h, line.north());
         for (BlockPos p : new BlockPos[]{west, east, south}) h.setBlock(p, Blocks.CHEST);
-        ChestBlockEntity a = h.getBlockEntity(west, ChestBlockEntity.class), b = h.getBlockEntity(east, ChestBlockEntity.class), c = h.getBlockEntity(south, ChestBlockEntity.class);
+        ChestBlockEntity a = de.marcel1853.crazypc.gametest.PortTests.be(h, west, ChestBlockEntity.class), b = de.marcel1853.crazypc.gametest.PortTests.be(h, east, ChestBlockEntity.class), c = de.marcel1853.crazypc.gametest.PortTests.be(h, south, ChestBlockEntity.class);
         ConduitBlockEntity pipe = ConduitTests.line(h, line, ConduitTypes.ITEMS, NET);
         for (Direction d : new Direction[]{Direction.WEST, Direction.EAST, Direction.SOUTH}) pipe.setBlocked(ConduitTypes.ITEMS, d, 0);
         pipe.editSettings(ConduitTypes.ITEMS, Direction.WEST).items.set(ConnectorSettings.UPGRADE, new ItemStack(ModItems.PIPE_COMPUTER.get()));
@@ -272,7 +272,7 @@ final class StationTests {
     }
 
     private static Block powah(String name) {
-        return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("powah", name));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("powah", name));
     }
 
     /** Echte Kraftwerke der Mod Powah auslesen und schalten. Läuft nur, wenn Powah in run-gametest/mods liegt. */
@@ -287,7 +287,7 @@ final class StationTests {
         h.setBlock(PC.east(), powah("magmator_starter"));
         h.setBlock(PC.south(), powah("thermo_generator_starter"));
         h.setBlock(PC.above(), powah("solar_panel_starter"));
-        var fuel = h.getLevel().getCapability(Capabilities.Item.BLOCK, h.absolutePos(PC.west()), Direction.UP);
+        var fuel = Capabilities.find(h.getLevel(), Capabilities.Item.BLOCK, h.absolutePos(PC.west()), Direction.UP);
         int put = fuel == null ? 0 : ResourceHandlerUtil.insertStacking(fuel, ItemResource.of(Items.COAL), 8, null);
         TestRig.script(h, 9918, "local kohle = " + put + "\n" + """
                 check("Gefunden", function()
@@ -333,12 +333,12 @@ final class StationTests {
             Files.createDirectories(TestRig.driveDir(h, alt).resolve("musik/tief"));
             Files.write(TestRig.driveDir(h, alt).resolve("musik/tief/lied.mp3"), MUSIC);
         } catch (IOException e) {
-            throw h.assertionException(Component.literal("" + e));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("" + e);
         }
         for (int i = 0; i < 2; i++) {
             media[i].set(ModComponents.DRIVE_ID.get(), ids[i]);
             h.setBlock(at[i], ModBlocks.DISK_DRIVE.get());
-            h.getBlockEntity(at[i], DiskDriveBlockEntity.class).insert(media[i]);
+            de.marcel1853.crazypc.gametest.PortTests.be(h, at[i], DiskDriveBlockEntity.class).insert(media[i]);
         }
         h.assertTrue(h.getBlockState(at[0]).getValue(DiskDriveBlock.MEDIA) == Media.NVME, "Laufwerk zeigt die Festplatte nicht");
         TestRig.script(h, alt, """
@@ -365,7 +365,7 @@ final class StationTests {
                 h.assertTrue(java.util.Arrays.equals(MUSIC, Files.readAllBytes(TestRig.driveDir(h, neu).resolve("musik/tief/lied.mp3")))
                         && java.util.Arrays.equals(MUSIC, Files.readAllBytes(TestRig.driveDir(h, alt).resolve("kopie.mp3"))), "Musik verändert");
             } catch (IOException e) {
-                throw h.assertionException(Component.literal("Musik fehlt: " + e));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Musik fehlt: " + e);
             }
         });
     }

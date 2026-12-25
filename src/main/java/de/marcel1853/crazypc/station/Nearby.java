@@ -8,7 +8,7 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -50,8 +50,8 @@ public final class Nearby {
         return t;
     }
 
-    private static Identifier id(String text) {
-        Identifier id = Identifier.tryParse(text);
+    private static ResourceLocation id(String text) {
+        ResourceLocation id = ResourceLocation.tryParse(text);
         if (id == null) throw new LuaError(tr("Ungültiger Name: ") + text);
         return id;
     }
@@ -62,7 +62,7 @@ public final class Nearby {
             TagKey<Item> tag = TagKey.create(Registries.ITEM, id(text.substring(1)));
             return i -> i.getDefaultInstance().is(tag);
         }
-        Identifier id = id(text);
+        ResourceLocation id = id(text);
         return i -> BuiltInRegistries.ITEM.getKey(i).equals(id);
     }
 

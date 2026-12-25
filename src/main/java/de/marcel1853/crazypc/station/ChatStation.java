@@ -17,8 +17,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ServerChatEvent;
@@ -146,7 +146,7 @@ public class ChatStation extends StationBlockEntity implements DevicePanel {
     private MutableComponent message(String text) {
         String by = owner().isNone() ? "?" : owner().name();
         Component info = Component.translatable("message.crazypc.chat_from", by, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
-        return Component.literal("[" + label() + "] ").withStyle(st -> st.withColor(ChatFormatting.AQUA).withHoverEvent(new HoverEvent.ShowText(info)))
+        return Component.literal("[" + label() + "] ").withStyle(st -> st.withColor(ChatFormatting.AQUA).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, info)))
                 .append(Component.literal(clean(text, MAX_TEXT)).withStyle(st -> st.withColor(ChatFormatting.WHITE)));
     }
 

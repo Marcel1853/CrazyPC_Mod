@@ -42,7 +42,7 @@ final class NetDeviceTests {
     }
 
     private static NetDevice device(GameTestHelper h, BlockPos pos) {
-        return h.getBlockEntity(pos, NetDeviceBlockEntity.class).device();
+        return de.marcel1853.crazypc.gametest.PortTests.be(h, pos, NetDeviceBlockEntity.class).device();
     }
 
     private static void sees(GameTestHelper h, BlockPos from, int computers, boolean speaker, String when) {
@@ -65,7 +65,7 @@ final class NetDeviceTests {
             h.assertTrue(!d.working(), "Switch arbeitet mit nur einer Farbe");
             d.setConfig(d.config().withOn(RED, true));
             sees(h, A, 1, true, "Rot wieder an");
-            NetDeviceBlockEntity be = h.getBlockEntity(MID, NetDeviceBlockEntity.class);
+            NetDeviceBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, MID, NetDeviceBlockEntity.class);
             h.assertTrue(be.energy.getAmountAsInt() < 1000, "Switch verbraucht nichts");
             be.energy.set(0);
             h.runAfterDelay(2, () -> {
@@ -134,7 +134,7 @@ final class NetDeviceTests {
         BlockPos nas = new BlockPos(3, 1, 2);
         h.setBlock(nas, ModBlocks.NETWORK_STORAGE.get());
         NetDevice d = device(h, nas);
-        h.getBlockEntity(nas, NetDeviceBlockEntity.class).energy.set(NetDeviceBlockEntity.CAPACITY);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, nas, NetDeviceBlockEntity.class).energy.set(NetDeviceBlockEntity.CAPACITY);
         d.disks.setItem(0, TestRig.part(PartKind.SSD));
         d.disks.setItem(2, TestRig.part(PartKind.HDD));
         String find = """
@@ -185,7 +185,7 @@ final class NetDeviceTests {
     /** Im Rack: Switch verbindet die Kabel am Rack, Speicher ist für Einschübe ohne Kabel da, Funkbrücke auch. */
     static void rack(GameTestHelper h) {
         line(h, ModBlocks.SERVER_RACK.get(), 9809);
-        ServerRackBlockEntity rack = h.getBlockEntity(MID, ServerRackBlockEntity.class);
+        ServerRackBlockEntity rack = de.marcel1853.crazypc.gametest.PortTests.be(h, MID, ServerRackBlockEntity.class);
         BlockPos far = new BlockPos(3, 1, 6), pc3 = new BlockPos(5, 1, 6);
         TestRig.bridge(h, far);
         NetTests.conduit(h, new BlockPos(4, 1, 6), BLUE);
@@ -235,10 +235,10 @@ final class NetDeviceTests {
         BlockPos nas = new BlockPos(3, 1, 2), sw = new BlockPos(5, 1, 2);
         h.setBlock(nas, ModBlocks.NETWORK_STORAGE.get());
         h.setBlock(sw, ModBlocks.NETWORK_SWITCH.get());
-        NetDeviceBlockEntity store = h.getBlockEntity(nas, NetDeviceBlockEntity.class);
+        NetDeviceBlockEntity store = de.marcel1853.crazypc.gametest.PortTests.be(h, nas, NetDeviceBlockEntity.class);
         store.device().disks.setItem(0, TestRig.part(PartKind.SSD));
         store.device().disks.setItem(1, TestRig.part(PartKind.HDD));
-        h.getBlockEntity(sw, NetDeviceBlockEntity.class).energy.set(NetDeviceBlockEntity.CAPACITY);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, sw, NetDeviceBlockEntity.class).energy.set(NetDeviceBlockEntity.CAPACITY);
         h.assertTrue(store.device().usage() == 9, "Verbrauch: " + store.device().usage());
         h.assertTrue(!store.device().isPowered() && store.device().pool().capacity() == 0, "Speicher läuft ohne Strom");
         try {
@@ -285,7 +285,7 @@ final class NetDeviceTests {
         h.assertTrue(drops.size() == 1, "Beute: " + drops);
         h.setBlock(MID, Blocks.AIR);
         h.setBlock(B, ModBlocks.NETWORK_STORAGE.get());
-        NetDeviceBlockEntity again = h.getBlockEntity(B, NetDeviceBlockEntity.class);
+        NetDeviceBlockEntity again = de.marcel1853.crazypc.gametest.PortTests.be(h, B, NetDeviceBlockEntity.class);
         again.applyComponentsFromItemStack(drops.get(0));
         h.assertTrue(again.device().disks.getItem(1).is(ModItems.PARTS.get(PartKind.HDD).get()), "Festplatte weg");
         h.assertTrue(again.device().networkName().equals(name), "Name geändert: " + again.device().networkName());

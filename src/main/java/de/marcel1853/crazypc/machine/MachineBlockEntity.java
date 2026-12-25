@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.ContainerHelper;
+import de.marcel1853.crazypc.port.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -24,9 +24,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -36,7 +36,7 @@ import java.util.stream.IntStream;
  * Gemeinsame Technik der Maschinen: Eingangsplätze, ein Ausgang, Strompuffer und Fortschritt.
  * Nach dem passenden Rezept wird nur gesucht, wenn sich der Inhalt geändert hat. Fehlt Strom, bleibt der Fortschritt stehen.
  */
-public class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, PowerUser {
+public class MachineBlockEntity extends de.marcel1853.crazypc.port.PortContainerBlockEntity implements WorldlyContainer, PowerUser {
     public static final int CAPACITY = 20_000, INPUT = 1_000;
 
     public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, INPUT, 0) {
@@ -107,8 +107,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
         if (shown == null) return tag;
         var ops = registries.createSerializationContext(NbtOps.INSTANCE);
         ItemStack in = inputs().stream().filter(s -> !s.isEmpty()).findFirst().orElse(ItemStack.EMPTY);
-        if (!in.isEmpty()) tag.store("ShowInput", ItemStack.CODEC, ops, in.copyWithCount(1));
-        tag.store("ShowResult", ItemStack.CODEC, ops, shown.result().create().copyWithCount(1));
+        if (!in.isEmpty()) de.marcel1853.crazypc.port.PortUtil.store(tag, "ShowInput", ItemStack.CODEC, ops, in.copyWithCount(1));
+        de.marcel1853.crazypc.port.PortUtil.store(tag, "ShowResult", ItemStack.CODEC, ops, shown.result().create().copyWithCount(1));
         tag.putInt("ShowTime", shown.time());
         tag.putInt("Progress", progress);
         return tag;
@@ -134,7 +134,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
         if (!search) return;
         search = false;
         MachineRecipe old = recipe;
-        recipe = isInputEmpty() ? null : level.recipeAccess()
+        recipe = isInputEmpty() ? null : level.getRecipeManager()
                 .getRecipeFor(ModRecipes.TYPES.get(kind()).get(), new MachineInput(inputs()), level).map(RecipeHolder::value).orElse(null);
         // Nach dem Laden der Welt ist old leer, der gespeicherte Fortschritt gilt dann weiter
         if (recipe == null || old != null && old != recipe) progress = 0;

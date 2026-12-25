@@ -276,7 +276,7 @@ public final class Computer extends ComputerIO {
         }
         if (state == State.OFF) return;
         ServerLevel level = (ServerLevel) host.getLevel();
-        dayTime = level.getOverworldClockTime();
+        dayTime = level.getDayTime();
         day = (int) (dayTime / 24000L);
 
         Runnable r;

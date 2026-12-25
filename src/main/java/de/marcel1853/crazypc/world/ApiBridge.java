@@ -122,7 +122,7 @@ public final class ApiBridge {
             m.forEach((k, x) -> {
                 if (k != null && x != null) t.set(toLua(k, depth + 1), toLua(x, depth + 1));
             });
-        } else return v.toString();   // z. B. Identifier oder enum
+        } else return v.toString();   // z. B. ResourceLocation oder enum
         return t;
     }
 }

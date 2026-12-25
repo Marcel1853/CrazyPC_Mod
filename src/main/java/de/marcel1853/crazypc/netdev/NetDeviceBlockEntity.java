@@ -7,22 +7,22 @@ import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentGetter;
+import de.marcel1853.crazypc.port.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 /** Block-Entity eines einzeln stehenden Netzwerkgeräts; die Logik steckt in {@link NetDevice}. */
-public class NetDeviceBlockEntity extends BlockEntity implements NetDevice.Owner, WiredNetworks.NetDeviceHolder, PeripheralProvider {
+public class NetDeviceBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements NetDevice.Owner, WiredNetworks.NetDeviceHolder, PeripheralProvider {
     public static final int CAPACITY = 10_000;
 
     private final NetDevice device;

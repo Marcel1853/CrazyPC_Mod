@@ -2,15 +2,15 @@ package de.marcel1853.crazypc.client.wiki;
 
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Fenster des CrazyPC-Handbuchs (Rechtsklick mit dem Handbuch-Item). */
-public class WikiScreen extends Screen {
+public class WikiScreen extends de.marcel1853.crazypc.port.PortScreen {
     private static final int BAR = 18;
     private final WikiView view = new WikiView();
     private final net.minecraft.world.item.ItemStack icon = new net.minecraft.world.item.ItemStack(
@@ -23,14 +23,14 @@ public class WikiScreen extends Screen {
 
     public static void open() {
         WikiPages.reload(); // frisch einlesen: Ressourcenpakete und F3+T wirken sofort
-        Minecraft.getInstance().gui.setScreen(new WikiScreen());
+        Minecraft.getInstance().setScreen(new WikiScreen());
     }
 
     /** Öffnet gleich diese Seite. */
     public static void open(String page) {
         WikiPages.reload();
         WikiScreen s = new WikiScreen();
-        Minecraft.getInstance().gui.setScreen(s);
+        Minecraft.getInstance().setScreen(s);
         s.view.open(page);
     }
 

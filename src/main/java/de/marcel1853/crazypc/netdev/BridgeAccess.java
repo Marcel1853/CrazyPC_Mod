@@ -51,11 +51,11 @@ public final class BridgeAccess {
         if (!mine) {
             Security.deny(p);
         } else if (c.locked()) {
-            p.sendOverlayMessage(Component.translatable("message.crazypc.bridge_already_private"));
+            p.displayClientMessage(Component.translatable("message.crazypc.bridge_already_private"), true);
         } else {
             d.setConfig(c.withOwner(PlayerRef.of(p)).withLocked(true));
             diamond.consume(1, p);
-            p.sendOverlayMessage(Component.translatable("message.crazypc.bridge_private"));
+            p.displayClientMessage(Component.translatable("message.crazypc.bridge_private"), true);
         }
     }
 
@@ -66,7 +66,7 @@ public final class BridgeAccess {
             d.setConfig(d.config().withLocked(false));
             ItemStack back = new ItemStack(Items.DIAMOND);
             if (!p.isCreative() && !p.getInventory().add(back)) Block.popResource(p.level(), p.blockPosition(), back);
-            p.sendOverlayMessage(Component.translatable("message.crazypc.bridge_public"));
+            p.displayClientMessage(Component.translatable("message.crazypc.bridge_public"), true);
             return;
         }
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
@@ -76,7 +76,7 @@ public final class BridgeAccess {
             return;
         }
         if (p.isCreative()) lock(d, p, new ItemStack(Items.DIAMOND));
-        else p.sendOverlayMessage(Component.translatable("message.crazypc.bridge_needs_diamond"));
+        else p.displayClientMessage(Component.translatable("message.crazypc.bridge_needs_diamond"), true);
     }
 
     /** Private Brücken (Block) baut nur der Besitzer ab. */

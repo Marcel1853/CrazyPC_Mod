@@ -3,12 +3,12 @@ package de.marcel1853.crazypc.core.init;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.marcel1853.crazypc.CrazyPC;
-import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
-import net.minecraft.core.Holder;
+import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -52,9 +52,9 @@ public final class ModTriggers {
         }
     }
 
-    private record Instance(Optional<Holder<LootItemCondition>> player, String action) implements SimpleCriterionTrigger.SimpleInstance {
+    private record Instance(Optional<ContextAwarePredicate> player, String action) implements SimpleCriterionTrigger.SimpleInstance {
         static final Codec<Instance> CODEC = RecordCodecBuilder.create(i -> i.group(
-                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(Instance::player),
+                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Instance::player),
                 Codec.STRING.fieldOf("action").forGetter(Instance::action)).apply(i, Instance::new));
     }
 }

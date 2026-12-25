@@ -19,12 +19,12 @@ public final class ShowcaseCommand {
 
     public static void register(IEventBus bus) {
         bus.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("crazypc")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(s -> s.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("showcase")
                         .executes(c -> build(c.getSource(), c.getSource().getPlayer() == null ? PlayerRef.NONE : PlayerRef.of(c.getSource().getPlayer())))
                         .then(Commands.literal("build").then(Commands.argument("owner", GameProfileArgument.gameProfile()).executes(c -> {
                             var p = GameProfileArgument.getGameProfiles(c, "owner").iterator().next();
-                            return build(c.getSource(), new PlayerRef(p.id(), p.name()));
+                            return build(c.getSource(), new PlayerRef(p.getId(), p.getName()));
                         })))
                         .then(Commands.literal("remove")
                                 .executes(c -> say(c.getSource(), "remove_ask"))

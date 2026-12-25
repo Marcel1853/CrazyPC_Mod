@@ -4,11 +4,11 @@ import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.core.init.ModTriggers;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -83,7 +83,7 @@ final class AdvancementTests {
     }
 
     private static Item item(String name) {
-        return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(CrazyPC.MODID, name));
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, name));
     }
 
     private static void give(ServerPlayer p, Item item) {
@@ -93,7 +93,7 @@ final class AdvancementTests {
     }
 
     private static boolean done(GameTestHelper h, ServerPlayer p, String name) {
-        AdvancementHolder a = h.getLevel().getServer().getAdvancements().get(Identifier.fromNamespaceAndPath(CrazyPC.MODID, name));
+        AdvancementHolder a = h.getLevel().getServer().getAdvancements().get(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, name));
         return a != null && p.getAdvancements().getOrStartProgress(a).isDone();
     }
 }

@@ -23,18 +23,18 @@ public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar r = event.registrar("1");
         // Server → Client (Handler werden im Client registriert, siehe ClientSetup)
-        r.playToClient(TerminalPayload.TYPE, TerminalPayload.CODEC);
-        r.playToClient(MonitorPayload.TYPE, MonitorPayload.CODEC);
-        r.playToClient(FsResponsePayload.TYPE, FsResponsePayload.CODEC);
-        r.playToClient(KeyboardPayload.TYPE, KeyboardPayload.CODEC);
-        r.playToClient(ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
-        r.playToClient(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, de.marcel1853.crazypc.security.SecurityListPayload.CODEC);
-        r.playToClient(de.marcel1853.crazypc.door.DoorStatePayload.TYPE, de.marcel1853.crazypc.door.DoorStatePayload.CODEC);
-        r.playToClient(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, de.marcel1853.crazypc.phone.PhoneStatePayload.CODEC);
-        r.playToClient(de.marcel1853.crazypc.station.DevicePanel.State.TYPE, de.marcel1853.crazypc.station.DevicePanel.State.CODEC);
-        r.playToClient(RadioPayload.TYPE, RadioPayload.CODEC);
-        r.playToClient(TrackDataPayload.TYPE, TrackDataPayload.CODEC);
-        r.playToClient(de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, TerminalPayload.TYPE, TerminalPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, MonitorPayload.TYPE, MonitorPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, FsResponsePayload.TYPE, FsResponsePayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, KeyboardPayload.TYPE, KeyboardPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.security.SecurityListPayload.TYPE, de.marcel1853.crazypc.security.SecurityListPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.door.DoorStatePayload.TYPE, de.marcel1853.crazypc.door.DoorStatePayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, de.marcel1853.crazypc.phone.PhoneStatePayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.station.DevicePanel.State.TYPE, de.marcel1853.crazypc.station.DevicePanel.State.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, RadioPayload.TYPE, RadioPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, TrackDataPayload.TYPE, TrackDataPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
         // Client → Server
         r.playToServer(ComputerActionPayload.TYPE, ComputerActionPayload.CODEC, ModNetwork::handleAction);
         r.playToServer(MonitorInputPayload.TYPE, MonitorInputPayload.CODEC, MonitorInputPayload::handle);

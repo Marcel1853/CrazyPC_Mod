@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * und Wasserleitungen. Rechtsklick mit einer Leitung fügt sie hinzu, Schleichen + Rechtsklick mit einer Leitung
  * nimmt sie wieder heraus. Rechtsklick auf einen Geräteanschluss (leere Hand oder Schraubenschlüssel) öffnet sein Fenster.
  */
-public class ConduitBlock extends BaseEntityBlock {
+public class ConduitBlock extends de.marcel1853.crazypc.port.PortEntityBlock {
     private static final VoxelShape EMPTY_SHAPE = Block.box(6, 6, 6, 10, 10, 10);
 
     public ConduitBlock(Properties properties) {
@@ -98,7 +98,7 @@ public class ConduitBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
+    protected BlockState updateShape(BlockState state, LevelReader level, LevelAccessor ticks, BlockPos pos, Direction dir,
                                      BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
         // Ein Gerät oder Bündel daneben kam hinzu oder fiel weg: Netze neu berechnen
         if (!level.isClientSide()) {
@@ -110,7 +110,7 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
-                                   net.minecraft.world.level.redstone.@Nullable Orientation orientation, boolean movedByPiston) {
+                                   de.marcel1853.crazypc.port.@Nullable Orientation orientation, boolean movedByPiston) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) {
             be.redstoneDirty = true;
             be.checkSignal();
@@ -139,11 +139,11 @@ public class ConduitBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         // Leitungen in der Hand: das erledigt ConduitItem#useOn (Dazulegen bzw. mit Schleichen daneben setzen)
         if (stack.getItem() instanceof ConduitItem) return InteractionResult.PASS;
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
+        return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
     }
 
     @Override
@@ -208,7 +208,7 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (player.preventsBlockDrops() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be && be.count() <= 1 && !Facades.hides(level, pos, player)) be.noDrops = true;
+        if (player.hasInfiniteMaterials() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be && be.count() <= 1 && !Facades.hides(level, pos, player)) be.noDrops = true;
         return super.playerWillDestroy(level, pos, state, player);
     }
 
@@ -217,7 +217,7 @@ public class ConduitBlock extends BaseEntityBlock {
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack tool, boolean willHarvest, FluidState fluid) {
         if (Facades.hides(level, pos, player)) {   // zuerst nur die Fassade
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) {
-                if (!player.preventsBlockDrops()) Block.popResource(level, pos, Facades.stack(be.facade()));
+                if (!player.hasInfiniteMaterials()) Block.popResource(level, pos, Facades.stack(be.facade()));
                 be.setFacade(null);
             }
             return false;
@@ -229,7 +229,7 @@ public class ConduitBlock extends BaseEntityBlock {
             int type = aimed(level, pos, player);
             if (type < 0) return false;
             be.remove(type);
-            if (!player.preventsBlockDrops()) Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(type).get()));
+            if (!player.hasInfiniteMaterials()) Block.popResource(level, pos, new ItemStack(ModItems.CONDUITS.get(type).get()));
         }
         return false;
     }

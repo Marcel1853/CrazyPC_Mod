@@ -42,7 +42,7 @@ final class ShowcaseTests {
 
     static void bauen(GameTestHelper h) {
         ServerLevel l = h.getLevel();
-        BlockPos at = new BlockPos(6000, l.getMaxY() - 40, 6000);
+        BlockPos at = new BlockPos(6000, l.getMaxBuildHeight() - 1 - 40, 6000);
         List<String> said = new ArrayList<>();
         Showcase s = new Showcase(l, at, new PlayerRef(UUID.randomUUID(), "Tester"), false, (k, a) -> said.add(k));
         Showcase.start(s);
@@ -59,8 +59,8 @@ final class ShowcaseTests {
                 // Nach dem Bauen entlädt das Gebiet, wenn niemand da ist. Danach müssen die Computer von selbst weiterlaufen.
                 .thenWaitUntil(() -> check(h, !l.isLoaded(sensor), "noch geladen"))
                 .thenExecute(() -> {
-                    ChunkPos.rangeClosed(ChunkPos.containing(at.offset(-40, 0, -143)), ChunkPos.containing(at.offset(40, 0, 7))).forEach(c -> {
-                        if (l.setChunkForced(c.x(), c.z(), true)) held.add(c);
+                    ChunkPos.rangeClosed(new ChunkPos(at.offset(-40, 0, -143)), new ChunkPos(at.offset(40, 0, 7))).forEach(c -> {
+                        if (l.setChunkForced(c.x, c.z, true)) held.add(c);
                     });
                 })
                 .thenExecuteAfter(500, () -> {
@@ -72,7 +72,7 @@ final class ShowcaseTests {
                             String text = TestRig.screen(be.getComputer().terminal);
                             if (text.contains(".lua:") || text.contains("nicht gefunden") || text.contains("not found")) bad.append(p.subtract(at)).append(text).append(" || ");
                         }
-                    var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getIntOr("Count", 0);
+                    var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getInt("Count");
                     check(h, bad.isEmpty(), bad.toString());
                     check(h, on == 22, "Computer an: " + on);
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
@@ -102,7 +102,7 @@ final class ShowcaseTests {
                     other.setChunkForced(remote[0].getBlockPos().getX() >> 4, remote[0].getBlockPos().getZ() >> 4, false);
                     boolean now = branch(l, at);
                     int right = l.getBlockEntity(at.offset(-12, 0, -41)) instanceof BarrelBlockEntity b ? b.countItem(Items.DIAMOND) : -1;
-                    held.forEach(c -> l.setChunkForced(c.x(), c.z(), false));
+                    held.forEach(c -> l.setChunkForced(c.x, c.z, false));
                     check(h, now != branch[0], "Antippen der Leitstelle stellt die Weiche nicht");
                     check(h, here.contains("minecraft:blaze_rod=15=15"), "Gruß in den Nether nicht gesendet: " + here);
                     check(h, there.contains("minecraft:ender_pearl=15="), "keine Antwort aus dem Nether: " + there);
@@ -188,7 +188,7 @@ final class ShowcaseTests {
     }
 
     private static String fuel(Level l, BlockPos p) {
-        return l.getBlockEntity(p).saveWithoutMetadata(l.registryAccess()).getStringOr("Fuel", "");
+        return l.getBlockEntity(p).saveWithoutMetadata(l.registryAccess()).getString("Fuel");
     }
 
     private static boolean branch(ServerLevel l, BlockPos at) {
@@ -203,6 +203,6 @@ final class ShowcaseTests {
     }
 
     private static void check(GameTestHelper h, boolean ok, String text) {
-        if (!ok) throw h.assertionException(Component.literal(text));
+        if (!ok) throw new net.minecraft.gametest.framework.GameTestAssertException(text);
     }
 }

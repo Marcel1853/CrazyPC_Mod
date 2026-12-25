@@ -18,8 +18,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 import static de.marcel1853.crazypc.lua.Args.*;
 
 /** Adapter: Redstone an allen sechs Seiten und der Block vor dem Messkopf als eigenes Gerät im Netz. */
-public class AdapterBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, WiredNetworks.MultiPeripheral {
+public class AdapterBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, WiredNetworks.MultiPeripheral {
     private final NetName netName = new NetName();
     /** Index = Direction.ordinal(). Ausgänge setzt der Lua-Thread, der Tick gibt sie weiter. */
     private final AtomicIntegerArray out = new AtomicIntegerArray(6), in = new AtomicIntegerArray(6);
@@ -67,8 +67,8 @@ public class AdapterBlockEntity extends BlockEntity implements PeripheralProvide
         if (be.dirty) {
             be.dirty = false;
             be.setChanged();
-            level.updateNeighborsAt(pos, state.getBlock(), null);
-            for (Direction d : Direction.values()) level.updateNeighborsAt(pos.relative(d), state.getBlock(), null);
+            level.updateNeighborsAt(pos, state.getBlock());
+            for (Direction d : Direction.values()) level.updateNeighborsAt(pos.relative(d), state.getBlock());
             be.neighborChanged();
             be.updateLamp();
         }

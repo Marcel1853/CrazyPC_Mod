@@ -1,9 +1,9 @@
 package de.marcel1853.crazypc.client.os;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 /**
  * Eine App in CrazyOS. Koordinaten sind Design-Pixel des Desktops; x, y, w, h ist die Fläche der App.

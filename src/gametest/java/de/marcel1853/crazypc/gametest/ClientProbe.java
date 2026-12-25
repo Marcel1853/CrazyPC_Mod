@@ -32,7 +32,7 @@ final class ClientProbe {
         long sum = 0;
         var c = mc.player.chunkPosition();
         for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
-            for (var be : mc.level.getChunk(c.x() + x, c.z() + z).getBlockEntities().values()) {
+            for (var be : mc.level.getChunk(c.x + x, c.z + z).getBlockEntities().values()) {
                 if (!(be instanceof MonitorBlockEntity m) || !m.isOrigin() || m.terminal == null) continue;
                 monitors++;
                 FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());

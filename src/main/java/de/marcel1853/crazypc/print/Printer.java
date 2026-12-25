@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.ContainerHelper;
+import de.marcel1853.crazypc.port.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
@@ -20,12 +20,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.ItemResource;
+import de.marcel1853.crazypc.port.WorldlyContainerWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -256,7 +256,7 @@ public class Printer extends StationBlockEntity implements ItemPlace {
             Containers.dropContents(level, pos, box);
             for (int i = 0; i < PrintInk.COLORS; i++) {   // volle Farbstoffe kommen zurück
                 int n = ink.level[i] / PAGES_PER_INK;
-                if (n > 0) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.byId(i)), n));
+                if (n > 0) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(net.minecraft.world.item.DyeItem.byColor(net.minecraft.world.item.DyeColor.byId(i)), n));
             }
         }
         super.preRemoveSideEffects(pos, state);

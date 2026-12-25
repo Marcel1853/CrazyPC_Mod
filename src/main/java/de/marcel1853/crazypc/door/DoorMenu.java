@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster von Kartenleser und Nummernpad: ohne Plätze, der Server schickt den Stand (DoorStatePayload). */
-public class DoorMenu extends AbstractContainerMenu {
+public class DoorMenu extends de.marcel1853.crazypc.port.PortMenu {
     final BlockPos pos;   // auf dem Client unbekannt, dort zählt nur die Fensternummer
     private final @Nullable ServerPlayer player;   // nur auf dem Server
     private int tick;

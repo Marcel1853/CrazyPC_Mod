@@ -15,17 +15,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
 /** Inhalt eines Leitungsbündels: welche Leitungen drinstecken und was an den Geräteanschlüssen gesperrt ist. */
-public class ConduitBlockEntity extends BlockEntity {
+public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity {
     /** Für das Modell: Leitungsarten (Bits 0–17). */
     public static final ModelProperty<Integer> CONTENT = new ModelProperty<>();
     /** Für das Modell: Belegung der vier Plätze (je 5 Bit: Art + 1, 0 = frei). */
@@ -296,7 +296,7 @@ public class ConduitBlockEntity extends BlockEntity {
             BlockState s = getBlockState();
             level.sendBlockUpdated(worldPosition, s, s, Block.UPDATE_ALL);
             // Nachbarn neu zeichnen und Formen anpassen (Arme der Nachbarbündel)
-            level.updateNeighborsAt(worldPosition, s.getBlock(), null);
+            level.updateNeighborsAt(worldPosition, s.getBlock());
         }
     }
 

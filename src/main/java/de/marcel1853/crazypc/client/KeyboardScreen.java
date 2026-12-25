@@ -4,13 +4,13 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.network.ComputerActionPayload;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -20,7 +20,7 @@ import java.util.Set;
  * das Ergebnis sieht man auf dem Monitor. Unten steht nur eine schmale Leiste; Esc beendet den Modus.
  * Über „Vorschau“ lässt sich ein kleines Bild des Computerbildschirms einblenden (falls kein Monitor dran ist).
  */
-public class KeyboardScreen extends Screen {
+public class KeyboardScreen extends de.marcel1853.crazypc.port.PortScreen {
     private final ClientComputer computer;
     private final Set<Integer> heldKeys = new HashSet<>();
     private boolean preview;

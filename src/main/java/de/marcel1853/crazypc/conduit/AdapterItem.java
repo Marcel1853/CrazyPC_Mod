@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * Farbadapter: verbindet an der Kante zweier Leitungsblöcke ein Netzwerkkabel mit einem andersfarbigen. Braucht keinen
  * Strom und hat kein Fenster. Rechtsklick auf das Kabel setzt ihn ein, Schleichen + Rechtsklick nimmt ihn heraus.
  */
-public class AdapterItem extends Item {
+public class AdapterItem extends de.marcel1853.crazypc.port.PortItem {
     public AdapterItem(Properties properties) {
         super(properties);
     }
@@ -44,7 +44,7 @@ public class AdapterItem extends Item {
         }
         Spot spot = find(level, pos, be, ConduitBlock.aimed(level, pos, player), hit);
         if (spot == null) {
-            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable("message.crazypc.adapter_none"));
+            if (player instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.crazypc.adapter_none"), true);
             return InteractionResult.FAIL;
         }
         be.setAdapter(spot.side, spot.own, spot.other);

@@ -4,8 +4,8 @@ import de.marcel1853.crazypc.computer.PixelBuffer;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.computer.Unicode;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Util;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import net.minecraft.Util;
 
 /** Zeichnet ein Terminal in einer GUI: Zellen 6×9 Pixel, Zeichen mittig in der Zelle. */
 public final class TerminalView {

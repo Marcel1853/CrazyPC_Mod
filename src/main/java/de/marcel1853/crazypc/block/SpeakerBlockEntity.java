@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** Lautsprecher: spielt Noten (wie Notenblöcke) und beliebige Minecraft-Sounds. */
-public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class SpeakerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral {
     private static final int MAX_PER_TICK = 8;
     private final AtomicInteger budget = new AtomicInteger(MAX_PER_TICK);
     private volatile long lastTick;
@@ -48,13 +48,13 @@ public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvide
     }
 
     @Override
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
+    protected void saveAdditional(de.marcel1853.crazypc.port.ValueOutput out) {
         super.saveAdditional(out);
         netName.save(out);
     }
 
     @Override
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
+    protected void loadAdditional(de.marcel1853.crazypc.port.ValueInput in) {
         super.loadAdditional(in);
         netName.load(in);
     }
@@ -108,7 +108,7 @@ public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvide
             return Args.ret(true);
         }));
         m.put("playSound", LuaFunction.of("playSound", (s, a) -> {
-            Identifier id = Identifier.tryParse(Args.checkString(a, 0, "playSound"));
+            ResourceLocation id = ResourceLocation.tryParse(Args.checkString(a, 0, "playSound"));
             if (id == null) throw new LuaError(tr("Ungültiger Sound-Name"));
             float volume = (float) Math.max(0, Math.min(3, Args.optNumber(a, 1, "playSound", 1)));
             float pitch = (float) Math.max(0.5, Math.min(2, Args.optNumber(a, 2, "playSound", 1)));

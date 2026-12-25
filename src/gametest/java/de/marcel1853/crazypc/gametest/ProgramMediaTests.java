@@ -11,7 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -37,7 +37,7 @@ final class ProgramMediaTests {
     /** Anteil der Kisten mit gutem Programm und mit Scherzprogramm. */
     private static double[] rate(GameTestHelper h, String name) {
         LootTable table = h.getLevel().getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
-                Identifier.fromNamespaceAndPath("crazypc", "chests/" + name)));
+                ResourceLocation.fromNamespaceAndPath("crazypc", "chests/" + name)));
         LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
         double[] found = new double[2];
         for (int i = 1; i <= 4000; i++) {
@@ -123,7 +123,7 @@ final class ProgramMediaTests {
         ComputerBlockEntity be = TestRig.computer(h, pc, 9794);
         TestRig.power(h, pc);
         h.setBlock(drive, ModBlocks.DISK_DRIVE.get());
-        h.getBlockEntity(drive, DiskDriveBlockEntity.class).insert(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), "radiosender"));
+        de.marcel1853.crazypc.gametest.PortTests.be(h, drive, DiskDriveBlockEntity.class).insert(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), "radiosender"));
         TestRig.script(h, 9794, """
                 check("Programm auf Diskette", function()
                   for i = 1, 40 do if fs.exists("disk/radiosender.lua") then break end sleep(0.1) end

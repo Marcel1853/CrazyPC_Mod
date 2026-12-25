@@ -14,13 +14,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 
 /** Gemeinsames aller Stationen: Netzwerkname, Besitzer, angeschlossene Computer und das Lämpchen. */
-public abstract class StationBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public abstract class StationBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral {
     private final NetName netName = new NetName();
     private final String type;
     /** Computer → Name, unter dem er dieses Gerät kennt. */

@@ -1,7 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
 import de.marcel1853.crazypc.client.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 /** Kleine, mit Flächen gezeichnete Symbole (keine Texturen). */
 final class Icons {

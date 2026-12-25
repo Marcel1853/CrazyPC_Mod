@@ -3,14 +3,14 @@ package de.marcel1853.crazypc.client;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.station.LockerMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Fenster des Spieler-Lagers im CrazyOS-Stil: Ablage und Schalter für die Freigabe. */
-public class LockerScreen extends AbstractContainerScreen<LockerMenu> {
+public class LockerScreen extends de.marcel1853.crazypc.port.PortContainerScreen<LockerMenu> {
     private final HelpButton help = new HelpButton();
     private static final int BX = 8, BY = 22, BW = 160, BH = 18;
 

@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster von Pumpe und Radiator: zeigt den ganzen Kühlkreislauf, nur Werte. */
-public class CoolingMenu extends AbstractContainerMenu {
+public class CoolingMenu extends de.marcel1853.crazypc.port.PortMenu {
     private static final int PUMP = 1, RUNNING = 2, WATER = 4, COOLANT = 8, CONSUMERS = 16, POWER = 32, PUMPING = 64, DATA = 12;
 
     private final ContainerData data;

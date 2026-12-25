@@ -26,14 +26,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.BlockGetter;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
+import de.marcel1853.crazypc.port.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Tank, Powercell (bis 10 × 10 × 10) und Solarpanel (flach, bis 10 × 10): erweiterbare Blöcke. Rechtsklick öffnet ein Fenster für den
  * ganzen Speicher; beim Tank füllt ein Eimer (Wasser, Lava, …) oder Kühlflüssigkeit nach, ein leerer Eimer holt etwas heraus.
  */
-public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
+public class StorageBlock extends de.marcel1853.crazypc.port.PortEntityBlock implements ConduitTarget {
     public enum Kind {TANK, POWER_CELL, SOLAR}
 
     public final Kind kind;
@@ -100,10 +100,10 @@ public class StorageBlock extends BaseEntityBlock implements ConduitTarget {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         boolean coolant = stack.is(ModItems.COOLANT.get());
-        if (kind != Kind.TANK || !stack.is(Items.BUCKET) && !coolant && FluidUtil.getFirstStackContained(stack).isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (kind != Kind.TANK || !stack.is(Items.BUCKET) && !coolant && FluidUtil.getFirstStackContained(stack).isEmpty()) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (level.isClientSide() || !(level.getBlockEntity(pos) instanceof TankBlockEntity tank)) return InteractionResult.SUCCESS;
         boolean creative = player.getAbilities().instabuild;
         if (coolant) {

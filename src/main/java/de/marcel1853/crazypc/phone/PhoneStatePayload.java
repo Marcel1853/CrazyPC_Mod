@@ -7,7 +7,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
@@ -23,8 +23,8 @@ public record PhoneStatePayload(int menu, int number, int flags, int partner, St
                 ByteBufCodecs.STRING_UTF8, Entry::text, Entry::new);
     }
 
-    public static final Type<PhoneStatePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "phone_state"));
-    public static final StreamCodec<ByteBuf, PhoneStatePayload> CODEC = StreamCodec.composite(
+    public static final Type<PhoneStatePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "phone_state"));
+    public static final StreamCodec<ByteBuf, PhoneStatePayload> CODEC = de.marcel1853.crazypc.port.PortCodecs.composite(
             ByteBufCodecs.VAR_INT, PhoneStatePayload::menu, ByteBufCodecs.VAR_INT, PhoneStatePayload::number, ByteBufCodecs.VAR_INT, PhoneStatePayload::flags,
             ByteBufCodecs.VAR_INT, PhoneStatePayload::partner, ByteBufCodecs.STRING_UTF8, PhoneStatePayload::name,
             Entry.CODEC.apply(ByteBufCodecs.list(16)), PhoneStatePayload::recent, Entry.CODEC.apply(ByteBufCodecs.list(Call.MAX_LINES)), PhoneStatePayload::lines, PhoneStatePayload::new);

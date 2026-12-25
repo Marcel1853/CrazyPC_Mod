@@ -93,7 +93,7 @@ final class GpuTests {
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
             if (res == null || !res.contains("FERTIG") || res.contains("FEHLER")) {
-                throw h.assertionException(Component.literal(res == null ? "Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal) : res));
+                throw new net.minecraft.gametest.framework.GameTestAssertException(res == null ? "Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal) : res);
             }
             // Übertragung wie zum Spieler: schreiben und in ein neues Terminal lesen
             FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
@@ -101,8 +101,8 @@ final class GpuTests {
             Terminal copy = new Terminal(1, 1, false);
             copy.read(buf);
             PixelBuffer px = copy.getPixels();
-            if (px == null || px.width() != 280 || px.get(0, 0) != 14) throw h.assertionException(Component.literal("Pixel kamen nicht richtig an"));
-            if ((px.paletteColor(14) & 0xFFFFFF) != 0x0A141E) throw h.assertionException(Component.literal("Palette kam nicht an"));
+            if (px == null || px.width() != 280 || px.get(0, 0) != 14) throw new net.minecraft.gametest.framework.GameTestAssertException("Pixel kamen nicht richtig an");
+            if ((px.paletteColor(14) & 0xFFFFFF) != 0x0A141E) throw new net.minecraft.gametest.framework.GameTestAssertException("Palette kam nicht an");
         });
     }
 
@@ -129,14 +129,14 @@ final class GpuTests {
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
             if (res == null || !res.contains("FERTIG") || res.contains("FEHLER")) {
-                throw h.assertionException(Component.literal(res == null ? "Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal) : res));
+                throw new net.minecraft.gametest.framework.GameTestAssertException(res == null ? "Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal) : res);
             }
             int withPixels = 0;
             for (BlockPos p : new BlockPos[]{PC.east(), PC.west()}) {
-                Terminal t = h.getBlockEntity(p, MonitorBlockEntity.class).terminal;
+                Terminal t = de.marcel1853.crazypc.gametest.PortTests.be(h, p, MonitorBlockEntity.class).terminal;
                 if (t != null && t.getPixels() != null && t.getPixels().get(0, 0) == 1) withPixels++;
             }
-            if (withPixels != 1) throw h.assertionException(Component.literal("Pixel auf " + withPixels + " Monitoren statt 1"));
+            if (withPixels != 1) throw new net.minecraft.gametest.framework.GameTestAssertException("Pixel auf " + withPixels + " Monitoren statt 1");
         });
     }
 
@@ -157,10 +157,10 @@ final class GpuTests {
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
             if (res == null || !res.contains("FERTIG") || res.contains("FEHLER")) {
-                throw h.assertionException(Component.literal(res == null ? "Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal) : res));
+                throw new net.minecraft.gametest.framework.GameTestAssertException(res == null ? "Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal) : res);
             }
-            MonitorBlockEntity o = h.getBlockEntity(PC.east(), MonitorBlockEntity.class).getOrigin();
-            if (o == null || o.textScale != 2) throw h.assertionException(Component.literal("Ursprung hat Größe " + (o == null ? "?" : o.textScale)));
+            MonitorBlockEntity o = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(), MonitorBlockEntity.class).getOrigin();
+            if (o == null || o.textScale != 2) throw new net.minecraft.gametest.framework.GameTestAssertException("Ursprung hat Größe " + (o == null ? "?" : o.textScale));
         });
     }
 
@@ -184,11 +184,11 @@ final class GpuTests {
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
             if (res == null || !res.contains("FERTIG") || res.contains("FEHLER")) {
-                throw h.assertionException(Component.literal(res == null ? "Kein Ergebnis" : res));
+                throw new net.minecraft.gametest.framework.GameTestAssertException(res == null ? "Kein Ergebnis" : res);
             }
-            if (maxLoad[0] < 0.3) throw h.assertionException(Component.literal("GPU-Auslastung nur " + maxLoad[0]));
+            if (maxLoad[0] < 0.3) throw new net.minecraft.gametest.framework.GameTestAssertException("GPU-Auslastung nur " + maxLoad[0]);
             double idle = PartKind.CPU_1.feIdle + PartKind.RAM_1.feIdle + PartKind.SSD.feIdle + PartKind.GPU_1.feIdle;
-            if (maxUsage[0] <= idle + 1) throw h.assertionException(Component.literal("Stromverbrauch steigt beim Zeichnen nicht: " + maxUsage[0]));
+            if (maxUsage[0] <= idle + 1) throw new net.minecraft.gametest.framework.GameTestAssertException("Stromverbrauch steigt beim Zeichnen nicht: " + maxUsage[0]);
         });
     }
 

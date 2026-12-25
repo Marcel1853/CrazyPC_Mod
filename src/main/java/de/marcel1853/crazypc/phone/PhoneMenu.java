@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster des Telefons: ohne Plätze, der Server schickt den Stand (PhoneStatePayload). */
-public class PhoneMenu extends AbstractContainerMenu {
+public class PhoneMenu extends de.marcel1853.crazypc.port.PortMenu {
     final BlockPos pos;   // auf dem Client unbekannt, dort zählt nur die Fensternummer
     private final @Nullable ServerPlayer player;   // nur auf dem Server
     private int tick;

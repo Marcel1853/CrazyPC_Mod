@@ -73,9 +73,9 @@ public class MultiDriveBlock extends FacingEntityBlock implements de.marcel1853.
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof MediaItem)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!(stack.getItem() instanceof MediaItem)) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (!kind.accepts(stack)) return InteractionResult.FAIL;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MultiDriveBlockEntity be) {
             int slot = slotAt(state, pos, hit.getLocation());

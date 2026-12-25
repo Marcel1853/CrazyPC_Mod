@@ -20,9 +20,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -34,7 +34,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
  * daneben oder am Netzwerkkabel) und je Chunk {@link #PER_CHUNK} FE/t. Einstellbar nur per Programm (Lua oder Blueprint), das Fenster zeigt nur an.
  * Nicht herstellbar – nur als seltene Beute im Datenbunker zu finden.
  */
-public class ChunkAnchorBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
+public class ChunkAnchorBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     public static final int PER_CHUNK = 60, CAPACITY = 200_000, RADIUS = 3, SIZE = 2 * RADIUS + 1;
     /** Nach dem Laden der Welt brauchen Computer und Kabel einen Moment, bis sie sich melden. */
     private static final int GRACE = 100;

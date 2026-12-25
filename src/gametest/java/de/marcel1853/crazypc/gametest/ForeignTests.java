@@ -15,9 +15,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import de.marcel1853.crazypc.port.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.energy.EnergyStorage;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,19 +30,21 @@ final class ForeignTests {
 
     /** Vanilla-Blöcke spielen Geräte einer anderen Mod: Reaktor (gibt nur ab, nur mit Seitenangabe) und Batterie. */
     private static final Block REACTOR = Blocks.LODESTONE, BATTERY = Blocks.NETHERITE_BLOCK;
-    private static final Map<BlockPos, SimpleEnergyHandler> ENERGY = new ConcurrentHashMap<>();
+    private static final Map<BlockPos, EnergyStorage> ENERGY = new ConcurrentHashMap<>();
 
     @SubscribeEvent
     static void capabilities(RegisterCapabilitiesEvent e) {
-        e.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> side == null ? null
-                : ENERGY.computeIfAbsent(pos.immutable(), p -> new SimpleEnergyHandler(50_000, 0, 1_000, 50_000)), REACTOR);
-        e.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> side == null ? null
-                : ENERGY.computeIfAbsent(pos.immutable(), p -> new SimpleEnergyHandler(10_000, 1_000, 1_000)), BATTERY);
+        // Bewusst der Stromspeicher von NeoForge: so sieht ein Gerät einer anderen Mod aus
+        var energy = net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK;
+        e.registerBlock(energy, (level, pos, state, be, side) -> side == null ? null
+                : ENERGY.computeIfAbsent(pos.immutable(), p -> new EnergyStorage(50_000, 0, 1_000, 50_000)), REACTOR);
+        e.registerBlock(energy, (level, pos, state, be, side) -> side == null ? null
+                : ENERGY.computeIfAbsent(pos.immutable(), p -> new EnergyStorage(10_000, 1_000, 1_000)), BATTERY);
     }
 
     private static int energy(GameTestHelper h, BlockPos pos) {
-        SimpleEnergyHandler e = ENERGY.get(h.absolutePos(pos));
-        return e == null ? -1 : (int) e.getAmountAsLong();
+        EnergyStorage e = ENERGY.get(h.absolutePos(pos));
+        return e == null ? -1 : e.getEnergyStored();
     }
 
     /** Reaktor → Stromleitung → Powercell; danach füllt sich auch die Batterie der anderen Mod und bleibt gefüllt. */
@@ -53,7 +55,7 @@ final class ForeignTests {
         ConduitBlockEntity be = ConduitTests.line(h, line, ConduitTypes.POWER);
         h.runAfterDelay(25, () -> {
             h.assertTrue(be.accepted(ConduitTypes.POWER, Direction.WEST), "Leitung schließt nicht am Reaktor an");
-            int stored = h.getBlockEntity(cell, PowerCellBlockEntity.class).energy.getAmountAsInt();
+            int stored = de.marcel1853.crazypc.gametest.PortTests.be(h, cell, PowerCellBlockEntity.class).energy.getAmountAsInt();
             h.assertTrue(stored > 0 && stored + energy(h, line.west()) == 50_000, "Powercell " + stored + ", Reaktor " + energy(h, line.west()));
             h.setBlock(cell, Blocks.AIR);
             ENERGY.remove(h.absolutePos(line.west()));   // Reaktor wieder voll
@@ -73,11 +75,11 @@ final class ForeignTests {
             h.setBlock(p.east(), ModBlocks.POWER_CELL.get());
             ConduitTests.line(h, p, ConduitTypes.POWER);
         }
-        ConduitBlockEntity fast = h.getBlockEntity(b, ConduitBlockEntity.class);
+        ConduitBlockEntity fast = de.marcel1853.crazypc.gametest.PortTests.be(h, b, ConduitBlockEntity.class);
         fast.editSettings(ConduitTypes.POWER, Direction.WEST).items.set(de.marcel1853.crazypc.conduit.ConnectorSettings.UPGRADE,
                 new net.minecraft.world.item.ItemStack(de.marcel1853.crazypc.core.init.ModItems.CONDUIT_UPGRADES.get(1).get()));
         fast.settingsChanged();
-        PowerCellBlockEntity slow = h.getBlockEntity(a.east(), PowerCellBlockEntity.class), quick = h.getBlockEntity(b.east(), PowerCellBlockEntity.class);
+        PowerCellBlockEntity slow = de.marcel1853.crazypc.gametest.PortTests.be(h, a.east(), PowerCellBlockEntity.class), quick = de.marcel1853.crazypc.gametest.PortTests.be(h, b.east(), PowerCellBlockEntity.class);
         h.runAfterDelay(2, () -> {
             int s = slow.energy.getAmountAsInt(), q = quick.energy.getAmountAsInt();
             h.runAfterDelay(10, () -> {
@@ -105,7 +107,7 @@ final class ForeignTests {
         h.setBlock(water, Blocks.WATER);
         for (int i = 1; i < 3; i++) h.setBlock(water.north(i), Blocks.STONE);
         h.runAfterDelay(45, () -> {     // danach drei in einer Reihe: Die mittlere füllt sich von selbst nach
-            TankBlockEntity b = h.getBlockEntity(pump2.east(), TankBlockEntity.class);
+            TankBlockEntity b = de.marcel1853.crazypc.gametest.PortTests.be(h, pump2.east(), TankBlockEntity.class);
             h.assertTrue(b.total() == 1000 && h.getBlockState(water).isAir(), "ein Wasserblock ergibt " + b.total() + ", übrig " + h.getBlockState(water));
             for (int i = 0; i < 3; i++) h.setBlock(water.north(i), Blocks.WATER);
         });
@@ -113,19 +115,19 @@ final class ForeignTests {
         h.setBlock(far, ModBlocks.TANK.get());
         h.setBlock(pump2.east(), ModBlocks.TANK.get());
         h.runAfterDelay(145, () -> {
-            TankBlockEntity a = h.getBlockEntity(far, TankBlockEntity.class), b = h.getBlockEntity(pump2.east(), TankBlockEntity.class);
+            TankBlockEntity a = de.marcel1853.crazypc.gametest.PortTests.be(h, far, TankBlockEntity.class), b = de.marcel1853.crazypc.gametest.PortTests.be(h, pump2.east(), TankBlockEntity.class);
             h.assertTrue(a.fluid() == Fluids.LAVA && a.total() == 2000, "Lava im Tank: " + a.total() + " " + a.fluid());
             h.assertTrue(h.getBlockState(lava).isAir() && h.getBlockState(lava.east()).isAir(), "Lavaquellen stehen noch");
             h.assertTrue(b.fluid() == Fluids.WATER && b.total() >= 5000, "Wasser im Tank: " + b.total());
             for (int i = 0; i < 3; i++) h.assertTrue(h.getBlockState(water.north(i)).is(Blocks.WATER) && h.getLevel().getFluidState(h.absolutePos(water.north(i))).isSource(), "endlose Quelle ist weg");
-            PumpBlockEntity p = h.getBlockEntity(pump2, PumpBlockEntity.class);
+            PumpBlockEntity p = de.marcel1853.crazypc.gametest.PortTests.be(h, pump2, PumpBlockEntity.class);
             h.assertTrue(p.isPumping() && !p.cools(), "Pumpe pumpt nicht oder kühlt ohne Kreislauf");
             h.assertTrue(a.fill(1000) == 0 && a.fill(1000, true) == 0, "Lava mischt sich");
             h.assertTrue(a.look() >> 8 != 0 && b.look() >> 8 == 0, "Aussehen: " + a.look() + " / " + b.look());
             TankBlockEntity again = (TankBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(a.getBlockPos(), a.getBlockState(),
                     a.saveWithFullMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
             again.setLevel(h.getLevel());
-            h.assertTrue(again.water() == 2000 && again.saveWithoutMetadata(h.getLevel().registryAccess()).getStringOr("Fluid", "").equals("minecraft:lava"), "Lava nicht gespeichert");
+            h.assertTrue(again.water() == 2000 && again.saveWithoutMetadata(h.getLevel().registryAccess()).getString("Fluid").equals("minecraft:lava"), "Lava nicht gespeichert");
             h.succeed();
         });
     }

@@ -38,9 +38,9 @@ import java.util.regex.Pattern;
 public final class Showcase {
     /** Fläche ab dem Eingang: links/rechts, nach Norden, nach Süden, Höhe. */
     public static final int SIDE = 40, NORTH = 143, SOUTH = 7, HEIGHT = 14;
-    private static final int LINES = 40, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS | Block.UPDATE_SUPPRESS_DROPS;
+    private static final int LINES = 40, FLAGS = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
     private static final String TAG = "crazypc_showcase";
-    private static final Pattern MARK = Pattern.compile("%(P|D|DRIVE|DISK|OWNER|CARD)([ :][^%]*)?%");
+    private static final Pattern MARK = Pattern.compile("%(P|D|T|DRIVE|DISK|OWNER|CARD)([ :][^%]*)?%");
     private static @Nullable Showcase job;
 
     private final ServerLevel level;
@@ -94,8 +94,8 @@ public final class Showcase {
         if (phase < 2) {
             ChunkPos c = chunks.get(step++);
             if (phase == 0) {
-                if (level.setChunkForced(c.x(), c.z(), true)) forced.add(c);
-                level.getChunk(c.x(), c.z());
+                if (level.setChunkForced(c.x, c.z, true)) forced.add(c);
+                level.getChunk(c.x, c.z);
                 BlockPos bad = remove ? null : blocked(c);
                 if (bad != null) {
                     say("blocked", bad.getX(), bad.getY(), bad.getZ());
@@ -117,9 +117,7 @@ public final class Showcase {
         CommandSourceStack source = level.getServer().createCommandSourceStack().withLevel(level).withPosition(Vec3.atLowerCornerOf(at)).withSuppressedOutput();
         for (int i = 0; i < LINES && step < lines.size(); i++) {
             String line = lines.get(step++);
-            level.getServer().getCommands().performPrefixedCommand(source.withCallback((ok, n) -> {
-                if (!ok) failed.add(line);
-            }), fill(line));
+            de.marcel1853.crazypc.port.StrictCommands.run(source, fill(line), () -> failed.add(line));
         }
         if (step < lines.size()) return false;
         if (!failed.isEmpty()) CrazyPC.LOGGER.warn("Ausstellung: {} Zeilen gingen nicht, zum Beispiel {}", failed.size(), failed.getFirst());
@@ -140,7 +138,7 @@ public final class Showcase {
     }
 
     private void release() {
-        for (ChunkPos c : forced) level.setChunkForced(c.x(), c.z(), false);
+        for (ChunkPos c : forced) level.setChunkForced(c.x, c.z, false);
         forced.clear();
     }
 
@@ -152,7 +150,7 @@ public final class Showcase {
 
     /** Das erste Feld, das im Weg ist: über dem Boden alles außer Gras und Blumen, im Boden Kisten und Geräte. */
     private @Nullable BlockPos blocked(ChunkPos c) {
-        if (at.getY() - 2 < level.getMinY() || at.getY() + HEIGHT > level.getMaxY()) return at;
+        if (at.getY() - 2 < level.getMinBuildHeight() || at.getY() + HEIGHT > level.getMaxBuildHeight() - 1) return at;
         for (BlockPos p : area(c, -2, HEIGHT)) {
             BlockState s = level.getBlockState(p);
             if (p.getY() < at.getY() ? s.hasBlockEntity() : !s.isAir() && (!s.canBeReplaced() || !s.getFluidState().isEmpty())) return p.immutable();
@@ -166,7 +164,7 @@ public final class Showcase {
             BlockPos a = at.offset(-SIDE, -2, -NORTH), b = at.offset(SIDE, HEIGHT, SOUTH);
             AABB box = new AABB(Math.max(a.getX(), c.getMinBlockX()), a.getY(), Math.max(a.getZ(), c.getMinBlockZ()),
                     Math.min(b.getX(), c.getMaxBlockX()) + 1, b.getY(), Math.min(b.getZ(), c.getMaxBlockZ()) + 1);
-            for (Entity e : level.getEntitiesOfClass(Entity.class, box, e -> e.entityTags().contains(TAG) || e instanceof ItemEntity)) e.discard();
+            for (Entity e : level.getEntitiesOfClass(Entity.class, box, e -> e.getTags().contains(TAG) || e instanceof ItemEntity)) e.discard();
         }
         for (BlockPos p : area(c, 0, HEIGHT)) if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
         for (BlockPos p : area(c, -2, -1)) {
@@ -184,9 +182,10 @@ public final class Showcase {
         return MARK.matcher(line).replaceAll(m -> {
             String arg = m.group(2) == null ? "" : m.group(2).substring(1);
             return Matcher.quoteReplacement(switch (m.group(1)) {
-                case "P", "D" -> {
+                case "P", "D", "T" -> {
                     String[] v = arg.split(" ");
                     int x = at.getX() + Integer.parseInt(v[0]), y = at.getY() + Integer.parseInt(v[1]), z = at.getZ() + Integer.parseInt(v[2]);
+                    if (m.group(1).equals("T")) yield "TileX:" + x + ",TileY:" + y + ",TileZ:" + z;
                     yield m.group(1).equals("P") ? x + "," + y + "," + z : (x + 0.5) + "d," + (y + 0.5) + "d," + (z + 0.5) + "d";
                 }
                 case "DRIVE" -> Integer.toString(drive(arg, true));
@@ -228,7 +227,7 @@ public final class Showcase {
     }
 
     private static String line(ServerLevel level, BlockPos p) {
-        return level.dimension().identifier() + " " + p.getX() + " " + p.getY() + " " + p.getZ();
+        return level.dimension().location() + " " + p.getX() + " " + p.getY() + " " + p.getZ();
     }
 
     private static List<String> known(ServerLevel level) {
@@ -255,7 +254,7 @@ public final class Showcase {
     static @Nullable BlockPos find(ServerLevel level, BlockPos p) {
         for (String l : known(level)) {
             String[] v = l.split(" ");
-            if (v.length != 4 || !v[0].equals(level.dimension().identifier().toString())) continue;
+            if (v.length != 4 || !v[0].equals(level.dimension().location().toString())) continue;
             BlockPos at = new BlockPos(Integer.parseInt(v[1]), Integer.parseInt(v[2]), Integer.parseInt(v[3]));
             if (Math.abs(p.getX() - at.getX()) <= SIDE && p.getZ() - at.getZ() <= SOUTH && at.getZ() - p.getZ() <= NORTH) return at;
         }

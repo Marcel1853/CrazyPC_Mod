@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * über einen angrenzenden Monitor oder bis 2 Blöcke weit). Die Tasten gehen an den Computer,
  * das Bild sieht man live auf dem Monitor in der Welt. Schleichen + Rechtsklick öffnet das normale Fenster.
  */
-public class KeyboardBlock extends Block {
+public class KeyboardBlock extends de.marcel1853.crazypc.port.PortBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public KeyboardBlock(Properties properties) {
@@ -63,7 +63,7 @@ public class KeyboardBlock extends Block {
         ComputerUnit computer = findComputer(level, pos);
         if (computer != null && player.isShiftKeyDown()) computer.openTerminal(sp);
         else if (computer != null) computer.openTyping(sp);
-        else sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.crazypc.no_computer"));
+        else sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.crazypc.no_computer"), true);
         return InteractionResult.SUCCESS;
     }
 

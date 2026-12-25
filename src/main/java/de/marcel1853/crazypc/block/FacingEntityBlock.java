@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Block mit Block-Entity, dessen Vorderseite zum Spieler zeigt. */
-public abstract class FacingEntityBlock extends BaseEntityBlock {
+public abstract class FacingEntityBlock extends de.marcel1853.crazypc.port.PortEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     protected FacingEntityBlock(Properties properties) {

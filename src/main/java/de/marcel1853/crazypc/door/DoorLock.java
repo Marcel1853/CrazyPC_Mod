@@ -22,8 +22,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 
 import java.util.List;
 import java.util.Set;
@@ -160,7 +160,7 @@ public abstract class DoorLock extends StationBlockEntity {
     }
 
     protected static void say(ServerPlayer p, String key, Object... args) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc." + key, args));
+        p.displayClientMessage(Component.translatable("message.crazypc." + key, args), true);
     }
 
     // ------------------------------------------------------------------ Gekoppelte Computer

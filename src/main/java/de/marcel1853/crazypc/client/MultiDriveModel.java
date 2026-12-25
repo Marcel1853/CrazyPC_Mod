@@ -1,23 +1,23 @@
 package de.marcel1853.crazypc.client;
 
-import com.mojang.math.Quadrant;
+import de.marcel1853.crazypc.port.model.Quadrant;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.block.MultiDriveBlockEntity;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.world.level.BlockAndTintGetter;
+import de.marcel1853.crazypc.port.model.BlockStateModel;
+import de.marcel1853.crazypc.port.model.BlockStateModelPart;
+import de.marcel1853.crazypc.port.model.Variant;
+import de.marcel1853.crazypc.port.model.ModelBaker;
+import de.marcel1853.crazypc.port.model.Material;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import de.marcel1853.crazypc.port.model.DynamicBlockStateModel;
+import de.marcel1853.crazypc.port.model.CustomUnbakedBlockStateModel;
 
 import java.util.List;
 
@@ -59,8 +59,8 @@ public final class MultiDriveModel implements DynamicBlockStateModel {
         return new Variant(id(path)).withYRot(y).bake(baker);
     }
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(CrazyPC.MODID, "block/" + path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "block/" + path);
     }
 
     @Override

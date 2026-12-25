@@ -2,16 +2,19 @@ package de.marcel1853.crazypc.print;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import de.marcel1853.crazypc.core.init.ModEntities;
 import de.marcel1853.crazypc.computer.Unicode;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
 
 /** Text auf einem Ausdruck: fertige Zeilen, Größe 1–4 und Farbe. Gezeichnet wird er mit der Schrift des Spielers. */
@@ -32,6 +35,12 @@ public record PrintText(List<String> lines, int size, int color) {
 
     static void bind(MapItemSavedData data, PrintText text) {
         SHOWN.put(data, text);
+        // Als „Kartensymbol“ anhängen, das der Client statt eines Bildes als Text zeichnet
+        List<MapDecoration> marks = new ArrayList<>();
+        data.getDecorations().forEach(marks::add);
+        if (marks.stream().anyMatch(m -> m.type().is(ModEntities.PRINT_TEXT))) return;
+        marks.add(new MapDecoration(ModEntities.PRINT_TEXT, (byte) 0, (byte) 0, (byte) 0, Optional.empty()));
+        data.addClientSideDecorations(marks);
     }
 
     public static @Nullable PrintText of(MapItemSavedData data) {

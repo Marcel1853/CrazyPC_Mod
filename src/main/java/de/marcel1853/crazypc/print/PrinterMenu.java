@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster des Druckers: Papier, Tinte, Scanner, fertige Seiten; Knöpfe zum Kopieren und Faxen. */
-public class PrinterMenu extends AbstractContainerMenu {
+public class PrinterMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int COPY = 0, FAXES = 1, SEND = 1000;
     public static final int INV_Y = 122, OUT_X = 62, OUT_Y = 26;
     private static final int STATE = 0, MISSING = 1, NUMBER = 2, FLAGS = 3, WAITING = 4, MESSAGE = 5, INKS = 6, DATA = INKS + PrintInk.COLORS;

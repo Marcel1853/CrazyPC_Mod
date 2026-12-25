@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster des Sicherheitsblocks: ohne Plätze; der Server schickt jede Sekunde den Stand (SecurityListPayload). */
-public class SecurityMenu extends AbstractContainerMenu {
+public class SecurityMenu extends de.marcel1853.crazypc.port.PortMenu {
     public final BlockPos pos;
     private final @Nullable ServerPlayer player;   // nur auf dem Server
     private int tick;

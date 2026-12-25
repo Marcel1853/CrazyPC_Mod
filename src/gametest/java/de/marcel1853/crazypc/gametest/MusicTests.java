@@ -71,8 +71,8 @@ final class MusicTests {
         BlockPos pos = new BlockPos(2, 1, 2);
         TestRig.radio(h, pos);
         h.runAfterDelay(2, () -> {
-            MusicRadioBlockEntity r = h.getBlockEntity(pos, MusicRadioBlockEntity.class);
-            h.assertTrue(!r.saveWithoutMetadata(h.getLevel().registryAccess()).getBooleanOr("Play", true), "Neues Radio spielt ungefragt");
+            MusicRadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, MusicRadioBlockEntity.class);
+            h.assertTrue(!r.saveWithoutMetadata(h.getLevel().registryAccess()).getBoolean("Play"), "Neues Radio spielt ungefragt");
             r.setFrequency(31);
             SoundGroup g = new SoundGroup(0, new Tone());
             java.util.List<BlockPos> spots = java.util.List.of(h.absolutePos(pos));
@@ -123,34 +123,34 @@ final class MusicTests {
         BlockPos send = new BlockPos(1, 1, 1), recv = new BlockPos(4, 1, 1), disc = new BlockPos(1, 1, 4), other = new BlockPos(4, 1, 4);
         for (BlockPos p : new BlockPos[]{send, recv, disc, other}) TestRig.radio(h, p);
         h.runAfterDelay(2, () -> {
-            MusicRadioBlockEntity s = h.getBlockEntity(send, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity s = de.marcel1853.crazypc.gametest.PortTests.be(h, send, MusicRadioBlockEntity.class);
             s.setFrequency(7);
             s.play();
             h.assertTrue(s.title().equals("a_test_mp3"), "Sender spielt nicht das erste Lied: '" + s.title() + "' von " + s.playlist().size());
-            MusicRadioBlockEntity r = h.getBlockEntity(recv, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, recv, MusicRadioBlockEntity.class);
             r.setFrequency(7);
             r.setMode(MusicRadioBlockEntity.RECEIVE);
-            MusicRadioBlockEntity d = h.getBlockEntity(disc, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity d = de.marcel1853.crazypc.gametest.PortTests.be(h, disc, MusicRadioBlockEntity.class);
             d.setFrequency(8);
             d.slot.setItem(0, new ItemStack(Items.MUSIC_DISC_CAT));
-            MusicRadioBlockEntity o = h.getBlockEntity(other, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity o = de.marcel1853.crazypc.gametest.PortTests.be(h, other, MusicRadioBlockEntity.class);
             o.setFrequency(9);
             o.setMode(MusicRadioBlockEntity.RECEIVE);
         });
         h.runAfterDelay(30, () -> {
-            MusicRadioBlockEntity r = h.getBlockEntity(recv, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, recv, MusicRadioBlockEntity.class);
             h.assertTrue(!r.isPlaying(), "Radio-Block sendet noch");   // senden können nur Computer
             h.assertTrue(h.getBlockState(send).getValue(MusicRadioBlock.LIT), "Radio leuchtet nicht");
-            MusicRadioBlockEntity d = h.getBlockEntity(disc, MusicRadioBlockEntity.class);
+            MusicRadioBlockEntity d = de.marcel1853.crazypc.gametest.PortTests.be(h, disc, MusicRadioBlockEntity.class);
             h.assertTrue(d.isPlaying() && d.sourceKind() == 1, "Schallplatte läuft nicht");
-            h.assertTrue(!h.getBlockEntity(other, MusicRadioBlockEntity.class).isPlaying(), "Empfänger ohne Sender spielt");
-            MusicRadioBlockEntity s = h.getBlockEntity(send, MusicRadioBlockEntity.class);
+            h.assertTrue(!de.marcel1853.crazypc.gametest.PortTests.be(h, other, MusicRadioBlockEntity.class).isPlaying(), "Empfänger ohne Sender spielt");
+            MusicRadioBlockEntity s = de.marcel1853.crazypc.gametest.PortTests.be(h, send, MusicRadioBlockEntity.class);
             s.skip(1);
             h.assertTrue(s.title().equals("b_test_wav"), "Weiterschalten: '" + s.title() + "'");
             s.stop();
         });
         h.runAfterDelay(55, () -> h.succeedWhen(() -> {
-            h.assertTrue(!h.getBlockEntity(send, MusicRadioBlockEntity.class).isPlaying(), "spielt nach Stopp weiter");
+            h.assertTrue(!de.marcel1853.crazypc.gametest.PortTests.be(h, send, MusicRadioBlockEntity.class).isPlaying(), "spielt nach Stopp weiter");
             h.assertTrue(!h.getBlockState(send).getValue(MusicRadioBlock.LIT), "leuchtet noch");
         }));
     }

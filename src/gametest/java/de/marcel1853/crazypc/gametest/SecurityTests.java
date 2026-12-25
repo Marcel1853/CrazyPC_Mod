@@ -33,7 +33,7 @@ final class SecurityTests {
 
     private static SecurityBlockEntity lock(GameTestHelper h, BlockPos pos, PlayerRef owner) {
         h.setBlock(pos, ModBlocks.SECURITY_BLOCK.get());
-        SecurityBlockEntity be = h.getBlockEntity(pos, SecurityBlockEntity.class);
+        SecurityBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, SecurityBlockEntity.class);
         be.energy.set(SecurityBlockEntity.CAPACITY);
         be.setOwner(owner);
         return be;
@@ -41,7 +41,7 @@ final class SecurityTests {
 
     private static NetDevice bridge(GameTestHelper h, BlockPos pos, PlayerRef owner, int code) {
         TestRig.bridge(h, pos);
-        NetDevice d = h.getBlockEntity(pos, NetDeviceBlockEntity.class).device();
+        NetDevice d = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, NetDeviceBlockEntity.class).device();
         d.setConfig(d.config().withCode(code).withOwner(owner));
         return d;
     }

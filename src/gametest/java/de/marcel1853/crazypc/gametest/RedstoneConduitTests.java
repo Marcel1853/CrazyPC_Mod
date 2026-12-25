@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
-import net.minecraft.world.level.block.RedstoneWireBlock;
+import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.phys.Vec3;
 
 /** Spieltests der Redstone-Leitung: Weiterleiten, Abschalten ohne Hängenbleiben, Richtung, Zusammenspiel im Bündel. */
@@ -77,12 +77,12 @@ final class RedstoneConduitTests {
         BlockPos source = new BlockPos(1, 1, 1);
         h.setBlock(source, Blocks.REDSTONE_BLOCK);
         h.runAfterDelay(5, () -> {
-            int end = h.getBlockState(B).getValue(RedstoneWireBlock.POWER);
+            int end = h.getBlockState(B).getValue(RedStoneWireBlock.POWER);
             h.assertTrue(left.signalPower() == 14 && end == 14, "Leitung " + left.signalPower() + ", Staub am Ende " + end);
             h.setBlock(source, Blocks.AIR);
         });
         h.runAfterDelay(12, () -> {
-            int end = h.getBlockState(B).getValue(RedstoneWireBlock.POWER);
+            int end = h.getBlockState(B).getValue(RedStoneWireBlock.POWER);
             h.assertTrue(left.signalPower() == 0 && end == 0, "Signal hängt fest: Leitung " + left.signalPower() + ", Staub " + end);
             h.succeed();
         });
@@ -118,11 +118,11 @@ final class RedstoneConduitTests {
         });
         h.runAfterDelay(35, () -> {
             h.assertFalse(lit(h, lamp), "Lampe an, bevor der Stein angeschlossen ist");
-            h.getBlockEntity(L2, ConduitBlockEntity.class).attachRedstone(Direction.EAST);
+            de.marcel1853.crazypc.gametest.PortTests.be(h, L2, ConduitBlockEntity.class).attachRedstone(Direction.EAST);
         });
         h.runAfterDelay(40, () -> {
             h.assertTrue(lit(h, lamp), "Nachträglich angeschlossener Stein bekommt kein Signal");
-            ConduitBlockEntity c = h.getBlockEntity(L2, ConduitBlockEntity.class);
+            ConduitBlockEntity c = de.marcel1853.crazypc.gametest.PortTests.be(h, L2, ConduitBlockEntity.class);
             c.setBlocked(R, Direction.EAST, ConduitGeometry.NO_INSERT);
         });
         h.runAfterDelay(50, () -> {

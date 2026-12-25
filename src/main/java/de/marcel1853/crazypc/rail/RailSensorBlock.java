@@ -7,10 +7,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.InsideBlockEffectApplier;
+import de.marcel1853.crazypc.port.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 /** Gleismelder: gerade Schiene, die dem Computer meldet, welche Lore darüberfährt. */
-public class RailSensorBlock extends BaseRailBlock implements EntityBlock, ConduitTarget {
+public class RailSensorBlock extends de.marcel1853.crazypc.port.PortRailBlock implements EntityBlock, ConduitTarget {
     public static final EnumProperty<RailShape> SHAPE = BlockStateProperties.RAIL_SHAPE_STRAIGHT;
 
     public RailSensorBlock(Properties properties) {

@@ -23,7 +23,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -37,7 +37,7 @@ import java.util.function.Consumer;
  * Oberflächen-Stick: Rechtsklick auf einen Computer installiert seine Oberflächen, der Stick bleibt erhalten.
  * Zwei Sticks lassen sich im Inventar aufeinanderlegen (Rechtsklick), dann hat einer alle Oberflächen.
  */
-public class InterfaceItem extends Item {
+public class InterfaceItem extends de.marcel1853.crazypc.port.PortItem {
     public InterfaceItem(Properties properties) {
         super(properties);
     }
@@ -54,7 +54,7 @@ public class InterfaceItem extends Item {
         if (!(ctx.getPlayer() instanceof ServerPlayer player)) return InteractionResult.SUCCESS;
         ComputerUnit unit = unit(be, ctx);
         if (unit == null) {
-            player.sendOverlayMessage(Component.translatable("message.crazypc.no_computer"));
+            player.displayClientMessage(Component.translatable("message.crazypc.no_computer"), true);
             return InteractionResult.SUCCESS;
         }
         if (!de.marcel1853.crazypc.security.Security.check(player, unit.getBlockPos())) return InteractionResult.SUCCESS;
@@ -64,8 +64,8 @@ public class InterfaceItem extends Item {
             unit.onComputerStateChanged();   // speichern und offene Fenster aktualisieren
             level.playSound(null, ctx.getClickedPos(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.4f, 1.6f);
         }
-        player.sendOverlayMessage(fresh == 0 ? Component.translatable("message.crazypc.interface_there")
-                : Component.translatable("message.crazypc.interface_installed", names(fresh)));
+        player.displayClientMessage(fresh == 0 ? Component.translatable("message.crazypc.interface_there")
+                : Component.translatable("message.crazypc.interface_installed", names(fresh)), true);
         return InteractionResult.SUCCESS;
     }
 

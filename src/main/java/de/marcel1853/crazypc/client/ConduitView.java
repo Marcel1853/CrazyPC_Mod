@@ -4,9 +4,7 @@ import de.marcel1853.crazypc.conduit.ConduitBlockEntity;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import de.marcel1853.crazypc.conduit.Facades;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -36,19 +34,8 @@ final class ConduitView {
     }
 
     /** Färbt Gras- und Laubfassaden wie das Original. */
-    static BlockTintSource tint(int layer) {
-        return new BlockTintSource() {
-            @Override
-            public int color(BlockState state) {
-                return -1;
-            }
-
-            @Override
-            public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-                BlockState look = level.getModelData(pos).get(ConduitBlockEntity.FACADE);
-                BlockTintSource s = look == null ? null : Minecraft.getInstance().getBlockColors().getTintSource(look, layer);
-                return s == null ? -1 : s.colorInWorld(look, level, pos);
-            }
-        };
-    }
+    static final BlockColor TINT = (state, level, pos, layer) -> {
+        BlockState look = level == null || pos == null ? null : level.getModelData(pos).get(ConduitBlockEntity.FACADE);
+        return look == null ? -1 : Minecraft.getInstance().getBlockColors().getColor(look, level, pos, layer);
+    };
 }

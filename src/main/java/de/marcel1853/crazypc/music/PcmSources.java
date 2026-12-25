@@ -27,7 +27,7 @@ public final class PcmSources {
     private PcmSources() {
     }
 
-    public static final boolean OGG = classExists("net.minecraft.client.sounds.JOrbisAudioStream");
+    public static final boolean OGG = net.neoforged.fml.loading.FMLEnvironment.dist.isClient();
 
     public interface Source extends AutoCloseable {
         int channels();
@@ -164,12 +164,4 @@ public final class PcmSources {
         }
     }
 
-    private static boolean classExists(String name) {
-        try {
-            Class.forName(name, false, PcmSources.class.getClassLoader());
-            return true;
-        } catch (Throwable t) {
-            return false;
-        }
-    }
 }

@@ -7,15 +7,15 @@ import de.marcel1853.crazypc.netdev.NetConfig;
 import de.marcel1853.crazypc.netdev.NetDevice;
 import de.marcel1853.crazypc.netdev.NetDeviceKind;
 import de.marcel1853.crazypc.netdev.NetDeviceMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
 
 /** Fenster für Switch, Router, Funkbrücke und Netzwerkspeicher im CrazyOS-Stil. */
-public class NetDeviceScreen extends AbstractContainerScreen<NetDeviceMenu> {
+public class NetDeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen<NetDeviceMenu> {
     private static final int GRID_X = 8, GRID_Y = 36, CELL = 20, RULES_Y = 94, CODE_Y = 40, LOCK_Y = 100;
     private static final int[] SIDE_COLOR = {Theme.MUTED, Theme.ACCENT, Theme.VIOLET};
     private static final String[] RULES = {"Nachrichten", "Geräte", "Speicher"};

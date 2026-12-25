@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Client → Server: Dateioperation für die CrazyOS-Apps (Editor, Dateimanager).
@@ -21,7 +21,7 @@ public record FsRequestPayload(BlockPos pos, int slot, int req, int op, String p
             /** Umzug: alles von path auf den Datenträger arg; Antworttext „kopiert|übersprungen“. */
             TRANSFER = 10;
 
-    public static final Type<FsRequestPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "fs_request"));
+    public static final Type<FsRequestPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "fs_request"));
     public static final StreamCodec<ByteBuf, FsRequestPayload> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, FsRequestPayload::pos,
             ByteBufCodecs.VAR_INT, FsRequestPayload::slot,

@@ -4,7 +4,7 @@ import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.FlatButton;
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 
 /** Die erste Oberfläche: Leiste oben, schmale App-Leiste links, eine App füllt den Rest. */
 final class ClassicShell extends Shell {

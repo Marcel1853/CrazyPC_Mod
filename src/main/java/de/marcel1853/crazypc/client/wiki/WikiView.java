@@ -4,9 +4,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -203,7 +203,7 @@ public class WikiView {
     public boolean mouseClicked(double mx, double my, int button) {
         String side = sidebar.click(mx, my);
         if (mx < x || mx >= x + w || my < y || my >= y + h) return false;
-        if (button == InputConstants.MOUSE_BUTTON_4 || button == 3) {
+        if (button == 3 || button == 3) {
             back();
             return true;
         }

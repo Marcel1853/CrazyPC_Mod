@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.redstone.Orientation;
+import de.marcel1853.crazypc.port.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
  * Adapter: hängt am Netzwerkkabel, macht den Block vor seinem Messkopf für Computer auslesbar und gibt an allen Seiten
  * Redstone ein und aus. Rechtsklick zeigt, was er sieht.
  */
-public class AdapterBlock extends BaseEntityBlock implements ConduitTarget {
+public class AdapterBlock extends de.marcel1853.crazypc.port.PortEntityBlock implements ConduitTarget {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** Lämpchen: liegt ein Redstone-Signal an oder wird eines ausgegeben? */
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
@@ -128,8 +128,8 @@ public class AdapterBlock extends BaseEntityBlock implements ConduitTarget {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof AdapterBlockEntity be) {
             String seen = be.frontName();
-            sp.sendOverlayMessage(seen == null ? Component.translatable("message.crazypc.adapter_empty", be.networkName())
-                    : Component.translatable("message.crazypc.adapter", be.networkName(), seen));
+            sp.displayClientMessage(seen == null ? Component.translatable("message.crazypc.adapter_empty", be.networkName())
+                    : Component.translatable("message.crazypc.adapter", be.networkName(), seen), true);
         }
         return InteractionResult.SUCCESS;
     }

@@ -6,7 +6,7 @@ import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.config.OsSettings.Wallpaper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -14,18 +14,18 @@ import java.util.Map;
 /** Hintergrundbilder des Schreibtischs: einmal berechnet, danach eine gewöhnliche Textur (kostet beim Zeichnen nichts). */
 final class Wallpapers {
     private static final int W = 640, H = 360;
-    private static final Map<Wallpaper, Identifier> TEXTURES = new EnumMap<>(Wallpaper.class);
+    private static final Map<Wallpaper, ResourceLocation> TEXTURES = new EnumMap<>(Wallpaper.class);
 
     private Wallpapers() {
     }
 
-    static Identifier get(Wallpaper w) {
+    static ResourceLocation get(Wallpaper w) {
         return TEXTURES.computeIfAbsent(w, k -> {
-            DynamicTexture t = new DynamicTexture(() -> "CrazyOS-Hintergrund " + k.title, W, H, false);
+            DynamicTexture t = new DynamicTexture(W, H, false);
             NativeImage img = t.getPixels();
-            for (int x = 0; x < W; x++) for (int y = 0; y < H; y++) img.setPixel(x, y, color(k, x, y));
+            for (int x = 0; x < W; x++) for (int y = 0; y < H; y++) de.marcel1853.crazypc.port.PortUtilClient.setPixel(img, x, y, color(k, x, y));
             t.upload();
-            Identifier id = Identifier.fromNamespaceAndPath(CrazyPC.MODID, "wallpaper/" + k.ordinal());
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "wallpaper/" + k.ordinal());
             Minecraft.getInstance().getTextureManager().register(id, t);
             return id;
         });

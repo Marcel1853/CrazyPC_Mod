@@ -55,7 +55,7 @@ final class OfficeTests {
         Printer p = device(h, pos, ModBlocks.PRINTER.get(), Printer.class);
         p.box.setItem(Printer.PAPER, new ItemStack(Items.PAPER, 16));
         p.box.setItem(Printer.INK, new ItemStack(Items.INK_SAC, 2));
-        h.runAfterDelay(5, () -> p.box.setItem(Printer.INK, new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.RED), 2)));
+        h.runAfterDelay(5, () -> p.box.setItem(Printer.INK, new ItemStack(net.minecraft.world.item.DyeItem.byColor(net.minecraft.world.item.DyeColor.RED), 2)));
         return p;
     }
 
@@ -310,7 +310,7 @@ final class OfficeTests {
                 h.assertTrue(!TabletItem.connected(none, at), "Verbindung ohne Tablet");
                 NetTests.conduit(h, PC.east(), 14);
                 h.setBlock(PC.east(2), ModBlocks.SECURITY_BLOCK.get());
-                SecurityBlockEntity lock = h.getBlockEntity(PC.east(2), SecurityBlockEntity.class);
+                SecurityBlockEntity lock = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(2), SecurityBlockEntity.class);
                 lock.energy.set(SecurityBlockEntity.CAPACITY);
                 lock.setOwner(new PlayerRef(UUID.randomUUID(), "Fremder"));
             } finally {

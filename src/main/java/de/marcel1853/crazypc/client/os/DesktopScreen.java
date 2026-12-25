@@ -12,14 +12,14 @@ import de.marcel1853.crazypc.network.ComputerActionPayload;
 import de.marcel1853.crazypc.network.FsRequestPayload;
 import de.marcel1853.crazypc.network.FsResponsePayload;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.minecraft.Util;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 
 import java.util.HashMap;
 import java.util.List;
@@ -30,7 +30,7 @@ import java.util.function.Consumer;
  * CrazyOS: der Bildschirm eines Computers. Hält die Apps, Dialoge und Meldungen; wie alles angeordnet ist,
  * bestimmt die gewählte Oberfläche (Shell), umschaltbar in der App „Einstellungen“.
  */
-public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
+public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen implements ClientSetup.FileReceiver {
     private static final int MIN_W = 480, MIN_H = 286, MARGIN = 6;
     /** Fenstergröße in Design-Pixeln: füllt den Bildschirm bis auf einen schmalen Rand (mindestens MIN_W × MIN_H). */
     private int W = MIN_W, H = MIN_H;
@@ -183,12 +183,11 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
             left = top = 0;
         }
         shell.layout(left, top, W, H);
-        minecraft.onTextInputFocusChange(this, true);
     }
 
     /** Feinere Zeichenstufe für mehrere Fenster: mindestens 480 Pixel Höhe, immer ganze Bildschirmpixel (bleibt scharf). */
     private float fineScale() {
-        int gui = minecraft.getWindow().getGuiScale(), n = gui;
+        int gui = (int) minecraft.getWindow().getGuiScale(), n = gui;
         while (n > 1 && height * gui / n < 480) n--;
         return n / (float) gui;
     }
@@ -276,12 +275,12 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
 
     /** Uhrzeit der Welt, z. B. „14:32“. */
     String clock() {
-        long t = minecraft.level == null ? 0 : Math.floorMod(minecraft.level.getOverworldClockTime() + 6000, 24000L);
+        long t = minecraft.level == null ? 0 : Math.floorMod(minecraft.level.getDayTime() + 6000, 24000L);
         return String.format("%02d:%02d", t / 1000, t % 1000 * 60 / 1000);
     }
 
     long day() {
-        return minecraft.level == null ? 0 : minecraft.level.getOverworldClockTime() / 24000;
+        return minecraft.level == null ? 0 : minecraft.level.getDayTime() / 24000;
     }
 
     String playerName() {
@@ -386,7 +385,6 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     @Override
     public void removed() {
         if (shell != null) shell.close();
-        minecraft.onTextInputFocusChange(this, false);
         send(ComputerActionPayload.CLOSE);
         if (ClientComputer.current() == computer) ClientComputer.clear();
     }

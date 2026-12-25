@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
@@ -21,7 +21,7 @@ import java.util.function.Consumer;
  * Schleichen + Rechtsklick baut die angezielte Leitung aus dem Bündel aus. Rechtsklick auf einen Block neben einer
  * Redstone-Leitung schließt sie an diesen Block an. Schleichen + Rechtsklick in die Luft wechselt, welche Leitungen man sieht.
  */
-public class WrenchItem extends Item {
+public class WrenchItem extends de.marcel1853.crazypc.port.PortItem {
     public WrenchItem(Properties properties) {
         super(properties);
     }
@@ -39,12 +39,12 @@ public class WrenchItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult portUse(Level level, Player player, InteractionHand hand) {
         if (!player.isSecondaryUseActive()) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
         int next = (Facades.view(stack) + 1) % Facades.VIEWS.length;
         stack.set(ModComponents.WRENCH_VIEW.get(), next);
-        if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable("message.crazypc.wrench_view", viewName(next)));
+        if (player instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.crazypc.wrench_view", viewName(next)), true);
         return InteractionResult.SUCCESS;
     }
 

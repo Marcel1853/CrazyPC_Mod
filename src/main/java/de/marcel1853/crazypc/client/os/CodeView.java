@@ -4,8 +4,8 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Util;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import net.minecraft.Util;
 
 import java.util.List;
 

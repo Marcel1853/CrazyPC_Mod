@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -71,7 +71,7 @@ final class PumpIntake {
 
     /** Würde Minecraft diese Wasserquelle von selbst nachfüllen? Dafür braucht sie zwei Quellen daneben und festen Boden oder Wasser darunter. */
     private static boolean refills(ServerLevel level, BlockPos p) {
-        if (!level.getGameRules().get(GameRules.WATER_SOURCE_CONVERSION) || at(level, p) != Fluids.WATER || !level.getFluidState(p).isSource()) return false;
+        if (!level.getGameRules().getBoolean(GameRules.RULE_WATER_SOURCE_CONVERSION) || at(level, p) != Fluids.WATER || !level.getFluidState(p).isSource()) return false;
         int near = 0;
         for (Direction d : Direction.Plane.HORIZONTAL) if (at(level, p.relative(d)) == Fluids.WATER && level.getFluidState(p.relative(d)).isSource()) near++;
         BlockPos below = p.below();

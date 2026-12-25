@@ -23,7 +23,7 @@ public final class ModItems {
     private ModItems() {
     }
 
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CrazyPC.MODID);
+    public static final de.marcel1853.crazypc.port.PortItems ITEMS = new de.marcel1853.crazypc.port.PortItems(CrazyPC.MODID);
 
     /** Alle Computerteile, je PartKind ein Item (z. B. crazypc:cpu_1, crazypc:nvme). */
     public static final Map<PartKind, DeferredItem<PartItem>> PARTS = new EnumMap<>(PartKind.class);

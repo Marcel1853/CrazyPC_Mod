@@ -11,7 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -38,7 +38,7 @@ final class MachineTests {
 
     private static MachineBlockEntity place(GameTestHelper h, BlockPos pos, MachineKind kind, int energy) {
         h.setBlock(pos, ModResources.MACHINES.get(kind).get());
-        MachineBlockEntity be = h.getBlockEntity(pos, MachineBlockEntity.class);
+        MachineBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, MachineBlockEntity.class);
         be.energy.set(energy);
         return be;
     }
@@ -68,7 +68,7 @@ final class MachineTests {
     static void presse(GameTestHelper h) {
         MachineBlockEntity be = place(h, P, MachineKind.PRESS, 0);
         h.setBlock(P.east(), ModBlocks.GENERATOR.get());
-        h.getBlockEntity(P.east(), de.marcel1853.crazypc.block.GeneratorBlockEntity.class).setItem(0, new ItemStack(Items.COAL));
+        de.marcel1853.crazypc.gametest.PortTests.be(h, P.east(), de.marcel1853.crazypc.block.GeneratorBlockEntity.class).setItem(0, new ItemStack(Items.COAL));
         be.setItem(0, new ItemStack(Items.COPPER_INGOT));
         h.runAfterDelay(110, () -> {
             expect(h, be, item("copper_wire"), 3);
@@ -115,7 +115,7 @@ final class MachineTests {
         h.assertTrue(!be.canTakeItemThroughFace(2, chip, Direction.DOWN) && be.canTakeItemThroughFace(6, chip, Direction.DOWN), "Entnahme falsch");
         MachineBlockEntity press = place(h, P.east(3), MachineKind.PRESS, 20_000);
         h.setBlock(P.east(3).above(), Blocks.HOPPER);
-        h.getBlockEntity(P.east(3).above(), net.minecraft.world.level.block.entity.HopperBlockEntity.class).setItem(0, new ItemStack(Items.IRON_INGOT));
+        de.marcel1853.crazypc.gametest.PortTests.be(h, P.east(3).above(), net.minecraft.world.level.block.entity.HopperBlockEntity.class).setItem(0, new ItemStack(Items.IRON_INGOT));
         h.runAfterDelay(120, () -> {
             expect(h, press, item("iron_plate"), 1);
             h.succeed();
@@ -132,7 +132,7 @@ final class MachineTests {
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.NORTH, at, false);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
         full.useItemOn(p.getMainHandItem(), h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
-        h.assertBlockState(P, s -> s.getValue(RubberLogBlock.RESIN) == RubberLogBlock.Resin.FULL, s -> net.minecraft.network.chat.Component.literal("Stock zapft Harz"));
+        h.assertBlockState(P, s -> s.getValue(RubberLogBlock.RESIN) == RubberLogBlock.Resin.FULL, () -> "Stock zapft Harz");
         ItemStack knife = new ItemStack(ModResources.RESIN_KNIFE.get());
         p.setItemInHand(InteractionHand.MAIN_HAND, knife);
         full.useItemOn(knife, h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
@@ -179,7 +179,7 @@ final class MachineTests {
         var registries = h.getLevel().registryAccess();
         h.runAfterDelay(50, () -> {                            // Angaben für die Bewegung beim Client
             var tag = be.getUpdateTag(registries);
-            h.assertTrue(tag.getIntOr("ShowTime", 0) == 160 && tag.getIntOr("Progress", 0) > 40 && tag.contains("ShowInput") && tag.contains("ShowResult")
+            h.assertTrue(tag.getInt("ShowTime") == 160 && tag.getInt("Progress") > 40 && tag.contains("ShowInput") && tag.contains("ShowResult")
                     && !tag.contains("Items"), "Angaben zur Bewegung: " + tag);
         });
         h.runAfterDelay(335, () -> {
@@ -193,13 +193,13 @@ final class MachineTests {
     /** Der Baum wächst samt Harzstellen, Erze und Bäume sind in den Biomen angemeldet, alte Silberbarren bleiben erhalten. */
     static void welt(GameTestHelper h) {
         var level = h.getLevel();
-        var features = level.registryAccess().lookupOrThrow(Registries.FEATURE);
+        var features = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
         h.setBlock(P.below(), Blocks.GRASS_BLOCK);
-        Identifier tree = Identifier.fromNamespaceAndPath("crazypc", "rubber_tree");
+        ResourceLocation tree = ResourceLocation.fromNamespaceAndPath("crazypc", "rubber_tree");
         int logs = 0, resin = 0, tapped = 0;
         for (int i = 0; i < 60; i++) {
             int before = resin;
-            features.getOrThrow(ResourceKey.create(Registries.FEATURE, tree)).value()
+            features.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, tree)).value()
                     .place(level, level.getChunkSource().getGenerator(), level.getRandom(), h.absolutePos(P));
             for (int y = 0; y < 12; y++) {
                 BlockState s = h.getBlockState(P.above(y));
@@ -223,25 +223,25 @@ final class MachineTests {
         for (BlockPos b : BlockPos.betweenClosed(P.offset(-3, 0, -3), P.offset(3, 13, 3))) h.setBlock(b, Blocks.AIR);
         var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
         for (String[] c : new String[][]{{"plains", "tin_ore"}, {"savanna", "rubber_trees_sparse"}, {"desert", "silver_ore"}, {"jungle", "rubber_trees_jungle"}, {"forest", "rubber_trees"}}) {
-            var biome = biomes.getOrThrow(ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace(c[0]))).value();
+            var biome = biomes.getOrThrow(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(c[0]))).value();
             boolean found = biome.getGenerationSettings().features().stream().flatMap(net.minecraft.core.HolderSet::stream)
-                    .anyMatch(f -> f.unwrapKey().map(k -> k.identifier().toString().equals("crazypc:" + c[1])).orElse(false));
+                    .anyMatch(f -> f.unwrapKey().map(k -> k.location().toString().equals("crazypc:" + c[1])).orElse(false));
             h.assertTrue(found, c[1] + " fehlt im Biom " + c[0]);
         }
-        h.assertTrue(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("crazypc", "silber")) == item("silver_ingot"), "alter Silberbarren verloren");
+        h.assertTrue(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("crazypc", "silber")) == item("silver_ingot"), "alter Silberbarren verloren");
         h.succeed();
     }
 
     /** Echtes Gelände erzeugen (eigene Test-Dimensionen) und nachzählen, ob Erze und Gummibäume in brauchbarer Menge vorkommen. */
     static void gelaende(GameTestHelper h) {
         for (String biome : new String[]{"jungle", "forest", "plains"}) {
-            var level = h.getLevel().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("crazypc", "test_" + biome)));
+            var level = h.getLevel().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("crazypc", "test_" + biome)));
             h.assertTrue(level != null, "Test-Dimension fehlt");
-            int size = 7, n = size * size, tin = 0, silver = 0, logs = 0;
+            int size = biome.equals("plains") ? 14 : 7, n = size * size, tin = 0, silver = 0, logs = 0;
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
             for (int c = 0; c < n; c++) {
                 var chunk = level.getChunk(c % size, c / size);
-                for (int y = level.getMinY(); y < 160; y++) {
+                for (int y = level.getMinBuildHeight(); y < 160; y++) {
                     for (int i = 0; i < 256; i++) {
                         BlockState s = chunk.getBlockState(p.set(chunk.getPos().getMinBlockX() + i % 16, y, chunk.getPos().getMinBlockZ() + i / 16));
                         if (s.is(ModResources.TIN_ORE.get()) || s.is(ModResources.DEEPSLATE_TIN_ORE.get())) tin++;

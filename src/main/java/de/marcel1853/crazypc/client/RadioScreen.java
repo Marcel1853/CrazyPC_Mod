@@ -4,14 +4,14 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.menu.RadioMenu;
 import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Radio-Fenster im CrazyOS-Stil: Anzeige mit Frequenz und Lied, Platz für Platte/Stick, Bedienknöpfe. */
-public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
+public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<RadioMenu> {
     private static final int AMBER = 0xFFFFB347, DISPLAY = 0xFF10161C;
     private static final int BTN_Y = 76, BTN_H = 14;
     /** Knöpfe: x, Breite, Menü-Knopfnummer (-1 = Wiedergabe umschalten). */
@@ -133,7 +133,7 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
     public boolean mouseScrolled(double x, double y, double sx, double sy) {
         int rx = (int) x - leftPos, ry = (int) y - topPos;
         if (sy != 0 && menu.receiving() && rx >= 8 && rx < 168 && ry >= 20 && ry < 50 && minecraft.gameMode != null) {
-            boolean big = minecraft.hasShiftDown();
+            boolean big = net.minecraft.client.gui.screens.Screen.hasShiftDown();
             int id = sy > 0 ? (big ? RadioMenu.FREQ_UP10 : RadioMenu.FREQ_UP) : (big ? RadioMenu.FREQ_DOWN10 : RadioMenu.FREQ_DOWN);
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
             return true;

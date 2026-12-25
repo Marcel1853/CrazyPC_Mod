@@ -3,7 +3,7 @@ package de.marcel1853.crazypc.conduit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import de.marcel1853.crazypc.port.Capabilities;
 
 /** Sucht rund um ein Bündel nach Inventaren, Tanks und fremden Stromanschlüssen. */
 final class HandlerSides {
@@ -22,8 +22,8 @@ final class HandlerSides {
             }
             if (be.has(ConduitTypes.REDSTONE) && !sl.isEmptyBlock(n)) found |= old & 1 << d.ordinal() + 12;
             Direction to = d.getOpposite();
-            if (be.has(ConduitTypes.ITEMS) && sl.getCapability(Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
-            if (be.has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
+            if (be.has(ConduitTypes.ITEMS) && Capabilities.find(sl, Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
+            if (be.has(ConduitTypes.WATER) && Capabilities.find(sl, Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
             if (be.has(ConduitTypes.POWER) && PowerNetworks.foreign(sl, n, to) != null) found |= 1 << d.ordinal() + 18;
         }
         return found;

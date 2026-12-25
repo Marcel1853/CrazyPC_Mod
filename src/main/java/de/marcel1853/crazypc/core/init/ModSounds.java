@@ -2,7 +2,7 @@ package de.marcel1853.crazypc.core.init;
 
 import de.marcel1853.crazypc.CrazyPC;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,6 +23,6 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> PART_BURNOUT = sound("part_burnout");
 
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
-        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(CrazyPC.MODID, name)));
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, name)));
     }
 }

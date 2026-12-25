@@ -5,14 +5,14 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.block.PumpBlockEntity;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.menu.CoolingMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.material.Fluids;
 
 /** Fenster von Pumpe und Radiator: oben der Kreislauf als Schaubild (Wasser fließt, solange er läuft), darunter die Werte. */
-public class CoolingScreen extends AbstractContainerScreen<CoolingMenu> {
+public class CoolingScreen extends de.marcel1853.crazypc.port.PortContainerScreen<CoolingMenu> {
     private static final int WATER = 0xFF3A8DFF, COOLANT = 0xFF2FD3C0, CARD_Y = 22, CARD_W = 50, CARD_H = 34, STEP = 55;
 
     public CoolingScreen(CoolingMenu menu, Inventory inventory, Component title) {

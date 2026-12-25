@@ -4,9 +4,8 @@ import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.computer.Unicode;
 import net.minecraft.client.gui.Font;
-import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
 
@@ -30,7 +29,7 @@ final class MonitorText {
     /** crazypc:space: Zeichen U+E000 + n ist (n − 32) halbe Pixel breit, n = 0…255. */
     private static final int PAD = 0xE000, PAD_ZERO = 32, PAD_MAX = 223;
     private static final Style PAD_STYLE = Style.EMPTY.withFont(
-            new FontDescription.Resource(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "space")));
+            ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "space"));
     private static final Map<Terminal, MonitorText> CACHE = new WeakHashMap<>();
 
     final List<Strip> strips = new ArrayList<>();

@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /** Fenster der Maschinen: ein oder sechs Eingangsplätze, ein Ausgang, Fortschritt und Strom. */
-public class MachineMenu extends AbstractContainerMenu {
+public class MachineMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int DATA_COUNT = 3;
     public static final int OUT_X = 134, OUT_Y = 35;
 

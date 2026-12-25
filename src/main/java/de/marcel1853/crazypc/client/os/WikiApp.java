@@ -1,9 +1,9 @@
 package de.marcel1853.crazypc.client.os;
 
 import de.marcel1853.crazypc.client.wiki.WikiView;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 /** CrazyOS-App „Wiki“: dieselben Seiten wie das Handbuch-Item. */
 public class WikiApp extends OsApp {

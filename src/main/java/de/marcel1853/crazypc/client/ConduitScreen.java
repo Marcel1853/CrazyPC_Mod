@@ -7,9 +7,9 @@ import de.marcel1853.crazypc.conduit.ConduitMenu;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import de.marcel1853.crazypc.conduit.ConnectorSettings;
 import de.marcel1853.crazypc.core.init.ModItems;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Fenster eines Leitungsanschlusses: rechts ein Reiter je Leitung, darin Richtung, Redstone, Verteilung, Filter und Upgrade. */
-public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
+public class ConduitScreen extends de.marcel1853.crazypc.port.PortContainerScreen<ConduitMenu> {
     private static final int TAB = 22;
 
     /** Anklickbare Fläche im Fenster; on = Schalterstellung oder null für einen Knopf, der weiterblättert. */
@@ -191,7 +191,7 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
 
     /** Klick auf einen Reiter neben dem Fenster gilt nicht als „außerhalb“. */
     @Override
-    protected boolean hasClickedOutside(double mx, double my, int left, int top) {
-        return tabAt(mx, my) < 0 && super.hasClickedOutside(mx, my, left, top);
+    protected boolean hasClickedOutside(double mx, double my, int left, int top, int button) {
+        return tabAt(mx, my) < 0 && super.hasClickedOutside(mx, my, left, top, button);
     }
 }

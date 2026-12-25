@@ -30,11 +30,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -46,7 +46,7 @@ import java.util.List;
  * Strompuffer; Netzwerkkabel und Wasserleitungen am Rack erreichen alle Einschübe. Mehrere Racks bilden eine
  * {@link ServerWall}: Strom, Netz und Wasser gelten dann für die ganze Wand.
  */
-public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.Owner, WiredNetworks.ComputerContainer,
+public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements ComputerUnit.Owner, WiredNetworks.ComputerContainer,
         CoolingLoops.WaterCooled, WiredNetworks.NetDeviceHolder {
     public static final int BAYS = 4;
     public static final int ENERGY_CAPACITY = 200_000;

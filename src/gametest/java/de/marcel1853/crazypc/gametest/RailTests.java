@@ -9,8 +9,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +35,7 @@ final class RailTests {
     }
 
     private static AbstractMinecart cart(GameTestHelper h, double x, double z, double vx, double vz) {
-        AbstractMinecart c = h.spawn(EntityTypes.MINECART, new Vec3(x, 1.0625, z));
+        AbstractMinecart c = h.spawn(EntityType.MINECART, new Vec3(x, 1.0625, z));
         c.setDeltaMovement(vx, 0, vz);
         return c;
     }
@@ -45,7 +45,7 @@ final class RailTests {
     }
 
     private static void check(GameTestHelper h, boolean ok, String text) {
-        if (!ok) throw h.assertionException(Component.literal(text));
+        if (!ok) throw new net.minecraft.gametest.framework.GameTestAssertException(text);
     }
 
     private static void stelle(GameTestHelper h, BlockPos sw, boolean branch) {
@@ -117,7 +117,7 @@ final class RailTests {
         for (String f : List.of("a", "b", "c", "d")) try {
             java.nio.file.Files.deleteIfExists(TestRig.driveDir(h, 9931).resolve(f + ".txt"));
         } catch (java.io.IOException e) {
-            throw h.assertionException(Component.literal("Laufwerk: " + e));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Laufwerk: " + e);
         }
         AbstractMinecart[] c = {null};
         java.util.Set<String> done = new java.util.HashSet<>();
@@ -179,7 +179,7 @@ final class RailTests {
         try {
             java.nio.file.Files.deleteIfExists(TestRig.driveDir(h, 9927).resolve("bereit.txt"));
         } catch (java.io.IOException e) {
-            throw h.assertionException(Component.literal("Laufwerk: " + e));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Laufwerk: " + e);
         }
         boolean[] sent = {false};
         h.onEachTick(() -> {

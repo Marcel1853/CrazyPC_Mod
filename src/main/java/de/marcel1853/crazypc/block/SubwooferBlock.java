@@ -29,7 +29,7 @@ public class SubwooferBlock extends FacingEntityBlock implements de.marcel1853.c
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SubwooferBlockEntity sub) {
             sub.setBass((sub.bass() + 1) % (SubwooferBlockEntity.MAX_BASS + 1));
             level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.4f + 0.3f * sub.bass(), 0.6f);
-            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable("message.crazypc.bass", sub.bass()));
+            if (player instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.crazypc.bass", sub.bass()), true);
         }
         return InteractionResult.SUCCESS;
     }

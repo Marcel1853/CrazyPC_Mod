@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Radio-Fenster: ein Platz für Schallplatte oder USB-Stick, Knöpfe über clickMenuButton. */
-public class RadioMenu extends AbstractContainerMenu {
+public class RadioMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int DATA_COUNT = 8, SLOT_X = 18, SLOT_Y = 54;
     public static final int PLAY = 0, STOP = 1, PREV = 2, NEXT = 3, MODE = 4, FREQ_DOWN = 5, FREQ_UP = 6, FREQ_DOWN10 = 7, FREQ_UP10 = 8;
 

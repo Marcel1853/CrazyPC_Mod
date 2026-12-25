@@ -81,7 +81,7 @@ public final class VoiceBridge {
 
     /** Hat der Server diesem Spieler den Voice-Chat für CrazyPC erlaubt? */
     public static boolean allowed(ServerPlayer p) {
-        return CrazyConfig.voiceAllowed(p.getGameProfile().name());
+        return CrazyConfig.voiceAllowed(p.getGameProfile().getName());
     }
 
     public static boolean hears(ServerPlayer p) {

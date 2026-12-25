@@ -20,14 +20,14 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.recipe.transfer.IRecipeTransferInfo;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -42,12 +42,12 @@ import java.util.Optional;
 @JeiPlugin
 public class JeiCompat implements IModPlugin {
     @Override
-    public Identifier getPluginUid() {
-        return Identifier.fromNamespaceAndPath(CrazyPC.MODID, "machines");
+    public ResourceLocation getPluginUid() {
+        return ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "machines");
     }
 
-    private static IRecipeHolderType<MachineRecipe> type(MachineKind kind) {
-        return IRecipeHolderType.create(ModRecipes.TYPES.get(kind).get());
+    private static RecipeType<RecipeHolder<MachineRecipe>> type(MachineKind kind) {
+        return RecipeType.createFromVanilla(ModRecipes.TYPES.get(kind).get());
     }
 
     @Override
@@ -63,7 +63,7 @@ public class JeiCompat implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration reg) {
-        for (MachineKind kind : MachineKind.values()) reg.addCraftingStation(type(kind), ModResources.MACHINES.get(kind).get());
+        for (MachineKind kind : MachineKind.values()) reg.addRecipeCatalyst(ModResources.MACHINES.get(kind).get(), type(kind));
     }
 
     @Override
@@ -98,9 +98,9 @@ public class JeiCompat implements IModPlugin {
             for (int i = 0; i < r.ingredients().size(); i++) {
                 SizedIngredient in = r.ingredients().get(i);
                 builder.addInputSlot(1 + i % 3 * 18, 1 + i / 3 * 18).setStandardSlotBackground()
-                        .addItemStacks(in.ingredient().items().map(h -> new ItemStack(h, in.count())).toList());
+                        .addItemStacks(java.util.List.of(in.getItems()));
             }
-            builder.addOutputSlot(getWidth() - 21, kind.inputs == 1 ? 5 : 11).setOutputSlotBackground().add(r.result());
+            builder.addOutputSlot(getWidth() - 21, kind.inputs == 1 ? 5 : 11).setOutputSlotBackground().addItemStack(r.result().create());
         }
 
         @Override
@@ -124,7 +124,7 @@ public class JeiCompat implements IModPlugin {
         }
 
         @Override
-        public IRecipeHolderType<MachineRecipe> getRecipeType() {
+        public RecipeType<RecipeHolder<MachineRecipe>> getRecipeType() {
             return type(kind);
         }
 

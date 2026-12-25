@@ -22,7 +22,7 @@ public final class VoiceCommand {
 
     public static void register(IEventBus bus) {
         bus.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("crazypc")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(tree())));
+                .requires(s -> s.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(tree())));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> tree() {
@@ -50,7 +50,7 @@ public final class VoiceCommand {
     }
 
     private static int change(CommandContext<CommandSourceStack> c, boolean add) throws CommandSyntaxException {
-        for (var p : GameProfileArgument.getGameProfiles(c, "player")) CrazyConfig.setVoicePlayer(p.name(), add);
+        for (var p : GameProfileArgument.getGameProfiles(c, "player")) CrazyConfig.setVoicePlayer(p.getName(), add);
         return status(c.getSource());
     }
 

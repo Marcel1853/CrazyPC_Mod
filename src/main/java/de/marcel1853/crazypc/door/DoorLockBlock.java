@@ -44,8 +44,8 @@ public class DoorLockBlock extends StationBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof KeycardItem) || !(level.getBlockEntity(pos) instanceof CardReader r)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+    protected InteractionResult portUseItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!(stack.getItem() instanceof KeycardItem) || !(level.getBlockEntity(pos) instanceof CardReader r)) return de.marcel1853.crazypc.port.PortBlock.TRY_WITH_EMPTY_HAND;
         if (player instanceof ServerPlayer sp) r.card(sp, stack);
         return InteractionResult.SUCCESS;
     }
@@ -74,7 +74,7 @@ public class DoorLockBlock extends StationBlock {
     }
 
     static void signalChanged(BlockState state, Level level, BlockPos pos) {
-        level.updateNeighborsAt(pos, state.getBlock(), null);
-        level.updateNeighborsAt(pos.relative(state.getValue(FACING).getOpposite()), state.getBlock(), null);
+        level.updateNeighborsAt(pos, state.getBlock());
+        level.updateNeighborsAt(pos.relative(state.getValue(FACING).getOpposite()), state.getBlock());
     }
 }

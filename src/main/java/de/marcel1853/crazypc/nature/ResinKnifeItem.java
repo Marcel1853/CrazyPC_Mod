@@ -7,9 +7,14 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 /** Zapfmesser: nimmt nur Verzauberungen an, die beim Zapfen auch etwas bringen. */
-public class ResinKnifeItem extends Item {
+public class ResinKnifeItem extends de.marcel1853.crazypc.port.PortItem {
     public ResinKnifeItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public int getEnchantmentValue(ItemStack stack) {
+        return 14;
     }
 
     @Override

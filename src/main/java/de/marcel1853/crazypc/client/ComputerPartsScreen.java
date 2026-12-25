@@ -6,13 +6,13 @@ import de.marcel1853.crazypc.block.PartSlots;
 import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.item.PartItem;
 import de.marcel1853.crazypc.menu.ComputerMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Einbau der Teile (Sneak + Rechtsklick): flaches, dunkles Fenster mit farbigen Steckplätzen. */
-public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
+public class ComputerPartsScreen extends de.marcel1853.crazypc.port.PortContainerScreen<ComputerMenu> {
     private static final int SOUND_COLOR = 0xFFFFB347;
     private static final int[] SLOT_COLORS = {Theme.ACCENT, Theme.VIOLET, Theme.VIOLET, Theme.OK, 0xFF4DD8E6, 0xFF4DD8E6, 0xFFFF7AB6,
             Theme.VIOLET, Theme.VIOLET};
@@ -113,7 +113,7 @@ public class ComputerPartsScreen extends AbstractContainerScreen<ComputerMenu> {
     }
 
     @Override
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+    public boolean mouseClicked(de.marcel1853.crazypc.port.MouseButtonEvent event, boolean doubleClick) {
         if (eject != null && eject.click(event.x(), event.y())) return true;
         return super.mouseClicked(event, doubleClick);
     }

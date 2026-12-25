@@ -2,7 +2,7 @@ package de.marcel1853.crazypc.rail;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -68,6 +68,6 @@ public final class Track {
     /** Alle Loren, die gerade auf dieser Schiene stehen oder fahren. */
     static List<AbstractMinecart> carts(Level level, BlockPos rail) {
         return level.getEntitiesOfClass(AbstractMinecart.class, new AABB(rail).expandTowards(0, 1, 0),
-                c -> c.isAlive() && c.getCurrentBlockPosOrRailBelow().equals(rail));
+                c -> c.isAlive() && de.marcel1853.crazypc.port.PortUtil.railPos(c).equals(rail));
     }
 }

@@ -36,7 +36,7 @@ final class ConsoleTests {
         BlockPos holo = new BlockPos(2, 1, 3), konsole = new BlockPos(3, 1, 3), rack = new BlockPos(4, 1, 3);
         BlockPos rot1 = new BlockPos(1, 1, 1), rot2 = new BlockPos(5, 1, 5), blau = new BlockPos(1, 1, 5);
         h.setBlock(rack, ModBlocks.SERVER_RACK.get());
-        ServerRackBlockEntity r = h.getBlockEntity(rack, ServerRackBlockEntity.class);
+        ServerRackBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, rack, ServerRackBlockEntity.class);
         r.insert(0, NetTests.blade(9791));
         h.setBlock(konsole, ModBlocks.SERVER_CONSOLE.get());
         h.setBlock(holo, ModBlocks.HOLO_CONSOLE.get());
@@ -73,8 +73,8 @@ final class ConsoleTests {
         Computer b = TestRig.computer(h, ost, 9797).unit().getComputer();
         h.setBlock(konsole, ModBlocks.SERVER_CONSOLE.get());
         h.setBlock(holo, ModBlocks.HOLO_CONSOLE.get());
-        ServerConsoleBlockEntity k = h.getBlockEntity(konsole, ServerConsoleBlockEntity.class);
-        ServerConsoleBlockEntity t = h.getBlockEntity(holo, ServerConsoleBlockEntity.class);
+        ServerConsoleBlockEntity k = de.marcel1853.crazypc.gametest.PortTests.be(h, konsole, ServerConsoleBlockEntity.class);
+        ServerConsoleBlockEntity t = de.marcel1853.crazypc.gametest.PortTests.be(h, holo, ServerConsoleBlockEntity.class);
         h.runAfterDelay(45, () -> {
             h.assertTrue(!k.isPowered() && seen(h, konsole).isEmpty(), "Konsole arbeitet ohne Strom");
             h.assertTrue(WiredNetworks.view(h.getLevel(), h.absolutePos(west), a).computers().contains(b), "Netz ohne Strom unterbrochen");
@@ -105,7 +105,7 @@ final class ConsoleTests {
             Vec3 eye = target.add(target.subtract(mid).normalize().scale(2));
             p.setPos(eye.x, eye.y - p.getEyeHeight(), eye.z);
             p.lookAt(EntityAnchorArgument.Anchor.EYES, target);
-            ItemStack got = state.getCloneItemStack(abs, h.getLevel(), false, p);
+            ItemStack got = state.getCloneItemStack(new net.minecraft.world.phys.BlockHitResult(target, net.minecraft.core.Direction.UP, abs, false), h.getLevel(), abs, p);
             h.assertTrue(got.getItem() instanceof ConduitItem i && i.type == t, "Leitung " + t + " angezielt, bekommen: " + got);
         }
         h.succeed();

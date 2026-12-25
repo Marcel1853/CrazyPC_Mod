@@ -10,7 +10,7 @@ import de.marcel1853.crazypc.item.Media;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -25,7 +25,7 @@ final class DriveTests {
         h.setBlock(PC.east(), ModBlocks.DISK_DRIVE.get());
         ItemStack stack = new ItemStack(item);
         stack.set(ModComponents.DRIVE_ID.get(), mediaId);
-        DiskDriveBlockEntity drive = h.getBlockEntity(PC.east(), DiskDriveBlockEntity.class);
+        DiskDriveBlockEntity drive = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(), DiskDriveBlockEntity.class);
         drive.insert(stack);
         return drive;
     }
@@ -37,7 +37,7 @@ final class DriveTests {
         TestRig.power(h, PC);
         driveWith(h, ModItems.USB_STICK_3.get(), stick);
         if (h.getBlockState(PC.east()).getValue(DiskDriveBlock.MEDIA) != Media.USB_3) {
-            throw h.assertionException(Component.literal("Blockzustand zeigt den USB-Stick nicht"));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Blockzustand zeigt den USB-Stick nicht");
         }
         TestRig.script(h, drive, """
                 check("USB erkannt", function()
@@ -59,18 +59,18 @@ final class DriveTests {
         });
         h.succeedWhen(() -> {
             String res = TestRig.readFile(h, drive, "ergebnis.txt");
-            if (res == null || !res.contains("FERTIG")) throw h.assertionException(Component.literal("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal)));
-            if (res.contains("FEHLER")) throw h.assertionException(Component.literal(res));
-            if (!blinked[0]) throw h.assertionException(Component.literal("LED hat beim Zugriff nicht geblinkt"));
-            if (TestRig.readFile(h, stick, "teil40.txt") == null) throw h.assertionException(Component.literal("Dateien fehlen auf dem Stick"));
-            DiskDriveBlockEntity d = h.getBlockEntity(PC.east(), DiskDriveBlockEntity.class);
+            if (res == null || !res.contains("FERTIG")) throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Ergebnis: " + TestRig.screen(be.getComputer().terminal));
+            if (res.contains("FEHLER")) throw new net.minecraft.gametest.framework.GameTestAssertException(res);
+            if (!blinked[0]) throw new net.minecraft.gametest.framework.GameTestAssertException("LED hat beim Zugriff nicht geblinkt");
+            if (TestRig.readFile(h, stick, "teil40.txt") == null) throw new net.minecraft.gametest.framework.GameTestAssertException("Dateien fehlen auf dem Stick");
+            DiskDriveBlockEntity d = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(), DiskDriveBlockEntity.class);
             if (d.hasDisk()) {
                 d.eject();
                 if (h.getBlockState(PC.east()).getValue(DiskDriveBlock.MEDIA) != Media.NONE) {
-                    throw h.assertionException(Component.literal("Nach dem Auswerfen zeigt der Block noch ein Medium"));
+                    throw new net.minecraft.gametest.framework.GameTestAssertException("Nach dem Auswerfen zeigt der Block noch ein Medium");
                 }
             }
-            h.assertEntityPresent(EntityTypes.ITEM);
+            h.assertEntityPresent(EntityType.ITEM);
         });
     }
 
@@ -81,7 +81,7 @@ final class DriveTests {
         TestRig.power(h, PC);
         driveWith(h, ModItems.FLOPPY_DISK.get(), floppy);
         if (h.getBlockState(PC.east()).getValue(DiskDriveBlock.MEDIA) != Media.FLOPPY) {
-            throw h.assertionException(Component.literal("Blockzustand zeigt die Diskette nicht"));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Blockzustand zeigt die Diskette nicht");
         }
         TestRig.script(h, drive, """
                 check("Diskette erkannt", function()

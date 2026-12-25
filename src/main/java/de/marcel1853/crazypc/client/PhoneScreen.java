@@ -8,23 +8,23 @@ import de.marcel1853.crazypc.phone.Phone;
 import de.marcel1853.crazypc.phone.PhoneActionPayload;
 import de.marcel1853.crazypc.phone.PhoneMenu;
 import de.marcel1853.crazypc.phone.PhoneStatePayload;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Fenster des Telefons: wählen und Anrufliste, Klingeln, Gespräch mit Textzeile. */
-public class PhoneScreen extends AbstractContainerScreen<PhoneMenu> {
+public class PhoneScreen extends de.marcel1853.crazypc.port.PortContainerScreen<PhoneMenu> {
     private static final int W = 200, H = 186, ROW = 15, LIST_Y = 66;
 
     private static @Nullable PhoneStatePayload data;
@@ -65,12 +65,10 @@ public class PhoneScreen extends AbstractContainerScreen<PhoneMenu> {
         input.setCanLoseFocus(false);
         addWidget(input);
         setInitialFocus(input);
-        minecraft.onTextInputFocusChange(this, true);
     }
 
     @Override
     public void removed() {
-        minecraft.onTextInputFocusChange(this, false);
         super.removed();
     }
 
@@ -220,7 +218,7 @@ public class PhoneScreen extends AbstractContainerScreen<PhoneMenu> {
         else if (enter && d != null && d.state() == Phone.TALKING && !input.getValue().isBlank()) {
             send(PhoneActionPayload.SAY, 0, input.getValue());
             input.setValue("");
-        } else if (d != null && (d.state() == Phone.TALKING || !e.isPaste())) input.keyPressed(e);
+        } else if (d != null && (d.state() == Phone.TALKING || !e.isPaste())) input.keyPressed(e.key(), e.scancode(), e.modifiers());
         return true;   // sonst schließt die Inventartaste das Fenster beim Tippen
     }
 
@@ -229,7 +227,7 @@ public class PhoneScreen extends AbstractContainerScreen<PhoneMenu> {
         PhoneStatePayload d = state();
         int cp = e.codepoint();
         if (d == null) return false;
-        if (d.state() == Phone.IDLE && cp >= '0' && cp <= '9' && input.getValue().length() < 6 || d.state() == Phone.TALKING && Unicode.typeable(cp)) input.charTyped(e);
+        if (d.state() == Phone.IDLE && cp >= '0' && cp <= '9' && input.getValue().length() < 6 || d.state() == Phone.TALKING && Unicode.typeable(cp)) input.insertText(e.codepointAsString());
         return true;
     }
 }

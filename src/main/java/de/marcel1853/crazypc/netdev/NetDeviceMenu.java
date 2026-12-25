@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.BooleanSupplier;
 
 /** Fenster eines Netzwerkgeräts (Block oder Einschub). Nur der Netzwerkspeicher hat Plätze. */
-public class NetDeviceMenu extends AbstractContainerMenu {
+public class NetDeviceMenu extends de.marcel1853.crazypc.port.PortMenu {
     /** Knöpfe: 0–15 Kabelfarbe weiterschalten, ab RULE die drei Regeln, ab CODE ±1/10/100/1000, EJECT = herausnehmen,
      *  LOCK = Funkbrücke privat/öffentlich. */
     public static final int RULE = 16, CODE = 20, EJECT = 40, LOCK = 41;

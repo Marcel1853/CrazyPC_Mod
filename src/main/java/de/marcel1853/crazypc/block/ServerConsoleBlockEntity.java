@@ -15,9 +15,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import static de.marcel1853.crazypc.lua.Args.*;
@@ -28,7 +28,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
  * Holo-Steuertisch zusätzlich: startAll, stopAll, runAll (Programm auf alle laufenden Server verteilen).
  * Ohne Strom ist die Liste leer und Befehle bewirken nichts; die Server selbst laufen weiter.
  */
-public class ServerConsoleBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
+public class ServerConsoleBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     /** Grundverbrauch in FE/t; dazu 1 FE/t je verbundenem Server. */
     public static final int BASE_BASIC = 10, BASE_HOLO = 30, CAPACITY = 20_000;
 

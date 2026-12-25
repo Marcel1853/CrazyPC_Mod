@@ -13,7 +13,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class CreativeEnergyBlock extends BaseEntityBlock implements de.marcel1853.crazypc.conduit.ConduitTarget {
+public class CreativeEnergyBlock extends de.marcel1853.crazypc.port.PortEntityBlock implements de.marcel1853.crazypc.conduit.ConduitTarget {
     @Override
     public boolean connectsNetwork(BlockState state) {
         return false;

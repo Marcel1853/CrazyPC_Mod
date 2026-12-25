@@ -4,7 +4,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.block.GeneratorBlockEntity;
 import de.marcel1853.crazypc.menu.GeneratorMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.Locale;
 
 /** Fenster des Kohlegenerators im CrazyOS-Stil: Brennstoffplatz mit Flamme, Ladebalken und Leistung. */
-public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
+public class GeneratorScreen extends de.marcel1853.crazypc.port.PortContainerScreen<GeneratorMenu> {
     private static final int FIRE = 0xFFFF8A2A, FIRE_HOT = 0xFFFFD25A;
 
     public GeneratorScreen(GeneratorMenu menu, Inventory inventory, Component title) {

@@ -12,7 +12,7 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -21,9 +21,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -38,7 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Funkgerät des Ender-Netzes (Funkmodul, Funkantenne, Sockel des Sendemasts, Ender-Sender). Braucht Strom, meldet
  * sich im {@link EnetNetwork} an und ist Peripherie für angeschlossene Computer (Methoden in {@link RadioPeripheral}).
  */
-public class RadioBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
+public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     /** Briefkasten: so lange (Ticks) und so viele Nachrichten hebt ein Mast auf. */
     public static final int MAIL_TICKS = 5 * 60 * 20, MAIL_MAX = 64;
     /** Höchstens so viele Treibstoff-Items je Sorte. */
@@ -387,9 +387,9 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         for (String part : in.getStringOr("Fuel", "").split(";")) {
             String[] f = part.split("=");
             if (f.length != 3) continue;
-            Identifier id = Identifier.tryParse(f[0]);
+            ResourceLocation id = ResourceLocation.tryParse(f[0]);
             if (id == null) continue;
-            Item item = BuiltInRegistries.ITEM.getValue(id);
+            Item item = BuiltInRegistries.ITEM.get(id);
             try {
                 int n = Integer.parseInt(f[1]), c = Integer.parseInt(f[2]);
                 if (n > 0) fuel.put(item, n);

@@ -7,9 +7,9 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.EnergyHandler;
+import de.marcel1853.crazypc.port.Transaction;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -61,7 +61,7 @@ public final class PowerNetworks {
         for (Map.Entry<Access, Integer> e : access.entrySet()) {
             BlockPos p = e.getKey().pos;
             boolean insert = (e.getValue() & WiredNetworks.INSERT) != 0, extract = (e.getValue() & WiredNetworks.EXTRACT) != 0;
-            EnergyHandler h = level.getCapability(Capabilities.Energy.BLOCK, p, e.getKey().side);
+            EnergyHandler h = Capabilities.find(level, Capabilities.Energy.BLOCK, p, e.getKey().side);
             if (h == null) continue;
             if (speed > 100 && level.getBlockEntity(p) instanceof PowerCellBlockEntity c) h = new StorageEnergy(c, PowerCellBlockEntity.RATE / 100 * speed);
             // Nur Entnehmen macht aus einer Powercell eine Quelle, nur Einfügen einen Verbraucher (lädt also zuerst)
@@ -87,7 +87,7 @@ public final class PowerNetworks {
     /** Stromanschluss eines Blocks aus einer anderen Mod an dieser Seite, sonst null. Eigene Blöcke regeln das über {@link ConduitTarget}. */
     static @Nullable EnergyHandler foreign(ServerLevel level, BlockPos pos, Direction side) {
         Block b = level.getBlockState(pos).getBlock();
-        return b instanceof ConduitTarget t && !t.sidedPower() || b instanceof ConduitBlock ? null : level.getCapability(Capabilities.Energy.BLOCK, pos, side);
+        return b instanceof ConduitTarget t && !t.sidedPower() || b instanceof ConduitBlock ? null : Capabilities.find(level, Capabilities.Energy.BLOCK, pos, side);
     }
 
     /** Batterie einer anderen Mod: nimmt Strom an und gibt ihn wieder her, egal wie voll sie gerade ist. */

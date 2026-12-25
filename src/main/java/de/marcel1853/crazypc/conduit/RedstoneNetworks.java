@@ -104,7 +104,7 @@ public final class RedstoneNetworks {
         BlockPos n = conduit.relative(d);
         if (!level.isLoaded(n)) return;
         Block self = level.getBlockState(conduit).getBlock();
-        level.neighborChanged(n, self, null);
-        if (level.getBlockState(n).isRedstoneConductor(level, n)) level.updateNeighborsAtExceptFromFacing(n, self, d.getOpposite(), null);
+        level.neighborChanged(n, self, n);
+        if (level.getBlockState(n).isRedstoneConductor(level, n)) level.updateNeighborsAtExceptFromFacing(n, self, d.getOpposite());
     }
 }

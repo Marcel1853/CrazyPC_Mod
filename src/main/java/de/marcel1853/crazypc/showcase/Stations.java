@@ -34,7 +34,7 @@ public final class Stations {
     /** Mitte der Ankunftsplattform im End (steht bei Minecraft immer dort). */
     private static final BlockPos END = new BlockPos(100, 49, 0);
     private static final int[] HEIGHTS = {64, 80, 48, 96};
-    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS | Block.UPDATE_SUPPRESS_DROPS;
+    private static final int FLAGS = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
 
     /** So viele Ticks bleibt eine neue Station geladen, bis Computer und Chunk-Anker laufen. */
     private static final int START = 300;
@@ -55,8 +55,8 @@ public final class Stations {
     }
 
     private static void hold(ServerLevel l, Box b) {
-        ChunkPos.rangeClosed(ChunkPos.containing(b.from), ChunkPos.containing(b.to)).forEach(c -> {
-            if (l.setChunkForced(c.x(), c.z(), true)) RELEASE.add(() -> l.setChunkForced(c.x(), c.z(), false));
+        ChunkPos.rangeClosed(new ChunkPos(b.from), new ChunkPos(b.to)).forEach(c -> {
+            if (l.setChunkForced(c.x, c.z, true)) RELEASE.add(() -> l.setChunkForced(c.x, c.z, false));
         });
         wait = START;
     }
@@ -104,10 +104,10 @@ public final class Stations {
         hold(l, Box.of(l.dimension(), p));
         var source = l.getServer().createCommandSourceStack().withLevel(l).withPosition(Vec3.atLowerCornerOf(p)).withSuppressedOutput();
         for (String line : Showcase.resource("/data/crazypc/showcase_" + plan + ".txt").strip().split("\n"))
-            l.getServer().getCommands().performPrefixedCommand(source.withCallback((ok, n) -> {
-                if (!ok && !line.endsWith("minecraft:air")) CrazyPC.LOGGER.warn("Gegenstation {}: ging nicht: {}", plan, line);
-            }), fill.apply(line));
-        return l.dimension().identifier() + " " + p.getX() + " " + p.getY() + " " + p.getZ();
+            de.marcel1853.crazypc.port.StrictCommands.run(source, fill.apply(line), () -> {
+                if (!line.endsWith("minecraft:air")) CrazyPC.LOGGER.warn("Gegenstation {}: ging nicht: {}", plan, line);
+            });
+        return l.dimension().location() + " " + p.getX() + " " + p.getY() + " " + p.getZ();
     }
 
     static void remove(ServerLevel home, BlockPos at) {
@@ -118,7 +118,7 @@ public final class Stations {
                 String[] v = line.split(" ");
                 for (ResourceKey<Level> dim : List.of(Level.NETHER, Level.END)) {
                     ServerLevel l = home.getServer().getLevel(dim);
-                    if (l != null && v.length == 4 && v[0].equals(dim.identifier().toString()))
+                    if (l != null && v.length == 4 && v[0].equals(dim.location().toString()))
                         clear(l, new BlockPos(Integer.parseInt(v[1]), Integer.parseInt(v[2]), Integer.parseInt(v[3])));
                 }
             }
@@ -132,7 +132,7 @@ public final class Stations {
         Box b = Box.of(l.dimension(), p);
         BlockState with = (l.dimension() == Level.NETHER ? Blocks.NETHERRACK : Blocks.AIR).defaultBlockState();
         for (BlockPos q : BlockPos.betweenClosed(b.from, b.to)) l.setBlock(q, with, FLAGS);
-        for (Display d : l.getEntitiesOfClass(Display.class, AABB.encapsulatingFullBlocks(b.from, b.to), d -> d.entityTags().contains("crazypc_showcase"))) d.discard();
+        for (Display d : l.getEntitiesOfClass(Display.class, AABB.encapsulatingFullBlocks(b.from, b.to), d -> d.getTags().contains("crazypc_showcase"))) d.discard();
     }
 
     private static Path file(ServerLevel home, BlockPos at) {

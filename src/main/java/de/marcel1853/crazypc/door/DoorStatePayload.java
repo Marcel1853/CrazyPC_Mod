@@ -5,7 +5,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -19,8 +19,8 @@ public record DoorStatePayload(int menu, int flags, int seconds, int waiting, Li
         static final StreamCodec<ByteBuf, Card> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Card::id, ByteBufCodecs.STRING_UTF8, Card::name, ByteBufCodecs.STRING_UTF8, Card::owner, Card::new);
     }
 
-    public static final Type<DoorStatePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "door_state"));
-    public static final StreamCodec<ByteBuf, DoorStatePayload> CODEC = StreamCodec.composite(
+    public static final Type<DoorStatePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "door_state"));
+    public static final StreamCodec<ByteBuf, DoorStatePayload> CODEC = de.marcel1853.crazypc.port.PortCodecs.composite(
             ByteBufCodecs.VAR_INT, DoorStatePayload::menu, ByteBufCodecs.VAR_INT, DoorStatePayload::flags, ByteBufCodecs.VAR_INT, DoorStatePayload::seconds,
             ByteBufCodecs.VAR_INT, DoorStatePayload::waiting,
             ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), DoorStatePayload::computers, Card.CODEC.apply(ByteBufCodecs.list(CardReader.MAX_CARDS)), DoorStatePayload::cards, ByteBufCodecs.STRING_UTF8, DoorStatePayload::last, DoorStatePayload::new);

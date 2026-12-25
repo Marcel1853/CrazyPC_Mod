@@ -8,12 +8,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import de.marcel1853.crazypc.port.TooltipDisplay;
 
 import java.util.function.Consumer;
 
 /** Ein Computerteil (CPU, RAM, Speicher, Kühlung, Grafik- und Soundkarte). */
-public class PartItem extends Item {
+public class PartItem extends de.marcel1853.crazypc.port.PortItem {
     public final PartKind kind;
 
     public PartItem(PartKind kind, Properties properties) {

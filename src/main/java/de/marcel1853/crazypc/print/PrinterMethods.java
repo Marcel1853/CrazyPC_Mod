@@ -67,7 +67,7 @@ final class PrinterMethods {
                 return ret((double) p.ink.level[Integer.numberOfTrailingZeros(bit)]);
             }
             LuaTable t = new LuaTable();
-            for (DyeColor d : DyeColor.VALUES) if (d != DyeColor.WHITE) t.put(d.getName(), (double) p.ink.level[d.getId()]);
+            for (DyeColor d : DyeColor.values()) if (d != DyeColor.WHITE) t.put(d.getName(), (double) p.ink.level[d.getId()]);
             return ret(t);
         });
         BlockMethods.main(m, c, "getQueue", a -> ret((double) p.waiting()));

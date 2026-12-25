@@ -5,7 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.block.ChunkAnchorBlockEntity;
 import de.marcel1853.crazypc.block.ChunkAnchorBlockEntity.Status;
 import de.marcel1853.crazypc.menu.ChunkAnchorMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.Locale;
 
 /** Fenster des Chunk-Ankers im CrazyOS-Stil: Karte 7 × 7 (oben = Norden), Zustand, Strom. Zeigt nur an, eingestellt wird per Programm. */
-public class ChunkAnchorScreen extends AbstractContainerScreen<ChunkAnchorMenu> {
+public class ChunkAnchorScreen extends de.marcel1853.crazypc.port.PortContainerScreen<ChunkAnchorMenu> {
     private static final int SIZE = ChunkAnchorBlockEntity.SIZE, CELL = 14, MAP_X = 8, MAP_Y = 32, SIDE_X = 114, SIDE_W = 74;
 
     public ChunkAnchorScreen(ChunkAnchorMenu menu, Inventory inventory, Component title) {

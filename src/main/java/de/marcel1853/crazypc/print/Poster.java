@@ -14,7 +14,7 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import org.jspecify.annotations.Nullable;
 
 /** Ausdruck, der ohne Rahmen an der Wand klebt. Ein Schlag nimmt ihn ab, ein Rechtsklick dreht ihn. */
@@ -31,20 +31,21 @@ public class Poster extends ItemFrame {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        if (isInvulnerableToBase(source) || isRemoved()) return false;
-        if (source.getEntity() instanceof Mob && !level.getGameRules().get(GameRules.MOB_GRIEFING)) return false;
-        kill(level, source.getEntity());
+    public boolean hurt(DamageSource source, float damage) {
+        if (!(level() instanceof ServerLevel level)) return !isRemoved();
+        if (isInvulnerableTo(source) || isRemoved()) return false;
+        if (source.getEntity() instanceof Mob && !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return false;
+        kill();
         markHurt();
-        dropItem(level, source.getEntity());
+        dropItem(source.getEntity());
         return true;
     }
 
     @Override
-    public void dropItem(ServerLevel level, @Nullable Entity causedBy) {
+    public void dropItem(@Nullable Entity causedBy) {
         playSound(getBreakSound(), 1, 1);
-        if (!level.getGameRules().get(GameRules.ENTITY_DROPS) || causedBy instanceof Player p && p.hasInfiniteMaterials()) return;
-        if (!getItem().isEmpty()) spawnAtLocation(level, getItem().copy());
+        if (!level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS) || causedBy instanceof Player p && p.hasInfiniteMaterials()) return;
+        if (!getItem().isEmpty()) spawnAtLocation(getItem().copy());
     }
 
     @Override

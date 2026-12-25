@@ -5,7 +5,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -14,7 +14,7 @@ public record PhoneActionPayload(int action, int number, String text) implements
     public static final int MAX_TEXT = Phone.MAX_TEXT;
     public static final int DIAL = 0, ACCEPT = 1, HANG_UP = 2, SAY = 3, QUIET = 4;
 
-    public static final Type<PhoneActionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "phone_action"));
+    public static final Type<PhoneActionPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "phone_action"));
     public static final StreamCodec<ByteBuf, PhoneActionPayload> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, PhoneActionPayload::action,
             ByteBufCodecs.VAR_INT, PhoneActionPayload::number, ByteBufCodecs.stringUtf8(Phone.MAX_TEXT), PhoneActionPayload::text, PhoneActionPayload::new);
 

@@ -12,15 +12,15 @@ import de.marcel1853.crazypc.station.Nearby;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.ResourceHandlerUtil;
+import de.marcel1853.crazypc.port.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -83,7 +83,7 @@ public final class PipeController implements Peripheral {
             links.sort(java.util.Comparator.comparingDouble((WiredNetworks.Link l) -> l.pos().distSqr(be.getBlockPos())).thenComparing(WiredNetworks.Link::pos));
         for (WiredNetworks.Link l : links) {
             ConnectorSettings set = l.active(level);
-            ResourceHandler<ItemResource> h = set == null ? null : level.getCapability(Capabilities.Item.BLOCK, l.pos(), l.side());
+            ResourceHandler<ItemResource> h = set == null ? null : Capabilities.find(level, Capabilities.Item.BLOCK, l.pos(), l.side());
             if (h == null || out.size() >= MAX_PLACES) continue;
             String name = name(level, l.pos());
             out.computeIfAbsent(name, n -> new Place(n, l.pos(), new ArrayList<>())).ends.add(new End(l, set, h));
@@ -94,7 +94,7 @@ public final class PipeController implements Peripheral {
     private String name(ServerLevel level, BlockPos pos) {
         String known = names.get(pos.asLong());
         if (known != null) return known;
-        Identifier id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
         String base = id.getPath().replace('/', '_');
         int n = 1;
         while (names.containsValue(base + "_" + n)) n++;

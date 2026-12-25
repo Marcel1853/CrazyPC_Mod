@@ -42,8 +42,8 @@ final class LoadMeter {
     static void run(GameTestHelper h, String title, List<Case> cases) {
         BlockPos base = h.absolutePos(new BlockPos(0, 1, 0)).above(20);
         for (int x = -1; x <= 5; x++) for (int z = -1; z <= 5; z++) {
-            ChunkPos c = ChunkPos.containing(base.offset(x * 16, 0, z * 16));
-            h.getLevel().setChunkForced(c.x(), c.z(), true);
+            ChunkPos c = new ChunkPos(base.offset(x * 16, 0, z * 16));
+            h.getLevel().setChunkForced(c.x, c.z, true);
         }
         List<Long> times = new ArrayList<>();
         long[] start = {0};

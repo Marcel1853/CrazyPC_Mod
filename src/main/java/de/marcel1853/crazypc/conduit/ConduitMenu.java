@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  * und Entnehmen, Netzwerk und Kühlkreislauf nur verbunden oder getrennt. Redstone gibt es überall außer an der Redstone-Leitung selbst, Verteilung und
  * Filter bei Items und Wasser, das Upgrade dort und beim Strom.
  */
-public class ConduitMenu extends AbstractContainerMenu {
+public class ConduitMenu extends de.marcel1853.crazypc.port.PortMenu {
     /** Knöpfe, siehe {@link #button}. */
     public static final int INSERT = 0, EXTRACT = 1, CONNECT = 2, REDSTONE = 3, SPREAD = 4, DENY = 5, EXACT = 6, SELECT = 7;
     /** Lage der Plätze im Fenster. */
@@ -234,14 +234,14 @@ public class ConduitMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public void clicked(int index, int button, ContainerInput input, Player player) {
+    public void clicked(int index, int button, ClickType input, Player player) {
         if (index < 0 || index >= ConnectorSettings.FILTER) {
             super.clicked(index, button, input, player);
             return;
         }
         // Filterplatz: Item in der Hand eintragen, sonst leeren – nie etwas bewegen
-        if (!hasFilter() || input != ContainerInput.PICKUP && input != ContainerInput.QUICK_MOVE) return;
-        ItemStack hand = input == ContainerInput.PICKUP ? getCarried() : ItemStack.EMPTY;
+        if (!hasFilter() || input != ClickType.PICKUP && input != ClickType.QUICK_MOVE) return;
+        ItemStack hand = input == ClickType.PICKUP ? getCarried() : ItemStack.EMPTY;
         if (hand.isEmpty() || ConnectorSettings.filterItem(selectedType(), hand)) slots.get(index).set(hand.copyWithCount(1));
     }
 

@@ -5,7 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.client.wiki.WikiScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 /** Kleines Fragezeichen neben dem Fenstertitel: erklärt das Gerät und öffnet die Wiki-Seite. */

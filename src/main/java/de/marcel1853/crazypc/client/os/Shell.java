@@ -2,8 +2,8 @@ package de.marcel1853.crazypc.client.os;
 
 import de.marcel1853.crazypc.client.ClientComputer;
 import de.marcel1853.crazypc.client.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 /**
  * Eine Oberfläche von CrazyOS (Klassisch, Schreibtisch, Startseite, Kommandozentrale): ordnet die Apps an, zeichnet

@@ -5,7 +5,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -14,7 +14,7 @@ public record DoorActionPayload(int action, int value, String text) implements C
     /** CODE darf jeder, alles andere nur, wer das Schloss verwaltet. */
     public static final int CODE = 0, NEW_CODE = 1, TIME = 2, GUESTS = 3, REMOVE = 4, OPEN = 5, COUPLE = 6;
 
-    public static final Type<DoorActionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "door_action"));
+    public static final Type<DoorActionPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "door_action"));
     public static final StreamCodec<ByteBuf, DoorActionPayload> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, DoorActionPayload::action,
             ByteBufCodecs.VAR_INT, DoorActionPayload::value, ByteBufCodecs.stringUtf8(Keypad.MAX), DoorActionPayload::text, DoorActionPayload::new);
 

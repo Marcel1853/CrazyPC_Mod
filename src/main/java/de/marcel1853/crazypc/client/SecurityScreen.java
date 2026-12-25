@@ -7,18 +7,18 @@ import de.marcel1853.crazypc.security.SecurityActionPayload;
 import de.marcel1853.crazypc.security.SecurityListPayload;
 import de.marcel1853.crazypc.security.SecurityListPayload.Row;
 import de.marcel1853.crazypc.security.SecurityMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 /** Fenster des Sicherheitsblocks: oben Zustand und Regel, darunter alle Spieler mit Erlauben, Sperren, Entfernen. */
-public class SecurityScreen extends AbstractContainerScreen<SecurityMenu> {
+public class SecurityScreen extends de.marcel1853.crazypc.port.PortContainerScreen<SecurityMenu> {
     private static final int TOP = 68, ROW = 16, ROWS = 7, MODE_Y = 36;
     private static final int X_NAME = 20, X_ALLOW = 116, X_BLOCK = 162, X_REMOVE = 208, W = 42;
 

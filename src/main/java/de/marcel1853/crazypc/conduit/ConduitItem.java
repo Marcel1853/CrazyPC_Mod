@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 /** Netzwerkkabel (eine Farbe) oder Wasserleitung: wird als Leitung in ein Bündel gelegt. */
-public class ConduitItem extends Item {
+public class ConduitItem extends de.marcel1853.crazypc.port.PortItem {
     public final int type;
 
     public ConduitItem(Properties properties, int type) {
@@ -57,7 +57,7 @@ public class ConduitItem extends Item {
     private InteractionResult addTo(Level level, BlockPos pos, ConduitBlockEntity be, ItemStack stack, Player player) {
         if (!be.canAdd(type)) {
             String key = be.count() >= ConduitTypes.MAX_PER_BLOCK ? "message.crazypc.conduit_full" : "message.crazypc.conduit_slot_taken";
-            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable(key));
+            if (player instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable(key), true);
             return InteractionResult.FAIL;
         }
         if (level.isClientSide()) return InteractionResult.SUCCESS;

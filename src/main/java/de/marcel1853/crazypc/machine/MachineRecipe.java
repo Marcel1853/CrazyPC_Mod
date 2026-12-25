@@ -4,15 +4,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.marcel1853.crazypc.core.init.ModRecipes;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.PlacementInfo;
+import de.marcel1853.crazypc.port.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeBookCategories;
-import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -34,7 +32,17 @@ public record MachineRecipe(MachineKind kind, List<SizedIngredient> ingredients,
                 ItemStackTemplate.STREAM_CODEC, MachineRecipe::result,
                 ByteBufCodecs.VAR_INT, MachineRecipe::time,
                 (in, out, time) -> new MachineRecipe(kind, in, out, time));
-        return new RecipeSerializer<>(codec, stream);
+        return new RecipeSerializer<>() {
+            @Override
+            public MapCodec<MachineRecipe> codec() {
+                return codec;
+            }
+
+            @Override
+            public StreamCodec<RegistryFriendlyByteBuf, MachineRecipe> streamCodec() {
+                return stream;
+            }
+        };
     }
 
     /** Passt, wenn von jeder Zutat genug da ist und nichts Fremdes in den Plätzen liegt. */
@@ -72,8 +80,18 @@ public record MachineRecipe(MachineKind kind, List<SizedIngredient> ingredients,
     }
 
     @Override
-    public ItemStack assemble(MachineInput input) {
+    public ItemStack assemble(MachineInput input, HolderLookup.Provider lookup) {
         return result.create();
+    }
+
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider lookup) {
+        return result.create();
+    }
+
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {
+        return true;
     }
 
     /** Kein Eintrag im Rezeptbuch von Minecraft; die Rezepte stehen im Wiki und in JEI. */
@@ -88,11 +106,6 @@ public record MachineRecipe(MachineKind kind, List<SizedIngredient> ingredients,
     }
 
     @Override
-    public String group() {
-        return "";
-    }
-
-    @Override
     public RecipeSerializer<MachineRecipe> getSerializer() {
         return ModRecipes.SERIALIZERS.get(kind).get();
     }
@@ -100,15 +113,5 @@ public record MachineRecipe(MachineKind kind, List<SizedIngredient> ingredients,
     @Override
     public RecipeType<MachineRecipe> getType() {
         return ModRecipes.TYPES.get(kind).get();
-    }
-
-    @Override
-    public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
-    }
-
-    @Override
-    public RecipeBookCategory recipeBookCategory() {
-        return RecipeBookCategories.CRAFTING_MISC;
     }
 }

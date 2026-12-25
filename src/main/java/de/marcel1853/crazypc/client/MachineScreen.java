@@ -3,7 +3,7 @@ package de.marcel1853.crazypc.client;
 import de.marcel1853.crazypc.Lang;
 import de.marcel1853.crazypc.machine.MachineBlockEntity;
 import de.marcel1853.crazypc.machine.MachineMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import static de.marcel1853.crazypc.Lang.tr;
 
 /** Fenster der Maschinen im CrazyOS-Stil. */
-public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
+public class MachineScreen extends de.marcel1853.crazypc.port.PortContainerScreen<MachineMenu> {
     /** Pfeil zwischen Eingang und Ausgang; ein Klick darauf zeigt in JEI alle Rezepte. */
     public static final int ARROW_X = 98, ARROW_Y = 38, ARROW_W = 26, ARROW_H = 10;
     private static final int BAR_X = 9, BAR_Y = 24, BAR_H = 46;

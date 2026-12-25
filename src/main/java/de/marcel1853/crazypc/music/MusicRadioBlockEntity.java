@@ -22,8 +22,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -33,7 +33,7 @@ import java.util.List;
  * Auf Empfang gestellt, spielt es mit, was ein Computer auf der Frequenz (1–99) sendet ({@link MusicBroadcast}).
  * Eigene Lieder gehen über {@link SoundGroup} an die Spieler in Hörweite.
  */
-public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.crazypc.computer.PeripheralProvider,
+public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements de.marcel1853.crazypc.computer.PeripheralProvider,
         de.marcel1853.crazypc.conduit.PowerUser {
     /** Strom, solange es spielt (FE/t), und Puffer. */
     public static final int USE = 2, CAPACITY = 4_000;
@@ -47,7 +47,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
             onSlotChanged();
         }
     };
-    public final net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler energy = new net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler(CAPACITY, CAPACITY / 10, 0) {
+    public final de.marcel1853.crazypc.port.SimpleEnergyHandler energy = new de.marcel1853.crazypc.port.SimpleEnergyHandler(CAPACITY, CAPACITY / 10, 0) {
         @Override
         protected void onEnergyChanged(int previous) {
             setChanged();
@@ -197,7 +197,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
         ItemStack s = slot.getItem(0);
         JukeboxPlayable p = s.get(DataComponents.JUKEBOX_PLAYABLE);
         if (p != null) {
-            disc.play(level, p.song());
+            p.song().unwrap(level.registryAccess()).ifPresent(song -> disc.play(level, song));
         } else {
             List<MusicFiles.Track> list = playlist();
             if (list.isEmpty()) return;

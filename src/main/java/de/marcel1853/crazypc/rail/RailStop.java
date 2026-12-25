@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.Vec3;
@@ -101,13 +101,13 @@ public class RailStop extends StationBlockEntity {
         Direction d = to != null ? to : heading != null && heading.getAxis() == axis() ? heading : Direction.get(Direction.AxisDirection.POSITIVE, axis());
         waiting = null;
         leaving.add(c.getUUID());
-        c.setDeltaMovement(d.getUnitVec3().scale(Math.max(START, speed)));
+        c.setDeltaMovement(de.marcel1853.crazypc.port.PortUtil.vector(d).scale(Math.max(START, speed)));
         return true;
     }
 
     @Override
     protected void use(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.rail_stop_" + (waiting != null ? "waiting" : stopping() ? "on" : "off")));
+        p.displayClientMessage(Component.translatable("message.crazypc.rail_stop_" + (waiting != null ? "waiting" : stopping() ? "on" : "off")), true);
     }
 
     @Override
@@ -138,13 +138,13 @@ public class RailStop extends StationBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
+    protected void saveAdditional(de.marcel1853.crazypc.port.ValueOutput out) {
         super.saveAdditional(out);
         if (heading != null) out.putString("Heading", heading.getName());
     }
 
     @Override
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
+    protected void loadAdditional(de.marcel1853.crazypc.port.ValueInput in) {
         super.loadAdditional(in);
         heading = Direction.byName(in.getStringOr("Heading", ""));
     }

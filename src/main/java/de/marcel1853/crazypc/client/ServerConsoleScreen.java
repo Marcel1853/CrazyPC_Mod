@@ -6,13 +6,13 @@ import de.marcel1853.crazypc.block.ServerList;
 import de.marcel1853.crazypc.menu.ServerConsoleMenu;
 import de.marcel1853.crazypc.network.ConsoleActionPayload;
 import de.marcel1853.crazypc.network.ConsoleListPayload;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import de.marcel1853.crazypc.port.ClientPacketDistributor;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ import java.util.List;
  * Serverübersicht der Server-Konsole im CrazyOS-Stil: je Computer Status, Name, Last, Temperatur, Wasser und Knöpfe
  * (An/Aus, Neustart, Konsole). Die Liste kommt jede Sekunde vom Server.
  */
-public class ServerConsoleScreen extends AbstractContainerScreen<ServerConsoleMenu> {
+public class ServerConsoleScreen extends de.marcel1853.crazypc.port.PortContainerScreen<ServerConsoleMenu> {
     private static final int TOP = 36, ROW = 16, ROWS = 9;
     private static final int X_NAME = 18, X_LOAD = 100, X_TEMP = 170, X_WATER = 196, X_TOGGLE = 206, X_REBOOT = 230, X_OPEN = 252;
     private static final int WATER = 0xFF3A8DFF;

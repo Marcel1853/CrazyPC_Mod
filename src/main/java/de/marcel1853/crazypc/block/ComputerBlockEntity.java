@@ -21,13 +21,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 /** Der Computerblock: ein Gehäuse mit genau einer {@link ComputerUnit}, eigenem Strompuffer und Bildschirm. */
-public class ComputerBlockEntity extends BlockEntity implements MenuProvider, ComputerUnit.Owner,
+public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements MenuProvider, ComputerUnit.Owner,
         WiredNetworks.ComputerContainer, CoolingLoops.WaterCooled {
     public static final int SLOT_CPU = ComputerUnit.SLOT_CPU, SLOT_RAM1 = ComputerUnit.SLOT_RAM1, SLOT_RAM2 = ComputerUnit.SLOT_RAM2,
             SLOT_STORAGE = ComputerUnit.SLOT_STORAGE, SLOT_COOL1 = ComputerUnit.SLOT_COOL1, SLOT_COOL2 = ComputerUnit.SLOT_COOL2,
@@ -147,8 +147,8 @@ public class ComputerBlockEntity extends BlockEntity implements MenuProvider, Co
     public void notifyRedstone() {
         if (level == null) return;
         Block block = getBlockState().getBlock();
-        level.updateNeighborsAt(worldPosition, block, null);
-        for (Direction d : Direction.values()) level.updateNeighborsAt(worldPosition.relative(d), block, null);
+        level.updateNeighborsAt(worldPosition, block);
+        for (Direction d : Direction.values()) level.updateNeighborsAt(worldPosition.relative(d), block);
     }
 
     @Override

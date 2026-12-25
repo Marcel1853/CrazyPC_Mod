@@ -23,7 +23,7 @@ import java.util.List;
  * Fenster des Ender-Senders: Zustand, Strom, Weiterleiten an/aus und der Treibstoff je Zieldimension. Treibstoff im
  * Einfüllplatz wandert sofort in den Sender. Passwort und Protokolle stellt weiter ein Computer ein.
  */
-public class EnderMenu extends AbstractContainerMenu {
+public class EnderMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int RELAY = 0, TAKE = 1;
     public static final int FUEL_X = 152, FUEL_Y = 104, INV_Y = 170;
     /** Zieldimensionen im Fenster; die letzte steht für die Oberwelt und alle übrigen. */
@@ -159,7 +159,7 @@ public class EnderMenu extends AbstractContainerMenu {
             radio.relay = !radio.relay;
             radio.setChanged();
         } else if (id == TAKE) {
-            for (ItemStack s : radio.takeAllFuel()) player.getInventory().placeItemBackInInventory(s, net.minecraft.util.Prediction.SERVER_ONLY);
+            for (ItemStack s : radio.takeAllFuel()) player.getInventory().placeItemBackInInventory(s);
         } else {
             return false;
         }

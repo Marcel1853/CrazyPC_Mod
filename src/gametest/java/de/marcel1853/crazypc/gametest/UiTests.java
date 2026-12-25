@@ -66,7 +66,7 @@ final class UiTests {
             Player p = h.makeMockPlayer(GameType.CREATIVE);
             BlockPos at = h.absolutePos(mon);
             p.setPos(at.getX() + 0.5, at.getY() - 1, at.getZ() + 2.5);
-            MonitorBlockEntity m = h.getBlockEntity(mon, MonitorBlockEntity.class);
+            MonitorBlockEntity m = de.marcel1853.crazypc.gametest.PortTests.be(h, mon, MonitorBlockEntity.class);
             Vec3 mid = new Vec3(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 1);
             MonitorTouch.touch(m, mid, p);
             MonitorTouch.touch(m, mid, p);   // Wiederholung beim Halten: kein zweites Antippen

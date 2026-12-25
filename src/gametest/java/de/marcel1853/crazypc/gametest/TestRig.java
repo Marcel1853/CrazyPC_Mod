@@ -26,7 +26,7 @@ final class TestRig {
     /** Computer mit CPU, RAM und SSD bauen; das Laufwerk bekommt die feste ID {@code driveId}. */
     static ComputerBlockEntity computer(GameTestHelper h, BlockPos pos, int driveId) {
         h.setBlock(pos, ModBlocks.COMPUTER.get());
-        ComputerBlockEntity be = h.getBlockEntity(pos, ComputerBlockEntity.class);
+        ComputerBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, ComputerBlockEntity.class);
         var parts = be.getParts();
         parts.setItem(ComputerBlockEntity.SLOT_CPU, part(PartKind.CPU_1));
         parts.setItem(ComputerBlockEntity.SLOT_RAM1, part(PartKind.RAM_1));
@@ -48,13 +48,13 @@ final class TestRig {
     /** Radio mit vollem Strompuffer. */
     static void radio(GameTestHelper h, BlockPos pos) {
         h.setBlock(pos, ModBlocks.RADIO.get());
-        h.getBlockEntity(pos, de.marcel1853.crazypc.music.MusicRadioBlockEntity.class).energy.set(de.marcel1853.crazypc.music.MusicRadioBlockEntity.CAPACITY);
+        de.marcel1853.crazypc.gametest.PortTests.be(h, pos, de.marcel1853.crazypc.music.MusicRadioBlockEntity.class).energy.set(de.marcel1853.crazypc.music.MusicRadioBlockEntity.CAPACITY);
     }
 
     /** Funkbrücke mit Strom, sofort betriebsbereit. */
     static void bridge(GameTestHelper h, BlockPos pos) {
         h.setBlock(pos, ModBlocks.NETWORK_BRIDGE.get());
-        var be = h.getBlockEntity(pos, de.marcel1853.crazypc.netdev.NetDeviceBlockEntity.class);
+        var be = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, de.marcel1853.crazypc.netdev.NetDeviceBlockEntity.class);
         be.energy.set(be.energy.getCapacityAsInt());
         be.device().tick();
     }
@@ -69,7 +69,7 @@ final class TestRig {
             Files.createDirectories(dir);
             Files.writeString(dir.resolve(name), text, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw h.assertionException(Component.literal("Datei nicht schreibbar: " + e));
+            throw new net.minecraft.gametest.framework.GameTestAssertException("Datei nicht schreibbar: " + e);
         }
     }
 
@@ -106,14 +106,14 @@ final class TestRig {
         h.succeedWhen(() -> {
             String res = readFile(h, driveId, "ergebnis.txt");
             if (res == null || !res.contains("FERTIG")) {
-                throw h.assertionException(Component.literal("Kein Ergebnis. Bildschirm: " + screen(be.getComputer().terminal)));
+                throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Ergebnis. Bildschirm: " + screen(be.getComputer().terminal));
             }
             if (!logged[0]) {
                 logged[0] = true;
                 CrazyPC.LOGGER.info("Spieltest Laufwerk {}:\n{}", driveId, res);
             }
             if (res.contains("FEHLER")) {
-                throw h.assertionException(Component.literal(res.lines().filter(l -> l.startsWith("FEHLER")).reduce((a, b) -> a + " | " + b).orElse("")));
+                throw new net.minecraft.gametest.framework.GameTestAssertException(res.lines().filter(l -> l.startsWith("FEHLER")).reduce((a, b) -> a + " | " + b).orElse(""));
             }
         });
     }

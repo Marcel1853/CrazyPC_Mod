@@ -30,7 +30,7 @@ final class BroadcastTests {
 
     private static MusicRadioBlockEntity radio(GameTestHelper h, BlockPos pos, int frequency, int mode) {
         TestRig.radio(h, pos);
-        MusicRadioBlockEntity r = h.getBlockEntity(pos, MusicRadioBlockEntity.class);
+        MusicRadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, MusicRadioBlockEntity.class);
         r.setFrequency(frequency);
         r.setMode(mode);
         return r;
@@ -90,7 +90,7 @@ final class BroadcastTests {
         boolean[] seen = new boolean[2];
         h.onEachTick(() -> {
             seen[0] |= on.isPlaying() && on.title().equals("funk");
-            RadioBlockEntity m = h.getBlockEntity(modemA, RadioBlockEntity.class);
+            RadioBlockEntity m = de.marcel1853.crazypc.gametest.PortTests.be(h, modemA, RadioBlockEntity.class);
             seen[1] |= m.onAir() && m.drain() == RadioKind.MODEM.drain + 4;
             h.assertTrue(!off.isPlaying(), "Radio auf anderer Frequenz spielt");
         });
@@ -151,10 +151,10 @@ final class BroadcastTests {
     }
 
     private static void force(GameTestHelper h, BlockPos p, boolean on) {
-        var c = net.minecraft.world.level.ChunkPos.containing(h.absolutePos(p));
-        h.getLevel().setChunkForced(c.x(), c.z(), on);
+        var c = new net.minecraft.world.level.ChunkPos(h.absolutePos(p));
+        h.getLevel().setChunkForced(c.x, c.z, on);
         // Nachbarn gleich mitladen: nur dann tickt der Chunk schon nach wenigen Ticks
-        if (on) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) h.getLevel().getChunk(c.x() + x, c.z() + z);
+        if (on) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) h.getLevel().getChunk(c.x + x, c.z + z);
     }
 
     /** Daten und Bilder: kommen in der Nähe heil an, Bandbreite bremst, falsche Frequenz bleibt stumm. */

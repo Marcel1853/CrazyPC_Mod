@@ -4,15 +4,14 @@ import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.EnergyHandler;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +52,7 @@ public class SolarPanelBlockEntity extends StorageBlockEntity {
 
     private static double sun(Level level, BlockPos pos) {
         if (!level.dimensionType().hasSkyLight() || level.dimension() == Level.END) return 0;
-        return sun(level.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, pos), level.isRaining(), level.isThundering());
+        return sun(Math.toDegrees(level.getSunAngle(1)), level.isRaining(), level.isThundering());
     }
 
     @Override
@@ -87,7 +86,7 @@ public class SolarPanelBlockEntity extends StorageBlockEntity {
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
                 if (d == Direction.UP || !level.isLoaded(n) || level.getBlockState(n).is(getBlockState().getBlock())) continue;
-                if (level.getCapability(Capabilities.Energy.BLOCK, n, d.getOpposite()) != null) out.add(new Neighbor(n, d.getOpposite()));
+                if (Capabilities.find(level, Capabilities.Energy.BLOCK, n, d.getOpposite()) != null) out.add(new Neighbor(n, d.getOpposite()));
             }
         }
         return out;
@@ -99,7 +98,7 @@ public class SolarPanelBlockEntity extends StorageBlockEntity {
         int left = OUTPUT;
         for (Neighbor n : neighbors) {
             if (left <= 0) return;
-            EnergyHandler target = level.isLoaded(n.pos) ? level.getCapability(Capabilities.Energy.BLOCK, n.pos, n.side) : null;
+            EnergyHandler target = level.isLoaded(n.pos) ? Capabilities.find(level, Capabilities.Energy.BLOCK, n.pos, n.side) : null;
             if (target == null) continue;
             int offer;
             try (Transaction tx = Transaction.openRoot()) {   // erst fragen, wie viel hineinpasst

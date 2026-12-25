@@ -12,9 +12,9 @@ import de.marcel1853.crazypc.computer.Pointer;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.network.ComputerActionPayload;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
+import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.port.CharacterEvent;
+import de.marcel1853.crazypc.port.KeyEvent;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -104,7 +104,7 @@ final class TerminalApp extends OsApp {
         if (terminate.click(mx, my)) return true;
         int[] p = at(mx, my);
         selection.clear();
-        if (p != null && button == InputConstants.MOUSE_BUTTON_LEFT && Minecraft.getInstance().hasShiftDown()) {   // Umschalt + Ziehen: Text markieren
+        if (p != null && button == InputConstants.MOUSE_BUTTON_LEFT && net.minecraft.client.gui.screens.Screen.hasShiftDown()) {   // Umschalt + Ziehen: Text markieren
             selecting = true;
             selection.start(p[0] / Pointer.STEPS, p[1] / Pointer.STEPS);
             return true;

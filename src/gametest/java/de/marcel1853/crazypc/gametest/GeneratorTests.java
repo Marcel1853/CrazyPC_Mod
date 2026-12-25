@@ -18,7 +18,7 @@ final class GeneratorTests {
 
     private static GeneratorBlockEntity place(GameTestHelper h, int coal) {
         h.setBlock(POS, ModBlocks.GENERATOR.get());
-        GeneratorBlockEntity be = h.getBlockEntity(POS, GeneratorBlockEntity.class);
+        GeneratorBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, POS, GeneratorBlockEntity.class);
         if (coal > 0) be.setItem(0, new ItemStack(Items.COAL, coal));
         return be;
     }
@@ -40,7 +40,7 @@ final class GeneratorTests {
     static void abgabe(GameTestHelper h) {
         place(h, 1);
         h.setBlock(POS.east(), ModBlocks.POWER_CELL.get());
-        h.succeedWhen(() -> h.assertTrue(h.getBlockEntity(POS.east(), PowerCellBlockEntity.class).energy.getAmountAsInt() > 0,
+        h.succeedWhen(() -> h.assertTrue(de.marcel1853.crazypc.gametest.PortTests.be(h, POS.east(), PowerCellBlockEntity.class).energy.getAmountAsInt() > 0,
                 "Powercell leer"));
     }
 

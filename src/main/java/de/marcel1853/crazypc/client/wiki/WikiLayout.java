@@ -6,7 +6,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -153,7 +153,7 @@ final class WikiLayout {
 
     static ItemStack stack(String id) {
         if (id == null || id.isEmpty()) return null;
-        Identifier key = Identifier.tryParse(id.contains(":") ? id : "crazypc:" + id);
+        ResourceLocation key = ResourceLocation.tryParse(id.contains(":") ? id : "crazypc:" + id);
         if (key == null) return null;
         return BuiltInRegistries.ITEM.getOptional(key).map(ItemStack::new).orElse(null);
     }

@@ -15,7 +15,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.DyeColor;
@@ -35,7 +35,7 @@ final class BunkerTests {
 
     private static ChunkAnchorBlockEntity anchor(GameTestHelper h) {
         h.setBlock(ANCHOR, ModBlocks.CHUNK_ANCHOR.get());
-        return h.getBlockEntity(ANCHOR, ChunkAnchorBlockEntity.class);
+        return de.marcel1853.crazypc.gametest.PortTests.be(h, ANCHOR, ChunkAnchorBlockEntity.class);
     }
 
     /** Neben einem Computer: Größe, einzelne Chunks und an/aus mit Lua und Bausteinen; ohne Computer geht er wieder aus. */
@@ -139,14 +139,14 @@ final class BunkerTests {
     /** Vorlage, Struktur und Beutetabellen des Bunkers sind geladen. */
     static void datenbunker(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
-        StructureTemplate t = server.getStructureTemplateManager().get(Identifier.fromNamespaceAndPath("crazypc", "data_bunker"))
-                .orElseThrow(() -> h.assertionException(net.minecraft.network.chat.Component.literal("Vorlage fehlt")));
+        StructureTemplate t = server.getStructureManager().get(ResourceLocation.fromNamespaceAndPath("crazypc", "data_bunker"))
+                .orElseThrow(() -> new net.minecraft.gametest.framework.GameTestAssertException("Vorlage fehlt"));
         h.assertTrue(t.getSize().equals(new Vec3i(17, 20, 16)), "Größe: " + t.getSize());
         h.assertTrue(server.registryAccess().lookupOrThrow(Registries.STRUCTURE)
-                .get(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath("crazypc", "data_bunker"))).isPresent(), "Struktur fehlt");
+                .get(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("crazypc", "data_bunker"))).isPresent(), "Struktur fehlt");
         for (String name : new String[]{"bunker_vault", "bunker_storage"}) {
             LootTable lt = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
-                    Identifier.fromNamespaceAndPath("crazypc", "chests/" + name)));
+                    ResourceLocation.fromNamespaceAndPath("crazypc", "chests/" + name)));
             h.assertTrue(lt != LootTable.EMPTY, "Beutetabelle fehlt: " + name);
         }
         h.succeed();

@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
  * Fenster für Powercell, Tank und Solarpanel: zeigt den ganzen Multiblock. Ohne Plätze, nur Werte. Große Zahlen gehen als
  * zwei 16-Bit-Hälften, weil Fensterwerte nur als short übertragen werden.
  */
-public class StorageMenu extends AbstractContainerMenu {
+public class StorageMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int DATA_COUNT = 14;   // Inhalt, Fassung, Fluss (je 2), Blöcke, Maße x/y/z, Merker, Erzeugung, Panels mit Sonne, Flüssigkeit
 
     private final ContainerData data;

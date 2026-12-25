@@ -63,11 +63,11 @@ public final class KeyCodes {
         put(InputConstants.KEY_LSHIFT, 340);
         put(InputConstants.KEY_LCONTROL, 341);
         put(InputConstants.KEY_LALT, 342);
-        put(InputConstants.KEY_LGUI, 343);
+        put(InputConstants.KEY_LWIN, 343);
         put(InputConstants.KEY_RSHIFT, 344);
         put(InputConstants.KEY_RCONTROL, 345);
         put(InputConstants.KEY_RALT, 346);
-        put(InputConstants.KEY_RGUI, 347);
+        put(InputConstants.KEY_RWIN, 347);
     }
 
     private static void put(int sdl, int glfw) {

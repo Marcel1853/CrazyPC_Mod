@@ -14,10 +14,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
@@ -62,7 +62,7 @@ public class RailSensor extends StationBlockEntity {
 
     @Override
     protected void use(ServerPlayer p) {
-        p.sendOverlayMessage(Component.translatable("message.crazypc.rail_sensor", count));
+        p.displayClientMessage(Component.translatable("message.crazypc.rail_sensor", count), true);
     }
 
     /** Kurze Kennung, an der ein Programm dieselbe Lore wiedererkennt. */
@@ -82,7 +82,7 @@ public class RailSensor extends StationBlockEntity {
 
     private static Object direction(AbstractMinecart c) {
         Vec3 v = c.getDeltaMovement();
-        return v.horizontalDistanceSqr() < 1.0e-6 ? "" : Direction.getApproximateNearest(v.x, 0, v.z).getName();
+        return v.horizontalDistanceSqr() < 1.0e-6 ? "" : Direction.getNearest(v.x, 0, v.z).getName();
     }
 
     /** Blöcke je Sekunde, eine Nachkommastelle. */

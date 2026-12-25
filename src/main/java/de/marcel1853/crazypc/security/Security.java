@@ -13,13 +13,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerClosePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -48,7 +47,7 @@ public final class Security {
 
     /** Spielleiter kommen immer hinein, sonst ließe sich ein verwaister Block nie öffnen. */
     public static boolean bypass(ServerPlayer player) {
-        return player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return player.hasPermissions(2);
     }
 
     public static boolean allowed(ServerPlayer player, BlockPos pos) {
@@ -69,7 +68,7 @@ public final class Security {
     }
 
     public static void deny(ServerPlayer player) {
-        player.sendOverlayMessage(Component.translatable("message.crazypc.security_denied"));
+        player.displayClientMessage(Component.translatable("message.crazypc.security_denied"), true);
     }
 
     /** Die geltenden Sicherheitsblöcke im Netz eines Geräts. */
@@ -142,12 +141,11 @@ public final class Security {
         if (!check(player, event.getPos())) event.setCanceled(true);
     }
 
-    private static void onBreak(BreakBlockEvent event) {
+    private static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !guarded(event.getState())) return;
         boolean own = !(player.level().getBlockEntity(event.getPos()) instanceof SecurityBlockEntity s) || s.mayManage(player);
         if (own && BridgeAccess.mayBreak(player, event.getPos()) && allowed(player, event.getPos())) return;
         deny(player);
         event.setCanceled(true);
-        event.setNotifyClient(true);
     }
 }

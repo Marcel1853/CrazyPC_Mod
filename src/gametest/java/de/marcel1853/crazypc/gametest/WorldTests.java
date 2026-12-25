@@ -94,11 +94,11 @@ final class WorldTests {
     // ------------------------------------------------------------------ Tests
 
     private static void fill(GameTestHelper h, BlockPos pos, int slot, Item item, int count) {
-        ((Container) h.getBlockEntity(pos, BlockEntity.class)).setItem(slot, new ItemStack(item, count));
+        ((Container) de.marcel1853.crazypc.gametest.PortTests.be(h, pos, BlockEntity.class)).setItem(slot, new ItemStack(item, count));
     }
 
     private static int count(GameTestHelper h, BlockPos pos, Item item) {
-        return ((Container) h.getBlockEntity(pos, BlockEntity.class)).countItem(item);
+        return ((Container) de.marcel1853.crazypc.gametest.PortTests.be(h, pos, BlockEntity.class)).countItem(item);
     }
 
     private static void run(GameTestHelper h, int id, ComputerBlockEntity be, String lua) {
@@ -296,7 +296,7 @@ final class WorldTests {
                 "data merge block " + p.getX() + " " + p.getY() + " " + p.getZ() + " {On:1b,Energy:{energy:50000}}");
         h.runAfterDelay(4, () -> {
             h.assertTrue(!be.getComputer().isOn(), "Computer startet, bevor die Nachbarn bereit sind");
-            h.assertTrue(be.saveWithoutMetadata(h.getLevel().registryAccess()).getBooleanOr("On", false), "beim Warten als aus gespeichert");
+            h.assertTrue(be.saveWithoutMetadata(h.getLevel().registryAccess()).getBoolean("On"), "beim Warten als aus gespeichert");
         });
         TestRig.succeedWhenScriptPassed(h, 9814, be);
     }

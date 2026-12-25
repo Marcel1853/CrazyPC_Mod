@@ -13,17 +13,17 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import de.marcel1853.crazypc.port.Capabilities;
+import de.marcel1853.crazypc.port.ResourceHandler;
+import de.marcel1853.crazypc.port.EnergyHandler;
+import de.marcel1853.crazypc.port.FluidResource;
+import de.marcel1853.crazypc.port.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -100,6 +100,11 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
         return all != null ? all : level.getCapability(cap, pos, side);
     }
 
+    private static <T> @Nullable T find(Level level, BlockPos pos, Direction side, Capabilities.Kind<?, T> cap) {
+        T all = Capabilities.find(level, cap, pos, null);
+        return all != null ? all : Capabilities.find(level, cap, pos, side);
+    }
+
     Level level() {
         Level l = level.get();
         if (l == null || !l.isLoaded(pos) || l.getBlockState(pos).getBlock() != block) throw new LuaError(tr("Der Block ist nicht mehr da"));
@@ -140,7 +145,7 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
     /** Kurzname für den Netzwerknamen: "chest", bei anderen Mods mit Mod-Name ("ae2_drive"). */
     public String shortName() {
         if (api != null) return api.type().replaceAll("[^A-Za-z0-9_]", "_");
-        Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
         String path = id.getPath().replace('/', '_');
         return id.getNamespace().equals("minecraft") ? path : id.getNamespace() + "_" + path;
     }

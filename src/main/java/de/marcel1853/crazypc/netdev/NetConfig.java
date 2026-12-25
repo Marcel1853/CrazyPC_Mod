@@ -30,7 +30,7 @@ public record NetConfig(int off, int sideB, int rules, int code, int id, boolean
             Codec.INT.fieldOf("id").forGetter(NetConfig::id),
             Codec.BOOL.optionalFieldOf("locked", false).forGetter(NetConfig::locked),
             PlayerRef.CODEC.optionalFieldOf("owner", PlayerRef.NONE).forGetter(NetConfig::owner)).apply(i, NetConfig::new));
-    public static final StreamCodec<ByteBuf, NetConfig> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<ByteBuf, NetConfig> STREAM_CODEC = de.marcel1853.crazypc.port.PortCodecs.composite(
             ByteBufCodecs.VAR_INT, NetConfig::off, ByteBufCodecs.VAR_INT, NetConfig::sideB,
             ByteBufCodecs.VAR_INT, NetConfig::rules, ByteBufCodecs.VAR_INT, NetConfig::code,
             ByteBufCodecs.VAR_INT, NetConfig::id, ByteBufCodecs.BOOL, NetConfig::locked,

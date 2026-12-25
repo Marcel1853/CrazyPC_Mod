@@ -82,7 +82,7 @@ final class BlockTips {
         String key = "desc.crazypc." + id.getPath();
         if (Language.getInstance().has(key)) {
             Minecraft mc = Minecraft.getInstance();
-            if (!mc.hasControlDown()) tip.add(at, Component.translatable("tooltip.crazypc.more").withStyle(ChatFormatting.DARK_GRAY));
+            if (!net.minecraft.client.gui.screens.Screen.hasControlDown()) tip.add(at, Component.translatable("tooltip.crazypc.more").withStyle(ChatFormatting.DARK_GRAY));
             else {
                 int i = at;
                 for (var l : mc.font.getSplitter().splitLines(I18n.get(key), WIDTH, Style.EMPTY)) tip.add(i++, Component.literal(l.getString()).withStyle(ChatFormatting.AQUA));

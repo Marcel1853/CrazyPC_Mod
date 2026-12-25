@@ -27,13 +27,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 
 /** Laufwerk: hängt die eingesteckte Diskette bzw. den USB-Stick als /disk ein. */
-public class DiskDriveBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+public class DiskDriveBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral {
     private ItemStack disk = ItemStack.EMPTY;
     private volatile int diskId = -1;
     private volatile @Nullable String diskLabel;

@@ -20,9 +20,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
+import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
@@ -34,7 +34,7 @@ import static de.marcel1853.crazypc.lua.Args.checkString;
 import static de.marcel1853.crazypc.lua.Args.ret;
 
 /** Besitzer, Spielerliste und Strom eines Sicherheitsblocks. Ohne Strom darf nur noch der Besitzer hinein. */
-public class SecurityBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
+public class SecurityBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     public static final int USAGE = 5, CAPACITY = 10_000, MAX_PLAYERS = 100;
 
     /** Eintrag der Liste: erlaubt oder gesperrt. */

@@ -5,7 +5,7 @@ import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.computer.PixelBuffer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
@@ -25,7 +25,7 @@ public final class PixelTextures {
 
     private static final class Entry {
         final DynamicTexture texture;
-        final Identifier id;
+        final ResourceLocation id;
         final int width, height;
         int version = -1;
         boolean color;
@@ -33,8 +33,8 @@ public final class PixelTextures {
         Entry(int width, int height, int n) {
             this.width = width;
             this.height = height;
-            this.texture = new DynamicTexture(() -> "CrazyPC-Pixel " + n, width, height, true);
-            this.id = Identifier.fromNamespaceAndPath(CrazyPC.MODID, "pixels/" + n);
+            this.texture = new DynamicTexture(width, height, true);
+            this.id = ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "pixels/" + n);
             Minecraft.getInstance().getTextureManager().register(id, texture);
         }
     }
@@ -42,11 +42,11 @@ public final class PixelTextures {
     private static final Map<PixelBuffer, Entry> ENTRIES = new WeakHashMap<>();
     /** Für das Aufräumen: weggeworfene Puffer → Textur freigeben. */
     private static final ReferenceQueue<PixelBuffer> GONE = new ReferenceQueue<>();
-    private static final Map<Reference<? extends PixelBuffer>, Identifier> REFS = new HashMap<>();
+    private static final Map<Reference<? extends PixelBuffer>, ResourceLocation> REFS = new HashMap<>();
     private static int counter;
 
     /** Textur für die Pixelebene (bei Bedarf neu erstellt/hochgeladen). */
-    public static Identifier get(PixelBuffer p, boolean color) {
+    public static ResourceLocation get(PixelBuffer p, boolean color) {
         cleanup();
         int w = p.width(), h = p.height();
         Entry e = ENTRIES.get(p);
@@ -64,7 +64,7 @@ public final class PixelTextures {
                 boolean all = e.version == -1 || e.color != color;   // sonst nur die neuen Zeilen umrechnen
                 for (int y = all ? 0 : rows[0]; y < (all ? h : rows[1]); y++) {
                     p.argbRow(y, row, color);
-                    for (int x = 0; x < w; x++) img.setPixel(x, y, row[x]);
+                    for (int x = 0; x < w; x++) de.marcel1853.crazypc.port.PortUtilClient.setPixel(img, x, y, row[x]);
                 }
                 e.texture.upload();
             }
@@ -77,7 +77,7 @@ public final class PixelTextures {
     private static void cleanup() {
         Reference<? extends PixelBuffer> r;
         while ((r = GONE.poll()) != null) {
-            Identifier id = REFS.remove(r);
+            ResourceLocation id = REFS.remove(r);
             if (id != null) Minecraft.getInstance().getTextureManager().release(id);
         }
     }

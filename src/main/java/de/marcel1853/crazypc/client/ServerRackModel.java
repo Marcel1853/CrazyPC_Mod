@@ -1,6 +1,6 @@
 package de.marcel1853.crazypc.client;
 
-import com.mojang.math.Quadrant;
+import de.marcel1853.crazypc.port.model.Quadrant;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.marcel1853.crazypc.CrazyPC;
@@ -9,26 +9,25 @@ import de.marcel1853.crazypc.block.RackLook;
 import de.marcel1853.crazypc.block.ServerRackBlock;
 import de.marcel1853.crazypc.block.ServerRackBlockEntity;
 import de.marcel1853.crazypc.netdev.NetDeviceKind;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.block.dispatch.ModelState;
-import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.SimpleModelWrapper;
-import net.minecraft.client.resources.model.cuboid.CuboidFace;
-import net.minecraft.client.resources.model.cuboid.FaceBakery;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.geometry.QuadCollection;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.world.level.BlockAndTintGetter;
+import de.marcel1853.crazypc.port.model.BlockStateModel;
+import de.marcel1853.crazypc.port.model.BlockStateModelPart;
+import net.minecraft.client.resources.model.ModelState;
+import de.marcel1853.crazypc.port.model.Variant;
+import de.marcel1853.crazypc.port.model.Cuboids;
+import de.marcel1853.crazypc.port.model.ModelBaker;
+import de.marcel1853.crazypc.port.model.SimpleModelWrapper;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import de.marcel1853.crazypc.port.model.QuadCollection;
+import de.marcel1853.crazypc.port.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
+import de.marcel1853.crazypc.port.model.DynamicBlockStateModel;
+import de.marcel1853.crazypc.port.model.CustomUnbakedBlockStateModel;
+import net.neoforged.neoforge.client.model.QuadTransformers;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
@@ -117,8 +116,8 @@ public final class ServerRackModel implements DynamicBlockStateModel {
                 k.box(9.4f, y, z, 11.8f, y + 0.9f, z + 2.8f, UV_WATER, UV_WATER)};
     }
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(CrazyPC.MODID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, path);
     }
 
     /** Backt Quader mit festen UV-Bereichen (Vorderseite eigens). */
@@ -128,9 +127,7 @@ public final class ServerRackModel implements DynamicBlockStateModel {
             List<BakedQuad> out = new ArrayList<>(6);
             for (Direction d : Direction.values()) {
                 float[] uv = d == Direction.NORTH ? front : rest;
-                CuboidFace face = new CuboidFace(null, CuboidFace.NO_TINT, "#all",
-                        new CuboidFace.UVs(uv[0], uv[1], uv[2], uv[3]), Quadrant.R0);
-                out.add(FaceBakery.bakeQuad(baker, from, to, face, mat, d, rot, null, null, 0));
+                out.add(Cuboids.face(from, to, uv, 0, mat.sprite(), d, rot, -1, true));
             }
             return List.copyOf(out);
         }
@@ -189,9 +186,7 @@ public final class ServerRackModel implements DynamicBlockStateModel {
         int color = tierColor ? TIER_COLORS[v] : 0xFFFFFFFF;
         for (BakedQuad q : variants[tierColor ? 1 : v]) {
             if (color != 0xFFFFFFFF) {
-                q = new BakedQuad(q.position0(), q.position1(), q.position2(), q.position3(),
-                        q.packedUV0(), q.packedUV1(), q.packedUV2(), q.packedUV3(),
-                        q.direction(), q.materialInfo(), q.bakedNormals(), BakedColors.of(color));
+                q = QuadTransformers.applyingColor(color).process(q);
             }
             out.addUnculledFace(q);
         }

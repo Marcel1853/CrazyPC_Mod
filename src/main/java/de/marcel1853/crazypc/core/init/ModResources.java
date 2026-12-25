@@ -5,11 +5,9 @@ import de.marcel1853.crazypc.machine.MachineBlock;
 import de.marcel1853.crazypc.machine.MachineKind;
 import de.marcel1853.crazypc.nature.ResinKnifeItem;
 import de.marcel1853.crazypc.nature.RubberLogBlock;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -18,7 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -28,14 +26,15 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 
 /** Rohstoffe und Herstellung: Erze, Gummibaum, Zwischenteile und Maschinen. */
 public final class ModResources {
     private ModResources() {
     }
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(CrazyPC.MODID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, path);
     }
 
     // ---- Erze (Zinn häufig und weit oben, Silber selten und tief)
@@ -46,12 +45,11 @@ public final class ModResources {
 
     // ---- Gummibaum
     private static final TreeGrower RUBBER_GROWER = new TreeGrower("crazypc_rubber",
-            WeightedList.of(ResourceKey.create(Registries.FEATURE, id("rubber_tree"))), WeightedList.of(), WeightedList.of(),
-            ResourceKey.create(Registries.FEATURE, id("rubber_tree_plain")));
+            Optional.empty(), Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, id("rubber_tree"))), Optional.empty());
     public static final DeferredBlock<RubberLogBlock> RUBBER_LOG = ModBlocks.BLOCKS.registerBlock("rubber_log", RubberLogBlock::new,
             p -> BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_LOG).mapColor(MapColor.PODZOL).randomTicks());
     public static final DeferredBlock<Block> RUBBER_LEAVES = ModBlocks.BLOCKS.registerBlock("rubber_leaves",
-            p -> new UntintedParticleLeavesBlock(0, ParticleTypes.PALE_OAK_LEAVES, net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer.noAmbientSound(), p),
+            p -> new LeavesBlock(p),
             p -> BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES));
     public static final DeferredBlock<SaplingBlock> RUBBER_SAPLING = ModBlocks.BLOCKS.registerBlock("rubber_sapling",
             p -> new SaplingBlock(RUBBER_GROWER, p), p -> BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING));
@@ -74,7 +72,7 @@ public final class ModResources {
     }
 
     // ---- Werkzeug, Rohstoffe und Zwischenteile
-    public static final DeferredItem<Item> RESIN_KNIFE = ModItems.ITEMS.registerItem("resin_knife", ResinKnifeItem::new, p -> p.durability(128).enchantable(14));
+    public static final DeferredItem<Item> RESIN_KNIFE = ModItems.ITEMS.registerItem("resin_knife", ResinKnifeItem::new, p -> p.durability(128));
     public static final DeferredItem<Item> RUBBER_RESIN = ModItems.ITEMS.registerSimpleItem("rubber_resin");
     /** Alle einfachen Zwischenteile nach Namen. */
     public static final Map<String, DeferredItem<Item>> MATERIALS = new LinkedHashMap<>();

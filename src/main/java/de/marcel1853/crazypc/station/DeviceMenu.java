@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Fenster eines Geräts ohne Plätze, siehe {@link DevicePanel}. */
-public class DeviceMenu extends AbstractContainerMenu {
+public class DeviceMenu extends de.marcel1853.crazypc.port.PortMenu {
     final BlockPos pos;   // auf dem Client unbekannt, dort zählt nur die Fensternummer
     private final @Nullable ServerPlayer player;   // nur auf dem Server
     private int tick;

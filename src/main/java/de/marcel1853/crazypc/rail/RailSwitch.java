@@ -11,8 +11,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import de.marcel1853.crazypc.port.ValueInput;
+import de.marcel1853.crazypc.port.ValueOutput;
 
 /** Merkt sich, wie die Weiche stehen soll, und stellt sie um, sobald keine Lore mehr darauf ist. */
 public class RailSwitch extends StationBlockEntity {

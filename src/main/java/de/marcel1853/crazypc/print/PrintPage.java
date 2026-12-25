@@ -122,7 +122,6 @@ final class PrintPage {
         level.setMapData(id, data);
         ItemStack s = new ItemStack(ModItems.PRINTOUT.get());
         s.set(DataComponents.MAP_ID, id);
-        s.set(DataComponents.TOOLTIP_DISPLAY, net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(DataComponents.MAP_ID, true));   // Maßstab und Stufe sagen hier nichts
         if (text != null) s.set(ModComponents.PRINT_TEXT.get(), text);
         if (title != null && !title.isBlank()) s.set(DataComponents.ITEM_NAME, Component.literal(title.length() > MAX_TITLE ? title.substring(0, MAX_TITLE) : title));
         return s;

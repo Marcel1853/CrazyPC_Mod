@@ -25,7 +25,7 @@ public class DoorScreen extends AbstractContainerScreen<DoorMenu> {
     private static final int LIST_Y = 121, ROW = 13, ROWS = 4;
     private static final String KEYS = "123456789<0>";
     /** Zifferntasten 0–9, dann der Nummernblock. */
-    private static final List<Integer> DIGITS = List.of(InputConstants.KEY_0, InputConstants.KEY_1, InputConstants.KEY_2, InputConstants.KEY_3, InputConstants.KEY_4,
+    static final List<Integer> DIGITS = List.of(InputConstants.KEY_0, InputConstants.KEY_1, InputConstants.KEY_2, InputConstants.KEY_3, InputConstants.KEY_4,
             InputConstants.KEY_5, InputConstants.KEY_6, InputConstants.KEY_7, InputConstants.KEY_8, InputConstants.KEY_9, InputConstants.KEY_NUMPAD0, InputConstants.KEY_NUMPAD1,
             InputConstants.KEY_NUMPAD2, InputConstants.KEY_NUMPAD3, InputConstants.KEY_NUMPAD4, InputConstants.KEY_NUMPAD5, InputConstants.KEY_NUMPAD6,
             InputConstants.KEY_NUMPAD7, InputConstants.KEY_NUMPAD8, InputConstants.KEY_NUMPAD9);

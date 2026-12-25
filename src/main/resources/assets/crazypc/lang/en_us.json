@@ -309,6 +309,8 @@
   "tooltip.crazypc.tablet_link": "Paired with computer #%s",
   "message.crazypc.tablet_paired": "Paired with computer #%s",
   "message.crazypc.tablet_unpaired": "Pair it first: sneak + right-click a computer",
+  "message.crazypc.tablet_empty": "Battery empty: charge the tablet in a power cell",
+  "tooltip.crazypc.tablet_charge": "Battery: %s%%",
   "message.crazypc.tablet_no_link": "No connection: the computer must be running and reachable by radio",
   "block.crazypc.rail_switch": "Railroad Switch",
   "block.crazypc.rail_sensor": "Track Sensor",

@@ -85,6 +85,10 @@ public class TabletItem extends Item {
             say(p, "unpaired");
             return false;
         }
+        if (!TabletBattery.usable(tablet)) {
+            say(p, "empty");
+            return false;
+        }
         SEEN.remove(p.getUUID());
         ComputerUnit unit = reachable(p, link);
         if (unit == null) {
@@ -96,6 +100,7 @@ public class TabletItem extends Item {
             return false;
         }
         unit.openTerminal(p);
+        TabletBattery.opened(p, link.pos().pos());
         return true;
     }
 
@@ -144,11 +149,37 @@ public class TabletItem extends Item {
         Boolean found = null;
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
             TabletLink link = p.getInventory().getItem(i).get(ModComponents.TABLET.get());
-            if (link == null || !link.pos().pos().equals(pos)) continue;
+            if (link == null || !link.pos().pos().equals(pos) || !TabletBattery.usable(p.getInventory().getItem(i))) continue;
             if (reachable(p, link) != null) return true;
             found = false;
         }
         return found;
+    }
+
+    /** Akku abrechnen; ist er leer, geht das Fenster zu. */
+    public static boolean powered(ServerPlayer p, BlockPos pos) {
+        if (TabletBattery.pay(p, pos)) return true;
+        SEEN.remove(p.getUUID());
+        p.connection.send(new ClientboundContainerClosePacket(0));
+        say(p, "empty");
+        return false;
+    }
+
+    // ------------------------------------------------------------------ Akku-Balken unter dem Item
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return TabletBattery.get(stack) < TabletBattery.CAPACITY;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return Math.round(13f * TabletBattery.get(stack) / TabletBattery.CAPACITY);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return TabletBattery.get(stack) * 5 < TabletBattery.CAPACITY ? 0xE5534B : 0x3DDC97;
     }
 
     /** Verbindung gerissen: Fenster schließen und sagen, warum. */
@@ -165,6 +196,8 @@ public class TabletItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tip, TooltipFlag flag) {
         TabletLink link = stack.get(ModComponents.TABLET.get());
         tip.accept((link == null ? Component.translatable("tooltip.crazypc.tablet_new") : Component.translatable("tooltip.crazypc.tablet_link", link.computer()))
+                .withStyle(ChatFormatting.GRAY));
+        tip.accept(Component.translatable("tooltip.crazypc.tablet_charge", (TabletBattery.get(stack) * 100L + TabletBattery.CAPACITY - 1) / TabletBattery.CAPACITY)
                 .withStyle(ChatFormatting.GRAY));
     }
 }

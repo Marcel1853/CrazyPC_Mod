@@ -287,6 +287,7 @@ public final class ComputerUnit implements ComputerHost {
         Computer c = getComputer();
         c.language = player.clientInformation().language();
         if (!c.isOn()) c.turnOn();
+        de.marcel1853.crazypc.tablet.TabletBattery.closed(player.getUUID());   // das Tablet meldet sich gleich selbst wieder an
         addViewer(player);
         PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true));
     }

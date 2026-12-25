@@ -26,6 +26,8 @@ Put a **conduit upgrade** into the power conduit's tab at any connector. One is 
 ## Power cell
 A power cell stores **500,000 FE**. If you place several next to or on top of each other, they merge into one big battery – up to **10 × 10 × 10** blocks. The windows light up from bottom to top as far as the battery is charged.
 
+The power cell window also charges your [tablet](tablet).
+
 - **Right-click** opens the window: charge of the whole battery, charging or discharging per tick, and size.
 
 ## Other mods

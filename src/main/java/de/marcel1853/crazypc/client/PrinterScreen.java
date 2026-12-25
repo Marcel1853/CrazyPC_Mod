@@ -149,8 +149,9 @@ public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
         return super.keyPressed(e);
     }
 
+    /** Ziffer einer Taste (Zahlenreihe oder Ziffernblock), sonst -1. Die Codes liegen nicht der Reihe nach. */
     static int digit(int key) {
-        if (key >= InputConstants.KEY_0 && key <= InputConstants.KEY_9) return key - InputConstants.KEY_0;
-        return key >= InputConstants.KEY_NUMPAD0 && key <= InputConstants.KEY_NUMPAD9 ? key - InputConstants.KEY_NUMPAD0 : -1;
+        int i = DoorScreen.DIGITS.indexOf(key);
+        return i < 0 ? -1 : i % 10;
     }
 }

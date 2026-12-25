@@ -1,7 +1,11 @@
 package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.tablet.TabletBattery;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -28,8 +32,40 @@ public class PowerCellBlockEntity extends StorageBlockEntity {
     /** Die ganze Batterie, für Leitungen und andere Mods. */
     public final StorageEnergy battery = new StorageEnergy(this, RATE);
 
+    /** Ladeplatz für ein Tablet. */
+    public final SimpleContainer charger = new SimpleContainer(1) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            PowerCellBlockEntity.this.setChanged();
+        }
+    };
+
     public PowerCellBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POWER_CELL.get(), pos, state);
+    }
+
+    /** Der Ladeplatz der Batterie: der Block, in dem schon ein Tablet liegt, sonst dieser. */
+    public PowerCellBlockEntity chargingCell() {
+        for (PowerCellBlockEntity c : members(group(), PowerCellBlockEntity.class)) if (!c.charger.isEmpty()) return c;
+        return this;
+    }
+
+    @Override
+    protected void everyTick() {
+        ItemStack s = charger.getItem(0);
+        if (s.isEmpty()) return;
+        int n = Math.min(TabletBattery.CHARGE, Math.min(TabletBattery.CAPACITY - TabletBattery.get(s), energy.getAmountAsInt()));
+        if (n <= 0) return;
+        energy.set(energy.getAmountAsInt() - n);
+        TabletBattery.set(s, TabletBattery.get(s) + n);
+        charger.setChanged();
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (level != null) Containers.dropContents(level, pos, charger);
     }
 
     @Override
@@ -71,11 +107,13 @@ public class PowerCellBlockEntity extends StorageBlockEntity {
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         energy.serialize(out.child("Energy"));
+        if (!charger.isEmpty()) out.store("Tablet", ItemStack.CODEC, charger.getItem(0));
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         in.child("Energy").ifPresent(energy::deserialize);
+        charger.setItem(0, in.read("Tablet", ItemStack.CODEC).orElse(ItemStack.EMPTY));
     }
 }

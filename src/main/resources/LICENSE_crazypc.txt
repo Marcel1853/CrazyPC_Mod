@@ -12,8 +12,15 @@ Erlaubt ist ohne Nachfrage:
 - Einstellungen zu ändern und eigene Lua-Programme, Blueprints, Datenpakete, Ressourcenpakete und Zusatzmods zu
   schreiben, die keine Dateien aus CrazyPC enthalten. Diese gehören dem, der sie gemacht hat.
 
+Mitmachen (Pull Requests):
+- Du darfst das Projekt auf GitHub abspalten (Fork) und den Quelltext ändern, aber nur, um Marcel1853 Verbesserungen
+  als Pull Request vorzuschlagen und sie dafür selbst zu testen. Fertige veränderte Fassungen darfst du nicht verteilen.
+- Dein Beitrag bleibt deiner. Mit dem Pull Request erlaubst du Marcel1853 aber dauerhaft und kostenlos, ihn in CrazyPC
+  zu verwenden, zu ändern, zu veröffentlichen und unter dieser oder einer anderen Lizenz weiterzugeben.
+- Reiche nur ein, was du selbst gemacht hast oder weitergeben darfst.
+
 Nur mit vorheriger schriftlicher Erlaubnis von Marcel1853 erlaubt ist:
-- die Mod oder Teile davon zu verändern oder veränderte Fassungen weiterzugeben
+- die Mod oder Teile davon sonst zu verändern oder veränderte Fassungen weiterzugeben
 - Quelltext, Texturen, Modelle, Klänge oder Texte in anderen Projekten zu verwenden
 - die Mod außerhalb eines Modpacks erneut hochzuladen, zu verkaufen oder als eigene auszugeben
 
@@ -28,8 +35,15 @@ Allowed without asking:
 - changing settings and writing your own Lua programs, blueprints, data packs, resource packs and add-on mods
   that contain no files from CrazyPC. These belong to whoever made them.
 
+Contributing (pull requests):
+- You may fork the project on GitHub and change the source code, but only to suggest improvements to Marcel1853 as a
+  pull request and to test them yourself for that purpose. You may not distribute finished modified versions.
+- Your contribution stays yours. By opening the pull request you permanently allow Marcel1853, free of charge, to use,
+  change and publish it in CrazyPC and to pass it on under this or another license.
+- Only submit what you made yourself or are allowed to pass on.
+
 Only allowed with prior written permission from Marcel1853:
-- modifying the mod or parts of it, or passing on modified versions
+- otherwise modifying the mod or parts of it, or passing on modified versions
 - using source code, textures, models, sounds or texts in other projects
 - re-uploading the mod outside of a modpack, selling it, or presenting it as your own
 

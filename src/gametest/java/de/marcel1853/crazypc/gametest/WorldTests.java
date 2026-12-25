@@ -230,7 +230,8 @@ final class WorldTests {
                   while true do
                     local e, n = os.pullEvent()
                     if e == "timer" and n == t then error("kein Ereignis redstone") end
-                    if e == "redstone" and type(n) == "string" and n:find("^adapter_") then break end
+                    -- Der Block berührt auch den Nachbar-Adapter, dessen Meldung kann zuerst kommen
+                    if e == "redstone" and type(n) == "string" and n:find("^adapter_") and a.getInput() then break end
                   end
                   assert(a.getAnalogInput("north") == 15 and a.getInput())
                 end)

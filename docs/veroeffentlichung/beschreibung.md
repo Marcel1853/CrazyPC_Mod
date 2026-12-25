@@ -1,4 +1,5 @@
 <!-- Text für die Mod-Seite: erst Englisch (Pflicht), dann Deutsch. Veröffentlicht wird erstmal nur auf CurseForge.
+Ein Projekt für beide Versionen: diese Beschreibung einmal, dazu zwei Dateien (26.3 und 1.21.1), jede mit ihrer Minecraft-Version.
 Kurzbeschreibung: Build real computers from parts and program them in Lua or with visual blueprints. -->
 
 # CrazyPC
@@ -30,7 +31,13 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **AI disclosure:** large parts of the code, textures, models and texts were created with AI (Claude Opus 5.6 by Anthropic, using Claude Code), directed and tested by the author.
 - Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.
 
-Requires Minecraft 26.3 and NeoForge 26.3.0.113 or newer, on client and server.
+## Versions
+| Minecraft | NeoForge | Java |
+|---|---|---|
+| 26.3 | 26.3.0.113 or newer | 25 |
+| 1.21.1 | 21.1.80 or newer | 21 |
+
+Both versions have the same features and are developed side by side. The only difference: the rubber wood shelf exists only in 26.3, because Minecraft 1.21.1 has no shelves yet. Download the file for your Minecraft version and install it on client and server.
 
 ---
 
@@ -63,4 +70,10 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI (Claude Opus 5.6 von Anthropic, über Claude Code) entstanden, angeleitet und getestet vom Autor.
 - Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.
 
-Benötigt Minecraft 26.3 und NeoForge 26.3.0.113 oder neuer, auf Client und Server.
+## Versionen
+| Minecraft | NeoForge | Java |
+|---|---|---|
+| 26.3 | 26.3.0.113 oder neuer | 25 |
+| 1.21.1 | 21.1.80 oder neuer | 21 |
+
+Beide Versionen können dasselbe und werden gemeinsam weiterentwickelt. Einziger Unterschied: Das Regal aus Gummibaumholz gibt es nur in 26.3, weil Minecraft 1.21.1 noch keine Regale kennt. Lade die Datei für deine Minecraft-Version herunter und installiere sie auf Client und Server.

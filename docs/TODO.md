@@ -2,7 +2,7 @@
 
 Nur Offenes. Was fertig ist, steht in [ERLEDIGT.md](ERLEDIGT.md). Ist hier etwas erledigt, wandert es dorthin.
 
-Stand: 24.12.2026. Ziel: programmierbare Computer für Minecraft **26.3** mit **NeoForge 26.3.0.113**,
+Stand: 25.12.2026. Ziel: programmierbare Computer für Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand,
 im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Veröffentlichung 0.0.1

@@ -38,7 +38,7 @@ final class PrintPage {
         int best = PAPER, dist = Integer.MAX_VALUE;
         for (int id = 4; id < 62 * 4; id++) {
             if (MapColor.byId(id >> 2) == MapColor.NONE) continue;
-            int c = MapColor.getColorFromPackedId(id), dr = (c >> 16 & 255) - r, dg = (c >> 8 & 255) - g, db = (c & 255) - b;
+            int c = de.marcel1853.crazypc.port.PortUtil.mapColor(id), dr = (c >> 16 & 255) - r, dg = (c >> 8 & 255) - g, db = (c & 255) - b;
             int d = dr * dr * 3 + dg * dg * 4 + db * db * 2;
             if (d < dist) {
                 dist = d;

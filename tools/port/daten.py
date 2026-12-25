@@ -230,6 +230,7 @@ def text(m):
 def commands(s):
     s = re.sub(r"block_pos:\[I;%P ([^%]*)%\]", r"%T \1%", s)
     s = re.sub(r'((?:line_width:\d+,text|CustomName|"minecraft:custom_name")[:=]|\[custom_name=)(\{[^{}]*\})', text, s)
+    s = s.replace('Facade:{id:', 'Facade:{Name:')
     s = s.replace('billboard:"center"', 'billboard:"center",alignment:"center"')   # sonst eine Fehlermeldung im Protokoll
     s = re.sub(r"messages:\[([^\]]*)\]", lambda m: "messages:[" + re.sub(r"()(\{[^{}]*\})", text, m[1]) + "]", s)
     return "".join(l for l in s.splitlines(True) if not any(g in l for g in GONE))
@@ -256,6 +257,11 @@ def main():
                 drop()
             elif rel.startswith(f"data/{MOD}/recipe/"):
                 write(rel, recipe(load(path)))
+            elif "/advancement/" in rel:
+                j = load(path)
+                if "background" in j.get("display", {}):   # 1.21.1 will den ganzen Dateinamen
+                    j["display"]["background"] = "{}:textures/{}.png".format(*split(j["display"]["background"]))
+                write(rel, j)
             elif "/loot_table/" in rel:
                 write(rel, loot(load(path)))
             elif "/worldgen/feature/" in rel:

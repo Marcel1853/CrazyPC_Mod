@@ -133,6 +133,7 @@ public final class Stations {
         BlockState with = (l.dimension() == Level.NETHER ? Blocks.NETHERRACK : Blocks.AIR).defaultBlockState();
         for (BlockPos q : BlockPos.betweenClosed(b.from, b.to)) l.setBlock(q, with, FLAGS);
         for (Display d : l.getEntitiesOfClass(Display.class, AABB.encapsulatingFullBlocks(b.from, b.to), d -> d.getTags().contains("crazypc_showcase"))) d.discard();
+        Showcase.litter(l, AABB.encapsulatingFullBlocks(b.from, b.to));
     }
 
     private static Path file(ServerLevel home, BlockPos at) {

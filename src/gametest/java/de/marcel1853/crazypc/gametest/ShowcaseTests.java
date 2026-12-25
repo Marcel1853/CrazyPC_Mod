@@ -111,6 +111,8 @@ final class ShowcaseTests {
                 // Abräumen nimmt auch die Gegenstationen wieder mit
                 .thenExecute(() -> Showcase.start(again[0] = new Showcase(l, at, PlayerRef.NONE, true, (k, a) -> said.add(k))))
                 .thenWaitUntil(() -> check(h, again[0].done, "noch nicht abgeräumt"))
+                .thenExecute(() -> check(h, l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                        new net.minecraft.world.phys.AABB(at).expandTowards(40, 12, -143).expandTowards(-40, 0, 7)).isEmpty(), "Beim Abräumen blieben Gegenstände liegen"))
                 .thenExecute(() -> stations(h, l, false)).thenSucceed();
     }
 

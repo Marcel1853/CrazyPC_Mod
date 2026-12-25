@@ -49,7 +49,7 @@ final class PrintInk {
     private static int nearest(int rgb) {
         int best = 0, dist = Integer.MAX_VALUE;
         for (int i = 0; i < COLORS; i++) {
-            int c = MapColor.getColorFromPackedId(PrintPage.nearest(Terminal.PALETTE[i]) & 255);
+            int c = de.marcel1853.crazypc.port.PortUtil.mapColor(PrintPage.nearest(Terminal.PALETTE[i]) & 255);
             int r = (c >> 16 & 255) - (rgb >> 16 & 255), g = (c >> 8 & 255) - (rgb >> 8 & 255), b = (c & 255) - (rgb & 255), d = r * r * 3 + g * g * 4 + b * b * 2;
             if (d < dist) {
                 dist = d;
@@ -65,7 +65,7 @@ final class PrintInk {
         MapItemSavedData data = page.has(DataComponents.MAP_ID) ? level.getMapData(page.get(DataComponents.MAP_ID)) : null;
         if (data != null) for (byte b : data.colors) {
             int i = b & 255;
-            if (INK_OF[i] < 0) INK_OF[i] = (byte) (i < 4 ? 0 : nearest(MapColor.getColorFromPackedId(i)));
+            if (INK_OF[i] < 0) INK_OF[i] = (byte) (i < 4 ? 0 : nearest(de.marcel1853.crazypc.port.PortUtil.mapColor(i)));
             dots[INK_OF[i]]++;
         }
         int bits = 0;

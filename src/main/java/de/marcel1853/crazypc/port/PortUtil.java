@@ -41,4 +41,9 @@ public final class PortUtil {
     public static <T> void store(CompoundTag tag, String key, Codec<T> codec, DynamicOps<Tag> ops, T value) {
         codec.encodeStart(ops, value).ifSuccess(t -> tag.put(key, t));
     }
+
+    /** Kartenfarbe als ARGB; 1.21.1 liefert Rot und Blau vertauscht. */
+    public static int mapColor(int packed) {
+        return net.minecraft.util.FastColor.ABGR32.fromArgb32(net.minecraft.world.level.material.MapColor.getColorFromPackedId(packed));
+    }
 }

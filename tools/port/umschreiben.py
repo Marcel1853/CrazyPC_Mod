@@ -97,6 +97,9 @@ WORDS += [(r"\bRenderTypes\.", "RenderType."), (r"\bLightCoordsUtil\.", "LightTe
 # Vor 1.21.2 muss die auslösende Stelle angegeben sein
 WORDS += [(r"\.neighborChanged\((\w+|[\w.]+\([^()]*\)), ([^;]*?), null\)", r".neighborChanged(\1, \2, \1)")]
 
+# Kartenfarben: Rot und Blau sind in 1.21.1 vertauscht
+WORDS += [(r"(?<![\w.])MapColor\.getColorFromPackedId\(", P + "PortUtil.mapColor(")]
+
 # Spieltests
 T = "de.marcel1853.crazypc.gametest.PortTests."
 TESTS = [(r"\b(gameMode|full)\.portUseItemOn\(", r"\1.useItemOn("), (r"\bh\.getBlockEntity\((?!h\))", T + "be(h, "), (r"\.get(Int|String|Boolean)Or\((\"\w+\"), [^()]*?\)", r".get\1(\2)"), (r"\bEntityTypes\b", "EntityType"), (r"\bRedstoneWireBlock\b", "RedStoneWireBlock"),

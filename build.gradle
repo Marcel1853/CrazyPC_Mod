@@ -16,7 +16,7 @@ neoForge {
     enable { version = project.neo_version; disableRecompilation = true }
     addModdingDependenciesTo(sourceSets.gametest)
     runs {
-        client { client() }
+        client { client(); jvmArgument '-Xmx3G'; if (System.getenv('CRAZYPC_WELT')) programArguments.addAll('--quickPlaySingleplayer', System.getenv('CRAZYPC_WELT')) }
         server { server(); programArgument '--nogui' }
         // Zwei Test-Spieler für Server mit online-mode=false: CRAZYPC_SERVER=host:port ./gradlew runSpieler1 (und runSpieler2)
         ['1', '2'].each { nr ->

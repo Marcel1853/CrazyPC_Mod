@@ -172,6 +172,13 @@ public final class Showcase {
             if (remove || !s.isCollisionShapeFullBlock(level, p))
                 level.setBlock(p, (p.getY() == at.getY() - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), FLAGS);
         }
+        // In 1.21.1 lassen Geräte beim Ersetzen ihren Inhalt fallen
+        if (remove) litter(level, new AABB(c.getMinBlockX(), at.getY() - 2, c.getMinBlockZ(), c.getMaxBlockX() + 1, at.getY() + HEIGHT + 1, c.getMaxBlockZ() + 1));
+    }
+
+    /** Löscht herausgefallene Gegenstände. */
+    static void litter(ServerLevel l, AABB box) {
+        for (ItemEntity e : l.getEntitiesOfClass(ItemEntity.class, box.inflate(1))) e.discard();
     }
 
     // ------------------------------------------------------------------ Bauplan

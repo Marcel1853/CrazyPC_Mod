@@ -9,6 +9,7 @@ local P, F = {}, {{1, 2, 4, 3}, {5, 6, 8, 7}, {1, 2, 6, 5}, {3, 4, 8, 7}, {1, 3,
 for i = 0, 7 do P[i + 1] = {i % 2 * 2 - 1, math.floor(i / 2) % 2 * 2 - 1, math.floor(i / 4) * 2 - 1} end
 local FARBE = {colors.red, colors.orange, colors.lime, colors.cyan, colors.blue, colors.purple}
 local a, b, da, db = 0.5, 0.4, 0.06, 0.025
+mon.clear()   -- Text vom letzten Lauf wegwischen
 gpu.clear(colors.black)
 for _ = 1, 60 do gpu.setPixel(math.random(W), math.random(H), colors.gray) end
 mon.setCursorPos(2, 1) mon.write(tr("Antippen: drehen"))

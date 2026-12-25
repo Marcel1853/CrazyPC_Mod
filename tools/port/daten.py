@@ -236,6 +236,16 @@ def commands(s):
     return "".join(l for l in s.splitlines(True) if not any(g in l for g in GONE))
 
 
+def wiki(rel, s):
+    """Nimmt das Regal aus der Seite über Gummibaumholz."""
+    satz = (" signs, shelves and", " signs and") if "/en/" in rel else (" Schilder, Regale und", " Schilder und")
+    for old, new in ((" crazypc:rubber_shelf", ""), satz):
+        if old not in s:
+            raise SystemExit(f"{rel}: „{old}“ nicht gefunden, bitte wiki() in daten.py anpassen")
+        s = s.replace(old, new)
+    return s
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(SRC, OUT)
@@ -249,6 +259,9 @@ def main():
             if f.startswith("showcase") and f.endswith(".txt"):
                 with open(path, encoding="utf-8") as i, open(os.path.join(OUT, rel), "w", encoding="utf-8") as o:
                     o.write(commands(i.read()))
+            if f == "rohstoffe.md":
+                with open(path, encoding="utf-8") as i, open(os.path.join(OUT, rel), "w", encoding="utf-8") as o:
+                    o.write(wiki(rel, i.read()))
             if not f.endswith(".json"):
                 continue
             stem = f[:-5]

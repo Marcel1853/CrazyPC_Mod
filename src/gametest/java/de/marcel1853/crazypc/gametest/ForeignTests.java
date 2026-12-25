@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Spieltests: Stromleitung an Blöcken anderer Mods, Pumpe für Wasser und Lava. */
-@EventBusSubscriber(modid = CrazyPC.MODID)
+@EventBusSubscriber(modid = CrazyPC.MODID, bus = EventBusSubscriber.Bus.MOD)
 final class ForeignTests {
     private ForeignTests() {
     }

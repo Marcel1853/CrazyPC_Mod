@@ -88,7 +88,7 @@ public class JeiCompat implements IModPlugin {
         Category(MachineKind kind, IGuiHelper gui) {
             super(type(kind), ModResources.MACHINES.get(kind).get().getName(),
                     gui.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModResources.MACHINES.get(kind).get())),
-                    kind.inputs == 1 ? 84 : 120, kind.inputs == 1 ? 32 : 50);
+                    kind.inputs == 1 ? 84 : 120, kind.inputs == 1 ? 37 : 50);
             this.kind = kind;
         }
 

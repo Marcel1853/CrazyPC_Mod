@@ -34,7 +34,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Spieltests: Blöcke auslesen und steuern, Adapter mit Redstone, Mod-API. */
-@EventBusSubscriber(modid = CrazyPC.MODID)
+@EventBusSubscriber(modid = CrazyPC.MODID, bus = EventBusSubscriber.Bus.MOD)
 final class WorldTests {
     private WorldTests() {
     }

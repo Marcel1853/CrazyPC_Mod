@@ -102,7 +102,7 @@ WORDS += [(r"(?<![\w.])MapColor\.getColorFromPackedId\(", P + "PortUtil.mapColor
 
 # Spieltests
 T = "de.marcel1853.crazypc.gametest.PortTests."
-TESTS = [(r"\b(gameMode|full)\.portUseItemOn\(", r"\1.useItemOn("), (r"\bh\.getBlockEntity\((?!h\))", T + "be(h, "), (r"\.get(Int|String|Boolean)Or\((\"\w+\"), [^()]*?\)", r".get\1(\2)"), (r"\bEntityTypes\b", "EntityType"), (r"\bRedstoneWireBlock\b", "RedStoneWireBlock"),
+TESTS = [(r"@EventBusSubscriber\(modid = CrazyPC\.MODID\)", "@EventBusSubscriber(modid = CrazyPC.MODID, bus = EventBusSubscriber.Bus.MOD)"), (r"\b(gameMode|full)\.portUseItemOn\(", r"\1.useItemOn("), (r"\bh\.getBlockEntity\((?!h\))", T + "be(h, "), (r"\.get(Int|String|Boolean)Or\((\"\w+\"), [^()]*?\)", r".get\1(\2)"), (r"\bEntityTypes\b", "EntityType"), (r"\bRedstoneWireBlock\b", "RedStoneWireBlock"),
           (r"\.recipeAccess\(\)", ".getRecipeManager()"), (r"\bCriteriaTriggers;", "CriteriaTriggers;"), (r"critereon\.CriteriaTriggers", "CriteriaTriggers"), (r"getStructureTemplateManager\(", "getStructureManager("),
           (r"level\.new ChunkPos\(", "level.ChunkPos("), (r"= net\.minecraft\.world\.level\.ChunkPos\(", "= new net.minecraft.world.level.ChunkPos("),(r"static void register\(RegisterEvent event\) \{\n( *)event\.register\(Registries\.TEST_FUNCTION, r -> \{", r"static void register(RegisterGameTestsEvent event) {\n\1PortTests.register(event, r -> {"),
           (r"import net\.neoforged\.neoforge\.registries\.RegisterEvent;(?=(?:.|\n)*RegisterGameTestsEvent)", "import net.neoforged.neoforge.event.RegisterGameTestsEvent;"),

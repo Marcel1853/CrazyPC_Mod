@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import java.util.function.Consumer;
 
 /** Automatische Spieltests für Computer, Peripherie, Strom und Hitze. */
-@EventBusSubscriber(modid = CrazyPC.MODID)
+@EventBusSubscriber(modid = CrazyPC.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class CrazyGameTests {
     private CrazyGameTests() {
     }

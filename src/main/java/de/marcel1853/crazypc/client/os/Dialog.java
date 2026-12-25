@@ -111,8 +111,14 @@ final class Dialog {
         else if (!input) return true;
         else if (e.isPaste()) {
             String clip = net.minecraft.client.Minecraft.getInstance().keyboardHandler.getClipboard();
-            if (clip != null) {
+            if (clip != null && !clip.isEmpty()) {
+                if (replaceAll) {   // markierter Vorschlag wird ersetzt, wie beim Tippen
+                    replaceAll = false;
+                    text = "";
+                    cursor = 0;
+                }
                 clip = clip.replace("\r", "").replace("\n", free ? "; " : " ");
+                if (!free) clip = clip.replaceAll("[\\\\:*?\"]", "");
                 clip = clip.substring(0, Math.min(clip.length(), Math.max(0, (free ? 400 : 64) - text.length())));
                 text = text.substring(0, cursor) + clip + text.substring(cursor);
                 cursor += clip.length();

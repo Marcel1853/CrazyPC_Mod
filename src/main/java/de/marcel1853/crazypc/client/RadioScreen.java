@@ -85,7 +85,7 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
         };
         g.text(font, src, 40, 55, Theme.TEXT, false);
         String info = menu.receiving() ? tr("gesendet von Computern") : menu.source() == 1 ? tr("läuft in Schleife")
-                : menu.count() == 0 ? tr("keine Lieder (mp3, ogg, wav)") : tr("Lied ") + (menu.index() + 1) + tr(" von ") + menu.count();
+                : menu.count() == 0 ? tr("leer (mp3, ogg, wav)") : tr("Lied ") + (menu.index() + 1) + tr(" von ") + menu.count();
         g.text(font, info, 40, 65, Theme.MUTED, false);
         String[] labels = {"<<", menu.wantPlay() ? "■" : "▶", ">>", "-", "+", menu.receiving() ? tr("Empfang") : tr("Abspielen")};
         for (int i = 0; i < BUTTONS.length; i++) {

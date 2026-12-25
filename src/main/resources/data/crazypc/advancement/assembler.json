@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:press",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:assembler"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:assembler"
+    },
+    "title": {
+      "translate": "advancements.crazypc.assembler.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.assembler.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

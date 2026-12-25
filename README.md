@@ -18,7 +18,7 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
 
 ## See everything at once: the showcase
-One command builds an exhibition with all blocks, all parts and 18 running computers:
+One command builds an exhibition with all blocks, all parts, 22 running computers and a data center:
 
 ```
 /crazypc showcase

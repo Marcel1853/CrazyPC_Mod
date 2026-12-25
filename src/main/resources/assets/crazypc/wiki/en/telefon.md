@@ -9,7 +9,7 @@ Connect the phone to a computer, right next to it or with a [network cable](leit
 ## Making calls
 - **Call:** right-click, type the number, Enter. Your own number is at the top right.
 - **Answer:** when it rings, right-click and **Answer**.
-- **Talk:** if it says "Voice connected", you hear each other through Simple Voice Chat. Writing always works.
+- **Talk:** if it says "Voice connected", you hear each other through Simple Voice Chat. Writing always works. The server owner can [limit](radio) talking, it must be allowed for both.
 - **Hang up:** with the button, or by walking more than 8 blocks away.
 
 You can close the window while talking. The list shows the recent calls, a red dot means missed. As the owner you can turn on **Do not disturb** at the bottom.

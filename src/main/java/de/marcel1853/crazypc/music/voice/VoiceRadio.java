@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.music.MusicFiles;
 import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
 import de.marcel1853.crazypc.music.PcmSources;
 import de.marcel1853.crazypc.music.SoundGroup;
+import de.marcel1853.crazypc.music.VoiceBridge;
 import de.maxhenkel.voicechat.api.VoicechatConnection;
 import de.maxhenkel.voicechat.api.VoicechatServerApi;
 import de.maxhenkel.voicechat.api.audiochannel.AudioPlayer;
@@ -21,7 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Spielt eigene Lieder als Orts-Sprachkanal an Radio und Boxen ab (48 kHz mono, Opus im Musik-Modus). */
-final class VoiceRadio implements de.marcel1853.crazypc.music.VoiceBridge.Impl {
+final class VoiceRadio implements VoiceBridge.Impl {
     private record Running(AudioPlayer player, PcmFeed feed) {
     }
 
@@ -73,6 +74,7 @@ final class VoiceRadio implements de.marcel1853.crazypc.music.VoiceBridge.Impl {
             if (ch == null) return false;
             ch.setDistance(MusicRadioBlockEntity.HEAR);
             ch.setCategory(CrazyVoicePlugin.CATEGORY);
+            ch.setFilter(who -> who.getPlayer() instanceof ServerPlayer sp && VoiceBridge.allowed(sp));   // die anderen bekommen die Datei
             channels.add(ch);
         }
         try {

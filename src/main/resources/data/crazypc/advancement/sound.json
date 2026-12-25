@@ -1,0 +1,38 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "crazypc:sound_card_1",
+              "crazypc:sound_card_2",
+              "crazypc:sound_card_3"
+            ]
+          },
+          {
+            "items": "crazypc:speaker"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:speaker"
+    },
+    "title": {
+      "translate": "advancements.crazypc.sound.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.sound.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

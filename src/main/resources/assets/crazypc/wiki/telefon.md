@@ -9,7 +9,7 @@ Verbinde das Telefon mit einem Computer, direkt daneben oder mit einem [Netzwerk
 ## Telefonieren
 - **Anrufen:** Rechtsklick, Nummer eintippen, Enter. Deine eigene Nummer steht oben rechts.
 - **Abnehmen:** Klingelt es, Rechtsklick und **Annehmen**.
-- **Reden:** Steht dort „Sprache verbunden“, hört ihr euch über Simple Voice Chat. Schreiben geht immer.
+- **Reden:** Steht dort „Sprache verbunden“, hört ihr euch über Simple Voice Chat. Schreiben geht immer. Der Serverbetreiber kann das Reden [begrenzen](radio), es muss für beide erlaubt sein.
 - **Auflegen:** mit dem Knopf, oder du gehst mehr als 8 Blöcke weg.
 
 Das Fenster darfst du beim Reden schließen. In der Liste stehen die letzten Anrufe, ein roter Punkt heißt verpasst. Als Besitzer schaltest du unten **Nicht stören** ein.

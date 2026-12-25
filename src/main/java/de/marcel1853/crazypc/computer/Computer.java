@@ -46,6 +46,7 @@ public final class Computer extends ComputerIO {
     // Timer
     private final Map<Integer, Integer> timers = new ConcurrentHashMap<>();
     private final AtomicInteger nextTimerId = new AtomicInteger(1);
+    final ClockApi.Alarms alarms = new ClockApi.Alarms();
 
     // Rechenbudget
     private final Object budgetLock = new Object();
@@ -139,6 +140,7 @@ public final class Computer extends ComputerIO {
         fs = createFileSystem(hw, ((ServerLevel) host.getLevel()).getServer());
         events.clear();
         timers.clear();
+        alarms.clear();
         mainTasks.clear();
         diskMounts.clear();
         peripherals.clear();
@@ -223,6 +225,7 @@ public final class Computer extends ComputerIO {
         resetNetwork();
         diskMounts.clear();
         timers.clear();
+        alarms.clear();
         events.clear();
         cpuUsage = 0;
         host.onComputerStateChanged();
@@ -300,6 +303,7 @@ public final class Computer extends ComputerIO {
                 t.setValue(left);
             }
         }
+        alarms.tick(dayTime, id -> queueEvent("alarm", (double) id));
         flushRedstone();
         updateRedstoneInputs(true);
         if ((ticksRunning + getId()) % 10 == 0) scanPeripherals(true);   // versetzt, damit nicht alle im selben Tick suchen

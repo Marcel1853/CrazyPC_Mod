@@ -19,6 +19,7 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `monitor_scroll` | Schleichen + Mausrad auf dem Monitor – mit Seite, Richtung, sonst wie oben |
 | `monitor_resize` | ein Monitor hat seine Größe geändert |
 | `timer` | ein Wecker aus `os.startTimer(sekunden)` ist abgelaufen |
+| `alarm` | die Minecraft-Uhrzeit aus `os.setAlarm(uhrzeit)` ist erreicht, z. B. `18.5` für 18:30 Uhr |
 | `redstone` | ein [Redstone](redstone)-Eingang hat sich geändert |
 | `peripheral`, `peripheral_detach` | ein Gerät wurde angeschlossen oder entfernt |
 | `disk`, `disk_eject` | Medium im [Laufwerk](laufwerk) eingesteckt oder ausgeworfen |

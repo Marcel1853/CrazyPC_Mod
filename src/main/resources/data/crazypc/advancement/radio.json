@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:network",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:radio_modem"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:radio_modem"
+    },
+    "title": {
+      "translate": "advancements.crazypc.radio.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.radio.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

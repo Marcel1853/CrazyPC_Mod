@@ -1,0 +1,41 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:cpu_3"
+          },
+          {
+            "items": "crazypc:ram_3"
+          },
+          {
+            "items": "crazypc:gpu_3"
+          },
+          {
+            "items": "crazypc:nvme"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:gpu_3"
+    },
+    "title": {
+      "translate": "advancements.crazypc.high_end.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.high_end.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

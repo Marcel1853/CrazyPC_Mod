@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:assembler",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:microchip"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:microchip"
+    },
+    "title": {
+      "translate": "advancements.crazypc.microchip.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.microchip.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:tin",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:raw_silver"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:raw_silver"
+    },
+    "title": {
+      "translate": "advancements.crazypc.silver.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.silver.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

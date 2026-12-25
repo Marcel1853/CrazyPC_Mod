@@ -124,6 +124,9 @@ public final class CrazyGameTests {
             add(r, "sprache", OsTests::sprache);
             add(r, "farbadapter", ConnectorTests::adapter);
             add(r, "internet", WebTests::internet);
+            add(r, "uhr", ClockTests::uhr);
+            add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
+            add(r, "erfolge", AdvancementTests::erfolge);
             add(r, "oberflaechen", InterfaceTests::sticks);
             add(r, "bruecke_privat", SecurityTests::privat);
             add(r, "sicherheitsblock", SecurityTests::liste);
@@ -164,6 +167,7 @@ public final class CrazyGameTests {
         add(r, "programm_beute", ProgramMediaTests::beute);
         add(r, "programm_medium", ProgramMediaTests::benutzen);
         add(r, "programm_scherze", ProgramMediaTests::scherze);
+        add(r, "internet_echt", WebTests::real);
         add(r, "leistung", LoadTest::run);
         add(r, "leistung_wand", WallLoadTest::run);
         add(r, "monitor_sync", MonitorSyncTests::sync);
@@ -235,7 +239,8 @@ public final class CrazyGameTests {
                   local id = os.startTimer(0.1)
                   repeat local ev, got = os.pullEvent("timer") until got == id
                 end)
-                check("Hardware", function() assert(os.getComputerID() ~= nil) end)
+                check("Hardware", function() assert(os.getComputerID() ~= nil) assert(os.getDriveID() == """ + drive + """
+) shell.run("id") end)
                 """);
         bootLater(h, be);
         TestRig.succeedWhenScriptPassed(h, drive, be);

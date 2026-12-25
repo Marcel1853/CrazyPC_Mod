@@ -6,6 +6,8 @@ Schön, dass du da bist! Mit CrazyPC baust du dir echte Computer in Minecraft �
 ## Wo fange ich an?
 Am besten direkt mit [Der erste Computer](erster_computer). Dort geht es in fünf Schritten vom leeren Gehäuse bis zum ersten eigenen Programm.
 
+Die **Erfolge** (Taste **L**, Reiter „CrazyPC“) zeigen dir im Überlebensmodus Schritt für Schritt, was als Nächstes kommt.
+
 > Tipp: Du musst nichts auswendig lernen. Dieses Handbuch gibt es auch im Computer selbst – als App **Wiki** in CrazyOS.
 
 ## So benutzt du das Wiki

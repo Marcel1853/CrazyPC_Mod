@@ -12,6 +12,8 @@ The storage drive holds all of your computer's files – programs, notes, save g
 
 > Tip: The files stay on the part. If you put the drive into another computer, you take everything with you.
 
+Every drive has its own number. It is shown next to the computer number at startup, by the command `id`, and when you point at the drive with the mouse. In programs, `os.getDriveID()` returns it. In the world folder, the files are in `crazypc/drives/<number>`.
+
 ## Moving to a new drive
 1. Place a [disk drive](laufwerk) next to the computer and insert the **new** hard drive with a right-click.
 2. Type `clone` in the terminal. Or click the folder `disk` in the app **Files** and then **Copy everything here**.

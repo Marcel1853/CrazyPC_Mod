@@ -6,6 +6,8 @@ Great to have you here! With CrazyPC you build real computers in Minecraft – p
 ## Where do I start?
 Best go straight to [Your First Computer](erster_computer). It takes you in five steps from an empty case to your first own program.
 
+The **advancements** (key **L**, tab "CrazyPC") show you step by step what comes next in survival mode.
+
 > Tip: You don't need to memorize anything. This manual is also available on the computer itself – as the **Wiki** app in CrazyOS.
 
 ## How to use the wiki

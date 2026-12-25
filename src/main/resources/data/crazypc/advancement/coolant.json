@@ -1,0 +1,32 @@
+{
+  "parent": "crazypc:water_cooling",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:coolant"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:coolant"
+    },
+    "title": {
+      "translate": "advancements.crazypc.coolant.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.coolant.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

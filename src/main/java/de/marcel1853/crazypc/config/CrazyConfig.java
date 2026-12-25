@@ -21,6 +21,9 @@ public final class CrazyConfig {
     private static final ModConfigSpec.IntValue INTERNET_SIZE;
     private static final ModConfigSpec.IntValue STATION_RANGE;
     private static final ModConfigSpec.BooleanValue STATION_BROADCAST;
+    private static final ModConfigSpec.BooleanValue VOICE;
+    private static final ModConfigSpec.BooleanValue VOICE_LISTED;
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> VOICE_PLAYERS;
     private static final List<String> DEFAULT_HOSTS = List.of("pastebin.com", "raw.githubusercontent.com", "gist.githubusercontent.com");
 
     static {
@@ -47,6 +50,14 @@ public final class CrazyConfig {
         b.comment("Chat-Gerät, Sensor-Station und Spieler-Lager / Chat device, sensor station and player locker").push("stations");
         STATION_RANGE = b.comment("So weit hören und sehen die Geräte Spieler, in Blöcken.", "How far the devices hear and see players, in blocks.").defineInRange("range", 64, 1, 512);
         STATION_BROADCAST = b.comment("Chat-Geräte dürfen Nachrichten an alle Spieler schicken.", "Chat devices may send messages to all players.").define("broadcast", true);
+        b.pop();
+        b.comment("Simple Voice Chat, auch per Befehl: /crazypc voice / Simple Voice Chat, also by command: /crazypc voice").push("voice");
+        VOICE = b.comment("Musik und Telefon über Simple Voice Chat. Aus: Musik läuft über Minecraft, Telefone nur als Text.",
+                "Music and phone calls through Simple Voice Chat. Off: music plays through Minecraft, phones are text only.").define("voiceEnabled", true);
+        VOICE_LISTED = b.comment("Nur die Spieler aus voicePlayers nutzen den Voice-Chat, für alle anderen gilt „aus“.",
+                "Only the players in voicePlayers use the voice chat, for everyone else it is off.").define("voiceOnlyListed", false);
+        VOICE_PLAYERS = b.comment("Spielernamen für voiceOnlyListed.", "Player names for voiceOnlyListed.")
+                .defineListAllowEmpty("voicePlayers", List.of(), () -> "", o -> o instanceof String);
         b.pop();
         SPEC = b.build();
     }
@@ -99,6 +110,44 @@ public final class CrazyConfig {
 
     public static boolean stationBroadcast() {
         return get(STATION_BROADCAST, true);
+    }
+
+    public static boolean voiceEnabled() {
+        return get(VOICE, true);
+    }
+
+    public static boolean voiceOnlyListed() {
+        return get(VOICE_LISTED, false);
+    }
+
+    public static List<String> voicePlayers() {
+        return SPEC.isLoaded() ? List.copyOf(VOICE_PLAYERS.get()) : List.of();
+    }
+
+    /** Darf dieser Spieler CrazyPC über Simple Voice Chat hören und telefonieren? */
+    public static boolean voiceAllowed(String name) {
+        if (!voiceEnabled()) return false;
+        if (!voiceOnlyListed()) return true;
+        for (String s : voicePlayers()) if (s.strip().equalsIgnoreCase(name)) return true;
+        return false;
+    }
+
+    public static void setVoiceEnabled(boolean on) {
+        VOICE.set(on);
+        SPEC.save();
+    }
+
+    public static void setVoiceOnlyListed(boolean on) {
+        VOICE_LISTED.set(on);
+        SPEC.save();
+    }
+
+    public static void setVoicePlayer(String name, boolean add) {
+        List<String> l = new java.util.ArrayList<>(voicePlayers());
+        l.removeIf(s -> s.strip().equalsIgnoreCase(name));
+        if (add) l.add(name);
+        VOICE_PLAYERS.set(l);
+        SPEC.save();
     }
 
     public static int enetChunkLimit() {

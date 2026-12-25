@@ -48,6 +48,10 @@ public interface ComputerHost {
         return 0;
     }
 
+    /** Ein Programm hat eine Lua-Datei geschrieben, z. B. der Editor im Terminal (für den Erfolg). */
+    default void programSaved() {
+    }
+
     /** -1 = eigener Computerblock, 0–3 = Einschub im Server-Rack. */
     int hostSlot();
 

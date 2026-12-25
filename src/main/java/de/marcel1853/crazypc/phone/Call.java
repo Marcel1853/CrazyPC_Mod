@@ -1,7 +1,9 @@
 package de.marcel1853.crazypc.phone;
 
+import de.marcel1853.crazypc.core.init.ModTriggers;
 import de.marcel1853.crazypc.music.VoiceBridge;
 import de.marcel1853.crazypc.station.Numbers;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 
 import java.util.ArrayList;
@@ -37,7 +39,10 @@ final class Call {
             end(Phone.LOST);
             return;
         }
-        if (talking) return;
+        if (talking) {
+            if (age % 20 == 0) link();   // Voice-Chat kann mitten im Gespräch erlaubt oder gesperrt werden
+            return;
+        }
         if (age % 40 == 1 || age % 40 == 7 || age % 40 == 13) called.sound(SoundEvents.NOTE_BLOCK_BELL.value(), 1.2f, age % 40 == 7 ? 1.5f : 1.8f);
         if (age % 40 == 1) caller.sound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 0.25f, 0.9f);
         if (age > RING_TICKS) end(Phone.NO_ANSWER);
@@ -47,8 +52,20 @@ final class Call {
         talking = true;
         a = caller.user();
         b = called.user();
-        if (a != null && b != null) VoiceBridge.connect(a, b);
+        link();
+        if (a != null && b != null && !a.equals(b)) {
+            ModTriggers.action(caller.holder(), ModTriggers.CALL);
+            ModTriggers.action(called.holder(), ModTriggers.CALL);
+        }
         called.sound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.4f);
+    }
+
+    /** Stimmen verbinden, wenn der Server es beiden erlaubt; sonst bleibt das Schreiben. */
+    private void link() {
+        if (a == null || b == null) return;
+        ServerPlayer p = caller.holder(), q = called.holder();
+        if (p != null && q != null && VoiceBridge.allowed(p) && VoiceBridge.allowed(q)) VoiceBridge.connect(a, b);
+        else VoiceBridge.hangUp(a, b);
     }
 
     void say(Phone from, String name, String text) {

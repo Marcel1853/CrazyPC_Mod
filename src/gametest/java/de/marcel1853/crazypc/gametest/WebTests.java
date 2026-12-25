@@ -13,7 +13,7 @@ import java.net.InetAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
-/** Spieltest: Programme aus dem Internet – mit einem nachgemachten Internet, der Test selbst geht nie ins Netz. */
+/** Spieltest: Programme aus dem Internet – mit einem nachgemachten Internet, nur {@link #real} geht auf Wunsch wirklich ins Netz. */
 final class WebTests {
     private WebTests() {
     }
@@ -121,6 +121,34 @@ final class WebTests {
                 """);
         h.runAfterDelay(5, () -> be.getComputer().turnOn());
         TestRig.succeedWhenScriptPassed(h, 9871, be);
+    }
+
+    /** Nur auf Wunsch mit echtem Internet: CRAZYPC_PASTE=<code> CRAZYPC_TESTS=crazypc:internet_echt; startet das Geladene nicht. */
+    static void real(GameTestHelper h) {
+        String code = System.getenv("CRAZYPC_PASTE");
+        if (code == null || !code.matches("[A-Za-z0-9]{8}")) {
+            h.succeed();
+            return;
+        }
+        BlockPos at = new BlockPos(2, 1, 2);
+        ComputerBlockEntity be = TestRig.computer(h, at, 9872);
+        TestRig.power(h, at);
+        TestRig.script(h, 9872, "local code = '" + code + "'\n" + """
+                for _, f in ipairs({"a.lua", "b.lua", "c.lua", "nix.lua", "pastebin_" .. code .. ".lua"}) do fs.delete(f) end
+                local function inhalt(p) local f = assert(fs.open(p, "r"), p .. " fehlt") local t = f.readAll() f.close() return t end
+                check("pastebin get mit Namen", function() shell.run("pastebin", "get", code, "a.lua") assert(#inhalt("a.lua") > 0, "leer") end)
+                check("pastebin get ohne Namen", function() shell.run("pastebin get " .. code) assert(inhalt("pastebin_" .. code .. ".lua") == inhalt("a.lua")) end)
+                check("import mit Adresse", function() shell.run("import", "https://pastebin.com/" .. code, "b.lua") assert(inhalt("b.lua") == inhalt("a.lua")) end)
+                check("wget", function() shell.run("wget", "https://pastebin.com/raw/" .. code, "c.lua") assert(inhalt("c.lua") == inhalt("a.lua")) end)
+                check("übersetzbar", function() assert(load(inhalt("a.lua"), "a.lua", "t", {})) end)
+                check("falscher Code", function()
+                  local g, e = http.get("https://pastebin.com/raw/zzzzzzz0")
+                  assert(g == nil, "ging durch") print(e)
+                  shell.run("pastebin", "get", "zzzzzzz0", "nix.lua") assert(not fs.exists("nix.lua"), "Fehlerseite gespeichert")
+                end)
+                """);
+        h.runAfterDelay(5, () -> be.getComputer().turnOn());
+        TestRig.succeedWhenScriptPassed(h, 9872, be);
     }
 
     private static void address(GameTestHelper h, String in, String url, String name) {

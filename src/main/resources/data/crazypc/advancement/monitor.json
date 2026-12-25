@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:advanced_expandable_monitor"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:advanced_expandable_monitor"
+    },
+    "title": {
+      "translate": "advancements.crazypc.monitor.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.monitor.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

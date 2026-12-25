@@ -1,4 +1,4 @@
-<!-- Text für die Mod-Seite: erst Englisch (Pflicht auf beiden Seiten), dann Deutsch.
+<!-- Text für die Mod-Seite: erst Englisch (Pflicht), dann Deutsch. Veröffentlicht wird erstmal nur auf CurseForge.
 Kurzbeschreibung: Build real computers from parts and program them in Lua or with visual blueprints. -->
 
 # CrazyPC
@@ -13,7 +13,13 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Networks:** colored network conduits, switch, router, wireless bridge, network storage and radio between dimensions.
 - **Conduits:** network, energy, water, item and redstone conduits share one block.
 - **Security:** make wireless bridges private, or decide with a security block who may use the devices in your network.
-- **Music and radio:** sound cards, speakers and radio broadcasts. Simple Voice Chat is supported but not required.
+- **Music and radio:** sound cards, speakers and radio broadcasts. Simple Voice Chat is supported but not required; server owners can turn it off or limit it to certain players with `/crazypc voice`.
+- **Office and communication:** printer, fax, phone, tablet and a chat station your programs can use.
+- **Doors and access:** card reader, keycards and keypad.
+- **Railroad:** switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program.
+- **Serious cooling:** pumps, radiators, tanks and coolant for whole server rooms.
+- **Advancements:** 32 of them lead you from the first tin ore to your own data center.
+- **Showcase:** `/crazypc showcase` builds an exhibition with all blocks and running example programs (needs operator rights and an empty, flat area).
 
 ## Good to know
 - This is an **alpha version**. Back up your world.
@@ -40,7 +46,13 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **Netzwerke:** farbige Netzwerkleitungen, Switch, Router, Funkbrücke, Netzwerkspeicher und Funk zwischen den Dimensionen.
 - **Leitungen:** Netzwerk, Strom, Wasser, Items und Redstone teilen sich einen Block.
 - **Sicherheit:** Funkbrücken privat machen oder mit dem Sicherheitsblock festlegen, wer die Geräte im Netz benutzen darf.
-- **Musik und Radio:** Soundkarten, Lautsprecher und Sendungen. Simple Voice Chat wird unterstützt, ist aber nicht nötig.
+- **Musik und Radio:** Soundkarten, Lautsprecher und Sendungen. Simple Voice Chat wird unterstützt, ist aber nicht nötig; Serverbetreiber können es mit `/crazypc voice` abschalten oder auf bestimmte Spieler begrenzen.
+- **Büro und Kommunikation:** Drucker, Fax, Telefon, Tablet und ein Chat-Gerät, die deine Programme benutzen können.
+- **Türen und Zutritt:** Kartenleser, Keycards und Nummernpad.
+- **Eisenbahn:** Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles von deinem Programm gesteuert.
+- **Kühlung für Große:** Pumpen, Radiatoren, Tanks und Kühlflüssigkeit für ganze Serverräume.
+- **Erfolge:** 32 Stück führen dich vom ersten Zinnerz bis zum eigenen Rechenzentrum.
+- **Ausstellung:** `/crazypc showcase` baut eine Ausstellung mit allen Blöcken und laufenden Beispielprogrammen (braucht Operator-Rechte und eine leere, ebene Fläche).
 
 ## Gut zu wissen
 - Das ist eine **Alpha-Version**. Sichere deine Welt vorher.

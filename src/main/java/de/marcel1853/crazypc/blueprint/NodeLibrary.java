@@ -293,6 +293,9 @@ public final class NodeLibrary {
                 .expr((c, n, o) -> "math.random(" + c.in(n, "min") + ", " + c.in(n, "max") + ")");
         def("da_time", "Uhrzeit", Category.DATA, "Minecraft-Uhrzeit (0–24)").out("zeit", "Zeit", PinType.NUMBER)
                 .expr((c, n, o) -> "os.time()");
+        def("da_date", "Echtes Datum", Category.DATA, "Echtes Datum und Uhrzeit als Text: %d Tag, %m Monat, %Y Jahr, %H Stunde, %M Minute, %S Sekunde")
+                .param("format", "Format", ParamKind.TEXT, "%d.%m.%Y %H:%M").out("text", "Text", PinType.TEXT)
+                .expr((c, n, o) -> "os.date(" + str(n.param("format")) + ")");
         def("da_temp", "Temperatur", Category.DATA, "Temperatur des Computers in °C").out("grad", "°C", PinType.NUMBER)
                 .expr((c, n, o) -> "hw.getTemperature()");
     }

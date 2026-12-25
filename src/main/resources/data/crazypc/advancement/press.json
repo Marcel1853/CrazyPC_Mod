@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:crusher",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:press"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:press"
+    },
+    "title": {
+      "translate": "advancements.crazypc.press.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.press.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

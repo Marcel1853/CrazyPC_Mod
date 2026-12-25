@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:generator",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:solar_panel"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:solar_panel"
+    },
+    "title": {
+      "translate": "advancements.crazypc.solar.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.solar.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

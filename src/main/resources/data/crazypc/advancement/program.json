@@ -1,0 +1,27 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "crazypc:action",
+      "conditions": {
+        "action": "program"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:keyboard"
+    },
+    "title": {
+      "translate": "advancements.crazypc.program.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.program.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

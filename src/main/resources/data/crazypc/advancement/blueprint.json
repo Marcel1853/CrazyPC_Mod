@@ -1,0 +1,27 @@
+{
+  "parent": "crazypc:program",
+  "criteria": {
+    "done": {
+      "trigger": "crazypc:action",
+      "conditions": {
+        "action": "blueprint"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:redstone_conduit"
+    },
+    "title": {
+      "translate": "advancements.crazypc.blueprint.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.blueprint.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

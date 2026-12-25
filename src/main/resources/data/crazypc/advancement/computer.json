@@ -1,0 +1,35 @@
+{
+  "parent": "crazypc:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "crazypc:computer",
+              "crazypc:advanced_computer",
+              "crazypc:tower"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:tower"
+    },
+    "title": {
+      "translate": "advancements.crazypc.computer.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.computer.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

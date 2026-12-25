@@ -1,0 +1,32 @@
+{
+  "parent": "crazypc:microchip",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:circuit_board_3"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:circuit_board_3"
+    },
+    "title": {
+      "translate": "advancements.crazypc.circuit_board.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.circuit_board.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

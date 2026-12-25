@@ -35,6 +35,7 @@ end
 ## Warten und Eingaben
 - `sleep(1)` wartet eine Sekunde.
 - `read()` liest eine Zeile von der Tastatur. Mit `read(nil, verlauf, vorschlaege)` gibt es Verlauf und Tab-Vorschläge.
+- `os.date("%d.%m.%Y %H:%M")` liefert das echte Datum, `os.time()` die Uhrzeit in Minecraft.
 - `os.pullEvent()` wartet auf ein [Ereignis](ereignisse) – etwa einen Tastendruck.
 
 > Tipp: Im Terminal startet `lua` eine Konsole, in der du einzelne Zeilen sofort ausprobieren kannst.

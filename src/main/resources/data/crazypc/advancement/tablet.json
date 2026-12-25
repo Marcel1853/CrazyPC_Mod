@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:tablet"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:tablet"
+    },
+    "title": {
+      "translate": "advancements.crazypc.tablet.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.tablet.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

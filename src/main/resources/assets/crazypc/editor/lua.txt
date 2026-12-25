@@ -92,12 +92,16 @@ queueEvent(name, …)||eigenes Ereignis auslösen|trigger your own event
 startTimer(sekunden)|startTimer(seconds)|Wecker stellen, meldet sich als "timer"|set a timer, reports as "timer"
 cancelTimer(id)||Wecker abstellen|cancel a timer
 sleep(sekunden)|sleep(seconds)|kurz warten|wait a moment
+setAlarm(uhrzeit)|setAlarm(time)|Wecker auf eine Minecraft-Uhrzeit stellen (0–24), meldet sich als "alarm"|set an alarm for a Minecraft time (0–24), reports as "alarm"
+cancelAlarm(id)||Wecker auf Uhrzeit abstellen|cancel an alarm
+date(format, zeit)|date(format, time)|echtes Datum als Text, z. B. "%d.%m.%Y %H:%M"; "*t" = Tabelle|real date as text, e.g. "%Y-%m-%d %H:%M"; "*t" = table
 time()||Uhrzeit in Minecraft (0–24)|time in Minecraft (0–24)
 day()||Tag in Minecraft|day in Minecraft
 clock()||Sekunden seit dem Einschalten|seconds since the computer was turned on
 epoch(art)|epoch(kind)|Zeit in Millisekunden, "utc" = echte Zeit|time in milliseconds, "utc" = real time
 getComputerID()||Nummer des Computers|number of the computer
 computerID()||wie getComputerID|same as getComputerID
+getDriveID()||Nummer des eingebauten Laufwerks, ohne Laufwerk nil|number of the built-in drive, nil without a drive
 getComputerLabel()||Name des Computers|name of the computer
 computerLabel()||wie getComputerLabel|same as getComputerLabel
 setComputerLabel(name)||Computer benennen|name the computer
@@ -105,6 +109,7 @@ getLanguage()||Sprache des Computers|language of the computer
 translate(text)||Systemtext übersetzen|translate a system text
 run(umgebung, pfad, …)|run(environment, path, …)|Programm mit eigener Umgebung starten|start a program with its own environment
 loadAPI(pfad)|loadAPI(path)|alte Bibliothek laden, besser require|load an old library, better use require
+unloadAPI(name)||mit loadAPI Geladenes wieder entfernen|remove what loadAPI has loaded
 version()||Version von CrazyOS|CrazyOS version
 reboot()||neu starten|restart
 shutdown()||ausschalten|turn off
@@ -548,6 +553,7 @@ mouse_scroll||Mausrad: Richtung, x, y|mouse wheel: direction, x, y
 monitor_touch||Monitor berührt: Seite, x, y|monitor touched: side, x, y
 monitor_resize||Monitor hat eine neue Größe|monitor changed size
 timer||Wecker abgelaufen: ID|timer finished: ID
+alarm||Uhrzeit aus setAlarm erreicht: ID|time from setAlarm reached: ID
 redstone||Redstone hat sich geändert|redstone changed
 peripheral||Gerät angeschlossen: Seite|device connected: side
 peripheral_detach||Gerät entfernt: Seite|device removed: side

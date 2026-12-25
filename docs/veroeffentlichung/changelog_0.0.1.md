@@ -6,7 +6,13 @@ First public version.
 - Computers, towers and server racks with exchangeable parts, energy, heat and cooling
 - CrazyOS with four interfaces, Lua, blueprint editor and in-game wiki
 - Monitors, drives, speakers, radio, networks and five kinds of conduits
-- Private wireless bridges and security block
+- Private wireless bridges, security block, card reader, keycards and keypad
+- Printer, fax, phone, tablet, chat station, sensor station and power meter
+- Railroad: switch, track sensor, stop rail and signal, controlled by programs
+- Pumps, radiators, tanks, coolant, solar panels and server racks
+- Showcase with example programs: `/crazypc showcase`
+- Simple Voice Chat optional, server owners can limit it: `/crazypc voice`
+- 32 advancements
 - Import programs from Pastebin and GitHub
 - English and German
 

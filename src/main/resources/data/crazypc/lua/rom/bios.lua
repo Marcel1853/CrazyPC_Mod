@@ -299,6 +299,11 @@ function os.loadAPI(path)
   return true
 end
 
+function os.unloadAPI(name)
+  name = fs.getName(name):gsub("%.lua$", "")
+  if name ~= "_G" and type(_G[name]) == "table" then _G[name] = nil end
+end
+
 -- Module: require("name") sucht name.lua im aktuellen Ordner, in /, in /lib und in /rom/lib.
 -- Gibt ein Modul nichts zurück, liefert require seine globalen Werte als Tabelle (wie os.loadAPI).
 -- Während des Ladens ist package.requiring gesetzt – Blueprints starten dann ihre Ereignisschleife nicht.

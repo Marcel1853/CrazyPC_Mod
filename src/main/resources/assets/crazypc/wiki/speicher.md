@@ -12,6 +12,8 @@ Auf der Festplatte liegen alle Dateien deines Computers – Programme, Notizen, 
 
 > Tipp: Die Dateien bleiben auf dem Bauteil. Baust du die Festplatte in einen anderen Computer, nimmst du alles mit.
 
+Jedes Laufwerk hat eine eigene Nummer. Sie steht beim Einschalten neben der Computer-Nummer, im Befehl `id` und beim Laufwerk, wenn du mit der Maus darauf zeigst. In Programmen liefert sie `os.getDriveID()`. Im Weltordner liegen die Dateien unter `crazypc/drives/<Nummer>`.
+
 ## Umzug auf eine neue Festplatte
 1. Stell ein [Laufwerk](laufwerk) neben den Computer und steck die **neue** Festplatte mit Rechtsklick hinein.
 2. Tippe im Terminal `clone`. Oder klick in der App **Dateien** auf den Ordner `disk` und dann auf **Alles hierher kopieren**.

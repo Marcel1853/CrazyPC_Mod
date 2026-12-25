@@ -22,6 +22,10 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Pumpe: Wasserblöcke werden abgepumpt, nur eine endlose Quelle (Minecraft-Regel) bleibt stehen; Wasser unter den Pumpen im Rechenzentrum
 - [x] Ausstellung: Vergleich Wasser gegen Kühlflüssigkeit (`vergleich`, `tools/assets/showcase_kuehlung.py`); `network.getCooling()` liefert auch `coolant`
 - [x] „Wassertank“ heißt jetzt „Tank“; Kühlflüssigkeit ist eine eigene Flüssigkeit (`crazypc:coolant`), Jade und andere Mods erkennen sie
+- [x] Laufwerksnummer neben der Computer-Nummer (Startbild, `id`, `os.getDriveID()`), denn so heißt der Ordner in der Welt
+- [x] Für ComputerCraft-Programme: `os.date`, `os.setAlarm`, `os.cancelAlarm`, `os.unloadAPI` und Baustein „Echtes Datum“ (`ClockApi`, Test `uhr`)
+- [x] `/crazypc voice`: Simple Voice Chat für CrazyPC aus- und einschalten oder nur bestimmten Spielern geben (auch in der Config, Abschnitt `voice`); wer nicht darf, hört Musik über Minecraft. Test `voice_erlaubnis`
+- [x] 32 Erfolge im eigenen Reiter (`tools/assets/gen_advancements.py`, Auslöser `crazypc:action` in `ModTriggers`), deutsch und englisch. Test `erfolge`
 - [x] Wiki: `hw.getCpuUsage()` liefert Prozent (0–100)
 
 ## Keycard, Nummernpad und Fassaden (24.12.2026)

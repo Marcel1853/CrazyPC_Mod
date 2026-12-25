@@ -1,0 +1,27 @@
+{
+  "parent": "crazypc:computer",
+  "criteria": {
+    "done": {
+      "trigger": "crazypc:action",
+      "conditions": {
+        "action": "boot"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:advanced_computer"
+    },
+    "title": {
+      "translate": "advancements.crazypc.boot.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.boot.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

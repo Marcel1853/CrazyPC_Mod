@@ -1,0 +1,34 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "crazypc:network_switch",
+              "crazypc:network_router"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:network_switch"
+    },
+    "title": {
+      "translate": "advancements.crazypc.network.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.network.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

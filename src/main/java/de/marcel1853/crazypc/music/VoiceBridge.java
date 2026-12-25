@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.music;
 
+import de.marcel1853.crazypc.config.CrazyConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,7 +36,7 @@ public final class VoiceBridge {
         default boolean near(ServerLevel level, List<BlockPos> spots, int range) {
             for (ServerPlayer p : level.players()) {
                 for (BlockPos s : spots) {
-                    if (p.distanceToSqr(s.getX() + 0.5, s.getY() + 0.5, s.getZ() + 0.5) <= (double) range * range && hears(p)) return true;
+                    if (p.distanceToSqr(s.getX() + 0.5, s.getY() + 0.5, s.getZ() + 0.5) <= (double) range * range && VoiceBridge.hears(p)) return true;
                 }
             }
             return false;
@@ -60,7 +61,7 @@ public final class VoiceBridge {
 
     static boolean near(ServerLevel level, List<BlockPos> spots, int range) {
         Impl i = impl;
-        return i != null && i.near(level, spots, range);
+        return i != null && CrazyConfig.voiceEnabled() && i.near(level, spots, range);
     }
 
     /** Telefongespräch verbinden; ohne Voice-Chat passiert nichts. */
@@ -74,8 +75,17 @@ public final class VoiceBridge {
         if (i != null) i.hangUp(a, b);
     }
 
+    public static boolean installed() {
+        return impl != null;
+    }
+
+    /** Hat der Server diesem Spieler den Voice-Chat für CrazyPC erlaubt? */
+    public static boolean allowed(ServerPlayer p) {
+        return CrazyConfig.voiceAllowed(p.getGameProfile().name());
+    }
+
     public static boolean hears(ServerPlayer p) {
         Impl i = impl;
-        return i != null && i.hears(p);
+        return i != null && allowed(p) && i.hears(p);
     }
 }

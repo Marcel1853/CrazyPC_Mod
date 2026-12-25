@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:broken_part"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:broken_part"
+    },
+    "title": {
+      "translate": "advancements.crazypc.burnt.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.burnt.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

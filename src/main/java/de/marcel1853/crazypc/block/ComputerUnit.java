@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.core.init.ModTriggers;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.ComputerHeat;
 import de.marcel1853.crazypc.computer.ComputerHost;
@@ -286,7 +287,7 @@ public final class ComputerUnit implements ComputerHost {
         Computer c = getComputer();
         c.language = player.clientInformation().language();
         if (!c.isOn()) c.turnOn();
-        viewers.add(player.getUUID());
+        addViewer(player);
         PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true));
     }
 
@@ -295,8 +296,12 @@ public final class ComputerUnit implements ComputerHost {
         if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
         getComputer().language = player.clientInformation().language();
         if (!getComputer().isOn()) getComputer().turnOn();
-        viewers.add(player.getUUID());
+        addViewer(player);
         PacketDistributor.sendToPlayer(player, new KeyboardPayload(owner.ownerPos(), slot), UnitStats.payload(this, false));
+    }
+
+    public void addViewer(Player player) {
+        viewers.add(player.getUUID());
     }
 
     public void removeViewer(Player player) {
@@ -336,6 +341,7 @@ public final class ComputerUnit implements ComputerHost {
         if (wasOn != on) {
             wasOn = on;
             owner.markDirty();
+            if (on) award(level, ModTriggers.BOOT);
         }
         owner.onRunningChanged(this, on);
 
@@ -352,6 +358,15 @@ public final class ComputerUnit implements ComputerHost {
             });
         }
         statsDirty = false;
+    }
+
+    private void award(ServerLevel level, String action) {
+        for (UUID id : viewers) ModTriggers.action(level.getServer().getPlayerList().getPlayer(id), action);
+    }
+
+    @Override
+    public void programSaved() {
+        if (getLevel() instanceof ServerLevel level) award(level, ModTriggers.PROGRAM);
     }
 
     // ------------------------------------------------------------------ Lebenszyklus und Speichern

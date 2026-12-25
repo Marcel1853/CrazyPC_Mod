@@ -1,0 +1,35 @@
+{
+  "parent": "crazypc:network",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:server_rack"
+          },
+          {
+            "items": "crazypc:server_blade"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:server_rack"
+    },
+    "title": {
+      "translate": "advancements.crazypc.server.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.server.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

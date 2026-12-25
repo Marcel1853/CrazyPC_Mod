@@ -121,6 +121,7 @@ final class FsApi {
                     if (!closed[0]) {
                         flush.call(s, Lua.NONE);
                         closed[0] = true;
+                        if (path.endsWith(".lua")) c.runMain(() -> c.host.programSaved());
                     }
                     return Lua.NONE;
                 });

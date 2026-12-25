@@ -27,6 +27,18 @@ If the mod **Simple Voice Chat** is installed on the server and the client, your
 
 > On a dedicated server (not single player) only MP3 and WAV go through the voice chat; OGG songs use the download there.
 
+**For server owners:** Music through the voice chat costs the server computing time. These commands limit it, they take effect at once and are saved:
+
+| Command | Effect |
+|---|---|
+| `/crazypc voice` | shows what currently applies |
+| `/crazypc voice off` / `on` | voice chat for CrazyPC off or on; off means music plays through Minecraft |
+| `/crazypc voice listed` | only players on the list use the voice chat |
+| `/crazypc voice everyone` | everyone again |
+| `/crazypc voice add <player>` / `remove <player>` | change the list |
+
+Players who are not on the list still hear the music, just through the download. Talking to friends always works, Simple Voice Chat handles that itself.
+
 ## Receiving broadcasts
 The button on the right switches between **playing** your own music ("Abspielen") and **receiving** ("Empfang"). While receiving, set a frequency from 1 to 99 with the **−** and **+** buttons, or with the mouse wheel over the display (hold Shift for steps of ten). The radio then plays along with whatever a computer sends on that frequency.
 

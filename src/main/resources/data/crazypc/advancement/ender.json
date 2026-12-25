@@ -1,0 +1,32 @@
+{
+  "parent": "crazypc:radio",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:ender_transmitter"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:ender_transmitter"
+    },
+    "title": {
+      "translate": "advancements.crazypc.ender.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.ender.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

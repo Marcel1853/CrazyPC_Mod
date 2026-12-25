@@ -130,7 +130,8 @@ local function banner()
   if c then term.setTextColor(colors.lightBlue) end
   write("CrazyOS")
   if c then term.setTextColor(colors.gray) end
-  print("  " .. os.version():gsub("^CrazyOS%s*", "") .. "  ·  Computer #" .. os.getComputerID())
+  print("  " .. os.version():gsub("^CrazyOS%s*", "") .. "  ·  Computer #" .. os.getComputerID()
+    .. (os.getDriveID() and "  ·  " .. tr("Laufwerk") .. " #" .. os.getDriveID() or ""))
   local parts = hw.getParts()
   print("CPU " .. tostring(parts.cpu) .. "  ·  RAM " .. #parts.ram .. "×  ·  " .. tostring(parts.storage or tr("kein Speicher")))
   if c then term.setTextColor(colors.lightGray) end

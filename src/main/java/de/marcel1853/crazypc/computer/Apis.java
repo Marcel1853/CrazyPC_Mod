@@ -134,6 +134,7 @@ public final class Apis {
             c.cancelTimer(checkInt(a, 0, "cancelTimer"));
             return Lua.NONE;
         });
+        ClockApi.install(api, c);
         reg(api, "translate", (s, a) -> ret(tr(checkString(a, 0, "translate"))));
         reg(api, "getLanguage", (s, a) -> ret(de.marcel1853.crazypc.Lang.german() ? "de" : "en"));
         reg(api, "clock", (s, a) -> ret(c.getTicksRunning() * 0.05));
@@ -154,6 +155,10 @@ public final class Apis {
         });
         reg(api, "getComputerID", (s, a) -> ret((double) c.getId()));
         api.put("computerID", api.get("getComputerID"));
+        reg(api, "getDriveID", (s, a) -> {
+            Hardware hw = c.hardware();
+            return ret(hw == null || hw.storage() == null || hw.storageId() < 0 ? null : (double) hw.storageId());   // so heißt auch der Ordner in der Welt
+        });
         reg(api, "getComputerLabel", (s, a) -> ret(c.host.getLabel()));
         api.put("computerLabel", api.get("getComputerLabel"));
         reg(api, "setComputerLabel", (s, a) -> {

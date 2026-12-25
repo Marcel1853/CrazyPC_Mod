@@ -7,10 +7,9 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Veröffentlichung 0.0.1
 
-- [ ] Modrinth: Regeln verbieten Projekte, die überwiegend aus KI-Inhalten bestehen – Marcel entscheidet, ob und wie er dort anfragt
-- [ ] Mod-Seiten-Bild ohne KI (für Modrinth Pflicht); `docs/veroeffentlichung/logo_400.png` ist von Claude gemacht
+- [ ] Veröffentlicht wird erstmal nur auf CurseForge, Zeitpunkt offen (Marcel, 25.12.). Modrinth nicht: verbietet Projekte überwiegend aus KI-Inhalten
 - [ ] Mit zwei echten Spielern auf einem Server testen (Sicherheitsblock, private Funkbrücke, gemeinsamer Computer)
-- [ ] Import einmal mit echter Datei von GitHub und Pastebin testen
+- [ ] Import einmal mit echter Datei von GitHub testen (Pastebin geht, 25.12.)
 
 ## Rezepte und Maschinen
 
@@ -19,6 +18,7 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Im Spiel ansehen
 
+- [ ] Erfolge: Reiter, Reihenfolge und Symbole im Spiel ansehen (Taste L)
 - [ ] Marcels Urteil: neue Leitungen, Leitungs-Items, Itemleitung, Schraubenschlüssel und Anschlussfenster
 - [ ] Marcels Urteil: Farbadapter, Switch und Router mit Strom, neue Namen, englische Fassung (von Claude am 24.12. angesehen)
 - [ ] Radio: Einstieg mitten im Lied; eigene Lieder über Simple Voice Chat

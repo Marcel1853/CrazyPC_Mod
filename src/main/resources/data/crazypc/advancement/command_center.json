@@ -1,0 +1,32 @@
+{
+  "parent": "crazypc:server",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:holo_console"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:holo_console"
+    },
+    "title": {
+      "translate": "advancements.crazypc.command_center.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.command_center.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

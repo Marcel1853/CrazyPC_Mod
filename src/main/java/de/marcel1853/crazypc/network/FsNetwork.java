@@ -47,6 +47,7 @@ public final class FsNetwork {
                 case FsRequestPayload.WRITE -> {
                     fs.write(path, p.arg(), false);
                     c.queueEvent("file_saved", path);
+                    de.marcel1853.crazypc.core.init.ModTriggers.saved(player, path, p.arg());
                     reply(player, p, path, true, "", List.of());
                 }
                 case FsRequestPayload.MKDIR -> {

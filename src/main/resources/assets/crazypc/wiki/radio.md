@@ -27,6 +27,18 @@ Ist die Mod **Simple Voice Chat** auf Server und Client installiert, läuft dein
 
 > Auf einem reinen Server (ohne Einzelspieler) gehen über den Voice-Chat nur MP3 und WAV; OGG-Lieder laufen dort über den Download.
 
+**Für Serverbetreiber:** Musik über den Voice-Chat kostet den Server Rechenzeit. Mit diesen Befehlen begrenzt du das, sie wirken sofort und bleiben gespeichert:
+
+| Befehl | Wirkung |
+|---|---|
+| `/crazypc voice` | zeigt, was gerade gilt |
+| `/crazypc voice off` / `on` | Voice-Chat für CrazyPC aus oder ein; aus heißt: Musik läuft über Minecraft |
+| `/crazypc voice listed` | nur Spieler auf der Liste nutzen den Voice-Chat |
+| `/crazypc voice everyone` | wieder alle |
+| `/crazypc voice add <Spieler>` / `remove <Spieler>` | Liste ändern |
+
+Wer nicht auf der Liste steht, hört die Musik trotzdem, nur eben über den Download. Mit Freunden reden geht immer, das regelt Simple Voice Chat selbst.
+
 ## Funk empfangen
 Mit dem rechten Knopf wechselst du zwischen **Abspielen** (eigene Musik) und **Empfang**. Im Empfang stellst du mit **−** und **+** eine Frequenz von 1 bis 99 ein, oder mit dem Mausrad über der Anzeige (mit Umschalt in Zehnerschritten). Das Radio spielt dann mit, was ein Computer auf dieser Frequenz sendet.
 

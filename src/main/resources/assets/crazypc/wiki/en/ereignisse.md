@@ -19,6 +19,7 @@ With a name it waits for a specific one: `os.pullEvent("key")`.
 | `monitor_scroll` | sneak + mouse wheel on the monitor – with side, direction, otherwise as above |
 | `monitor_resize` | a monitor changed its size |
 | `timer` | a timer from `os.startTimer(seconds)` has run out |
+| `alarm` | the Minecraft time from `os.setAlarm(time)` has been reached, e.g. `18.5` for 18:30 |
 | `redstone` | a [redstone](redstone) input changed |
 | `peripheral`, `peripheral_detach` | a device was attached or removed |
 | `disk`, `disk_eject` | medium inserted into or ejected from the [drive](laufwerk) |

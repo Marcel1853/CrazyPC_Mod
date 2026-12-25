@@ -1,0 +1,32 @@
+{
+  "parent": "crazypc:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:chunk_anchor"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:chunk_anchor"
+    },
+    "title": {
+      "translate": "advancements.crazypc.bunker.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.bunker.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

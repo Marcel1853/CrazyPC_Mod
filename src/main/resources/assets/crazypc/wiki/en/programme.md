@@ -40,7 +40,7 @@ The address can be a Pastebin code, a GitHub page or simply `user/project/file.l
 |---|---|
 | `hw` | parts, power and temperature – `hw watch` updates continuously |
 | `strom` | power usage of all devices in the network – `strom watch` updates continuously |
-| `id`, `label <name>` | number and name of the computer |
+| `id`, `label <name>` | number and name of the computer, number of the drive |
 | `peripherals` | which devices are attached |
 | `time`, `clear`, `echo` | time, clear screen, print text |
 | `reboot`, `shutdown` | restart, switch off |

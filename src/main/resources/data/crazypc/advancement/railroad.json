@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:network",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:rail_signal"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:rail_signal"
+    },
+    "title": {
+      "translate": "advancements.crazypc.railroad.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.railroad.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:generator"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:generator"
+    },
+    "title": {
+      "translate": "advancements.crazypc.generator.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.generator.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

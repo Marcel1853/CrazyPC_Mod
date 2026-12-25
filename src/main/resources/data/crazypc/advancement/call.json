@@ -1,0 +1,27 @@
+{
+  "parent": "crazypc:radio",
+  "criteria": {
+    "done": {
+      "trigger": "crazypc:action",
+      "conditions": {
+        "action": "call"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:phone"
+    },
+    "title": {
+      "translate": "advancements.crazypc.call.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.call.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

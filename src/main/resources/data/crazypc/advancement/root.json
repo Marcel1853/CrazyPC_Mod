@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "crazypc:manual",
+              "crazypc:raw_tin",
+              "crazypc:raw_silver",
+              "crazypc:tin_ingot",
+              "crazypc:silver_ingot",
+              "crazypc:rubber_resin",
+              "crazypc:computer",
+              "crazypc:advanced_computer",
+              "crazypc:tower"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:computer"
+    },
+    "title": {
+      "translate": "advancements.crazypc.root.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.root.description"
+    },
+    "background": "crazypc:block/computer_v2_pcb",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

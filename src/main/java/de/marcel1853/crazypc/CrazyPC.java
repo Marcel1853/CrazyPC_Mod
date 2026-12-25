@@ -44,6 +44,7 @@ public class CrazyPC {
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
+        de.marcel1853.crazypc.core.init.ModTriggers.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
 
@@ -60,6 +61,7 @@ public class CrazyPC {
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.machine.MachineRecipes::sync);
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
         de.marcel1853.crazypc.showcase.ShowcaseCommand.register(NeoForge.EVENT_BUS);
+        de.marcel1853.crazypc.music.VoiceCommand.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
     }
 

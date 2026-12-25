@@ -745,6 +745,8 @@
   "Treffer": "Results",
   "Typ": "Type",
   "USB-Stick": "USB stick",
+  "Echtes Datum": "Real Date",
+  "Echtes Datum und Uhrzeit als Text: %d Tag, %m Monat, %Y Jahr, %H Stunde, %M Minute, %S Sekunde": "Real date and time as text: %d day, %m month, %Y year, %H hour, %M minute, %S second",
   "Uhrzeit": "Time of Day",
   "Umbenannt": "Renamed",
   "Umbenennen": "Rename",

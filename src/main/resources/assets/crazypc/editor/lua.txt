@@ -39,6 +39,7 @@ isPresent(seite)|isPresent(side)|ist dort ein Gerät?|is there a device?
 wrap(seite)|wrap(side)|Gerät an dieser Seite benutzen|use the device on this side
 find(typ)|find(type)|erstes Gerät dieser Art, sonst nil|first device of this kind, otherwise nil
 call(seite, funktion, …)|call(side, function, …)|Funktion eines Geräts direkt aufrufen|call a device function directly
+getName(gerät)|getName(device)|Seite oder Name eines Geräts aus wrap oder find|side or name of a device from wrap or find
 [term]
 write(text)||Text an der Cursorposition|text at the cursor position
 blit(text, farben, hintergrund)|blit(text, colors, background)|Text mit Farbe je Zeichen (0–f)|text with a color per character (0–f)
@@ -77,6 +78,7 @@ getDrive(pfad)|getDrive(path)|auf welchem Medium liegt das?|which medium holds i
 getSize(pfad)|getSize(path)|Größe in Byte|size in bytes
 getFreeSpace(pfad)|getFreeSpace(path)|freier Platz in Byte|free space in bytes
 getCapacity(pfad)|getCapacity(path)|gesamter Platz in Byte|total space in bytes
+find(muster)|find(pattern)|Dateien suchen, * steht für beliebig viele Zeichen|find files, * stands for any number of characters
 [file]
 readAll()||alles lesen|read everything
 readLine()||nächste Zeile, am Ende nil|next line, nil at the end
@@ -191,6 +193,9 @@ combine(…)||Farben zusammenfassen|combine colors
 subtract(farben, …)|subtract(colors, …)|Farben herausnehmen|take colors out
 test(farben, farbe)|test(colors, color)|ist die Farbe dabei?|is the color included?
 toBlit(farbe)|toBlit(color)|Zeichen 0–f für term.blit|character 0–f for term.blit
+fromBlit(ziffer)|fromBlit(digit)|Farbe zu einer Ziffer von blit (0–f)|color for a blit digit (0–f)
+packRGB(rot, grün, blau)|packRGB(red, green, blue)|Farbe aus drei Anteilen von 0 bis 1|color from three parts from 0 to 1
+unpackRGB(farbe)|unpackRGB(color)|die drei Anteile einer Farbe|the three parts of a color
 [textutils]
 serialize(wert)|serialize(value)|Tabelle in Text verwandeln|turn a table into text
 unserialize(text)||Text wieder in eine Tabelle verwandeln|turn text back into a table
@@ -200,6 +205,7 @@ slowPrint(text)||Text langsam tippen|type text slowly
 slowWrite(text)||wie slowPrint ohne neue Zeile|like slowPrint without a new line
 pagedPrint(text)||langen Text seitenweise zeigen|show long text page by page
 tabulate(…)||Listen als Tabelle ausgeben|print lists as a table
+unserializeJSON(text)||JSON lesen, z. B. aus dem Internet; sonst nil und der Grund|read JSON, e.g. from the internet; otherwise nil and the reason
 [parallel]
 waitForAll(funktion, …)|waitForAll(func, …)|mehrere gleichzeitig, bis alle fertig sind|run several at once until all are done
 waitForAny(funktion, …)|waitForAny(func, …)|mehrere gleichzeitig, bis eine fertig ist|run several at once until one is done
@@ -327,6 +333,42 @@ prev(text, position)||Position vor dem letzten Zeichen|position before the last 
 load(datei)|load(file)|Bild aus der App Malen laden (.img)|load an image from the Paint app (.img)
 save(datei, bild)|save(file, image)|Bild speichern|save an image
 size(bild)|size(image)|Breite, Höhe|width, height
+[window]
+create(schirm, x, y, breite, höhe, sichtbar)|create(screen, x, y, width, height, visible)|Fenster auf einem Bildschirm, z. B. term.current()|window on a screen, e.g. term.current()
+[paintutils]
+drawPixel(x, y, farbe)|drawPixel(x, y, color)|ein Feld färben|color one cell
+drawLine(x1, y1, x2, y2, farbe)|drawLine(x1, y1, x2, y2, color)|Linie|line
+drawBox(x1, y1, x2, y2, farbe)|drawBox(x1, y1, x2, y2, color)|Rahmen|outline of a box
+drawFilledBox(x1, y1, x2, y2, farbe)|drawFilledBox(x1, y1, x2, y2, color)|gefülltes Rechteck|filled box
+parseImage(text)||Bild aus Text lesen, je Ziffer eine Farbe|read an image from text, one color per digit
+loadImage(datei)|loadImage(file)|Bild laden|load an image
+drawImage(bild, x, y)|drawImage(image, x, y)|Bild zeichnen|draw an image
+[vector]
+new(x, y, z)||Punkt oder Richtung im Raum; rechnen mit + - * /|point or direction in space; calculate with + - * /
+[settings]
+get(name, ersatz)|get(name, default)|Einstellung lesen|read a setting
+set(name, wert)|set(name, value)|Einstellung ändern; settings.save() nicht vergessen|change a setting; remember settings.save()
+unset(name)||Einstellung zurücksetzen|reset a setting
+define(name, optionen)|define(name, options)|Einstellung beschreiben: default, type, description|describe a setting: default, type, description
+undefine(name)||Beschreibung entfernen|remove the description
+getDetails(name)||Wert und Beschreibung|value and description
+getNames()||alle Einstellungen|all settings
+clear()||alle Einstellungen löschen|delete all settings
+load(datei)|load(file)|aus Datei laden, sonst .settings|load from a file, otherwise .settings
+save(datei)|save(file)|speichern, sonst in .settings|save, otherwise to .settings
+[bit32]
+band(…)||und|and
+bor(…)||oder|or
+bxor(…)||entweder oder|exclusive or
+bnot(zahl)|bnot(number)|alle Bits umdrehen|flip all bits
+btest(…)||ist ein gemeinsames Bit gesetzt?|is a common bit set?
+lshift(zahl, stellen)|lshift(number, places)|nach links schieben|shift left
+rshift(zahl, stellen)|rshift(number, places)|nach rechts schieben|shift right
+arshift(zahl, stellen)|arshift(number, places)|nach rechts, Vorzeichen bleibt|shift right, keep the sign
+lrotate(zahl, stellen)|lrotate(number, places)|nach links drehen|rotate left
+rrotate(zahl, stellen)|rrotate(number, places)|nach rechts drehen|rotate right
+extract(zahl, stelle, breite)|extract(number, position, width)|Bits herauslesen|read some bits
+replace(zahl, wert, stelle, breite)|replace(number, value, position, width)|Bits ersetzen|replace some bits
 [@monitor]
 write(text)||Text an der Cursorposition|text at the cursor position
 blit(text, farben, hintergrund)|blit(text, colors, background)|Text mit Farbe je Zeichen (0–f)|text with a color per character (0–f)

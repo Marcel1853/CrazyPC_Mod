@@ -23,3 +23,13 @@ term.setTextColor(colors.white)
 | `redirect(target)` | redirect output, e.g. to a monitor |
 
 > Note: Real colors only exist with a [graphics card](gpu). Without one they appear as grayscale – your program still runs.
+
+## Windows and images
+```lua
+local w = window.create(term.current(), 5, 3, 20, 6)
+w.setBackgroundColor(colors.blue)
+w.clear()
+w.write("My window")
+paintutils.drawBox(2, 2, 26, 9, colors.lime)
+```
+A window remembers its content. `setVisible(false)` and `setVisible(true)` hide and show it, and after `term.redirect(w)` even `print` writes into it.

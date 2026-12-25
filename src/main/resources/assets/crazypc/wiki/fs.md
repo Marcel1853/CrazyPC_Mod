@@ -24,3 +24,14 @@ Statt `"w"` (überschreiben) gibt es `"a"` zum Anhängen.
 | `combine(a, b)`, `getName(pfad)` | Pfade bauen und zerlegen |
 
 > Hinweis: Der Ordner `rom` enthält die mitgelieferten Programme und ist schreibgeschützt. Medien aus dem [Laufwerk](laufwerk) findest du unter `disk`.
+
+## Einstellungen und JSON
+```lua
+settings.set("name", "Alex")
+settings.save()
+print(settings.get("name", "niemand"))
+
+local daten = textutils.unserializeJSON('{"punkte": 12}')
+print(daten.punkte)
+```
+`settings` merkt sich Werte über einen Neustart, sobald du `save()` aufrufst. `fs.find("*.lua")` sucht Dateien.

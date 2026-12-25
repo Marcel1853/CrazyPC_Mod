@@ -23,3 +23,13 @@ term.setTextColor(colors.white)
 | `redirect(ziel)` | Ausgabe z. B. auf einen Monitor umleiten |
 
 > Hinweis: Echte Farben gibt es nur mit [Grafikkarte](gpu). Ohne erscheinen sie als Graustufen – dein Programm läuft trotzdem.
+
+## Fenster und Bilder
+```lua
+local w = window.create(term.current(), 5, 3, 20, 6)
+w.setBackgroundColor(colors.blue)
+w.clear()
+w.write("Mein Fenster")
+paintutils.drawBox(2, 2, 26, 9, colors.lime)
+```
+Ein Fenster merkt sich seinen Inhalt. Mit `setVisible(false)` und `setVisible(true)` versteckst und zeigst du es, und mit `term.redirect(w)` schreibt auch `print` hinein.

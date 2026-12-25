@@ -125,6 +125,7 @@ public final class CrazyGameTests {
             add(r, "farbadapter", ConnectorTests::adapter);
             add(r, "internet", WebTests::internet);
             add(r, "uhr", ClockTests::uhr);
+            add(r, "lua_bibliotheken", LibraryTests::bibliotheken);
             add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
             add(r, "erfolge", AdvancementTests::erfolge);
             add(r, "oberflaechen", InterfaceTests::sticks);

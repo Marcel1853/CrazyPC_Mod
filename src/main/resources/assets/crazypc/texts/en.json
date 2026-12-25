@@ -1466,5 +1466,13 @@
   "zeit": "time",
   "witz": "joke",
   "würfel": "dice",
-  "münze": "coin"
+  "münze": "coin",
+  "window.create: Bildschirm erwartet": "window.create: screen expected",
+  "window.create: term.current() statt term verwenden": "window.create: use term.current() instead of term",
+  "window.create: Zahlen für Platz und Größe erwartet": "window.create: numbers expected for position and size",
+  "blit: drei Texte erwartet": "blit: three strings expected",
+  "settings: Name muss Text sein": "settings: name must be a string",
+  "settings: falscher Wert für ": "settings: wrong value for ",
+  "Fehler im JSON an Stelle ": "JSON error at position ",
+  "unserializeJSON: Text erwartet": "unserializeJSON: string expected"
 }

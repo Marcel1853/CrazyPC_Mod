@@ -24,6 +24,21 @@ function colors.toBlit(c)
   return ("0123456789abcdef"):sub(i + 1, i + 1)
 end
 
+function colors.fromBlit(hex)
+  local n = type(hex) == "string" and #hex == 1 and tonumber(hex, 16)
+  return n and 1 << n or nil
+end
+
+-- Farbe aus drei Anteilen von 0 bis 1, z. B. für gpu.setPaletteColor
+function colors.packRGB(r, g, b)
+  local function part(v) return math.floor(math.max(0, math.min(1, v)) * 255 + 0.5) end
+  return part(r) << 16 | part(g) << 8 | part(b)
+end
+
+function colors.unpackRGB(rgb)
+  return (rgb >> 16 & 255) / 255, (rgb >> 8 & 255) / 255, (rgb & 255) / 255
+end
+
 colours = colors
 
 -- Tastencodes (GLFW)

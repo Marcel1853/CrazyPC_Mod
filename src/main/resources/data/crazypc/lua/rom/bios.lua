@@ -347,6 +347,17 @@ function require(name)
 end
 
 -- Peripherie-Hilfen
+local wrap = peripheral.wrap
+function peripheral.wrap(side)
+  local p = wrap(side)
+  return p and setmetatable(p, {name = side})
+end
+
+function peripheral.getName(device)
+  local m = type(device) == "table" and getmetatable(device)
+  return type(m) == "table" and m.name or nil
+end
+
 function peripheral.find(kind, filter)
   local found = {}
   for _, side in ipairs(peripheral.getNames()) do
@@ -363,6 +374,34 @@ for _, file in ipairs(fs.list("rom/apis")) do
   local f, err = loadfile("rom/apis/" .. file, _G)
   if f then f() else printError(err) end
 end
+
+-- Dateien suchen: * steht für beliebig viele Zeichen, ? für eins, z. B. fs.find("programme/*.lua")
+function fs.find(pattern)
+  local found = {""}
+  for part in pattern:gmatch("[^/]+") do
+    local wild = part:find("[*?]")
+    local match = "^" .. part:gsub("[^%w*?]", "%%%0"):gsub("%*", ".*"):gsub("%?", ".") .. "$"
+    local next = {}
+    for _, dir in ipairs(found) do
+      if not wild then
+        local p = fs.combine(dir, part)
+        if fs.exists(p) then next[#next + 1] = p end
+      elseif fs.isDir(dir) then
+        for _, f in ipairs(fs.list(dir)) do if f:find(match) then next[#next + 1] = fs.combine(dir, f) end end
+      end
+    end
+    found = next
+  end
+  return found
+end
+
+-- Selten gebrauchte Bibliotheken lädt erst der erste Zugriff; das spart Arbeitsspeicher und Zeit beim Start
+setmetatable(_G, {__index = function(_, name)
+  local path = type(name) == "string" and name:find("^%w+$") and "rom/bedarf/" .. name .. ".lua"
+  if not path or not fs.exists(path) then return nil end
+  loadfile(path, _G)()
+  return rawget(_G, name)
+end})
 
 -- Shell starten
 term.setTextColor(colors.white)

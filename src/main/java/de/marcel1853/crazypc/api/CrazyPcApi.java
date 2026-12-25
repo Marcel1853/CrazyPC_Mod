@@ -37,7 +37,7 @@ public final class CrazyPcApi {
 
     private static final Map<String, Consumer<LuaMethods>> LIBRARIES = new ConcurrentHashMap<>();
     private static final Set<String> RESERVED = Set.of("term", "fs", "os", "redstone", "rs", "peripheral", "hw", "gpu", "network", "music",
-            "broadcast", "enet", "string", "table", "math", "coroutine", "colors", "colours", "keys", "textutils", "parallel", "package",
+            "broadcast", "enet", "string", "table", "math", "coroutine", "colors", "colours", "keys", "textutils", "window", "paintutils", "vector", "settings", "parallel", "package",
             "require", "shell", "bit32", "utf8", "debug", "io", "_G", "_ENV");
 
     private CrazyPcApi() {

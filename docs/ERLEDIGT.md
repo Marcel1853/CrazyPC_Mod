@@ -592,3 +592,4 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
   build <spieler>` für einen anderen Besitzer (auch von der Konsole), `/crazypc showcase remove confirm` räumt ab. Baut nur auf leerer Fläche.
   Bauplan ändern: `tools/assets/gen_showcase.py`; Programme (auch die Spiele): `rom/demos`, zweisprachig. Test: `ausstellung`
 - Testserver: Eingang bei 330 −60 560
+- [x] Bibliotheken für ComputerCraft-Programme: `window`, `paintutils`, `vector`, `settings`, `bit32` (laden erst bei Bedarf), dazu `textutils.unserializeJSON`, `fs.find`, `peripheral.getName`, `colors.fromBlit/packRGB/unpackRGB` (25.12.)

@@ -24,3 +24,14 @@ Instead of `"w"` (overwrite) there is `"a"` to append.
 | `combine(a, b)`, `getName(path)` | build and split paths |
 
 > Note: The folder `rom` contains the bundled programs and is read-only. Media from the [drive](laufwerk) are found under `disk`.
+
+## Settings and JSON
+```lua
+settings.set("name", "Alex")
+settings.save()
+print(settings.get("name", "nobody"))
+
+local data = textutils.unserializeJSON('{"points": 12}')
+print(data.points)
+```
+`settings` keeps values across a restart once you call `save()`. `fs.find("*.lua")` finds files.

@@ -100,6 +100,11 @@ WORDS += [(r"\.neighborChanged\((\w+|[\w.]+\([^()]*\)), ([^;]*?), null\)", r".ne
 # Kartenfarben: Rot und Blau sind in 1.21.1 vertauscht
 WORDS += [(r"(?<![\w.])MapColor\.getColorFromPackedId\(", P + "PortUtil.mapColor(")]
 
+# Tasten kommen in 1.21.1 schon als GLFW-Codes, die Umrechnungstabelle entfällt
+WORDS += [(r"/\*\*\n \* Minecraft 26\.3 liefert Tasten als SDL(?:.|\n)*?\*/", "/** Tasten für die Computer (GLFW-Codes wie keys.* in Lua); 1.21.1 liefert sie schon so. */"),
+          (r"    private static final int\[\] TABLE = new int\[256\];(?:.|\n)*?(?=    /\*\* GLFW-Code)", ""),
+          (r"return key >= 0 && key < TABLE\.length \? TABLE\[key\] : -1;", "return key;")]
+
 # Spieltests
 T = "de.marcel1853.crazypc.gametest.PortTests."
 TESTS = [(r"@EventBusSubscriber\(modid = CrazyPC\.MODID\)", "@EventBusSubscriber(modid = CrazyPC.MODID, bus = EventBusSubscriber.Bus.MOD)"), (r"\b(gameMode|full)\.portUseItemOn\(", r"\1.useItemOn("), (r"\bh\.getBlockEntity\((?!h\))", T + "be(h, "), (r"\.get(Int|String|Boolean)Or\((\"\w+\"), [^()]*?\)", r".get\1(\2)"), (r"\bEntityTypes\b", "EntityType"), (r"\bRedstoneWireBlock\b", "RedStoneWireBlock"),

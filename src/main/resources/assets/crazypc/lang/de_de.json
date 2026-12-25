@@ -309,6 +309,8 @@
   "tooltip.crazypc.tablet_link": "Gekoppelt mit Computer #%s",
   "message.crazypc.tablet_paired": "Gekoppelt mit Computer #%s",
   "message.crazypc.tablet_unpaired": "Erst koppeln: Schleichen + Rechtsklick auf einen Computer",
+  "message.crazypc.tablet_empty": "Akku leer: Lade das Tablet in einer Powercell",
+  "tooltip.crazypc.tablet_charge": "Akku: %s %%",
   "message.crazypc.tablet_no_link": "Keine Verbindung: Der Computer muss laufen und über Funk erreichbar sein",
   "block.crazypc.rail_switch": "Weiche",
   "block.crazypc.rail_sensor": "Gleismelder",

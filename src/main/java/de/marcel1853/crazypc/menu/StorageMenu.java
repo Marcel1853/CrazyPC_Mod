@@ -1,23 +1,30 @@
 package de.marcel1853.crazypc.menu;
 
+import de.marcel1853.crazypc.block.PowerCellBlockEntity;
+import de.marcel1853.crazypc.block.StorageBlock;
 import de.marcel1853.crazypc.block.StorageBlockEntity;
 import de.marcel1853.crazypc.core.init.ModMenus;
+import de.marcel1853.crazypc.tablet.TabletItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Fenster für Powercell, Tank und Solarpanel: zeigt den ganzen Multiblock. Ohne Plätze, nur Werte. Große Zahlen gehen als
+ * Fenster für Powercell, Tank und Solarpanel: zeigt den ganzen Multiblock. Nur die Powercell hat einen Platz (Tablet laden). Große Zahlen gehen als
  * zwei 16-Bit-Hälften, weil Fensterwerte nur als short übertragen werden.
  */
 public class StorageMenu extends de.marcel1853.crazypc.port.PortMenu {
     public static final int DATA_COUNT = 14;   // Inhalt, Fassung, Fluss (je 2), Blöcke, Maße x/y/z, Merker, Erzeugung, Panels mit Sonne, Flüssigkeit
+
+    public static final int SLOT_X = 145, SLOT_Y = 70, INV_Y = 116;
 
     private final ContainerData data;
     public final BlockPos pos;
@@ -33,6 +40,16 @@ public class StorageMenu extends de.marcel1853.crazypc.port.PortMenu {
         this.pos = pos;
         this.be = be;
         addDataSlots(data);
+        boolean cellHere = be != null ? be instanceof PowerCellBlockEntity
+                : inv.player.level().getBlockState(pos).getBlock() instanceof StorageBlock b && b.kind == StorageBlock.Kind.POWER_CELL;
+        if (!cellHere) return;
+        addSlot(new Slot(be instanceof PowerCellBlockEntity cell ? cell.chargingCell().charger : new SimpleContainer(1), 0, SLOT_X, SLOT_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return stack.getItem() instanceof TabletItem;
+            }
+        });
+        addStandardInventorySlots(inv, 8, INV_Y);
     }
 
     public static int encode(StorageBlockEntity.Snapshot s, int index) {
@@ -105,9 +122,22 @@ public class StorageMenu extends de.marcel1853.crazypc.port.PortMenu {
         return data.get(12);
     }
 
+    /** Hat das Fenster einen Ladeplatz (Powercell)? */
+    public boolean charger() {
+        return !slots.isEmpty();
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        return ItemStack.EMPTY;
+        Slot slot = slots.get(index);
+        if (!slot.hasItem()) return ItemStack.EMPTY;
+        ItemStack stack = slot.getItem(), copy = stack.copy();
+        if (index == 0) {
+            if (!moveItemStackTo(stack, 1, slots.size(), true)) return ItemStack.EMPTY;
+        } else if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
+        if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+        else slot.setChanged();
+        return copy;
     }
 
     @Override

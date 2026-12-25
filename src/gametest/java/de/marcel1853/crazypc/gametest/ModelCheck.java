@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.gametest;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonParser;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import de.marcel1853.crazypc.CrazyPC;
 import java.util.HashMap;
@@ -61,8 +62,33 @@ final class ModelCheck {
         field.set(null, ImmutableMap.copyOf(all));
     }
 
+    /** Jede Klasse der Mod einmal laden: findet Fehler, die sonst erst beim Öffnen eines Fensters oder beim ersten Tastendruck auffallen. */
+    private static void classes(ModContainer mod) throws java.io.IOException {
+        var root = mod.getModInfo().getOwningFile().getFile().findResource("de/marcel1853/crazypc");
+        int ok = 0, bad = 0;
+        List<java.nio.file.Path> all;
+        try (var walk = java.nio.file.Files.walk(root)) {
+            all = walk.filter(p -> p.toString().endsWith(".class")).toList();
+        }
+        for (var p : all) {
+            String rel = root.relativize(p).toString().replace('/', '.');
+            if (rel.startsWith("compat.") || rel.startsWith("music.voice.") || rel.startsWith("gametest.")) continue;   // andere Mods fehlen hier
+            try {
+                Class.forName("de.marcel1853.crazypc." + rel.substring(0, rel.length() - 6), true, ModelCheck.class.getClassLoader());
+                ok++;
+            } catch (Throwable x) {
+                bad++;
+                CrazyPC.LOGGER.error("Klasse {} lädt nicht", rel, x);
+            }
+        }
+        for (int[] k : new int[][]{{InputConstants.KEY_A, 65}, {InputConstants.KEY_RETURN, 257}, {InputConstants.KEY_F1, 290}, {InputConstants.KEY_LSHIFT, 340}})
+            if (de.marcel1853.crazypc.client.KeyCodes.toComputer(k[0]) != k[1]) bad++;
+        CrazyPC.LOGGER.info("Klassenprüfung: {} geladen, {} Fehler", ok, bad);
+    }
+
     @SubscribeEvent
     static void check(GatherDataEvent event) throws Exception {
+        classes(event.getModContainer());
         var files = event.getResourceManager(PackType.CLIENT_RESOURCES);
         loaders(event.getModContainer());
         NamedRenderTypeManager.init();

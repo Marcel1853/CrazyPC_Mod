@@ -32,6 +32,7 @@ public final class RemoteConsoles {
 
     /** Bekommt ein Zuschauer weiter das Bild? Reißt die Verbindung eines Tablets, geht sein Fenster zu. */
     public static boolean stillWatching(ServerPlayer player, BlockPos unitPos) {
+        if (!de.marcel1853.crazypc.tablet.TabletItem.powered(player, unitPos)) return false;
         if (inReach(player, unitPos, 64)) return true;
         de.marcel1853.crazypc.tablet.TabletItem.lost(player, unitPos);
         return false;

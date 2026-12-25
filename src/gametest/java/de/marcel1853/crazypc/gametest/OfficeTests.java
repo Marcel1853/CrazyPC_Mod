@@ -4,16 +4,12 @@ import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.client.os.LuaLibrary;
 import de.marcel1853.crazypc.core.init.ModBlocks;
 import de.marcel1853.crazypc.core.init.ModComponents;
-import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.phone.Phone;
 import de.marcel1853.crazypc.phone.PhoneActionPayload;
 import de.marcel1853.crazypc.print.Poster;
 import de.marcel1853.crazypc.print.PrintText;
 import de.marcel1853.crazypc.print.Printer;
-import de.marcel1853.crazypc.security.PlayerRef;
-import de.marcel1853.crazypc.security.SecurityBlockEntity;
 import de.marcel1853.crazypc.station.StationBlock;
-import de.marcel1853.crazypc.tablet.TabletItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -36,10 +32,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
-/** Spieltests: Drucker, Fax, Telefon, Tablet, Rechen-Beschleuniger und breite Schriftzeichen. */
+/** Spieltests: Drucker, Fax, Telefon, Rechen-Beschleuniger und breite Schriftzeichen. */
 final class OfficeTests {
     private OfficeTests() {
     }
@@ -59,19 +54,19 @@ final class OfficeTests {
         return p;
     }
 
-    private static ServerPlayer player(GameTestHelper h, Vec3 rel) {
+    static ServerPlayer player(GameTestHelper h, Vec3 rel) {
         ServerPlayer p = h.makeMockServerPlayerInLevel();
         Vec3 at = h.absoluteVec(rel);
         p.setPos(at.x, at.y, at.z);
         return p;
     }
 
-    private static void leave(GameTestHelper h, ServerPlayer p) {
+    static void leave(GameTestHelper h, ServerPlayer p) {
         h.getLevel().getServer().getPlayerList().remove(p);
     }
 
     /** Computer mit Funkmodul auf der Südseite. */
-    private static ComputerBlockEntity withRadio(GameTestHelper h, BlockPos pos, int drive) {
+    static ComputerBlockEntity withRadio(GameTestHelper h, BlockPos pos, int drive) {
         ComputerBlockEntity be = TestRig.computer(h, pos, drive);
         TestRig.power(h, pos);
         h.setBlock(pos.south().below(), ModBlocks.CREATIVE_ENERGY.get());
@@ -275,58 +270,6 @@ final class OfficeTests {
 
     private static void press(ServerPlayer p, int action, int number, String text) {
         PhoneActionPayload.apply(p, new PhoneActionPayload(action, number, text));
-    }
-
-    /** Tablet: nur gekoppelt, bei laufendem Computer, in Funkreichweite und mit Erlaubnis des Sicherheitsblocks. */
-    static void tablet(GameTestHelper h) {
-        ComputerBlockEntity be = withRadio(h, PC, 9925);
-        BlockPos at = h.absolutePos(PC);
-        h.runAfterDelay(5, () -> {
-            ServerPlayer p = player(h, new Vec3(4.5, 1, 4.5));
-            try {
-                ItemStack t = new ItemStack(ModItems.TABLET.get());
-                p.setItemInHand(InteractionHand.MAIN_HAND, t);
-                h.assertTrue(!TabletItem.open(p, t), "ohne Kopplung geöffnet");
-                p.setShiftKeyDown(true);   // wie im Spiel: Schleichen + Rechtsklick darf nicht das Gehäuse öffnen
-                p.gameMode.useItemOn(p, h.getLevel(), t, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.NORTH, at, false));
-                h.assertTrue(t.has(ModComponents.TABLET.get()) && p.containerMenu == p.inventoryMenu, "nicht gekoppelt");
-                h.assertTrue(!TabletItem.open(p, t), "Computer ist aus");
-            } finally {
-                leave(h, p);
-            }
-            be.getComputer().turnOn();
-        });
-        h.runAfterDelay(60, () -> {
-            ServerPlayer near = player(h, new Vec3(4.5, 1, 4.5)), far = player(h, new Vec3(4.5, 1, 4.5)), none = player(h, new Vec3(4.5, 1, 4.5));
-            try {
-                for (ServerPlayer p : List.of(near, far)) {
-                    ItemStack t = new ItemStack(ModItems.TABLET.get());
-                    p.setItemInHand(InteractionHand.MAIN_HAND, t);
-                    TabletItem.pair(p, t, at, -1);
-                }
-                far.setPos(far.getX(), far.getY(), far.getZ() + 5000);
-                h.assertTrue(TabletItem.connected(near, at), "in Reichweite, aber keine Verbindung");
-                h.assertTrue(!TabletItem.connected(far, at), "Verbindung trotz 5000 Blöcken");
-                h.assertTrue(!TabletItem.connected(none, at), "Verbindung ohne Tablet");
-                NetTests.conduit(h, PC.east(), 14);
-                h.setBlock(PC.east(2), ModBlocks.SECURITY_BLOCK.get());
-                SecurityBlockEntity lock = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.east(2), SecurityBlockEntity.class);
-                lock.energy.set(SecurityBlockEntity.CAPACITY);
-                lock.setOwner(new PlayerRef(UUID.randomUUID(), "Fremder"));
-            } finally {
-                for (ServerPlayer p : List.of(near, far, none)) leave(h, p);
-            }
-        });
-        h.runAfterDelay(70, () -> {
-            ServerPlayer p = player(h, new Vec3(4.5, 1, 4.5));
-            try {
-                ItemStack t = new ItemStack(ModItems.TABLET.get());
-                h.assertTrue(!TabletItem.pair(p, t, at, -1), "Sicherheitsblock umgangen");
-            } finally {
-                leave(h, p);
-            }
-            h.succeed();
-        });
     }
 
     /** Eine Sekunde Stereo-Ton wird zu 8 kHz, 8 Bit, Mono. */

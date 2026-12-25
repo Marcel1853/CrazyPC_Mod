@@ -6,6 +6,12 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Akku fürs Tablet (Marcel, 25.12.2026)
+
+- [x] Das Tablet hat einen Akku (100.000 FE, gut 20 Minuten Bildschirm) und lädt im Fenster der Powercell. Kein Extra-Block, weil Marcel beides recht war und so nichts Neues gebaut werden muss
+- [x] Am Drucker ließ sich die Faxnummer nicht über die Tastatur eingeben (26.3)
+- [x] Fassung für 1.21.1: Absturz beim ersten Tastendruck im Terminal
+
 ## Fehler behoben (24.12.2026)
 
 - [x] Oberfläche „Schreibtisch“: offene Fenster galten für alle Computer gemeinsam, jetzt merkt sie sich jeder PC einzeln

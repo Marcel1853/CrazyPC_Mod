@@ -56,6 +56,10 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.tablet.TabletLink>> TABLET =
             COMPONENTS.registerComponentType("tablet", b -> b.persistent(de.marcel1853.crazypc.tablet.TabletLink.CODEC).networkSynchronized(de.marcel1853.crazypc.tablet.TabletLink.STREAM_CODEC));
 
+    /** Ladung des Tablets in FE; ohne Eintrag ist der Akku voll. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TABLET_CHARGE =
+            COMPONENTS.registerComponentType("tablet_charge", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** Einstellungen eines Netzwerkgeräts (Switch, Router, Funkbrücke, Netzwerkspeicher). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.netdev.NetConfig>> NET_CONFIG =
             COMPONENTS.registerComponentType("net_config", b -> b.persistent(de.marcel1853.crazypc.netdev.NetConfig.CODEC)

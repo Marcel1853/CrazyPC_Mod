@@ -26,6 +26,8 @@ Setze ein **Leitungs-Upgrade** in den Reiter der Stromleitung an einem beliebige
 ## Powercell
 Eine Powercell speichert **500 000 FE**. Stellst du mehrere nebeneinander oder übereinander, verschmelzen sie zu einer großen Batterie – bis **10 × 10 × 10** Blöcke. Die Fenster leuchten von unten nach oben, so weit die Batterie geladen ist.
 
+Im Fenster der Powercell lädst du auch dein [Tablet](tablet) auf.
+
 - **Rechtsklick** öffnet das Fenster: Ladung der ganzen Batterie, Laden bzw. Entladen pro Tick und Größe.
 
 ## Andere Mods

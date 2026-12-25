@@ -4,9 +4,11 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.menu.StorageMenu;
 import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
+import de.marcel1853.crazypc.tablet.TabletBattery;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
@@ -18,7 +20,7 @@ public class StorageScreen extends de.marcel1853.crazypc.port.PortContainerScree
     private static final int BAR_X = 8, BAR_Y = 22, BAR_W = 160, BAR_H = 20;
 
     public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 104);
+        super(menu, inventory, title, 176, menu.charger() ? 198 : 104);
     }
 
     private double fill() {
@@ -49,6 +51,13 @@ public class StorageScreen extends de.marcel1853.crazypc.port.PortContainerScree
             g.fill(mx, y + BAR_Y + BAR_H - 5, mx + 1, y + BAR_Y + BAR_H - 2, Theme.alpha(0xFFFFFFFF, 0x50));
         }
         g.fill(x + 8, y + 48, x + imageWidth - 8, y + 49, Theme.BORDER);
+        if (!menu.charger()) return;
+        int sx = x + StorageMenu.SLOT_X, sy = y + StorageMenu.SLOT_Y;
+        ItemStack tablet = menu.getSlot(0).getItem();
+        Theme.card(g, sx - 1, sy - 1, 18, 18, 3, Theme.SLOT, tablet.isEmpty() ? Theme.BORDER : POWER);
+        g.fill(x + 8, y + 107, x + imageWidth - 8, y + 108, Theme.BORDER);
+        for (int row = 0; row < 4; row++)
+            for (int col = 0; col < 9; col++) Theme.card(g, x + 7 + col * 18, y + StorageMenu.INV_Y - 1 + (row == 3 ? 58 : row * 18), 18, 18, 3, Theme.SLOT, Theme.BORDER);
     }
 
     @Override
@@ -88,6 +97,10 @@ public class StorageScreen extends de.marcel1853.crazypc.port.PortContainerScree
         String hint = menu.solar() ? menu.lit() + tr(" von ") + menu.blocks() + tr(" mit freiem Himmel") : !menu.tank() ? tr("Je Block bis 10.000 FE/t")
                 : amount <= 0 ? tr("Füllen: Eimer anklicken") : menu.coolant() ? tr("Pumpe kühlt 50 % stärker") : tr("Leerer Eimer: abfüllen");
         g.text(font, hint, 8, 90, Theme.MUTED, false);
+        if (!menu.charger()) return;
+        ItemStack tablet = menu.getSlot(0).getItem();   // über dem Ladeplatz: Ladung, sonst wofür er da ist
+        String label = tablet.isEmpty() ? tr("Tablet") : (int) (TabletBattery.get(tablet) * 100L / TabletBattery.CAPACITY) + " %";
+        g.text(font, label, StorageMenu.SLOT_X + 8 - font.width(label) / 2, StorageMenu.SLOT_Y - 11, tablet.isEmpty() ? Theme.MUTED : POWER, false);
     }
 
     private static String num(long v) {

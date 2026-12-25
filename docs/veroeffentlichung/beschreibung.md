@@ -1,10 +1,16 @@
-<!-- Text für die Mod-Seite: erst Englisch (Pflicht), dann Deutsch. Veröffentlicht wird erstmal nur auf CurseForge.
-Ein Projekt für beide Versionen: diese Beschreibung einmal, dazu zwei Dateien (26.3 und 1.21.1), jede mit ihrer Minecraft-Version.
-Kurzbeschreibung: Build real computers from parts and program them in Lua or with visual blueprints. -->
-
-# CrazyPC
+**English** · [Deutsch](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/veroeffentlichung/beschreibung.de.md)
 
 Put a processor, memory, a drive and a graphics card into a case, connect power and switch it on. Your computer starts CrazyOS, where you write Lua programs or click them together from blueprint nodes.
+
+![Blocks of the mod](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/blocks.png)
+
+| CrazyOS desktop | CrazyOS command center |
+| --- | --- |
+| ![CrazyOS desktop](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/os_desktop.png) | ![CrazyOS command center](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/os_command_center.png) |
+
+| Conduits sharing one block | Network devices |
+| --- | --- |
+| ![Conduits sharing one block](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/conduits.png) | ![Network devices](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/network_devices.png) |
 
 ## What you can do
 - **From raw materials to a computer:** mine tin and silver, tap resin from rubber trees and turn it all into circuit boards, chips and parts with crusher, press and assembler.
@@ -38,42 +44,3 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 | 1.21.1 | 21.1.80 or newer | 21 |
 
 Both versions have the same features and are developed side by side. The only difference: the rubber wood shelf exists only in 26.3, because Minecraft 1.21.1 has no shelves yet. Download the file for your Minecraft version and install it on client and server.
-
----
-
-# CrazyPC auf Deutsch
-
-Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schließe Strom an und schalte ein. Dein Computer startet CrazyOS. Dort schreibst du Programme in Lua oder klickst sie aus Blueprint-Bausteinen zusammen.
-
-## Das kannst du machen
-- **Vom Rohstoff zum Computer:** Zinn und Silber abbauen, Harz von Gummibäumen zapfen und daraus mit Mahlwerk, Presse und Montageautomat Platinen, Chips und Bauteile machen.
-- **Computer und Server:** All-in-Ones, Tower und Server-Racks mit austauschbaren Teilen. Sie brauchen Strom (FE), werden warm und brauchen Kühlung mit Luft oder Wasser.
-- **CrazyOS:** Editor, Dateien, Terminal, Systemmonitor, Blueprint-Editor und ein Wiki im Spiel. Es gibt vier Oberflächen; neue Computer beginnen mit der klassischen, Oberflächen-Sticks bringen die anderen.
-- **Monitore:** nebeneinander gesetzt werden sie zu großen Touch-Bildschirmen.
-- **Netzwerke:** farbige Netzwerkleitungen, Switch, Router, Funkbrücke, Netzwerkspeicher und Funk zwischen den Dimensionen.
-- **Leitungen:** Netzwerk, Strom, Wasser, Items und Redstone teilen sich einen Block.
-- **Sicherheit:** Funkbrücken privat machen oder mit dem Sicherheitsblock festlegen, wer die Geräte im Netz benutzen darf.
-- **Musik und Radio:** Soundkarten, Lautsprecher und Sendungen. Simple Voice Chat wird unterstützt, ist aber nicht nötig; Serverbetreiber können es mit `/crazypc voice` abschalten oder auf bestimmte Spieler begrenzen.
-- **Büro und Kommunikation:** Drucker, Fax, Telefon, Tablet und ein Chat-Gerät, die deine Programme benutzen können.
-- **Türen und Zutritt:** Kartenleser, Keycards und Nummernpad.
-- **Eisenbahn:** Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles von deinem Programm gesteuert.
-- **Kühlung für Große:** Pumpen, Radiatoren, Tanks und Kühlflüssigkeit für ganze Serverräume.
-- **Erfolge:** 32 Stück führen dich vom ersten Zinnerz bis zum eigenen Rechenzentrum.
-- **Ausstellung:** `/crazypc showcase` baut eine Ausstellung mit allen Blöcken und laufenden Beispielprogrammen (braucht Operator-Rechte und eine leere, ebene Fläche).
-
-## Gut zu wissen
-- Das ist eine **Alpha-Version**. Sichere deine Welt vorher.
-- Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
-- Die Maschinenrezepte stehen im Wiki im Spiel und in JEI (optional).
-- Mehrere Spieler auf einem Server sind bisher nur automatisch getestet.
-- **Internet:** Computer können Textdateien laden, wenn ein Spieler das auslöst (`import`, `pastebin`, `wget`, `http.get`). Erlaubt sind ab Werk nur Pastebin und GitHub, über https und nur lesend. CrazyPC sendet keine Nutzungsdaten. Serverbetreiber können das abschalten oder die Liste ändern.
-- **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI (Claude Opus 5.6 von Anthropic, über Claude Code) entstanden, angeleitet und getestet vom Autor.
-- Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.
-
-## Versionen
-| Minecraft | NeoForge | Java |
-|---|---|---|
-| 26.3 | 26.3.0.113 oder neuer | 25 |
-| 1.21.1 | 21.1.80 oder neuer | 21 |
-
-Beide Versionen können dasselbe und werden gemeinsam weiterentwickelt. Einziger Unterschied: Das Regal aus Gummibaumholz gibt es nur in 26.3, weil Minecraft 1.21.1 noch keine Regale kennt. Lade die Datei für deine Minecraft-Version herunter und installiere sie auf Client und Server.

@@ -37,7 +37,12 @@ spiel
 ```
 
 ## Voraussetzungen
-Minecraft **26.3** und NeoForge **26.3.0.113** oder neuer, auf Client und Server. JEI und Simple Voice Chat werden unterstützt, sind aber nicht nötig.
+| Minecraft | NeoForge | Java |
+|---|---|---|
+| **26.3** | 26.3.0.113 oder neuer | 25 |
+| **1.21.1** | 21.1.80 oder neuer | 21 |
+
+Beide Versionen können dasselbe; nur das Regal aus Gummibaumholz fehlt in 1.21.1, weil es dort in Minecraft noch keine Regale gibt. Installiere die passende Datei auf Client und Server. JEI und Simple Voice Chat werden unterstützt, sind aber nicht nötig.
 
 Das ist eine **Alpha-Version**. Sichere deine Welt vorher. Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
 
@@ -45,7 +50,7 @@ Das ist eine **Alpha-Version**. Sichere deine Welt vorher. Erze und Gummibäume 
 ```
 ./gradlew build
 ```
-Die Mod-Datei liegt danach in `build/libs`. `./gradlew runGameTestServer` startet die automatischen Tests.
+Die Mod-Datei liegt danach in `build/libs`. Jede Minecraft-Version hat ihren eigenen Zweig; der für 1.21.1 heißt `1.21.1`. `./gradlew runGameTestServer` startet die automatischen Tests.
 
 ## Lizenz
 Alle Rechte vorbehalten, siehe [LICENSE](LICENSE). Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.

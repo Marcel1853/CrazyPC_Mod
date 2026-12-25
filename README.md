@@ -37,7 +37,12 @@ game
 ```
 
 ## Requirements
-Minecraft **26.3** and NeoForge **26.3.0.113** or newer, on client and server. JEI and Simple Voice Chat are supported but optional.
+| Minecraft | NeoForge | Java |
+|---|---|---|
+| **26.3** | 26.3.0.113 or newer | 25 |
+| **1.21.1** | 21.1.80 or newer | 21 |
+
+Both versions have the same features; only the rubber wood shelf is missing in 1.21.1, because that Minecraft version has no shelves. Install the matching file on client and server. JEI and Simple Voice Chat are supported but optional.
 
 This is an **alpha version**. Back up your world. Ores and rubber trees only appear in newly generated chunks.
 
@@ -45,7 +50,7 @@ This is an **alpha version**. Back up your world. Ores and rubber trees only app
 ```
 ./gradlew build
 ```
-The mod file ends up in `build/libs`. `./gradlew runGameTestServer` runs the automated tests.
+The mod file ends up in `build/libs`. Each Minecraft version has its own branch; the one for 1.21.1 is called `1.21.1`. `./gradlew runGameTestServer` runs the automated tests.
 
 ## License
 All rights reserved, see [LICENSE](LICENSE). Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.

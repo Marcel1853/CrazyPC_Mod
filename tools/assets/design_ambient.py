@@ -3,8 +3,12 @@
 Aufruf: python3 design_ambient.py <src/main/resources>
 Erzeugt models/block/ambient_v1/{heat,void}_{off,on}.json und die Texturen dazu; eigene Zeichnungen, nichts von Mojang.
 """
+import json
 import math
+import os
 import sys
+
+from PIL import Image
 
 from model_kit import box, with_face, write_model, save_tex
 from pixel import *
@@ -33,26 +37,39 @@ def fins():
     return img
 
 
-def glow(ramp, on, seed):
-    """Wabernder Kern: dunkle Adern, im Betrieb hell."""
+FRAMES, TICKS = 16, 3   # eine Runde dauert 48 Ticks; Minecraft blendet zwischen den Bildern über
+
+
+def animate(draw, name):
+    """Bilder untereinander + .mcmeta. draw(p) zeichnet Phase p (0 bis 2π), damit läuft es ohne Sprung im Kreis."""
+    strip = Image.new("RGBA", (32, 32 * FRAMES))
+    for i in range(FRAMES):
+        strip.paste(draw(2 * math.pi * i / FRAMES), (0, 32 * i))
+    save_tex(RES, strip, name)
+    with open(os.path.join(RES, f"assets/crazypc/textures/block/{name}.png.mcmeta"), "w") as f:
+        json.dump({"animation": {"frametime": TICKS, "interpolate": True}}, f)
+
+
+def glow(ramp, on, seed, p=0.0):
+    """Wabernder Kern: dunkle Adern, im Betrieb hell und nach oben ziehend."""
     img = new()
     for y in range(32):
         for x in range(32):
-            w = math.sin(x * 0.55 + seed) + math.sin(y * 0.45 + x * 0.2) + math.sin((x + y) * 0.3 + seed * 2)
+            w = math.sin(x * 0.55 + seed + p) + math.sin(y * 0.45 + x * 0.2 + p) + math.sin((x - y) * 0.3 + seed * 2 - p)
             t = (w + 3) / 6 * (4.6 if on else 1.5)
             i = min(4, int(t))
             px(img, x, y, mix(ramp[i], ramp[i + 1], t - i))
     return img
 
 
-def ring(on):
-    """Unterseite des Leere-Generators: Strudel ins Schwarze."""
+def ring(on, p=0.0):
+    """Unterseite des Leere-Generators: Strudel ins Schwarze, dreht sich nach innen."""
     img = plate(PEARL, 9, 1)
     for y in range(32):
         for x in range(32):
             d, a = math.hypot(x - 15.5, y - 15.5), math.atan2(y - 15.5, x - 15.5)
             if d < 13:
-                s = (math.sin(a * 3 + d * 0.8) + 1) / 2 * d / 13
+                s = (math.sin(a * 3 + d * 0.8 + p) + 1) / 2 * d / 13
                 px(img, x, y, mix((6, 4, 12), PEARL[4] if on else PEARL[2], s))
     return img
 
@@ -84,7 +101,8 @@ def heat(on):
 def void(on):
     s = "_on" if on else ""
     t = {"stone": B + "stone", "pearl": B + "pearl", "core": B + "void_core" + s, "ring": B + "ring" + s, "gauge": B + "void_gauge" + s}
-    e = [with_face(box((0, 0, 0), (16, 3, 16), "#stone"), "down", "#ring"),                               # Fuß mit Strudel
+    e = [box((0, 0.2, 0), (16, 3, 16), "#stone"),
+         with_face(box((1.5, 0, 1.5), (14.5, 0.2, 14.5), "#pearl", glow=on), "down", "#ring"),             # Strudel, leuchtet
          box((1.5, 3, 1.5), (14.5, 4.5, 14.5), "#pearl"),
          box((5.5, 4.5, 5.5), (10.5, 12, 10.5), "#core", glow=on),                                        # schwebender Kern
          box((1.5, 12, 1.5), (14.5, 13.5, 14.5), "#pearl"), box((0, 13.5, 0), (16, 16, 16), "#stone")]
@@ -95,11 +113,14 @@ def void(on):
 
 for name, img in (("case", plate(GRAPHITE, 3)), ("copper", plate(COPPER, 4)), ("fins", fins()), ("stone", plate(STONE, 5)), ("pearl", plate(PEARL, 6))):
     save_tex(RES, img, "ambient_v1_" + name)
+save_tex(RES, glow(EMBER, False, 1.3), "ambient_v1_heat_core")
+save_tex(RES, glow(PEARL, False, 2.1), "ambient_v1_void_core")
+save_tex(RES, ring(False), "ambient_v1_ring")
+animate(lambda p: glow(EMBER, True, 1.3, p), "ambient_v1_heat_core_on")
+animate(lambda p: glow(PEARL, True, 2.1, p), "ambient_v1_void_core_on")
+animate(lambda p: ring(True, p), "ambient_v1_ring_on")
 for on in (False, True):
     s = "_on" if on else ""
-    save_tex(RES, glow(EMBER, on, 1.3), "ambient_v1_heat_core" + s)
-    save_tex(RES, glow(PEARL, on, 2.1), "ambient_v1_void_core" + s)
-    save_tex(RES, ring(on), "ambient_v1_ring" + s)
     save_tex(RES, gauge(EMBER, on), "ambient_v1_heat_gauge" + s)
     save_tex(RES, gauge(PEARL, on), "ambient_v1_void_gauge" + s)
     heat(on)

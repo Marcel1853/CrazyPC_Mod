@@ -39,7 +39,7 @@ public final class ModTabs {
                 broken_part broken_ram broken_hdd broken_ssd broken_nvme broken_gpu broken_sound_card broken_fan broken_heatsink broken_water_block""");
         tab("sound", """
                 speaker shelf_speaker studio_monitor panel_speaker soundbar guitar_amp horn_speaker tower_speaker line_array stage_speaker
-                subwoofer stage_subwoofer radio""");
+                subwoofer stage_subwoofer radio microphone microphone_stand""");
         tab("network", """
                 network_router network_switch network_bridge network_storage interface_stick_1 interface_stick_2 interface_stick_3 adapter
                 radio_modem radio_antenna radio_mast radio_mast_segment radio_mast_top ender_transmitter dimension_shard

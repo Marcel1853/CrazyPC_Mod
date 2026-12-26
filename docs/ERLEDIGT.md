@@ -6,6 +6,15 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Mikrofon (Marcel, 26.12.2026)
+
+- [~] Block zum Hinstellen: Wer davor steht und in Simple Voice Chat spricht, ist über die Boxen des angeschlossenen Computers zu hören (`microphone/`, `music/voice/VoiceMic`). Ohne die Mod Dekoration
+- [~] Zwei Bauformen: Tischmikrofon und Mikrofonständer mit Mikrofon auf Kopfhöhe (in Blockbench gezeichnet)
+- [x] Kein Echo: Der Sprecher hört sich normalerweise nicht selbst, wer höchstens 8 Blöcke neben ihm steht, hört ihn nur direkt, alle anderen nur aus der lautesten Box
+- [x] Fenster mit Schalter, Umkreis (1–8 Blöcke), Lautstärke, „Musik beim Sprechen leiser“ und Mithören zum Ausprobieren; eigener Regler im Menü des Voice-Chats
+- [x] Gegen heimliches Abhören: roter Ring, Hinweis an den Sprecher; Stimmen aus geschlossenen Gruppen werden nicht übertragen
+- [x] Ereignis `microphone`, Methoden in Lua, Wiki, Rezept. Tests `mikrofon_durchsage`, `mikrofon_stimme`
+
 ## Endersender für jede Welt und Mod-API (Marcel, 26.12.2026)
 
 - [x] Jeder Ender-Sender sendet in genau eine andere Welt, das eingelegte Item bestimmt sie (Lohenrute, Enderperle, Grasblock). So bleibt das Fenster kurz, egal wie viele Welten ein Modpack hat

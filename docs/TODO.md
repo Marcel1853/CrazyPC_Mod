@@ -24,12 +24,14 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [ ] Radio: Einstieg mitten im Lied; eigene Lieder über Simple Voice Chat
 - [ ] Marcels Urteil: Fenster „Ton“, Lautstärke der Musik, unterschiedliche Bewegung der Membranen, Sichtweite
 - [ ] Marcels Urteil: Erweiterungsblock mit eingesteckten Karten
+- [ ] Marcels Urteil: Mikrofon (Aussehen, Klang über die Boxen; allein mit „Sprecher hört sich selbst“)
 - [ ] Übriges gründlich durchgehen
 - [ ] Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal im Spiel ansehen; auch mit dem neuen Lorenverhalten (Experiment) probieren
 
 ## Zu mehreren testen
 
 - [ ] Telefon: zwei Spieler mit Simple Voice Chat reden miteinander
+- [ ] Mikrofon: einer spricht hinein, der andere steht weit weg an einer Box
 - [ ] Zu zweit auf dem Testserver
 - [ ] Monitore, Touch, Musik, Funk und Blueprint-Programme müssen bei allen gleich ankommen, auch bei Spielern, die später
       dazukommen; mit und ohne Simple Voice Chat

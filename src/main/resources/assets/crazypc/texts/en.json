@@ -1560,5 +1560,14 @@
   "Liste ist leer": "List is empty",
   "Hinzufügen": "Add",
   "Entfernen": "Remove",
-  "Ton-Einstellungen: eigene Lautstärke, Bass, Bewegung der Boxen und Vorgaben des Servers": "Sound settings: your own volume, bass, speaker movement and the server's rules"
+  "Ton-Einstellungen: eigene Lautstärke, Bass, Bewegung der Boxen und Vorgaben des Servers": "Sound settings: your own volume, bass, speaker movement and the server's rules",
+  "Mikrofon": "Microphone",
+  "Stell dich davor und sprich: Deine Stimme kommt aus den Boxen des Computers.": "Stand in front of it and talk: your voice comes out of the computer's speakers.",
+  "Ohne Simple Voice Chat ist das Mikrofon nur Dekoration.": "Without Simple Voice Chat the microphone is only decoration.",
+  "Eingeschaltet": "Switched on",
+  "Musik beim Sprechen leiser": "Quieter music while talking",
+  "Sprecher hört sich selbst": "Speaker hears themselves",
+  "Computer ist aus": "computer is off",
+  "keine Box": "no speaker",
+  "Es spricht": "Talking now"
 }

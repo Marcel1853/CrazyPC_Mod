@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "N": "minecraft:note_block",
+    "P": "#c:plates/iron",
+    "b": "minecraft:iron_bars"
+  },
+  "pattern": [
+    " b ",
+    "KNK",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:microphone"
+  }
+}

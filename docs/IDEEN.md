@@ -12,6 +12,11 @@ steuerbar und komplett selbst gebaut. In Stufen, damit nach jeder schon etwas f�
 - [ ] **5. Bahnhof:** Belader und Entlader für Kistenloren, passend zu Item-Pipe und automatischem Lager. Ladestelle für die Lok
 - [ ] **6. Rohstoffe:** neue Schienen (Stromschiene, schnellere Schiene), dafür neue Erze und Zwischenteile
 
+## Mikrofon zum Herausnehmen (26.12.)
+
+- [ ] Das Mikrofon vom Mikrofonständer abnehmen, in der Hand herumtragen und hineinsprechen, danach wieder einstecken
+- [ ] Vorher klären: Kabel oder Funk, wie weit weg es noch geht, was passiert, wenn man damit wegläuft
+
 ## GPS-Bodenstation
 
 Ein richtiges Bauwerk aus eigenen Blöcken, das man nach Plan aufbaut – keine Blöcke, die einfach zusammenwachsen wie beim Tank.
@@ -23,10 +28,3 @@ Ein richtiges Bauwerk aus eigenen Blöcken, das man nach Plan aufbaut – keine 
 - [ ] **Reichweite und Genauigkeit:** Eine Station deckt einen großen Umkreis grob ab. Ab drei Stationen ist die Position auf den Block genau
 - [ ] **Nutzen:** `gps.locate()` in Lua und ein Baustein im Blueprint, dazu Tablet und später die Lok. Ohne Station gibt es keine Position
 - [ ] Privat oder für alle: Der Besitzer entscheidet, wer sein GPS benutzen darf
-
-## Mikrofon (26.12.)
-
-- [ ] **Block zum Hinstellen und Anschließen:** Wer davor steht und spricht, ist über die Boxen des Computers zu hören. Genommen wird das
-  eigene Mikrofon, das für Simple Voice Chat ohnehin eingerichtet ist
-- [ ] Geht nur mit Simple Voice Chat. Ohne die Mod bleibt der Block Dekoration
-- [ ] Vorher klären: Rückkopplung (man hört sich selbst), wie nah man stehen muss, ob es einen Ein/Aus-Schalter gibt, ob Musik beim Sprechen leiser wird

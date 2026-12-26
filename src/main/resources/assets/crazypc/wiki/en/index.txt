@@ -20,6 +20,7 @@ lautsprecher | Speaker | crazypc:speaker
 boxen | Speaker Types | crazypc:stage_speaker
 radio | Radio | crazypc:radio
 ton | Sound Settings | crazypc:studio_monitor
+mikrofon | Microphone | crazypc:microphone
 kreativ | Creative Energy Source | crazypc:creative_energy
 bauformen | All-in-One and Tower | crazypc:tower
 mehrfachlaufwerke | Floppy Array and USB Hub | crazypc:floppy_array

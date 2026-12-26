@@ -9,7 +9,7 @@ import json, math, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 MODELS = os.path.join(ROOT, "src/main/resources/assets/crazypc/models/block/")
 JAVA = os.path.join(ROOT, "src/main/java/de/marcel1853/crazypc/block/BlockShapes.java")
-R, N, OFF = 4, 88, 4   # Zellen je Pixel, Zellen, Rand (Pixel -1 … 21)
+R, N, OFF = 4, 120, 4   # Zellen je Pixel, Zellen, Rand (Pixel -1 … 29)
 EXT = ["back", "bar_top", "bar_bottom", "bar_left", "bar_right", "rim_top", "rim_bottom", "rim_left", "rim_right"]
 MODEL = {
     "computer": ["computer_v2/off"], "tower": ["computer_v2/tower_off"], "monitor": ["monitor_v2/single"],
@@ -19,14 +19,14 @@ MODEL = {
     "radio": ["music_radio/off"], "creative_energy": ["creative_energy_v2"],
     "generator": ["generator_v2/off"], "heat_generator": ["ambient_v1/heat_off"], "void_generator": ["ambient_v1/void_off"], "crusher": ["machines_v1/crusher_off"], "press": ["machines_v1/press_off"], "assembler": ["machines_v1/assembler_off"], "extractor": ["machines_v1/extractor_off"], "pump": ["pump_v2/off"], "radiator": ["radiator_v2/off"], "chunk_anchor": ["chunkloader_v2/anchor"],
     "network_switch": ["netdev/network_switch"], "network_router": ["netdev/network_router"], "network_storage": ["netdev/network_storage"],
-    "network_bridge": ["netdev/network_bridge"], "adapter": ["adapter"], "card_reader": ["doors_v1/card_reader"], "keypad": ["doors_v1/keypad"], **{n: ["stations_v1/" + n] for n in ("chat_station", "sensor_station", "power_meter", "player_locker")}, **{n: ["office_v1/" + n] for n in ("printer", "phone", "accelerator")}, "rail_signal": ["rail_v1/signal"], "solar_panel": ["solar_v1/item"], "security_block": ["security_v1/off"], "server_rack": ["server_rack_v2/frame", "server_rack_v2/side_east", "server_rack_v2/side_west"],
+    "network_bridge": ["netdev/network_bridge"], "adapter": ["adapter"], "card_reader": ["doors_v1/card_reader"], "keypad": ["doors_v1/keypad"], **{n: ["stations_v1/" + n] for n in ("chat_station", "sensor_station", "power_meter", "player_locker")}, "microphone": ["microphone_v1/microphone"], "microphone_stand": ["microphone_v1/microphone_stand"], "expansion_unit": ["expansion_v1/expansion_unit"], **{n: ["office_v1/" + n] for n in ("printer", "phone", "accelerator")}, "rail_signal": ["rail_v1/signal"], "solar_panel": ["solar_v1/item"], "security_block": ["security_v1/off"], "server_rack": ["server_rack_v2/frame", "server_rack_v2/side_east", "server_rack_v2/side_west"],
     "server_console": ["console_v2/kvm"], "holo_console+holo_screens": ["console_v2/holo"], "radio_modem": ["radio_v2/modem"], "radio_antenna": ["radio_v2/antenna"],
     "radio_mast": ["radio_v2/mast_base"], "radio_mast_segment": ["radio_v2/mast_segment"], "radio_mast_top": ["radio_v2/mast_top"], "ender_transmitter": ["radio_v2/ender"],
 }
 
 
 # Umriss absichtlich gröber: Gitter (zum Klettern), Hologramme (zum Anklicken), schräge Antennen (Stufen), Flaches (Rundung der Messung)
-LOOSE = {"panel_speaker", "soundbar", "radio_modem", "radio_mast_segment", "radio_mast_top", "holo_console+holo_screens"}
+LOOSE = {"microphone_stand", "panel_speaker", "soundbar", "radio_modem", "radio_mast_segment", "radio_mast_top", "holo_console+holo_screens"}
 
 
 def shapes():

@@ -135,6 +135,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CHAT_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.CHAT_STATION);
     public static final DeferredItem<BlockItem> SENSOR_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.SENSOR_STATION);
     public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);
+    public static final DeferredItem<BlockItem> MICROPHONE = ITEMS.registerSimpleBlockItem(ModBlocks.MICROPHONE);
+    public static final DeferredItem<BlockItem> MICROPHONE_STAND = ITEMS.registerSimpleBlockItem(ModBlocks.MICROPHONE_STAND);
     public static final DeferredItem<BlockItem> EXPANSION_UNIT = ITEMS.registerSimpleBlockItem(ModBlocks.EXPANSION_UNIT);
     public static final DeferredItem<BlockItem> PLAYER_LOCKER = ITEMS.registerSimpleBlockItem(ModBlocks.PLAYER_LOCKER);
 

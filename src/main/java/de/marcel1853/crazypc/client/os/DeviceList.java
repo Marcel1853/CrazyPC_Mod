@@ -24,7 +24,7 @@ final class DeviceList {
             Map.entry("radio_modem", "Funkmodul"), Map.entry("adapter", "Adapter"), Map.entry("chunk_anchor", "Chunk-Anker"), Map.entry("radio_antenna", "Funkantenne"), Map.entry("radio_mast", "Sendemast"),
             Map.entry("ender_transmitter", "Ender-Sender"), Map.entry("security_block", "Sicherheitsblock"),
             Map.entry("rail_switch", "Weiche"), Map.entry("rail_sensor", "Gleismelder"), Map.entry("rail_stop", "Halteschiene"), Map.entry("rail_signal", "Signal"), Map.entry("printer", "Drucker"), Map.entry("phone", "Telefon"), Map.entry("accelerator", "Rechen-Beschleuniger"), Map.entry("card_reader", "Kartenleser"), Map.entry("keypad", "Nummernpad"), Map.entry("chat_station", "Chat-Gerät"), Map.entry("sensor_station", "Sensor-Station"), Map.entry("power_meter", "Stromzähler"),
-            Map.entry("player_locker", "Spieler-Lager"), Map.entry("expansion", "Erweiterungsblock"), Map.entry("item_pipe", "Item-Pipe"));
+            Map.entry("player_locker", "Spieler-Lager"), Map.entry("expansion", "Erweiterungsblock"), Map.entry("microphone", "Mikrofon"), Map.entry("item_pipe", "Item-Pipe"));
 
     private final DesktopScreen os;
     private List<Device> devices = List.of();

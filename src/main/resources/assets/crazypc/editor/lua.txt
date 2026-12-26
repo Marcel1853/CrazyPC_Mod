@@ -487,6 +487,14 @@ setTime(sekunden)|setTime(seconds)|so lange bleibt sie offen, 0 = bis close()|ho
 getTime()||so lange bleibt sie offen|how long it stays open
 setCode(code)||neuer Code, 3 bis 8 Ziffern als Text|new code, 3 to 8 digits as text
 hasCode()||ist ein Code festgelegt?|is a code set?
+[@microphone]
+setOn(ja)|setOn(yes)|Mikrofon ein- oder ausschalten|switch the microphone on or off
+isOn()||ist es eingeschaltet?|is it switched on?
+setVolume(prozent)|setVolume(percent)|Lautstärke der Stimme, 0–200|volume of the voice, 0–200
+getVolume()||Lautstärke der Stimme|volume of the voice
+setRange(blöcke)|setRange(blocks)|so weit hört es, 1–8 Blöcke|how far it listens, 1–8 blocks
+getRange()||so weit hört es|how far it listens
+getTalker()||Name dessen, der gerade hineinspricht, sonst nil|name of whoever is talking into it, otherwise nil
 [@chat_station]
 say(text, umkreis)|say(text, range)|an alle Spieler in der Nähe schreiben|write to all players nearby
 sayAll(text)||an alle auf dem Server, höchstens alle 5 Sekunden|to everyone on the server, at most every 5 seconds
@@ -626,6 +634,7 @@ network_message||Netzwerknachricht: Absender, Text|network message: sender, text
 enet_message||Funknachricht: Absender, Text|radio message: sender, text
 broadcast_message||Sendung empfangen|broadcast received
 music_end||Lied ist zu Ende|song has ended
+microphone||Mikrofon: Spieler, spricht?, Gerät|microphone: player, talking?, device
 chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device
 keycard||Karte gelesen: Nummer, Name, Spieler, bekannt, Gerät, gebunden an ("" = niemand)|card read: id, name, player, known, device, bound to ("" = nobody)
 keypad||Code eingegeben: Code, Spieler, richtig, Gerät|code entered: code, player, correct, device

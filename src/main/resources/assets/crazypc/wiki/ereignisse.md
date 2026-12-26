@@ -30,6 +30,7 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `music_end` | ein Lied ist zu Ende – mit dem Dateinamen, siehe [music](music) |
 | `music_signal` | beim Empfang hat das Lied gewechselt – mit Frequenz und Titel (`nil` = kein Sender), siehe [music](music) |
 | `chat` | ein Spieler hat in der Nähe geschrieben – mit Spieler, Text und ob es geheim war, siehe [Chat-Gerät](chatgeraet) |
+| `microphone` | jemand fängt an oder hört auf, ins Mikrofon zu sprechen – mit Spieler und `true` oder `false`, siehe [Mikrofon](mikrofon) |
 | `keycard`, `keypad` | jemand hat eine Karte vorgehalten oder einen Code eingegeben – siehe [Keycard und Nummernpad](tueren) |
 | `printed`, `fax` | der Drucker ist fertig oder hat ein Fax bekommen – siehe [Drucker und Fax](drucker) |
 | `phone_ring`, `phone_message`, `phone_end` | das Telefon klingelt, jemand schreibt, Gespräch zu Ende – siehe [Telefon](telefon) |

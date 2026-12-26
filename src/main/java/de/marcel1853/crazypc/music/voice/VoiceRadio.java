@@ -29,8 +29,12 @@ final class VoiceRadio implements VoiceBridge.Impl {
     private final VoicechatServerApi api;
     private final Map<SoundGroup, Running> running = new ConcurrentHashMap<>();
 
+    /** Stimmen, die in einen Mikrofon-Block sprechen. */
+    final VoiceMic mic;
+
     VoiceRadio(VoicechatServerApi api) {
         this.api = api;
+        mic = new VoiceMic(api);
     }
 
     @Override
@@ -56,6 +60,7 @@ final class VoiceRadio implements VoiceBridge.Impl {
 
     /** Mikrofonpaket eines Spielers: läuft ein Gespräch, geht es zusätzlich an den anderen, egal wie weit er weg ist. */
     void microphone(de.maxhenkel.voicechat.api.events.MicrophonePacketEvent e) {
+        mic.packet(e);
         VoicechatConnection from = e.getSenderConnection();
         UUID other = from == null ? null : calls.get(from.getPlayer().getUuid());
         VoicechatConnection to = other == null ? null : api.getConnectionOf(other);

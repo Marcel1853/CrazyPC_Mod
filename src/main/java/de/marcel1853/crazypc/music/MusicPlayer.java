@@ -245,6 +245,30 @@ public final class MusicPlayer {
         sound.update();
     }
 
+    // ---------------- Mikrofone ----------------
+
+    /** Mikrofone, in die gerade jemand spricht: solange spielt die Musik leiser. */
+    private final Set<Object> talking = new HashSet<>();
+    private static final float QUIET = 0.5f;
+
+    public void quieter(Object microphone, boolean yes) {
+        boolean before = talking.isEmpty();
+        if (yes) talking.add(microphone);
+        else talking.remove(microphone);
+        if (before != talking.isEmpty()) toneChanged();
+    }
+
+    public boolean isQuiet() {
+        return !talking.isEmpty();
+    }
+
+    /** Angeschlossene Boxen für eine Durchsage, die nächsten zuerst und so viele, wie die Soundkarten schaffen. */
+    public List<SpeakerBlockEntity> speakers() {
+        return computer.attachedPeripherals().stream().filter(SpeakerBlockEntity.class::isInstance).map(SpeakerBlockEntity.class::cast)
+                .filter(b -> !b.isRemoved()).distinct().sorted(Comparator.<BlockEntity>comparingDouble(b -> b.getBlockPos().distSqr(computer.host.getBlockPos()))
+                        .thenComparing(BlockEntity::getBlockPos)).limit(computer.hardware().maxSpeakers()).toList();
+    }
+
     // ---------------- Boxen ----------------
 
     private void silence() {
@@ -296,6 +320,7 @@ public final class MusicPlayer {
         for (SpeakerBlockEntity s : boxesNow) {   // ein Verbund klingt als Ganzes, aus seiner Mitte
             List<BlockPos> all = s.members();
             Tone t = s.mix(tone);
+            if (!talking.isEmpty()) t.volume = Math.round(t.volume * QUIET);
             outs.add(new SoundGroup.Out(all.get(all.size() / 2), CrazyConfig.hearing(s.kind().range(all.size())), t));
             all.forEach(p -> cones.add(new BoxMotion.Cone(p, t.volume)));
         }

@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=north,on=false,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand"
+    },
+    "facing=east,on=false,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand",
+      "y": 90
+    },
+    "facing=south,on=false,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand",
+      "y": 180
+    },
+    "facing=west,on=false,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand",
+      "y": 270
+    },
+    "facing=north,on=true,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_on"
+    },
+    "facing=east,on=true,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_on",
+      "y": 90
+    },
+    "facing=south,on=true,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_on",
+      "y": 180
+    },
+    "facing=west,on=true,upper=false": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_on",
+      "y": 270
+    },
+    "facing=north,on=false,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=east,on=false,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=south,on=false,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=west,on=false,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=north,on=true,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=east,on=true,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=south,on=true,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    },
+    "facing=west,on=true,upper=true": {
+      "model": "crazypc:block/microphone_v1/microphone_stand_top"
+    }
+  }
+}

@@ -34,7 +34,11 @@ TEX = {}
 def texture(ref):
     if ref not in TEX:
         ns, p = ref.split(":", 1) if ":" in ref else ("minecraft", ref)
-        TEX[ref] = Image.open(os.path.join(RES, f"assets/{ns}/textures/{p}.png")).convert("RGBA")
+        path = os.path.join(RES, f"assets/{ns}/textures/{p}.png")
+        img = Image.open(path).convert("RGBA")
+        if os.path.exists(path + ".mcmeta"):                 # animiert: nur das erste Bild
+            img = img.crop((0, 0, img.width, img.width))
+        TEX[ref] = img
     return TEX[ref]
 
 

@@ -12,7 +12,7 @@
     {
       "from": [
         0,
-        0,
+        0.2,
         0
       ],
       "to": [
@@ -37,6 +37,38 @@
           "texture": "#stone"
         },
         "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        0,
+        1.5
+      ],
+      "to": [
+        14.5,
+        0.2,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pearl"
+        },
+        "south": {
+          "texture": "#pearl"
+        },
+        "east": {
+          "texture": "#pearl"
+        },
+        "west": {
+          "texture": "#pearl"
+        },
+        "up": {
+          "texture": "#pearl"
+        },
+        "down": {
           "texture": "#ring",
           "uv": [
             0,
@@ -45,7 +77,9 @@
             16
           ]
         }
-      }
+      },
+      "light_emission": 15,
+      "shade": false
     },
     {
       "from": [

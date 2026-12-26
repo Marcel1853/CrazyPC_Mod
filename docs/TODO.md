@@ -7,7 +7,7 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Veröffentlichung 0.0.1
 
-- [x] Beide Versionen liegen seit 25.12. auf CurseForge. Modrinth nicht: verbietet Projekte überwiegend aus KI-Inhalten
+- [x] Beide Versionen liegen seit 25.12. auf CurseForge. Hochladen: `tools/veroeffentlichen/curseforge.py`. Modrinth nicht: verbietet Projekte überwiegend aus KI-Inhalten
 - [ ] Mit zwei echten Spielern auf einem Server testen (Sicherheitsblock, private Funkbrücke, gemeinsamer Computer)
 - [ ] Import einmal mit echter Datei von GitHub testen (Pastebin geht, 25.12.)
 

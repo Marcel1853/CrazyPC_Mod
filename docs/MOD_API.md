@@ -11,7 +11,7 @@ Put the CrazyPC mod file into the `libs` folder of your project (matching your M
 
 ```gradle
 dependencies {
-    compileOnly files('libs/crazypc-26.3-0.0.1.jar')
+    compileOnly files('libs/crazypc-26.3-0.0.2.jar')
 }
 ```
 

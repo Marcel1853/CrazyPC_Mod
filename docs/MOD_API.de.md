@@ -11,7 +11,7 @@ Leg die Mod-Datei von CrazyPC in den Ordner `libs` deines Projekts (passend zu d
 
 ```gradle
 dependencies {
-    compileOnly files('libs/crazypc-26.3-0.0.1.jar')
+    compileOnly files('libs/crazypc-26.3-0.0.2.jar')
 }
 ```
 

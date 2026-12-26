@@ -1,5 +1,5 @@
 """Prüft das Ingame-Wiki (deutsch in wiki/, englisch in wiki/en/): jede Seite im Index existiert, alle Links zeigen
-auf echte Seiten, alle @items-Einträge sind echte Items, beide Sprachen haben dieselben Seiten und Items.
+auf echte Seiten oder ins Internet (https), alle @items-Einträge sind echte Items, beide Sprachen haben dieselben Seiten und Items.
 Aufruf: python3 check_wiki.py <src/main/resources>"""
 import os, re, sys
 
@@ -30,7 +30,7 @@ def check(wiki, tag, umlaut_check):
         if umlaut_check and re.search(r"\b(ae|oe|ue)\b|fuer|ueber|koennen|Groesse", text):
             errors.append(f"{tag}{p}: umschriebener Umlaut?")
         for target in re.findall(r"\]\(([^)]+)\)", text):
-            if target.strip() not in pages:
+            if not target.startswith("https://") and target.strip() not in pages:
                 errors.append(f"{tag}{p}: Link auf unbekannte Seite '{target}'")
         found = []
         for line in text.splitlines():

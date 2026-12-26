@@ -40,4 +40,6 @@ end
 
 > Tipp: Im Terminal startet `lua` eine Konsole, in der du einzelne Zeilen sofort ausprobieren kannst.
 
+Mehr zur Sprache findest du unter [Die Sprache Lua](sprache) und [Lua-Funktionen](funktionen).
+
 Weiter geht es mit [term](term), [fs](fs), [Peripherie](peripherie) und [Redstone](redstone).

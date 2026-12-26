@@ -12,7 +12,8 @@ import net.minecraft.network.chat.Component;
 /** Fenster des CrazyPC-Handbuchs (Rechtsklick mit dem Handbuch-Item). */
 public class WikiScreen extends de.marcel1853.crazypc.port.PortScreen {
     private static final int BAR = 18;
-    private final WikiView view = new WikiView();
+    private final WikiView view = new WikiView(
+            uri -> net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(this, uri, true));
     private final net.minecraft.world.item.ItemStack icon = new net.minecraft.world.item.ItemStack(
             de.marcel1853.crazypc.core.init.ModItems.MANUAL.get());
     private int left, top, winW, winH;

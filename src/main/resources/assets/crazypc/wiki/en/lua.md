@@ -40,4 +40,6 @@ end
 
 > Tip: In the terminal, `lua` starts a console where you can try single lines right away.
 
+More about the language: [The Lua Language](sprache) and [Lua Functions](funktionen).
+
 Continue with [term](term), [fs](fs), [Peripherals](peripherie) and [Redstone](redstone).

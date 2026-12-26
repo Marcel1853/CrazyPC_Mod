@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "crazypc:block/subwoofer_v2"
+      "model": "crazypc:block/boxen/subwoofer"
     },
     "facing=east": {
-      "model": "crazypc:block/subwoofer_v2",
+      "model": "crazypc:block/boxen/subwoofer",
       "y": 90
     },
     "facing=south": {
-      "model": "crazypc:block/subwoofer_v2",
+      "model": "crazypc:block/boxen/subwoofer",
       "y": 180
     },
     "facing=west": {
-      "model": "crazypc:block/subwoofer_v2",
+      "model": "crazypc:block/boxen/subwoofer",
       "y": 270
     }
   }

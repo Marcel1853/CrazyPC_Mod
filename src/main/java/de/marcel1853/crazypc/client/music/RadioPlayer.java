@@ -15,7 +15,7 @@ public final class RadioPlayer {
     private RadioPlayer() {
     }
 
-    private record Pending(String key, long offsetMs, int bass, Tone tone, long since) {
+    private record Pending(String key, long offsetMs, Tone tone, int range, long since) {
     }
 
     private static final Map<BlockPos, RadioSound> PLAYING = new HashMap<>();
@@ -34,9 +34,9 @@ public final class RadioPlayer {
         stop(p.pos());
         if (p.key().isEmpty()) return;
         Path file = TrackCache.find(p.key());
-        if (file != null) start(p.pos(), new RadioSound(p.pos(), file, p.offsetMs(), p.bass(), tone));
+        if (file != null) start(p.pos(), new RadioSound(p.pos(), file, p.offsetMs(), tone, p.range()));
         else {
-            WAITING.put(p.pos(), new Pending(p.key(), p.offsetMs(), p.bass(), tone, System.currentTimeMillis()));
+            WAITING.put(p.pos(), new Pending(p.key(), p.offsetMs(), tone, p.range(), System.currentTimeMillis()));
             TrackCache.request(p.key());
         }
     }
@@ -49,7 +49,7 @@ public final class RadioPlayer {
             if (!e.getValue().key().equals(key) || file == null) continue;
             it.remove();
             start(e.getKey(), new RadioSound(e.getKey(), file, e.getValue().offsetMs() + System.currentTimeMillis() - e.getValue().since(),
-                    e.getValue().bass(), e.getValue().tone()));
+                    e.getValue().tone(), e.getValue().range()));
         }
     }
 
@@ -61,7 +61,7 @@ public final class RadioPlayer {
         if (s == null) return;
         Tone t = Tone.of(packed);
         s.tone.volume = t.volume;
-        if (t.bass != s.tone.bass || t.treble != s.tone.treble) RETUNE.put(pos, new Retune(packed, System.currentTimeMillis()));
+        if (t.bass != s.tone.bass || t.treble != s.tone.treble || t.sub != s.tone.sub) RETUNE.put(pos, new Retune(packed, System.currentTimeMillis()));
         else RETUNE.remove(pos);
     }
 

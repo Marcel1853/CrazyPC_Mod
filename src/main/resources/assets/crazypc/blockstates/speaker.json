@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "crazypc:block/speaker_v2"
+      "model": "crazypc:block/boxen/lautsprecher"
     },
     "facing=east": {
-      "model": "crazypc:block/speaker_v2",
+      "model": "crazypc:block/boxen/lautsprecher",
       "y": 90
     },
     "facing=south": {
-      "model": "crazypc:block/speaker_v2",
+      "model": "crazypc:block/boxen/lautsprecher",
       "y": 180
     },
     "facing=west": {
-      "model": "crazypc:block/speaker_v2",
+      "model": "crazypc:block/boxen/lautsprecher",
       "y": 270
     }
   }

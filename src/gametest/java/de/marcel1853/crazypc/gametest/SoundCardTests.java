@@ -108,60 +108,26 @@ final class SoundCardTests {
             VoiceBridge.set(new VoiceBridge.Impl() {
                 public boolean hears(ServerPlayer p) { return true; }
 
-                public boolean start(SoundGroup g, ServerLevel l, List<BlockPos> spots, MusicFiles.Track x, long offsetMs, int bass) {
-                    calls.add("start " + spots.size() + " bass " + bass);
+                public boolean start(SoundGroup g, ServerLevel l, List<BlockPos> spots, MusicFiles.Track x, long offsetMs) {
+                    calls.add("start " + spots.size());
                     return true;
                 }
 
                 public void stop(SoundGroup g) { calls.add("stop"); }
 
-                public boolean near(ServerLevel l, List<BlockPos> spots, int range) { return true; }
+                public boolean near(ServerLevel l, SoundGroup g, int margin) { return true; }
             });
             try {
                 MusicPlayer m = be.getComputer().music;
                 h.assertTrue(m.play(t, "lied.mp3") == null, "spielt nicht");
-                h.assertTrue(calls.equals(List.of("start 2 bass 0")), "Stufe 1 (ohne Subwoofer): " + calls);
+                h.assertTrue(calls.equals(List.of("start 2")), "Stufe 1 (ohne Subwoofer): " + calls);
                 h.assertTrue(none.getComputer().music.play(t, "lied.mp3") != null, "Computer ohne Karte spielt");
                 m.stop();
-                h.assertTrue(calls.equals(List.of("start 2 bass 0", "stop")) && m.activeBoxes() == 0, "Stopp: " + calls);
+                h.assertTrue(calls.equals(List.of("start 2", "stop")) && m.activeBoxes() == 0, "Stopp: " + calls);
             } finally {
                 VoiceBridge.set(null);
             }
-            bass(h);
             h.succeed();
         });
-    }
-
-    /** Der Subwoofer-Filter lässt 60 Hz durch und dämpft 2 kHz. */
-    private static void bass(GameTestHelper h) {
-        double low = level(60), high = level(2000);
-        h.assertTrue(low > 0.5 && high < 0.05, "Filter: 60 Hz " + low + ", 2 kHz " + high);
-    }
-
-    private static double level(double hz) {
-        PcmSources.Source tone = new PcmSources.Source() {
-            private int i;
-
-            public int channels() { return 1; }
-
-            public float rate() { return 44100; }
-
-            public boolean next(it.unimi.dsi.fastutil.floats.FloatConsumer out) {
-                for (int k = 0; k < 4410; k++) out.accept((float) (0.5 * Math.sin(2 * Math.PI * hz * i++ / 44100)));
-                return i < 22050;
-            }
-
-            public void close() { }
-        };
-        double[] max = {0};
-        int[] n = {0};
-        try {
-            PcmSources.Source s = PcmSources.lowPass(tone, 2);
-            boolean more = true;
-            while (more) more = s.next(v -> { if (n[0]++ > 8000) max[0] = Math.max(max[0], Math.abs(v)); });
-        } catch (Exception e) {
-            throw new IllegalStateException(e);
-        }
-        return max[0];
     }
 }

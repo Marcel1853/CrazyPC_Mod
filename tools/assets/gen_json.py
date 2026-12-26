@@ -67,8 +67,7 @@ for name, prefix in (("monitor", "monitor_v2"), ("advanced_monitor", "advanced_m
             v["y"] = y
         out[f"facing={facing}"] = v
     write(f"{A}/blockstates/{name}.json", {"variants": out})
-write(f"{A}/blockstates/speaker.json", facing_variants(lambda: [("", b("speaker_v2"))]))
-write(f"{A}/blockstates/subwoofer.json", facing_variants(lambda: [("", b("subwoofer_v2"))]))
+# Boxen: Modelle und Blockzustände schreibt design_boxes.py
 write(f"{A}/blockstates/server_console.json", facing_variants(lambda: [("", b("console_v2/kvm"))]))
 write(f"{A}/blockstates/holo_console.json", facing_variants(lambda: [("", b("console_v2/holo"))]))
 write(f"{A}/blockstates/radio.json", facing_variants(lambda: [(",lit=false", b("music_radio/off")), (",lit=true", b("music_radio/on"))]))
@@ -176,6 +175,7 @@ write(f"{A}/models/item/cable_adapter.json", {
 write(f"{A}/items/cable_adapter.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/cable_adapter"}})
 
 BLOCKS = ["computer", "advanced_computer", "tower", "creative_computer", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
+          "shelf_speaker", "studio_monitor", "panel_speaker", "soundbar", "guitar_amp", "horn_speaker", "tower_speaker", "line_array", "stage_speaker", "stage_subwoofer",
           "server_rack", "pump", "radiator", "tank", "power_cell", "solar_panel",
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "heat_generator", "void_generator", "server_console", "holo_console", "radio"]
 ITEMS = ["creative_cpu", "creative_ram", "creative_storage", "creative_gpu", "creative_sound_card", "creative_cooler", "cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
@@ -190,7 +190,8 @@ BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "compute
                     "expandable_monitor": "monitor_v2/single", "advanced_expandable_monitor": "advanced_monitor_v2/single",
                     "keyboard": "keyboard_v2/off",
                     "disk_drive": "disk_drive_v2/base", "floppy_array": "floppy_array_v2/base",
-                    "usb_hub": "usb_hub_v2/base", "speaker": "speaker_v2", "subwoofer": "subwoofer_v2", "creative_energy": "creative_energy_v2",
+                    "usb_hub": "usb_hub_v2/base", "speaker": "boxen/lautsprecher", "subwoofer": "boxen/subwoofer", "shelf_speaker": "boxen/regalbox", "studio_monitor": "boxen/studiomonitor", "panel_speaker": "boxen/einbau", "soundbar": "boxen/soundbar_ganz", "guitar_amp": "boxen/verstaerker", "horn_speaker": "boxen/horn", "tower_speaker": "boxen/standbox_einzeln", "line_array": "boxen/array_ganz", "stage_speaker": "boxen/buehnenbox_ganz", "stage_subwoofer": "boxen/buehnensub_ganz",
+                    "creative_energy": "creative_energy_v2",
                     "server_rack": "server_rack_v2/single", "pump": "pump_v2/off", "radiator": "radiator_v2/off",
                     "tank": "tank_v2/item", "power_cell": "powercell_v2/item", "solar_panel": "solar_v1/item",
                     "radio_modem": "radio_v2/modem", "radio_antenna": "radio_v2/antenna", "radio_mast": "radio_v2/mast_base",

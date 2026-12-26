@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
@@ -35,7 +36,7 @@ public class DeviceMenu extends de.marcel1853.crazypc.port.PortMenu {
         this.player = player;
     }
 
-    public static void open(ServerPlayer player, StationBlockEntity be) {
+    public static void open(ServerPlayer player, BlockEntity be) {
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> new DeviceMenu(id, be.getBlockPos(), player), be.getBlockState().getBlock().getName()));
     }
 
@@ -49,7 +50,7 @@ public class DeviceMenu extends de.marcel1853.crazypc.port.PortMenu {
     }
 
     public List<DevicePanel.Row> build(DevicePanel p) {
-        DevicePanel.Rows r = new DevicePanel.Rows(mayEdit((StationBlockEntity) p));
+        DevicePanel.Rows r = new DevicePanel.Rows(!(p instanceof StationBlockEntity s) || mayEdit(s));
         p.rows(r, this);
         return r.list;
     }

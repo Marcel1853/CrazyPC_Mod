@@ -79,6 +79,16 @@ public final class ModItems {
             p -> p.rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.SPEAKER);
     public static final DeferredItem<BlockItem> SUBWOOFER = ITEMS.registerSimpleBlockItem(ModBlocks.SUBWOOFER);
+    public static final DeferredItem<BlockItem> SHELF_SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.SHELF_SPEAKER);
+    public static final DeferredItem<BlockItem> STUDIO_MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.STUDIO_MONITOR);
+    public static final DeferredItem<BlockItem> PANEL_SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.PANEL_SPEAKER);
+    public static final DeferredItem<BlockItem> SOUNDBAR = ITEMS.registerSimpleBlockItem(ModBlocks.SOUNDBAR);
+    public static final DeferredItem<BlockItem> GUITAR_AMP = ITEMS.registerSimpleBlockItem(ModBlocks.GUITAR_AMP);
+    public static final DeferredItem<BlockItem> HORN_SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.HORN_SPEAKER);
+    public static final DeferredItem<BlockItem> TOWER_SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.TOWER_SPEAKER);
+    public static final DeferredItem<BlockItem> LINE_ARRAY = ITEMS.registerSimpleBlockItem(ModBlocks.LINE_ARRAY);
+    public static final DeferredItem<BlockItem> STAGE_SPEAKER = ITEMS.registerSimpleBlockItem(ModBlocks.STAGE_SPEAKER);
+    public static final DeferredItem<BlockItem> STAGE_SUBWOOFER = ITEMS.registerSimpleBlockItem(ModBlocks.STAGE_SUBWOOFER);
     public static final DeferredItem<BlockItem> SERVER_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.SERVER_CONSOLE);
     public static final DeferredItem<BlockItem> HOLO_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_CONSOLE);
     public static final DeferredItem<BlockItem> RADIO = ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);

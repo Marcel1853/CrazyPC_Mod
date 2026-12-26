@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:note_block",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "II ",
+    "INW",
+    "II "
+  ],
+  "result": {
+    "id": "crazypc:horn_speaker"
+  }
+}

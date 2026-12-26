@@ -15,7 +15,8 @@ MODEL = {
     "computer": ["computer_v2/off"], "tower": ["computer_v2/tower_off"], "monitor": ["monitor_v2/single"],
     "monitor_stand": ["monitor_v2/stand"], "monitor_wall": ["monitor_v2/ext/" + p for p in EXT], "monitor_wall+monitor_wall_stand": ["monitor_v2/ext/" + p for p in EXT + ["stand"]],
     "keyboard": ["keyboard_v2/off"], "disk_drive": ["disk_drive_v2/base"], "floppy_array": ["floppy_array_v2/base"], "usb_hub": ["usb_hub_v2/base"],
-    "speaker": ["speaker_v2"], "subwoofer": ["subwoofer_v2"], "radio": ["music_radio/off"], "creative_energy": ["creative_energy_v2"],
+    "speaker": ["boxen/lautsprecher"], "subwoofer": ["boxen/subwoofer"], "shelf_speaker": ["boxen/regalbox"], "studio_monitor": ["boxen/studiomonitor"], "panel_speaker": ["boxen/einbau"], "soundbar": ["boxen/soundbar_ganz"], "guitar_amp": ["boxen/verstaerker"], "horn_speaker": ["boxen/horn"], "tower_speaker": ["boxen/standbox_einzeln"], "line_array": ["boxen/array_ganz"],
+    "radio": ["music_radio/off"], "creative_energy": ["creative_energy_v2"],
     "generator": ["generator_v2/off"], "heat_generator": ["ambient_v1/heat_off"], "void_generator": ["ambient_v1/void_off"], "crusher": ["machines_v1/crusher_off"], "press": ["machines_v1/press_off"], "assembler": ["machines_v1/assembler_off"], "extractor": ["machines_v1/extractor_off"], "pump": ["pump_v2/off"], "radiator": ["radiator_v2/off"], "chunk_anchor": ["chunkloader_v2/anchor"],
     "network_switch": ["netdev/network_switch"], "network_router": ["netdev/network_router"], "network_storage": ["netdev/network_storage"],
     "network_bridge": ["netdev/network_bridge"], "adapter": ["adapter"], "card_reader": ["doors_v1/card_reader"], "keypad": ["doors_v1/keypad"], **{n: ["stations_v1/" + n] for n in ("chat_station", "sensor_station", "power_meter", "player_locker")}, **{n: ["office_v1/" + n] for n in ("printer", "phone", "accelerator")}, "rail_signal": ["rail_v1/signal"], "solar_panel": ["solar_v1/item"], "security_block": ["security_v1/off"], "server_rack": ["server_rack_v2/frame", "server_rack_v2/side_east", "server_rack_v2/side_west"],
@@ -24,8 +25,8 @@ MODEL = {
 }
 
 
-# Umriss absichtlich gröber: Gitter (zum Klettern), Hologramme (zum Anklicken), schräge Antennen (Stufen)
-LOOSE = {"radio_modem", "radio_mast_segment", "radio_mast_top", "holo_console+holo_screens"}
+# Umriss absichtlich gröber: Gitter (zum Klettern), Hologramme (zum Anklicken), schräge Antennen (Stufen), Flaches (Rundung der Messung)
+LOOSE = {"panel_speaker", "soundbar", "radio_modem", "radio_mast_segment", "radio_mast_top", "holo_console+holo_screens"}
 
 
 def shapes():

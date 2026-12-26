@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "N": "minecraft:note_block",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "EEE",
+    "NWN",
+    "PPP"
+  ],
+  "result": {
+    "id": "crazypc:soundbar"
+  }
+}

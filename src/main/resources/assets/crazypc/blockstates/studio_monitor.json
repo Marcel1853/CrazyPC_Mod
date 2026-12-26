@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazypc:block/boxen/studiomonitor"
+    },
+    "facing=east": {
+      "model": "crazypc:block/boxen/studiomonitor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazypc:block/boxen/studiomonitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazypc:block/boxen/studiomonitor",
+      "y": 270
+    }
+  }
+}

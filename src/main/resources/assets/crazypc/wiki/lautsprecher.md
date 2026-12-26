@@ -5,6 +5,8 @@ Piepen, Melodien, Tiergeräusche: Der Lautsprecher spielt Noten wie ein Notenblo
 
 Mehr Bass bekommst du mit dem [Subwoofer](subwoofer). Ganze Lieder spielt er, wenn im Computer eine [Soundkarte](soundkarte) steckt.
 
+Es gibt ihn in vielen Größen, und jede Box hat eigene Regler: siehe [Boxen](boxen).
+
 ## Ein kleines Lied
 ```lua
 local s = peripheral.find("speaker")
@@ -15,7 +17,7 @@ end
 s.playSound("minecraft:entity.cat.ambient")
 ```
 
-## Die beiden Funktionen
+## Töne spielen
 | Funktion | Werte |
 |---|---|
 | `playNote(instrument, lautstärke, note)` | Instrumente wie beim Notenblock (harp, bass, bell, flute …), Lautstärke 0–3, Note 0–24 |

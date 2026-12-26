@@ -64,6 +64,7 @@ public class CrazyPC {
         de.marcel1853.crazypc.music.VoiceCommand.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
         de.marcel1853.crazypc.music.PlayerMusic.register(NeoForge.EVENT_BUS);
+        de.marcel1853.crazypc.music.SoundMix.register(NeoForge.EVENT_BUS);
     }
 
     /**

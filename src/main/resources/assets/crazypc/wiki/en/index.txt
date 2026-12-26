@@ -17,6 +17,7 @@ monitor | Monitors | crazypc:advanced_monitor
 tastatur | Keyboard | crazypc:keyboard
 laufwerk | Drive and Media | crazypc:disk_drive
 lautsprecher | Speaker | crazypc:speaker
+boxen | Speaker Types | crazypc:stage_speaker
 radio | Radio | crazypc:radio
 kreativ | Creative Energy Source | crazypc:creative_energy
 bauformen | All-in-One and Tower | crazypc:tower

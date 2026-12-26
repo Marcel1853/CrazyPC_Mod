@@ -268,7 +268,21 @@ x, z = stand(4, False, "Computer und Bildschirme", "blue")
 reihe(x, z, [(b, "", True) for b in ("computer", "advanced_computer", "tower", "creative_computer", "server_rack", "server_console", "holo_console")] + ["monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor"], 3)
 x, z = stand(4, True, "Geräte", "pink")
 F = '{id:"crazypc:floppy_disk",count:1}'
-reihe(x, z, ["keyboard", ("disk_drive", "Disk:" + F), ("floppy_array", "Disk0:%s,Disk1:%s" % (F, F)), ("usb_hub", 'Disk0:{id:"crazypc:usb_stick_1",count:1}'), "speaker", "subwoofer", ("radio", "Play:0b", True), ("chunk_anchor", "", True)], 4)
+for i, (b, nbt, strom) in enumerate((("keyboard", "", False), ("disk_drive", "Disk:" + F, False), ("floppy_array", "Disk0:%s,Disk1:%s" % (F, F), False), ("usb_hub", 'Disk0:{id:"crazypc:usb_stick_1",count:1}', False),
+                                    ("speaker", "", False), ("subwoofer", "", False), ("radio", "Play:0b", True), ("chunk_anchor", "", True))):
+    geraet(x + 2 + i * 3, z, b, nbt, strom, st=S, hoch=1.55 + (i % 2) * .45)
+for i, b in enumerate(("shelf_speaker", "studio_monitor", "guitar_amp", "horn_speaker", "panel_speaker")):     # davor die kleinen Boxen
+    geraet(x + 3 + i * 3, z + 4, b, st=S, hoch=1.35)
+geraet(x + 19, z + 4, "soundbar", st=S, hoch=.8); put(x + 18, Y, z + 4, "soundbar", S); put(x + 20, Y, z + 4, "soundbar", S)
+for a in (26, 27):                                                          # rechts die großen, sie verbinden sich beim Setzen
+    put(x + a, Y, z, "stage_subwoofer", S)
+    for y in (1, 2):
+        put(x + a, Y + y, z, "stage_speaker", S)
+text(x + 27, Y + 3.4, z + .5, nm("stage_speaker"), .9)
+for a, b in ((29, "tower_speaker"), (31, "line_array")):
+    for y in range(3):
+        put(x + a, Y + y + (b == "line_array"), z, b, S)
+    text(x + a + .5, Y + 3.4 + (b == "line_array") * .9, z + .5, nm(b), .9)
 x, z = stand(3, False, "Netzwerk und Funk", "cyan")
 reihe(x - 7, z, [("network_switch", "", True), ("network_router", "", True), "network_bridge", ("network_storage", 'Items:[{Slot:0b,id:"crazypc:ssd",count:1}]', True), "adapter", ("radio_modem", "", True), ("radio_antenna", "", True)], 3)
 put(x + 21, Y - 1, z + 3, "creative_energy"); put(x + 21, Y, z + 3, "radio_mast")

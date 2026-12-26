@@ -5,6 +5,8 @@ Beeps, melodies, animal sounds: the speaker plays notes like a note block and an
 
 For more bass, use the [Subwoofer](subwoofer). It plays whole songs if the computer has a [sound card](soundkarte).
 
+It comes in many sizes, and each speaker has its own knobs: see [Speaker Types](boxen).
+
 ## A little song
 ```lua
 local s = peripheral.find("speaker")

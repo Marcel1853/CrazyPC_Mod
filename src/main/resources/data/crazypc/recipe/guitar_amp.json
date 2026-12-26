@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "K": "crazypc:small_parts",
+    "L": "minecraft:leather",
+    "Q": "crazypc:speaker",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "KWK",
+    "LQL",
+    "LLL"
+  ],
+  "result": {
+    "id": "crazypc:guitar_amp"
+  }
+}

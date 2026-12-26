@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": "#c:plates/iron",
+    "Q": "crazypc:subwoofer",
+    "b": "minecraft:iron_bars"
+  },
+  "pattern": [
+    "PPP",
+    "PQP",
+    "PbP"
+  ],
+  "result": {
+    "id": "crazypc:stage_subwoofer"
+  }
+}

@@ -12,23 +12,27 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.Util;
 
+import org.jspecify.annotations.Nullable;
+
 import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 
-/** Ein Lied aus einer eigenen Datei, abgespielt an Radio, Box oder Subwoofer (bass > 0). Läuft unter „Musikblöcke“ (Schallplatten-Lautstärke). */
+/** Ein Lied aus einer eigenen Datei, abgespielt an Radio oder Box. Läuft unter „Musikblöcke“ (Schallplatten-Lautstärke). */
 final class RadioSound extends AbstractSoundInstance implements TickableSoundInstance {
     private final Path file;
     private final long offsetMs;
-    private final int bass;
     final Tone tone;
     private final long started = System.currentTimeMillis();
 
-    RadioSound(BlockPos pos, Path file, long offsetMs, int bass, Tone tone) {
+    private final int range;
+    private @Nullable Sound ranged;
+
+    RadioSound(BlockPos pos, Path file, long offsetMs, Tone tone, int range) {
         super(ModSounds.RADIO_STREAM.get(), SoundSource.RECORDS, RandomSource.create());
         this.file = file;
         this.offsetMs = offsetMs;
-        this.bass = bass;
         this.tone = tone;
+        this.range = range;
         this.x = pos.getX() + 0.5;
         this.y = pos.getY() + 0.5;
         this.z = pos.getZ() + 0.5;
@@ -36,7 +40,16 @@ final class RadioSound extends AbstractSoundInstance implements TickableSoundIns
 
     /** Dasselbe Lied ab der jetzigen Stelle mit anderen Bass- und Höhenreglern (Minecraft puffert Sekunden voraus). */
     RadioSound restarted(BlockPos pos, Tone t) {
-        return new RadioSound(pos, file, offsetMs + System.currentTimeMillis() - started, bass, t);
+        return new RadioSound(pos, file, offsetMs + System.currentTimeMillis() - started, t, range);
+    }
+
+    /** Hörweite dieser Box statt der festen aus sounds.json. */
+    @Override
+    public Sound getSound() {
+        Sound s = super.getSound();
+        if (s == null || !s.shouldStream()) return s;
+        if (ranged == null) ranged = new Sound(s.getLocation(), s.getVolume(), s.getPitch(), s.getWeight(), s.getType(), true, s.shouldPreload(), range);
+        return ranged;
     }
 
     @Override
@@ -64,7 +77,7 @@ final class RadioSound extends AbstractSoundInstance implements TickableSoundIns
     public CompletableFuture<AudioStream> getStream(SoundBufferLibrary soundBuffers, Sound sound, boolean looping) {
         return CompletableFuture.supplyAsync(() -> {
             try {
-                return AudioDecoders.open(file, offsetMs, bass, tone);
+                return AudioDecoders.open(file, offsetMs, tone);
             } catch (Exception e) {
                 throw new java.util.concurrent.CompletionException(e);
             }

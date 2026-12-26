@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:speaker",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PIP",
+    "QWQ",
+    "PIP"
+  ],
+  "result": {
+    "id": "crazypc:line_array"
+  }
+}

@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.computer.Ids;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.music.MusicFiles;
 import de.marcel1853.crazypc.music.SoundGroup;
+import de.marcel1853.crazypc.music.SoundMix;
 import de.marcel1853.crazypc.music.Tone;
 import de.marcel1853.crazypc.music.VoiceBridge;
 import net.minecraft.core.BlockPos;
@@ -30,12 +31,12 @@ final class VoiceTests {
         BlockPos spot = new BlockPos(2, 1, 2);
         Vec3 at = h.absoluteVec(new Vec3(3.5, 1, 3.5));
         p.setPos(at.x, at.y, at.z);
-        SoundGroup g = new SoundGroup(0, new Tone());
+        SoundGroup g = new SoundGroup(new Tone());
         try {
             VoiceBridge.set(new VoiceBridge.Impl() {
                 public boolean hears(ServerPlayer x) { return x == p; }
 
-                public boolean start(SoundGroup s, ServerLevel l, List<BlockPos> spots, MusicFiles.Track t, long offsetMs, int bass) { calls[0]++; return true; }
+                public boolean start(SoundGroup s, ServerLevel l, List<BlockPos> spots, MusicFiles.Track t, long offsetMs) { calls[0]++; return true; }
 
                 public void stop(SoundGroup s) { calls[1]++; }
             });
@@ -48,6 +49,18 @@ final class VoiceTests {
             MusicTests.silentWav(song);
             g.play(h.getLevel(), List.of(h.absolutePos(spot)), MusicFiles.track(song), h.getLevel().getGameTime());
             expect(h, calls, 1, 0, "Start");
+            // Dasselbe Lied an einer zweiten Stelle: Der Spieler hört es nur von der lauteren
+            SoundGroup far = new SoundGroup(new Tone());
+            BlockPos there = h.absolutePos(new BlockPos(7, 5, 7));
+            far.play(h.getLevel(), List.of(there), MusicFiles.track(song), h.getLevel().getGameTime());
+            h.assertTrue(h.absolutePos(spot).equals(SoundMix.spot(p.getUUID(), g)) && SoundMix.spot(p.getUUID(), far) == null, "hört nicht die nähere Stelle");
+            g.tone().volume = 20;
+            SoundMix.tick();
+            h.assertTrue(SoundMix.spot(p.getUUID(), g) == null && there.equals(SoundMix.spot(p.getUUID(), far)), "hört nicht die lautere Stelle");
+            far.stop();
+            h.assertTrue(SoundMix.spot(p.getUUID(), g) != null, "still, obwohl noch eine Stelle spielt");
+            calls[0] = 1;
+            calls[1] = 0;
             run(h, "off");
             h.assertFalse(VoiceBridge.hears(p), "ausgeschaltet, hört aber");
             g.update();

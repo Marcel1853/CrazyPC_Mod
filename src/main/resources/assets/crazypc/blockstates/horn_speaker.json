@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazypc:block/boxen/horn"
+    },
+    "facing=east": {
+      "model": "crazypc:block/boxen/horn",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazypc:block/boxen/horn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazypc:block/boxen/horn",
+      "y": 270
+    }
+  }
+}

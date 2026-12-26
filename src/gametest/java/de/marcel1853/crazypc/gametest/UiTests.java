@@ -177,25 +177,36 @@ final class UiTests {
     /** Klangregler: neutral ändert nichts, Bass hebt 60 Hz, Höhen dämpfen 8 kHz, Lautstärke wirkt, nichts übersteuert. */
     static void klang(GameTestHelper h) {
         Tone t = new Tone();
-        double low = level(t, 60, 0), high = level(t, 8000, 0);
+        double low = level(t, 60, 0.2), high = level(t, 8000, 0.2);
         h.assertTrue(Math.abs(low - 0.2) < 0.01 && Math.abs(high - 0.2) < 0.01, "neutral: " + low + " " + high);
         t.bass = 100;
         t.treble = 0;
-        double low2 = level(t, 60, 0), high2 = level(t, 8000, 0);
-        h.assertTrue(low2 > 0.5 && low2 <= 1 && high2 < 0.13, "Bass 100, Höhen 0: " + low2 + " " + high2);
-        double sub = level(t, 60, 2);
-        t.bass = 0;
-        h.assertTrue(sub > 0.2 && level(t, 60, 2) == 0, "Subwoofer: " + sub);
+        double low2 = level(t, 60, 0.2), mid2 = level(t, 1000, 0.2), high2 = level(t, 8000, 0.2);
+        h.assertTrue(low2 > 1.8 * mid2 && high2 < 0.6 * mid2, "Bass 100, Höhen 0: " + low2 + " " + mid2 + " " + high2);
+        t.sub = 3;
+        h.assertTrue(level(t, 60, 0.2) > 1.2 * low2, "Subwoofer: " + level(t, 60, 0.2));
+        // Volle Lautstärke, alles aufgedreht: leiser geregelt, aber noch ein sauberer Sinus (Spitze zu Mittelwert = Wurzel 2)
+        double peak = level(t, 60, 1), rms = rms(t, 60, 1);
+        h.assertTrue(peak < 0.9 && Math.abs(peak / rms - Math.sqrt(2)) < 0.02, "übersteuert: " + peak + " / " + rms);
         t.reset();
         t.volume = 50;
-        h.assertTrue(Math.abs(level(t, 440, 0) - 0.05) < 0.005, "halbe Lautstärke: " + level(t, 440, 0));
+        h.assertTrue(Math.abs(level(t, 440, 0.2) - 0.05) < 0.005, "halbe Lautstärke: " + level(t, 440, 0.2));
         t.bass = 77;
         Tone c = Tone.of(t.pack());
-        h.assertTrue(c.volume == 50 && c.bass == 77 && c.treble == 50, "gepackt");
+        h.assertTrue(c.volume == 50 && c.bass == 77 && c.treble == 50 && c.sub == 0 && Tone.of(3 << 21).sub == 3, "gepackt");
         h.succeed();
     }
 
-    private static double level(Tone tone, double hz, int subwoofer) {
+    private static double level(Tone tone, double hz, double loud) {
+        return measure(tone, hz, loud)[0];
+    }
+
+    private static double rms(Tone tone, double hz, double loud) {
+        return measure(tone, hz, loud)[1];
+    }
+
+    /** Spitze und Mittelwert eines Sinustons nach dem Einschwingen. */
+    private static double[] measure(Tone tone, double hz, double loud) {
         PcmSources.Source src = new PcmSources.Source() {
             private int i;
 
@@ -204,21 +215,21 @@ final class UiTests {
             public float rate() { return 44100; }
 
             public boolean next(FloatConsumer out) {
-                for (int k = 0; k < 4410; k++) out.accept((float) (0.2 * Math.sin(2 * Math.PI * hz * i++ / 44100)));
-                return i < 22050;
+                for (int k = 0; k < 4410; k++) out.accept((float) (loud * Math.sin(2 * Math.PI * hz * i++ / 44100)));
+                return i < 44100;
             }
 
             public void close() { }
         };
-        double[] max = {0};
+        double[] max = {0}, sum = {0};
         int[] n = {0};
         try {
-            PcmSources.Source s = tone.apply(src, subwoofer, true);
+            PcmSources.Source s = tone.apply(src, true);
             boolean more = true;
-            while (more) more = s.next(v -> { if (n[0]++ > 8000) max[0] = Math.max(max[0], Math.abs(v)); });
+            while (more) more = s.next(v -> { if (n[0]++ < 22050) return; max[0] = Math.max(max[0], Math.abs(v)); sum[0] += v * v; });
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
-        return max[0];
+        return new double[]{max[0], Math.sqrt(sum[0] / (n[0] - 22050))};
     }
 }

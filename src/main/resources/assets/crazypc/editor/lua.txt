@@ -393,9 +393,21 @@ isColor()||sind Farben möglich?|are colors possible?
 [@speaker]
 playNote(instrument, lautstärke, note)|playNote(instrument, volume, note)|Ton wie beim Notenblock, Note 0–24|note block sound, note 0–24
 playSound(name, lautstärke, tonhöhe)|playSound(name, volume, pitch)|Minecraft-Geräusch abspielen|play a Minecraft sound
+setVolume(lautstärke)|setVolume(volume)|Lautstärke nur dieser Box, 0–100|volume of this speaker only, 0–100
+getVolume()||Lautstärke dieser Box|volume of this speaker
+setBass(wert)|setBass(value)|Bass nur dieser Box, 0–100, 50 = neutral|bass of this speaker only, 0–100, 50 = neutral
+getBass()||Bass dieser Box|bass of this speaker
+setTreble(wert)|setTreble(value)|Höhen nur dieser Box, 0–100, 50 = neutral|treble of this speaker only, 0–100, 50 = neutral
+getTreble()||Höhen dieser Box|treble of this speaker
+setLabel(name)||der Box einen Namen geben|give the speaker a name
+getLabel()||Name der Box|name of the speaker
+getRange()||so viele Blöcke weit hört man sie|audible for this many blocks
 [@subwoofer]
 setBass(wert)|setBass(value)|Bass einstellen|set the bass
 getBass()||eingestellter Bass|current bass
+setLabel(name)||dem Subwoofer einen Namen geben|give the subwoofer a name
+getLabel()||Name des Subwoofers|name of the subwoofer
+getRange()||so nah muss eine Box ohne Kabel stehen|how close a speaker without cable has to be
 [@radio]
 play()||Wiedergabe an|start playing
 stop()||Wiedergabe aus|stop playing

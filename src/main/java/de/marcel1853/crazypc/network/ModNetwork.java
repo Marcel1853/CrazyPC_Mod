@@ -33,6 +33,7 @@ public final class ModNetwork {
         r.playToClient(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, de.marcel1853.crazypc.phone.PhoneStatePayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.station.DevicePanel.State.TYPE, de.marcel1853.crazypc.station.DevicePanel.State.CODEC);
         r.playToClient(RadioPayload.TYPE, RadioPayload.CODEC);
+        r.playToClient(BoxMotionPayload.TYPE, BoxMotionPayload.CODEC);
         r.playToClient(TrackDataPayload.TYPE, TrackDataPayload.CODEC);
         r.playToClient(de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
         r.playToClient(PlayerMusicPayloads.Request.TYPE, PlayerMusicPayloads.Request.CODEC);

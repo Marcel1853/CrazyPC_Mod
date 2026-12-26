@@ -62,11 +62,11 @@ final class MusicTests {
         VoiceBridge.set(new VoiceBridge.Impl() {
             public boolean hears(net.minecraft.server.level.ServerPlayer p) { return true; }
 
-            public boolean start(SoundGroup g, net.minecraft.server.level.ServerLevel l, java.util.List<BlockPos> spots, MusicFiles.Track t, long offsetMs, int bass) { calls[0]++; return true; }
+            public boolean start(SoundGroup g, net.minecraft.server.level.ServerLevel l, java.util.List<BlockPos> spots, MusicFiles.Track t, long offsetMs) { calls[0]++; return true; }
 
             public void stop(SoundGroup g) { calls[1]++; }
 
-            public boolean near(net.minecraft.server.level.ServerLevel l, java.util.List<BlockPos> spots, int range) { return near[0]; }
+            public boolean near(net.minecraft.server.level.ServerLevel l, SoundGroup g, int margin) { return near[0]; }
         });
         BlockPos pos = new BlockPos(2, 1, 2);
         TestRig.radio(h, pos);
@@ -74,7 +74,7 @@ final class MusicTests {
             MusicRadioBlockEntity r = h.getBlockEntity(pos, MusicRadioBlockEntity.class);
             h.assertTrue(!r.saveWithoutMetadata(h.getLevel().registryAccess()).getBooleanOr("Play", true), "Neues Radio spielt ungefragt");
             r.setFrequency(31);
-            SoundGroup g = new SoundGroup(0, new Tone());
+            SoundGroup g = new SoundGroup(new Tone());
             java.util.List<BlockPos> spots = java.util.List.of(h.absolutePos(pos));
             r.play();
             h.assertTrue(calls[0] == 0, "Rechnet um, obwohl niemand zuhört");

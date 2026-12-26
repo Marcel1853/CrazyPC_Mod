@@ -1,0 +1,118 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "crazypc:block/boxen/graphit_glatt",
+    "front": "crazypc:block/boxen/soundbar_vorn",
+    "tief": "crazypc:block/boxen/gummi",
+    "ring": "crazypc:block/boxen/alu",
+    "cap": "crazypc:block/boxen/alu_dunkel",
+    "foot": "crazypc:block/boxen/gummi",
+    "led": "crazypc:block/boxen/led",
+    "kante": "crazypc:block/boxen/alu",
+    "particle": "crazypc:block/boxen/graphit_glatt"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.02,
+        0.5,
+        7.8
+      ],
+      "to": [
+        0.5,
+        4.3,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kante",
+          "uv": [
+            15.5,
+            11.7,
+            16,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#kante",
+          "uv": [
+            0,
+            11.7,
+            0.5,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#kante",
+          "uv": [
+            3.4,
+            11.7,
+            8.2,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#kante",
+          "uv": [
+            7.8,
+            11.7,
+            12.6,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#kante",
+          "uv": [
+            0,
+            7.8,
+            0.5,
+            12.6
+          ]
+        },
+        "down": {
+          "texture": "#kante",
+          "uv": [
+            0,
+            3.4,
+            0.5,
+            8.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.9,
+        3.2,
+        7.9
+      ],
+      "to": [
+        1.2,
+        3.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#led"
+        },
+        "south": {
+          "texture": "#led"
+        },
+        "east": {
+          "texture": "#led"
+        },
+        "west": {
+          "texture": "#led"
+        },
+        "up": {
+          "texture": "#led"
+        },
+        "down": {
+          "texture": "#led"
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazypc:block/boxen/einbau"
+    },
+    "facing=east": {
+      "model": "crazypc:block/boxen/einbau",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazypc:block/boxen/einbau",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazypc:block/boxen/einbau",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "crazypc:block/boxen/einbau",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "crazypc:block/boxen/einbau",
+      "x": 90
+    }
+  }
+}

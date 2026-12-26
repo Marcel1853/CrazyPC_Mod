@@ -20,6 +20,13 @@ public final class NetName {
         return type + "_" + Math.max(0, id);
     }
 
+    /** Nummern tauschen: ein Verbund behält so seinen Namen, auch wenn sein Ursprung wechselt. */
+    public void swap(NetName other) {
+        int i = id;
+        id = other.id;
+        other.id = i;
+    }
+
     /** Vergebene Nummer oder −1. */
     public int id() {
         return id;

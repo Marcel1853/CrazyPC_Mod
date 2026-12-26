@@ -651,24 +651,53 @@ setblock ~28 ~-1 ~-51 minecraft:sea_lantern
 setblock ~34 ~5 ~-57 minecraft:sea_lantern
 setblock ~34 ~-1 ~-51 minecraft:sea_lantern
 summon text_display ~22.5 ~7.3 ~-56.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.devices",color:"gold"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.6f,2.6f,2.6f]}}
-setblock ~8 ~ ~-56 crazypc:keyboard[facing=south]
-summon text_display ~8.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.keyboard",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~12 ~ ~-56 crazypc:disk_drive[facing=south]{Disk:{id:"crazypc:floppy_disk",count:1}}
-summon text_display ~12.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.disk_drive",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~16 ~ ~-56 crazypc:floppy_array[facing=south]{Disk0:{id:"crazypc:floppy_disk",count:1},Disk1:{id:"crazypc:floppy_disk",count:1}}
-summon text_display ~16.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.floppy_array",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~20 ~ ~-56 crazypc:usb_hub[facing=south]{Disk0:{id:"crazypc:usb_stick_1",count:1}}
-summon text_display ~20.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.usb_hub",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~24 ~ ~-56 crazypc:speaker[facing=south]
-summon text_display ~24.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~28 ~ ~-56 crazypc:subwoofer[facing=south]
-summon text_display ~28.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.subwoofer",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~32 ~-1 ~-56 crazypc:creative_energy
-setblock ~32 ~ ~-56 crazypc:radio[facing=south]{Play:0b}
-summon text_display ~32.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-setblock ~36 ~-1 ~-56 crazypc:creative_energy
-setblock ~36 ~ ~-56 crazypc:chunk_anchor[facing=south]
-summon text_display ~36.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.chunk_anchor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~7 ~ ~-56 crazypc:keyboard[facing=south]
+summon text_display ~7.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.keyboard",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~10 ~ ~-56 crazypc:disk_drive[facing=south]{Disk:{id:"crazypc:floppy_disk",count:1}}
+summon text_display ~10.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.disk_drive",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~13 ~ ~-56 crazypc:floppy_array[facing=south]{Disk0:{id:"crazypc:floppy_disk",count:1},Disk1:{id:"crazypc:floppy_disk",count:1}}
+summon text_display ~13.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.floppy_array",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~16 ~ ~-56 crazypc:usb_hub[facing=south]{Disk0:{id:"crazypc:usb_stick_1",count:1}}
+summon text_display ~16.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.usb_hub",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~19 ~ ~-56 crazypc:speaker[facing=south]
+summon text_display ~19.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~22 ~ ~-56 crazypc:subwoofer[facing=south]
+summon text_display ~22.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.subwoofer",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~25 ~-1 ~-56 crazypc:creative_energy
+setblock ~25 ~ ~-56 crazypc:radio[facing=south]{Play:0b}
+summon text_display ~25.5 ~1.55 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.radio",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~28 ~-1 ~-56 crazypc:creative_energy
+setblock ~28 ~ ~-56 crazypc:chunk_anchor[facing=south]
+summon text_display ~28.5 ~2 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.chunk_anchor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~8 ~ ~-52 crazypc:shelf_speaker[facing=south]
+summon text_display ~8.5 ~1.35 ~-51.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.shelf_speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~11 ~ ~-52 crazypc:studio_monitor[facing=south]
+summon text_display ~11.5 ~1.35 ~-51.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.studio_monitor",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~14 ~ ~-52 crazypc:guitar_amp[facing=south]
+summon text_display ~14.5 ~1.35 ~-51.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.guitar_amp",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~17 ~ ~-52 crazypc:horn_speaker[facing=south]
+summon text_display ~17.5 ~1.35 ~-51.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.horn_speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~20 ~ ~-52 crazypc:panel_speaker[facing=south]
+summon text_display ~20.5 ~1.35 ~-51.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.panel_speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~24 ~ ~-52 crazypc:soundbar[facing=south]
+summon text_display ~24.5 ~0.8 ~-51.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.soundbar",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~23 ~ ~-52 crazypc:soundbar[facing=south]
+setblock ~25 ~ ~-52 crazypc:soundbar[facing=south]
+setblock ~31 ~ ~-56 crazypc:stage_subwoofer[facing=south]
+setblock ~31 ~1 ~-56 crazypc:stage_speaker[facing=south]
+setblock ~31 ~2 ~-56 crazypc:stage_speaker[facing=south]
+setblock ~32 ~ ~-56 crazypc:stage_subwoofer[facing=south]
+setblock ~32 ~1 ~-56 crazypc:stage_speaker[facing=south]
+setblock ~32 ~2 ~-56 crazypc:stage_speaker[facing=south]
+summon text_display ~32 ~3.4 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.stage_speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~34 ~ ~-56 crazypc:tower_speaker[facing=south]
+setblock ~34 ~1 ~-56 crazypc:tower_speaker[facing=south]
+setblock ~34 ~2 ~-56 crazypc:tower_speaker[facing=south]
+summon text_display ~34.5 ~3.4 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.tower_speaker",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~36 ~1 ~-56 crazypc:line_array[facing=south]
+setblock ~36 ~2 ~-56 crazypc:line_array[facing=south]
+setblock ~36 ~3 ~-56 crazypc:line_array[facing=south]
+summon text_display ~36.5 ~4.3 ~-55.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.line_array",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
 fill ~-39 ~-1 ~-72 ~-5 ~-1 ~-64 polished_andesite
 fill ~-39 ~-1 ~-64 ~-5 ~-1 ~-64 cyan_concrete
 fill ~-4 ~-1 ~-66 ~-4 ~-1 ~-64 polished_andesite

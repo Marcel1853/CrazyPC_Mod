@@ -19,7 +19,7 @@ print("Fertig!")
 | `tune(frequenz)` | empfängt eine Frequenz; ohne Angabe wieder aus |
 | `isMusic(name)` | ist das eine Musikdatei? |
 | `setVolume(0–100)` | Lautstärke, 100 = voll |
-| `setBass(0–100)`, `setTreble(0–100)` | Bass und Höhen, 50 = neutral. Der Bass regelt auch die [Subwoofer](subwoofer) |
+| `setBass(0–100)`, `setTreble(0–100)` | Bass und Höhen, 50 = neutral. Ein [Subwoofer](subwoofer) legt unten noch etwas drauf. Übersteuern kann nichts, laute Stellen werden rechtzeitig leiser geregelt |
 | `getVolume()`, `getBass()`, `getTreble()` | eingestellte Werte; beim Ausschalten vergisst der Computer sie |
 | `getTier()` | Stufe der Soundkarte, 0 = keine |
 | `getMaxSpeakers()` | so viele Lautsprecher schafft die Karte |
@@ -46,6 +46,7 @@ music.tune(42)
 local _, frequenz, titel = os.pullEvent("music_signal")
 print(titel or "kein Sender")
 ```
+- Läuft dasselbe Lied an mehreren Stellen, hörst du es immer nur von der, die bei dir am lautesten ist. So klingt nichts doppelt.
 - Wie weit es reicht, bestimmt das Funkgerät. Funkantennen, Sendemasten und Ender-Sender leiten die Musik weiter, sie bleibt aber in ihrer Dimension.
 - Senden kostet am Funkgerät (und an jedem, das weiterleitet) **1 FE/t je 16 Blöcke Reichweite** zusätzlich, dazu Rechenzeit und RAM am Computer.
 - Für Relais mit Filter heißt das Protokoll `music`. Hat das Relais ein Passwort, setz es vorher mit `enet.setKey`.

@@ -1,5 +1,9 @@
 package de.marcel1853.crazypc.core.init;
 
+import de.marcel1853.crazypc.box.BoxBlock;
+import de.marcel1853.crazypc.box.BoxKind;
+import de.marcel1853.crazypc.box.PanelBoxBlock;
+import de.marcel1853.crazypc.box.StackBoxBlock;
 import de.marcel1853.crazypc.block.PumpBlock;
 import de.marcel1853.crazypc.block.RadiatorBlock;
 import de.marcel1853.crazypc.block.ServerRackBlock;
@@ -10,8 +14,6 @@ import de.marcel1853.crazypc.block.CreativeEnergyBlock;
 import de.marcel1853.crazypc.block.DiskDriveBlock;
 import de.marcel1853.crazypc.block.KeyboardBlock;
 import de.marcel1853.crazypc.block.MonitorBlock;
-import de.marcel1853.crazypc.block.SpeakerBlock;
-import de.marcel1853.crazypc.block.SubwooferBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -62,10 +64,20 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.block.MultiDriveBlock> USB_HUB =
             BLOCKS.registerBlock("usb_hub", p -> new de.marcel1853.crazypc.block.MultiDriveBlock(p,
                     de.marcel1853.crazypc.block.MultiDriveBlock.Kind.HUB), ModBlocks::machine);
-    public static final DeferredBlock<SpeakerBlock> SPEAKER =
-            BLOCKS.registerBlock("speaker", SpeakerBlock::new, ModBlocks::machine);
-    public static final DeferredBlock<SubwooferBlock> SUBWOOFER =
-            BLOCKS.registerBlock("subwoofer", SubwooferBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<BoxBlock> SPEAKER =
+            BLOCKS.registerBlock("speaker", p -> new BoxBlock(p, BoxKind.SPEAKER), ModBlocks::machine);
+    public static final DeferredBlock<BoxBlock> SUBWOOFER =
+            BLOCKS.registerBlock("subwoofer", p -> new BoxBlock(p, BoxKind.SUBWOOFER), ModBlocks::machine);
+    public static final DeferredBlock<BoxBlock> SHELF_SPEAKER = BLOCKS.registerBlock("shelf_speaker", p -> new BoxBlock(p, BoxKind.SHELF), ModBlocks::machine);
+    public static final DeferredBlock<BoxBlock> STUDIO_MONITOR = BLOCKS.registerBlock("studio_monitor", p -> new BoxBlock(p, BoxKind.STUDIO), ModBlocks::machine);
+    public static final DeferredBlock<PanelBoxBlock> PANEL_SPEAKER = BLOCKS.registerBlock("panel_speaker", PanelBoxBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<StackBoxBlock> SOUNDBAR = BLOCKS.registerBlock("soundbar", p -> new StackBoxBlock(p, BoxKind.SOUNDBAR), ModBlocks::machine);
+    public static final DeferredBlock<BoxBlock> GUITAR_AMP = BLOCKS.registerBlock("guitar_amp", p -> new BoxBlock(p, BoxKind.AMP), ModBlocks::machine);
+    public static final DeferredBlock<BoxBlock> HORN_SPEAKER = BLOCKS.registerBlock("horn_speaker", p -> new BoxBlock(p, BoxKind.HORN), ModBlocks::machine);
+    public static final DeferredBlock<StackBoxBlock> TOWER_SPEAKER = BLOCKS.registerBlock("tower_speaker", p -> new StackBoxBlock(p, BoxKind.TOWER), ModBlocks::machine);
+    public static final DeferredBlock<StackBoxBlock> LINE_ARRAY = BLOCKS.registerBlock("line_array", p -> new StackBoxBlock(p, BoxKind.ARRAY), ModBlocks::machine);
+    public static final DeferredBlock<StackBoxBlock> STAGE_SPEAKER = BLOCKS.registerBlock("stage_speaker", p -> new StackBoxBlock(p, BoxKind.STAGE), ModBlocks::machine);
+    public static final DeferredBlock<StackBoxBlock> STAGE_SUBWOOFER = BLOCKS.registerBlock("stage_subwoofer", p -> new StackBoxBlock(p, BoxKind.STAGE_SUB), ModBlocks::machine);
     public static final DeferredBlock<CreativeEnergyBlock> CREATIVE_ENERGY =
             BLOCKS.registerBlock("creative_energy", CreativeEnergyBlock::new,
                     p -> p.mapColor(MapColor.COLOR_PURPLE).strength(-1.0f, 3600000.0f).sound(SoundType.METAL).noLootTable().noOcclusion());

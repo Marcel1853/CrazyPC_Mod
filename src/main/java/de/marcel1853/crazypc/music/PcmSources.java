@@ -58,32 +58,6 @@ public final class PcmSources {
         return s;
     }
 
-    /** Nur die Tiefen (unter etwa 140 Hz) für Subwoofer, je Bassstufe 1–3 lauter; bass 0 = unverändert. */
-    public static Source lowPass(Source s, int bass) {
-        if (bass <= 0) return s;
-        int ch = Math.max(1, s.channels());
-        float k = (float) (1 - Math.exp(-2 * Math.PI * 140 / s.rate())), gain = 0.8f + 0.6f * bass;
-        float[] a = new float[ch], b = new float[ch];
-        int[] n = {0};
-        return new Source() {
-            public int channels() { return s.channels(); }
-
-            public float rate() { return s.rate(); }
-
-            public boolean next(FloatConsumer out) throws IOException {
-                return s.next(v -> {
-                    int c = n[0];
-                    n[0] = (c + 1) % ch;
-                    a[c] += k * (v - a[c]);
-                    b[c] += k * (a[c] - b[c]);
-                    out.accept(Math.max(-1f, Math.min(1f, b[c] * gain)));
-                });
-            }
-
-            public void close() throws IOException { s.close(); }
-        };
-    }
-
     private static Source mp3(InputStream in, long offsetMs) throws IOException {
         Bitstream bs = new Bitstream(in);
         Decoder dec = new Decoder();

@@ -1,0 +1,116 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "crazypc:block/boxen/graphit",
+    "front": "crazypc:block/boxen/array_vorn",
+    "tief": "crazypc:block/boxen/gummi",
+    "ring": "crazypc:block/boxen/alu",
+    "cap": "crazypc:block/boxen/alu_dunkel",
+    "foot": "crazypc:block/boxen/gummi",
+    "led": "crazypc:block/boxen/led",
+    "rahmen": "crazypc:block/boxen/alu_dunkel",
+    "particle": "crazypc:block/boxen/graphit"
+  },
+  "elements": [
+    {
+      "from": [
+        0.2,
+        15.7,
+        3
+      ],
+      "to": [
+        15.8,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rahmen"
+        },
+        "south": {
+          "texture": "#rahmen"
+        },
+        "east": {
+          "texture": "#rahmen"
+        },
+        "west": {
+          "texture": "#rahmen"
+        },
+        "up": {
+          "texture": "#rahmen"
+        },
+        "down": {
+          "texture": "#rahmen"
+        }
+      }
+    },
+    {
+      "from": [
+        7.2,
+        15.5,
+        3.5
+      ],
+      "to": [
+        8.8,
+        16.02,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot",
+          "uv": [
+            7.2,
+            0,
+            8.8,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#foot",
+          "uv": [
+            7.2,
+            0,
+            8.8,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#foot",
+          "uv": [
+            5.5,
+            0,
+            12.5,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#foot",
+          "uv": [
+            3.5,
+            0,
+            10.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#foot",
+          "uv": [
+            7.2,
+            3.5,
+            8.8,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#foot",
+          "uv": [
+            7.2,
+            5.5,
+            8.8,
+            12.5
+          ]
+        }
+      }
+    }
+  ]
+}

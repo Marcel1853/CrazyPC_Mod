@@ -20,8 +20,8 @@ public final class VoiceBridge {
         /** Hört dieser Spieler Voice-Chat (installiert, verbunden, nicht stumm)? */
         boolean hears(ServerPlayer player);
 
-        /** Startet das Lied an allen spots ab offsetMs (bass 0 = normal, 1–3 = Subwoofer); false = geht nicht (z. B. OGG auf reinem Server). */
-        boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs, int bass);
+        /** Startet das Lied an allen spots ab offsetMs; false = geht nicht (z. B. OGG auf reinem Server). */
+        boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs);
 
         void stop(SoundGroup owner);
 
@@ -32,11 +32,13 @@ public final class VoiceBridge {
         default void hangUp(java.util.UUID a, java.util.UUID b) {
         }
 
-        /** Ist jemand mit Voice-Chat höchstens range Blöcke von einer der Stellen entfernt? */
-        default boolean near(ServerLevel level, List<BlockPos> spots, int range) {
+        /** Ist jemand mit Voice-Chat in Hörweite einer der Stellen, bis zu margin Blöcke darüber hinaus? */
+        default boolean near(ServerLevel level, SoundGroup g, int margin) {
             for (ServerPlayer p : level.players()) {
-                for (BlockPos s : spots) {
-                    if (p.distanceToSqr(s.getX() + 0.5, s.getY() + 0.5, s.getZ() + 0.5) <= (double) range * range && VoiceBridge.hears(p)) return true;
+                for (SoundGroup.Out o : g.outs()) {
+                    BlockPos s = o.pos();
+                    double range = o.range() + margin;
+                    if (p.distanceToSqr(s.getX() + 0.5, s.getY() + 0.5, s.getZ() + 0.5) <= range * range && VoiceBridge.hears(p)) return true;
                 }
             }
             return false;
@@ -49,9 +51,9 @@ public final class VoiceBridge {
         impl = i;
     }
 
-    static boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs, int bass) {
+    static boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs) {
         Impl i = impl;
-        return i != null && i.start(owner, level, spots, track, offsetMs, bass);
+        return i != null && i.start(owner, level, spots, track, offsetMs);
     }
 
     static void stop(SoundGroup owner) {
@@ -59,9 +61,9 @@ public final class VoiceBridge {
         if (i != null) i.stop(owner);
     }
 
-    static boolean near(ServerLevel level, List<BlockPos> spots, int range) {
+    static boolean near(ServerLevel level, SoundGroup g, int margin) {
         Impl i = impl;
-        return i != null && CrazyConfig.voiceEnabled() && i.near(level, spots, range);
+        return i != null && CrazyConfig.voiceEnabled() && i.near(level, g, margin);
     }
 
     /** Telefongespräch verbinden; ohne Voice-Chat passiert nichts. */

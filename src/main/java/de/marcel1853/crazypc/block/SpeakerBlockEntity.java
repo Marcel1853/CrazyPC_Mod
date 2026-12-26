@@ -2,71 +2,148 @@ package de.marcel1853.crazypc.block;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.box.BoxBlockEntity;
 import de.marcel1853.crazypc.computer.Computer;
-import de.marcel1853.crazypc.computer.Peripheral;
-import de.marcel1853.crazypc.computer.PeripheralProvider;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.lua.Args;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.music.Tone;
+import de.marcel1853.crazypc.station.DeviceMenu;
+import de.marcel1853.crazypc.station.DevicePanel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Lautsprecher: spielt Noten (wie Notenblöcke) und beliebige Minecraft-Sounds. */
-public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
+/**
+ * Lautsprecher aller Bauarten: spielt Noten (wie Notenblöcke), beliebige Minecraft-Sounds und Musik vom Computer. Jede Box
+ * hat eigene Regler für Lautstärke, Bass und Höhen; sie kommen zu denen des Computers dazu.
+ */
+public class SpeakerBlockEntity extends BoxBlockEntity implements DevicePanel {
+    private static final int NAME = 1, VOLUME = 2, BASS = 3, TREBLE = 4, NEUTRAL = 5, STEP = 5;
     private static final int MAX_PER_TICK = 8;
     private final AtomicInteger budget = new AtomicInteger(MAX_PER_TICK);
     private volatile long lastTick;
 
     public SpeakerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.SPEAKER.get(), pos, state);
+        super(ModBlockEntities.SPEAKER.get(), "speaker", pos, state);
+    }
+
+    /** Nur die Regler dieser Box. */
+    private final Tone own = new Tone();
+
+    public Tone own() {
+        return own;
+    }
+
+    /** So klingt das Lied hier: Regler des Computers, dieser Box und die Klangfarbe der Bauart zusammen. */
+    public Tone mix(Tone master) {
+        Tone t = new Tone();
+        t.volume = Math.round(master.volume * own.volume / 100f);
+        t.bass = Math.clamp(master.bass + own.bass - Tone.NEUTRAL + kind().bass, 0, 100);
+        t.treble = Math.clamp(master.treble + own.treble - Tone.NEUTRAL + kind().treble, 0, 100);
+        t.sub = master.sub;
+        return t;
+    }
+
+    public void setVolume(int v) {
+        change(b -> ((SpeakerBlockEntity) b).own.volume = Math.clamp(v, 0, Tone.FULL));
+    }
+
+    public void setBass(int v) {
+        change(b -> ((SpeakerBlockEntity) b).own.bass = Math.clamp(v, 0, 100));
+    }
+
+    public void setTreble(int v) {
+        change(b -> ((SpeakerBlockEntity) b).own.treble = Math.clamp(v, 0, 100));
     }
 
     @Override
-    public @Nullable Peripheral getPeripheral(Direction side) {
-        return this;
-    }
-
-    private final de.marcel1853.crazypc.computer.NetName netName = new de.marcel1853.crazypc.computer.NetName();
-
-    @Override
-    public String networkName() {
-        return netName.get(this, "speaker");
+    protected boolean configured() {
+        return super.configured() || own.pack() != new Tone().pack();
     }
 
     @Override
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
+    protected void copyFrom(BoxBlockEntity other) {
+        super.copyFrom(other);
+        if (other instanceof SpeakerBlockEntity s) own.unpack(s.own.pack());
+    }
+
+    // ---------------- Fenster ----------------
+
+    @Override
+    public void use(ServerPlayer player) {
+        DeviceMenu.open(player, this);
+    }
+
+    @Override
+    public String wikiPage() {
+        return "boxen";
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.input(NAME, "Name", label);
+        r.step(VOLUME, "Lautstärke", own.volume + " %");
+        r.step(BASS, "Bass", signed(own.bass));
+        r.step(TREBLE, "Höhen", signed(own.treble));
+        r.button(NEUTRAL, "Zurücksetzen", false);
+        r.info("Name im Netzwerk", networkName());
+        if (kind().stacks()) r.info("Blöcke im Verbund", String.valueOf(members().size()));
+        r.info("Zu hören bis", range() + " m");
+        r.text("Gilt nur für diese Box und kommt zu den Reglern am Computer dazu.");
+    }
+
+    /** Regler um die Mitte: −50 bis +50. */
+    private static String signed(int v) {
+        return v == Tone.NEUTRAL ? "0" : v > Tone.NEUTRAL ? "+" + (v - Tone.NEUTRAL) : "−" + (Tone.NEUTRAL - v);
+    }
+
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        int by = stepOf(value) * STEP;
+        switch (id) {
+            case NAME -> setLabel(value);
+            case VOLUME -> setVolume(own.volume + by);
+            case BASS -> setBass(own.bass + by);
+            case TREBLE -> setTreble(own.treble + by);
+            case NEUTRAL -> change(b -> ((SpeakerBlockEntity) b).own.reset());
+            default -> {
+            }
+        }
+    }
+
+    // ---------------- Speichern ----------------
+
+    @Override
+    protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
-        netName.save(out);
+        out.putInt("Tone", own.pack());
     }
 
     @Override
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
+    protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        netName.load(in);
+        own.unpack(in.getIntOr("Tone", new Tone().pack()));
     }
+
+    // ---------------- Töne ----------------
 
     @Override
     public double busPower() {
         return 0.5;
-    }
-
-    @Override
-    public String getPeripheralType() {
-        return "speaker";
     }
 
     /** Begrenzung: höchstens 8 Töne pro Tick. */
@@ -82,17 +159,21 @@ public class SpeakerBlockEntity extends BlockEntity implements PeripheralProvide
     private void play(Computer c, Holder<SoundEvent> sound, float volume, float pitch, boolean note) {
         c.runMain(() -> {
             if (!(level instanceof ServerLevel sl)) return;
-            BlockPos p = worldPosition;
+            BlockPos p = members().get(members().size() / 2);
+            float loud = volume * own.gain();
             sl.playSeededSound(null, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, sound, SoundSource.RECORDS,
-                    volume, pitch, sl.getRandom().nextLong());
-            SubwooferBlockEntity.echo(sl, p, sound, volume, pitch);
+                    loud, pitch, sl.getRandom().nextLong());
+            SubwooferBlockEntity.echo(sl, p, sound, loud, pitch);
             if (note) sl.sendParticles(ParticleTypes.NOTE, p.getX() + 0.5, p.getY() + 1.2, p.getZ() + 0.5, 1, 0, 0, 0, 0);
         });
     }
 
     @Override
     public LuaTable createMethods(Computer c, String side) {
-        LuaTable m = new LuaTable();
+        LuaTable m = baseMethods(c);
+        knob(m, c, "Volume", Tone.FULL, () -> own.volume, this::setVolume);
+        knob(m, c, "Bass", 100, () -> own.bass, this::setBass);
+        knob(m, c, "Treble", 100, () -> own.treble, this::setTreble);
         m.put("playNote", LuaFunction.of("playNote", (s, a) -> {
             String name = Args.checkString(a, 0, "playNote");
             float volume = (float) Math.max(0, Math.min(3, Args.optNumber(a, 1, "playNote", 1)));

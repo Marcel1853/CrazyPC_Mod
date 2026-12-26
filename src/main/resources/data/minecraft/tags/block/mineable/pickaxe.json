@@ -59,6 +59,16 @@
     "crazypc:rail_signal",
     "crazypc:rail_stop",
     "crazypc:heat_generator",
-    "crazypc:void_generator"
+    "crazypc:void_generator",
+    "crazypc:shelf_speaker",
+    "crazypc:studio_monitor",
+    "crazypc:panel_speaker",
+    "crazypc:soundbar",
+    "crazypc:guitar_amp",
+    "crazypc:horn_speaker",
+    "crazypc:tower_speaker",
+    "crazypc:line_array",
+    "crazypc:stage_speaker",
+    "crazypc:stage_subwoofer"
   ]
 }

@@ -39,9 +39,10 @@ public final class MusicPlayer {
     }
 
     private final Computer computer;
-    /** Index = Bassstufe; 0 = normale Boxen, 1–3 = Subwoofer mit dieser Stufe. */
     private final Tone tone = new Tone();
-    private final SoundGroup[] groups = {new SoundGroup(0, tone), new SoundGroup(1, tone), new SoundGroup(2, tone), new SoundGroup(3, tone)};
+    private final SoundGroup sound = new SoundGroup(tone);
+    private final BoxMotion motion = new BoxMotion();
+    private int subwoofers;
     private final Set<GlobalPos> claimed = new HashSet<>();
     private MusicFiles.@Nullable Track track;
     private PlayerMusic.@Nullable Song pending;   // Lied vom PC eines Spielers, noch unterwegs
@@ -84,7 +85,7 @@ public final class MusicPlayer {
         start = now();
         refresh();
         air();
-        if (groups[0].spots().isEmpty() && !onAir) {
+        if (sound.spots().isEmpty() && !onAir) {
             stop();
             return tr("Keine freie Box angeschlossen");
         }
@@ -124,7 +125,13 @@ public final class MusicPlayer {
 
     /** Nach dem Drehen an {@link #tone()}: an alle Hörer weitergeben. */
     public void toneChanged() {
-        for (SoundGroup g : groups) g.toneChanged();
+        if (track != null && !paused) refresh();
+    }
+
+    /** Jemand hat an der Box pos (Ursprung) etwas verstellt: sofort übernehmen, wenn gerade Musik darüber läuft. */
+    public static void boxChanged(ServerLevel level, BlockPos pos) {
+        MusicPlayer m = BUSY.get(GlobalPos.of(level.dimension(), pos));
+        if (m != null) m.toneChanged();
     }
 
     /** Beim Ausschalten: auch Sendefrequenz und Klangregler vergessen. */
@@ -187,7 +194,7 @@ public final class MusicPlayer {
             computer.queueEvent("music_signal", (double) tuned, track.title());
         }
         refresh();
-        for (SoundGroup g : groups) g.update();
+        sound.update();
     }
 
     public boolean pause() {
@@ -210,9 +217,8 @@ public final class MusicPlayer {
     public State state() {
         if (pending != null) return new State(true, false, file, pending.title(), 0, 0, 0, 0, broadcast, tuned, true);
         if (track == null) return new State(false, false, "", "", 0, 0, 0, 0, broadcast, tuned, false);
-        int subs = groups[1].spots().size() + groups[2].spots().size() + groups[3].spots().size();
         return new State(!paused, paused, file, track.title(), (paused ? pausedAt : now() - start) / 20.0,
-                track.durationMs() / 1000.0, groups[0].spots().size(), subs, broadcast, tuned, false);
+                track.durationMs() / 1000.0, sound.spots().size(), subwoofers, broadcast, tuned, false);
     }
 
     /** Einmal pro Tick: jede Sekunde Boxen und Hörer prüfen, am Ende das Ereignis music_end. */
@@ -234,13 +240,15 @@ public final class MusicPlayer {
         }
         refresh();
         air();
-        for (SoundGroup g : groups) g.update();
+        sound.update();
     }
 
     // ---------------- Boxen ----------------
 
     private void silence() {
-        for (SoundGroup g : groups) g.stop();
+        sound.stop();
+        motion.stop();
+        subwoofers = 0;
         claimed.forEach(p -> BUSY.remove(p, this));
         claimed.clear();
         boxes = 0;
@@ -248,38 +256,50 @@ public final class MusicPlayer {
         MusicBroadcast.end(this);
     }
 
-    /** Boxen und Subwoofer neu bestimmen; nur Gruppen neu starten, bei denen sich etwas geändert hat. */
+    /** Boxen und Subwoofer neu bestimmen. Subwoofer sind kein eigener Ton, sie heben den Bass im Lied an (der stärkste zählt). */
     private void refresh() {
         PartKind card = card();
         if (card == null || track == null || !(computer.host.getLevel() instanceof ServerLevel level)) return;
-        List<List<BlockPos>> want = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        List<SpeakerBlockEntity> boxesNow = new ArrayList<>();
+        List<SubwooferBlockEntity> subsNow = new ArrayList<>();
         List<BlockEntity> near = computer.attachedPeripherals().stream().filter(BlockEntity.class::isInstance).map(BlockEntity.class::cast)
                 .filter(b -> !b.isRemoved() && free(level, b.getBlockPos())).distinct()
                 .sorted(Comparator.<BlockEntity>comparingDouble(b -> b.getBlockPos().distSqr(computer.host.getBlockPos()))
                         .thenComparing(BlockEntity::getBlockPos)).toList();
-        int subs = 0;
+        int stage = 0;
         for (BlockEntity b : near) {
-            if (b instanceof SpeakerBlockEntity && want.get(0).size() < card.maxSpeakers) want.get(0).add(b.getBlockPos());
-            else if (b instanceof SubwooferBlockEntity s && s.bass() > 0 && subs < card.maxSubwoofers) {
-                want.get(s.bass()).add(b.getBlockPos());
-                subs++;
+            if (b instanceof SpeakerBlockEntity s && boxesNow.size() < card.maxSpeakers) boxesNow.add(s);
+            else if (b instanceof SubwooferBlockEntity s && s.bass() > 0 && subsNow.size() < card.maxSubwoofers) {
+                subsNow.add(s);
+                stage = Math.max(stage, s.bass());
             }
         }
         // Subwoofer ohne Kabel spielen mit, wenn sie nah genug an einer Box stehen
-        for (SubwooferBlockEntity s : SubwooferBlockEntity.near(level, want.get(0))) {
-            if (subs >= card.maxSubwoofers || s.bass() == 0 || want.get(s.bass()).contains(s.getBlockPos()) || !free(level, s.getBlockPos())) continue;
-            want.get(s.bass()).add(s.getBlockPos());
-            subs++;
+        for (SubwooferBlockEntity s : SubwooferBlockEntity.near(level, boxesNow.stream().map(BlockEntity::getBlockPos).toList())) {
+            if (subsNow.size() >= card.maxSubwoofers || s.bass() == 0 || subsNow.contains(s) || !free(level, s.getBlockPos())) continue;
+            subsNow.add(s);
+            stage = Math.max(stage, s.bass());
         }
         Set<GlobalPos> now = new HashSet<>();
-        want.forEach(l -> l.forEach(p -> now.add(GlobalPos.of(level.dimension(), p))));
+        boxesNow.forEach(b -> now.add(GlobalPos.of(level.dimension(), b.getBlockPos())));
+        subsNow.forEach(b -> now.add(GlobalPos.of(level.dimension(), b.getBlockPos())));
         claimed.stream().filter(p -> !now.contains(p)).forEach(p -> BUSY.remove(p, this));
         now.forEach(p -> BUSY.put(p, this));
         claimed.clear();
         claimed.addAll(now);
-        for (int i = 0; i < groups.length; i++) {
-            if (!groups[i].spots().equals(want.get(i))) groups[i].play(level, want.get(i), track, start);
+        subwoofers = subsNow.size();
+        tone.sub = stage;
+        List<SoundGroup.Out> outs = new ArrayList<>();
+        List<BoxMotion.Cone> cones = new ArrayList<>();
+        for (SpeakerBlockEntity s : boxesNow) {   // ein Verbund klingt als Ganzes, aus seiner Mitte
+            List<BlockPos> all = s.members();
+            Tone t = s.mix(tone);
+            outs.add(new SoundGroup.Out(all.get(all.size() / 2), s.kind().range(all.size()), t));
+            all.forEach(p -> cones.add(new BoxMotion.Cone(p, t.volume)));
         }
+        for (SubwooferBlockEntity s : subsNow) s.members().forEach(p -> cones.add(new BoxMotion.Cone(p, tone.volume * s.bass() / SubwooferBlockEntity.MAX_BASS)));
+        sound.playOrTune(level, outs, track, start);
+        if (!outs.isEmpty()) motion.update(level, cones, track, sound.song(), sound.heardMs());
         boxes = now.size();
     }
 

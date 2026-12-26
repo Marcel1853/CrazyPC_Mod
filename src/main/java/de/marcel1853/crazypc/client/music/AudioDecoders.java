@@ -20,8 +20,8 @@ final class AudioDecoders {
     private AudioDecoders() {
     }
 
-    static AudioStream open(Path file, long offsetMs, int bass, Tone tone) throws IOException {
-        return new MonoStream(tone.apply(PcmSources.open(file, offsetMs), bass, false));
+    static AudioStream open(Path file, long offsetMs, Tone tone) throws IOException {
+        return new MonoStream(tone.apply(PcmSources.open(file, offsetMs), false));
     }
 
     /** Mischt alle Kanäle zu Mono und liefert 16-Bit-Blöcke so, wie Minecraft sie für Streams erwartet. */

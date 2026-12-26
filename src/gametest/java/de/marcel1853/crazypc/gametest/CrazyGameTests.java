@@ -170,6 +170,11 @@ public final class CrazyGameTests {
             add(r, "leitung_plaetze", NetTests::plaetze);
             add(r, "soundkarte_lua", SoundCardTests::lua);
             add(r, "soundkarte_voice", SoundCardTests::voice);
+            add(r, "box_verbund", BoxTests::verbund);
+            add(r, "box_einbau", BoxTests::einbau);
+            add(r, "box_einzeln", BoxTests::einzeln);
+            add(r, "box_klang", BoxTests::klang);
+            add(r, "box_takt", BoxTests::takt);
             add(r, "musik_funk", BroadcastTests::funk);
             add(r, "musik_relais", BroadcastTests::relais);
             add(r, "daten_funk", BroadcastTests::daten);

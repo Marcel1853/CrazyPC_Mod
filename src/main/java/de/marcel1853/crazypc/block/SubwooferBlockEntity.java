@@ -1,46 +1,43 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.box.BoxBlockEntity;
+import de.marcel1853.crazypc.box.BoxKind;
 import de.marcel1853.crazypc.computer.Computer;
-import de.marcel1853.crazypc.computer.NetName;
-import de.marcel1853.crazypc.computer.Peripheral;
-import de.marcel1853.crazypc.computer.PeripheralProvider;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
-import de.marcel1853.crazypc.lua.Args;
-import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Subwoofer: spielt jeden Ton der Lautsprecher im Umkreis von {@link #RANGE} Blöcken eine Oktave tiefer mit. Die
+ * Subwoofer: spielt jeden Ton der Lautsprecher im Umkreis (8 Blöcke, Bühnen-Subwoofer mehr) eine Oktave tiefer mit. Die
  * Bassstufe (0–3) stellt man per Rechtsklick am Drehregler oder über Lua ein. Damit Lautsprecher nicht die Welt
  * absuchen müssen, meldet sich jeder Subwoofer beim Laden in einer kleinen Liste pro Dimension an.
  */
-public class SubwooferBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral {
-    public static final int RANGE = 8, MAX_BASS = 3;
+public class SubwooferBlockEntity extends BoxBlockEntity {
+    public static final int MAX_BASS = 3;
+    private static final int FARTHEST = BoxKind.STAGE_SUB.range(BoxKind.STAGE_SUB.width * BoxKind.STAGE_SUB.height);
     private static final Map<ResourceKey<Level>, Set<BlockPos>> LOADED = new ConcurrentHashMap<>();
 
-    private int bass = 2;
-    private final NetName netName = new NetName();
+    private volatile int bass = 2;
 
     public SubwooferBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.SUBWOOFER.get(), pos, state);
+        super(ModBlockEntities.SUBWOOFER.get(), "subwoofer", pos, state);
     }
 
     public int bass() {
@@ -48,9 +45,26 @@ public class SubwooferBlockEntity extends BlockEntity implements PeripheralProvi
     }
 
     public void setBass(int value) {
-        bass = Math.max(0, Math.min(MAX_BASS, value));
-        setChanged();
-        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        change(b -> ((SubwooferBlockEntity) b).bass = Math.clamp(value, 0, MAX_BASS));
+    }
+
+    /** Rechtsklick dreht den Bassregler eine Stufe weiter (0 → 1 → 2 → 3 → 0). */
+    @Override
+    public void use(ServerPlayer player) {
+        setBass((bass + 1) % (MAX_BASS + 1));
+        player.level().playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.4f + 0.3f * bass, 0.6f);
+        player.sendOverlayMessage(Component.translatable("message.crazypc.bass", bass));
+    }
+
+    @Override
+    protected boolean configured() {
+        return super.configured() || bass != 2;
+    }
+
+    @Override
+    protected void copyFrom(BoxBlockEntity other) {
+        super.copyFrom(other);
+        if (other instanceof SubwooferBlockEntity s) bass = s.bass;
     }
 
     @Override
@@ -68,29 +82,25 @@ public class SubwooferBlockEntity extends BlockEntity implements PeripheralProvi
         }
     }
 
-    /** Geladene Subwoofer in Reichweite einer der Boxen (für Musik), in fester Reihenfolge. */
-    public static java.util.List<SubwooferBlockEntity> near(ServerLevel level, java.util.List<BlockPos> speakers) {
+    /** Geladene Subwoofer (je Verbund einer) in Reichweite einer der Boxen, in fester Reihenfolge. */
+    public static List<SubwooferBlockEntity> near(ServerLevel level, List<BlockPos> speakers) {
         return LOADED.getOrDefault(level.dimension(), Set.of()).stream().sorted()
-                .filter(p -> speakers.stream().anyMatch(s -> p.closerThan(s, RANGE)))
-                .map(level::getBlockEntity).filter(SubwooferBlockEntity.class::isInstance).map(SubwooferBlockEntity.class::cast).toList();
+                .filter(p -> speakers.stream().anyMatch(s -> p.closerThan(s, FARTHEST)))
+                .map(level::getBlockEntity).filter(SubwooferBlockEntity.class::isInstance).map(SubwooferBlockEntity.class::cast)
+                .filter(b -> b.origin() == b && speakers.stream().anyMatch(s -> b.worldPosition.closerThan(s, b.range()))).toList();
     }
 
     /** Vom Lautsprecher aufgerufen (Server-Thread): alle Subwoofer in Reichweite spielen den Ton tiefer mit. */
     public static void echo(ServerLevel level, BlockPos speaker, Holder<SoundEvent> sound, float volume, float pitch) {
         Set<BlockPos> set = LOADED.get(level.dimension());
         if (set == null || set.isEmpty()) return;
-        for (BlockPos p : set) {
-            if (p.distManhattan(speaker) > RANGE * 3 || !p.closerThan(speaker, RANGE)) continue;
-            if (!(level.getBlockEntity(p) instanceof SubwooferBlockEntity sub) || sub.bass == 0) continue;
+        for (SubwooferBlockEntity sub : near(level, List.of(speaker))) {
+            if (sub.bass == 0) continue;
+            BlockPos p = sub.worldPosition;
             float v = Math.min(3f, volume * (0.45f * sub.bass));
             level.playSeededSound(null, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, sound, SoundSource.RECORDS,
                     v, Math.max(0.5f, pitch * 0.5f), level.getRandom().nextLong());
         }
-    }
-
-    @Override
-    public @Nullable Peripheral getPeripheral(Direction side) {
-        return this;
     }
 
     @Override
@@ -99,38 +109,21 @@ public class SubwooferBlockEntity extends BlockEntity implements PeripheralProvi
     }
 
     @Override
-    public String getPeripheralType() {
-        return "subwoofer";
-    }
-
-    @Override
-    public String networkName() {
-        return netName.get(this, "subwoofer");
-    }
-
-    @Override
     public LuaTable createMethods(Computer c, String side) {
-        LuaTable m = new LuaTable();
-        m.put("getBass", LuaFunction.of("getBass", (s, a) -> Args.ret(bass)));
-        m.put("setBass", LuaFunction.of("setBass", (s, a) -> {
-            int v = (int) Args.checkNumber(a, 0, "setBass");
-            c.runMain(() -> setBass(v));
-            return Args.ret();
-        }));
+        LuaTable m = baseMethods(c);
+        knob(m, c, "Bass", MAX_BASS, () -> bass, this::setBass);
         return m;
     }
 
     @Override
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
-        netName.save(out);
         out.putInt("Bass", bass);
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        netName.load(in);
         bass = in.getIntOr("Bass", 2);
     }
 }

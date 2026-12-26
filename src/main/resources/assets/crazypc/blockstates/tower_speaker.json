@@ -1,0 +1,176 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_einzeln"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_unten"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_mitte"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_oben"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_einzeln",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_unten",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_mitte",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_oben",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_einzeln",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_unten",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_mitte",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_oben",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_einzeln",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_unten",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_mitte",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "crazypc:block/boxen/standbox_oben",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -36,9 +36,10 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("multi_drive", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.MultiDriveBlockEntity::new,
                     ModBlocks.FLOPPY_ARRAY.get(), ModBlocks.USB_HUB.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpeakerBlockEntity>> SPEAKER =
-            BLOCK_ENTITIES.register("speaker", () -> new BlockEntityType<>(SpeakerBlockEntity::new, ModBlocks.SPEAKER.get()));
+            BLOCK_ENTITIES.register("speaker", () -> new BlockEntityType<>(SpeakerBlockEntity::new, ModBlocks.SPEAKER.get(),
+                    ModBlocks.SHELF_SPEAKER.get(), ModBlocks.STUDIO_MONITOR.get(), ModBlocks.PANEL_SPEAKER.get(), ModBlocks.SOUNDBAR.get(), ModBlocks.GUITAR_AMP.get(), ModBlocks.HORN_SPEAKER.get(), ModBlocks.TOWER_SPEAKER.get(), ModBlocks.LINE_ARRAY.get(), ModBlocks.STAGE_SPEAKER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.SubwooferBlockEntity>> SUBWOOFER =
-            BLOCK_ENTITIES.register("subwoofer", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.SubwooferBlockEntity::new, ModBlocks.SUBWOOFER.get()));
+            BLOCK_ENTITIES.register("subwoofer", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.SubwooferBlockEntity::new, ModBlocks.SUBWOOFER.get(), ModBlocks.STAGE_SUBWOOFER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyBlockEntity>> CREATIVE_ENERGY =
             BLOCK_ENTITIES.register("creative_energy", () -> new BlockEntityType<>(CreativeEnergyBlockEntity::new, ModBlocks.CREATIVE_ENERGY.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ServerConsoleBlockEntity>> SERVER_CONSOLE =

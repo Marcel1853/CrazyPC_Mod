@@ -17,7 +17,7 @@ Einfache Töne mit `playNote` und `playSound` gehen auch ohne Soundkarte.
 2. Stelle Lautsprecher direkt neben den Computer oder schließe sie mit einer [Netzwerkleitung](netzwerk) an.
 3. Tipp im Terminal `musik` ein.
 
-Sind mehr Lautsprecher da, als die Karte schafft, spielen die nächsten. Ein Lautsprecher spielt immer nur für einen Computer.
+Sind mehr Lautsprecher da, als die Karte schafft, spielen die nächsten. Ein Lautsprecher spielt immer nur für einen Computer. Eine aus mehreren Blöcken gebaute [Box](boxen) zählt als eine.
 
 ## Woher kommt die Musik?
 - **Musikordner der Welt:** der Ordner `crazypc/musik` im Weltordner. Am Computer heißt er `/musik` und ist nur lesbar.

@@ -1,9 +1,9 @@
 package de.marcel1853.crazypc.music.voice;
 
 import de.marcel1853.crazypc.music.MusicFiles;
-import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
 import de.marcel1853.crazypc.music.PcmSources;
 import de.marcel1853.crazypc.music.SoundGroup;
+import de.marcel1853.crazypc.music.SoundMix;
 import de.marcel1853.crazypc.music.VoiceBridge;
 import de.maxhenkel.voicechat.api.VoicechatConnection;
 import de.maxhenkel.voicechat.api.VoicechatServerApi;
@@ -64,22 +64,25 @@ final class VoiceRadio implements VoiceBridge.Impl {
     }
 
     @Override
-    public boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs, int bass) {
+    public boolean start(SoundGroup owner, ServerLevel level, List<BlockPos> spots, MusicFiles.Track track, long offsetMs) {
         stop(owner);
         if (!PcmSources.canDecode(track.path())) return false;
         List<LocationalAudioChannel> channels = new ArrayList<>();
-        for (BlockPos p : spots) {
+        for (SoundGroup.Out o : owner.outs()) {
+            BlockPos p = o.pos();
             LocationalAudioChannel ch = api.createLocationalAudioChannel(UUID.randomUUID(), api.fromServerLevel(level),
                     api.createPosition(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5));
             if (ch == null) return false;
-            ch.setDistance(MusicRadioBlockEntity.HEAR);
+            ch.setDistance(o.range());
             ch.setCategory(CrazyVoicePlugin.CATEGORY);
-            ch.setFilter(who -> who.getPlayer() instanceof ServerPlayer sp && VoiceBridge.allowed(sp));   // die anderen bekommen die Datei
+            ch.setFilter(who -> who.getPlayer() instanceof ServerPlayer sp && VoiceBridge.allowed(sp)   // die anderen bekommen die Datei
+                    && p.equals(SoundMix.spot(sp.getUUID(), owner)));
             channels.add(ch);
         }
+        if (channels.isEmpty()) return false;
         try {
-            PcmFeed feed = new PcmFeed(owner.tone().apply(PcmSources.open(track.path(), offsetMs), bass, true));
-            OpusEncoder encoder = new FanOut(api.createEncoder(OpusEncoderMode.AUDIO), channels.subList(1, channels.size()));
+            PcmFeed feed = new PcmFeed(PcmSources.open(track.path(), offsetMs), BoxMixer.HEADROOM);
+            OpusEncoder encoder = new BoxMixer(owner.outs(), channels, () -> api.createEncoder(OpusEncoderMode.AUDIO));
             AudioPlayer player = api.createAudioPlayer(channels.getFirst(), encoder, feed);
             running.put(owner, new Running(player, feed));
             player.setOnStopped(() -> {
@@ -99,32 +102,6 @@ final class VoiceRadio implements VoiceBridge.Impl {
         if (r != null) {
             r.player().stopPlaying();
             r.feed().close();
-        }
-    }
-
-    /** Einmal kodieren, an alle Boxen senden: spart Rechenzeit und hält die Boxen genau im Takt. */
-    private record FanOut(OpusEncoder main, List<LocationalAudioChannel> others) implements OpusEncoder {
-        @Override
-        public byte[] encode(short[] frame) {
-            byte[] data = main.encode(frame);
-            for (LocationalAudioChannel ch : others) ch.send(data);
-            return data;
-        }
-
-        @Override
-        public void resetState() {
-            main.resetState();
-            for (LocationalAudioChannel ch : others) ch.flush();
-        }
-
-        @Override
-        public boolean isClosed() {
-            return main.isClosed();
-        }
-
-        @Override
-        public void close() {
-            main.close();
         }
     }
 }

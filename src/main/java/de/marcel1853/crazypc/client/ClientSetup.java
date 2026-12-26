@@ -41,6 +41,7 @@ public final class ClientSetup {
         modBus.addListener(ClientSetup::registerRenderers);
         modBus.addListener(ClientSetup::registerPayloads);
         modBus.addListener(MachineRenderer::registerModels);
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> BoxRenderer.registerModels(e));
         PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
@@ -62,6 +63,7 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
                     de.marcel1853.crazypc.client.music.RadioPlayer.reset();
+                    de.marcel1853.crazypc.client.music.BoxPulse.reset();
                     de.marcel1853.crazypc.client.os.Recent.clear();
                 });   // eigene Musik beim Verlassen stoppen
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels e) -> e.registerModel(
@@ -101,6 +103,8 @@ public final class ClientSetup {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SUBWOOFER.get(), BoxRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
     }
@@ -117,6 +121,7 @@ public final class ClientSetup {
         event.register(de.marcel1853.crazypc.security.SecurityListPayload.TYPE, (p, ctx) -> SecurityScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
+        event.register(de.marcel1853.crazypc.network.BoxMotionPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.BoxPulse.handle(p));
         event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));
         event.register(de.marcel1853.crazypc.network.PlayerMusicPayloads.Request.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.PlayerMusicFolder.request(p));
         event.register(de.marcel1853.crazypc.station.ToastPayload.TYPE, (p, ctx) -> net.minecraft.client.gui.components.toasts.SystemToast.add(

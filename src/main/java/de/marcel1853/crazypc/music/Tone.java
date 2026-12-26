@@ -4,25 +4,37 @@ import it.unimi.dsi.fastutil.floats.FloatConsumer;
 
 import java.io.IOException;
 
-/** Klangregler einer Musikquelle, je 0–100: Lautstärke (100 = voll), Bass und Höhen (50 = neutral). Im Betrieb änderbar. */
+/**
+ * Klangregler einer Musikquelle, je 0–100: Lautstärke (100 = voll), Bass und Höhen (50 = neutral), dazu die Stufe des
+ * Subwoofers (0–3). Im Betrieb änderbar. Gerechnet wird in {@link ToneFilter}.
+ */
 public final class Tone {
     public static final int NEUTRAL = 50, FULL = 100;
-    public volatile int volume = FULL, bass = NEUTRAL, treble = NEUTRAL;
+    /** So viel dB machen Bass und Höhen am Anschlag aus, und so viel legt der Subwoofer je Stufe unten drauf. */
+    private static final float RANGE_DB = 8;
+    private static final float[] SUB_DB = {0, 3, 4.5f, 6};
+    /** Radios sind klein und spielen etwa 4 dB leiser als eine Box. */
+    private static final float SMALL = 0.63f;
+    public volatile boolean small;
+    public volatile int volume = FULL, bass = NEUTRAL, treble = NEUTRAL, sub;
 
     public void reset() {
         volume = FULL;
         bass = treble = NEUTRAL;
+        sub = 0;
     }
 
     /** Alle Regler in einer Zahl (für das Netzwerkpaket). */
     public int pack() {
-        return volume | bass << 7 | treble << 14;
+        return volume | bass << 7 | treble << 14 | sub << 21 | (small ? 1 << 23 : 0);
     }
 
     public void unpack(int v) {
         volume = Math.min(FULL, v & 127);
         bass = Math.min(100, v >> 7 & 127);
         treble = Math.min(100, v >> 14 & 127);
+        sub = v >> 21 & 3;
+        small = (v >> 23 & 1) != 0;
     }
 
     public static Tone of(int packed) {
@@ -34,56 +46,40 @@ public final class Tone {
     /** Lautstärke als Faktor; quadratisch, weil das Ohr so gleichmäßige Schritte hört. */
     public float gain() {
         float v = volume / 100f;
-        return v * v;
+        return v * v * (small ? SMALL : 1);
     }
 
-    /** ±12 dB: 0 → ×0,25, 50 → ×1, 100 → ×4. */
-    private static float shelf(int v) {
-        return (float) Math.pow(4, (v - NEUTRAL) / 50.0);
+    float bassDb() {
+        return (bass - NEUTRAL) / 50f * RANGE_DB + SUB_DB[sub];
     }
 
-    /**
-     * Klang anwenden. subwoofer 0 = Box: Bass und Höhen; 1–3 = Subwoofer mit dieser Stufe: nur Tiefen, der Bassregler
-     * macht sie lauter oder leiser. withVolume false = Lautstärke regelt jemand anders (Client: Minecraft selbst).
-     */
-    public PcmSources.Source apply(PcmSources.Source in, int subwoofer, boolean withVolume) {
-        PcmSources.Source s = PcmSources.lowPass(in, subwoofer);
-        int ch = Math.max(1, s.channels());
-        float kLow = k(200, s.rate()), kHigh = k(3000, s.rate());
-        float[] low = new float[ch], mid = new float[ch];
-        int[] n = {0};
+    float trebleDb() {
+        return (treble - NEUTRAL) / 50f * RANGE_DB;
+    }
+
+    /** Klang anwenden, Ergebnis ist mono. withVolume false = Lautstärke regelt jemand anders (Client: Minecraft selbst). */
+    public PcmSources.Source apply(PcmSources.Source in, boolean withVolume) {
+        ToneFilter f = new ToneFilter(this, in.rate(), withVolume);
+        int ch = Math.max(1, in.channels());
+        float[] sum = {0};
+        int[] got = {0};
         return new PcmSources.Source() {
-            public int channels() { return s.channels(); }
+            public int channels() { return 1; }
 
-            public float rate() { return s.rate(); }
+            public float rate() { return in.rate(); }
 
             public boolean next(FloatConsumer out) throws IOException {
-                float vol = withVolume ? gain() : 1, b = subwoofer > 0 ? bass / 50f : shelf(bass) - 1, t = shelf(treble) - 1;
-                return s.next(v -> {
-                    int c = n[0];
-                    n[0] = (c + 1) % ch;
-                    float r;
-                    if (subwoofer > 0) r = v * b;
-                    else {
-                        low[c] += kLow * (v - low[c]);
-                        mid[c] += kHigh * (v - mid[c]);
-                        r = v + low[c] * b + (v - mid[c]) * t;
-                    }
-                    out.accept(limit(r) * vol);
+                f.settings();
+                return in.next(v -> {
+                    sum[0] += v;
+                    if (++got[0] < ch) return;
+                    float mono = sum[0] / ch;
+                    sum[0] = got[0] = 0;
+                    out.accept(f.next(mono));
                 });
             }
 
-            public void close() throws IOException { s.close(); }
+            public void close() throws IOException { in.close(); }
         };
-    }
-
-    private static float k(double hz, float rate) {
-        return (float) (1 - Math.exp(-2 * Math.PI * hz / rate));
-    }
-
-    /** Weich begrenzen, damit angehobener Bass nicht kratzt. */
-    private static float limit(float v) {
-        float a = Math.abs(v);
-        return a <= 0.9f ? v : Math.copySign(0.9f + 0.1f * (float) Math.tanh((a - 0.9f) / 0.1f), v);
     }
 }

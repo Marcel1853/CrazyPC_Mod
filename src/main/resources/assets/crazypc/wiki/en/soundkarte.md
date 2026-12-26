@@ -17,7 +17,7 @@ Simple sounds with `playNote` and `playSound` work without a sound card.
 2. Place speakers right next to the computer or connect them with a [network conduit](netzwerk).
 3. Type `musik` in the terminal.
 
-If there are more speakers than the card can handle, the nearest ones play. A speaker only ever plays for one computer.
+If there are more speakers than the card can handle, the nearest ones play. A speaker only ever plays for one computer. A [speaker](boxen) built from several blocks counts as one.
 
 ## Where does the music come from?
 - **Music folder of the world:** the folder `crazypc/musik` in the world folder. On the computer it is called `/musik` and is read-only.

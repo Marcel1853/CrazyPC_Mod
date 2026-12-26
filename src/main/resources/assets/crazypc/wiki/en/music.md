@@ -19,7 +19,7 @@ print("Done!")
 | `tune(frequency)` | receives a frequency; without a value it is turned off |
 | `isMusic(name)` | is this a music file? |
 | `setVolume(0–100)` | volume, 100 = full |
-| `setBass(0–100)`, `setTreble(0–100)` | bass and treble, 50 = neutral. Bass also controls the [subwoofers](subwoofer) |
+| `setBass(0–100)`, `setTreble(0–100)` | bass and treble, 50 = neutral. A [subwoofer](subwoofer) adds some more at the bottom. Nothing can clip, loud parts are turned down in time |
 | `getVolume()`, `getBass()`, `getTreble()` | current values; the computer forgets them when switched off |
 | `getTier()` | tier of the sound card, 0 = none |
 | `getMaxSpeakers()` | how many speakers the card can handle |
@@ -46,6 +46,7 @@ music.tune(42)
 local _, frequency, title = os.pullEvent("music_signal")
 print(title or "no station")
 ```
+- If the same song plays in several places, you only hear it from the one that is loudest where you are. So nothing sounds doubled.
 - The radio device decides how far it reaches. Antennas, masts and ender transmitters pass the music on, but it stays in its dimension.
 - Sending costs the radio device (and every one passing it on) an extra **1 FE/t per 16 blocks of range**, plus computing time and RAM on the computer.
 - For relays with a filter the protocol is called `music`. If the relay has a password, set it first with `enet.setKey`.

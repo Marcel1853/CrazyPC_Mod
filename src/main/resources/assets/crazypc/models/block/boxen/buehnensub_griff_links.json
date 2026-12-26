@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "crazypc:block/boxen/buehne_seite",
+    "front": "crazypc:block/boxen/buehnensub_vorn",
+    "tief": "crazypc:block/boxen/gummi",
+    "ring": "crazypc:block/boxen/alu",
+    "cap": "crazypc:block/boxen/alu_dunkel",
+    "foot": "crazypc:block/boxen/gummi",
+    "led": "crazypc:block/boxen/led",
+    "rahmen": "crazypc:block/boxen/rahmen",
+    "ecke": "crazypc:block/boxen/alu_dunkel",
+    "particle": "crazypc:block/boxen/buehne_seite"
+  },
+  "elements": [
+    {
+      "from": [
+        15.95,
+        6,
+        5
+      ],
+      "to": [
+        16.1,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rahmen",
+          "uv": [
+            0,
+            6,
+            0.05,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#rahmen",
+          "uv": [
+            15.95,
+            6,
+            16,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#rahmen",
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#rahmen",
+          "uv": [
+            5,
+            6,
+            11,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#rahmen",
+          "uv": [
+            15.95,
+            5,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#rahmen",
+          "uv": [
+            15.95,
+            5,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15.899999999999999,
+        7,
+        6
+      ],
+      "to": [
+        16.150000000000002,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot",
+          "uv": [
+            0,
+            7,
+            0.1,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#foot",
+          "uv": [
+            15.9,
+            7,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#foot",
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#foot",
+          "uv": [
+            6,
+            7,
+            10,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#foot",
+          "uv": [
+            15.9,
+            6,
+            16,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#foot",
+          "uv": [
+            15.9,
+            6,
+            16,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

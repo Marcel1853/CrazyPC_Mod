@@ -35,11 +35,11 @@ final class PlayerMusicTests {
             VoiceBridge.set(new VoiceBridge.Impl() {
                 public boolean hears(ServerPlayer x) { return x == p && hears[0]; }
 
-                public boolean start(SoundGroup g, ServerLevel l, List<BlockPos> spots, MusicFiles.Track t, long offsetMs, int bass) { starts[0]++; return true; }
+                public boolean start(SoundGroup g, ServerLevel l, List<BlockPos> spots, MusicFiles.Track t, long offsetMs) { starts[0]++; return true; }
 
                 public void stop(SoundGroup g) { }
 
-                public boolean near(ServerLevel l, List<BlockPos> spots, int range) { return true; }
+                public boolean near(ServerLevel l, SoundGroup g, int margin) { return true; }
             });
             try {
                 check(h, be.getComputer().music, p, hears, starts, Files.readAllBytes(TestRig.driveDir(h, 9762).resolve("lied.mp3")));

@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "crazypc:block/boxen/buehne_seite",
+    "front": "crazypc:block/boxen/buehnensub_vorn",
+    "tief": "crazypc:block/boxen/gummi",
+    "ring": "crazypc:block/boxen/alu",
+    "cap": "crazypc:block/boxen/alu_dunkel",
+    "foot": "crazypc:block/boxen/gummi",
+    "led": "crazypc:block/boxen/led",
+    "rahmen": "crazypc:block/boxen/rahmen",
+    "ecke": "crazypc:block/boxen/alu_dunkel",
+    "particle": "crazypc:block/boxen/buehne_seite"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.05,
+        14.2,
+        -0.1
+      ],
+      "to": [
+        1.8,
+        16.05,
+        1.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ecke",
+          "uv": [
+            14.2,
+            0,
+            16,
+            1.8
+          ]
+        },
+        "south": {
+          "texture": "#ecke",
+          "uv": [
+            0,
+            0,
+            1.8,
+            1.8
+          ]
+        },
+        "east": {
+          "texture": "#ecke",
+          "uv": [
+            14.2,
+            0,
+            16,
+            1.8
+          ]
+        },
+        "west": {
+          "texture": "#ecke",
+          "uv": [
+            0,
+            0,
+            1.8,
+            1.8
+          ]
+        },
+        "up": {
+          "texture": "#ecke",
+          "uv": [
+            0,
+            0,
+            1.8,
+            1.8
+          ]
+        },
+        "down": {
+          "texture": "#ecke",
+          "uv": [
+            0,
+            14.2,
+            1.8,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

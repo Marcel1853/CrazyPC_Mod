@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "K": "crazypc:small_parts",
+    "L": "#minecraft:planks",
+    "N": "minecraft:note_block"
+  },
+  "pattern": [
+    "LNL",
+    "LKL"
+  ],
+  "result": {
+    "id": "crazypc:shelf_speaker"
+  }
+}

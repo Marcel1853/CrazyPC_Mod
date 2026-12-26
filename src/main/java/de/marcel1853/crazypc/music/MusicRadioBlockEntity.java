@@ -54,7 +54,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
         }
     };
     final JukeboxSongPlayer disc = new JukeboxSongPlayer(this::setChanged, getBlockPos());
-    private final SoundGroup sound = new SoundGroup(0, new Tone());
+    private final SoundGroup sound = new SoundGroup(new Tone());
     private final RadioPeripheral peripheral = new RadioPeripheral(this);
     int frequency = MIN_FREQ, mode = SOURCE, index;
     /** Ein frisch hingestelltes Radio bleibt still, bis jemand Play drückt, etwas einlegt oder auf Empfang stellt. */
@@ -70,6 +70,7 @@ public class MusicRadioBlockEntity extends BlockEntity implements de.marcel1853.
 
     public MusicRadioBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MUSIC_RADIO.get(), pos, state);
+        sound.tone().small = true;
     }
 
     // ---------------- Quelle und Liste ----------------

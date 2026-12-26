@@ -2,10 +2,13 @@ package de.marcel1853.crazypc.client.os;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.api.CrazyPcApi;
+import de.marcel1853.crazypc.api.ProgramLanguage;
 import de.marcel1853.crazypc.client.Theme;
 import net.minecraft.client.gui.Font;
 import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.Util;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -43,6 +46,25 @@ final class CodeView {
         boolean isLua() {
             return path.endsWith(".lua");
         }
+
+        /** Sprache einer anderen Mod oder null (Lua, Text). */
+        @Nullable ProgramLanguage language() {
+            return isLua() ? null : CrazyPcApi.languageOf(path);
+        }
+
+        boolean colored() {
+            return isLua() || language() != null;
+        }
+
+        String languageName() {
+            ProgramLanguage l = language();
+            return isLua() ? "Lua" : l != null ? l.name() : "Text";
+        }
+
+        String commentMark() {
+            ProgramLanguage l = language();
+            return l == null ? "--" : l.style().lineComment();
+        }
     }
 
     private final LuaHighlighter highlighter = new LuaHighlighter();
@@ -76,6 +98,11 @@ final class CodeView {
         return font.width(String.valueOf(t.buf.lines.size())) + 16;
     }
 
+    private void highlight(Tab t) {
+        ProgramLanguage l = t.language();
+        highlighter.update(t.buf, l == null ? null : l.style());
+    }
+
     void touched() {
         lastEdit = Util.getMillis();
     }
@@ -87,7 +114,7 @@ final class CodeView {
             g.centeredText(font, tr("Lädt …"), x + w / 2, y + h / 2 - 4, Theme.MUTED);
             return;
         }
-        if (t.isLua()) highlighter.update(b);
+        if (t.colored()) highlight(t);
         int gut = gutter(font, t);
         int textX = x + gut - t.scrollX;
         int first = t.scrollY, last = Math.min(b.lines.size() - 1, first + visibleLines());
@@ -162,7 +189,7 @@ final class CodeView {
             if (l.isBlank()) continue;
             int ly = y + 2 + (i - first) * MAP_LINE;
             int lx = mx0 + 4;
-            if (!t.isLua()) {
+            if (!t.colored()) {
                 int s = l.length() - l.stripLeading().length();
                 g.fill(lx + Math.min(s, maxChars), ly, lx + Math.min(l.length(), maxChars), ly + 1, 0x88A9B1C2);
                 continue;
@@ -207,7 +234,7 @@ final class CodeView {
     }
 
     private void drawLine(GuiGraphicsExtractor g, Font font, Tab t, int i, String l, int textX, int ly) {
-        if (!t.isLua()) {
+        if (!t.colored()) {
             g.text(font, l, textX, ly, Theme.TEXT, false);
             return;
         }
@@ -279,7 +306,7 @@ final class CodeView {
 
     /** Steht der Cursor in einem Kommentar oder Text über mehrere Zeilen? */
     boolean insideLongText(Tab t) {
-        highlighter.update(t.buf);
+        highlight(t);
         return highlighter.stateAfter(t.buf, t.buf.line, t.buf.col) != 0;
     }
 

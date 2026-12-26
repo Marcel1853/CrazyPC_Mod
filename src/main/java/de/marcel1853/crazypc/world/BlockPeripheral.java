@@ -3,6 +3,8 @@ package de.marcel1853.crazypc.world;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.api.ApiPeripheral;
+import de.marcel1853.crazypc.api.BlockAccess;
+import de.marcel1853.crazypc.api.BlockCommands;
 import de.marcel1853.crazypc.api.CrazyPcApi;
 import de.marcel1853.crazypc.block.StorageBlockEntity;
 import de.marcel1853.crazypc.computer.Computer;
@@ -16,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapability;
@@ -29,6 +32,7 @@ import org.jspecify.annotations.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -55,13 +59,17 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
     /** Eigene Befehle einer anderen Mod, sonst null. */
     private final @Nullable ApiPeripheral api;
 
-    private BlockPeripheral(Level level, BlockPos pos, Direction side, Block block, List<String> types, @Nullable ApiPeripheral api) {
+    /** Befehle, die andere Mods für diesen Block ergänzen. */
+    private final Map<String, BlockCommands> extra;
+
+    private BlockPeripheral(Level level, BlockPos pos, Direction side, Block block, List<String> types, @Nullable ApiPeripheral api, Map<String, BlockCommands> extra) {
         this.level = new WeakReference<>(level);
         this.pos = pos;
         this.side = side;
         this.block = block;
         this.types = types;
         this.api = api;
+        this.extra = extra;
     }
 
     /**
@@ -80,6 +88,8 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
         if (level.getBlockEntity(pos) instanceof SignBlockEntity) types.add(SIGN);
         types.addAll(Powah.types(level.getBlockEntity(pos)));
         ApiPeripheral api = find(level, pos, side, CrazyPcApi.PERIPHERAL);
+        Map<String, BlockCommands> extra = extra(state, level.getBlockEntity(pos));
+        types.addAll(extra.keySet());
         if (types.isEmpty() && api == null && !any && !state.hasAnalogOutputSignal()) return null;
         types.add(BLOCK);
         if (api != null) types.addAll(api.extraTypes());
@@ -89,9 +99,35 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
         WeakReference<BlockPeripheral> ref = map.get(spot);
         BlockPeripheral old = ref == null ? null : ref.get();
         if (old != null && old.block == state.getBlock() && old.types.equals(types) && old.api == api) return old;
-        BlockPeripheral now = new BlockPeripheral(level, spot.pos, side, state.getBlock(), types, api);
+        BlockPeripheral now = new BlockPeripheral(level, spot.pos, side, state.getBlock(), types, api, extra);
         map.put(spot, new WeakReference<>(now));
         return now;
+    }
+
+    private static Map<String, BlockCommands> extra(BlockState state, @Nullable BlockEntity be) {
+        Map<String, BlockCommands> out = new LinkedHashMap<>();
+        CrazyPcApi.blockCommands().forEach((type, commands) -> {
+            if (commands.matches(state, be)) out.put(type, commands);
+        });
+        return out;
+    }
+
+    /** Dieser Block für andere Mods. */
+    private final class Access implements BlockAccess {
+        @Override
+        public Level level() {
+            return BlockPeripheral.this.level();
+        }
+
+        @Override
+        public BlockPos pos() {
+            return pos;
+        }
+
+        @Override
+        public Direction side() {
+            return side;
+        }
     }
 
     /** Erst der ganze Block (Ofen: alle drei Plätze), sonst die Seite, an der wir sitzen. */
@@ -167,7 +203,9 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
     @Override
     public LuaTable createMethods(Computer computer, String name) {
         LuaTable m = BlockMethods.create(this, computer);
-        if (api != null) api.methods(new ApiBridge.Methods(m, computer, new ApiBridge.Access(computer, name)));
+        ApiBridge.Methods own = new ApiBridge.Methods(m, computer, new ApiBridge.Access(computer, name));
+        extra.values().forEach(e -> e.methods(new Access(), own));
+        if (api != null) api.methods(own);
         return m;
     }
 

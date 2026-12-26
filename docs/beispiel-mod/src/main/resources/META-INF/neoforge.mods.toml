@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="crazybasic"
+version="1.0.0"
+displayName="Crazy BASIC (CrazyPC example)"
+description='''Example add-on for CrazyPC: a small BASIC for .bas files and commands for beehives.'''
+
+[[dependencies.crazybasic]]
+modId="crazypc"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

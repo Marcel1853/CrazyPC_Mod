@@ -1,0 +1,1 @@
+de.marcel1853.crazypc.integration.KubeJsPlugin

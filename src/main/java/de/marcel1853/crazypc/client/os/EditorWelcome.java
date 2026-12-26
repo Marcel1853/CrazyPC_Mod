@@ -43,7 +43,7 @@ final class EditorWelcome {
         g.fill(ex, sy, ex + ew, sy + h, Theme.PANEL);
         g.fill(ex, sy, ex + ew, sy + 1, Theme.BORDER);
         EditorBuffer b = current.buf;
-        String left = (current.isLua() ? "Lua" : "Text") + tr("   Zeile ") + (b.line + 1) + tr(", Spalte ") + (b.col + 1);
+        String left = current.languageName() + tr("   Zeile ") + (b.line + 1) + tr(", Spalte ") + (b.col + 1);
         if (b.hasSelection()) left += "   (" + b.selectedText().length() + tr(" ausgewählt)");
         g.text(font, left, ex + 6, sy + 3, Theme.MUTED, false);
         String right = b.modified ? tr("● Nicht gespeichert") : tr("✓ Gespeichert");

@@ -91,6 +91,30 @@ def keycard():
     return outline(img)
 
 
+def dimension_shard():
+    """Dimensionssplitter: violetter Kristall, in der Mitte schimmert eine andere Welt durch."""
+    img = new()
+    top, bottom = (19, 3), (12, 28)
+    for y in range(3, 29):
+        t = (y - 3) / 25
+        mid = top[0] + (bottom[0] - top[0]) * t
+        half = 7.2 * min(1, t / 0.32) if t < 0.32 else 7.2 * (1 - (t - 0.32) / 0.68) ** 0.8
+        for x in range(32):
+            q = (x + 0.5 - mid) / max(half, 0.6)
+            if abs(q) > 1:
+                continue
+            c = VIOLET[5] if q < -0.45 else VIOLET[4] if q < 0.1 else VIOLET[3] if q < 0.6 else VIOLET[2]   # Facetten
+            d = math.hypot((x - mid) / 3.2, (y - 13) / 5.5)
+            if d < 1:
+                c = mix((190, 255, 240), (24, 150, 140), d)
+            px(img, x, y, c)
+    for x, y in ((16, 9), (15, 11), (17, 5)):                               # Glanz
+        px(img, x, y, (255, 255, 255))
+    for x, y in ((5, 9), (26, 20), (24, 25), (7, 20)):                      # Funken
+        px(img, x, y, (120, 230, 215)); px(img, x, y - 1, VIOLET[4])
+    return outline(img)
+
+
 def facade():
     """Fassade: Verkleidung aus Platten, an einer Ecke offen – dahinter laufen drei Leitungen."""
     img = new()
@@ -270,7 +294,7 @@ ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": h
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
          "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": burnt(cpu(1), 1),
-         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
+         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "dimension_shard": dimension_shard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
 for i, (n, f) in enumerate((("ram", ram(1)), ("hdd", hdd()), ("ssd", ssd()), ("nvme", nvme()), ("gpu", gpu(1)), ("sound_card", sound_card(1)),
                             ("fan", fan()), ("heatsink", heatsink()), ("water_block", water_block()))):
     ITEMS["broken_" + n] = burnt(f, i + 2)

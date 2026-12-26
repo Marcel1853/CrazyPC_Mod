@@ -46,5 +46,8 @@ This is an **alpha version**. Back up your world. Ores and rubber trees only app
 ```
 The mod file ends up in `build/libs`. Each Minecraft version has its own branch; the one for 1.21.1 is called `1.21.1`. `./gradlew runGameTestServer` runs the automated tests.
 
+## For mod developers
+Other mods can add programming languages, Lua libraries, programs and commands for any block, modpacks can use KubeJS scripts. See the [guide](docs/MOD_API.md) and the [example mod](docs/beispiel-mod).
+
 ## License
 All rights reserved, see [LICENSE](LICENSE). Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.

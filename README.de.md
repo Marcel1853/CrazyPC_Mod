@@ -46,5 +46,8 @@ Das ist eine **Alpha-Version**. Sichere deine Welt vorher. Erze und Gummibäume 
 ```
 Die Mod-Datei liegt danach in `build/libs`. Jede Minecraft-Version hat ihren eigenen Zweig; der für 1.21.1 heißt `1.21.1`. `./gradlew runGameTestServer` startet die automatischen Tests.
 
+## Für Mod-Entwickler
+Andere Mods können Programmiersprachen, Lua-Bibliotheken, Programme und Befehle für beliebige Blöcke mitbringen, Modpacks nehmen dafür KubeJS-Skripte. Siehe [Anleitung](docs/MOD_API.de.md) und [Beispiel-Mod](docs/beispiel-mod).
+
 ## Lizenz
 Alle Rechte vorbehalten, siehe [LICENSE](LICENSE). Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.

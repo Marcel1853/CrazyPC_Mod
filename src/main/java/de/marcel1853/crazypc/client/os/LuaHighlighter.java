@@ -1,6 +1,8 @@
 package de.marcel1853.crazypc.client.os;
 
+import de.marcel1853.crazypc.api.CodeStyle;
 import de.marcel1853.crazypc.client.Theme;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,27 +44,40 @@ public final class LuaHighlighter {
     /** Zustand am Zeilenanfang: 0 normal, >0 = in Langkommentar (Ebene+1), <0 = in Langtext (-(Ebene+1)). */
     private int[] states = new int[0];
     private int version = -1;
+    private @Nullable EditorBuffer known;
+    /** Farben einer anderen Sprache, null = Lua. */
+    private @Nullable CodeStyle style;
 
     void update(EditorBuffer buf) {
-        if (buf.version == version && states.length == buf.lines.size()) return;
+        update(buf, null);
+    }
+
+    void update(EditorBuffer buf, @Nullable CodeStyle style) {
+        if (buf == known && buf.version == version && style == this.style && states.length == buf.lines.size()) return;
+        known = buf;
+        this.style = style;
         version = buf.version;
         states = new int[buf.lines.size()];
         int s = 0;
         for (int i = 0; i < states.length; i++) {
             states[i] = s;
-            s = scan(buf.lines.get(i), s, null);
+            s = line(buf.lines.get(i), s, null);
         }
     }
 
     /** Zustand an dieser Stelle, siehe {@link #states}. */
     int stateAfter(EditorBuffer buf, int line, int col) {
-        return scan(buf.lines.get(line).substring(0, col), line < states.length ? states[line] : 0, null);
+        return line(buf.lines.get(line).substring(0, col), line < states.length ? states[line] : 0, null);
     }
 
     List<Span> spans(EditorBuffer buf, int lineIndex) {
         List<Span> out = new ArrayList<>();
-        scan(buf.lines.get(lineIndex), lineIndex < states.length ? states[lineIndex] : 0, out);
+        line(buf.lines.get(lineIndex), lineIndex < states.length ? states[lineIndex] : 0, out);
         return out;
+    }
+
+    private int line(String l, int state, @Nullable List<Span> out) {
+        return style == null ? scan(l, state, out) : StyleHighlighter.scan(style, l, state, out);
     }
 
     /** Einzelne Zeile außerhalb des Editors (z. B. Wiki-Codeblöcke); liefert den Zustand für die nächste Zeile. */
@@ -163,7 +178,7 @@ public final class LuaHighlighter {
         return j < l.length() && l.charAt(j) == '[' ? level : -1;
     }
 
-    private static void add(List<Span> out, int s, int e, int color) {
+    static void add(List<Span> out, int s, int e, int color) {
         if (out != null && e > s) out.add(new Span(s, e, color));
     }
 }

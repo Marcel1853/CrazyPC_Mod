@@ -24,6 +24,11 @@ While you type, the matching suggestion appears in **gray** behind the cursor: f
 | `cat <file>` | shows a file's content |
 | `edit <file>` | opens the editor |
 
+## Other programming languages
+Add-on mods can bring more languages. CrazyOS tells them apart by the **file extension**: `game.bas` then runs just like `game.lua`, also as `startup.bas` and with `require`. The editor shows matching colors. `os.languages()` lists all languages on this computer.
+
+> Want to write an add-on yourself? The guide with a complete example mod is [on GitHub](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/MOD_API.md).
+
 ## From the internet
 | Command | Effect |
 |---|---|

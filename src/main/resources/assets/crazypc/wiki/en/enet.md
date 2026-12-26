@@ -58,4 +58,6 @@ This works both ways: a protected computer does not accept messages from strange
 | `setPassword(text)`, `hasPassword()` | only forward messages with a matching key |
 | `getSegments()`, `isComplete()` | radio mast only |
 | `getMailCount()`, `isChunkLoaded()` | radio mast and ender transmitter |
-| `getFuel()` | ender transmitter only: `{["minecraft:blaze_rod"] = 12, …}` |
+| `getTarget()` | ender transmitter only: target world, e.g. `"minecraft:the_nether"`, or `nil` |
+| `getMessagesLeft()` | ender transmitter only: how many messages the fuel lasts (`math.huge` = unlimited) |
+| `getFuel()` | ender transmitter only: `{["minecraft:blaze_rod"] = 12}` |

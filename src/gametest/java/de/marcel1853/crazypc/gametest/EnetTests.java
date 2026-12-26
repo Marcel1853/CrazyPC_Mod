@@ -2,6 +2,9 @@ package de.marcel1853.crazypc.gametest;
 
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.core.init.ModItems;
+import de.marcel1853.crazypc.enet.DimensionNames;
 import de.marcel1853.crazypc.enet.EnderMenu;
 import de.marcel1853.crazypc.enet.EnetCrypt;
 import de.marcel1853.crazypc.enet.EnetNetwork;
@@ -12,10 +15,12 @@ import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.security.SecurityBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -98,24 +103,74 @@ final class EnetTests {
         });
     }
 
-    /** Ender-Sender: 1 Lohenrute reicht für 16 Nachrichten in den Nether; Relais-Filter und Passwort. */
+    private static ItemStack shard(String dim, int n) {
+        ItemStack s = new ItemStack(ModItems.DIMENSION_SHARD.get(), n);
+        if (dim != null) s.set(ModComponents.DIMENSION.get(), DimensionNames.key(dim));
+        return s;
+    }
+
+    /** Ender-Sender: Das Item bestimmt die eine Zielwelt, 1 Lohenrute reicht für 16 Nachrichten, ein anderes Item stellt um. */
     static void treibstoff(GameTestHelper h) {
         BlockPos pos = new BlockPos(2, 1, 2);
         h.setBlock(pos, ModBlocks.ENDER_TRANSMITTER.get());
         h.runAfterDelay(2, () -> {
             RadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, RadioBlockEntity.class);
-            h.assertTrue(r.addFuel(new ItemStack(Items.DIRT)) == 0, "Erde ist kein Treibstoff");
-            h.assertTrue(r.addFuel(new ItemStack(Items.BLAZE_ROD)) == 1, "Lohenrute nicht angenommen");
-            for (int i = 0; i < 16; i++) h.assertTrue(r.payFuel(Level.NETHER), "Nachricht " + (i + 1));
-            h.assertFalse(r.payFuel(Level.NETHER), "17. Nachricht ohne Treibstoff");
-            h.assertFalse(r.payFuel(Level.END), "End ohne Enderperle");
-            EnetNetwork.Message plain = EnetNetwork.message(1, -1, "x", "chat", null);
-            h.assertTrue(r.forwards(plain), "Relais leitet nicht weiter");
+            List<ItemStack> back = new ArrayList<>();
+            h.assertTrue(r.target() == null && !r.payFuel(), "Ziel ohne Item");
+            h.assertTrue(r.addFuel(new ItemStack(Items.DIRT), back) == 0 && r.addFuel(shard(null, 4), back) == 0, "Erde oder leerer Splitter angenommen");
+            h.assertTrue(r.addFuel(new ItemStack(Items.BLAZE_ROD), back) == 1 && r.target() == Level.NETHER, "Lohenrute → Nether: " + r.target());
+            for (int i = 0; i < 16; i++) h.assertTrue(r.payFuel(), "Nachricht " + (i + 1));
+            h.assertFalse(r.payFuel(), "17. Nachricht ohne Treibstoff");
+            r.addFuel(new ItemStack(Items.BLAZE_ROD, 5), back);
+            h.assertTrue(r.addFuel(new ItemStack(Items.GRASS_BLOCK, 3), back) == 3 && r.target() == Level.OVERWORLD, "Grasblock → Oberwelt: " + r.target());
+            h.assertTrue(back.size() == 1 && back.getFirst().is(Items.BLAZE_ROD) && back.getFirst().getCount() == 5, "Lohenruten nicht zurück: " + back);
+            back.clear();
+            // Welt einer anderen Mod: Splitter merkt sie sich, auch über Speichern und Laden
+            r.addFuel(shard("testmod:mond", 7), back);
+            r.payFuel();
+            String saved = r.saveWithoutMetadata(h.getLevel().registryAccess()).getString("Fuel");
+            h.assertTrue(saved.startsWith("crazypc:dimension_shard@testmod:mond=6=15;"), "gespeichert: " + saved);
+            h.setBlock(pos.east(), ModBlocks.ENDER_TRANSMITTER.get());
+            load(h, pos.east(), saved);
+            RadioBlockEntity copy = de.marcel1853.crazypc.gametest.PortTests.be(h, pos.east(), RadioBlockEntity.class);
+            h.assertTrue(copy.target() == DimensionNames.key("testmod:mond"), "geladen: " + copy.target());
+            List<ItemStack> out = copy.takeAllFuel();
+            h.assertTrue(out.size() == 1 && ItemStack.isSameItemSameComponents(out.getFirst(), shard("testmod:mond", 1)) && out.getFirst().getCount() == 6, "herausgenommen: " + out);
+            // Sender aus einer älteren Version mit zwei Sorten: die erste zählt, beide kommen heraus
+            load(h, pos.east(), "minecraft:ender_pearl=16=3;minecraft:blaze_rod=80=0;");
+            h.assertTrue(copy.target() == Level.END, "alter Sender: " + copy.target());
+            h.assertTrue(copy.takeAllFuel().stream().mapToInt(ItemStack::getCount).sum() == 96, "alter Sender gibt nicht alles heraus");
+            h.assertTrue(DimensionNames.name(DimensionNames.key("twilightforest:twilight_forest")).getString().equals("Twilight Forest"), "Name der Welt");
+            h.assertTrue(r.forwards(EnetNetwork.message(1, -1, "x", "chat", null)), "Relais leitet nicht weiter");
             h.succeed();
         });
     }
 
-    /** Fenster des Ender-Senders: Treibstoff einlegen, übrige Nachrichten, Weiterleiten umschalten, alles zurückholen. */
+    private static void load(GameTestHelper h, BlockPos pos, String fuel) {
+        BlockPos p = h.absolutePos(pos);
+        var server = h.getLevel().getServer();
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(h.getLevel()).withSuppressedOutput(),
+                "data merge block " + p.getX() + " " + p.getY() + " " + p.getZ() + " {Fuel:\"" + fuel + "\"}");
+    }
+
+    /** Dimensionssplitter: Rechtsklick merkt sich die Welt; eine andere überschreibt er nur beim Schleichen. */
+    static void splitter(GameTestHelper h) {
+        var player = h.makeMockServerPlayerInLevel();
+        player.setItemInHand(InteractionHand.MAIN_HAND, shard(null, 5));
+        ItemStack held = player.getMainHandItem();
+        held.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(held.get(ModComponents.DIMENSION.get()) == Level.OVERWORLD && held.getCount() == 5, "gemerkt: " + held.getComponents());
+        held.set(ModComponents.DIMENSION.get(), Level.END);
+        held.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(held.get(ModComponents.DIMENSION.get()) == Level.END, "ohne Schleichen überschrieben");
+        player.setShiftKeyDown(true);
+        held.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(held.get(ModComponents.DIMENSION.get()) == Level.OVERWORLD, "mit Schleichen nicht umgestellt");
+        player.discard();
+        h.succeed();
+    }
+
+    /** Fenster des Ender-Senders: Item einlegen, Ziel und übrige Nachrichten, umstellen, Weiterleiten, alles zurückholen. */
     static void enderFenster(GameTestHelper h) {
         BlockPos pos = new BlockPos(2, 1, 2);
         h.setBlock(pos, ModBlocks.ENDER_TRANSMITTER.get());
@@ -123,17 +178,20 @@ final class EnetTests {
             RadioBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, RadioBlockEntity.class);
             var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
             EnderMenu menu = new EnderMenu(1, player.getInventory(), r);
-            h.assertTrue(!menu.getSlot(0).mayPlace(new ItemStack(Items.DIRT)), "Erde passt in den Treibstoffplatz");
+            h.assertTrue(!menu.getSlot(0).mayPlace(new ItemStack(Items.DIRT)) && menu.target() == null, "Erde passt in den Treibstoffplatz");
+            menu.getSlot(0).set(new ItemStack(Items.GRASS_BLOCK, 2));
+            menu.broadcastChanges();
+            h.assertTrue(menu.target() == Level.OVERWORLD && menu.messages() == EnderMenu.SAME_WORLD, "eigene Welt: " + menu.target() + " " + menu.messages());
             menu.getSlot(0).set(new ItemStack(Items.BLAZE_ROD, 3));
             menu.broadcastChanges();
-            h.assertTrue(!menu.getSlot(0).hasItem() && menu.messages(0) == 48 && menu.messages(1) == 0, "Nether: " + menu.messages(0) + ", End: " + menu.messages(1));
-            h.assertTrue(menu.messages(2) == -1, "eigene Dimension kostet: " + menu.messages(2));
-            r.payFuel(Level.NETHER);
-            h.assertTrue(menu.messages(0) == 47, "nach einer Nachricht: " + menu.messages(0));
+            h.assertTrue(!menu.getSlot(0).hasItem() && menu.target() == Level.NETHER && menu.messages() == 48 && menu.fuelCount() == 3, "Nether: " + menu.target() + " " + menu.messages());
+            h.assertTrue(player.getInventory().countItem(Items.GRASS_BLOCK) == 2, "Grasblöcke nicht zurück");
+            r.payFuel();
+            h.assertTrue(menu.messages() == 47, "nach einer Nachricht: " + menu.messages());
             menu.clickMenuButton(player, EnderMenu.RELAY);
             h.assertTrue(!menu.relay() && !r.forwards(EnetNetwork.message(1, -1, "x", null, null)), "leitet noch weiter");
             menu.clickMenuButton(player, EnderMenu.TAKE);
-            h.assertTrue(player.getInventory().countItem(Items.BLAZE_ROD) == 2 && menu.messages(0) == 15, "zurück: " + player.getInventory().countItem(Items.BLAZE_ROD));
+            h.assertTrue(player.getInventory().countItem(Items.BLAZE_ROD) == 2 && menu.messages() == 15, "zurück: " + player.getInventory().countItem(Items.BLAZE_ROD));
             h.succeed();
         });
     }

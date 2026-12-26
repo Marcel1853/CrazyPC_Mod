@@ -39,7 +39,7 @@ final class Icons {
     }
 
     static int fileColor(String name) {
-        if (name.endsWith(".lua")) return LUA;
+        if (de.marcel1853.crazypc.api.CrazyPcApi.isProgram(name)) return LUA;
         if (name.endsWith(".bp")) return BLUEPRINT;
         return FILE;
     }

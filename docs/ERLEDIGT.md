@@ -6,6 +6,15 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Endersender für jede Welt und Mod-API (Marcel, 26.12.2026)
+
+- [x] Jeder Ender-Sender sendet in genau eine andere Welt, das eingelegte Item bestimmt sie (Lohenrute, Enderperle, Grasblock). So bleibt das Fenster kurz, egal wie viele Welten ein Modpack hat
+- [x] Dimensionssplitter für Welten aus anderen Mods: merkt sich per Rechtsklick die Welt. Datenpakete können jeder Welt ein eigenes Item geben (`crazypc/enet_fuel`)
+- [x] Antworten, die ihren Empfänger schon erreicht haben, wandern nicht mehr in weitere Welten (kostete dort unnötig Treibstoff)
+- [x] Mod-API, Fassung 2: Programmiersprachen nach Dateiendung (`ProgramLanguage`), Editorfarben (`CodeStyle`), Zusatzbefehle für fremde Blöcke (`BlockCommands`)
+- [x] Anleitung `docs/MOD_API.md` (englisch) und `docs/MOD_API.de.md`, Beispiel-Mod `docs/beispiel-mod` (BASIC), läuft in den Spieltests als eigene Mod mit
+- [x] Zugang für KubeJS (`integration/ScriptAccess`, im Skript `CrazyPC`), Beispiel `docs/beispiel-kubejs`; mit echtem KubeJS in 1.21.1 getestet, für 26.3 gibt es noch keins
+
 ## Akku fürs Tablet (Marcel, 25.12.2026)
 
 - [x] Das Tablet hat einen Akku (100.000 FE, gut 20 Minuten Bildschirm) und lädt im Fenster der Powercell. Kein Extra-Block, weil Marcel beides recht war und so nichts Neues gebaut werden muss

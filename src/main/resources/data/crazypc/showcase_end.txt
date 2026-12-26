@@ -7,7 +7,7 @@ setblock ~4 ~-1 ~-2 minecraft:sea_lantern
 setblock ~4 ~-1 ~2 minecraft:sea_lantern
 setblock ~3 ~-1 ~6 minecraft:sea_lantern
 setblock ~7 ~-1 ~1 crazypc:creative_energy
-setblock ~7 ~0 ~1 crazypc:ender_transmitter{Fuel:"minecraft:ender_pearl=64=0;minecraft:blaze_rod=64=0;"}
+setblock ~7 ~0 ~1 crazypc:ender_transmitter{Fuel:"minecraft:grass_block=64=0;"}
 setblock ~7 ~-1 ~0 crazypc:creative_energy
 setblock ~7 ~0 ~0 crazypc:computer[facing=west]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:ender End%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
 setblock ~7 ~-1 ~-1 crazypc:creative_energy

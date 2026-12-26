@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.client;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.enet.DimensionNames;
 import de.marcel1853.crazypc.enet.EnderMenu;
 import de.marcel1853.crazypc.enet.RadioBlockEntity;
 import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
@@ -9,12 +10,11 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import de.marcel1853.crazypc.port.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Fenster des Ender-Senders: oben Zustand und Weiterleiten, darunter der Treibstoff je Zieldimension. */
+/** Fenster des Ender-Senders: oben Zustand und Weiterleiten, darunter die Zielwelt mit ihrem Treibstoff. */
 public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<EnderMenu> {
-    private static final int RELAY_Y = 62, FUEL_Y = 102, ROW = 18, TAKE_Y = 126;
+    private static final int RELAY_Y = 62, FUEL_Y = 102, FUEL_H = 53, TAKE_Y = 126;
 
     public EnderScreen(EnderMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 252);
@@ -38,10 +38,7 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         int x = leftPos, y = topPos, hover = buttonAt(mouseX, mouseY);
         Theme.window(g, x, y, imageWidth, imageHeight);
         Theme.card(g, x + 8, y + RELAY_Y, 160, 16, 3, hover == EnderMenu.RELAY ? Theme.PANEL_LIGHT : Theme.SLOT, menu.relay() ? Theme.OK : Theme.BORDER);
-        for (int i = 0; i < EnderMenu.DIMS.size(); i++) {
-            Theme.card(g, x + 8, y + FUEL_Y + i * ROW, 138, 17, 3, Theme.SLOT, menu.messages(i) != 0 ? Theme.BORDER : Theme.alpha(Theme.WARN, 0x90));
-            if (menu.messages(i) >= 0) g.item(new ItemStack(menu.fuelItem(i)), x + 10, y + FUEL_Y + i * ROW);
-        }
+        Theme.card(g, x + 8, y + FUEL_Y, 138, FUEL_H, 3, Theme.SLOT, warn() ? Theme.alpha(Theme.WARN, 0x90) : Theme.BORDER);
         Theme.card(g, x + EnderMenu.FUEL_X - 1, y + EnderMenu.FUEL_Y - 1, 18, 18, 3, Theme.SLOT, Theme.VIOLET);
         // Treibstoff herausnehmen: Pfeil nach oben über einem Strich
         Theme.card(g, x + EnderMenu.FUEL_X - 1, y + TAKE_Y, 18, 18, 3, hover == EnderMenu.TAKE ? Theme.PANEL_LIGHT : Theme.SLOT, Theme.BORDER);
@@ -50,6 +47,11 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         g.fill(cx - 4, y + TAKE_Y + 11, cx + 4, y + TAKE_Y + 12, col);
         for (int i = 0; i < 27; i++) slot(g, x + 7 + i % 9 * 18, y + EnderMenu.INV_Y - 1 + i / 9 * 18);
         for (int i = 0; i < 9; i++) slot(g, x + 7 + i * 18, y + EnderMenu.INV_Y + 57);
+    }
+
+    /** Kein Ziel, eigene Welt als Ziel oder Treibstoff leer. */
+    private boolean warn() {
+        return menu.target() == null || menu.messages() == 0 || menu.messages() == EnderMenu.SAME_WORLD;
     }
 
     private static void slot(GuiGraphicsExtractor g, int x, int y) {
@@ -76,14 +78,25 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         g.text(font, filter, 8, 81, Theme.MUTED, false);
         g.text(font, menu.secured() ? tr("Verschlüsselt (Sicherheitsblock)") : tr("Offen: ohne Sicherheitsblock"), 8, 91, menu.secured() ? Theme.OK : Theme.WARN, false);
 
-        String[] names = {"Nether", tr("End"), tr("Oberwelt")};
-        for (int i = 0; i < names.length; i++) {
-            int n = menu.messages(i), ty = FUEL_Y + 4 + i * ROW;
-            g.text(font, names[i], 30, ty, Theme.TEXT, false);
-            String left = n < 0 ? tr("kostenlos") : num(n) + tr(" Nachr.");
-            g.text(font, left, 142 - font.width(left), ty, n == 0 ? Theme.WARN : Theme.MUTED, false);
+        var target = menu.target();
+        if (target == null) {
+            int ty = FUEL_Y + 6;
+            g.text(font, tr("Kein Ziel"), 14, ty, Theme.WARN, false);
+            for (var line : font.split(Component.literal(tr("Leg den Gegenstand der Welt ein, in die er senden soll.")), 126)) g.text(font, line, 14, ty += 11, Theme.MUTED, false);
+        } else {
+            int n = menu.messages();
+            fit(g, "→ " + DimensionNames.name(target).getString(), 34, FUEL_Y + 5, Theme.TEXT);
+            fit(g, menu.fuelCount() + "× " + menu.fuelItem().getHoverName().getString(), 34, FUEL_Y + 16, Theme.MUTED);
+            String left = n == EnderMenu.SAME_WORLD ? tr("Er steht schon hier") : n < 0 ? tr("wird nicht verbraucht") : num(n) + tr(" Nachrichten übrig");
+            fit(g, left, 14, FUEL_Y + 36, warn() ? Theme.WARN : Theme.OK);
         }
         g.text(font, playerInventoryTitle, 8, EnderMenu.INV_Y - 11, Theme.MUTED, false);
+    }
+
+    /** Text in der Karte, zu lange Namen enden mit „…“. */
+    private void fit(GuiGraphicsExtractor g, String text, int x, int y, int color) {
+        int room = 142 - x;
+        g.text(font, font.width(text) <= room ? text : font.plainSubstrByWidth(text, room - font.width("…")) + "…", x, y, color, false);
     }
 
     private void right(GuiGraphicsExtractor g, String text, int y) {
@@ -93,11 +106,10 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
     private @Nullable Component tip(int button, double mx, double my) {
         if (button == EnderMenu.RELAY) return Component.literal(tr("Gibt Nachrichten anderer Computer von selbst weiter. Passwort und Protokolle stellst du am Computer ein (Wiki: Ender-Netz)."));
         if (button == EnderMenu.TAKE) return Component.literal(tr("Treibstoff herausnehmen"));
-        if (hoveredSlot != null && hoveredSlot.index == 0 && !hoveredSlot.hasItem()) return Component.literal(tr("Treibstoff hier einlegen"));
-        int x = (int) mx - leftPos, i = Math.floorDiv((int) my - topPos - FUEL_Y, ROW);
-        if (x < 8 || x >= 146 || i < 0 || i >= EnderMenu.DIMS.size()) return null;
-        if (menu.messages(i) < 0) return Component.literal(tr("In diese Dimension kostet es nichts."));
-        return Component.literal(tr("Treibstoff für Nachrichten in diese Dimension: ")).append(new ItemStack(menu.fuelItem(i)).getHoverName());
+        if (hoveredSlot != null && hoveredSlot.index == 0 && !hoveredSlot.hasItem()) return Component.literal(tr("Hier einlegen: Lohenrute für den Nether, Enderperle für das End, Grasblock für die Oberwelt, Dimensionssplitter für jede andere Welt."));
+        int x = (int) mx - leftPos, y = (int) my - topPos;
+        if (x < 8 || x >= 146 || y < FUEL_Y || y >= FUEL_Y + FUEL_H || menu.target() == null || hoveredSlot != null) return null;
+        return DimensionNames.name(menu.target()).copy().append("\n").append(tr("Jeder Ender-Sender sendet nur in eine andere Welt. Für weitere Welten stellst du weitere Sender auf. Empfangen kann er aus allen."));
     }
 
     @Override

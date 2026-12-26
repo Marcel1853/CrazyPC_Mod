@@ -252,8 +252,9 @@ final class EditorBuffer {
         col += n;
     }
 
-    /** Strg+/: Zeilen aus- oder einkommentieren. */
-    void toggleComment() {
+    /** Strg+/: Zeilen aus- oder einkommentieren; {@code mark} beginnt in dieser Sprache einen Kommentar. */
+    void toggleComment(String mark) {
+        if (mark.isEmpty()) return;
         checkpoint("other");
         int from = line, to = line;
         if (hasSelection()) {
@@ -262,14 +263,14 @@ final class EditorBuffer {
             to = s[2];
         }
         boolean allCommented = true;
-        for (int i = from; i <= to; i++) if (!lines.get(i).trim().startsWith("--") && !lines.get(i).isBlank()) allCommented = false;
+        for (int i = from; i <= to; i++) if (!lines.get(i).trim().startsWith(mark) && !lines.get(i).isBlank()) allCommented = false;
         for (int i = from; i <= to; i++) {
             String l = lines.get(i);
             if (l.isBlank()) continue;
             int ind = l.length() - l.stripLeading().length();
             String body = l.substring(ind);
-            if (allCommented) body = body.startsWith("-- ") ? body.substring(3) : body.substring(2);
-            else body = "-- " + body;
+            if (allCommented) body = body.substring(body.startsWith(mark + " ") ? mark.length() + 1 : mark.length());
+            else body = mark + " " + body;
             lines.set(i, l.substring(0, ind) + body);
         }
         col = Math.min(col, cur().length());

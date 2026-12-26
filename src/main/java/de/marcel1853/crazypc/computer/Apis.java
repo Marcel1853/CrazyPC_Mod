@@ -135,6 +135,7 @@ public final class Apis {
             return Lua.NONE;
         });
         ClockApi.install(api, c);
+        de.marcel1853.crazypc.world.ProgramRunner.install(api, c);
         reg(api, "translate", (s, a) -> ret(tr(checkString(a, 0, "translate"))));
         reg(api, "getLanguage", (s, a) -> ret(de.marcel1853.crazypc.Lang.german() ? "de" : "en"));
         reg(api, "clock", (s, a) -> ret(c.getTicksRunning() * 0.05));

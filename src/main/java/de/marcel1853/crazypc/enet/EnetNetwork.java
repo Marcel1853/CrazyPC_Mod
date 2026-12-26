@@ -111,7 +111,14 @@ public final class EnetNetwork {
                 dims.add(o.dimension());
             }
         }
-        while (!queue.isEmpty()) {
+        ArrayDeque<RadioBlockEntity> gates = new ArrayDeque<>();   // Ender-Sender, die noch in ihre Zielwelt senden dürfen
+        while (true) {
+            if (queue.isEmpty()) {
+                // Erst wenn in den erreichten Welten nichts mehr zu tun ist, kostet es Treibstoff
+                if (gates.isEmpty() || arrived(seen, m)) break;
+                otherWorld(gates.poll(), dims, seen, queue);
+                continue;
+            }
             RadioBlockEntity r = queue.poll();
             out.add(r);
             if (!origins.contains(r) && !r.forwards(m)) continue;
@@ -124,18 +131,27 @@ public final class EnetNetwork {
                     queue.add(o);
                 }
             }
-            if (!otherDims || r.kind() != RadioKind.ENDER) continue;
-            // Ender-Sender: andere Dimensionen, je Dimension einmal Treibstoff
-            for (Map.Entry<ResourceKey<Level>, Set<RadioBlockEntity>> e : RADIOS.entrySet()) {
-                if (dims.contains(e.getKey())) continue;
-                List<RadioBlockEntity> enders = new ArrayList<>();
-                for (RadioBlockEntity o : e.getValue()) if (o.kind() == RadioKind.ENDER && o.isActive()) enders.add(o);
-                if (enders.isEmpty() || !r.payFuel(e.getKey())) continue;
-                dims.add(e.getKey());
-                for (RadioBlockEntity o : enders) if (seen.add(o)) queue.add(o);
-            }
+            if (otherDims && r.kind() == RadioKind.ENDER) gates.add(r);
         }
         return out;
+    }
+
+    /** Hat eine Nachricht an einen bestimmten Computer ihn schon erreicht? */
+    private static boolean arrived(Set<RadioBlockEntity> seen, Message m) {
+        if (m.target() < 0) return false;
+        for (RadioBlockEntity r : seen) for (Computer c : r.computers()) if (accepts(c, m)) return true;
+        return false;
+    }
+
+    /** Ein Ender-Sender sendet in seine Zielwelt: einmal Treibstoff je Nachricht, und nur, wenn dort jemand empfängt. */
+    private static void otherWorld(RadioBlockEntity r, Set<ResourceKey<Level>> dims, Set<RadioBlockEntity> seen, ArrayDeque<RadioBlockEntity> queue) {
+        ResourceKey<Level> target = r.target();
+        if (target == null || dims.contains(target)) return;
+        List<RadioBlockEntity> enders = new ArrayList<>();
+        for (RadioBlockEntity o : RADIOS.getOrDefault(target, Set.of())) if (o.kind() == RadioKind.ENDER && o.isActive()) enders.add(o);
+        if (enders.isEmpty() || !r.payFuel()) return;
+        dims.add(target);
+        for (RadioBlockEntity o : enders) if (seen.add(o)) queue.add(o);
     }
 
     /** Nimmt der Computer diese Nachricht an? (an, enet geöffnet, Empfänger passt, kann sie entschlüsseln) */

@@ -181,6 +181,7 @@ shaped("player_locker", ["PTP", "g1g", "PHP"], T=M + "chest")
 shaped("card_reader", ["EgE", "WHW", "P1P"])
 shaped("keypad", ["BBB", "BgB", "P1P"], B=M + "stone_button")
 shaped("keycard", ["EEE", "WHW"], 4)
+shapeless("dimension_shard", ["O", M + "amethyst_shard", M + "amethyst_shard", M + "amethyst_shard"], 4)
 
 shaped("printer", ["EgE", "KpK", "P1P"])
 shaped("phone", ["ENE", "KHK", "E1E"])

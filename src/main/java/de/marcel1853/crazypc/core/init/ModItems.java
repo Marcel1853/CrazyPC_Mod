@@ -141,6 +141,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CARD_READER = ITEMS.registerSimpleBlockItem(ModBlocks.CARD_READER);
     public static final DeferredItem<BlockItem> KEYPAD = ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<de.marcel1853.crazypc.door.KeycardItem> KEYCARD = ITEMS.registerItem("keycard", de.marcel1853.crazypc.door.KeycardItem::new, p -> p.stacksTo(16));
+    public static final DeferredItem<de.marcel1853.crazypc.item.DimensionShardItem> DIMENSION_SHARD = ITEMS.registerItem("dimension_shard", de.marcel1853.crazypc.item.DimensionShardItem::new, p -> p);
 
     /** Schraubenschlüssel: Anschlüsse der Leitungen einstellen, Leitungen einzeln abbauen. */
     public static final DeferredItem<de.marcel1853.crazypc.conduit.WrenchItem> WRENCH =

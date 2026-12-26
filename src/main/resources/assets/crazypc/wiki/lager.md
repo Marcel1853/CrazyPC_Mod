@@ -6,7 +6,7 @@ Ein Computer sortiert deine Kisten, findet jedes Item wieder und legt es dir sog
 ## Mini-PCs in der Item-Pipe
 1. Verbinde alle Kisten mit einer [Itemleitung](leitungen).
 2. Leg an **jeder** Kiste durch denselben Leitungsblock auch ein Netzwerkkabel, das zum Computer führt. Nimm eine Farbe von **Weiß bis Grau**, zum Beispiel Limette – die anderen Farben haben denselben festen Platz wie die Itemleitung.
-3. Klick mit dem Schraubenschlüssel auf den Anschluss an der Kiste und steck einen **Mini-PC** in den grünen Platz. Steht dort *Mini-PC bereit*, meldet er den Inhalt der Kiste an den Computer.
+3. Klick mit dem Schraubenschlüssel auf den Anschluss an der Kiste und steck einen **Mini-PC** in den grünen Platz. Steht dort *Mini-PC bereit*, meldet er den Inhalt der Kiste an den Computer. Das Netzwerkkabel bekommt dort einen eigenen Arm zur Kiste, so siehst du, welche angeschlossen ist.
 4. Stell die Anschlüsse aller Kisten auf **Einfügen und Entnehmen**.
 
 **Jede Kiste braucht ihren eigenen Mini-PC**, auch die für Einwurf und Ausgabe. Eine Kiste ohne Mini-PC oder ohne Netzwerkkabel kennt der Computer nicht. Alle Mini-PCs einer Itemleitung sieht er zusammen als ein Gerät `item_pipe`. Die Behälter heißen `chest_1`, `chest_2` … Eigene Namen gibst du mit `setName`.

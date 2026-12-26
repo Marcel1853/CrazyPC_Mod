@@ -8,7 +8,7 @@ Bei Musik vom Computer hebt er den Bass des Liedes an, das aus den Boxen kommt. 
 Der Bühnen-Subwoofer reicht je nach Größe **12 bis 33 Blöcke** weit und lässt sich zu einem großen zusammenbauen, siehe [Boxen](boxen).
 
 ## Bass einstellen
-- **Rechtsklick** dreht den Bassregler eine Stufe weiter: 0 (aus) → 1 → 2 → 3 → 0.
+- **Rechtsklick** öffnet das Fenster: Name und Bass von 0 (aus) bis 3.
 - Oder per Lua:
 ```lua
 local sub = peripheral.find("subwoofer")

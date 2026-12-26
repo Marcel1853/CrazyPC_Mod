@@ -242,6 +242,12 @@ final class StationTests {
         upper.setBlocked(ConduitTypes.ITEMS, Direction.EAST, 0);   // sonst füllt die Pipe das Fass, bis setAuto(false) kommt
         miniPc(upper, Direction.WEST);
         miniPc(ConduitTests.line(h, line.above(2), ConduitTypes.ITEMS), Direction.WEST);
+        // Das Netzwerkkabel führt sichtbar zum Fass mit Mini-PC, zu dem ohne nicht
+        h.assertTrue(cableTo(h, line.above(), Direction.WEST) && !cableTo(h, line.above(), Direction.EAST), "Arm des Netzwerkkabels");
+        upper.editSettings(ConduitTypes.ITEMS, Direction.WEST).items.set(ConnectorSettings.COMPUTER, ItemStack.EMPTY);
+        upper.settingsChanged();
+        h.assertTrue(!cableTo(h, line.above(), Direction.WEST), "Arm bleibt ohne Mini-PC");
+        miniPc(upper, Direction.WEST);
         a.setItem(0, new ItemStack(Items.STONE, 40));
         a.setItem(1, new ItemStack(Items.DIRT, 20));
         b.setItem(5, new ItemStack(Items.STONE, 1));
@@ -275,6 +281,13 @@ final class StationTests {
             h.assertTrue(res != null && res.contains("FERTIG") && !res.contains("FEHLER"), "Ergebnis: " + res + " / " + TestRig.screen(be.getComputer().terminal));
             h.assertTrue(a.countItem(Items.STONE) == 7 && b.countItem(Items.STONE) == 34 && c.countItem(Items.DIRT) == 20 && a.countItem(Items.DIRT) == 0, "Inhalt der Kisten");
         });
+    }
+
+    /** Hat das Netzwerkkabel im Bündel an dieser Seite einen Arm? */
+    private static boolean cableTo(GameTestHelper h, BlockPos pos, Direction d) {
+        var arms = de.marcel1853.crazypc.conduit.ConduitBlock.arms(h.getLevel(), h.absolutePos(pos));
+        for (int i = 0; i < arms.types().length; i++) if (arms.types()[i] == NET) return (arms.masks()[i] & 1 << d.ordinal()) != 0;
+        return false;
     }
 
     private static void miniPc(ConduitBlockEntity pipe, Direction d) {

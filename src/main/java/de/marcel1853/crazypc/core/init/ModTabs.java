@@ -5,26 +5,91 @@ import de.marcel1853.crazypc.computer.ProgramMedia;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
+/** Kreativ-Tabs nach Themen. Was in keiner Liste steht, landet hinten unter „Material“, es geht also nichts verloren. */
 public final class ModTabs {
     private ModTabs() {
     }
 
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CrazyPC.MODID);
+    /** Tab → Gegenstände in dieser Reihenfolge; das erste ist das Bild auf dem Reiter. */
+    public static final Map<String, List<String>> CONTENT = new LinkedHashMap<>();
+    private static final String REST = "material";
+    private static String last = "";
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.crazypc"))
-            .icon(() -> ModItems.COMPUTER.get().getDefaultInstance())
-            .displayItems((params, out) -> {
-                ModItems.ITEMS.getEntries().forEach(e -> {
-                    if (e != ModItems.PRINTOUT) out.accept(e.get());   // ein leerer Ausdruck nützt niemandem
-                });
-                // Medien mit fertigen Programmen (sonst nur im Datenbunker)
-                for (String p : ProgramMedia.DEMOS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
-                for (String p : ProgramMedia.PROGRAMS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
-            })
-            .build());
+    static {
+        tab("main", """
+                computer advanced_computer tower creative_computer tablet server_rack server_blade server_console holo_console
+                monitor advanced_monitor expandable_monitor advanced_expandable_monitor monitor_stand keyboard
+                disk_drive floppy_array usb_hub usb_stick_1 usb_stick_2 usb_stick_3 floppy_disk manual""");
+        tab("parts", """
+                cpu_2 cpu_1 cpu_3 ram_1 ram_2 ram_3 hdd ssd nvme gpu_1 gpu_2 gpu_3 sound_card_1 sound_card_2 sound_card_3
+                fan heatsink water_block creative_cpu creative_ram creative_storage creative_gpu creative_sound_card creative_cooler
+                broken_part broken_ram broken_hdd broken_ssd broken_nvme broken_gpu broken_sound_card broken_fan broken_heatsink broken_water_block""");
+        tab("sound", """
+                speaker shelf_speaker studio_monitor panel_speaker soundbar guitar_amp horn_speaker tower_speaker line_array stage_speaker
+                subwoofer stage_subwoofer radio""");
+        tab("network", """
+                network_router network_switch network_bridge network_storage interface_stick_1 interface_stick_2 interface_stick_3 adapter
+                radio_modem radio_antenna radio_mast radio_mast_segment radio_mast_top ender_transmitter dimension_shard
+                network_cable_white network_cable_light_gray network_cable_gray network_cable_black network_cable_brown network_cable_red
+                network_cable_orange network_cable_yellow network_cable_lime network_cable_green network_cable_cyan network_cable_light_blue
+                network_cable_blue network_cable_purple network_cable_magenta network_cable_pink cable_adapter
+                item_pipe pipe_computer redstone_conduit water_pipe power_cable conduit_upgrade_1 conduit_upgrade_2 conduit_upgrade_3 facade wrench""");
+        tab("power", """
+                power_cell generator heat_generator void_generator solar_panel power_meter creative_energy
+                pump radiator tank coolant chunk_anchor""");
+        tab("devices", """
+                printer phone accelerator chat_station sensor_station player_locker security_block card_reader keypad keycard
+                rail_switch rail_sensor rail_stop rail_signal""");
+        tab(REST, "crusher press assembler extractor");
+    }
+
+    private static void tab(String name, String items) {
+        List<String> ids = Arrays.asList(items.split("\\s+"));
+        CONTENT.put(name, ids);
+        String before = last;
+        last = name;
+        TABS.register(name, () -> {
+            CreativeModeTab.Builder b = CreativeModeTab.builder().title(Component.translatable("itemGroup.crazypc." + name))
+                    .icon(() -> new ItemStack(all().get(ids.getFirst()).get()))
+                    .displayItems((params, out) -> {
+                        items(name).forEach(i -> out.accept(i.get()));
+                        if (!name.equals("main")) return;
+                        // Medien mit fertigen Programmen (sonst nur im Datenbunker)
+                        for (String p : ProgramMedia.DEMOS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
+                        for (String p : ProgramMedia.PROGRAMS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
+                    });
+            if (!before.isEmpty()) b.withTabsBefore(TABS.getEntries().stream().filter(t -> t.getId().getPath().equals(before)).findFirst().orElseThrow().getId());
+            return b.build();
+        });
+    }
+
+    private static Map<String, Supplier<? extends Item>> all() {
+        Map<String, Supplier<? extends Item>> out = new LinkedHashMap<>();
+        for (DeferredHolder<Item, ? extends Item> e : ModItems.ITEMS.getEntries()) if (e != ModItems.PRINTOUT) out.put(e.getId().getPath(), e);   // ein leerer Ausdruck nützt niemandem
+        return out;
+    }
+
+    /** Alles, was in diesem Tab liegt. */
+    public static List<Supplier<? extends Item>> items(String name) {
+        Map<String, Supplier<? extends Item>> all = all();
+        List<Supplier<? extends Item>> out = new ArrayList<>();
+        for (String id : CONTENT.get(name)) if (all.get(id) != null) out.add(all.get(id));
+        if (!name.equals(REST)) return out;
+        CONTENT.values().forEach(ids -> ids.forEach(all::remove));
+        out.addAll(all.values());
+        return out;
+    }
 }

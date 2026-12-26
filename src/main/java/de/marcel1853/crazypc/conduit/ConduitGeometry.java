@@ -163,8 +163,8 @@ public final class ConduitGeometry {
                 int t = ordered[i];
                 if ((other & (1 << t)) != 0 || other != 0 && Adapters.own(n.adapters(), d) == t) {
                     masks[i] |= 1 << d.ordinal();
-                } else if (st != null && blocked(blocked, slotOf[i], d) != OFF
-                        && accepts(t, st, n.handlerSides(), d)) {
+                } else if (st != null && (blocked(blocked, slotOf[i], d) != OFF && accepts(t, st, n.handlerSides(), d)
+                        || t < 16 && (n.handlerSides() & 1 << d.ordinal() + 24) != 0)) {   // Netzwerkkabel führt sichtbar zum Mini-PC
                     masks[i] |= 1 << d.ordinal();
                     plates |= 1 << d.ordinal();
                 }

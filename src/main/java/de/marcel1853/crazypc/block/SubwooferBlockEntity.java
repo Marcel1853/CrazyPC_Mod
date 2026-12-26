@@ -5,14 +5,14 @@ import de.marcel1853.crazypc.box.BoxKind;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.station.DeviceMenu;
+import de.marcel1853.crazypc.station.DevicePanel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,10 +26,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Subwoofer: spielt jeden Ton der Lautsprecher im Umkreis (8 Blöcke, Bühnen-Subwoofer mehr) eine Oktave tiefer mit. Die
- * Bassstufe (0–3) stellt man per Rechtsklick am Drehregler oder über Lua ein. Damit Lautsprecher nicht die Welt
+ * Bassstufe (0–3) stellt man im Fenster oder über Lua ein. Damit Lautsprecher nicht die Welt
  * absuchen müssen, meldet sich jeder Subwoofer beim Laden in einer kleinen Liste pro Dimension an.
  */
-public class SubwooferBlockEntity extends BoxBlockEntity {
+public class SubwooferBlockEntity extends BoxBlockEntity implements DevicePanel {
+    private static final int NAME = 1, BASS = 2;
     public static final int MAX_BASS = 3;
     private static final int FARTHEST = BoxKind.STAGE_SUB.range(BoxKind.STAGE_SUB.width * BoxKind.STAGE_SUB.height);
     private static final Map<ResourceKey<Level>, Set<BlockPos>> LOADED = new ConcurrentHashMap<>();
@@ -48,12 +49,32 @@ public class SubwooferBlockEntity extends BoxBlockEntity {
         change(b -> ((SubwooferBlockEntity) b).bass = Math.clamp(value, 0, MAX_BASS));
     }
 
-    /** Rechtsklick dreht den Bassregler eine Stufe weiter (0 → 1 → 2 → 3 → 0). */
+    // ---------------- Fenster ----------------
+
     @Override
     public void use(ServerPlayer player) {
-        setBass((bass + 1) % (MAX_BASS + 1));
-        player.level().playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.4f + 0.3f * bass, 0.6f);
-        player.displayClientMessage(Component.translatable("message.crazypc.bass", bass), true);
+        DeviceMenu.open(player, this);
+    }
+
+    @Override
+    public String wikiPage() {
+        return "subwoofer";
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.input(NAME, "Name", label);
+        r.step(BASS, "Bass", bass == 0 ? "Aus" : bass + " / " + MAX_BASS);
+        r.info("Name im Netzwerk", networkName());
+        if (kind().stacks()) r.info("Blöcke im Verbund", String.valueOf(members().size()));
+        r.info("Spielt mit im Umkreis", range() + " m");
+        r.text("Verstärkt den Bass der Boxen in der Nähe, auch ohne Kabel.");
+    }
+
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        if (id == NAME) setLabel(value);
+        else if (id == BASS) setBass(bass + stepOf(value));
     }
 
     @Override

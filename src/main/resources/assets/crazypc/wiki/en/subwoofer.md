@@ -8,7 +8,7 @@ With music from a computer it boosts the bass of the song coming from the speake
 Depending on its size, the stage subwoofer reaches **12 to 33 blocks** and can be built into a large one, see [Speaker Types](boxen).
 
 ## Setting the bass
-- **Right-click** turns the bass knob one step: 0 (off) → 1 → 2 → 3 → 0.
+- **Right-click** opens the window: name and bass from 0 (off) to 3.
 - Or via Lua:
 ```lua
 local sub = peripheral.find("subwoofer")

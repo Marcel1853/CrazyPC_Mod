@@ -11,6 +11,7 @@ import de.marcel1853.crazypc.box.StackBoxBlock;
 import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.core.init.ModBlocks;
 import de.marcel1853.crazypc.core.init.ModItems;
+import de.marcel1853.crazypc.core.init.ModTabs;
 import de.marcel1853.crazypc.music.BeatMap;
 import de.marcel1853.crazypc.music.MusicFiles;
 import de.marcel1853.crazypc.music.PcmSources;
@@ -102,6 +103,42 @@ final class BoxTests {
         ((SpeakerBlockEntity) b).action(p, (de.marcel1853.crazypc.station.DeviceMenu) p.containerMenu, 2, "-1");
         h.assertTrue(((SpeakerBlockEntity) b).own().volume == 95, "Regler im Fenster: " + ((SpeakerBlockEntity) b).own().volume);
         p.closeContainer();
+        h.succeed();
+    }
+
+    /** Beide Subwoofer haben ein Fenster; der Bass bleibt zwischen 0 und 3. */
+    static void subwoofer(GameTestHelper h) {
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        var stand = h.absoluteVec(new net.minecraft.world.phys.Vec3(3, 1, 1));
+        p.setPos(stand.x, stand.y, stand.z);
+        h.getLevel().getServer().getPlayerList().remove(p);   // siehe DoorTests.build
+        int x = 2;
+        for (Block b : List.of(ModBlocks.SUBWOOFER.get(), ModBlocks.STAGE_SUBWOOFER.get())) {
+            BlockPos at = new BlockPos(x++ * 2 - 2, 2, 3);
+            h.setBlock(at, facing(b));
+            h.useBlock(at, p);
+            h.assertTrue(p.containerMenu instanceof de.marcel1853.crazypc.station.DeviceMenu, "kein Fenster: " + b);
+            SubwooferBlockEntity sub = (SubwooferBlockEntity) box(h, at);
+            var menu = (de.marcel1853.crazypc.station.DeviceMenu) p.containerMenu;
+            for (int i = 0; i < 5; i++) sub.action(p, menu, 2, "+1");
+            h.assertTrue(sub.bass() == 3, "Bass hoch: " + sub.bass());
+            for (int i = 0; i < 5; i++) sub.action(p, menu, 2, "-1");
+            sub.action(p, menu, 1, "Wumms");
+            h.assertTrue(sub.bass() == 0 && sub.label().equals("Wumms"), "Bass runter: " + sub.bass() + " " + sub.label());
+            p.closeContainer();
+        }
+        h.succeed();
+    }
+
+    /** Jeder Gegenstand liegt in genau einem Kreativ-Tab, und die Listen nennen nichts, was es nicht gibt. */
+    static void tabs(GameTestHelper h) {
+        var seen = new java.util.HashSet<net.minecraft.world.item.Item>();
+        for (String tab : ModTabs.CONTENT.keySet()) {
+            var items = ModTabs.items(tab);
+            h.assertTrue(items.size() >= ModTabs.CONTENT.get(tab).size(), "unbekannter Gegenstand in " + tab);
+            items.forEach(i -> h.assertTrue(seen.add(i.get()), "doppelt: " + i.get()));
+        }
+        h.assertTrue(seen.size() == ModItems.ITEMS.getEntries().size() - 1, "fehlt in den Tabs: " + seen.size());
         h.succeed();
     }
 

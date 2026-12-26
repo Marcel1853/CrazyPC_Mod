@@ -305,6 +305,8 @@ geraet(x + 20, z, "power_meter", OW)
 for a in range(4):
     for b in range(4):
         put(x + 25 + a, Y, z + b, "solar_panel")
+put(x + 6, Y, z + 4, "minecraft:magma_block"); put(x + 8, Y, z + 4, "minecraft:magma_block"); put(x + 7, Y - 1, z + 4, "minecraft:magma_block"); put(x + 7, Y, z + 3, "minecraft:magma_block")
+geraet(x + 7, z + 4, "heat_generator", hoch=2); geraet(x + 12, z + 4, "void_generator", hoch=2)
 kabel(x + 29, x + 30, z, 1 << 17); put(x + 31, Y, z, "power_cell"); text(x + 28, Y + 1.7, z + 1, "Solarfeld (4×4) lädt eine Powercell", .9)
 
 # ---------------------------------------------------------------- 2: Wasser, Maschinen

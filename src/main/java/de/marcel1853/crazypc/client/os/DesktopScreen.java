@@ -60,6 +60,7 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
 
     final FlatButton restart, power;
     private final FlatButton turnOn;
+    private final PowerScreen powerScreen;
     private float scale = 1;
     private List<net.minecraft.util.FormattedCharSequence> tooltipLines;
     private int tooltipX, tooltipY;
@@ -69,6 +70,7 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     public DesktopScreen(ClientComputer computer) {
         super(Component.translatable("container.crazypc.computer"));
         this.computer = computer;
+        powerScreen = new PowerScreen(computer);
         restart = new FlatButton(tr("Neustart"), Theme.ACCENT, false, () -> send(ComputerActionPayload.REBOOT));
         power = new FlatButton(tr("Aus"), Theme.BAD, false, () -> send(ComputerActionPayload.SHUTDOWN));
         turnOn = new FlatButton(tr("Einschalten"), Theme.OK, true, () -> send(ComputerActionPayload.TURN_ON));
@@ -250,7 +252,8 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, int mx, int my) {
         g.pose().pushMatrix();
         g.pose().scale(scale, scale);
-        shell.render(g, mx, my);
+        if (booting()) powerScreen.boot(g, font, left, top, W, H);
+        else shell.render(g, mx, my);
         g.nextStratum();
         drawToast(g);
         if (dialog != null) {
@@ -288,20 +291,16 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     }
 
     void drawPowerOff(GuiGraphicsExtractor g, int cx, int cy, int mx, int my) {
-        boolean crashed = computer.state == ClientComputer.CRASHED;
-        // Ring mit Ein-Symbol
-        int r = 16;
-        for (int yy = -r; yy <= r; yy++) {
-            for (int xx = -r; xx <= r; xx++) {
-                double d = Math.sqrt(xx * xx + yy * yy);
-                if (d <= r && d > r - 2.2 && !(yy < -4 && Math.abs(xx) < 5)) g.fill(cx + xx, cy - 30 + yy, cx + xx + 1, cy - 29 + yy, Theme.ACCENT);
-            }
-        }
-        g.fill(cx - 1, cy - 30 - r + 1, cx + 1, cy - 30, Theme.ACCENT);
-        g.centeredText(font, crashed ? tr("Der Computer ist abgestürzt") : tr("Der Computer ist aus"), cx, cy - 2, Theme.TEXT);
-        g.centeredText(font, tr("Teile einbauen: Schleichen + Rechtsklick auf den Computer"), cx, cy + 10, Theme.MUTED);
-        turnOn.at(cx - 40, cy + 26, 80, 18);
-        turnOn.draw(g, font, mx, my);
+        powerScreen.off(g, font, turnOn, cx, cy, mx, my);
+    }
+
+    /** Mit eigenem Startbildschirm; nur „Klassisch“ fährt im Terminal hoch. */
+    private boolean booting() {
+        return computer.isBooting() && shown != OsSettings.Style.KLASSISCH;
+    }
+
+    private boolean noDesktop() {
+        return computer.state == ClientComputer.OFF || booting();
     }
 
     private void drawToast(GuiGraphicsExtractor g) {
@@ -323,6 +322,7 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
             turnOn.click(mx, my);
             return true;
         }
+        if (booting()) return true;
         dragButton = e.button();
         shell.mouseClicked(mx, my, e.button(), doubleClick);
         return true;
@@ -331,19 +331,19 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     @Override
     public boolean mouseReleased(MouseButtonEvent e) {
         dragButton = -1;
-        if (dialog == null && computer.state != ClientComputer.OFF) shell.mouseReleased(e.x() / scale, e.y() / scale, e.button());
+        if (dialog == null && !noDesktop()) shell.mouseReleased(e.x() / scale, e.y() / scale, e.button());
         return true;
     }
 
     @Override
     public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
-        if (dialog == null && dragButton >= 0 && computer.state != ClientComputer.OFF) shell.mouseDragged(e.x() / scale, e.y() / scale, e.button());
+        if (dialog == null && dragButton >= 0 && !noDesktop()) shell.mouseDragged(e.x() / scale, e.y() / scale, e.button());
         return true;
     }
 
     @Override
     public boolean mouseScrolled(double x, double y, double sx, double sy) {
-        if (dialog == null && computer.state != ClientComputer.OFF) shell.mouseScrolled(x / scale, y / scale, sy);
+        if (dialog == null && !noDesktop()) shell.mouseScrolled(x / scale, y / scale, sy);
         return true;
     }
 
@@ -356,6 +356,7 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
             return super.keyPressed(e);
         }
         if (computer.state == ClientComputer.OFF) return true;
+        if (booting()) return terminal.keyPressed(e);
         if (!shell.keyPressed(e) && shell.focused() != null) shell.focused().keyPressed(e);
         return true;
     }
@@ -369,6 +370,7 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     @Override
     public boolean charTyped(CharacterEvent e) {
         if (dialog != null) return dialog.charTyped(e);
+        if (booting()) return terminal.charTyped(e);
         if (computer.state != ClientComputer.OFF && !shell.charTyped(e.codepointAsString()) && shell.focused() != null) shell.focused().charTyped(e);
         return true;
     }

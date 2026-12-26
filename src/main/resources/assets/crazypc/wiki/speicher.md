@@ -10,7 +10,7 @@ Auf der Festplatte liegen alle Dateien deines Computers – Programme, Notizen, 
 | SSD | 1 MB | schnell | 2,5 Sekunden | kühl, sparsam und lautlos |
 | NVMe-SSD | 4 MB | am schnellsten | 1,5 Sekunden | lautlos, wird warm |
 
-Ohne Festplatte startet der Computer auch von einer Diskette mit `startup.lua`. Das dauert 8 Sekunden. Was du beim Hochfahren tippst, kommt danach in der Shell an. In den Einstellungen der Mod schaltet `bootTime` die Wartezeit ab.
+Ohne Festplatte startet der Computer auch von einer Diskette mit `startup.lua`. Das dauert 8 Sekunden. Was du beim Hochfahren tippst, kommt danach in der Shell an. Schreibtisch, Startseite und Kommandozentrale zeigen dabei einen eigenen Startbildschirm, „Klassisch“ fährt im Terminal hoch. In den Einstellungen der Mod schaltet `bootTime` die Wartezeit ab.
 
 > Hinweis: Ganz selten, im Schnitt einmal in 6 Stunden Laufzeit, stürzt ein Computer mit **HDD** ab. Er zeigt einen blauen Bildschirm und startet nach 10 Sekunden von selbst neu. Gespeicherte Dateien bleiben heil, `startup.lua` läuft wieder an. SSD und NVMe stürzen nicht ab. Wer gerade danebensteht, bekommt dafür einen Erfolg. Abschalten: `hddCrashes = false`.
 

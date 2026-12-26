@@ -127,6 +127,12 @@ public final class Computer extends ComputerIO {
         return boot != null;
     }
 
+    /** Fortschritt beim Hochfahren in Promille, -1 wenn er nicht (mehr) hochfährt. */
+    public int bootProgress() {
+        Boot b = boot;
+        return b == null ? -1 : b.progress();
+    }
+
     private void start(boolean slowly) {
         if (state != State.OFF) return;
         terminal.reset();

@@ -27,6 +27,8 @@ public final class ClientComputer {
     public String label = "";
     /** Installierte Oberflächen (siehe Interfaces). */
     public int interfaces;
+    /** Fortschritt beim Hochfahren (0–1), negativ wenn er fertig oder aus ist. */
+    public double boot = -1;
 
     private ClientComputer(BlockPos pos, int slot) {
         this.pos = pos;
@@ -76,11 +78,16 @@ public final class ClientComputer {
             energyEnabled = s.get(8) != 0;
         }
         if (s.size() >= 10) interfaces = s.get(9);
+        boot = s.size() >= 11 && state == RUNNING ? (s.get(10) - 1) / 1000.0 : -1;
         label = p.label();
     }
 
     public boolean is(BlockPos pos, int slot) {
         return this.pos.equals(pos) && this.slot == slot;
+    }
+
+    public boolean isBooting() {
+        return boot >= 0;
     }
 
     public boolean isRunning() {

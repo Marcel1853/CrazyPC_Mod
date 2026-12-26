@@ -122,6 +122,15 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.block.GeneratorBlock> GENERATOR =
             BLOCKS.registerBlock("generator", de.marcel1853.crazypc.block.GeneratorBlock::new,
                     p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.block.GeneratorBlock.ON) ? 11 : 0));
+    /** Strom aus der Umgebung: Wärme (am besten im Nether) und offene Leere (am besten im End). */
+    public static final DeferredBlock<de.marcel1853.crazypc.block.AmbientGeneratorBlock> HEAT_GENERATOR = ambient("heat_generator", de.marcel1853.crazypc.block.AmbientGeneratorBlock.Kind.HEAT, 12);
+    public static final DeferredBlock<de.marcel1853.crazypc.block.AmbientGeneratorBlock> VOID_GENERATOR = ambient("void_generator", de.marcel1853.crazypc.block.AmbientGeneratorBlock.Kind.VOID, 7);
+
+    private static DeferredBlock<de.marcel1853.crazypc.block.AmbientGeneratorBlock> ambient(String name, de.marcel1853.crazypc.block.AmbientGeneratorBlock.Kind kind, int light) {
+        return BLOCKS.registerBlock(name, p -> new de.marcel1853.crazypc.block.AmbientGeneratorBlock(p, kind),
+                p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.block.AmbientGeneratorBlock.ON) ? light : 0));
+    }
+
     /** Chunk-Anker: nicht herstellbar, nur Beute im Datenbunker. */
     public static final DeferredBlock<de.marcel1853.crazypc.block.ChunkAnchorBlock> CHUNK_ANCHOR =
             BLOCKS.registerBlock("chunk_anchor", de.marcel1853.crazypc.block.ChunkAnchorBlock::new,

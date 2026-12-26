@@ -8,11 +8,13 @@ import glob
 import json
 import os
 import re
+import shutil
 import sys
 
 from PIL import Image
 
 OUT = os.path.abspath(sys.argv[1])
+HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.abspath("src/main/resources")
 A = os.path.join(RES, "assets/crazypc/")
 RAW = "https://raw.githubusercontent.com/wiki/Marcel1853/CrazyPC_Mod/"
@@ -119,6 +121,28 @@ def items(line, lang):
     return "<table>" + "".join(rows) + "</table>"
 
 
+# Fotos aus dem Spiel (tools/wiki/fotos): Seite -> [(Überschrift Nummer, Datei, englisch, deutsch)], stehen unter der Überschrift
+PHOTOS = {
+    "umgebungsstrom": [(1, "waermegenerator.jpg", "Heat Generator in the Nether, surrounded by lava", "Wärmegenerator im Nether, umgeben von Lava"),
+                       (2, "leere_generator.jpg", "Void Generator over the edge of the End island", "Leere-Generator über der Kante der End-Insel")],
+    "speicher": [(0, "startbildschirm.jpg", "The boot screen of CrazyOS", "Der Startbildschirm von CrazyOS")],
+}
+
+
+def photos(text, page, german):
+    """Setzt die Fotos unter die n-te Zwischenüberschrift (0 = ans Ende der Seite)."""
+    for number, file, en, de in PHOTOS.get(page, []):
+        os.makedirs(OUT + "/images", exist_ok=True)
+        shutil.copy(os.path.join(HERE, "fotos", file), OUT + "/images/" + file)
+        img = f'<img src="{RAW}images/{file}" width="640" alt="{de if german else en}">'
+        if number == 0:
+            text += "\n\n" + img + "\n"
+            continue
+        at = [m.end() for m in re.finditer(r"^## .*$", text, re.M)][number - 1]
+        text = text[:at] + "\n" + img + "\n" + text[at:]
+    return text
+
+
 # ---------------------------------------------------------------- Seiten
 
 def convert(text, t, name, lang):
@@ -150,6 +174,7 @@ def build(key, t, all_names):
         if p == "start":                                    # Bedienung des Ingame-Wikis passt hier nicht
             assert t["skip"] in text
             text = re.sub(re.escape(t["skip"]) + r"\n.*?(?=\n## )", "", text, flags=re.S)
+        text = photos(text, p, key == "de")
         body = f"[{t['other']}]({partner[p]})\n\n" + convert(text, t, name, lang).strip() + "\n\n"
         if p == "start":
             body += f"---\n{t['note']}\n\n{t['only']}\n\n*{t['ai']}*\n"
@@ -168,7 +193,7 @@ def build(key, t, all_names):
     return "\n".join(side), len(order)
 
 
-for f in glob.glob(OUT + "/**/*.md", recursive=True) + glob.glob(OUT + "/images/*.png"):
+for f in glob.glob(OUT + "/**/*.md", recursive=True) + glob.glob(OUT + "/images/*.png") + glob.glob(OUT + "/images/*.jpg"):
     os.remove(f)
 NAMES = {k: names(t, index(t)[1]) for k, t in T.items()}
 for key, t in T.items():

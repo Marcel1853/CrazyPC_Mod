@@ -6,6 +6,7 @@ erster_computer | Der erste Computer | crazypc:computer
 strom | Strom | crazypc:creative_energy
 generator | Kohlegenerator | crazypc:generator
 solar | Solarpanel | crazypc:solar_panel
+umgebungsstrom | Wärme- und Leere-Generator | crazypc:heat_generator
 rohstoffe | Erze und Gummibaum | crazypc:rubber_resin
 maschinen | Maschinen | crazypc:assembler
 maschinenrezepte | Maschinenrezepte | crazypc:circuit_board_2

@@ -49,6 +49,9 @@ write(f"{A}/blockstates/computer.json", facing_variants(
     lambda: [(",on=false", b("computer_v2/off")), (",on=true", b("computer_v2/on"))]))
 write(f"{A}/blockstates/advanced_computer.json", facing_variants(
     lambda: [(",on=false", b("computer_v2/advanced_off")), (",on=true", b("computer_v2/advanced_on"))]))
+for k in ("heat", "void"):
+    write(f"{A}/blockstates/{k}_generator.json", facing_variants(
+        lambda: [(",on=false", b(f"ambient_v1/{k}_off")), (",on=true", b(f"ambient_v1/{k}_on"))]))
 write(f"{A}/blockstates/creative_computer.json", facing_variants(
     lambda: [(",on=false", b("computer_v2/creative_off")), (",on=true", b("computer_v2/creative_on"))]))
 write(f"{A}/blockstates/tower.json", facing_variants(
@@ -174,7 +177,7 @@ write(f"{A}/items/cable_adapter.json", {"model": {"type": "minecraft:model", "mo
 
 BLOCKS = ["computer", "advanced_computer", "tower", "creative_computer", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
           "server_rack", "pump", "radiator", "tank", "power_cell", "solar_panel",
-          "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
+          "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "heat_generator", "void_generator", "server_console", "holo_console", "radio"]
 ITEMS = ["creative_cpu", "creative_ram", "creative_storage", "creative_gpu", "creative_sound_card", "creative_cooler", "cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part", "broken_ram", "broken_hdd", "broken_ssd", "broken_nvme", "broken_gpu", "broken_sound_card", "broken_fan", "broken_heatsink", "broken_water_block",
          "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3", "pipe_computer", "keycard", "facade", "tablet", "printout",
@@ -193,7 +196,7 @@ BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "compute
                     "radio_modem": "radio_v2/modem", "radio_antenna": "radio_v2/antenna", "radio_mast": "radio_v2/mast_base",
                     "radio_mast_segment": "radio_v2/mast_segment_red", "radio_mast_top": "radio_v2/mast_top",
                     "ender_transmitter": "radio_v2/ender_on", "chunk_anchor": "chunkloader_v2/anchor_on",
-                    "generator": "generator_v2/off", "server_console": "console_v2/kvm", "holo_console": "console_v2/holo", "radio": "music_radio/off"}
+                    "generator": "generator_v2/off", "heat_generator": "ambient_v1/heat_on", "void_generator": "ambient_v1/void_on", "server_console": "console_v2/kvm", "holo_console": "console_v2/holo", "radio": "music_radio/off"}
 for name in BLOCKS:
     tint = {"tints": [{"type": "minecraft:constant", "value": 0x3F76E4}]} if name == "tank" else {}   # Wasserfarbe von Minecraft
     write(f"{A}/items/{name}.json", {"model": {"type": "minecraft:model", "model": b(BLOCK_ITEM_MODEL[name]), **tint}})

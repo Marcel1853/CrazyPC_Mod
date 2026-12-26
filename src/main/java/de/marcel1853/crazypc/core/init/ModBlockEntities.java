@@ -65,6 +65,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.SolarPanelBlockEntity>> SOLAR_PANEL =
             BLOCK_ENTITIES.register("solar_panel", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.block.SolarPanelBlockEntity::new,
                     ModBlocks.SOLAR_PANEL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.AmbientGeneratorBlockEntity>> AMBIENT_GENERATOR =
+            BLOCK_ENTITIES.register("ambient_generator", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.block.AmbientGeneratorBlockEntity::new,
+                    ModBlocks.HEAT_GENERATOR.get(), ModBlocks.VOID_GENERATOR.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.GeneratorBlockEntity>> GENERATOR =
             BLOCK_ENTITIES.register("generator", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.block.GeneratorBlockEntity::new,
                     ModBlocks.GENERATOR.get()));

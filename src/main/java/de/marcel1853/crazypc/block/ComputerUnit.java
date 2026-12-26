@@ -370,6 +370,13 @@ public final class ComputerUnit implements ComputerHost {
         if (getLevel() instanceof ServerLevel level) award(level, ModTriggers.PROGRAM);
     }
 
+    @Override
+    public void hddCrashed() {
+        if (!(getLevel() instanceof ServerLevel level)) return;
+        for (ServerPlayer p : level.players())
+            if (!p.isSpectator() && p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(owner.ownerPos())) <= 8 * 8) ModTriggers.action(p, ModTriggers.CRASH);
+    }
+
     // ------------------------------------------------------------------ Lebenszyklus und Speichern
 
     /** Block entladen: nur den Lua-Thread beenden, der Zustand bleibt gespeichert. */

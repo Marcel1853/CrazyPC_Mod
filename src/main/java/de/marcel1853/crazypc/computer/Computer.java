@@ -224,6 +224,7 @@ public final class Computer extends ComputerIO {
         restartIn = HddCrash.RESTART_TICKS;
         host.onComputerStateChanged();
         host.playSound(de.marcel1853.crazypc.core.init.ModSounds.HDD_CRASH.get());
+        host.hddCrashed();
     }
 
     /** Schaltet sofort aus (Server-Thread). */

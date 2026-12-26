@@ -1,0 +1,28 @@
+{
+  "parent": "crazypc:boot",
+  "criteria": {
+    "done": {
+      "trigger": "crazypc:action",
+      "conditions": {
+        "action": "crash"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:hdd"
+    },
+    "title": {
+      "translate": "advancements.crazypc.crash.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.crash.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -41,6 +41,7 @@ LIST = {
     "blueprint": ("program", "redstone_conduit", T, "Strippenzieher", "Speichere ein Blueprint", "Pulling the Strings", "Save a blueprint", action("blueprint")),
     "high_end": ("boot", "gpu_3", C, "Läuft flüssig", "Trage CPU, RAM, Grafikkarte der Stufe 3 und eine NVMe-SSD bei dir", "Runs Smoothly", "Carry a tier 3 CPU, RAM and graphics card and an NVMe SSD", items("cpu_3", "ram_3", "gpu_3", "nvme")),
     "burnt": ("boot", "broken_part", T, "Das riecht verbrannt", "Hole ein durchgebranntes Bauteil aus einem Computer", "Something Smells Burnt", "Take a burnt-out part out of a computer", items("#broken_parts")),
+    "crash": ("boot", "hdd", C, "Blau machen", "Steh daneben, wenn ein Computer mit HDD abstürzt", "Feeling Blue", "Stand nearby when a computer with an HDD crashes", action("crash")),
     "water_cooling": ("boot", "water_block", T, "Bleib cool", "Stelle einen Wasserkühler her", "Stay Cool", "Craft a water block", items("water_block")),
     "coolant": ("water_cooling", "coolant", G, "Eiskalt berechnet", "Stelle Kühlflüssigkeit her", "Ice-Cold Calculation", "Craft coolant", items("coolant")),
     "monitor": ("boot", "advanced_expandable_monitor", T, "Großes Kino", "Stelle einen erweiterten Wandmonitor her", "Big Screen", "Craft an advanced wall monitor", items("advanced_expandable_monitor")),

@@ -6,7 +6,7 @@ A computer sorts your chests, finds every item again and even puts it into your 
 ## Mini PCs in the item pipe
 1. Connect all chests with an [item conduit](leitungen).
 2. At **every** chest, also lay a network cable through the same conduit block that leads to the computer. Use a color from **white to gray**, for example lime – the other colors have the same fixed place as the item conduit.
-3. Click the connector at the chest with the wrench and put a **mini PC** into the green slot. When it says *Mini PC ready*, it reports the content of the chest to the computer.
+3. Click the connector at the chest with the wrench and put a **mini PC** into the green slot. When it says *Mini PC ready*, it reports the content of the chest to the computer. The network cable then gets its own arm to the chest, so you can see which one is connected.
 4. Set the connectors of all chests to **insert and extract**.
 
 **Every chest needs its own mini PC**, including the ones for input and output. The computer does not know a chest without a mini PC or without a network cable. It sees all mini PCs of an item conduit together as one device `item_pipe`. The containers are called `chest_1`, `chest_2` … Use `setName` to give them your own names.

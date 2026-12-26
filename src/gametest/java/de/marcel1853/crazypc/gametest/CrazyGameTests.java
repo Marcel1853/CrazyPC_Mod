@@ -175,6 +175,8 @@ public final class CrazyGameTests {
             add(r, "box_einzeln", BoxTests::einzeln);
             add(r, "box_klang", BoxTests::klang);
             add(r, "box_takt", BoxTests::takt);
+            add(r, "box_subwoofer", BoxTests::subwoofer);
+            add(r, "kreativ_tabs", BoxTests::tabs);
             add(r, "musik_funk", BroadcastTests::funk);
             add(r, "musik_relais", BroadcastTests::relais);
             add(r, "daten_funk", BroadcastTests::daten);

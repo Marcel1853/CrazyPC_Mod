@@ -135,7 +135,7 @@ public class ConduitBlockEntity extends BlockEntity {
         return true;
     }
 
-    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung), Redstone von Hand (12–17), Strom anderer Mods (18–23). */
+    /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung), Redstone von Hand (12–17), Strom anderer Mods (18–23), Mini-PC im Anschluss (24–29). */
     public int handlerSides() {
         return sides;
     }
@@ -250,6 +250,7 @@ public class ConduitBlockEntity extends BlockEntity {
 
     public void settingsChanged() {
         setChanged();
+        refreshSides();
         WiredNetworks.invalidate();   // Redstone kann einen Anschluss an- oder abgeschaltet haben
     }
 

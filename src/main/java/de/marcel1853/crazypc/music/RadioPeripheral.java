@@ -12,7 +12,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
 
 /**
  * Lua-Seite des Radios (Typ "radio"): play, stop, next, previous, select, getState, list,
- * setFrequency/getFrequency, setMode("play"/"receive").
+ * setFrequency/getFrequency, setVolume/getVolume, setMode("play"/"receive").
  */
 final class RadioPeripheral implements Peripheral {
     private final MusicRadioBlockEntity radio;
@@ -61,6 +61,7 @@ final class RadioPeripheral implements Peripheral {
             t.put("powered", radio.hasPower());
             t.put("title", radio.title());
             t.put("frequency", (double) radio.frequency);
+            t.put("volume", (double) radio.volume());
             t.put("mode", radio.mode == MusicRadioBlockEntity.RECEIVE ? "receive" : "play");
             t.put("source", switch (radio.sourceKind()) {
                 case 1 -> "disc";
@@ -81,6 +82,14 @@ final class RadioPeripheral implements Peripheral {
             return c.callMain(() -> {
                 radio.setFrequency(f);
                 return ret((double) radio.frequency);
+            });
+        }));
+        m.put("getVolume", LuaFunction.of("getVolume", (s, a) -> c.callMain(() -> ret((double) radio.volume()))));
+        m.put("setVolume", LuaFunction.of("setVolume", (s, a) -> {
+            int v = checkInt(a, 0, "setVolume");
+            return c.callMain(() -> {
+                radio.setVolume(v);
+                return ret((double) radio.volume());
             });
         }));
         m.put("setMode", LuaFunction.of("setMode", (s, a) -> {

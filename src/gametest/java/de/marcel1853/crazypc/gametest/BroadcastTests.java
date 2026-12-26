@@ -42,6 +42,7 @@ final class BroadcastTests {
         h.setBlock(b.west(), ModBlocks.SPEAKER.get());
         MusicRadioBlockEntity on = radio(h, new BlockPos(1, 2, 6), 61, MusicRadioBlockEntity.RECEIVE);
         MusicRadioBlockEntity off = radio(h, new BlockPos(3, 2, 6), 62, MusicRadioBlockEntity.RECEIVE);
+        MusicRadioBlockEntity loud = radio(h, b.east(), 62, MusicRadioBlockEntity.RECEIVE);   // steht am Empfangs-Computer
         try {
             Path dir = TestRig.driveDir(h, 9781);
             Files.createDirectories(dir);
@@ -69,6 +70,10 @@ final class BroadcastTests {
                 """);
         TestRig.script(h, 9782, """
                 for i = 1, 60 do if enet.isAvailable() then break end sleep(0.1) end
+                check("Lautstärke am Radio", function()
+                  local r = peripheral.find("radio")
+                  assert(r.getVolume() == 100 and r.setVolume(250) == 100 and r.setVolume(35) == 35 and r.getState().volume == 35)
+                end)
                 check("einstellen", function() assert(music.tune(61) and music.getState().tuned == 61) end)
                 check("empfangen", function()
                   for i = 1, 80 do if music.getState().playing then break end sleep(0.1) end
@@ -101,6 +106,7 @@ final class BroadcastTests {
         h.succeedWhen(() -> {
             NetTests.passed(h, 9781, send.getComputer().terminal);
             NetTests.passed(h, 9782, recv.getComputer().terminal);
+            h.assertTrue(loud.volume() == 35 && loud.saveWithoutMetadata(h.getLevel().registryAccess()).getIntOr("Volume", 0) == 35 && on.volume() == 100, "Lautstärke je Radio");
             h.assertTrue(seen[0], "Radio hat nicht empfangen");
             h.assertTrue(seen[1], "Senden kostet keinen zusätzlichen Strom");
             h.assertTrue(!on.isPlaying(), "Radio spielt ohne Sender weiter");

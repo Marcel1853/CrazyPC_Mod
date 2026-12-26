@@ -29,7 +29,7 @@ app:run()
 | `input` | `text`, `hint` | `onEnter(feld, text)`, `onChange(feld, text)` |
 
 Ändern kannst du alles mit `set`: `knopf:set{text = "Neu", disabled = true}`. Mit `hidden = true` verschwindet ein Baustein.
-Drehregler und Schieber gehen auch mit dem Mausrad, Listen lassen sich ziehen.
+Drehregler und Schieber gehen auch mit dem Mausrad, Listen lassen sich ziehen oder mit dem Mausrad blättern (am Monitor: Schleichen + Mausrad).
 
 ## Fenster
 ```lua

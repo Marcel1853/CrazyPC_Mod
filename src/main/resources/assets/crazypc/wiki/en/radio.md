@@ -69,8 +69,12 @@ print(r.getState().title)
 | `next()` / `previous()` | next / previous song |
 | `select(n)` | play song number n from `list()` |
 | `list()` | titles of all songs in the source |
-| `getState()` | table with `playing`, `powered`, `title`, `frequency`, `mode`, `source`, `track`, and for your own songs also `position` and `length` in seconds |
+| `getState()` | table with `playing`, `powered`, `title`, `frequency`, `volume`, `mode`, `source`, `track`, and for your own songs also `position` and `length` in seconds |
 | `setFrequency(f)` / `getFrequency()` | frequency 1–99 |
+| `setVolume(v)` / `getVolume()` | volume of this radio, 0–100 |
 | `setMode("play"/"receive")` | own music or receive |
 
-> Set the volume in Minecraft's settings under "Jukebox/Note Blocks".
+## Volume
+Every radio has its own slider at the bottom right of its window: drag it or use the mouse wheel. It applies to everyone hearing this radio, also while receiving. Minecraft plays music discs itself, so they always have the same volume.
+
+> To turn radios down just for yourself, use Minecraft's settings under "Jukebox/Note Blocks".

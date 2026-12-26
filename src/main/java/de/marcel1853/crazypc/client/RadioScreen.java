@@ -29,6 +29,25 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
         return menu.pcButton() && rx >= PC_X && rx < PC_X + PC_W && ry >= PC_Y && ry < PC_Y + PC_H;
     }
 
+    /** Lautstärkeregler rechts neben „Inventar“. */
+    private static final int VOL_X = 118, VOL_W = 50, VOL_Y = 95, VOL_H = 9;
+    private boolean dragVolume;
+
+    private boolean overVolume(int rx, int ry) {
+        return rx >= VOL_X - 2 && rx < VOL_X + VOL_W + 2 && ry >= VOL_Y && ry < VOL_Y + VOL_H;
+    }
+
+    private void sendVolume(int step) {
+        int n = Math.clamp(step, 0, RadioMenu.VOLUME_STEPS);
+        if (minecraft.gameMode != null && n != menu.volume() * RadioMenu.VOLUME_STEPS / 100) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, RadioMenu.VOLUME + n);
+        }
+    }
+
+    private void volumeAt(double mouseX) {
+        sendVolume((int) Math.round((mouseX - leftPos - VOL_X) * RadioMenu.VOLUME_STEPS / VOL_W));
+    }
+
     /** Frequenz gibt es nur beim Empfang, Vor/Zurück nur bei eigener Quelle. */
     private boolean shown(int button) {
         return switch (button) {
@@ -60,6 +79,10 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
             Theme.card(g, x + b[0], y + BTN_Y, b[1], BTN_H, 3, hover ? Theme.PANEL_LIGHT : Theme.SLOT, active ? AMBER : Theme.BORDER);
         }
         g.fill(x + 8, y + 92, x + imageWidth - 8, y + 93, Theme.BORDER);
+        int knob = x + VOL_X + menu.volume() * VOL_W / 100;
+        g.fill(x + VOL_X, y + VOL_Y + 3, x + VOL_X + VOL_W, y + VOL_Y + 6, Theme.BORDER);
+        g.fill(x + VOL_X, y + VOL_Y + 3, knob, y + VOL_Y + 6, AMBER);
+        g.fill(knob - 1, y + VOL_Y, knob + 2, y + VOL_Y + VOL_H, dragVolume || overVolume(rx, ry) ? Theme.TEXT : AMBER);
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) Theme.card(g, x + 7 + col * 18, y + 107 + row * 18, 18, 18, 3, Theme.SLOT, Theme.BORDER);
         }
@@ -105,6 +128,8 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
             g.text(font, labels[i], b[0] + (b[1] - font.width(labels[i])) / 2, BTN_Y + 3, Theme.TEXT, false);
         }
         g.text(font, playerInventoryTitle, 8, 96, Theme.MUTED, false);
+        String vol = tr("Laut ") + menu.volume() + " %";
+        g.text(font, vol, VOL_X - 5 - font.width(vol), 96, Theme.MUTED, false);
     }
 
     private String clip(String s, int width) {
@@ -122,6 +147,7 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
             if (menu.receiving() && rx >= 86 && rx < 116) tip = tr("Frequenz ändern (oder Mausrad über der Anzeige)");
             else if (rx >= 118 && rx < 168) tip = tr("Abspielen: Schallplatte, USB-Stick oder Musikordner. Empfang: spielt mit, was ein Computer auf der Frequenz sendet.");
         }
+        if (overVolume(rx, ry)) tip = tr("Lautstärke dieses Radios (ziehen oder Mausrad). Schallplatten sind immer gleich laut.");
         if (overPc(rx, ry)) tip = tr("Lieder von deinem PC: Leg sie in den Ordner crazypc_musik deines Minecraft-Profils. Nur mit Simple Voice Chat.");
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
         extractTooltip(g, mouseX, mouseY);
@@ -142,12 +168,34 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, RadioMenu.PC);
             return true;
         }
+        if (overVolume(rx, ry)) {
+            dragVolume = true;
+            volumeAt(e.x());
+            return true;
+        }
         return super.mouseClicked(e, doubleClick);
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+        if (!dragVolume) return super.mouseDragged(e, dx, dy);
+        volumeAt(e.x());
+        return true;
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent e) {
+        dragVolume = false;
+        return super.mouseReleased(e);
     }
 
     @Override
     public boolean mouseScrolled(double x, double y, double sx, double sy) {
         int rx = (int) x - leftPos, ry = (int) y - topPos;
+        if (sy != 0 && overVolume(rx, ry)) {
+            sendVolume(menu.volume() * RadioMenu.VOLUME_STEPS / 100 + (sy > 0 ? 1 : -1));
+            return true;
+        }
         if (sy != 0 && menu.receiving() && rx >= 8 && rx < 168 && ry >= 20 && ry < 50 && minecraft.gameMode != null) {
             boolean big = minecraft.hasShiftDown();
             int id = sy > 0 ? (big ? RadioMenu.FREQ_UP10 : RadioMenu.FREQ_UP) : (big ? RadioMenu.FREQ_DOWN10 : RadioMenu.FREQ_DOWN);

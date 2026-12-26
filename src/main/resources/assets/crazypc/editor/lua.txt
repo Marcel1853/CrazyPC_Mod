@@ -406,6 +406,8 @@ list()||Titel aller Lieder|titles of all songs
 getState()||was läuft gerade?|what is playing?
 setFrequency(frequenz)|setFrequency(frequency)|Frequenz 1–99|frequency 1–99
 getFrequency()||eingestellte Frequenz|current frequency
+setVolume(lautstärke)|setVolume(volume)|Lautstärke dieses Radios 0–100|volume of this radio 0–100
+getVolume()||eingestellte Lautstärke|current volume
 setMode(modus)|setMode(mode)|"play" oder "receive"|"play" or "receive"
 [@drive]
 isDiskPresent()||steckt ein Medium drin?|is a medium inserted?

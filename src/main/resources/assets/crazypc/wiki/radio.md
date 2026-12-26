@@ -69,8 +69,12 @@ print(r.getState().title)
 | `next()` / `previous()` | nächstes / voriges Lied |
 | `select(n)` | Lied Nummer n aus `list()` spielen |
 | `list()` | Titel aller Lieder der Quelle |
-| `getState()` | Tabelle mit `playing`, `powered`, `title`, `frequency`, `mode`, `source`, `track`, bei eigenen Liedern auch `position` und `length` in Sekunden |
+| `getState()` | Tabelle mit `playing`, `powered`, `title`, `frequency`, `volume`, `mode`, `source`, `track`, bei eigenen Liedern auch `position` und `length` in Sekunden |
 | `setFrequency(f)` / `getFrequency()` | Frequenz 1–99 |
+| `setVolume(v)` / `getVolume()` | Lautstärke dieses Radios, 0–100 |
 | `setMode("play"/"receive")` | eigene Musik oder Empfang |
 
-> Die Lautstärke regelst du in den Minecraft-Einstellungen unter „Musikblöcke“.
+## Lautstärke
+Jedes Radio hat unten rechts im Fenster seinen eigenen Regler: ziehen oder Mausrad. Er gilt für alle, die dieses Radio hören, auch beim Empfang. Schallplatten spielt Minecraft selbst, sie sind immer gleich laut.
+
+> Nur für dich leiser stellst du Radios in den Minecraft-Einstellungen unter „Musikblöcke“.

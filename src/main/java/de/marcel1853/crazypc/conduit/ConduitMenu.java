@@ -31,7 +31,7 @@ public class ConduitMenu extends AbstractContainerMenu {
     /** Knöpfe, siehe {@link #button}. */
     public static final int INSERT = 0, EXTRACT = 1, CONNECT = 2, REDSTONE = 3, SPREAD = 4, DENY = 5, EXACT = 6, SELECT = 7;
     /** Lage der Plätze im Fenster. */
-    public static final int FILTER_X = 12, FILTER_Y = 119, UPGRADE_X = 158, UPGRADE_Y = 99, INV_X = 12, INV_Y = 144;
+    public static final int FILTER_X = 12, FILTER_Y = 119, UPGRADE_X = 158, UPGRADE_Y = 99, COMPUTER_X = 138, INV_X = 12, INV_Y = 144;
     /** Datenfelder: je Platz (Art + 1) | Sperren &lt;&lt; 5 | Richtung &lt;&lt; 7, dann der offene Reiter, seine Einstellungen und das Tempo des Stromnetzes bzw. der Stand des Mini-PCs. */
     private static final int DATA = 7;
 
@@ -57,7 +57,7 @@ public class ConduitMenu extends AbstractContainerMenu {
                     ConnectorSettings s = be.settings(selected, side);
                     return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0) | be.signalPower() << 6;
                 }
-                if (i == 6 && selectedType() == ConduitTypes.ITEMS) return be.hasController() ? be.hasNetwork() ? 2 : 1 : 0;
+                if (i == 6 && selectedType() == ConduitTypes.ITEMS) return be.settings(selected, side).controller() ? be.hasNetwork() ? 2 : 1 : 0;
                 if (i == 6) return selectedType() == ConduitTypes.POWER && be.getLevel() instanceof ServerLevel sl ? PowerNetworks.limit(sl, be.getBlockPos()) / 100 : 0;
                 int type = ConduitGeometry.slotType(be.slots(), i);
                 if (type < 0 || !be.accepted(type, side)) return 0;
@@ -76,10 +76,10 @@ public class ConduitMenu extends AbstractContainerMenu {
         };
         Container box = be == null ? new SimpleContainer(ConnectorSettings.SIZE) : new ConnectorContainer(be, side, this::selectedType);
         for (int i = 0; i < ConnectorSettings.FILTER; i++) addSlot(new FilterSlot(box, i, FILTER_X + i * 18));
-        addSlot(new Slot(box, ConnectorSettings.UPGRADE, UPGRADE_X, UPGRADE_Y) {
+        for (int part : new int[]{ConnectorSettings.UPGRADE, ConnectorSettings.COMPUTER}) addSlot(new Slot(box, part, part == ConnectorSettings.UPGRADE ? UPGRADE_X : COMPUTER_X, UPGRADE_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return isActive() && ConnectorSettings.upgradeItem(selectedType(), stack);
+                return isActive() && ConnectorSettings.partSlot(selectedType(), stack) == part;
             }
 
             @Override
@@ -89,7 +89,7 @@ public class ConduitMenu extends AbstractContainerMenu {
 
             @Override
             public boolean isActive() {
-                return hasUpgrade();
+                return part == ConnectorSettings.UPGRADE ? hasUpgrade() : hasComputer();
             }
         });
         addStandardInventorySlots(inv, INV_X, INV_Y);
@@ -165,12 +165,17 @@ public class ConduitMenu extends AbstractContainerMenu {
         return hasFilter() || selectedType() == ConduitTypes.POWER;
     }
 
+    /** Zeigt der offene Reiter den Platz für den Mini-PC? */
+    public boolean hasComputer() {
+        return hasFilter() && selectedType() == ConduitTypes.ITEMS;
+    }
+
     /** Strom: So viel FE pro Tick schafft das Netz höchstens. */
     public int powerLimit() {
         return data.get(6) * 100;
     }
 
-    /** Mini-PC in diesem Leitungsblock: 0 = keiner, 1 = Netzwerkkabel fehlt, 2 = bereit. */
+    /** Mini-PC in diesem Anschluss: 0 = keiner, 1 = Netzwerkkabel fehlt, 2 = bereit. */
     public int controller() {
         return selectedType() == ConduitTypes.ITEMS ? data.get(6) : 0;
     }
@@ -255,16 +260,17 @@ public class ConduitMenu extends AbstractContainerMenu {
         return !(target instanceof FilterSlot);
     }
 
-    /** Umschalt-Klick: Upgrade einsetzen oder herausnehmen, alles andere kommt als Kopie in den Filter. */
+    /** Umschalt-Klick: Upgrade oder Mini-PC einsetzen oder herausnehmen, alles andere kommt als Kopie in den Filter. */
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
         if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasUpgrade()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         int first = ConnectorSettings.SIZE;
-        if (index == ConnectorSettings.UPGRADE || ConnectorSettings.upgradeItem(selectedType(), stack)) {
-            boolean moved = index == ConnectorSettings.UPGRADE ? moveItemStackTo(stack, first, slots.size(), true)
-                    : moveItemStackTo(stack, ConnectorSettings.UPGRADE, first, false);
+        int part = ConnectorSettings.partSlot(selectedType(), stack);
+        if (index < first || part >= 0) {
+            boolean moved = index < first ? moveItemStackTo(stack, first, slots.size(), true)
+                    : moveItemStackTo(stack, part, part + 1, false);
             if (moved && stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
             else if (moved) slot.setChanged();
             return ItemStack.EMPTY;

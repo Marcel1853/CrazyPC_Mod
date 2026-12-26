@@ -168,6 +168,9 @@ final class ConnectorTests {
         menu.clicked(ConnectorSettings.SIZE, 0, ContainerInput.QUICK_MOVE, p);
         h.assertTrue(ConnectorSettings.tier(menu.getSlot(ConnectorSettings.UPGRADE).getItem()) == 2
                 && menu.getSlot(ConnectorSettings.UPGRADE).getItem().getCount() == 1 && p.getInventory().getItem(9).getCount() == 1, "Upgrade nicht eingesetzt");
+        p.getInventory().setItem(10, new ItemStack(ModItems.PIPE_COMPUTER.get()));
+        menu.clicked(ConnectorSettings.SIZE + 1, 0, ContainerInput.QUICK_MOVE, p);
+        h.assertTrue(left.settings(slot, Direction.WEST).controller() && ConnectorSettings.tier(menu.getSlot(ConnectorSettings.UPGRADE).getItem()) == 2, "Mini-PC passt nicht neben das Upgrade");
         menu.clickMenuButton(p, ConduitMenu.button(slot, ConduitMenu.SPREAD));
         h.assertTrue(menu.spread() == ConnectorSettings.Spread.NEAREST, "Verteilung nicht umgestellt");
         var reg = h.getLevel().registryAccess();
@@ -175,6 +178,11 @@ final class ConnectorTests {
         ConnectorSettings kept = again.editSettings(ConduitTypes.ITEMS, Direction.WEST);
         h.assertTrue(kept.spread == ConnectorSettings.Spread.NEAREST && kept.items.get(0).is(Items.IRON_INGOT)
                 && ConnectorSettings.tier(kept.items.get(ConnectorSettings.UPGRADE)) == 2, "Einstellungen gehen beim Speichern verloren");
+        // Bis 0.0.2 steckte der Mini-PC im Upgrade-Platz
+        kept.items.set(ConnectorSettings.UPGRADE, new ItemStack(ModItems.PIPE_COMPUTER.get()));
+        kept.items.set(ConnectorSettings.COMPUTER, ItemStack.EMPTY);
+        ConduitBlockEntity old = (ConduitBlockEntity) BlockEntity.loadStatic(left.getBlockPos(), left.getBlockState(), again.saveWithFullMetadata(reg), reg);
+        h.assertTrue(old.settings(slot, Direction.WEST).controller() && old.settings(slot, Direction.WEST).items.get(ConnectorSettings.UPGRADE).isEmpty(), "alter Mini-PC geht verloren");
         from.setItem(0, new ItemStack(Items.DIRT, 20));
         from.setItem(1, new ItemStack(Items.IRON_INGOT, 64));
         from.setItem(2, new ItemStack(Items.IRON_INGOT, 64));

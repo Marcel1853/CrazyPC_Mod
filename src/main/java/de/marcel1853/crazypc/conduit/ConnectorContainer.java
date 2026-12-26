@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.function.IntSupplier;
 
-/** Filter und Upgrade des Reiters, der im Anschlussfenster gerade offen ist (nur Server). */
+/** Filter, Upgrade und Mini-PC des Reiters, der im Anschlussfenster gerade offen ist (nur Server). */
 record ConnectorContainer(ConduitBlockEntity conduit, Direction side, IntSupplier type) implements Container {
     @Override
     public int getContainerSize() {

@@ -12,10 +12,10 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-/** Was man am Anschluss einer Leitung außer Einfügen/Entnehmen einstellt: Redstone, Verteilung, Filter, Upgrade. */
+/** Was man am Anschluss einer Leitung außer Einfügen/Entnehmen einstellt: Redstone, Verteilung, Filter, Upgrade, Mini-PC. */
 public final class ConnectorSettings {
-    /** Filterplätze 0–8, danach der Upgrade-Platz. */
-    public static final int FILTER = 9, UPGRADE = 9, SIZE = 10;
+    /** Filterplätze 0–8, danach die Plätze für Upgrade und Mini-PC. */
+    public static final int FILTER = 9, UPGRADE = 9, COMPUTER = 10, SIZE = 11;
 
     public enum Redstone {ALWAYS, WITH_SIGNAL, WITHOUT_SIGNAL}
 
@@ -50,14 +50,14 @@ public final class ConnectorSettings {
         return tier(items.get(UPGRADE));
     }
 
-    /** Steckt statt eines Upgrades ein Mini-PC im Platz? */
-    boolean controller() {
-        return items.get(UPGRADE).is(ModItems.PIPE_COMPUTER.get());
+    /** Steckt ein Mini-PC im Anschluss? */
+    public boolean controller() {
+        return items.get(COMPUTER).is(ModItems.PIPE_COMPUTER.get());
     }
 
-    /** Passt das Item in den Upgrade-Platz dieser Leitung? Der Mini-PC nur bei Items. */
-    public static boolean upgradeItem(int type, ItemStack stack) {
-        return tier(stack) > 0 || type == ConduitTypes.ITEMS && stack.is(ModItems.PIPE_COMPUTER.get());
+    /** Platz, in den das Item gehört: {@link #UPGRADE}, bei Item-Pipes auch {@link #COMPUTER}, sonst −1. */
+    public static int partSlot(int type, ItemStack stack) {
+        return tier(stack) > 0 ? UPGRADE : type == ConduitTypes.ITEMS && stack.is(ModItems.PIPE_COMPUTER.get()) ? COMPUTER : -1;
     }
 
     /** Stufe des Upgrades 1–3, 0 = keines. */
@@ -111,6 +111,7 @@ public final class ConnectorSettings {
         s.deny = in.getBooleanOr("Deny", false);
         s.exact = in.getBooleanOr("Exact", false);
         net.minecraft.world.ContainerHelper.loadAllItems(in, s.items);
+        if (s.items.get(UPGRADE).is(ModItems.PIPE_COMPUTER.get())) s.items.set(COMPUTER, s.items.set(UPGRADE, ItemStack.EMPTY));   // bis 0.0.2 ein gemeinsamer Platz
         return s;
     }
 }

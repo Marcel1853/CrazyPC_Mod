@@ -223,9 +223,10 @@ for d in (25, 27):
     put(x + d, Y, z + 1, "minecraft:barrel[facing=up]")
 put(x + 29, Y, z + 1, "minecraft:redstone_lamp")
 put(x + 29, Y, z, "adapter", S)
-put(x + 27, Y, z, "conduit", "", "{Types:%d}" % (1 << 18))
+MINI = "{Types:%d,%%sConnectors:[{At:%d,Items:[{Slot:10b,id:\"crazypc:pipe_computer\",count:1}]}]}" % (1 << 18 | 1 << 5, ITEM_SLOT * 6 + 3)   # jedes Fass mit eigenem Mini-PC
+put(x + 27, Y, z, "conduit", "", MINI % "")
 put(x + 26, Y, z, "conduit", "", "{Types:%d}" % (1 << 18))
-put(x + 25, Y, z, "conduit", "", '{Types:%d,PipeManual:1b,Connectors:[{At:%d,Items:[{Slot:9b,id:"crazypc:pipe_computer",count:1}]}]}' % (1 << 18 | 1 << 5, ITEM_SLOT * 6 + 3))
+put(x + 25, Y, z, "conduit", "", MINI % "PipeManual:1b,")
 o.append(f"item replace block {at(x + 25, Y, z + 1)} container.0 with minecraft:diamond 64")
 put(x + 30, Y, z, "minecraft:smooth_stone")
 put(x + 30, Y + 1, z, "minecraft:lever", "[face=floor,facing=south]")

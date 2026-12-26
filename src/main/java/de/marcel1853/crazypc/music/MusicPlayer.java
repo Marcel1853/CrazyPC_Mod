@@ -35,7 +35,7 @@ public final class MusicPlayer {
 
     /** Momentaufnahme für Lua. */
     public record State(boolean playing, boolean paused, String file, String title, double position, double length,
-                        int speakers, int subwoofers, int broadcast, int tuned) {
+                        int speakers, int subwoofers, int broadcast, int tuned, boolean loading) {
     }
 
     private final Computer computer;
@@ -44,6 +44,7 @@ public final class MusicPlayer {
     private final SoundGroup[] groups = {new SoundGroup(0, tone), new SoundGroup(1, tone), new SoundGroup(2, tone), new SoundGroup(3, tone)};
     private final Set<GlobalPos> claimed = new HashSet<>();
     private MusicFiles.@Nullable Track track;
+    private PlayerMusic.@Nullable Song pending;   // Lied vom PC eines Spielers, noch unterwegs
     private String file = "";
     private long start, pausedAt;
     private boolean paused;
@@ -90,8 +91,27 @@ public final class MusicPlayer {
         return null;
     }
 
+    /** Lied vom PC eines Spielers holen; sobald es da ist, spielt es. null = unterwegs, sonst eine Fehlermeldung. */
+    public @Nullable String fetch(PlayerMusic.Song song, String luaPath) {
+        stop();
+        if (card() == null) return tr("Keine Soundkarte eingebaut");
+        pending = song;
+        file = luaPath;
+        if (computer.host.getLevel() instanceof ServerLevel l) PlayerMusic.request(l.getServer(), song);
+        return null;
+    }
+
+    private void awaitPending(PlayerMusic.Song song) {
+        String path = file;
+        MusicFiles.Track t = PlayerMusic.ready(song);
+        if (t == null && !PlayerMusic.failed(song)) return;
+        if (t == null) stop();
+        if (t == null || play(t, path) != null) computer.queueEvent("music_end", path);
+    }
+
     public void stop() {
         tuned = 0;
+        pending = null;
         track = null;
         paused = false;
         file = "";
@@ -188,16 +208,21 @@ public final class MusicPlayer {
     }
 
     public State state() {
-        if (track == null) return new State(false, false, "", "", 0, 0, 0, 0, broadcast, tuned);
+        if (pending != null) return new State(true, false, file, pending.title(), 0, 0, 0, 0, broadcast, tuned, true);
+        if (track == null) return new State(false, false, "", "", 0, 0, 0, 0, broadcast, tuned, false);
         int subs = groups[1].spots().size() + groups[2].spots().size() + groups[3].spots().size();
         return new State(!paused, paused, file, track.title(), (paused ? pausedAt : now() - start) / 20.0,
-                track.durationMs() / 1000.0, groups[0].spots().size(), subs, broadcast, tuned);
+                track.durationMs() / 1000.0, groups[0].spots().size(), subs, broadcast, tuned, false);
     }
 
     /** Einmal pro Tick: jede Sekunde Boxen und Hörer prüfen, am Ende das Ereignis music_end. */
     public void tick() {
         if (tuned != 0) {
             if (++tuneTicks % 20 == 0) receive();
+            return;
+        }
+        if (pending != null) {
+            awaitPending(pending);
             return;
         }
         if (track == null || paused || (now() - start) % 20 != 0) return;

@@ -234,6 +234,7 @@ public final class WiredNetworks {
         BlockEntity first = level.getBlockEntity(from.get(0));
         if (isHub(level, from.get(0))) enter.accept(from.get(0), ALL);
         for (Port p : ports(level, from)) offer.accept(p, ALL);
+        if (first instanceof ConduitBlockEntity c) for (int t = 0; t < 16; t++) if (c.has(t)) offer.accept(new Port(t, net(level, from.get(0), t)), ALL);   // Mini-PC in der Leitung selbst
         if (joinsHub(first)) for (BlockPos hub : hubsBeside(level, from)) enter.accept(hub, ALL);
         // Einschübe erreichen eine Funkbrücke im selben Rack auch ohne Kabel
         if (first instanceof ComputerContainer && first instanceof NetDeviceHolder h) {
@@ -300,6 +301,7 @@ public final class WiredNetworks {
         Set<Computer> computers = new LinkedHashSet<>();   // Computer vergleichen sich über ihre Identität
         Set<Object> done = new java.util.HashSet<>();
         for (NetDevice d : own) peripherals.put(d.networkName(), d);
+        Map<Net, PipeController> pipes = new LinkedHashMap<>();   // alle Mini-PCs einer Item-Pipe sind zusammen ein Gerät
         Map<BlockPos, Integer> reach = explore(level, from);
         for (Map.Entry<BlockPos, Integer> e : reach.entrySet()) {
             BlockPos p = e.getKey();
@@ -314,7 +316,7 @@ public final class WiredNetworks {
                     if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) peripherals.putIfAbsent(d.networkName(), d);
                 }
             } else if ((perms & DEVICES) != 0 && be instanceof ConduitBlockEntity cb && PipeController.of(cb) != null) {
-                peripherals.putIfAbsent(cb.pipes.networkName(), cb.pipes);
+                pipes.merge(net(level, p, ConduitTypes.ITEMS), cb.pipes, PipeController::lead);
             } else if ((perms & DEVICES) != 0 && be instanceof MultiPeripheral mp) {
                 mp.netPeripherals().forEach(peripherals::putIfAbsent);
             } else if ((perms & DEVICES) != 0 && be instanceof PeripheralProvider pp) {
@@ -323,6 +325,7 @@ public final class WiredNetworks {
                 if (name != null) peripherals.putIfAbsent(name, per);
             }
         }
+        for (PipeController c : pipes.values()) peripherals.putIfAbsent(c.networkName(), c);
         if (self != null) {
             computers.addAll(inside);
             computers.remove(self);

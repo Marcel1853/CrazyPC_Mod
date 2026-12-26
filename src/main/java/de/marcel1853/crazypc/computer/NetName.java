@@ -20,6 +20,11 @@ public final class NetName {
         return type + "_" + Math.max(0, id);
     }
 
+    /** Vergebene Nummer oder −1. */
+    public int id() {
+        return id;
+    }
+
     public void save(ValueOutput out) {
         if (id >= 0) out.putInt("NetId", id);
     }

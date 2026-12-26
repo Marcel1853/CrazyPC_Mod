@@ -25,6 +25,7 @@ public final class CrazyConfig {
     private static final ModConfigSpec.BooleanValue STATION_BROADCAST;
     private static final ModConfigSpec.BooleanValue VOICE;
     private static final ModConfigSpec.BooleanValue VOICE_LISTED;
+    private static final ModConfigSpec.BooleanValue PLAYER_MUSIC;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> VOICE_PLAYERS;
     private static final List<String> DEFAULT_HOSTS = List.of("pastebin.com", "raw.githubusercontent.com", "gist.githubusercontent.com");
 
@@ -62,6 +63,8 @@ public final class CrazyConfig {
                 "Music and phone calls through Simple Voice Chat. Off: music plays through Minecraft, phones are text only.").define("voiceEnabled", true);
         VOICE_LISTED = b.comment("Nur die Spieler aus voicePlayers nutzen den Voice-Chat, für alle anderen gilt „aus“.",
                 "Only the players in voicePlayers use the voice chat, for everyone else it is off.").define("voiceOnlyListed", false);
+        PLAYER_MUSIC = b.comment("Spieler dürfen Lieder aus dem Ordner crazypc_musik ihres Minecraft-Profils abspielen.",
+                "Players may play songs from the crazypc_musik folder of their Minecraft profile.").define("playerMusic", true);
         VOICE_PLAYERS = b.comment("Spielernamen für voiceOnlyListed.", "Player names for voiceOnlyListed.")
                 .defineListAllowEmpty("voicePlayers", List.of(), () -> "", o -> o instanceof String);
         b.pop();
@@ -128,6 +131,10 @@ public final class CrazyConfig {
 
     public static boolean voiceEnabled() {
         return get(VOICE, true);
+    }
+
+    public static boolean playerMusic() {
+        return get(PLAYER_MUSIC, true);
     }
 
     public static boolean voiceOnlyListed() {

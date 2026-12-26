@@ -226,7 +226,7 @@ final class StationTests {
         });
     }
 
-    /** Mini-PC: findet Kisten, verschickt gezielt und einsortierend, hält die Pipe an und fällt ohne Netzwerkkabel aus. */
+    /** Mini-PC: findet nur Kisten mit eigenem Mini-PC und Netzwerkkabel, verschickt gezielt und einsortierend, hält die Pipe an und fällt ohne Netzwerkkabel aus. */
     static void itemPipe(GameTestHelper h) {
         BlockPos line = new BlockPos(3, 1, 3), west = line.west(), east = line.east(), south = line.south();
         ComputerBlockEntity be = TestRig.computer(h, line.north(), 9914);
@@ -235,8 +235,13 @@ final class StationTests {
         ChestBlockEntity a = h.getBlockEntity(west, ChestBlockEntity.class), b = h.getBlockEntity(east, ChestBlockEntity.class), c = h.getBlockEntity(south, ChestBlockEntity.class);
         ConduitBlockEntity pipe = ConduitTests.line(h, line, ConduitTypes.ITEMS, NET);
         for (Direction d : new Direction[]{Direction.WEST, Direction.EAST, Direction.SOUTH}) pipe.setBlocked(ConduitTypes.ITEMS, d, 0);
-        pipe.editSettings(ConduitTypes.ITEMS, Direction.WEST).items.set(ConnectorSettings.UPGRADE, new ItemStack(ModItems.PIPE_COMPUTER.get()));
-        pipe.settingsChanged();
+        for (Direction d : new Direction[]{Direction.WEST, Direction.EAST, Direction.SOUTH}) miniPc(pipe, d);
+        // Darüber: Fass mit Mini-PC (zählt mit), Fass ohne Mini-PC und Fass mit Mini-PC ohne Netzwerkkabel (beide unsichtbar)
+        for (BlockPos p : new BlockPos[]{line.above().west(), line.above().east(), line.above(2).west()}) h.setBlock(p, Blocks.BARREL);
+        ConduitBlockEntity upper = ConduitTests.line(h, line.above(), ConduitTypes.ITEMS, NET);
+        upper.setBlocked(ConduitTypes.ITEMS, Direction.EAST, 0);   // sonst füllt die Pipe das Fass, bis setAuto(false) kommt
+        miniPc(upper, Direction.WEST);
+        miniPc(ConduitTests.line(h, line.above(2), ConduitTypes.ITEMS), Direction.WEST);
         a.setItem(0, new ItemStack(Items.STONE, 40));
         a.setItem(1, new ItemStack(Items.DIRT, 20));
         b.setItem(5, new ItemStack(Items.STONE, 1));
@@ -249,10 +254,11 @@ final class StationTests {
                 end)
                 local quelle, ziel, leer
                 check("Behälter", function()
-                  assert(#p.getPlaces() == 3, "Kisten: " .. #p.getPlaces())
+                  assert(#p.getPlaces() == 4, "Behälter: " .. #p.getPlaces())
+                  assert(#{peripheral.find("item_pipe")} == 1, "mehrere Geräte")
                   for name in pairs(p.find("minecraft:dirt")) do quelle = name end
                   for name in pairs(p.find("minecraft:stone")) do if name ~= quelle then ziel = name end end
-                  for _, e in ipairs(p.getPlaces()) do assert(e.insert and e.extract and e.size == 27) if e.name ~= quelle and e.name ~= ziel then leer = e.name end end
+                  for _, e in ipairs(p.getPlaces()) do assert(e.insert and e.extract and e.size == 27) if e.block == "minecraft:chest" and e.name ~= quelle and e.name ~= ziel then leer = e.name end end
                   p.setName(leer, "Erde") assert(not pcall(p.setName, ziel, "Erde"), "doppelter Name")
                 end)
                 check("Zählen", function() assert(p.count("minecraft:stone") == 41 and p.getItems()["minecraft:dirt"] == 20 and p.count("*", quelle) == 60) end)
@@ -269,6 +275,12 @@ final class StationTests {
             h.assertTrue(res != null && res.contains("FERTIG") && !res.contains("FEHLER"), "Ergebnis: " + res + " / " + TestRig.screen(be.getComputer().terminal));
             h.assertTrue(a.countItem(Items.STONE) == 7 && b.countItem(Items.STONE) == 34 && c.countItem(Items.DIRT) == 20 && a.countItem(Items.DIRT) == 0, "Inhalt der Kisten");
         });
+    }
+
+    private static void miniPc(ConduitBlockEntity pipe, Direction d) {
+        pipe.setBlocked(ConduitTypes.ITEMS, d, 0);
+        pipe.editSettings(ConduitTypes.ITEMS, d).items.set(ConnectorSettings.COMPUTER, new ItemStack(ModItems.PIPE_COMPUTER.get()));
+        pipe.settingsChanged();
     }
 
     private static Block powah(String name) {

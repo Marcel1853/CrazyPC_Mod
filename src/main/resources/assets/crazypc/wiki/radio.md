@@ -27,6 +27,17 @@ Ist die Mod **Simple Voice Chat** auf Server und Client installiert, läuft dein
 
 > Auf einem reinen Server (ohne Einzelspieler) gehen über den Voice-Chat nur MP3 und WAV; OGG-Lieder laufen dort über den Download.
 
+## Lieder von deinem PC
+Mit **Simple Voice Chat** musst du nichts auf den Server hochladen:
+1. Leg deine Lieder in den Ordner `crazypc_musik` in deinem Minecraft-Profil. Er entsteht, sobald du eine Welt oder einen Server betrittst. Unterordner zählen nicht.
+2. Lass den Platz im Radio leer und drück im Radio-Fenster auf **PC**.
+3. Drück auf Play. Das Lied geht jetzt zum Server und fängt an, sobald es da ist.
+
+- Alle in der Nähe mit Simple Voice Chat hören mit. Ohne die Mod gibt es den Knopf nicht, und niemand bekommt deine Datei.
+- Der Server löscht die Lieder beim nächsten Start wieder. Verlässt du den Server, sind sie weg.
+- Andere Spieler sehen die Namen deiner Lieder und können sie auch auf Computern abspielen. Leg nur hinein, was alle sehen dürfen.
+- Am Computer liegen sie unter `/spieler/<Name>`, siehe [music](music).
+
 **Für Serverbetreiber:** Musik über den Voice-Chat kostet den Server Rechenzeit. Mit diesen Befehlen begrenzt du das, sie wirken sofort und bleiben gespeichert:
 
 | Befehl | Wirkung |

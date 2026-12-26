@@ -25,7 +25,7 @@ public final class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ComputerBlockEntity>> COMPUTER =
             BLOCK_ENTITIES.register("computer", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(ComputerBlockEntity::new,
-                    ModBlocks.COMPUTER.get(), ModBlocks.ADVANCED_COMPUTER.get(), ModBlocks.TOWER.get()));
+                    ModBlocks.COMPUTER.get(), ModBlocks.ADVANCED_COMPUTER.get(), ModBlocks.TOWER.get(), ModBlocks.CREATIVE_COMPUTER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MonitorBlockEntity>> MONITOR =
             BLOCK_ENTITIES.register("monitor", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(MonitorBlockEntity::new,
                     ModBlocks.MONITOR.get(), ModBlocks.ADVANCED_MONITOR.get(), ModBlocks.EXPANDABLE_MONITOR.get(),

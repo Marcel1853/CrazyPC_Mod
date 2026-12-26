@@ -28,12 +28,7 @@ One command builds an exhibition with all blocks, all parts, 22 running computer
 - You need cheats or operator rights.
 - `/crazypc showcase remove confirm` removes it again, **including everything you built or stored there**.
 
-The programs are meant as examples to learn from: a flappy-bird-style game, Four in a Row, a Mandelbrot viewer, weather station, picture printer, chat robot, railroad control and more. Every computer has its program as an editable file on its own drive. They are also on floppy disks at the entrance and on every computer in `/rom/demos`, for example:
-
-```
-cp /rom/demos/flatter.lua /game.lua
-game
-```
+The programs are meant as examples to learn from: a flappy-bird-style game, Four in a Row, a Mandelbrot viewer, weather station, picture printer, chat robot, railroad control and more. Every computer has its program as an editable file on its own drive. They are also on floppy disks at the entrance. A few of them can be found in the data bunker, too.
 
 ## Requirements
 | Minecraft | NeoForge | Java |

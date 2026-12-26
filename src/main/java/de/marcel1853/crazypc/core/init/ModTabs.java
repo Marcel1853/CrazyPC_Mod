@@ -23,6 +23,7 @@ public final class ModTabs {
                     if (e != ModItems.PRINTOUT) out.accept(e.get());   // ein leerer Ausdruck nützt niemandem
                 });
                 // Medien mit fertigen Programmen (sonst nur im Datenbunker)
+                for (String p : ProgramMedia.DEMOS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
                 for (String p : ProgramMedia.PROGRAMS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
             })
             .build());

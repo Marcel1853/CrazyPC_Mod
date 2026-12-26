@@ -67,6 +67,11 @@ public final class ComputerUnit implements ComputerHost {
 
         boolean hasSides();
 
+        /** Kreativ-Computer: braucht keinen Strom und wird nicht warm. */
+        default boolean creative() {
+            return false;
+        }
+
         /** Alle Wasserkühler im Block (ein Rack hat mehrere Einschübe). */
         default int totalWaterBlocks(ComputerUnit unit) {
             return unit.waterBlocks();
@@ -190,7 +195,7 @@ public final class ComputerUnit implements ComputerHost {
 
     @Override
     public boolean hasEnergyFor(double perTick) {
-        return !CrazyConfig.energyEnabled() || owner.energy().getAmountAsInt() >= Math.ceil(perTick);
+        return !CrazyConfig.energyEnabled() || owner.creative() || owner.energy().getAmountAsInt() >= Math.ceil(perTick);
     }
 
     @Override

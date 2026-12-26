@@ -1,4 +1,5 @@
 -- Apfelmännchen: Antippen vergrößert die Stelle, oben links antippen geht zurück an den Anfang. 256 Farben, Grafikkarte Stufe 3.
+if peripheral.getType("top") ~= "monitor" or gpu.getTier() == 0 then print(os.translate("Braucht einen Monitor oben auf dem Computer und eine Grafikkarte.")) return end
 local mon = peripheral.wrap("top")
 mon.setTextScale(1)
 gpu.bind("top")

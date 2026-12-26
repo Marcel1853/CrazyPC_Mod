@@ -1,6 +1,7 @@
 package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
@@ -162,6 +163,27 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     }
 
     @Override
+    public boolean creative() {
+        return getBlockState().getBlock() instanceof ComputerBlock b && b.kind == ComputerBlock.Kind.CREATIVE;
+    }
+
+    /** Frisch gesetzter Kreativ-Computer: alle Teile, alle Oberflächen, voller Strompuffer. */
+    private void equip() {
+        PartKind[] kinds = {PartKind.CREATIVE_CPU, PartKind.CREATIVE_RAM, PartKind.CREATIVE_RAM, PartKind.CREATIVE_STORAGE,
+                PartKind.CREATIVE_COOLER, PartKind.CREATIVE_COOLER, PartKind.CREATIVE_GPU, PartKind.CREATIVE_SOUND_CARD};
+        for (PartKind k : kinds)
+            for (int slot = 0; slot < SLOTS; slot++) {
+                ItemStack part = new ItemStack(de.marcel1853.crazypc.core.init.ModItems.PARTS.get(k).get());
+                if (!getParts().getItem(slot).isEmpty() || !isValidPart(slot, part)) continue;
+                getParts().setItem(slot, part);
+                break;
+            }
+        unit.interfaces = de.marcel1853.crazypc.computer.Interfaces.ALL;
+        energy.set(ENERGY_CAPACITY);
+        setChanged();
+    }
+
+    @Override
     public int waterBlocks() {
         return unit.waterBlocks();
     }
@@ -171,6 +193,7 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     // ==================================================================
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ComputerBlockEntity be) {
+        if (be.creative() && be.unit.getComputerId() < 0) be.equip();
         be.unit.tick((ServerLevel) level);
     }
 
@@ -183,6 +206,8 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         unit.shutdownForRemoval();
+        // Vom Kreativ-Computer bleibt nur der Speicher mit den Dateien übrig
+        if (creative()) for (int i = 0; i < SLOTS; i++) if (i != SLOT_STORAGE) unit.getParts().setItem(i, ItemStack.EMPTY);
         if (level != null) Containers.dropContents(level, pos, unit.getParts());
         super.preRemoveSideEffects(pos, state);
     }

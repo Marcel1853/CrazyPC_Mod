@@ -12,9 +12,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
-RES = sys.argv[1]
-OUT = sys.argv[2]
-NAMES = sys.argv[3:]
+RES = sys.argv[1] if len(sys.argv) > 1 else "src/main/resources"
 SCALE = 18
 LIGHT = {"up": 1.0, "down": 0.5, "north": 0.8, "south": 0.8, "east": 0.62, "west": 0.62}
 NORMAL = {"up": (0, 1, 0), "down": (0, -1, 0), "north": (0, 0, -1), "south": (0, 0, 1), "east": (1, 0, 0), "west": (-1, 0, 0)}
@@ -75,7 +73,7 @@ def camera(d):
     return d, r, u
 
 
-def render(model, view, size):
+def render(model, view, size, back=(54, 58, 66, 255)):
     d, r, u = camera(view)
     textures = model.get("textures", {})
     cells = []
@@ -108,7 +106,7 @@ def render(model, view, size):
                     col = tuple(min(255, int(ch * light)) for ch in c[:3]) + (c[3],)
                     cells.append((depth, pts, col))
     cells.sort(key=lambda c: c[0])
-    canvas = Image.new("RGBA", (size, size), (54, 58, 66, 255))
+    canvas = Image.new("RGBA", (size, size), back)
     layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
     cx, cy = size / 2, size / 2 + 20
@@ -127,11 +125,12 @@ def render(model, view, size):
     return Image.alpha_composite(canvas, layer)
 
 
-SIZE = 440
-out = Image.new("RGBA", (SIZE * 2, SIZE * len(NAMES)), (0, 0, 0, 255))
-for row, name in enumerate(NAMES):
-    m = load_model(name)
-    out.paste(render(m, (0.8, 0.75, -1), SIZE), (0, row * SIZE))      # vorn-links (Betrachter links = +x)
-    out.paste(render(m, (-0.8, 0.75, 1), SIZE), (SIZE, row * SIZE))   # hinten-rechts
-out.save(OUT)
-print("Vorschau:", OUT)
+if __name__ == "__main__":
+    SIZE = 440
+    out = Image.new("RGBA", (SIZE * 2, SIZE * len(sys.argv[3:])), (0, 0, 0, 255))
+    for row, name in enumerate(sys.argv[3:]):
+        m = load_model(name)
+        out.paste(render(m, (0.8, 0.75, -1), SIZE), (0, row * SIZE))      # vorn-links (Betrachter links = +x)
+        out.paste(render(m, (-0.8, 0.75, 1), SIZE), (SIZE, row * SIZE))   # hinten-rechts
+    out.save(sys.argv[2])
+    print("Vorschau:", sys.argv[2])

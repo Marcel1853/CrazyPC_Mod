@@ -126,6 +126,7 @@ public final class CrazyGameTests {
             add(r, "hochfahren", BootTests::dauer);
             add(r, "hochfahren_diskette", BootTests::diskette);
             add(r, "hdd_absturz", BootTests::absturz);
+            add(r, "kreativ_computer", BootTests::kreativ);
             add(r, "farbadapter", ConnectorTests::adapter);
             add(r, "internet", WebTests::internet);
             add(r, "uhr", ClockTests::uhr);
@@ -171,6 +172,7 @@ public final class CrazyGameTests {
         add(r, "ui_blueprint", UiBlueprintTests::blueprint);
         add(r, "programm_beute", ProgramMediaTests::beute);
         add(r, "programm_medium", ProgramMediaTests::benutzen);
+        add(r, "programm_demos", ProgramMediaTests::demos);
         add(r, "programm_scherze", ProgramMediaTests::scherze);
         add(r, "internet_echt", WebTests::real);
         add(r, "leistung", LoadTest::run);

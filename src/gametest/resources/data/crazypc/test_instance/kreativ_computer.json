@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:kreativ_computer",
+  "environment": "minecraft:default",
+  "structure": "crazypc:test_area",
+  "max_ticks": 400
+}

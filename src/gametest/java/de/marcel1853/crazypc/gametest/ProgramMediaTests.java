@@ -30,6 +30,7 @@ final class ProgramMediaTests {
         double[] vault = rate(h, "bunker_vault"), storage = rate(h, "bunker_storage");
         h.assertTrue(vault[0] > 0.003 && vault[0] < 0.02, "Radiosender im Tresor: " + vault[0]);
         h.assertTrue(vault[1] > 0.2 && vault[1] < 0.3, "Scherze im Tresor: " + vault[1]);
+        h.assertTrue(vault[2] > 0.07 && vault[2] < 0.13 && storage[2] > 0.02 && storage[2] < 0.06, "Demos: " + vault[2] + " " + storage[2]);
         h.assertTrue(storage[0] == 0 && storage[1] > 0.03 && storage[1] < 0.07, "Lager: " + storage[0] + " " + storage[1]);
         h.succeed();
     }
@@ -39,14 +40,14 @@ final class ProgramMediaTests {
         LootTable table = h.getLevel().getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
                 ResourceLocation.fromNamespaceAndPath("crazypc", "chests/" + name)));
         LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
-        double[] found = new double[2];
+        double[] found = new double[3];
         for (int i = 1; i <= 4000; i++) {
             for (ItemStack s : table.getRandomItems(params, i * 7919L)) {
                 String program = s.get(ModComponents.PROGRAM.get());
                 if (program == null) continue;
-                found[program.equals("radiosender") ? 0 : 1] += 1 / 4000.0;
+                found[program.equals("radiosender") ? 0 : ProgramMedia.DEMOS.contains(program) ? 2 : 1] += 1 / 4000.0;
                 String item = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-                h.assertTrue(ProgramMedia.PROGRAMS.contains(program), "unbekanntes Programm " + program);
+                h.assertTrue(ProgramMedia.PROGRAMS.contains(program) || ProgramMedia.DEMOS.contains(program), "unbekanntes Programm " + program);
                 h.assertTrue(item.equals("floppy_disk") || item.equals("hdd") || item.startsWith("usb_stick"), "falsches Medium " + item);
             }
         }
@@ -110,6 +111,32 @@ final class ProgramMediaTests {
                 """);
         h.runAfterDelay(5, () -> be.getComputer().turnOn());
         TestRig.succeedWhenScriptPassed(h, 9795, be);
+    }
+
+    /** Demos liegen nicht mehr im System, nur auf Fund-Medien; ohne Monitor und Grafikkarte kommt eine Meldung statt eines Fehlers. */
+    static void demos(GameTestHelper h) {
+        BlockPos pc = new BlockPos(3, 1, 3);
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9958);
+        be.getParts().setItem(6, ItemStack.EMPTY);
+        TestRig.power(h, pc);
+        StringBuilder names = new StringBuilder();
+        for (String p : ProgramMedia.DEMOS) {
+            int id = ProgramMedia.idOf(h.getLevel().getServer(), ProgramMedia.with(TestRig.part(PartKind.HDD), p));
+            TestRig.writeFile(h, 9958, p + ".lua", TestRig.readFile(h, id, p + ".lua"));
+            names.append('"').append(p).append("\", ");
+        }
+        TestRig.script(h, 9958, "local namen = {" + names + "}\n" + """
+                check("nicht im System", function() assert(not fs.exists("/rom/demos")) end)
+                for _, name in ipairs(namen) do
+                  check(name, function()
+                    local text
+                    assert(loadfile(name .. ".lua", setmetatable({print = function(t) text = t end}, {__index = _G})))()
+                    assert(text, "keine Meldung")
+                  end)
+                end
+                """);
+        h.runAfterDelay(5, () -> be.getComputer().turnOn());
+        TestRig.succeedWhenScriptPassed(h, 9958, be);
     }
 
     /** Diskette ins Laufwerk: Das Programm liegt darauf und lässt sich laden. HDD: liegt direkt im Hauptordner. */

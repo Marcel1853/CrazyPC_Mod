@@ -28,12 +28,7 @@ Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 22 laufenden 
 - Du brauchst Cheats oder Operator-Rechte.
 - `/crazypc showcase remove confirm` räumt sie wieder ab, **samt allem, was du dort gebaut oder hineingelegt hast**.
 
-Die Programme sind Beispiele zum Abgucken: ein Spiel im Stil von Flappy Bird, Vier gewinnt, Apfelmännchen, Wetterstation, Bilderdrucker, Chat-Roboter, Eisenbahn-Leitstelle und mehr. Jeder Computer hat sein Programm als änderbare Datei auf der eigenen Festplatte. Außerdem liegen sie auf Disketten am Eingang und auf jedem Computer in `/rom/demos`, zum Beispiel:
-
-```
-cp /rom/demos/flatter.lua /spiel.lua
-spiel
-```
+Die Programme sind Beispiele zum Abgucken: ein Spiel im Stil von Flappy Bird, Vier gewinnt, Apfelmännchen, Wetterstation, Bilderdrucker, Chat-Roboter, Eisenbahn-Leitstelle und mehr. Jeder Computer hat sein Programm als änderbare Datei auf der eigenen Festplatte. Außerdem liegen sie auf Disketten am Eingang. Ein paar davon lassen sich auch im Datenbunker finden.
 
 ## Voraussetzungen
 | Minecraft | NeoForge | Java |

@@ -1,6 +1,7 @@
 -- Klavier: Tasten antippen, der Lautsprecher spielt.
 local tr = os.translate
 local ui = require("ui")
+if peripheral.getType("top") ~= "monitor" or gpu.getTier() == 0 then print(tr("Braucht einen Monitor oben auf dem Computer und eine Grafikkarte.")) return end
 local mon = peripheral.wrap("top")
 for scale = 3, 0.5, -0.5 do
   mon.setTextScale(scale)

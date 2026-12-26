@@ -24,6 +24,8 @@ public final class ProgramMedia {
     /** Alle Programme, die es auf Medien gibt: erst die guten (extrem selten), dann die Scherzprogramme. */
     public static final List<String> PROGRAMS = List.of("radiosender",
             "turbo_cpu", "diamant_finder", "virenscanner", "gratis_strom", "bunker_code", "update");
+    /** Vorführ-Programme der Ausstellung, die auch allein laufen: zufällige Funde im Datenbunker. */
+    public static final List<String> DEMOS = List.of("flatter", "viergewinnt", "wuerfel", "apfel", "klavier");
 
     private ProgramMedia() {
     }
@@ -35,17 +37,25 @@ public final class ProgramMedia {
         id = Ids.next(server, "drive");
         stack.set(ModComponents.DRIVE_ID.get(), id);
         String program = stack.get(ModComponents.PROGRAM.get());
-        if (program != null && PROGRAMS.contains(program)) copy(program, Ids.driveDir(server, id));
+        if (program != null && (PROGRAMS.contains(program) || DEMOS.contains(program))) copy(program, Ids.driveDir(server, id));
         return id;
     }
 
     private static void copy(String program, Path dir) {
-        try (InputStream in = ProgramMedia.class.getResourceAsStream("/data/crazypc/lua/programme/" + program + ".lua")) {
-            if (in == null) throw new IOException(tr("Datei fehlt in der Mod"));
-            Files.createDirectories(dir);
-            Files.copy(in, dir.resolve(program + ".lua"));
+        try {
+            if (!install(DEMOS.contains(program) ? "demos" : "programme", program, dir)) throw new IOException(tr("Datei fehlt in der Mod"));
         } catch (IOException e) {
             CrazyPC.LOGGER.warn("Programm {} konnte nicht auf das Medium kopiert werden", program, e);
+        }
+    }
+
+    /** Kopiert lua/&lt;ordner&gt;/&lt;name&gt;.lua aus der Mod auf ein Laufwerk; false, wenn es die Datei nicht gibt. */
+    public static boolean install(String folder, String program, Path dir) throws IOException {
+        try (InputStream in = ProgramMedia.class.getResourceAsStream("/data/crazypc/lua/" + folder + "/" + program + ".lua")) {
+            if (in == null) return false;
+            Files.createDirectories(dir);
+            Files.copy(in, dir.resolve(program + ".lua"));
+            return true;
         }
     }
 

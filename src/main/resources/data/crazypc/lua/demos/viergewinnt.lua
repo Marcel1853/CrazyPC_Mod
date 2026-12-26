@@ -1,5 +1,6 @@
 -- Vier gewinnt gegen den Computer: Spalte antippen. Du hast Gelb, der Computer Rot.
 local tr = os.translate
+if peripheral.getType("top") ~= "monitor" or gpu.getTier() == 0 then print(tr("Braucht einen Monitor oben auf dem Computer und eine Grafikkarte.")) return end
 local mon = peripheral.wrap("top")
 mon.setTextScale(1)
 gpu.bind("top")

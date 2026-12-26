@@ -9,7 +9,7 @@ import java.util.Set;
 final class Boot {
     /** Startlaufwerke mit Startdauer in Ticks. */
     enum Medium {
-        NVME("NVMe", 30), SSD("SSD", 50), NONE("–", 40), HDD("HDD", 120), FLOPPY("Diskette", 160);
+        CREATIVE("Kreativ-Speicher", 20), NVME("NVMe", 30), SSD("SSD", 50), NONE("–", 40), HDD("HDD", 120), FLOPPY("Diskette", 160);
 
         final String label;
         final int ticks;
@@ -22,6 +22,7 @@ final class Boot {
         /** Festplatte im Computer; ohne sie eine Diskette mit Autostart in einem Laufwerk daneben. */
         static Medium of(Computer c) {
             PartKind storage = c.hardware().storage();
+            if (storage == PartKind.CREATIVE_STORAGE) return CREATIVE;
             if (storage == PartKind.NVME) return NVME;
             if (storage == PartKind.SSD) return SSD;
             if (storage != null) return HDD;

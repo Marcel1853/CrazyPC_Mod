@@ -30,7 +30,7 @@ public enum Media implements StringRepresentable {
     public static Media of(ItemStack stack) {
         if (stack.getItem() instanceof MediaItem m) return m.media;
         if (!(stack.getItem() instanceof PartItem p)) return NONE;
-        return p.kind == PartKind.HDD ? HDD : p.kind == PartKind.SSD ? SSD : p.kind == PartKind.NVME ? NVME : NONE;
+        return p.kind == PartKind.HDD ? HDD : p.kind == PartKind.SSD ? SSD : p.kind == PartKind.NVME || p.kind == PartKind.CREATIVE_STORAGE ? NVME : NONE;
     }
 
     @Override

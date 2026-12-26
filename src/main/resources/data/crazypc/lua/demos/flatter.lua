@@ -1,6 +1,7 @@
 -- Flattervogel: Monitor antippen, klicken oder Leertaste = flattern. Weiche den Rohren aus!
 -- Läuft auf dem Monitor über dem Computer, ohne Monitor auf dem eigenen Bildschirm. Braucht eine Grafikkarte.
 local tr = os.translate
+if gpu.getTier() == 0 then print(tr("Braucht eine Grafikkarte.")) return end
 local mon = peripheral.getType("top") == "monitor" and peripheral.wrap("top")
 local out = mon or term
 if mon then mon.setTextScale(1) gpu.bind("top") end

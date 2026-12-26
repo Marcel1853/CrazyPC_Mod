@@ -72,7 +72,7 @@ final class GeneratorTests {
             warm[0] = be.value();
             h.assertTrue(be.rate() > 0 && be.rate() == AmbientGeneratorBlockEntity.heatRate(warm[0]), "Leistung " + be.rate() + " bei " + warm[0]);
             h.assertTrue(h.getBlockState(pos).getValue(AmbientGeneratorBlock.ON) && be.energy.getAmountAsInt() > 0, "läuft nicht");
-            h.setBlock(pos.above(), Blocks.ICE);
+            h.setBlock(pos.above(), Blocks.PACKED_ICE);   // normales Eis könnte neben der Lava schmelzen
             h.setBlock(pos.east(), ModBlocks.POWER_CELL.get());
         });
         h.runAfterDelay(90, () -> {

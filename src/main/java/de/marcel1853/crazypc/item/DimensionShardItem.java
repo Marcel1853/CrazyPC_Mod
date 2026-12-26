@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
 import java.util.function.Consumer;
 
 /**
- * Dimensionssplitter: Rechtsklick merkt sich die Welt, in der man gerade ist, danach führt er einen Ender-Sender dorthin.
+ * Weltensplitter: Rechtsklick merkt sich die Welt, in der man gerade ist, danach führt er einen Ender-Sender dorthin.
  * So geht jede Welt, auch aus anderen Mods. Schleichen + Rechtsklick stellt einen benutzten Splitter um.
  */
 public class DimensionShardItem extends de.marcel1853.crazypc.port.PortItem {
@@ -54,5 +54,6 @@ public class DimensionShardItem extends de.marcel1853.crazypc.port.PortItem {
         ResourceKey<Level> dim = stack.get(ModComponents.DIMENSION.get());
         tip.accept(dim == null ? Component.translatable("tooltip.crazypc.shard_empty").withStyle(ChatFormatting.GRAY)
                 : Component.translatable("tooltip.crazypc.shard_world", DimensionNames.name(dim)).withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (dim != null) tip.accept(Component.literal(dim.location().toString()).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

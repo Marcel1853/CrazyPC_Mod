@@ -92,7 +92,7 @@ def keycard():
 
 
 def dimension_shard():
-    """Dimensionssplitter: violetter Kristall, in der Mitte schimmert eine andere Welt durch."""
+    """Weltensplitter: violetter Kristall, in der Mitte schimmert eine andere Welt durch."""
     img = new()
     top, bottom = (19, 3), (12, 28)
     for y in range(3, 29):

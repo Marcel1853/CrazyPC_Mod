@@ -49,18 +49,18 @@ Ender transmitters reach all other ender transmitters in the same world for free
 | Nether | blaze rod |
 | End | ender pearl |
 | Overworld | grass block |
-| any other world, including modded ones | dimension shard |
+| any other world, including modded ones | world shard |
 
 One item lasts for 16 messages. For several worlds you place **several transmitters**: within the same world they pass messages on to each other. Every transmitter can receive from all worlds. For an answer to come back, the transmitter over there needs the item for your world.
 
 Right-click opens the window: it shows the target, messages left, power, other ender transmitters and the mailbox, and lets you turn relaying on and off. Faster without the window: right-click with the item to refill (a different one comes out in exchange), sneak + right-click takes everything out again.
 
-### Dimension shard
-The shard leads to any world. An ender pearl and three amethyst shards make four of them. Take it there and **right-click**: the whole stack remembers that world. Then put it into the ender transmitter at home. Sneak + right-click in another world changes it.
+### World shard
+The shard leads to any world. An ender pearl and three amethyst shards make four of them. Take it there and **right-click**: the whole stack remembers that world, and its tooltip shows where it sends to. Then put it into the ender transmitter at home. Sneak + right-click in another world changes it.
 
 @items crazypc:dimension_shard
 
-> Tip for modpacks: data packs can give every world its own item – one file in `data/<name>/crazypc/enet_fuel/`, e.g. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. With `"count": 0` it is not used up. `"dimension": "*"` sets how long the dimension shard lasts.
+> Tip for modpacks: data packs can give every world its own item – one file in `data/<name>/crazypc/enet_fuel/`, e.g. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. With `"count": 0` it is not used up. `"dimension": "*"` sets how long the world shard lasts.
 
 ## Chunks and mailbox
 Radio mast and ender transmitter **keep their chunk loaded** while they run (costs 25 FE/t extra). Per player this works for at most 4 devices; the configuration (`enet.chunkLoading`, `enet.chunkLimit`) can change that.

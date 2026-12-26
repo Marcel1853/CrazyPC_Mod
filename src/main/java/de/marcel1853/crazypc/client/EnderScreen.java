@@ -106,7 +106,7 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
     private @Nullable Component tip(int button, double mx, double my) {
         if (button == EnderMenu.RELAY) return Component.literal(tr("Gibt Nachrichten anderer Computer von selbst weiter. Passwort und Protokolle stellst du am Computer ein (Wiki: Ender-Netz)."));
         if (button == EnderMenu.TAKE) return Component.literal(tr("Treibstoff herausnehmen"));
-        if (hoveredSlot != null && hoveredSlot.index == 0 && !hoveredSlot.hasItem()) return Component.literal(tr("Hier einlegen: Lohenrute für den Nether, Enderperle für das End, Grasblock für die Oberwelt, Dimensionssplitter für jede andere Welt."));
+        if (hoveredSlot != null && hoveredSlot.index == 0 && !hoveredSlot.hasItem()) return Component.literal(tr("Hier einlegen: Lohenrute für den Nether, Enderperle für das End, Grasblock für die Oberwelt, Weltensplitter für jede andere Welt."));
         int x = (int) mx - leftPos, y = (int) my - topPos;
         if (x < 8 || x >= 146 || y < FUEL_Y || y >= FUEL_Y + FUEL_H || menu.target() == null || hoveredSlot != null) return null;
         return DimensionNames.name(menu.target()).copy().append("\n").append(tr("Jeder Ender-Sender sendet nur in eine andere Welt. Für weitere Welten stellst du weitere Sender auf. Empfangen kann er aus allen."));

@@ -29,7 +29,7 @@ import java.util.Map;
  * Welches Item zu welcher Welt gehört (Ziel und Treibstoff des Ender-Senders), aus Datenpaketen: {@code data/<ns>/crazypc/enet_fuel/*.json}.
  * <pre>{"dimension": "minecraft:the_nether", "item": "minecraft:blaze_rod", "count": 1, "messages": 16}</pre>
  * {@code count} Stück reichen für {@code messages} Nachrichten, {@code count} 0 = wird nicht verbraucht. Jedes Item steht für
- * genau eine Welt. Der Dimensionssplitter geht für jede Welt; wie weit er reicht, legt {@code "dimension": "*"} fest.
+ * genau eine Welt. Der Weltensplitter geht für jede Welt; wie weit er reicht, legt {@code "dimension": "*"} fest.
  */
 public final class EnetFuel extends SimpleJsonResourceReloadListener<EnetFuel.Rule> {
     public record Rule(String dimension, Item item, int count, int messages) {
@@ -45,7 +45,7 @@ public final class EnetFuel extends SimpleJsonResourceReloadListener<EnetFuel.Ru
         }
     }
 
-    /** Sorte Treibstoff: ein Item, beim Dimensionssplitter dazu seine Welt. */
+    /** Sorte Treibstoff: ein Item, beim Weltensplitter dazu seine Welt. */
     public record Kind(Item item, @Nullable ResourceKey<Level> bound) {
         public ItemStack stack(int count) {
             ItemStack s = new ItemStack(item, count);

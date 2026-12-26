@@ -829,6 +829,14 @@ setblock ~33 ~ ~-70 crazypc:solar_panel
 setblock ~33 ~ ~-69 crazypc:solar_panel
 setblock ~33 ~ ~-68 crazypc:solar_panel
 setblock ~33 ~ ~-67 crazypc:solar_panel
+setblock ~11 ~ ~-66 minecraft:magma_block
+setblock ~13 ~ ~-66 minecraft:magma_block
+setblock ~12 ~-1 ~-66 minecraft:magma_block
+setblock ~12 ~ ~-67 minecraft:magma_block
+setblock ~12 ~ ~-66 crazypc:heat_generator[facing=south]
+summon text_display ~12.5 ~2 ~-65.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.heat_generator",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~17 ~ ~-66 crazypc:void_generator[facing=south]
+summon text_display ~17.5 ~2 ~-65.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"block.crazypc.void_generator",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
 setblock ~34 ~ ~-70 crazypc:conduit{Types:131072}
 setblock ~35 ~ ~-70 crazypc:conduit{Types:131072}
 setblock ~36 ~ ~-70 crazypc:power_cell

@@ -10,7 +10,7 @@ The storage drive holds all of your computer's files – programs, notes, save g
 | SSD | 1 MB | fast | 2.5 seconds | cool, economical and silent |
 | NVMe SSD | 4 MB | fastest | 1.5 seconds | silent, gets warm |
 
-Without a storage drive, the computer also boots from a floppy disk with `startup.lua`. That takes 8 seconds. Whatever you type while it boots reaches the shell afterwards. The setting `bootTime` of the mod turns the waiting time off.
+Without a storage drive, the computer also boots from a floppy disk with `startup.lua`. That takes 8 seconds. Whatever you type while it boots reaches the shell afterwards. Desktop, Home Screen and Command Center show their own boot screen, “Classic” boots in the terminal. The setting `bootTime` of the mod turns the waiting time off.
 
 > Note: Very rarely, on average once in 6 hours of running, a computer with an **HDD** crashes. It shows a blue screen and restarts by itself after 10 seconds. Saved files stay safe and `startup.lua` starts again. SSD and NVMe do not crash. Whoever is standing nearby gets an advancement for it. To turn this off: `hddCrashes = false`.
 

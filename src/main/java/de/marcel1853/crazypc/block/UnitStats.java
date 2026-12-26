@@ -35,7 +35,8 @@ final class UnitStats {
                 (int) Math.round(u.energyUsage * 10),
                 CrazyConfig.heatEnabled() ? 1 : 0,
                 CrazyConfig.energyEnabled() ? 1 : 0,
-                CrazyConfig.interfacesLocked() ? u.interfaces : de.marcel1853.crazypc.computer.Interfaces.ALL);
+                CrazyConfig.interfacesLocked() ? u.interfaces : de.marcel1853.crazypc.computer.Interfaces.ALL,
+                c.bootProgress() + 1);
         return new TerminalPayload(u.owner.ownerPos(), u.slot, open, bytes, stats, u.getLabel() == null ? "" : u.getLabel());
     }
 

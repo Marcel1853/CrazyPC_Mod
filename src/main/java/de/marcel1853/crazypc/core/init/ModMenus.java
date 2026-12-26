@@ -16,6 +16,8 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ComputerMenu>> COMPUTER =
             MENUS.register("computer", () -> IMenuTypeExtension.create(ComputerMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.AmbientGeneratorMenu>> AMBIENT_GENERATOR =
+            MENUS.register("ambient_generator", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.menu.AmbientGeneratorMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.GeneratorMenu>> GENERATOR =
             MENUS.register("generator", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.menu.GeneratorMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.machine.MachineMenu>> MACHINE =

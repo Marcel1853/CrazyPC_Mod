@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "P": "#c:plates/iron",
+    "T": "minecraft:end_rod",
+    "V": "minecraft:purpur_block",
+    "Y": "minecraft:ender_eye"
+  },
+  "pattern": [
+    "PYP",
+    "V2V",
+    "PTP"
+  ],
+  "result": {
+    "id": "crazypc:void_generator"
+  }
+}

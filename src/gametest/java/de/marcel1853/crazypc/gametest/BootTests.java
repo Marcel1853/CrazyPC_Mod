@@ -31,18 +31,21 @@ final class BootTests {
         h.runAfterDelay(5, () -> {
             for (Computer c : new Computer[]{nvme, ssd, hdd, off}) c.powerOn();
             h.assertTrue(hdd.isOn() && hdd.isBooting(), "HDD fährt nicht hoch");
+            h.assertTrue(hdd.bootProgress() == 0, "Startbildschirm beginnt nicht bei 0: " + hdd.bootProgress());
             hdd.queueEvent("crazyos_run", "echo angekommen");
             hdd.queueEvent("redstone");
         });
         h.runAfterDelay(25, () -> {
             h.assertTrue(TestRig.screenContains(hdd.terminal, "HDD"), "Startbild fehlt: " + TestRig.screen(hdd.terminal));
+            h.assertTrue(hdd.bootProgress() > 50 && hdd.bootProgress() < 400, "Fortschritt: " + hdd.bootProgress());
             off.shutdown();
+            h.assertTrue(off.bootProgress() == -1, "Startbildschirm bleibt nach dem Ausschalten stehen");
             h.assertTrue(!off.isOn() && !off.isBooting(), "Ausschalten bricht das Hochfahren nicht ab");
         });
         h.runAfterDelay(43, () -> h.assertTrue(!nvme.isBooting() && ssd.isBooting(), "nach 38 Ticks: NVMe fertig, SSD noch nicht"));
         h.runAfterDelay(65, () -> h.assertTrue(!ssd.isBooting() && hdd.isBooting(), "nach 60 Ticks: SSD fertig, HDD noch nicht"));
         h.runAfterDelay(130, () -> h.succeedWhen(() -> {
-            h.assertTrue(!hdd.isBooting() && !off.isOn(), "HDD nach 125 Ticks noch nicht fertig");
+            h.assertTrue(!hdd.isBooting() && hdd.bootProgress() == -1 && !off.isOn(), "HDD nach 125 Ticks noch nicht fertig");
             h.assertTrue(TestRig.screenContains(hdd.terminal, "angekommen"), "Eingabe verloren: " + TestRig.screen(hdd.terminal));
         }));
     }

@@ -58,6 +58,11 @@ final class Boot {
         return KEPT.contains(event);
     }
 
+    /** Fortschritt in Promille, für den Startbildschirm von CrazyOS. */
+    int progress() {
+        return Math.min(1000, 1000 * tick / medium.ticks);
+    }
+
     /** Ein Tick weiter; true, sobald das Betriebssystem starten kann. */
     boolean tick() {
         tick++;

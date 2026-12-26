@@ -1488,5 +1488,11 @@
   "Kreativ-Speicher": "Creative storage",
   "Braucht einen Monitor oben auf dem Computer und eine Grafikkarte.": "Needs a monitor on top of the computer and a graphics card.",
   "Braucht eine Grafikkarte.": "Needs a graphics card.",
-  "Im Browser öffnen?": "Open in browser?"
+  "Im Browser öffnen?": "Open in browser?",
+  "Umgebung": "Surroundings",
+  "Offene Leere": "Open void",
+  "Leistung": "Output",
+  "Mehr geht nicht: Grenze erreicht": "Limit reached: no more possible",
+  "Mehr Lava rundherum = mehr Strom": "More lava around it = more power",
+  "Mehr Abgrund darunter = mehr Strom": "More open void below = more power"
 }

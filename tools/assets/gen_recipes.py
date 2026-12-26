@@ -113,6 +113,8 @@ machine("assembler", "microchip", [("silicon_wafer", 1), ("Z", 1), ("R", 1), ("W
 
 # ================ Maschinen und Strom ================
 shaped("generator", ["III", "CFC", "IRI"], F=M + "furnace")
+shaped("heat_generator", ["PYP", "V1V", "PWP"], Y=M + "blaze_rod", V=M + "magma_block")
+shaped("void_generator", ["PYP", "V2V", "PTP"], Y=M + "ender_eye", V=M + "purpur_block", T=M + "end_rod")
 shaped("solar_panel", ["ggg", "QQQ", "PWP"], 2, Q="silicon_wafer")
 shaped("crusher", ["FpF", "IRI", "III"], F=M + "flint")
 shaped("press", ["IpI", "ITI", "IRI"], T=M + "smooth_stone")

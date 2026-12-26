@@ -56,6 +56,8 @@ final class BlockTips {
         put("power_cell", PowerCellBlockEntity.CAPACITY, PowerCellBlockEntity.RATE, PowerCellBlockEntity.RATE, 0, "");
         put("solar_panel", SolarPanelBlockEntity.CAPACITY, 0, SolarPanelBlockEntity.OUTPUT, SolarPanelBlockEntity.PER_PANEL, "");
         put("generator", GeneratorBlockEntity.CAPACITY, 0, GeneratorBlockEntity.OUTPUT, GeneratorBlockEntity.RATE, "");
+        for (String s : List.of("heat_generator", "void_generator"))
+            put(s, AmbientGeneratorBlockEntity.CAPACITY, 0, AmbientGeneratorBlockEntity.OUTPUT, AmbientGeneratorBlockEntity.MAX_RATE, "");
         for (MachineKind k : MachineKind.values()) put(k.getSerializedName(), MachineBlockEntity.CAPACITY, MachineBlockEntity.INPUT, 0, 0, number(k.usage));
         for (String s : List.of("computer", "advanced_computer", "tower")) put(s, ComputerBlockEntity.ENERGY_CAPACITY, 2_000, 0, 0, "");
         put("server_rack", ServerRackBlockEntity.ENERGY_CAPACITY, 8_000, 0, 0, "");

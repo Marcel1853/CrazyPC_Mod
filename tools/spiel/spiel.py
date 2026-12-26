@@ -33,7 +33,7 @@ def window():
     """Fenster an der Art erkennen: Modpacks ändern den Titel."""
     for line in out("wmctrl", "-lx").splitlines():
         t = line.split(None, 2)
-        if len(t) > 2 and t[2].startswith("Minecraft"):
+        if len(t) > 2 and t[2].startswith(("Minecraft", "java.com.mojang.minecraft")):   # zweiter Name: Start mit gradlew runClient
             return t[0]
     sys.exit("Kein Minecraft-Fenster gefunden")
 

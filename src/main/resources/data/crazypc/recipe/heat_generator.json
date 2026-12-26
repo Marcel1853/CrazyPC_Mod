@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "P": "#c:plates/iron",
+    "V": "minecraft:magma_block",
+    "W": "#c:wires/copper",
+    "Y": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    "PYP",
+    "V1V",
+    "PWP"
+  ],
+  "result": {
+    "id": "crazypc:heat_generator"
+  }
+}

@@ -57,6 +57,8 @@
     "crazypc:rail_switch",
     "crazypc:rail_sensor",
     "crazypc:rail_signal",
-    "crazypc:rail_stop"
+    "crazypc:rail_stop",
+    "crazypc:heat_generator",
+    "crazypc:void_generator"
   ]
 }

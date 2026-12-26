@@ -78,6 +78,7 @@ public final class ClientSetup {
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.COMPUTER.get(), ComputerPartsScreen::new);
         event.register(ModMenus.GENERATOR.get(), GeneratorScreen::new);
+        event.register(ModMenus.AMBIENT_GENERATOR.get(), AmbientGeneratorScreen::new);
         event.register(ModMenus.MACHINE.get(), MachineScreen::new);
         event.register(ModMenus.STORAGE.get(), StorageScreen::new);
         event.register(ModMenus.RADIO_STATUS.get(), RadioStatusScreen::new);

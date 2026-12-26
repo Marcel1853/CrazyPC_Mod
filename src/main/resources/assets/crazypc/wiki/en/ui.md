@@ -29,7 +29,7 @@ app:run()
 | `input` | `text`, `hint` | `onEnter(field, text)`, `onChange(field, text)` |
 
 Change anything with `set`: `button:set{text = "New", disabled = true}`. `hidden = true` hides a widget.
-Knobs and sliders also react to the mouse wheel, lists can be dragged.
+Knobs and sliders also react to the mouse wheel, lists can be dragged or scrolled with the mouse wheel (on a monitor: sneak + mouse wheel).
 
 ## Windows
 ```lua

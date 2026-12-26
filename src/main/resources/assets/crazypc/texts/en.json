@@ -1504,5 +1504,7 @@
   "Lieder vom PC eines Spielers kann man nur abspielen": "Songs from a player's PC can only be played",
   "lädt …": "loading …",
   "Musik vom PC": "Music from the PC",
-  "Lieder von deinem PC: Leg sie in den Ordner crazypc_musik deines Minecraft-Profils. Nur mit Simple Voice Chat.": "Songs from your PC: put them into the folder crazypc_musik of your Minecraft profile. Only with Simple Voice Chat."
+  "Lieder von deinem PC: Leg sie in den Ordner crazypc_musik deines Minecraft-Profils. Nur mit Simple Voice Chat.": "Songs from your PC: put them into the folder crazypc_musik of your Minecraft profile. Only with Simple Voice Chat.",
+  "Laut ": "Volume ",
+  "Lautstärke dieses Radios (ziehen oder Mausrad). Schallplatten sind immer gleich laut.": "Volume of this radio (drag or mouse wheel). Music discs always have the same volume."
 }

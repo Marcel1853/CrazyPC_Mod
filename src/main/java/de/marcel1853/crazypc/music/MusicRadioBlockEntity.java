@@ -128,14 +128,10 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
     }
 
     @Override
-    public boolean powerOn() {
-        return isPlaying();
-    }
+    public boolean powerOn() { return isPlaying(); }
 
     @Override
-    public double powerUse() {
-        return USE;
-    }
+    public double powerUse() { return USE; }
 
     // ---------------- Steuerung ----------------
 
@@ -171,6 +167,15 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         if (mode == RECEIVE) wantPlay = true;
         silence();
         if (mode == SOURCE && wantPlay) startSource(index);
+        setChanged();
+    }
+
+    /** Lautstärke dieses Radios, 0–100; Schallplatten spielt Minecraft selbst, sie bleiben gleich laut. */
+    public int volume() { return sound.tone().volume; }
+
+    public void setVolume(int v) {
+        sound.tone().volume = Math.clamp(v, 0, Tone.FULL);
+        sound.toneChanged();
         setChanged();
     }
 
@@ -323,7 +328,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         super.preRemoveSideEffects(pos, state);
     }
 
-    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl, Play gedrückt?, Strom (−1 = Strom ist ausgeschaltet), Lieder vom PC möglich? */
+    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl, Play gedrückt?, Strom (−1 = Strom ist ausgeschaltet), Lieder vom PC möglich?, Lautstärke */
     public net.minecraft.world.inventory.ContainerData menuData() {
         return new net.minecraft.world.inventory.ContainerData() {
             @Override
@@ -336,19 +341,17 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
                     case 4 -> index;
                     case 5 -> sourceKind() == 1 ? 1 : playlist().size();
                     case 6 -> wantPlay ? 1 : 0;
+                    case 9 -> volume();
                     case 8 -> PlayerMusic.available() ? 1 : 0;
                     default -> de.marcel1853.crazypc.config.CrazyConfig.energyEnabled() ? energy.getAmountAsInt() : -1;
                 };
             }
 
             @Override
-            public void set(int i, int v) {
-            }
+            public void set(int i, int v) { }
 
             @Override
-            public int getCount() {
-                return de.marcel1853.crazypc.menu.RadioMenu.DATA_COUNT;
-            }
+            public int getCount() { return de.marcel1853.crazypc.menu.RadioMenu.DATA_COUNT; }
         };
     }
 
@@ -359,6 +362,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         energy.serialize(out.child("Energy"));
         out.putInt("Mode", mode);
         out.putInt("Index", index);
+        out.putInt("Volume", volume());
         out.putBoolean("Play", wantPlay);
         if (pc != null) out.putString("Pc", pc.toString());
         peripheral.netName.save(out);
@@ -372,6 +376,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         in.child("Energy").ifPresent(energy::deserialize);
         mode = in.getIntOr("Mode", SOURCE);
         index = in.getIntOr("Index", 0);
+        sound.tone().volume = Math.clamp(in.getIntOr("Volume", Tone.FULL), 0, Tone.FULL);
         wantPlay = in.getBooleanOr("Play", true);
         String id = in.getStringOr("Pc", "");
         pc = id.isEmpty() ? null : java.util.UUID.fromString(id);

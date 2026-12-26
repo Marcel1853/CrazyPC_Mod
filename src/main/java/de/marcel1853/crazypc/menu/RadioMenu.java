@@ -19,8 +19,10 @@ import org.jspecify.annotations.Nullable;
 
 /** Radio-Fenster: ein Platz für Schallplatte oder USB-Stick, Knöpfe über clickMenuButton. */
 public class RadioMenu extends de.marcel1853.crazypc.port.PortMenu {
-    public static final int DATA_COUNT = 9, SLOT_X = 18, SLOT_Y = 54;
+    public static final int DATA_COUNT = 10, SLOT_X = 18, SLOT_Y = 54;
     public static final int PLAY = 0, STOP = 1, PREV = 2, NEXT = 3, MODE = 4, FREQ_DOWN = 5, FREQ_UP = 6, FREQ_DOWN10 = 7, FREQ_UP10 = 8, PC = 9;
+    /** Lautstärke: Knopfnummer VOLUME + 0 bis 20, je 5 %. */
+    public static final int VOLUME = 100, VOLUME_STEPS = 20;
 
     private final Container container;
     private final ContainerData data;
@@ -74,12 +76,19 @@ public class RadioMenu extends de.marcel1853.crazypc.port.PortMenu {
 
     public boolean wantPlay() { return data.get(6) != 0; }
 
+    /** Lautstärke 0–100. */
+    public int volume() { return data.get(9); }
+
     /** Strom im Puffer, −1 = Strom ist in der Konfiguration ausgeschaltet. */
     public int energy() { return data.get(7); }
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (be == null) return false;
+        if (id >= VOLUME && id <= VOLUME + VOLUME_STEPS) {
+            be.setVolume((id - VOLUME) * 100 / VOLUME_STEPS);
+            return true;
+        }
         switch (id) {
             case PLAY -> be.play();
             case STOP -> be.stop();

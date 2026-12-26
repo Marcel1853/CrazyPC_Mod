@@ -120,7 +120,7 @@ final class ShowcaseTests {
                     held.forEach(c -> l.setChunkForced(c.x(), c.z(), false));
                     check(h, now != branch[0], "Antippen der Leitstelle stellt die Weiche nicht");
                     check(h, here.contains("minecraft:blaze_rod=15=15"), "Gruß in den Nether nicht gesendet: " + here);
-                    check(h, there.contains("minecraft:ender_pearl=15="), "keine Antwort aus dem Nether: " + there);
+                    check(h, there.contains("minecraft:grass_block=15="), "keine Antwort aus dem Nether: " + there);
                     check(h, right == 8, "Diamanten im rechten Fass: " + right);
                 })
                 // Abräumen nimmt auch die Gegenstationen wieder mit
@@ -194,7 +194,7 @@ final class ShowcaseTests {
         nether.getChunk(p);
         nether.setBlockAndUpdate(p.below(), ModBlocks.CREATIVE_ENERGY.get().defaultBlockState());
         nether.setBlockAndUpdate(p, ModBlocks.ENDER_TRANSMITTER.get().defaultBlockState());
-        ((RadioBlockEntity) nether.getBlockEntity(p)).addFuel(new ItemStack(Items.ENDER_PEARL, 16));
+        ((RadioBlockEntity) nether.getBlockEntity(p)).addFuel(new ItemStack(Items.GRASS_BLOCK, 16), new java.util.ArrayList<>());
         ItemStack pc = ((BarrelBlockEntity) l.getBlockEntity(at.offset(-13, 0, -70))).getItem(0).copy();
         nether.setBlockAndUpdate(p.west(), Blocks.AIR.defaultBlockState());
         ((BlockItem) pc.getItem()).place(new DirectionalPlaceContext(nether, p.west(), Direction.DOWN, pc, Direction.UP));

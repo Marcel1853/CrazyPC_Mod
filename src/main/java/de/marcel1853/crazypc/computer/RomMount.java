@@ -36,6 +36,11 @@ public final class RomMount implements FileSystem.Mount {
         return files.putIfAbsent(path, text) == null;
     }
 
+    /** Neue Fassung einer Datei, die eine andere Mod angemeldet hat. */
+    public void replace(String path, String text) {
+        files.put(path, text);
+    }
+
     public static RomMount get() {
         if (instance == null) {
             synchronized (RomMount.class) {

@@ -5,7 +5,7 @@ Gesendet wird nur, wenn das Minecraft-Fenster wirklich vorne ist. Braucht wmctrl
   spiel.py cmd "/time set noon" …    Befehle oder Chat (höchstens 256 Zeichen), zeigt die Antworten
   spiel.py key Escape F1 …           Tasten nacheinander (Namen wie in X11)
   spiel.py text "print(1)"           Text einfügen
-  spiel.py click X Y [Taste]         Klick, 1 = links, 3 = rechts
+  spiel.py click X Y [Taste]         Klick, 1 = links, 3 = rechts; X und Y zählen auf dem ganzen Bildschirm, nicht im Fenster
   spiel.py use                       Rechtsklick auf das, was man gerade ansieht
   spiel.py shot bild.png             Foto vom Spielfenster
   spiel.py foto bild.png X Y Z DREHUNG NEIGUNG   hinstellen, HUD aus, Foto, HUD an

@@ -31,8 +31,13 @@ local function zeige()
   end
   if not enet.isOpen() then enet.open() end
   stand:set{text = sender.isActive() and tr("Sender läuft") or tr("Der Sender braucht Strom")}
-  local f = sender.getFuel()
-  vorrat:set{text = tr("Enderperlen ") .. math.floor(f["minecraft:ender_pearl"] or 0) .. tr("  |  Lohenruten ") .. math.floor(f["minecraft:blaze_rod"] or 0)}
+  -- Jeder Endersender sendet in eine Welt; hängen mehrere am Computer, zählen alle
+  local ziele = {}
+  for _, s in ipairs({peripheral.find("ender_transmitter")}) do
+    local welt = s.getTarget()
+    if welt then ziele[#ziele + 1] = welt:match("[^:]+$") .. " " .. math.floor(math.min(s.getMessagesLeft(), 99999)) end
+  end
+  vorrat:set{text = #ziele == 0 and tr("Kein Ziel: Item der Welt einlegen") or tr("Ziel: ") .. table.concat(ziele, "  |  ")}
 end
 app:button{x = 3, y = 6, w = W - 4, h = 4, text = tr("Gruß senden"), onClick = function()
   local ok, n = pcall(enet.broadcast, {art = "gruss", ort = ort}, PROTOKOLL)

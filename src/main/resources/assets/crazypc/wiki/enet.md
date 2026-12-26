@@ -58,4 +58,6 @@ Das wirkt in beide Richtungen: Ein geschützter Computer nimmt auch keine Nachri
 | `setPassword(text)`, `hasPassword()` | nur Nachrichten mit passendem Schlüssel weiterleiten |
 | `getSegments()`, `isComplete()` | nur Sendemast |
 | `getMailCount()`, `isChunkLoaded()` | Sendemast und Ender-Sender |
-| `getFuel()` | nur Ender-Sender: `{["minecraft:blaze_rod"] = 12, …}` |
+| `getTarget()` | nur Ender-Sender: Zielwelt, z. B. `"minecraft:the_nether"`, oder `nil` |
+| `getMessagesLeft()` | nur Ender-Sender: so viele Nachrichten reicht der Treibstoff (`math.huge` = unbegrenzt) |
+| `getFuel()` | nur Ender-Sender: `{["minecraft:blaze_rod"] = 12}` |

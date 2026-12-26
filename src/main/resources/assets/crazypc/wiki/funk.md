@@ -7,7 +7,7 @@ Mit dem Ender-Netz schicken sich Computer Nachrichten **ohne Leitung** – auch 
 | Funkmodul | 64 Blöcke | 5 FE/t | nein |
 | Funkantenne | 256 Blöcke | 20 FE/t | ja |
 | Sendemast | 384 + 128 je Gitterteil | 40 + 10 je Gitterteil | ja |
-| Ender-Sender | alle Ender-Sender, vor Ort 128 | 200 FE/t | ja |
+| Ender-Sender | alle Ender-Sender der Welt und einer zweiten, vor Ort 128 | 200 FE/t | ja |
 
 @items crazypc:radio_modem crazypc:radio_antenna crazypc:radio_mast crazypc:ender_transmitter
 
@@ -42,17 +42,25 @@ Der Mast besteht aus dem **Sockel** unten, **0 bis 16 Gitterteilen** und der **S
 @items crazypc:radio_mast crazypc:radio_mast_segment crazypc:radio_mast_top
 
 ## Ender-Sender
-Ender-Sender erreichen alle anderen Ender-Sender: in derselben Dimension kostenlos, in anderen Dimensionen gegen **Treibstoff**. Rechtsklick öffnet das Fenster: Dort siehst du Strom, andere Ender-Sender, den Briefkasten und wie viele Nachrichten der Treibstoff noch reicht. Du legst Treibstoff ein, nimmst ihn heraus und schaltest das Weiterleiten an und aus.
+Ender-Sender erreichen alle anderen Ender-Sender in derselben Welt kostenlos. Dazu sendet jeder in **genau eine andere Welt**: Der **Gegenstand**, den du einlegst, bestimmt das Ziel und ist zugleich der Treibstoff.
 
-Schneller geht es ohne Fenster: Rechtsklick mit dem Item füllt nach, Schleichen + Rechtsklick holt alles wieder heraus.
-
-| Zieldimension | Treibstoff |
+| Zielwelt | Gegenstand |
 |---|---|
-| Nether | 1 Lohenrute für 16 Nachrichten |
-| End | 1 Enderperle für 16 Nachrichten |
-| Oberwelt und andere | 1 Enderperle für 8 Nachrichten |
+| Nether | Lohenrute |
+| End | Enderperle |
+| Oberwelt | Grasblock |
+| jede andere Welt, auch aus Mods | Dimensionssplitter |
 
-> Tipp: Datenpakete können das ändern – je Dimension eine Datei in `data/<name>/crazypc/enet_fuel/`, z. B. `{"dimension": "minecraft:the_nether", "item": "minecraft:blaze_rod", "count": 1, "messages": 16}`. `"dimension": "*"` gilt für alle übrigen Dimensionen, `"count": 0` macht sie kostenlos.
+Ein Stück reicht für 16 Nachrichten. Für mehrere Welten stellst du **mehrere Sender** auf: Stehen sie in derselben Welt, geben sie sich Nachrichten gegenseitig weiter. Empfangen kann jeder Sender aus allen Welten. Damit eine Antwort zurückkommt, braucht der Sender drüben den Gegenstand für deine Welt.
+
+Rechtsklick öffnet das Fenster: Dort siehst du Ziel, übrige Nachrichten, Strom, andere Ender-Sender und den Briefkasten und schaltest das Weiterleiten an und aus. Schneller geht es ohne Fenster: Rechtsklick mit dem Gegenstand füllt nach (ein anderer kommt dafür heraus), Schleichen + Rechtsklick holt alles wieder heraus.
+
+### Dimensionssplitter
+Der Splitter führt in jede Welt. Vier Stück stellst du aus einer Enderperle und drei Amethystscherben her. Nimm ihn mit dorthin und mach einen **Rechtsklick**: Der ganze Stapel merkt sich diese Welt. Danach legst du ihn zu Hause in den Ender-Sender. Schleichen + Rechtsklick in einer anderen Welt stellt ihn um.
+
+@items crazypc:dimension_shard
+
+> Tipp für Modpacks: Datenpakete können jeder Welt einen eigenen Gegenstand geben – eine Datei in `data/<name>/crazypc/enet_fuel/`, z. B. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. Bei `"count": 0` wird er nicht verbraucht. `"dimension": "*"` legt fest, wie weit der Dimensionssplitter reicht.
 
 ## Chunks und Briefkasten
 Sendemast und Ender-Sender halten **ihren Chunk geladen**, solange sie laufen (kostet 25 FE/t extra). Je Spieler geht das bei höchstens 4 Geräten; in der Konfiguration (`enet.chunkLoading`, `enet.chunkLimit`) lässt sich das ändern.

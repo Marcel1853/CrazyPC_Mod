@@ -106,6 +106,11 @@ public final class CrazyGameTests {
             add(r, "enet_mast", EnetTests::mast);
             add(r, "enet_treibstoff", EnetTests::treibstoff);
             add(r, "enet_verschluesselt", EnetTests::verschluesselt);
+            add(r, "api_sprachen", ApiTests::sprachen);
+            add(r, "api_skripte", ApiTests::skripte);
+            add(r, "api_kubejs", ApiTests::kubejs);
+            add(r, "api_fremde_bloecke", ApiTests::fremdeBloecke);
+            add(r, "enet_splitter", EnetTests::splitter);
             add(r, "enet_fenster", EnetTests::enderFenster);
             add(r, "chunk_anker", BunkerTests::chunkAnker);
             add(r, "chunk_anker_ohne_strom", BunkerTests::chunkAnkerOhneStrom);

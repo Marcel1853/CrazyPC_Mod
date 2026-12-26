@@ -113,6 +113,8 @@ run(umgebung, pfad, …)|run(environment, path, …)|Programm mit eigener Umgebu
 loadAPI(pfad)|loadAPI(path)|alte Bibliothek laden, besser require|load an old library, better use require
 unloadAPI(name)||mit loadAPI Geladenes wieder entfernen|remove what loadAPI has loaded
 version()||Version von CrazyOS|CrazyOS version
+languages()||Programmiersprachen aus Zusatzmods, z. B. {bas = "BASIC"}|programming languages from add-on mods, e.g. {bas = "BASIC"}
+loadProgram(pfad, text)|loadProgram(path, text)|Programm in einer Sprache aus einer Zusatzmod laden, bei Lua nil|load a program in a language from an add-on mod, nil for Lua
 reboot()||neu starten|restart
 shutdown()||ausschalten|turn off
 [redstone]

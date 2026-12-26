@@ -1,7 +1,7 @@
 package de.marcel1853.crazypc.enet;
 
+import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.core.init.ModMenus;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
@@ -12,27 +12,30 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fenster des Ender-Senders: Zustand, Strom, Weiterleiten an/aus und der Treibstoff je Zieldimension. Treibstoff im
- * Einfüllplatz wandert sofort in den Sender. Passwort und Protokolle stellt weiter ein Computer ein.
+ * Fenster des Ender-Senders: Zustand, Strom, Weiterleiten an/aus und die Zielwelt mit ihrem Treibstoff. Ein Item im
+ * Einfüllplatz wandert sofort in den Sender, eine andere Sorte kommt dafür zurück. Passwort und Protokolle stellt weiter ein Computer ein.
  */
 public class EnderMenu extends AbstractContainerMenu {
     public static final int RELAY = 0, TAKE = 1;
-    public static final int FUEL_X = 152, FUEL_Y = 104, INV_Y = 170;
-    /** Zieldimensionen im Fenster; die letzte steht für die Oberwelt und alle übrigen. */
-    public static final List<ResourceKey<Level>> DIMS = List.of(Level.NETHER, Level.END, Level.OVERWORLD);
-    private static final int DATA = 14, ITEM = 8, LEFT = 11;
+    public static final int FUEL_X = 152, FUEL_Y = 104, INV_Y = 170, SHOWN_X = 13, SHOWN_Y = 107;
+    /** Statt der übrigen Nachrichten: Ziel ist die Welt, in der der Sender steht. */
+    public static final int SAME_WORLD = -2;
+    private static final int DATA = 10;
 
     private final ContainerData data;
     private final @Nullable RadioBlockEntity radio;   // nur auf dem Server
+    private final Player player;
     private final SimpleContainer input = new SimpleContainer(1);
+    /** Zeigt dem Client die eingelegte Sorte; ihre Zielwelt steht immer als Eigenschaft dabei. */
+    private final SimpleContainer shown = new SimpleContainer(1);
 
     public EnderMenu(int id, Inventory inv) {
         this(id, inv, null);
@@ -41,6 +44,7 @@ public class EnderMenu extends AbstractContainerMenu {
     public EnderMenu(int id, Inventory inv, @Nullable RadioBlockEntity radio) {
         super(ModMenus.ENDER.get(), id);
         this.radio = radio;
+        player = inv.player;
         data = radio == null ? new SimpleContainerData(DATA) : new ContainerData() {
             @Override
             public int get(int i) {
@@ -59,11 +63,23 @@ public class EnderMenu extends AbstractContainerMenu {
         addSlot(new Slot(input, 0, FUEL_X, FUEL_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return EnetFuel.isFuel(stack.getItem());
+                return EnetFuel.kind(stack) != null;
             }
         });
         addStandardInventorySlots(inv, 8, INV_Y);
+        addSlot(new Slot(shown, 0, SHOWN_X, SHOWN_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+
+            @Override
+            public boolean mayPickup(Player player) {
+                return false;
+            }
+        });
         addDataSlots(data);
+        show();
     }
 
     static void open(ServerPlayer player, RadioBlockEntity r) {
@@ -80,8 +96,8 @@ public class EnderMenu extends AbstractContainerMenu {
             case 5 -> EnetNetwork.otherEnders(r);
             case 6 -> r.computers().size();
             case 7 -> r.protocols == null ? -1 : r.protocols.size();
-            case 8, 9, 10 -> BuiltInRegistries.ITEM.getId(EnetFuel.rule(DIMS.get(i - ITEM)).item());
-            default -> DIMS.get(i - LEFT) == r.dimension() ? -1 : Math.min(Short.MAX_VALUE, r.messagesLeft(DIMS.get(i - LEFT)));
+            case 8 -> r.target() == r.dimension() ? SAME_WORLD : Math.min(Short.MAX_VALUE, r.tank.messagesLeft());
+            default -> r.tank.count();
         };
     }
 
@@ -136,19 +152,42 @@ public class EnderMenu extends AbstractContainerMenu {
         return data.get(7);
     }
 
-    public Item fuelItem(int dim) {
-        return BuiltInRegistries.ITEM.byId(data.get(ITEM + dim));
+    /** So viele Nachrichten gehen noch in die Zielwelt; −1 = unbegrenzt, {@link #SAME_WORLD} = eigene Welt. */
+    public int messages() {
+        return data.get(8);
     }
 
-    /** So viele Nachrichten gehen noch in diese Dimension; −1 = kostenlos. */
-    public int messages(int dim) {
-        return data.get(LEFT + dim);
+    public int fuelCount() {
+        return data.get(9);
+    }
+
+    /** Eingelegte Sorte oder leer. */
+    public ItemStack fuelItem() {
+        return shown.getItem(0);
+    }
+
+    public @Nullable ResourceKey<Level> target() {
+        return shown.getItem(0).get(ModComponents.DIMENSION.get());
+    }
+
+    private void show() {
+        if (radio == null) return;
+        EnetFuel.Kind k = radio.tank.kind();
+        ResourceKey<Level> to = radio.target();
+        ItemStack s = k == null || to == null ? ItemStack.EMPTY : k.stack(1);
+        if (!s.isEmpty()) s.set(ModComponents.DIMENSION.get(), to);
+        if (!ItemStack.matches(s, shown.getItem(0))) shown.setItem(0, s);
     }
 
     @Override
     public void broadcastChanges() {
         ItemStack stack = input.getItem(0);
-        if (radio != null && !stack.isEmpty()) stack.shrink(radio.addFuel(stack));
+        if (radio != null && !stack.isEmpty()) {
+            List<ItemStack> back = new ArrayList<>();
+            stack.shrink(radio.addFuel(stack, back));
+            give(back);
+        }
+        show();
         super.broadcastChanges();
     }
 
@@ -159,11 +198,15 @@ public class EnderMenu extends AbstractContainerMenu {
             radio.relay = !radio.relay;
             radio.setChanged();
         } else if (id == TAKE) {
-            for (ItemStack s : radio.takeAllFuel()) player.getInventory().placeItemBackInInventory(s, net.minecraft.util.Prediction.SERVER_ONLY);
+            give(radio.takeAllFuel());
         } else {
             return false;
         }
         return true;
+    }
+
+    private void give(List<ItemStack> stacks) {
+        for (ItemStack s : stacks) player.getInventory().placeItemBackInInventory(s, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** Umschalt-Klick: Treibstoff aus dem Inventar in den Einfüllplatz oder zurück. */
@@ -172,7 +215,7 @@ public class EnderMenu extends AbstractContainerMenu {
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem(), before = stack.copy();
-        if (index == 0 ? !moveItemStackTo(stack, 1, slots.size(), true) : !moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
+        if (index == 0 ? !moveItemStackTo(stack, 1, 37, true) : !moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
         if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
         else slot.setChanged();
         return before;

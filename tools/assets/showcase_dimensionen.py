@@ -10,7 +10,7 @@ def schild(x, y, z, key, s, c="white"):
 
 def sender(x, y, z):
     return [f"setblock ~{x} ~{y - 1} ~{z} crazypc:creative_energy",
-            f'setblock ~{x} ~{y} ~{z} crazypc:ender_transmitter{{Fuel:"minecraft:ender_pearl=64=0;minecraft:blaze_rod=64=0;"}}']
+            f'setblock ~{x} ~{y} ~{z} crazypc:ender_transmitter{{Fuel:"minecraft:grass_block=64=0;"}}']
 
 
 def rechner(x, y, z, seite, nbt):

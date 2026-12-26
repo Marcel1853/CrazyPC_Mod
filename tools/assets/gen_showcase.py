@@ -278,9 +278,10 @@ put(x + 21, Y + 9, z + 3, "radio_mast_top"); text(x + 21.5, Y + 1.6, z + 4.6, "S
 vorfuehrung(x + 23, z, "ender", "Endersender", "Grüße in Nether und End schicken")
 put(x + 24, Y - 1, z, "creative_energy"); put(x + 22, Y - 1, z, "creative_energy")
 put(x + 22, Y, z, "chunk_anchor", "", "{Selected:%dL}" % (7 << 23))        # 3 Chunks: Sender bleibt an, wenn alle weg sind
-put(x + 24, Y, z, "ender_transmitter", "", '{Fuel:"minecraft:ender_pearl=16=0;minecraft:blaze_rod=16=0;"}')
+put(x + 24, Y, z, "ender_transmitter", "", '{Fuel:"minecraft:blaze_rod=16=0;"}')        # sendet in den Nether …
+put(x + 25, Y - 1, z, "creative_energy"); put(x + 25, Y, z, "ender_transmitter", "", '{Fuel:"minecraft:ender_pearl=16=0;"}')       # … und der zweite ins End
 fass(x + 26, z, "Zum Mitnehmen", ['crazypc:computer[custom_name={translate:"%s"},block_entity_data=%s] 1' % (tr(n), pc_nbt("ender " + a, 1, 'id:"crazypc:computer",')) for n, a in (("Computer für den Nether", "Nether"), ("Computer für das End", "End"))]
-     + ["crazypc:ender_transmitter 2", "crazypc:creative_energy 4", "crazypc:security_block 2", "crazypc:network_cable_blue 16", "minecraft:ender_pearl 16", "minecraft:ender_pearl 16", "minecraft:blaze_rod 16", "crazypc:wrench 1", "minecraft:obsidian 14", "minecraft:flint_and_steel 1"])
+     + ["crazypc:ender_transmitter 2", "crazypc:creative_energy 4", "crazypc:security_block 2", "crazypc:network_cable_blue 16", "minecraft:grass_block 32", "minecraft:ender_pearl 16", "minecraft:blaze_rod 16", "crazypc:dimension_shard 16", "crazypc:wrench 1", "minecraft:obsidian 14", "minecraft:flint_and_steel 1"])
 for a in range(4):
     for y in range(-1, 4):
         if a in (0, 3) or y in (-1, 3):
@@ -335,7 +336,7 @@ for i, b in enumerate(("tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_
 # ---------------------------------------------------------------- 1: Teile, Leitungen
 bloecke = {f[:-5] for f in os.listdir(A + "blockstates")}
 teile = [f[:-5] for f in os.listdir(A + "items") if f[:-5] not in bloecke and nm(f[:-5])]
-FEST = "creative cpu ram gpu sound_card fan heatsink water_block coolant hdd ssd nvme floppy usb interface server_blade tablet keycard printout manual wrench facade pipe_computer conduit network_cable power_cable water_pipe item_pipe redstone".split()
+FEST = "creative cpu ram gpu sound_card fan heatsink water_block coolant hdd ssd nvme floppy usb interface server_blade tablet keycard dimension_shard printout manual wrench facade pipe_computer conduit network_cable power_cable water_pipe item_pipe redstone".split()
 teile.sort(key=lambda i: (next((k for k, f in enumerate(FEST) if i.startswith(f)), 99), i))
 x, z = stand(1, False, "Alle Teile (hinschauen zeigt den Namen)", "green")
 je = 33

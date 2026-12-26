@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.enet;
 import de.marcel1853.crazypc.block.FacingEntityBlock;
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -84,13 +87,20 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (kind != RadioKind.ENDER || !EnetFuel.isFuel(stack.getItem())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (kind != RadioKind.ENDER) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (EnetFuel.kind(stack) == null) {
+            if (!stack.is(ModItems.DIMENSION_SHARD.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.translatable("message.crazypc.shard_unbound"));
+            return InteractionResult.SUCCESS;
+        }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RadioBlockEntity r) {
-            int n = r.addFuel(stack);
+            List<ItemStack> back = new ArrayList<>();
+            int n = r.addFuel(stack, back);
             if (n > 0) {
                 if (!player.getAbilities().instabuild) stack.shrink(n);
                 level.playSound(null, pos, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 1.2f);
             }
+            for (ItemStack s : back) Block.popResource(level, pos.above(), s);
             if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(describe(r));
         }
         return InteractionResult.SUCCESS;
@@ -123,10 +133,9 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
                 String.format(Locale.ROOT, "%,d", r.energy.getAmountAsInt()));
         if (r.secured()) text = text.copy().append(Component.translatable("message.crazypc.radio.secured"));
         if (r.kind() != RadioKind.ENDER) return text;
-        StringBuilder sb = new StringBuilder();
-        r.fuel.forEach((item, n) -> sb.append(sb.isEmpty() ? "" : ", ").append(n).append("× ")
-                .append(item.getName(item.getDefaultInstance()).getString()));
-        return text.copy().append(Component.translatable("message.crazypc.radio.fuel",
-                sb.isEmpty() ? Component.translatable("message.crazypc.radio.no_fuel") : Component.literal(sb.toString())));
+        EnetFuel.Kind k = r.tank.kind();
+        var target = r.target();
+        if (k == null || target == null) return text.copy().append(Component.translatable("message.crazypc.radio.no_target"));
+        return text.copy().append(Component.translatable("message.crazypc.radio.target", DimensionNames.name(target), r.tank.count(), k.stack(1).getHoverName()));
     }
 }

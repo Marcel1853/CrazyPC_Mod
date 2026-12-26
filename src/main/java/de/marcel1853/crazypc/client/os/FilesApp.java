@@ -4,6 +4,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import de.marcel1853.crazypc.client.FlatButton;
+import de.marcel1853.crazypc.api.CrazyPcApi;
 import de.marcel1853.crazypc.client.Theme;
 import de.marcel1853.crazypc.network.FsRequestPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -230,7 +231,7 @@ final class FilesApp extends OsApp {
     }
 
     private static String type(FsCache.Entry e) {
-        String t = e.dir() ? tr("Ordner") : e.name().endsWith(".lua") ? tr("Lua-Programm") : e.name().endsWith(".bp") ? "Blueprint" : e.name().endsWith(".img") ? tr("Bild") : tr("Datei");
+        String t = e.dir() ? tr("Ordner") : e.name().endsWith(".lua") ? tr("Lua-Programm") : CrazyPcApi.isProgram(e.name()) ? CrazyPcApi.languageOf(e.name()).name() : e.name().endsWith(".bp") ? "Blueprint" : e.name().endsWith(".img") ? tr("Bild") : tr("Datei");
         return e.readOnly() ? t + tr(" (nur lesen)") : t;
     }
 
@@ -243,7 +244,7 @@ final class FilesApp extends OsApp {
         g.text(font(), info, x + 10, ay + 8, Theme.MUTED, false);
         FsCache.Entry e = selected;
         open.visible = e != null;
-        run.visible = e != null && !e.dir() && e.name().endsWith(".lua");
+        run.visible = e != null && !e.dir() && CrazyPcApi.isProgram(e.name());
         toDisk.visible = fromDisk.visible = isMedium(e);
         rename.visible = delete.visible = e != null && !e.readOnly() && !isMedium(e);
         int bx = x + w - 8;

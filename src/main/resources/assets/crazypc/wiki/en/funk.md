@@ -7,7 +7,7 @@ With the Ender Net computers send each other messages **without conduits** – o
 | Radio modem | 64 blocks | 5 FE/t | no |
 | Radio antenna | 256 blocks | 20 FE/t | yes |
 | Radio mast | 384 + 128 per lattice part | 40 + 10 per lattice part | yes |
-| Ender transmitter | all ender transmitters, locally 128 | 200 FE/t | yes |
+| Ender transmitter | all ender transmitters of its world and one more, locally 128 | 200 FE/t | yes |
 
 @items crazypc:radio_modem crazypc:radio_antenna crazypc:radio_mast crazypc:ender_transmitter
 
@@ -42,17 +42,25 @@ The mast consists of the **base** at the bottom, **0 to 16 lattice parts** and t
 @items crazypc:radio_mast crazypc:radio_mast_segment crazypc:radio_mast_top
 
 ## Ender transmitter
-Ender transmitters reach all other ender transmitters: free in the same dimension, in other dimensions for **fuel**. Right-click opens the window: it shows power, other ender transmitters, the mailbox and how many messages the fuel still lasts. You put fuel in, take it out and turn relaying on and off.
+Ender transmitters reach all other ender transmitters in the same world for free. On top of that each one sends to **exactly one other world**: the **item** you put in sets the target and is the fuel at the same time.
 
-Faster without the window: right-click with the item to refill, sneak + right-click takes everything out again.
-
-| Target dimension | Fuel |
+| Target world | Item |
 |---|---|
-| Nether | 1 blaze rod for 16 messages |
-| End | 1 ender pearl for 16 messages |
-| Overworld and others | 1 ender pearl for 8 messages |
+| Nether | blaze rod |
+| End | ender pearl |
+| Overworld | grass block |
+| any other world, including modded ones | dimension shard |
 
-> Tip: Data packs can change this – one file per dimension in `data/<name>/crazypc/enet_fuel/`, e.g. `{"dimension": "minecraft:the_nether", "item": "minecraft:blaze_rod", "count": 1, "messages": 16}`. `"dimension": "*"` applies to all other dimensions, `"count": 0` makes them free.
+One item lasts for 16 messages. For several worlds you place **several transmitters**: within the same world they pass messages on to each other. Every transmitter can receive from all worlds. For an answer to come back, the transmitter over there needs the item for your world.
+
+Right-click opens the window: it shows the target, messages left, power, other ender transmitters and the mailbox, and lets you turn relaying on and off. Faster without the window: right-click with the item to refill (a different one comes out in exchange), sneak + right-click takes everything out again.
+
+### Dimension shard
+The shard leads to any world. An ender pearl and three amethyst shards make four of them. Take it there and **right-click**: the whole stack remembers that world. Then put it into the ender transmitter at home. Sneak + right-click in another world changes it.
+
+@items crazypc:dimension_shard
+
+> Tip for modpacks: data packs can give every world its own item – one file in `data/<name>/crazypc/enet_fuel/`, e.g. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. With `"count": 0` it is not used up. `"dimension": "*"` sets how long the dimension shard lasts.
 
 ## Chunks and mailbox
 Radio mast and ender transmitter **keep their chunk loaded** while they run (costs 25 FE/t extra). Per player this works for at most 4 devices; the configuration (`enet.chunkLoading`, `enet.chunkLimit`) can change that.

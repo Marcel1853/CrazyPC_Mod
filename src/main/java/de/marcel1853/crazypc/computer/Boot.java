@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.computer;
 
+import de.marcel1853.crazypc.api.CrazyPcApi;
 import de.marcel1853.crazypc.Lang;
 import de.marcel1853.crazypc.core.init.ModSounds;
 
@@ -26,7 +27,9 @@ final class Boot {
             if (storage == PartKind.NVME) return NVME;
             if (storage == PartKind.SSD) return SSD;
             if (storage != null) return HDD;
-            return c.fileSystem().exists("disk/startup.lua") || c.fileSystem().exists("disk/startup") ? FLOPPY : NONE;
+            boolean start = c.fileSystem().exists("disk/startup.lua") || c.fileSystem().exists("disk/startup")
+                    || CrazyPcApi.languages().keySet().stream().anyMatch(e -> c.fileSystem().exists("disk/startup." + e));
+            return start ? FLOPPY : NONE;
         }
     }
 

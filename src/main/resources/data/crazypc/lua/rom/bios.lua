@@ -261,6 +261,9 @@ function loadfile(path, env)
   local h = fs.open(path, "r")
   local src = h.readAll() or ""
   h.close()
+  -- Sprachen aus Zusatzmods, erkannt an der Dateiendung
+  local program = os.loadProgram(path, src, env or _G)
+  if program then return program end
   return load(src, "@" .. fs.getName(path), "t", env or _G)
 end
 
@@ -308,6 +311,10 @@ end
 -- Gibt ein Modul nichts zurück, liefert require seine globalen Werte als Tabelle (wie os.loadAPI).
 -- Während des Ladens ist package.requiring gesetzt – Blueprints starten dann ihre Ereignisschleife nicht.
 package = {loaded = {}, path = {"%s.lua", "%s", "lib/%s.lua", "lib/%s", "rom/lib/%s.lua"}}
+for extension in pairs(os.languages()) do
+  package.path[#package.path + 1] = "%s." .. extension
+  package.path[#package.path + 1] = "lib/%s." .. extension
+end
 local LOADING = {}
 
 function require(name)

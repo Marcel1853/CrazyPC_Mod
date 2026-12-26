@@ -9,11 +9,21 @@ base { archivesName = "${mod_id}-${minecraft_version}" }   // ergibt crazypc-26.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // Automatische Spieltests (src/gametest), landen nicht in der fertigen Mod-Datei
-sourceSets { gametest }
+sourceSets {
+    gametest
+    // Beispiel für Mod-Entwickler: läuft beim Testen als eigene Mod mit, landet nicht in der fertigen Mod-Datei
+    beispiel {
+        java.srcDirs = ['docs/beispiel-mod/src/main/java']
+        resources.srcDirs = ['docs/beispiel-mod/src/main/resources']
+    }
+    // Zwei Namen aus KubeJS zum Kompilieren, damit niemand KubeJS herunterladen muss
+    kubejsStub { java.srcDirs = ['src/kubejs-stub/java'] }
+}
 
 neoForge {
     version = project.neo_version
     addModdingDependenciesTo(sourceSets.gametest)
+    addModdingDependenciesTo(sourceSets.beispiel)
     runs {
         client {
             client()
@@ -39,7 +49,10 @@ neoForge {
             programArguments.addAll('--tests', System.getenv('CRAZYPC_TESTS') ?: 'crazypc:*', '--report', file('build/gametest-report.xml').absolutePath)
         }
     }
-    mods { "${mod_id}" { sourceSet(sourceSets.main); sourceSet(sourceSets.gametest) } }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main); sourceSet(sourceSets.gametest) }
+        crazybasic { sourceSet(sourceSets.beispiel) }
+    }
 }
 
 repositories {
@@ -49,6 +62,8 @@ repositories {
 
 dependencies {
     gametestImplementation sourceSets.main.output
+    beispielImplementation sourceSets.main.output
+    compileOnly sourceSets.kubejsStub.output
     // MP3-Decoder: wird in die Mod-Datei eingepackt (Jar-in-Jar) und läuft auf Client und Server
     jarJar(implementation('com.googlecode.soundlibs:jlayer')) { version { strictly '[1.0.1.4,1.1)'; prefer '1.0.1.4' } }   // gleiche Kennung wie Mouckivile Voice → nur eine Kopie
     // Optional: Radio-Musik über Simple Voice Chat, nur zum Kompilieren (nicht in der Mod-Datei)

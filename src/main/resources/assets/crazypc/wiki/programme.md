@@ -24,6 +24,11 @@ Beim Tippen steht der passende Vorschlag **grau** hinter dem Cursor: zuerst Befe
 | `cat <datei>` | zeigt den Inhalt einer Datei |
 | `edit <datei>` | öffnet den Editor |
 
+## Andere Programmiersprachen
+Zusatzmods können weitere Sprachen mitbringen. Welche es ist, erkennt CrazyOS an der **Dateiendung**: `spiel.bas` läuft dann genauso wie `spiel.lua`, auch als `startup.bas` und mit `require`. Der Editor zeigt die passenden Farben. `os.languages()` nennt alle Sprachen auf diesem Computer.
+
+> Du willst selbst eine Zusatzmod schreiben? Die Anleitung mit fertiger Beispiel-Mod liegt [auf GitHub](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/MOD_API.de.md).
+
 ## Aus dem Internet
 | Befehl | Wirkung |
 |---|---|

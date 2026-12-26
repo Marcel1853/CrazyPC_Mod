@@ -307,7 +307,7 @@ final class EditorApp extends OsApp {
                 }
                 case 'v' -> b.insert(os.clipboard());
                 case 'w' -> close(current);
-                case '/', '#', '7' -> b.toggleComment();
+                case '/', '#', '7' -> b.toggleComment(current.commentMark());
                 default -> {
                     if (k == InputConstants.KEY_TAB) {
                         if (tabs.size() > 1) select(tabs.get((tabs.indexOf(current) + 1) % tabs.size()));

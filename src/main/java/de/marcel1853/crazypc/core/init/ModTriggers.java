@@ -37,7 +37,7 @@ public final class ModTriggers {
     /** Datei am Computer gespeichert: Lua-Programm oder Blueprint? */
     public static void saved(ServerPlayer player, String path, String text) {
         if (text.isBlank()) return;
-        if (path.endsWith(".lua")) action(player, PROGRAM);
+        if (de.marcel1853.crazypc.api.CrazyPcApi.isProgram(path)) action(player, PROGRAM);
         else if (path.endsWith(".bp")) action(player, BLUEPRINT);
     }
 

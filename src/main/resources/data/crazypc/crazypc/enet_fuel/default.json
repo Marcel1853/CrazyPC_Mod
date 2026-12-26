@@ -1,6 +1,6 @@
 {
   "dimension": "*",
-  "item": "minecraft:ender_pearl",
+  "item": "crazypc:dimension_shard",
   "count": 1,
-  "messages": 8
+  "messages": 16
 }

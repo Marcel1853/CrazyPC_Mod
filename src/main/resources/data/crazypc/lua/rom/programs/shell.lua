@@ -18,16 +18,20 @@ function shell.resolve(p)
   return fs.combine(dir, p)
 end
 
+-- Endungen von Programmen: Lua und die Sprachen aus Zusatzmods
+local endings = {".lua"}
+for extension in pairs(os.languages()) do endings[#endings + 1] = "." .. extension end
+table.sort(endings, function(a, b) return a == ".lua" and b ~= ".lua" or b ~= ".lua" and a < b end)
+
 function shell.resolveProgram(name)
   local candidates = {}
-  if name:find("/") then
-    candidates = {shell.resolve(name), shell.resolve(name) .. ".lua"}
-  else
-    candidates = {shell.resolve(name), shell.resolve(name) .. ".lua"}
-    for p in path:gmatch("[^:]+") do
-      candidates[#candidates + 1] = fs.combine(p, name)
-      candidates[#candidates + 1] = fs.combine(p, name .. ".lua")
-    end
+  local function add(file)
+    candidates[#candidates + 1] = file
+    for _, ending in ipairs(endings) do candidates[#candidates + 1] = file .. ending end
+  end
+  add(shell.resolve(name))
+  if not name:find("/") then
+    for p in path:gmatch("[^:]+") do add(fs.combine(p, name)) end
   end
   for _, c in ipairs(candidates) do
     if fs.exists(c) and not fs.isDir(c) then return c end
@@ -40,7 +44,10 @@ function shell.programs()
   for p in path:gmatch("[^:]+") do
     if fs.exists(p) and fs.isDir(p) then
       for _, f in ipairs(fs.list(p)) do
-        local n = f:gsub("%.lua$", "")
+        local n = f
+        for _, ending in ipairs(endings) do
+          if f:sub(-#ending) == ending then n = f:sub(1, -#ending - 1) break end
+        end
         if not seen[n] then seen[n] = true; list[#list + 1] = n end
       end
     end
@@ -143,7 +150,12 @@ end
 banner()
 
 -- Autostart
-for _, s in ipairs({"startup.lua", "startup", "disk/startup.lua", "disk/startup"}) do
+local starts = {}
+for _, file in ipairs({"startup", "disk/startup"}) do
+  for _, ending in ipairs(endings) do starts[#starts + 1] = file .. ending end
+  table.insert(starts, #starts - #endings + 2, file)
+end
+for _, s in ipairs(starts) do
   if fs.exists(s) and not fs.isDir(s) then
     if term.isColor() then term.setTextColor(colors.lime) end
     print(tr("Autostart läuft: ") .. s)

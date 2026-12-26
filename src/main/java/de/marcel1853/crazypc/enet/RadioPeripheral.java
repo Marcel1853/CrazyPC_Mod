@@ -7,10 +7,8 @@ import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.Item;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 import static de.marcel1853.crazypc.lua.Args.*;
@@ -47,11 +45,11 @@ final class RadioPeripheral {
         if (r.kind() == RadioKind.ENDER) {
             reg(m, "getFuel", (s, a) -> c.callMain(() -> {
                 LuaTable t = new LuaTable();
-                for (Map.Entry<Item, Integer> e : r.fuel.entrySet()) {
-                    t.put(BuiltInRegistries.ITEM.getKey(e.getKey()).toString(), (double) e.getValue());
-                }
+                r.tank.items().forEach((k, n) -> t.put(BuiltInRegistries.ITEM.getKey(k.item()).toString(), (double) n));
                 return ret(t);
             }));
+            reg(m, "getTarget", (s, a) -> c.callMain(() -> ret(r.target() == null ? null : r.target().identifier().toString())));
+            reg(m, "getMessagesLeft", (s, a) -> c.callMain(() -> ret(r.tank.messagesLeft() < 0 ? Double.POSITIVE_INFINITY : (double) r.tank.messagesLeft())));
         }
         return m;
     }

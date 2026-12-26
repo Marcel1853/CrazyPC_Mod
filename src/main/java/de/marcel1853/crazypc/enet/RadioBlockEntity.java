@@ -11,8 +11,6 @@ import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -28,8 +26,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -41,8 +37,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public class RadioBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     /** Briefkasten: so lange (Ticks) und so viele Nachrichten hebt ein Mast auf. */
     public static final int MAIL_TICKS = 5 * 60 * 20, MAIL_MAX = 64;
-    /** Höchstens so viele Treibstoff-Items je Sorte. */
-    public static final int FUEL_MAX = 256;
 
     private final RadioKind kind;
     public final SimpleEnergyHandler energy;
@@ -60,9 +54,8 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     volatile @Nullable Set<String> protocols;
     volatile @Nullable String password;
 
-    // Ender-Sender: Treibstoff (Item → Anzahl) und angebrochene Ladungen (Item → übrige Nachrichten)
-    final Map<Item, Integer> fuel = new LinkedHashMap<>();
-    private final Map<Item, Integer> charges = new LinkedHashMap<>();
+    /** Ender-Sender: Zielwelt und Treibstoff. */
+    final EnderTank tank = new EnderTank();
 
     private @Nullable UUID owner;
     private volatile boolean chunkLoaded;
@@ -234,53 +227,28 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
 
     // ------------------------------------------------------------------ Treibstoff (Ender-Sender)
 
-    /** Treibstoff einfüllen; liefert, wie viele Items genommen wurden. */
-    public int addFuel(ItemStack stack) {
-        if (kind != RadioKind.ENDER || stack.isEmpty() || !EnetFuel.isFuel(stack.getItem())) return 0;
-        int have = fuel.getOrDefault(stack.getItem(), 0);
-        int take = Math.min(stack.getCount(), FUEL_MAX - have);
-        if (take <= 0) return 0;
-        fuel.put(stack.getItem(), have + take);
-        setChanged();
+    /** Treibstoff einfüllen, andere Sorten kommen in {@code back} zurück; liefert, wie viele Items genommen wurden. */
+    public int addFuel(ItemStack stack, java.util.List<ItemStack> back) {
+        int take = kind == RadioKind.ENDER ? tank.add(stack, back) : 0;
+        if (take > 0) setChanged();
         return take;
     }
 
     /** Allen Treibstoff herausnehmen (z. B. beim Abbauen). */
     public java.util.List<ItemStack> takeAllFuel() {
-        java.util.List<ItemStack> out = new java.util.ArrayList<>();
-        for (Map.Entry<Item, Integer> e : fuel.entrySet()) {
-            int n = e.getValue();
-            while (n > 0) {
-                int c = Math.min(n, e.getKey().getDefaultMaxStackSize());
-                out.add(new ItemStack(e.getKey(), c));
-                n -= c;
-            }
-        }
-        fuel.clear();
+        java.util.List<ItemStack> out = tank.takeAll();
         setChanged();
         return out;
     }
 
-    /** So viele Nachrichten in die Dimension gehen noch mit dem Treibstoff; −1 = kostenlos. */
-    int messagesLeft(ResourceKey<Level> dim) {
-        EnetFuel.Rule rule = EnetFuel.rule(dim);
-        return rule.free() ? -1 : charges.getOrDefault(rule.item(), 0) + fuel.getOrDefault(rule.item(), 0) / rule.count() * rule.messages();
+    /** Welt, in die dieser Ender-Sender sendet; null ohne Treibstoff-Item. */
+    public @Nullable ResourceKey<Level> target() {
+        return tank.target();
     }
 
-    /** Einmal Treibstoff für eine Nachricht in die Dimension {@code dim} bezahlen. */
-    public boolean payFuel(ResourceKey<Level> dim) {
-        EnetFuel.Rule rule = EnetFuel.rule(dim);
-        if (rule.free()) return true;
-        Item item = rule.item();
-        int left = charges.getOrDefault(item, 0);
-        if (left <= 0) {
-            int have = fuel.getOrDefault(item, 0);
-            if (have < rule.count()) return false;
-            if (have == rule.count()) fuel.remove(item);
-            else fuel.put(item, have - rule.count());
-            left = rule.messages();
-        }
-        charges.put(item, left - 1);
+    /** Einmal Treibstoff für eine Nachricht in die Zielwelt bezahlen. */
+    public boolean payFuel() {
+        if (!tank.pay()) return false;
         setChanged();
         return true;
     }
@@ -353,17 +321,8 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         if (p != null) out.putString("Protocols", String.join("\n", p));
         if (password != null) out.putString("Password", password);
         if (owner != null) out.putString("Owner", owner.toString());
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry<Item, Integer> e : fuel.entrySet()) {
-            sb.append(BuiltInRegistries.ITEM.getKey(e.getKey())).append('=').append(e.getValue())
-                    .append('=').append(charges.getOrDefault(e.getKey(), 0)).append(';');
-        }
-        for (Map.Entry<Item, Integer> e : charges.entrySet()) {
-            if (!fuel.containsKey(e.getKey()) && e.getValue() > 0) {
-                sb.append(BuiltInRegistries.ITEM.getKey(e.getKey())).append("=0=").append(e.getValue()).append(';');
-            }
-        }
-        if (!sb.isEmpty()) out.putString("Fuel", sb.toString());
+        String fuel = tank.save();
+        if (!fuel.isEmpty()) out.putString("Fuel", fuel);
     }
 
     @Override
@@ -382,20 +341,6 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         } catch (IllegalArgumentException e) {
             owner = null;
         }
-        fuel.clear();
-        charges.clear();
-        for (String part : in.getStringOr("Fuel", "").split(";")) {
-            String[] f = part.split("=");
-            if (f.length != 3) continue;
-            Identifier id = Identifier.tryParse(f[0]);
-            if (id == null) continue;
-            Item item = BuiltInRegistries.ITEM.getValue(id);
-            try {
-                int n = Integer.parseInt(f[1]), c = Integer.parseInt(f[2]);
-                if (n > 0) fuel.put(item, n);
-                if (c > 0) charges.put(item, c);
-            } catch (NumberFormatException ignored) {
-            }
-        }
+        tank.load(in.getStringOr("Fuel", ""));
     }
 }

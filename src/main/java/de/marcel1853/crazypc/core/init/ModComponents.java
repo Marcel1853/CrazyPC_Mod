@@ -27,6 +27,11 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BLADE_ID =
             COMPONENTS.registerComponentType("blade_id", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Welt, die sich ein Dimensionssplitter gemerkt hat. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>>> DIMENSION =
+            COMPONENTS.registerComponentType("dimension", b -> b.persistent(net.minecraft.resources.ResourceKey.codec(Registries.DIMENSION))
+                    .networkSynchronized(net.minecraft.resources.ResourceKey.streamCodec(Registries.DIMENSION)));
+
     /** Name (Label) eines Server-Einschubs. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> BLADE_LABEL =
             COMPONENTS.registerComponentType("blade_label", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));

@@ -13,6 +13,8 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Kein Echo: Der Sprecher hört sich normalerweise nicht selbst, wer höchstens 8 Blöcke neben ihm steht, hört ihn nur direkt, alle anderen nur aus der lautesten Box
 - [x] Fenster mit Schalter, Umkreis (1–8 Blöcke), Lautstärke, „Musik beim Sprechen leiser“ und Mithören zum Ausprobieren; eigener Regler im Menü des Voice-Chats
 - [x] Gegen heimliches Abhören: roter Ring, Hinweis an den Sprecher; Stimmen aus geschlossenen Gruppen werden nicht übertragen
+- [x] Fehler behoben: Der Regler hieß „Mikrofon (CrazyPC)“, die Voice-Mod erlaubt nur 16 Zeichen und warf jeden beim Beitreten raus. Jetzt „Mikrofon“, `mikrofon_stimme` prüft die Länge
+- [x] In beiden Fassungen mit eingebauter Voice-Mod beigetreten und mit künstlicher Stimme gemessen (`tools/spiel/stimmtest.sh`)
 - [x] Ereignis `microphone`, Methoden in Lua, Wiki, Rezept. Tests `mikrofon_durchsage`, `mikrofon_stimme`
 
 ## Endersender für jede Welt und Mod-API (Marcel, 26.12.2026)

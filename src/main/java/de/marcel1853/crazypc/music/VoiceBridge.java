@@ -13,6 +13,10 @@ import java.util.List;
  * {@link #impl}; dann laufen Lieder als Sprachkanal an Radio und Boxen. Spieler ohne Voice-Chat bekommen weiter die Datei.
  */
 public final class VoiceBridge {
+    /** Eigene Regler im Menü der Voice-Mod. Mehr als 16 Zeichen je Text lässt sie nicht zu, sonst fliegt jeder beim Beitreten raus. */
+    public static final int MAX_CATEGORY = 16;
+    public static final String RADIO_ID = "crazypc_radio", RADIO_NAME = "Radio (CrazyPC)", MIC_ID = "crazypc_mic", MIC_NAME = "Mikrofon";
+
     private VoiceBridge() {
     }
 

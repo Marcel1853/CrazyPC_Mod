@@ -8,11 +8,14 @@ import de.marcel1853.crazypc.microphone.MicSound;
 import de.marcel1853.crazypc.microphone.MicStandBlock;
 import de.marcel1853.crazypc.microphone.MicrophoneBlockEntity;
 import de.marcel1853.crazypc.station.StationBlock;
+import de.marcel1853.crazypc.music.VoiceBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 /** Mikrofon: wann es bereit ist, wer was aus welcher Box hört, Lua und die Lautstärke der Stimme. */
 final class MicrophoneTests {
@@ -105,6 +108,9 @@ final class MicrophoneTests {
 
     /** Lauter ohne hartes Abschneiden, leiser genau im Verhältnis. */
     static void stimme(GameTestHelper h) {
+        for (String s : List.of(VoiceBridge.RADIO_ID, VoiceBridge.RADIO_NAME, VoiceBridge.MIC_ID, VoiceBridge.MIC_NAME)) {
+            h.assertTrue(s.length() <= VoiceBridge.MAX_CATEGORY, "zu lang für die Voice-Mod: " + s);
+        }
         short[] in = {0, 1000, -1000, 20000, 32767, -32768};
         short[] half = MicSound.amplify(in, 0.5f), twice = MicSound.amplify(in, 2);
         h.assertTrue(half[0] == 0 && Math.abs(half[1] - 500) <= 1 && Math.abs(half[3] - 10000) <= 1, "leiser: " + half[1] + " " + half[3]);

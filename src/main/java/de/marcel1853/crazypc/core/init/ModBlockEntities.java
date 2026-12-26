@@ -87,6 +87,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("sensor_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.SensorStation::new, ModBlocks.SENSOR_STATION.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PowerMeter>> POWER_METER =
             BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.microphone.MicrophoneBlockEntity>> MICROPHONE =
+            BLOCK_ENTITIES.register("microphone", () -> new BlockEntityType<>(de.marcel1853.crazypc.microphone.MicrophoneBlockEntity::new, ModBlocks.MICROPHONE.get(), ModBlocks.MICROPHONE_STAND.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.expansion.ExpansionUnit>> EXPANSION_UNIT =
             BLOCK_ENTITIES.register("expansion_unit", () -> new BlockEntityType<>(de.marcel1853.crazypc.expansion.ExpansionUnit::new, ModBlocks.EXPANSION_UNIT.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PlayerLocker>> PLAYER_LOCKER =

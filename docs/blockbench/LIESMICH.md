@@ -31,3 +31,5 @@ verschieben.
 - `erweiterungsblock.bbmodel` – Erweiterungsblock aus und an (`design_expansion.py`)
 - `boxen_entwurf.bbmodel` – alle Boxen (`design_boxes.py`)
 - `boxen_bewegt.bbmodel` – die beweglichen Membranen der Boxen, `…_hoch` sind die Hochtöner (`design_boxes.py`)
+- `mikrofon.bbmodel` – Mikrofon aus und bereit (`design_microphone.py`)
+- `mikrofonstaender.bbmodel` – Mikrofonständer, in Blockbench gezeichnet und **Quelle der Wahrheit**, `design_microphone.py` übernimmt ihn

@@ -176,6 +176,9 @@ public final class CrazyGameTests {
             add(r, "box_klang", BoxTests::klang);
             add(r, "box_takt", BoxTests::takt);
             add(r, "ton_lagen", SoundTests::lagen);
+            add(r, "mikrofon_durchsage", MicrophoneTests::durchsage);
+            add(r, "mikrofon_stimme", MicrophoneTests::stimme);
+            add(r, "mikrofon_staender", MicrophoneTests::staender);
             add(r, "ton_lautheit", SoundTests::lautheit);
             add(r, "ton_server", SoundTests::server);
             add(r, "erweiterung_karten", ExpansionTests::cards);

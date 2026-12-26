@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "crazypc:microphone_stand",
+        "state": {
+          "upper": "false"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:microphone_stand"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "crazypc:blocks/microphone_stand"
+}

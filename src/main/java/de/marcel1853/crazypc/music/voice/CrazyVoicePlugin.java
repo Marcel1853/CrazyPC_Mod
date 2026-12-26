@@ -12,7 +12,7 @@ import de.maxhenkel.voicechat.api.events.VoicechatServerStoppedEvent;
 /** Wird von Simple Voice Chat gefunden und geladen (nur wenn die Mod installiert ist). */
 @ForgeVoicechatPlugin
 public class CrazyVoicePlugin implements VoicechatPlugin {
-    public static final String CATEGORY = "crazypc_radio";
+    public static final String CATEGORY = "crazypc_radio", MICROPHONE = "crazypc_mic";
 
     private volatile @org.jspecify.annotations.Nullable VoiceRadio radio;
 
@@ -28,11 +28,18 @@ public class CrazyVoicePlugin implements VoicechatPlugin {
             api.registerVolumeCategory(api.volumeCategoryBuilder().setId(CATEGORY).setName("Radio (CrazyPC)")
                     .setNameTranslationKey("voicechat.crazypc.radio").setDescription("Musik aus CrazyPC-Radios")
                     .setDescriptionTranslationKey("voicechat.crazypc.radio.description").build());
+            api.registerVolumeCategory(api.volumeCategoryBuilder().setId(MICROPHONE).setName("Mikrofon (CrazyPC)")
+                    .setNameTranslationKey("voicechat.crazypc.microphone").setDescription("Stimmen aus CrazyPC-Boxen")
+                    .setDescriptionTranslationKey("voicechat.crazypc.microphone.description").build());
             VoiceBridge.set(radio = new VoiceRadio(api));
             CrazyPC.LOGGER.info("Simple Voice Chat gefunden: Radio-Musik läuft über den Voice-Chat");
         });
         events.registerEvent(de.maxhenkel.voicechat.api.events.ClientReceiveSoundEvent.LocationalSound.class, OwnSound::receive);
-        events.registerEvent(VoicechatServerStoppedEvent.class, e -> VoiceBridge.set(radio = null));
+        events.registerEvent(VoicechatServerStoppedEvent.class, e -> {
+            VoiceRadio r = radio;
+            VoiceBridge.set(radio = null);
+            if (r != null) r.mic.close();
+        });
         events.registerEvent(de.maxhenkel.voicechat.api.events.MicrophonePacketEvent.class, e -> {
             VoiceRadio r = radio;
             if (r != null) r.microphone(e);

@@ -25,7 +25,7 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **Türen und Zutritt:** Kartenleser, Keycards und Nummernpad.
 - **Eisenbahn:** Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles von deinem Programm gesteuert.
 - **Kühlung für Große:** Pumpen, Radiatoren, Tanks und Kühlflüssigkeit für ganze Serverräume.
-- **Erfolge:** 32 Stück führen dich vom ersten Zinnerz bis zum eigenen Rechenzentrum.
+- **Erfolge:** Über 30 Stück führen dich vom ersten Zinnerz bis zum eigenen Rechenzentrum.
 - **Ausstellung:** `/crazypc showcase` baut eine Ausstellung mit allen Blöcken und laufenden Beispielprogrammen (braucht Operator-Rechte und eine leere, ebene Fläche).
 
 ## Gut zu wissen

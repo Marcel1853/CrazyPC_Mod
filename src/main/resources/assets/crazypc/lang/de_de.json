@@ -598,6 +598,8 @@
   "advancements.crazypc.high_end.description": "Trage CPU, RAM, Grafikkarte der Stufe 3 und eine NVMe-SSD bei dir",
   "advancements.crazypc.burnt.title": "Das riecht verbrannt",
   "advancements.crazypc.burnt.description": "Hole ein durchgebranntes Bauteil aus einem Computer",
+  "advancements.crazypc.crash.title": "Blau machen",
+  "advancements.crazypc.crash.description": "Steh daneben, wenn ein Computer mit HDD abstürzt",
   "advancements.crazypc.water_cooling.title": "Bleib cool",
   "advancements.crazypc.water_cooling.description": "Stelle einen Wasserkühler her",
   "advancements.crazypc.coolant.title": "Eiskalt berechnet",

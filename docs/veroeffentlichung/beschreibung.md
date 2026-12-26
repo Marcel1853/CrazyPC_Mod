@@ -25,7 +25,7 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Doors and access:** card reader, keycards and keypad.
 - **Railroad:** switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program.
 - **Serious cooling:** pumps, radiators, tanks and coolant for whole server rooms.
-- **Advancements:** 32 of them lead you from the first tin ore to your own data center.
+- **Advancements:** more than 30 of them lead you from the first tin ore to your own data center.
 - **Showcase:** `/crazypc showcase` builds an exhibition with all blocks and running example programs (needs operator rights and an empty, flat area).
 
 ## Good to know

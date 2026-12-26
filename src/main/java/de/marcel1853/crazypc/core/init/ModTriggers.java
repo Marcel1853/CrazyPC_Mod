@@ -21,7 +21,7 @@ public final class ModTriggers {
     private ModTriggers() {
     }
 
-    public static final String BOOT = "boot", PROGRAM = "program", BLUEPRINT = "blueprint", CALL = "call";
+    public static final String BOOT = "boot", PROGRAM = "program", BLUEPRINT = "blueprint", CALL = "call", CRASH = "crash";
 
     private static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, CrazyPC.MODID);
     private static final DeferredHolder<CriterionTrigger<?>, ActionTrigger> ACTION = TRIGGERS.register("action", ActionTrigger::new);

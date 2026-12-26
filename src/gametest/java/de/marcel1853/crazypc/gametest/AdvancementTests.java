@@ -25,7 +25,7 @@ final class AdvancementTests {
     static void erfolge(GameTestHelper h) {
         List<AdvancementHolder> all = h.getLevel().getServer().getAdvancements().getAllAdvancements().stream()
                 .filter(a -> a.id().getNamespace().equals(CrazyPC.MODID)).toList();
-        h.assertTrue(all.size() == 32, "geladen: " + all.size());   // Anzahl aus tools/assets/gen_advancements.py
+        h.assertTrue(all.size() == 33, "geladen: " + all.size());   // Anzahl aus tools/assets/gen_advancements.py
         for (AdvancementHolder a : all) {
             h.assertTrue(a.value().display().isPresent(), a.id() + " ohne Anzeige");
             h.assertTrue(a.id().getPath().equals("root") == a.value().parent().isEmpty(), a.id() + ": falscher Vorgänger");
@@ -52,6 +52,13 @@ final class AdvancementTests {
                     java.util.concurrent.locks.LockSupport.parkNanos(2_000_000);
                 }
                 h.assertTrue(done(h, p, "program"), "Programm gespeichert, kein Erfolg");
+            });
+            withPlayer(h, p -> {
+                be.getComputer().hddCrash();
+                h.assertFalse(done(h, p, "crash"), "Absturz zählt auch von weit weg");
+                p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pc)).add(3, 0, 0));
+                be.getComputer().hddCrash();
+                h.assertTrue(done(h, p, "crash"), "Absturz daneben, kein Erfolg");
             });
             h.succeed();
         });

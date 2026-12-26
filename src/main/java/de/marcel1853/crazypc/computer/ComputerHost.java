@@ -52,6 +52,10 @@ public interface ComputerHost {
     default void programSaved() {
     }
 
+    /** Die HDD ist abgestürzt: Wer danebensteht, bekommt den Erfolg. */
+    default void hddCrashed() {
+    }
+
     /** -1 = eigener Computerblock, 0–3 = Einschub im Server-Rack. */
     int hostSlot();
 

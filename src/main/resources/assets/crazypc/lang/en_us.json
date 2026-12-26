@@ -598,6 +598,8 @@
   "advancements.crazypc.high_end.description": "Carry a tier 3 CPU, RAM and graphics card and an NVMe SSD",
   "advancements.crazypc.burnt.title": "Something Smells Burnt",
   "advancements.crazypc.burnt.description": "Take a burnt-out part out of a computer",
+  "advancements.crazypc.crash.title": "Feeling Blue",
+  "advancements.crazypc.crash.description": "Stand nearby when a computer with an HDD crashes",
   "advancements.crazypc.water_cooling.title": "Stay Cool",
   "advancements.crazypc.water_cooling.description": "Craft a water block",
   "advancements.crazypc.coolant.title": "Ice-Cold Calculation",

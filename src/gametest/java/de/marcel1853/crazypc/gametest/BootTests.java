@@ -1,0 +1,67 @@
+package de.marcel1853.crazypc.gametest;
+
+import de.marcel1853.crazypc.block.ComputerBlockEntity;
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.PartKind;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+
+/** Hochfahren dauert je nach Laufwerk verschieden lang. */
+final class BootTests {
+    private BootTests() {
+    }
+
+    private static Computer computer(GameTestHelper h, BlockPos pos, int drive, PartKind kind) {
+        ComputerBlockEntity be = TestRig.computer(h, pos, drive);
+        ItemStack s = TestRig.part(kind);
+        s.set(ModComponents.DRIVE_ID.get(), drive);
+        be.getParts().setItem(ComputerBlockEntity.SLOT_STORAGE, s);
+        TestRig.power(h, pos);
+        return be.getComputer();
+    }
+
+    /** NVMe vor SSD vor HDD; Eingaben beim Hochfahren bleiben erhalten; Ausschalten bricht ab. */
+    static void dauer(GameTestHelper h) {
+        Computer nvme = computer(h, new BlockPos(1, 2, 1), 9951, PartKind.NVME);
+        Computer ssd = computer(h, new BlockPos(3, 2, 1), 9952, PartKind.SSD);
+        Computer hdd = computer(h, new BlockPos(5, 2, 1), 9953, PartKind.HDD);
+        Computer off = computer(h, new BlockPos(1, 2, 4), 9954, PartKind.HDD);
+        h.runAfterDelay(5, () -> {
+            for (Computer c : new Computer[]{nvme, ssd, hdd, off}) c.powerOn();
+            h.assertTrue(hdd.isOn() && hdd.isBooting(), "HDD fährt nicht hoch");
+            hdd.queueEvent("crazyos_run", "echo angekommen");
+            hdd.queueEvent("redstone");
+        });
+        h.runAfterDelay(25, () -> {
+            h.assertTrue(TestRig.screenContains(hdd.terminal, "HDD"), "Startbild fehlt: " + TestRig.screen(hdd.terminal));
+            off.shutdown();
+            h.assertTrue(!off.isOn() && !off.isBooting(), "Ausschalten bricht das Hochfahren nicht ab");
+        });
+        h.runAfterDelay(43, () -> h.assertTrue(!nvme.isBooting() && ssd.isBooting(), "nach 38 Ticks: NVMe fertig, SSD noch nicht"));
+        h.runAfterDelay(65, () -> h.assertTrue(!ssd.isBooting() && hdd.isBooting(), "nach 60 Ticks: SSD fertig, HDD noch nicht"));
+        h.runAfterDelay(130, () -> h.succeedWhen(() -> {
+            h.assertTrue(!hdd.isBooting() && !off.isOn(), "HDD nach 125 Ticks noch nicht fertig");
+            h.assertTrue(TestRig.screenContains(hdd.terminal, "angekommen"), "Eingabe verloren: " + TestRig.screen(hdd.terminal));
+        }));
+    }
+
+    /** Ohne Festplatte: mit Startdiskette am längsten, ganz ohne Medium kurz. */
+    static void diskette(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        ComputerBlockEntity be = TestRig.computer(h, pos, 9955);
+        be.getParts().setItem(ComputerBlockEntity.SLOT_STORAGE, ItemStack.EMPTY);
+        TestRig.power(h, pos);
+        TestRig.writeFile(h, 9956, "startup.lua", "print('von Diskette')");
+        h.setBlock(pos.east(), de.marcel1853.crazypc.core.init.ModBlocks.DISK_DRIVE.get());
+        ItemStack disk = new ItemStack(de.marcel1853.crazypc.core.init.ModItems.FLOPPY_DISK.get());
+        disk.set(ModComponents.DRIVE_ID.get(), 9956);
+        PortTests.be(h, pos.east(), de.marcel1853.crazypc.block.DiskDriveBlockEntity.class).insert(disk);
+        Computer c = be.getComputer();
+        h.runAfterDelay(5, c::powerOn);
+        h.runAfterDelay(140, () -> h.assertTrue(c.isBooting(), "Diskette startet zu schnell: " + TestRig.screen(c.terminal)));
+        h.runAfterDelay(170, () -> h.succeedWhen(() ->
+                h.assertTrue(TestRig.screenContains(c.terminal, "von Diskette"), "Autostart von Diskette fehlt: " + TestRig.screen(c.terminal))));
+    }
+}

@@ -77,7 +77,7 @@ public final class ServerList {
         switch (action) {
             case START -> {
                 if (c.isOn()) return false;
-                c.turnOn();
+                c.powerOn();
             }
             case STOP -> {
                 if (!c.isOn()) return false;

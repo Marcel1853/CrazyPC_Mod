@@ -4,11 +4,13 @@ Auf der Festplatte liegen alle Dateien deines Computers – Programme, Notizen, 
 @items crazypc:hdd crazypc:ssd crazypc:nvme
 
 ## Welche passt zu dir?
-| Art | Größe | Tempo | Besonderheit |
-|---|---|---|---|
-| HDD | 2 MB | langsam | viel Platz für wenig Geld |
-| SSD | 1 MB | schnell | kühl und sparsam |
-| NVMe-SSD | 4 MB | am schnellsten | wird warm |
+| Art | Größe | Tempo | Hochfahren | Besonderheit |
+|---|---|---|---|---|
+| HDD | 2 MB | langsam | 6 Sekunden | viel Platz für wenig Geld, rattert beim Start |
+| SSD | 1 MB | schnell | 2,5 Sekunden | kühl, sparsam und lautlos |
+| NVMe-SSD | 4 MB | am schnellsten | 1,5 Sekunden | lautlos, wird warm |
+
+Ohne Festplatte startet der Computer auch von einer Diskette mit `startup.lua`. Das dauert 8 Sekunden. Was du beim Hochfahren tippst, kommt danach in der Shell an. In den Einstellungen der Mod schaltet `bootTime` die Wartezeit ab.
 
 > Tipp: Die Dateien bleiben auf dem Bauteil. Baust du die Festplatte in einen anderen Computer, nimmst du alles mit.
 

@@ -4,11 +4,13 @@ The storage drive holds all of your computer's files – programs, notes, save g
 @items crazypc:hdd crazypc:ssd crazypc:nvme
 
 ## Which one suits you?
-| Type | Size | Speed | Special |
-|---|---|---|---|
-| HDD | 2 MB | slow | lots of space for little money |
-| SSD | 1 MB | fast | cool and economical |
-| NVMe SSD | 4 MB | fastest | gets warm |
+| Type | Size | Speed | Boot time | Special |
+|---|---|---|---|---|
+| HDD | 2 MB | slow | 6 seconds | lots of space for little money, rattles at startup |
+| SSD | 1 MB | fast | 2.5 seconds | cool, economical and silent |
+| NVMe SSD | 4 MB | fastest | 1.5 seconds | silent, gets warm |
+
+Without a storage drive, the computer also boots from a floppy disk with `startup.lua`. That takes 8 seconds. Whatever you type while it boots reaches the shell afterwards. The setting `bootTime` of the mod turns the waiting time off.
 
 > Tip: The files stay on the part. If you put the drive into another computer, you take everything with you.
 

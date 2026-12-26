@@ -15,6 +15,10 @@ public final class ModSounds {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> COMPUTER_START = sound("computer_start");
     public static final DeferredHolder<SoundEvent, SoundEvent> COMPUTER_SHUTDOWN = sound("computer_shutdown");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COMPUTER_POWER = sound("computer_power");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HDD_SPINUP = sound("hdd_spinup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HDD_SEEK = sound("hdd_seek");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FLOPPY_READ = sound("floppy_read");
     public static final DeferredHolder<SoundEvent, SoundEvent> DISK_INSERT = sound("disk_insert");
     public static final DeferredHolder<SoundEvent, SoundEvent> DISK_EJECT = sound("disk_eject");
     public static final DeferredHolder<SoundEvent, SoundEvent> BEEP = sound("beep");

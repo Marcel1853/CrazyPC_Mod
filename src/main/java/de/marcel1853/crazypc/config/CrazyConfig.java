@@ -14,6 +14,7 @@ public final class CrazyConfig {
     private static final ModConfigSpec.BooleanValue ENERGY;
     private static final ModConfigSpec.BooleanValue INTERFACES;
     private static final ModConfigSpec.BooleanValue PART_DAMAGE;
+    private static final ModConfigSpec.BooleanValue BOOT_TIME;
     private static final ModConfigSpec.BooleanValue ENET_CHUNKS;
     private static final ModConfigSpec.IntValue ENET_CHUNK_LIMIT;
     private static final ModConfigSpec.BooleanValue INTERNET;
@@ -34,6 +35,8 @@ public final class CrazyConfig {
         ENERGY = b.comment("Computer brauchen Energie (FE/RF).", "Computers need energy (FE/RF).").define("energyEnabled", true);
         INTERFACES = b.comment("Neue Computer haben nur die klassische Oberfläche; weitere kommen mit den Oberflächen-Sticks.", "New computers only have the classic interface; interface sticks add more.")
                 .define("unlockInterfaces", true);
+        BOOT_TIME = b.comment("Hochfahren dauert je nach Laufwerk (NVMe am kürzesten, Diskette am längsten). Aus: sofort bereit.",
+                "Booting takes time depending on the drive (NVMe shortest, floppy disk longest). Off: ready at once.").define("bootTime", true);
         b.pop();
         b.comment("Ender-Netz (Funk) / Ender net (radio)").push("enet");
         ENET_CHUNKS = b.comment("Sendemast und Ender-Sender halten ihren Chunk geladen, solange sie Strom haben.", "Radio masts and ender transmitters keep their chunk loaded while powered.")
@@ -76,6 +79,10 @@ public final class CrazyConfig {
 
     public static boolean partDamage() {
         return get(PART_DAMAGE, true);
+    }
+
+    public static boolean bootTime() {
+        return get(BOOT_TIME, true);
     }
 
     public static boolean interfacesLocked() {

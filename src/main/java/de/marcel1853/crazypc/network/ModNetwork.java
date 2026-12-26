@@ -87,7 +87,7 @@ public final class ModNetwork {
             case ComputerActionPayload.TERMINATE -> c.queueEvent("terminate");
             case ComputerActionPayload.REBOOT -> c.reboot();
             case ComputerActionPayload.SHUTDOWN -> c.shutdown();
-            case ComputerActionPayload.TURN_ON -> c.turnOn();
+            case ComputerActionPayload.TURN_ON -> c.powerOn();
             case ComputerActionPayload.MOUSE_CLICK -> pointer(c, "mouse_click", p, player);
             case ComputerActionPayload.MOUSE_UP -> pointer(c, "mouse_up", p, player);
             case ComputerActionPayload.MOUSE_DRAG -> pointer(c, "mouse_drag", p, player);

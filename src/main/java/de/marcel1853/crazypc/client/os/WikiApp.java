@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.client.os;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.client.wiki.WikiView;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
@@ -7,10 +9,15 @@ import net.minecraft.client.input.KeyEvent;
 
 /** CrazyOS-App „Wiki“: dieselben Seiten wie das Handbuch-Item. */
 public class WikiApp extends OsApp {
-    private final WikiView view = new WikiView();
+    private final WikiView view = new WikiView(this::openWeb);
 
     public WikiApp(DesktopScreen os) {
         super(os);
+    }
+
+    /** Eigener Dialog: Minecrafts Rückfrage würde CrazyOS schließen, und Ungespeichertes ginge verloren. */
+    private void openWeb(java.net.URI uri) {
+        os.confirm(tr("Im Browser öffnen?"), uri.toString(), tr("Öffnen"), () -> com.mojang.blaze3d.Blaze3D.openUri(uri));
     }
 
     @Override

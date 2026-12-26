@@ -57,6 +57,8 @@ blueprint | Blueprint-Editor | crazypc:cpu_3
 programme | Befehle im Terminal | crazypc:keyboard
 ## Programmieren
 lua | Lua in 5 Minuten | crazypc:manual
+sprache | Die Sprache Lua | crazypc:manual
+funktionen | Lua-Funktionen | minecraft:bookshelf
 term | term – Bildschirm | crazypc:monitor
 fs | fs – Dateien | crazypc:usb_stick_2
 ereignisse | Ereignisse | crazypc:keyboard

@@ -8,8 +8,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 
+import java.net.URI;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.function.Consumer;
 
 /**
  * Das Wiki als Bedienfläche im Stil von CrazyOS: links {@link WikiSidebar}, rechts Kopfzeile und Seite mit Links,
@@ -35,6 +37,13 @@ public class WikiView {
     private WikiLayout.Copy copied;
     private long copiedUntil;
 
+    private final Consumer<URI> openWeb;
+
+    /** openWeb fragt nach und öffnet dann eine Internetseite. */
+    public WikiView(Consumer<URI> openWeb) {
+        this.openWeb = openWeb;
+    }
+
     public void layout(int x, int y, int w, int h) {
         this.x = x;
         this.y = y;
@@ -48,6 +57,10 @@ public class WikiView {
     }
 
     public void open(String id) {
+        if (id != null && id.startsWith("https://")) {
+            openWeb.accept(URI.create(id));
+            return;
+        }
         if (id == null || id.isEmpty() || !WikiPages.all().containsKey(id) || id.equals(current)) return;
         history.push(current);
         show(id);
@@ -165,6 +178,7 @@ public class WikiView {
             }
             case WikiLayout.Text t -> {
                 boolean hov = t.link() != null && inPage && overText(t, mx, my);
+                if (hov && t.link().startsWith("https://")) hoverText = t.link();
                 int color = hov ? Theme.TEXT : t.color();
                 if (t.scale() == 1f) {
                     g.text(font, t.text(), ox + t.x(), oy + t.y(), color, false);

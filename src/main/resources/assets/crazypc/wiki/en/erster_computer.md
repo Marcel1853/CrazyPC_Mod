@@ -8,7 +8,9 @@ From raw materials to your first own program.
 5. **Start writing.** In the terminal type `edit hello.lua` – and off you go.
 
 ## Parts you need at least
-@items crazypc:cpu_1 crazypc:ram_1 crazypc:ssd
+@items crazypc:cpu_1 crazypc:ram_1 crazypc:hdd
+
+The HDD is the simplest [storage drive](speicher): you craft it right at the crafting table. An SSD boots faster but needs an assembler.
 
 A [graphics card](gpu) is not required. But it brings colors and pixel graphics – at the latest for games you'll want one.
 
@@ -26,4 +28,4 @@ hello
 
 > Tip: If a program hangs, **Ctrl+T** stops it.
 
-Learn how to continue in [Lua in 5 Minutes](lua).
+Learn how to continue in [Lua in 5 Minutes](lua). Everything about the programming language is in [The Lua Language](sprache).

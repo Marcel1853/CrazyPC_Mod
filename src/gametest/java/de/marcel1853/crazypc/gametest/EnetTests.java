@@ -153,7 +153,7 @@ final class EnetTests {
                 "data merge block " + p.getX() + " " + p.getY() + " " + p.getZ() + " {Fuel:\"" + fuel + "\"}");
     }
 
-    /** Dimensionssplitter: Rechtsklick merkt sich die Welt; eine andere überschreibt er nur beim Schleichen. */
+    /** Weltensplitter: Rechtsklick merkt sich die Welt; eine andere überschreibt er nur beim Schleichen. */
     static void splitter(GameTestHelper h) {
         var player = h.makeMockServerPlayerInLevel();
         player.setItemInHand(InteractionHand.MAIN_HAND, shard(null, 5));

@@ -49,18 +49,18 @@ Ender-Sender erreichen alle anderen Ender-Sender in derselben Welt kostenlos. Da
 | Nether | Lohenrute |
 | End | Enderperle |
 | Oberwelt | Grasblock |
-| jede andere Welt, auch aus Mods | Dimensionssplitter |
+| jede andere Welt, auch aus Mods | Weltensplitter |
 
 Ein Stück reicht für 16 Nachrichten. Für mehrere Welten stellst du **mehrere Sender** auf: Stehen sie in derselben Welt, geben sie sich Nachrichten gegenseitig weiter. Empfangen kann jeder Sender aus allen Welten. Damit eine Antwort zurückkommt, braucht der Sender drüben den Gegenstand für deine Welt.
 
 Rechtsklick öffnet das Fenster: Dort siehst du Ziel, übrige Nachrichten, Strom, andere Ender-Sender und den Briefkasten und schaltest das Weiterleiten an und aus. Schneller geht es ohne Fenster: Rechtsklick mit dem Gegenstand füllt nach (ein anderer kommt dafür heraus), Schleichen + Rechtsklick holt alles wieder heraus.
 
-### Dimensionssplitter
-Der Splitter führt in jede Welt. Vier Stück stellst du aus einer Enderperle und drei Amethystscherben her. Nimm ihn mit dorthin und mach einen **Rechtsklick**: Der ganze Stapel merkt sich diese Welt. Danach legst du ihn zu Hause in den Ender-Sender. Schleichen + Rechtsklick in einer anderen Welt stellt ihn um.
+### Weltensplitter
+Der Splitter führt in jede Welt. Vier Stück stellst du aus einer Enderperle und drei Amethystscherben her. Nimm ihn mit dorthin und mach einen **Rechtsklick**: Der ganze Stapel merkt sich diese Welt, und in der Beschreibung steht, wohin er sendet. Danach legst du ihn zu Hause in den Ender-Sender. Schleichen + Rechtsklick in einer anderen Welt stellt ihn um.
 
 @items crazypc:dimension_shard
 
-> Tipp für Modpacks: Datenpakete können jeder Welt einen eigenen Gegenstand geben – eine Datei in `data/<name>/crazypc/enet_fuel/`, z. B. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. Bei `"count": 0` wird er nicht verbraucht. `"dimension": "*"` legt fest, wie weit der Dimensionssplitter reicht.
+> Tipp für Modpacks: Datenpakete können jeder Welt einen eigenen Gegenstand geben – eine Datei in `data/<name>/crazypc/enet_fuel/`, z. B. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. Bei `"count": 0` wird er nicht verbraucht. `"dimension": "*"` legt fest, wie weit der Weltensplitter reicht.
 
 ## Chunks und Briefkasten
 Sendemast und Ender-Sender halten **ihren Chunk geladen**, solange sie laufen (kostet 25 FE/t extra). Je Spieler geht das bei höchstens 4 Geräten; in der Konfiguration (`enet.chunkLoading`, `enet.chunkLimit`) lässt sich das ändern.

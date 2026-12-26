@@ -149,4 +149,4 @@ A data pack gives a world its own item: `data/<name>/crazypc/enet_fuel/<file>.js
 {"dimension": "yourmod:moon", "item": "yourmod:moon_stone", "count": 1, "messages": 16}
 ```
 
-Without such a file every world works with the dimension shard.
+Without such a file every world works with the world shard.

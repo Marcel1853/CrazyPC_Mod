@@ -149,4 +149,4 @@ Ein Datenpaket gibt einer Welt ihr eigenes Item: `data/<name>/crazypc/enet_fuel/
 {"dimension": "deinemod:mond", "item": "deinemod:mondstein", "count": 1, "messages": 16}
 ```
 
-Ohne so eine Datei geht jede Welt mit dem Dimensionssplitter.
+Ohne so eine Datei geht jede Welt mit dem Weltensplitter.

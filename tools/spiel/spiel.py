@@ -5,6 +5,7 @@ Gesendet wird nur, wenn das Minecraft-Fenster wirklich vorne ist. Braucht wmctrl
   spiel.py cmd "/time set noon" …    Befehle oder Chat (höchstens 256 Zeichen), zeigt die Antworten
   spiel.py key Escape F1 …           Tasten nacheinander (Namen wie in X11)
   spiel.py text "print(1)"           Text einfügen
+  spiel.py move X Y                 nur zeigen, ohne Klick (Bildschirmkoordinaten)
   spiel.py click X Y [Taste]         Klick, 1 = links, 3 = rechts; X und Y zählen auf dem ganzen Bildschirm, nicht im Fenster
   spiel.py use                       Rechtsklick auf das, was man gerade ansieht
   spiel.py shot bild.png             Foto vom Spielfenster
@@ -82,6 +83,12 @@ def text(s):
     time.sleep(.08)
 
 
+def move(x, y):
+    front()
+    T.XTestFakeMotionEvent(D, -1, int(x), int(y), 0)
+    X.XFlush(D)
+
+
 def click(x=None, y=None, button=1):
     front()
     if x is not None:
@@ -136,7 +143,7 @@ if __name__ == "__main__":
             key(k)
     elif a == "use":
         click(button=3)
-    elif a in ("text", "click", "shot", "foto"):
+    elif a in ("text", "click", "move", "shot", "foto"):
         globals()[a](*r)
     else:
         sys.exit(__doc__)

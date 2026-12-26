@@ -9,7 +9,7 @@ Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 ## Endersender für jede Welt und Mod-API (Marcel, 26.12.2026)
 
 - [x] Jeder Ender-Sender sendet in genau eine andere Welt, das eingelegte Item bestimmt sie (Lohenrute, Enderperle, Grasblock). So bleibt das Fenster kurz, egal wie viele Welten ein Modpack hat
-- [x] Dimensionssplitter für Welten aus anderen Mods: merkt sich per Rechtsklick die Welt. Datenpakete können jeder Welt ein eigenes Item geben (`crazypc/enet_fuel`)
+- [x] Weltensplitter für Welten aus anderen Mods: merkt sich per Rechtsklick die Welt. Datenpakete können jeder Welt ein eigenes Item geben (`crazypc/enet_fuel`)
 - [x] Antworten, die ihren Empfänger schon erreicht haben, wandern nicht mehr in weitere Welten (kostete dort unnötig Treibstoff)
 - [x] Mod-API, Fassung 2: Programmiersprachen nach Dateiendung (`ProgramLanguage`), Editorfarben (`CodeStyle`), Zusatzbefehle für fremde Blöcke (`BlockCommands`)
 - [x] Anleitung `docs/MOD_API.md` (englisch) und `docs/MOD_API.de.md`, Beispiel-Mod `docs/beispiel-mod` (BASIC), läuft in den Spieltests als eigene Mod mit

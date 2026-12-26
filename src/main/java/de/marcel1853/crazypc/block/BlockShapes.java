@@ -35,6 +35,7 @@ public final class BlockShapes {
         add("computer", 0, 0, 0, 16, 16, 3.5, 1.5, 1.5, 3.5, 14.5, 14.5, 8, 5.5, 6, 8, 10.5, 12, 9.5,
                 4.5, 0, 3.5, 11.5, 1.25, 12.5, 7, 1.25, 8, 9, 6, 9.5);
         BOXES.put("advanced_computer", BOXES.get("computer"));
+        BOXES.put("creative_computer", BOXES.get("computer"));
         add("tower", 1, 0.5, 0.25, 15, 15.5, 15.5);
         add("monitor", 0, 0, 0, 16, 16, 3.5, 2, 2, 3.5, 14, 14, 6, 5.5, 6, 6, 10.5, 12, 8);
         add("monitor_stand", 4.5, 0, 4, 11.5, 0.75, 12.5, 5.5, 0.75, 5, 10.5, 1.25, 11.5, 7, 1.25, 8, 9, 9, 9.5);

@@ -37,7 +37,15 @@ public enum PartKind {
     FAN(Slot.COOLING, 1) {{ cooler(1.5, 2); }},
     HEATSINK(Slot.COOLING, 1) {{ cooler(0.8, 0); }},
     /** Wasserkühler: kühlt nur, wenn er über Wasserleitungen an einem laufenden Kreislauf hängt (siehe CoolingLoops). */
-    WATER_BLOCK(Slot.COOLING, 2) {{ cooler(0, 0); }};
+    WATER_BLOCK(Slot.COOLING, 2) {{ cooler(0, 0); }},
+
+    // ---- Nur im Kreativmodus: sehr stark, ohne Strom und Wärme, brennt nie durch ----
+    CREATIVE_CPU(Slot.CPU, 3) {{ cpu(60_000, 0, 0, 0); }},
+    CREATIVE_RAM(Slot.RAM, 3) {{ ram(524_288, 8 * 1024 * 1024, 256, 0); }},
+    CREATIVE_STORAGE(Slot.STORAGE, 3) {{ storage(64L * 1024 * 1024, 0, 1, 0); }},
+    CREATIVE_GPU(Slot.GPU, 3) {{ gpu(6, 9, 1_000_000, 32, 0, 0, 0); }},
+    CREATIVE_SOUND_CARD(Slot.SOUND, 3) {{ sound(32, 8, 0, 0, 0); }},
+    CREATIVE_COOLER(Slot.COOLING, 3) {{ cooler(50, 0); }};
 
     public enum Slot { CPU, RAM, STORAGE, COOLING, GPU, SOUND }
 
@@ -61,6 +69,10 @@ public enum PartKind {
     PartKind(Slot slot, int tier) {
         this.slot = slot;
         this.tier = tier;
+    }
+
+    public boolean creative() {
+        return name().startsWith("CREATIVE_");
     }
 
     void cpu(int steps, double feIdle, double feLoad, double heat) {

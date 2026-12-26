@@ -31,7 +31,7 @@ public final class ModItems {
     static {
         for (PartKind k : PartKind.values()) {
             PARTS.put(k, ITEMS.registerItem(k.name().toLowerCase(Locale.ROOT), p -> new PartItem(k, p),
-                    p -> p.stacksTo(16).rarity(k.tier >= 3 ? Rarity.RARE : k.tier == 2 ? Rarity.UNCOMMON : Rarity.COMMON)));
+                    p -> p.stacksTo(16).rarity(k.creative() ? Rarity.EPIC : k.tier >= 3 ? Rarity.RARE : k.tier == 2 ? Rarity.UNCOMMON : Rarity.COMMON)));
         }
     }
 
@@ -63,6 +63,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> COMPUTER = ITEMS.registerSimpleBlockItem(ModBlocks.COMPUTER);
     public static final DeferredItem<BlockItem> ADVANCED_COMPUTER = ITEMS.registerSimpleBlockItem(ModBlocks.ADVANCED_COMPUTER,
             p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> CREATIVE_COMPUTER = ITEMS.registerSimpleBlockItem(ModBlocks.CREATIVE_COMPUTER,
+            p -> p.rarity(Rarity.EPIC));
     public static final DeferredItem<BlockItem> TOWER = ITEMS.registerSimpleBlockItem(ModBlocks.TOWER);
     public static final DeferredItem<BlockItem> MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.MONITOR);
     public static final DeferredItem<BlockItem> ADVANCED_MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.ADVANCED_MONITOR);

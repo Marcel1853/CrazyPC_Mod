@@ -110,8 +110,8 @@ def pc_nbt(programm, gpu, kopf=""):
 
 
 def rechner(x, y, z, programm, gpu=2):
-    """Fertig eingerichteter, laufender Computer mit einem Programm aus rom/demos auf der Festplatte."""
-    assert os.path.exists(f"{RES}data/crazypc/lua/rom/demos/{programm.split()[0]}.lua") or programm == "tuer"
+    """Fertig eingerichteter, laufender Computer mit einem Programm aus lua/demos auf der Festplatte."""
+    assert os.path.exists(f"{RES}data/crazypc/lua/demos/{programm.split()[0]}.lua") or programm == "tuer"
     put(x, y - 1, z, "creative_energy")
     put(x, y, z, "computer", S, pc_nbt(programm, gpu))
 
@@ -264,7 +264,7 @@ fass(x + 2, z, "Schienen", ["crazypc:rail_switch 8", "crazypc:rail_sensor 8", "c
 
 # ---------------------------------------------------------------- 4 bis 3: Geräte
 x, z = stand(4, False, "Computer und Bildschirme", "blue")
-reihe(x, z, [(b, "", True) for b in ("computer", "advanced_computer", "tower", "server_rack", "server_console", "holo_console")] + ["monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor"], 3)
+reihe(x, z, [(b, "", True) for b in ("computer", "advanced_computer", "tower", "creative_computer", "server_rack", "server_console", "holo_console")] + ["monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor"], 3)
 x, z = stand(4, True, "Geräte", "pink")
 F = '{id:"crazypc:floppy_disk",count:1}'
 reihe(x, z, ["keyboard", ("disk_drive", "Disk:" + F), ("floppy_array", "Disk0:%s,Disk1:%s" % (F, F)), ("usb_hub", 'Disk0:{id:"crazypc:usb_stick_1",count:1}'), "speaker", "subwoofer", ("radio", "Play:0b", True), ("chunk_anchor", "", True)], 4)
@@ -333,7 +333,7 @@ for i, b in enumerate(("tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_
 # ---------------------------------------------------------------- 1: Teile, Leitungen
 bloecke = {f[:-5] for f in os.listdir(A + "blockstates")}
 teile = [f[:-5] for f in os.listdir(A + "items") if f[:-5] not in bloecke and nm(f[:-5])]
-FEST = "cpu ram gpu sound_card fan heatsink water_block coolant hdd ssd nvme floppy usb interface server_blade tablet keycard printout manual wrench facade pipe_computer conduit network_cable power_cable water_pipe item_pipe redstone".split()
+FEST = "creative cpu ram gpu sound_card fan heatsink water_block coolant hdd ssd nvme floppy usb interface server_blade tablet keycard printout manual wrench facade pipe_computer conduit network_cable power_cable water_pipe item_pipe redstone".split()
 teile.sort(key=lambda i: (next((k for k, f in enumerate(FEST) if i.startswith(f)), 99), i))
 x, z = stand(1, False, "Alle Teile (hinschauen zeigt den Namen)", "green")
 je = 33

@@ -100,7 +100,8 @@ final class EnergyHeatTests {
             if (h.getTick() > 5) TestAccess.setTemperature(be, 115);
         });
         h.runAfterDelay(6, () -> h.succeedWhen(() -> {
-            for (var k : de.marcel1853.crazypc.computer.PartKind.values()) {   // jede Art hat ihr eigenes kaputtes Teil
+            for (var k : de.marcel1853.crazypc.computer.PartKind.values()) {   // jede normale Art hat ihr eigenes kaputtes Teil
+                if (k.creative()) continue;
                 boolean cpu = k.slot == de.marcel1853.crazypc.computer.PartKind.Slot.CPU;
                 if ((ModItems.broken(k) == ModItems.BROKEN_PART.get()) != cpu) throw h.assertionException(Component.literal("Falsches kaputtes Teil: " + k));
             }

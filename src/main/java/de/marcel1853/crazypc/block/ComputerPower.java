@@ -35,7 +35,7 @@ final class ComputerPower {
         }
         if (be.tickCount % 20 == 0 && be.getLevel() != null) be.busUsage = BusPower.share(c, be.getLevel().getGameTime());
         be.energyUsage = hw.energyPerTick(c.getCpuLoadForEnergy(), c.gpu.load(), c.music.activeBoxes()) + be.busUsage;
-        if (!CrazyConfig.energyEnabled()) return;
+        if (!CrazyConfig.energyEnabled() || be.owner.creative()) return;
         be.energyDebt += be.energyUsage;
         int whole = (int) be.energyDebt;
         if (whole <= 0) return;
@@ -55,7 +55,7 @@ final class ComputerPower {
     }
 
     static void tickHeat(ComputerUnit be, ServerLevel level, Computer c) {
-        if (!CrazyConfig.heatEnabled()) {
+        if (!CrazyConfig.heatEnabled() || be.owner.creative()) {
             be.temperature = ComputerHeat.AMBIENT;
             return;
         }
@@ -104,7 +104,7 @@ final class ComputerPower {
         SimpleContainer parts = be.getParts();
         List<Integer> candidates = new ArrayList<>();
         for (int i = 0; i < parts.getContainerSize(); i++) {
-            if (parts.getItem(i).getItem() instanceof PartItem) {
+            if (parts.getItem(i).getItem() instanceof PartItem p && !p.kind.creative()) {
                 candidates.add(i);
                 if (i == ComputerUnit.SLOT_CPU) candidates.add(i);
             }

@@ -31,6 +31,6 @@ Ein verlassener CrazyPC-Bunker, selten in **Ebenen, Wäldern, Taigas und Wiesen*
 | 3 – Tresor | Tresortür (Knopf daneben), zwei Höhlenspinnen-Spawner, die Beutetruhe im Gitterkäfig |
 
 In der Tresortruhe liegt **mit etwas Glück (15 %) der Chunk-Anker**, dazu ein, zwei Computerteile und Rohstoffe. Die Fässer im Lager enthalten Kleinkram.
-Manchmal steckt dazwischen eine Diskette, ein USB-Stick oder eine HDD mit einem **fertigen Programm**; der Name steht am Item. Ob es hält, was der Name verspricht, merkst du erst beim Starten – kaputt geht davon nichts. Richtig gute Programme wie `radiosender` (siehe [ui](ui)) sind extrem selten: Vielleicht findest du in deiner Welt nie eins.
+Manchmal steckt dazwischen eine Diskette, ein USB-Stick oder eine HDD mit einem **fertigen Programm**; der Name steht am Item. Ob es hält, was der Name verspricht, merkst du erst beim Starten – kaputt geht davon nichts. Auch kleine Spiele und Vorführungen sind dabei, zum Beispiel `flatter` oder `viergewinnt`; die meisten brauchen einen Monitor oben auf dem Computer und eine Grafikkarte. Richtig gute Programme wie `radiosender` (siehe [ui](ui)) sind extrem selten: Vielleicht findest du in deiner Welt nie eins.
 
 > Tipp: Die meisten Geräte im Bunker sind nur leere Hüllen – brauchbare Technik musst du selbst bauen.

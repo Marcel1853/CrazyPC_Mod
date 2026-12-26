@@ -37,6 +37,10 @@ public final class ModBlocks {
             BLOCKS.registerBlock("computer", p -> new ComputerBlock(p, ComputerBlock.Kind.AIO), ModBlocks::machine);
     public static final DeferredBlock<ComputerBlock> ADVANCED_COMPUTER =
             BLOCKS.registerBlock("advanced_computer", p -> new ComputerBlock(p, ComputerBlock.Kind.ADVANCED), ModBlocks::machine);
+    /** Fertig bestückt mit Kreativ-Bauteilen, braucht keinen Strom. */
+    public static final DeferredBlock<ComputerBlock> CREATIVE_COMPUTER =
+            BLOCKS.registerBlock("creative_computer", p -> new ComputerBlock(p, ComputerBlock.Kind.CREATIVE),
+                    p -> p.mapColor(MapColor.COLOR_PURPLE).strength(-1.0f, 3600000.0f).sound(SoundType.METAL).noLootTable().noOcclusion());
     public static final DeferredBlock<ComputerBlock> TOWER =
             BLOCKS.registerBlock("tower", p -> new ComputerBlock(p, ComputerBlock.Kind.TOWER), ModBlocks::machine);
     public static final DeferredBlock<MonitorBlock> MONITOR =

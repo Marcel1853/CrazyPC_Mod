@@ -31,6 +31,6 @@ An abandoned CrazyPC bunker, rare in **plains, forests, taigas and meadows** of 
 | 3 – Vault | vault door (button next to it), two cave spider spawners, the loot chest in an iron-bar cage |
 
 With some luck **(15 %) the vault chest contains the chunk anchor**, plus one or two computer parts and materials. The barrels in the storage room hold odds and ends.
-Sometimes there is a floppy disk, USB stick or HDD with a **ready-made program** among it; the item shows its name. You only find out whether it keeps its promise when you start it – it never breaks anything. Really good programs like `radiosender` (see [ui](ui)) are extremely rare: you may never find one in your world.
+Sometimes there is a floppy disk, USB stick or HDD with a **ready-made program** among it; the item shows its name. You only find out whether it keeps its promise when you start it – it never breaks anything. There are small games and demos too, such as `flatter` or `viergewinnt`; most need a monitor on top of the computer and a graphics card. Really good programs like `radiosender` (see [ui](ui)) are extremely rare: you may never find one in your world.
 
 > Tip: Most devices in the bunker are just empty shells – you have to build useful tech yourself.

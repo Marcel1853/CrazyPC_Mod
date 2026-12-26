@@ -328,6 +328,180 @@
           "weight": 5700
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:floppy_disk",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "flatter"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:usb_stick_1",
+          "weight": 12,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "flatter"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:hdd",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "flatter"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:floppy_disk",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "viergewinnt"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:usb_stick_1",
+          "weight": 12,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "viergewinnt"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:hdd",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "viergewinnt"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:floppy_disk",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "wuerfel"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:usb_stick_1",
+          "weight": 12,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "wuerfel"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:hdd",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "wuerfel"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:floppy_disk",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "apfel"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:usb_stick_1",
+          "weight": 12,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "apfel"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:hdd",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "apfel"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:floppy_disk",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "klavier"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:usb_stick_1",
+          "weight": 12,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "klavier"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:hdd",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:program": "klavier"
+            }
+          }
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 4800
+        }
+      ]
     }
   ],
   "random_sequence": "crazypc:chests/bunker_storage"

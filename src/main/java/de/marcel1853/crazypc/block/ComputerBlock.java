@@ -32,9 +32,9 @@ public class ComputerBlock extends BaseEntityBlock implements de.marcel1853.craz
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
 
-    /** Bauform: All-in-One (Bildschirm eingebaut), Advanced All-in-One (stärkere Kühlung), Tower (braucht Monitor). */
+    /** Bauform: All-in-One (Bildschirm eingebaut), Advanced All-in-One (stärkere Kühlung), Tower (braucht Monitor), Kreativ (fertig bestückt, ohne Strom). */
     public enum Kind {
-        AIO(ComputerHeat.BASE_COOLING), ADVANCED(ComputerHeat.BASE_COOLING + 1.0), TOWER(ComputerHeat.BASE_COOLING + 0.5);
+        AIO(ComputerHeat.BASE_COOLING), ADVANCED(ComputerHeat.BASE_COOLING + 1.0), TOWER(ComputerHeat.BASE_COOLING + 0.5), CREATIVE(ComputerHeat.BASE_COOLING);
 
         /** Grundkühlung des Gehäuses (°C-Abfuhr je Tick wie in ComputerHeat). */
         public final double baseCooling;

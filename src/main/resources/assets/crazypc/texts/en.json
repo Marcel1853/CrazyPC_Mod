@@ -1484,5 +1484,8 @@
   "Die Festplatte (HDD) antwortet nicht.": "The hard drive (HDD) is not responding.",
   "Deine Dateien sind sicher.": "Your files are safe.",
   "Der Computer startet gleich neu ...": "The computer will restart shortly ...",
-  "Tipp: SSD und NVMe stürzen nicht ab.": "Tip: SSD and NVMe do not crash."
+  "Tipp: SSD und NVMe stürzen nicht ab.": "Tip: SSD and NVMe do not crash.",
+  "Kreativ-Speicher": "Creative storage",
+  "Braucht einen Monitor oben auf dem Computer und eine Grafikkarte.": "Needs a monitor on top of the computer and a graphics card.",
+  "Braucht eine Grafikkarte.": "Needs a graphics card."
 }

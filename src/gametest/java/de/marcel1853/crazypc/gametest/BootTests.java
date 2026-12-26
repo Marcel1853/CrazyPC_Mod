@@ -79,4 +79,30 @@ final class BootTests {
         h.runAfterDelay(240, () -> h.succeedWhen(() -> h.assertTrue(c.getState() == Computer.State.RUNNING && !c.isBooting()
                 && TestRig.screenContains(c.terminal, "wieder da"), "kein Neustart: " + TestRig.screen(c.terminal))));
     }
+
+    /** Kreativ-Computer: fertig bestückt, läuft ohne Strom, bleibt kühl und lässt sich im Überlebensmodus nicht ausschlachten. */
+    static void kreativ(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos, de.marcel1853.crazypc.core.init.ModBlocks.CREATIVE_COMPUTER.get());
+        ComputerBlockEntity be = h.getBlockEntity(pos, ComputerBlockEntity.class);
+        Computer c = be.getComputer();
+        h.runAfterDelay(5, () -> {
+            for (int i = 0; i < ComputerBlockEntity.SLOTS; i++)
+                h.assertTrue(be.getParts().getItem(i).getItem() instanceof de.marcel1853.crazypc.item.PartItem p && p.kind.creative(), "Platz " + i + " leer oder falsch");
+            be.energy.set(0);
+            c.powerOn();
+            h.assertTrue(c.isOn(), "startet nicht ohne Strom: " + TestRig.screen(c.terminal));
+        });
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(c.getState() == Computer.State.RUNNING && TestRig.screenContains(c.terminal, "creative_cpu"), "läuft nicht: " + TestRig.screen(c.terminal));
+            h.assertTrue(be.getTemperature() <= 20 && c.fileSystem().capacity("") == 64L * 1024 * 1024, "warm oder falscher Speicher: " + be.getTemperature());
+            for (var mode : new net.minecraft.world.level.GameType[]{net.minecraft.world.level.GameType.SURVIVAL, net.minecraft.world.level.GameType.CREATIVE}) {
+                var player = h.makeMockPlayer(mode);
+                player.getAbilities().instabuild = mode.isCreative();
+                var menu = be.createMenu(1, player.getInventory(), player);
+                h.assertTrue(menu.getSlot(0).mayPickup(player) == mode.isCreative(), "Teile herausnehmen im Modus " + mode);
+            }
+            h.succeed();
+        });
+    }
 }

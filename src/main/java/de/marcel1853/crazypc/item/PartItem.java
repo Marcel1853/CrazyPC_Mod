@@ -24,6 +24,7 @@ public class PartItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tip, TooltipFlag flag) {
         ChatFormatting g = ChatFormatting.GRAY;
+        if (kind.creative()) tip.accept(Component.translatable("tooltip.crazypc.creative_part").withStyle(ChatFormatting.LIGHT_PURPLE));
         switch (kind.slot) {
             case CPU -> {
                 tip.accept(Component.translatable("tooltip.crazypc.cpu_speed", kind.stepsPerTick).withStyle(g));

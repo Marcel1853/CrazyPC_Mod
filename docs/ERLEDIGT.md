@@ -596,6 +596,6 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
   (Datenpaket `schau` in der Welt). Das Radio dort ist absichtlich aus.
 - [x] In der Mod: `/crazypc showcase` baut die Ausstellung mit allen Blöcken, Teilen und 18 laufenden Computern, `/crazypc showcase
   build <spieler>` für einen anderen Besitzer (auch von der Konsole), `/crazypc showcase remove confirm` räumt ab. Baut nur auf leerer Fläche.
-  Bauplan ändern: `tools/assets/gen_showcase.py`; Programme (auch die Spiele): `rom/demos`, zweisprachig. Test: `ausstellung`
+  Bauplan ändern: `tools/assets/gen_showcase.py`; Programme (auch die Spiele): `data/crazypc/lua/demos`, zweisprachig. Test: `ausstellung`
 - Testserver: Eingang bei 330 −60 560
 - [x] Bibliotheken für ComputerCraft-Programme: `window`, `paintutils`, `vector`, `settings`, `bit32` (laden erst bei Bedarf), dazu `textutils.unserializeJSON`, `fs.find`, `peripheral.getName`, `colors.fromBlit/packRGB/unpackRGB` (25.12.)

@@ -174,6 +174,7 @@ JUNK = [item("minecraft:iron_ingot", 20, 1, 5), item("minecraft:redstone", 20, 2
 # Programme, die es nur als Fund gibt (siehe ProgramMedia.java). Je besser, desto seltener (Marcel).
 GOOD = ["radiosender"]
 JOKES = ["turbo_cpu", "diamant_finder", "virenscanner", "gratis_strom", "bunker_code", "update"]
+DEMOS = ["flatter", "viergewinnt", "wuerfel", "apfel", "klavier"]   # Vorführ-Programme, die auch allein laufen
 MEDIA = {"crazypc:floppy_disk": 5, "crazypc:usb_stick_1": 3, "crazypc:hdd": 2}   # nie NVMe
 
 
@@ -197,7 +198,8 @@ def loot():
                 item("crazypc:fan", 6), item("crazypc:heatsink", 6)]},
             {"rolls": rolls(2, 4), "entries": JUNK + [item("minecraft:ender_pearl", 6, 1, 2), item("crazypc:usb_stick_1", 5)]},
             programs(1, GOOD),
-            programs(25, JOKES)],
+            programs(25, JOKES),
+            programs(10, DEMOS)],
         "random_sequence": "crazypc:chests/bunker_vault"})
     write(os.path.join(D, "loot_table", "chests", "bunker_storage.json"), {
         "type": "minecraft:chest",
@@ -205,7 +207,8 @@ def loot():
             {"rolls": rolls(0, 1), "entries": [item("crazypc:ram_1", 10), item("crazypc:hdd", 8), item("crazypc:fan", 8),
                                                item("crazypc:heatsink", 8)]},
             {"rolls": rolls(2, 5), "entries": JUNK},
-            programs(5, JOKES)],
+            programs(5, JOKES),
+            programs(4, DEMOS)],
         "random_sequence": "crazypc:chests/bunker_storage"})
 
 

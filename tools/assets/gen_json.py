@@ -49,6 +49,8 @@ write(f"{A}/blockstates/computer.json", facing_variants(
     lambda: [(",on=false", b("computer_v2/off")), (",on=true", b("computer_v2/on"))]))
 write(f"{A}/blockstates/advanced_computer.json", facing_variants(
     lambda: [(",on=false", b("computer_v2/advanced_off")), (",on=true", b("computer_v2/advanced_on"))]))
+write(f"{A}/blockstates/creative_computer.json", facing_variants(
+    lambda: [(",on=false", b("computer_v2/creative_off")), (",on=true", b("computer_v2/creative_on"))]))
 write(f"{A}/blockstates/tower.json", facing_variants(
     lambda: [(",on=false", b("computer_v2/tower_off")), (",on=true", b("computer_v2/tower_on"))]))
 # Monitore: eigenes Modell in Java (MonitorModel) – setzt Rahmen, Glas und Rückseite je nach Lage im Verbund zusammen
@@ -170,17 +172,17 @@ write(f"{A}/models/item/cable_adapter.json", {
         adapter_part(9.5, 14, 4, 12, "#b", DOT_UV, DOT_UV), adapter_part(14, 18, 5, 11, "#b", DASH_UV, DOT_UV)]})
 write(f"{A}/items/cable_adapter.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/cable_adapter"}})
 
-BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
+BLOCKS = ["computer", "advanced_computer", "tower", "creative_computer", "monitor", "advanced_monitor", "expandable_monitor", "advanced_expandable_monitor", "keyboard", "disk_drive", "floppy_array", "usb_hub", "speaker", "subwoofer", "creative_energy",
           "server_rack", "pump", "radiator", "tank", "power_cell", "solar_panel",
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
-ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
+ITEMS = ["creative_cpu", "creative_ram", "creative_storage", "creative_gpu", "creative_sound_card", "creative_cooler", "cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part", "broken_ram", "broken_hdd", "broken_ssd", "broken_nvme", "broken_gpu", "broken_sound_card", "broken_fan", "broken_heatsink", "broken_water_block",
          "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3", "pipe_computer", "keycard", "facade", "tablet", "printout",
          "interface_stick_1", "interface_stick_2", "interface_stick_3"]
 
 # ---------------- Item-Definitionen ----------------
 BLOCK_ITEM_MODEL = {"computer": "computer_v2/off", "advanced_computer": "computer_v2/advanced_off",
-                    "tower": "computer_v2/tower_off", "monitor": "monitor_v2/single",
+                    "tower": "computer_v2/tower_off", "creative_computer": "computer_v2/creative_off", "monitor": "monitor_v2/single",
                     "advanced_monitor": "advanced_monitor_v2/single",
                     "expandable_monitor": "monitor_v2/single", "advanced_expandable_monitor": "advanced_monitor_v2/single",
                     "keyboard": "keyboard_v2/off",
@@ -201,7 +203,7 @@ for name in ITEMS:
 
 # ---------------- Loot-Tabellen (Kreativ-Energie hat keine) ----------------
 for name in BLOCKS:
-    if name == "creative_energy":
+    if name.startswith("creative_"):
         continue
     write(f"{D}/loot_table/blocks/{name}.json", {
         "type": "minecraft:block",
@@ -217,7 +219,7 @@ for name in BLOCKS:
 # Andere Skripte (design_netdev.py, design_security.py …) tragen ihre Blöcke selbst ein – die bleiben stehen
 PICK = os.path.join(RES, "data", "minecraft", "tags", "block", "mineable", "pickaxe.json")
 have = json.load(open(PICK, encoding="utf-8"))["values"] if os.path.exists(PICK) else []
-write(PICK, {"values": have + [v for v in [f"{NS}:{n}" for n in BLOCKS if n != "creative_energy"] + [f"{NS}:conduit"] if v not in have]})
+write(PICK, {"values": have + [v for v in [f"{NS}:{n}" for n in BLOCKS if not n.startswith("creative_")] + [f"{NS}:conduit"] if v not in have]})
 
 print("JSON fertig")
 

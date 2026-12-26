@@ -2,7 +2,7 @@ package de.marcel1853.crazypc.showcase;
 
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.computer.Ids;
-import de.marcel1853.crazypc.computer.RomMount;
+import de.marcel1853.crazypc.computer.ProgramMedia;
 import de.marcel1853.crazypc.security.PlayerRef;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -231,7 +231,7 @@ public final class Showcase {
         Path dir = Ids.driveDir(level.getServer(), id);
         try {
             Files.createDirectories(dir);
-            if (RomMount.get().exists("demos/" + part[0] + ".lua")) Files.writeString(dir.resolve(part[0] + ".lua"), RomMount.get().read("demos/" + part[0] + ".lua"));
+            ProgramMedia.install("demos", part[0], dir);   // die Demos gibt es nur hier und als Fund im Datenbunker
             if (autostart) Files.writeString(dir.resolve("startup.lua"), "shell.run(\"" + String.join("\", \"", part) + "\")\n");
         } catch (IOException e) {
             CrazyPC.LOGGER.warn("Ausstellung: Programm {} konnte nicht auf das Laufwerk kopiert werden", call, e);

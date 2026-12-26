@@ -63,6 +63,13 @@ public class ComputerMenu extends AbstractContainerMenu {
                     return PartSlots.isValidPart(slot, partSlots, stack);
                 }
 
+                /** Aus dem Kreativ-Computer nimmt nur jemand im Kreativmodus Teile heraus. */
+                @Override
+                public boolean mayPickup(Player player) {
+                    return player.getAbilities().instabuild || !(player.level().getBlockState(pos).getBlock() instanceof de.marcel1853.crazypc.block.ComputerBlock b)
+                            || b.kind != de.marcel1853.crazypc.block.ComputerBlock.Kind.CREATIVE;
+                }
+
                 @Override
                 public int getMaxStackSize() {
                     return 1;

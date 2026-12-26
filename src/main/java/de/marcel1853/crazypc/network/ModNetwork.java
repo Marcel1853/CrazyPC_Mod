@@ -35,7 +35,10 @@ public final class ModNetwork {
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, RadioPayload.TYPE, RadioPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, TrackDataPayload.TYPE, TrackDataPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, PlayerMusicPayloads.Request.TYPE, PlayerMusicPayloads.Request.CODEC);
         // Client → Server
+        r.playToServer(PlayerMusicPayloads.Songs.TYPE, PlayerMusicPayloads.Songs.CODEC, PlayerMusicPayloads.Songs::handle);
+        r.playToServer(PlayerMusicPayloads.Data.TYPE, PlayerMusicPayloads.Data.CODEC, PlayerMusicPayloads.Data::handle);
         r.playToServer(ComputerActionPayload.TYPE, ComputerActionPayload.CODEC, ModNetwork::handleAction);
         r.playToServer(MonitorInputPayload.TYPE, MonitorInputPayload.CODEC, MonitorInputPayload::handle);
         r.playToServer(ConsoleActionPayload.TYPE, ConsoleActionPayload.CODEC, ConsoleActionPayload::handle);

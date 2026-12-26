@@ -229,7 +229,7 @@ public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
     // ------------------------------------------------------------------ Einstellungen der Anschlüsse
 
     /** Zum Lesen; ohne eigene Einstellungen die Voreinstellung (nicht verändern). */
-    ConnectorSettings settings(int slot, Direction d) {
+    public ConnectorSettings settings(int slot, Direction d) {
         return settings.getOrDefault(slot * 6 + d.ordinal(), ConnectorSettings.DEFAULT);
     }
 
@@ -273,7 +273,7 @@ public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
     }
 
     private void dropUpgrade(@Nullable ConnectorSettings s) {
-        if (s != null && level != null) Block.popResource(level, worldPosition, s.items.get(ConnectorSettings.UPGRADE));
+        if (s != null && level != null) for (int i = ConnectorSettings.FILTER; i < ConnectorSettings.SIZE; i++) Block.popResource(level, worldPosition, s.items.get(i));
     }
 
     /** Steckt die Leitung hier und ist sie an Seite d nicht abgeklemmt? */

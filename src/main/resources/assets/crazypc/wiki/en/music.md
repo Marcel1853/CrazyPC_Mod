@@ -26,6 +26,14 @@ print("Done!")
 
 At the end of a song you get the [event](ereignisse) `music_end` with the file name. It does not fire on `stop()`.
 
+## Songs from the players' PCs
+With Simple Voice Chat the songs from every player's `crazypc_musik` folder are at `/spieler/<name>`, without uploading (see [Radio](radio)):
+```lua
+for _, song in ipairs(fs.list("/spieler/Steve")) do print(song) end
+music.play("/spieler/Steve/song.mp3")
+```
+`play` returns at once. Until the song has been transferred, `getState()` contains `loading = true`. If it fails, you get `music_end`. These files cannot be read or copied.
+
 ## Sending and receiving
 With a [radio device](funk) attached, the computer becomes a radio station. It does not need speakers for that:
 ```lua

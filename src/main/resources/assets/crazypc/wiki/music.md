@@ -26,6 +26,14 @@ print("Fertig!")
 
 Am Ende eines Liedes kommt das [Ereignis](ereignisse) `music_end` mit dem Dateinamen. Bei `stop()` kommt es nicht.
 
+## Lieder vom PC der Spieler
+Mit Simple Voice Chat liegen die Lieder aus dem Ordner `crazypc_musik` jedes Spielers unter `/spieler/<Name>`, ohne Hochladen (siehe [Radio](radio)):
+```lua
+for _, lied in ipairs(fs.list("/spieler/Steve")) do print(lied) end
+music.play("/spieler/Steve/lied.mp3")
+```
+`play` kommt sofort zurück. Bis das Lied übertragen ist, steht in `getState()` `loading = true`. Klappt es nicht, kommt `music_end`. Lesen oder kopieren kann man diese Dateien nicht.
+
 ## Senden und empfangen
 Mit einem [Funkgerät](funk) am Computer wird er zum Radiosender. Lautsprecher braucht er dafür keine:
 ```lua

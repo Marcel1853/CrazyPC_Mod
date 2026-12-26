@@ -8,6 +8,7 @@ import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.music.MusicBroadcast;
 import de.marcel1853.crazypc.music.MusicFiles;
 import de.marcel1853.crazypc.music.MusicPlayer;
+import de.marcel1853.crazypc.music.PlayerMusic;
 import de.marcel1853.crazypc.music.Tone;
 
 import java.nio.file.Path;
@@ -61,6 +62,11 @@ final class MusicApi {
             if (!c.fileSystem().exists(path) || c.fileSystem().isDir(path)) return ret(false, tr("Datei nicht gefunden: ") + path);
             if (!MusicFiles.isAudio(path)) return ret(false, tr("Nur mp3, ogg und wav"));
             Path real = c.fileSystem().realPath(path);
+            PlayerMusic.Song song = real == null && path.startsWith("spieler/") ? PlayerMusicMount.song(path.substring(8)) : null;
+            if (song != null) {   // liegt noch beim Spieler: holen, dann geht es von selbst los
+                String err = c.callMain(() -> c.music.fetch(song, path));
+                return err == null ? ret(true) : ret(false, err);
+            }
             MusicFiles.Track t = real == null ? null : MusicFiles.track(real);
             // Länge hier bestimmen: liest die ganze Datei und soll den Server nicht aufhalten
             if (t == null || t.durationMs() <= 0) return ret(false, tr("Datei ist defekt oder zu groß"));
@@ -84,6 +90,7 @@ final class MusicApi {
             LuaTable t = new LuaTable();
             t.put("playing", st.playing());
             t.put("paused", st.paused());
+            t.put("loading", st.loading());
             t.put("file", st.file());
             t.put("title", st.title());
             t.put("position", st.position());

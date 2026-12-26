@@ -1017,7 +1017,7 @@
   "Hier ": "Here ",
   "Netzwerkkabel fehlt": "Network cable missing",
   "Mini-PC bereit": "Mini PC ready",
-  "Leitungs-Upgrade: 4-, 16- oder 64-fache Menge. Oder ein Mini-PC: Computer steuern dann die Pipe. Er braucht ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)": "Conduit upgrade: 4, 16 or 64 times the amount. Or a mini PC: computers then control the pipe. It needs a network cable in the same block (white to gray, e.g. lime)",
+  "Mini-PC: Er meldet dem Computer, was in diesem Behälter liegt. Jeder Behälter braucht einen, dazu ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)": "Mini PC: it tells the computer what is in this container. Every container needs one, plus a network cable in the same block (white to gray, e.g. lime)",
   "Mein Inventar freigeben": "Share my inventory",
   "zu weit weg": "too far away",
   "gesperrt": "locked",
@@ -1036,7 +1036,7 @@
   "Beides liegt auf demselben Datenträger": "Both are on the same drive",
   "Zu wenig Platz: es fehlen ": "Not enough space, missing: ",
   "Der Mini-PC ist nicht mehr da": "The mini PC is gone",
-  "An dieser Pipe gibt es keinen Behälter „": "There is no container at this pipe called “",
+  "An dieser Pipe gibt es keinen Behälter mit Mini-PC namens „": "At this pipe there is no container with a mini PC called “",
   "„*“ geht nur auf einer Seite": "“*” only works on one side",
   "Der Name braucht 1 bis 32 Zeichen": "The name needs 1 to 32 characters",
   "Den Namen gibt es schon: ": "The name already exists: ",
@@ -1500,5 +1500,9 @@
   "Leistung": "Output",
   "Mehr geht nicht: Grenze erreicht": "Limit reached: no more possible",
   "Mehr Lava rundherum = mehr Strom": "More lava around it = more power",
-  "Mehr Abgrund darunter = mehr Strom": "More open void below = more power"
+  "Mehr Abgrund darunter = mehr Strom": "More open void below = more power",
+  "Lieder vom PC eines Spielers kann man nur abspielen": "Songs from a player's PC can only be played",
+  "lädt …": "loading …",
+  "Musik vom PC": "Music from the PC",
+  "Lieder von deinem PC: Leg sie in den Ordner crazypc_musik deines Minecraft-Profils. Nur mit Simple Voice Chat.": "Songs from your PC: put them into the folder crazypc_musik of your Minecraft profile. Only with Simple Voice Chat."
 }

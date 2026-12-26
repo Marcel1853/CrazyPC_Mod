@@ -44,6 +44,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(TankLiquid.TINT, de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(ConduitView.TINT, de.marcel1853.crazypc.core.init.ModBlocks.CONDUIT.get()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> ConduitView.tick());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> de.marcel1853.crazypc.client.music.PlayerMusicFolder.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
                 de.marcel1853.crazypc.client.music.RadioPlayer.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
@@ -111,6 +112,7 @@ public final class ClientSetup {
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
         event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));
+        event.register(de.marcel1853.crazypc.network.PlayerMusicPayloads.Request.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.PlayerMusicFolder.request(p));
         event.register(de.marcel1853.crazypc.station.ToastPayload.TYPE, (p, ctx) -> net.minecraft.client.gui.components.toasts.SystemToast.add(
                 Minecraft.getInstance().getToasts(), TOAST, net.minecraft.network.chat.Component.literal(p.title()), net.minecraft.network.chat.Component.literal(p.text())));
         event.register(FsResponsePayload.TYPE, (p, ctx) -> {

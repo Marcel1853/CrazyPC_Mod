@@ -3,13 +3,13 @@ Ein Computer sortiert deine Kisten, findet jedes Item wieder und legt es dir sog
 
 @items crazypc:pipe_computer crazypc:player_locker crazypc:item_pipe
 
-## Der Mini-PC in der Item-Pipe
+## Mini-PCs in der Item-Pipe
 1. Verbinde alle Kisten mit einer [Itemleitung](leitungen).
-2. Leg in **einen** Leitungsblock davon auch ein Netzwerkkabel, das zum Computer führt. Nimm eine Farbe von **Weiß bis Grau**, zum Beispiel Limette – die anderen Farben haben denselben festen Platz wie die Itemleitung.
-3. Klick dort mit dem Schraubenschlüssel auf einen Anschluss der Itemleitung und steck den **Mini-PC** in den Upgrade-Platz. Steht dort *Mini-PC bereit*, ist er verbunden.
+2. Leg an **jeder** Kiste durch denselben Leitungsblock auch ein Netzwerkkabel, das zum Computer führt. Nimm eine Farbe von **Weiß bis Grau**, zum Beispiel Limette – die anderen Farben haben denselben festen Platz wie die Itemleitung.
+3. Klick mit dem Schraubenschlüssel auf den Anschluss an der Kiste und steck einen **Mini-PC** in den grünen Platz. Steht dort *Mini-PC bereit*, meldet er den Inhalt der Kiste an den Computer.
 4. Stell die Anschlüsse aller Kisten auf **Einfügen und Entnehmen**.
 
-Ein Mini-PC reicht für die ganze Itemleitung. Der Computer sieht sie als Gerät `item_pipe`. Die Behälter heißen `chest_1`, `chest_2` …, gezählt vom Mini-PC aus: Der nächste ist Nummer 1.
+**Jede Kiste braucht ihren eigenen Mini-PC**, auch die für Einwurf und Ausgabe. Eine Kiste ohne Mini-PC oder ohne Netzwerkkabel kennt der Computer nicht. Alle Mini-PCs einer Itemleitung sieht er zusammen als ein Gerät `item_pipe`. Die Behälter heißen `chest_1`, `chest_2` … Eigene Namen gibst du mit `setName`.
 
 | Funktion | Wirkung |
 |---|---|
@@ -25,7 +25,7 @@ Ein Mini-PC reicht für die ganze Itemleitung. Der Computer sieht sie als Gerät
 - `"*"` als Quelle heißt: irgendwoher. `"*"` als Ziel heißt: zuerst dorthin, wo das Item schon liegt, sonst wo Platz ist.
 - Als Item gehen auch Gruppen wie `"#c:ores"`.
 - Filter, Redstone und Einfügen/Entnehmen der Anschlüsse gelten weiter.
-- Pro halbe Sekunde verlassen bis zu **64 Items** einen Behälter. Ein Leitungs-Upgrade an seinem Anschluss macht daraus 256, 1024 oder 4096.
+- Pro halbe Sekunde verlassen bis zu **64 Items** einen Behälter. Ein Leitungs-Upgrade neben dem Mini-PC macht daraus 256, 1024 oder 4096.
 
 Durchs Netzwerkkabel selbst wandern keine Items, es überträgt nur Daten und Befehle. `pushItems` und `pullItems` gehen deshalb nur zwischen Kisten, die direkt am Computer stehen. Für Flüssigkeiten (`pushFluid`, `pullFluid`) gilt dasselbe, dafür gibt es die Wasserleitung.
 

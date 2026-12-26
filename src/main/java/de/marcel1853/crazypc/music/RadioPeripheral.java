@@ -65,6 +65,7 @@ final class RadioPeripheral implements Peripheral {
             t.put("source", switch (radio.sourceKind()) {
                 case 1 -> "disc";
                 case 2 -> "usb";
+                case 3 -> "pc";
                 default -> "folder";
             });
             t.put("track", (double) (radio.index + 1));

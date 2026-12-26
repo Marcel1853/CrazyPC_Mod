@@ -3,13 +3,13 @@ A computer sorts your chests, finds every item again and even puts it into your 
 
 @items crazypc:pipe_computer crazypc:player_locker crazypc:item_pipe
 
-## The mini PC in the item pipe
+## Mini PCs in the item pipe
 1. Connect all chests with an [item conduit](leitungen).
-2. In **one** of its conduit blocks, also lay a network cable that leads to the computer. Use a color from **white to gray**, for example lime – the other colors have the same fixed place as the item conduit.
-3. There, click a connector of the item conduit with the wrench and put the **mini PC** into the upgrade slot. When it says *Mini PC ready*, it is connected.
+2. At **every** chest, also lay a network cable through the same conduit block that leads to the computer. Use a color from **white to gray**, for example lime – the other colors have the same fixed place as the item conduit.
+3. Click the connector at the chest with the wrench and put a **mini PC** into the green slot. When it says *Mini PC ready*, it reports the content of the chest to the computer.
 4. Set the connectors of all chests to **insert and extract**.
 
-One mini PC is enough for the whole item conduit. The computer sees it as the device `item_pipe`. The containers are called `chest_1`, `chest_2` …, counted from the mini PC: the nearest one is number 1.
+**Every chest needs its own mini PC**, including the ones for input and output. The computer does not know a chest without a mini PC or without a network cable. It sees all mini PCs of an item conduit together as one device `item_pipe`. The containers are called `chest_1`, `chest_2` … Use `setName` to give them your own names.
 
 | Function | Effect |
 |---|---|
@@ -25,7 +25,7 @@ One mini PC is enough for the whole item conduit. The computer sees it as the de
 - `"*"` as source means: from anywhere. `"*"` as target means: first to where the item already is, otherwise where there is space.
 - Groups like `"#c:ores"` work as item, too.
 - Filters, redstone and insert/extract of the connectors still apply.
-- Up to **64 items** leave a container every half second. A conduit upgrade at its connector turns that into 256, 1024 or 4096.
+- Up to **64 items** leave a container every half second. A conduit upgrade next to the mini PC turns that into 256, 1024 or 4096.
 
 Items do not travel through the network cable itself, it only carries data and commands. `pushItems` and `pullItems` therefore only work between chests right next to the computer. The same goes for fluids (`pushFluid`, `pullFluid`), use a water conduit for those.
 

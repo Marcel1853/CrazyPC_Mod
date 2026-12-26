@@ -137,6 +137,7 @@ public final class CrazyGameTests {
             add(r, "uhr", ClockTests::uhr);
             add(r, "lua_bibliotheken", LibraryTests::bibliotheken);
             add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
+            add(r, "musik_vom_pc", PlayerMusicTests::vomPc);
             add(r, "erfolge", AdvancementTests::erfolge);
             add(r, "oberflaechen", InterfaceTests::sticks);
             add(r, "bruecke_privat", SecurityTests::privat);

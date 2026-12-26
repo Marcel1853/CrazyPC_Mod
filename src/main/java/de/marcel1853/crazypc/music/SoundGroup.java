@@ -33,6 +33,8 @@ public final class SoundGroup {
     private long start;
     /** voice: läuft gerade als Sprachkanal; voiceFailed: dieses Lied kann der Server nicht umrechnen; voiceWaiting: startet gleich. */
     private boolean voice, voiceFailed, voiceWaiting;
+    /** Lied vom PC eines Spielers: nie als Datei an andere weitergeben. */
+    private boolean voiceOnly;
     private Map<UUID, Set<BlockPos>> heard = new HashMap<>();
 
     private final Tone tone;
@@ -54,7 +56,8 @@ public final class SoundGroup {
         this.spots = List.copyOf(spots);
         this.track = t;
         this.start = start;
-        TrackServer.offer(t);
+        voiceOnly = PlayerMusic.isTemp(t.path());
+        if (!voiceOnly) TrackServer.offer(t);
         voiceFailed = false;
         update();
     }
@@ -116,7 +119,7 @@ public final class SoundGroup {
         if (level == null) return;
         updateVoice();
         Map<UUID, Set<BlockPos>> now = new HashMap<>();
-        if (track != null) {
+        if (track != null && !voiceOnly) {
             for (ServerPlayer p : level.players()) {
                 if ((voice || voiceWaiting) && VoiceBridge.hears(p)) continue;
                 if (!p.connection.hasChannel(RadioPayload.TYPE)) continue;   // sonst stürzt der Server beim Senden ab

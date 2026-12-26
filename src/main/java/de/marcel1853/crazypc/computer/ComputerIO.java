@@ -37,13 +37,14 @@ public abstract class ComputerIO {
         return peripherals.values();
     }
 
-    /** Festplatte, ROM und – mit Soundkarte – der Musikordner der Welt unter /musik. */
+    /** Festplatte, ROM und – mit Soundkarte – der Musikordner der Welt unter /musik und mit Voice-Chat die Lieder der Spieler unter /spieler. */
     static FileSystem createFileSystem(Hardware hw, net.minecraft.server.MinecraftServer server) {
         FileSystem fs = new FileSystem();
         boolean disk = hw.storage() != null && hw.storageId() >= 0;
         fs.mount("", disk ? new DirMount(Ids.driveDir(server, hw.storageId()), hw.storage().capacity) : new EmptyMount());
         fs.mount("rom", RomMount.get());
         if (hw.sound() != null) fs.mount("musik", DirMount.readOnly(Ids.baseDir(server).resolve("musik")));
+        if (hw.sound() != null && de.marcel1853.crazypc.music.PlayerMusic.installed()) fs.mount("spieler", new PlayerMusicMount());
         return fs;
     }
 

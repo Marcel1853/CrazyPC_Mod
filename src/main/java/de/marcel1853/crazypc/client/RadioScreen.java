@@ -22,6 +22,13 @@ public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         super(menu, inventory, title, 176, 190);   // Beschriftung „Inventar“ liegt so unter der Knopfreihe
     }
 
+    /** Knopf „PC“ neben der Quelle. */
+    private static final int PC_X = 146, PC_W = 22, PC_Y = 55, PC_H = 14;
+
+    private boolean overPc(int rx, int ry) {
+        return menu.pcButton() && rx >= PC_X && rx < PC_X + PC_W && ry >= PC_Y && ry < PC_Y + PC_H;
+    }
+
     /** Frequenz gibt es nur beim Empfang, Vor/Zurück nur bei eigener Quelle. */
     private boolean shown(int button) {
         return switch (button) {
@@ -45,6 +52,7 @@ public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         Theme.card(g, x + RadioMenu.SLOT_X - 1, y + RadioMenu.SLOT_Y - 1, 18, 18, 3, Theme.SLOT,
                 menu.getSlot(0).getItem().isEmpty() ? Theme.BORDER : AMBER);
         int rx = mouseX - x, ry = mouseY - y;
+        if (menu.pcButton()) Theme.card(g, x + PC_X, y + PC_Y, PC_W, PC_H, 3, overPc(rx, ry) ? Theme.PANEL_LIGHT : Theme.SLOT, menu.source() == 3 ? AMBER : Theme.BORDER);
         for (int[] b : BUTTONS) {
             if (!shown(b[2])) continue;
             boolean hover = rx >= b[0] && rx < b[0] + b[1] && ry >= BTN_Y && ry < BTN_Y + BTN_H;
@@ -62,7 +70,8 @@ public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
         String state = menu.playing() ? (menu.receiving() ? tr("empfängt") : tr("spielt")) 
-                : menu.wantPlay() && menu.energy() >= 0 && menu.energy() < MusicRadioBlockEntity.USE * 20 ? tr("kein Strom") : tr("still");
+                : menu.wantPlay() && menu.energy() >= 0 && menu.energy() < MusicRadioBlockEntity.USE * 20 ? tr("kein Strom")
+                : menu.wantPlay() && menu.source() == 3 && menu.count() > 0 && !menu.receiving() ? tr("lädt …") : tr("still");
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, menu.playing() ? Theme.OK : Theme.MUTED);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
@@ -81,12 +90,14 @@ public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         String src = menu.receiving() ? tr("Funkempfang") : switch (menu.source()) {
             case 1 -> tr("Schallplatte");
             case 2 -> tr("USB-Stick");
+            case 3 -> tr("Musik vom PC");
             default -> tr("Musikordner der Welt");
         };
-        g.text(font, src, 40, 55, Theme.TEXT, false);
+        g.text(font, clip(src, menu.pcButton() ? 104 : 128), 40, 55, Theme.TEXT, false);
         String info = menu.receiving() ? tr("gesendet von Computern") : menu.source() == 1 ? tr("läuft in Schleife")
                 : menu.count() == 0 ? tr("leer (mp3, ogg, wav)") : tr("Lied ") + (menu.index() + 1) + tr(" von ") + menu.count();
-        g.text(font, info, 40, 65, Theme.MUTED, false);
+        g.text(font, clip(info, menu.pcButton() ? 104 : 128), 40, 65, Theme.MUTED, false);
+        if (menu.pcButton()) g.text(font, "PC", PC_X + (PC_W - font.width("PC")) / 2, PC_Y + 3, Theme.TEXT, false);
         String[] labels = {"<<", menu.wantPlay() ? "■" : "▶", ">>", "-", "+", menu.receiving() ? tr("Empfang") : tr("Abspielen")};
         for (int i = 0; i < BUTTONS.length; i++) {
             int[] b = BUTTONS[i];
@@ -111,6 +122,7 @@ public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
             if (menu.receiving() && rx >= 86 && rx < 116) tip = tr("Frequenz ändern (oder Mausrad über der Anzeige)");
             else if (rx >= 118 && rx < 168) tip = tr("Abspielen: Schallplatte, USB-Stick oder Musikordner. Empfang: spielt mit, was ein Computer auf der Frequenz sendet.");
         }
+        if (overPc(rx, ry)) tip = tr("Lieder von deinem PC: Leg sie in den Ordner crazypc_musik deines Minecraft-Profils. Nur mit Simple Voice Chat.");
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
         extractTooltip(g, mouseX, mouseY);
     }
@@ -125,6 +137,10 @@ public class RadioScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
                 if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
                 return true;
             }
+        }
+        if (overPc(rx, ry) && minecraft.gameMode != null) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, RadioMenu.PC);
+            return true;
         }
         return super.mouseClicked(e, doubleClick);
     }

@@ -72,7 +72,7 @@ public class ConduitScreen extends de.marcel1853.crazypc.port.PortContainerScree
         out.add(new Button(ConduitMenu.DENY, 8, 98, 78, 18, null, menu.deny() ? tr("Alles außer") : tr("Nur diese"), null,
                 menu.deny() ? tr("Alles darf durch, nur die Items im Filter nicht") : tr("Nur die Items im Filter dürfen durch (leer: alles)")));
         if (menu.type(now) == ConduitTypes.ITEMS) {
-            out.add(new Button(ConduitMenu.EXACT, 88, 98, 64, 18, null, menu.exact() ? tr("genau") : tr("nur Art"), null,
+            out.add(new Button(ConduitMenu.EXACT, 88, 98, 46, 18, null, menu.exact() ? tr("genau") : tr("nur Art"), null,
                     menu.exact() ? tr("Auch Verzauberung, Name und Schaden müssen stimmen") : tr("Verzauberung, Name und Schaden sind egal")));
         }
         return out;
@@ -115,6 +115,7 @@ public class ConduitScreen extends de.marcel1853.crazypc.port.PortContainerScree
         if (menu.hasUpgrade()) {
             slot(g, ConduitMenu.UPGRADE_X, ConduitMenu.UPGRADE_Y, Theme.alpha(Theme.WARN, 0x99));
         }
+        if (menu.hasComputer()) slot(g, ConduitMenu.COMPUTER_X, ConduitMenu.UPGRADE_Y, Theme.alpha(Theme.OK, 0x99));
         g.fill(leftPos + 8, topPos + 139, leftPos + imageWidth - 8, topPos + 140, Theme.BORDER);
         for (int col = 0; col < 9; col++) {
             for (int r = 0; r < 4; r++) slot(g, ConduitMenu.INV_X + col * 18, ConduitMenu.INV_Y + (r < 3 ? r * 18 : 58), Theme.BORDER);
@@ -163,8 +164,9 @@ public class ConduitScreen extends de.marcel1853.crazypc.port.PortContainerScree
         Button b = buttonAt(mouseX, mouseY);
         if (tab >= 0) g.setTooltipForNextFrame(font, icon(menu.type(tab)).getHoverName(), mouseX, mouseY);
         else if (b != null) g.setTooltipForNextFrame(font, Component.literal(b.help), mouseX, mouseY);
-        else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index <= ConnectorSettings.UPGRADE) {
+        else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < ConnectorSettings.SIZE) {
             String help = hoveredSlot.index == ConnectorSettings.UPGRADE ? upgradeHelp()
+                    : hoveredSlot.index == ConnectorSettings.COMPUTER ? tr("Mini-PC: Er meldet dem Computer, was in diesem Behälter liegt. Jeder Behälter braucht einen, dazu ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)")
                     : menu.type(menu.selected()) == ConduitTypes.WATER ? tr("Filter: mit einem vollen Eimer anklicken") : tr("Filter: mit einem Item anklicken (es wird nicht verbraucht)");
             g.setTooltipForNextFrame(font, Component.literal(help), mouseX, mouseY);
         }
@@ -172,7 +174,6 @@ public class ConduitScreen extends de.marcel1853.crazypc.port.PortContainerScree
 
     private String upgradeHelp() {
         return menu.type(menu.selected()) == ConduitTypes.POWER ? tr("Leitungs-Upgrade: 1,5-, 2- oder 3-faches Tempo, eines reicht fürs ganze Netz")
-                : menu.type(menu.selected()) == ConduitTypes.ITEMS ? tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge. Oder ein Mini-PC: Computer steuern dann die Pipe. Er braucht ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)")
                 : tr("Leitungs-Upgrade: 4-, 16- oder 64-fache Menge");
     }
 

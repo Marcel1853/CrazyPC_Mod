@@ -26,7 +26,7 @@ final class SoundCardTests {
     }
 
     /** Computer mit Karte, zwei Boxen links und rechts, Subwoofer obendrauf, Strom darunter. */
-    private static ComputerBlockEntity rig(GameTestHelper h, BlockPos pos, int drive, PartKind card) {
+    static ComputerBlockEntity rig(GameTestHelper h, BlockPos pos, int drive, PartKind card) {
         ComputerBlockEntity be = TestRig.computer(h, pos, drive);
         if (card != null) be.getParts().setItem(SOUND_SLOT, TestRig.part(card));
         TestRig.power(h, pos);

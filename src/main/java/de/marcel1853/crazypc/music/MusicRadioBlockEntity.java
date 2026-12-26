@@ -63,6 +63,8 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
     long trackStart;
     private int tick;
     public String shownTitle = "";   // auf dem Client: laufendes Lied fürs Fenster
+    private java.util.@Nullable UUID pc;   // spielt die Lieder vom PC dieses Spielers
+    private String waiting = "";          // so heißt das Lied, das gerade von dort kommt
     private @Nullable List<MusicFiles.Track> cached;
     private long cachedAt;
 
@@ -72,9 +74,10 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
 
     // ---------------- Quelle und Liste ----------------
 
-    /** 0 = Musikordner, 1 = Schallplatte, 2 = USB-Stick. */
+    /** 0 = Musikordner, 1 = Schallplatte, 2 = USB-Stick, 3 = PC eines Spielers. */
     public int sourceKind() {
         ItemStack s = slot.getItem(0);
+        if (s.isEmpty() && pc != null) return 3;
         if (s.has(DataComponents.JUKEBOX_PLAYABLE)) return 1;
         return s.getItem() instanceof MediaItem m && m.media.name().startsWith("USB") ? 2 : 0;
     }
@@ -93,6 +96,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         if (!(level instanceof ServerLevel sl)) return List.of();
         int kind = sourceKind();
         if (kind == 1) return List.of();
+        if (kind == 3) return PlayerMusic.songs(pc).stream().map(s -> new MusicFiles.Track(s.key(), s.title(), java.nio.file.Path.of(s.name()))).toList();
         if (kind == 2) {
             Integer id = slot.getItem(0).get(ModComponents.DRIVE_ID.get());
             return id == null ? List.of() : MusicFiles.list(Ids.driveDir(sl.getServer(), id));
@@ -170,6 +174,46 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         setChanged();
     }
 
+    /** Knopf „PC“: Lieder vom PC dieses Spielers, noch einmal: wieder der Musikordner der Welt. */
+    public void togglePc(java.util.UUID player) {
+        if (!PlayerMusic.available()) return;
+        pc = player.equals(pc) ? null : player;
+        cached = null;
+        index = 0;
+        waiting = "";
+        if (mode == SOURCE && slot.getItem(0).isEmpty()) {
+            silence();
+            if (wantPlay) startSource(0);
+        }
+        setChanged();
+    }
+
+    /** Lied vom PC: ist es noch nicht da, holen – serverTick fragt jede Sekunde wieder nach. */
+    private void startPc(ServerLevel sl, int i) {
+        List<PlayerMusic.Song> songs = PlayerMusic.songs(pc);
+        if (songs.isEmpty()) return;
+        index = Math.floorMod(i, songs.size());
+        PlayerMusic.Song song = songs.get(index);
+        MusicFiles.Track t = PlayerMusic.ready(song);
+        if (t != null) {
+            waiting = "";
+            startTrack(t, sl.getGameTime());
+        } else if (waiting.equals(song.name()) && PlayerMusic.failed(song)) {
+            waiting = "";
+            index = (index + 1) % songs.size();
+        } else {
+            waiting = song.name();
+            PlayerMusic.request(sl.getServer(), song);
+        }
+    }
+
+    /** Kurz vor dem Ende schon das nächste Lied vom PC holen. */
+    private void preload() {
+        if (current == null || sourceKind() != 3 || !(level instanceof ServerLevel sl)) return;
+        List<PlayerMusic.Song> songs = PlayerMusic.songs(pc);
+        if (!songs.isEmpty() && level.getGameTime() - trackStart > current.durationMs() / 50 - 800) PlayerMusic.request(sl.getServer(), songs.get((index + 1) % songs.size()));
+    }
+
     private void onSlotChanged() {
         if (level == null || level.isClientSide()) return;
         cached = null;
@@ -198,6 +242,8 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         JukeboxPlayable p = s.get(DataComponents.JUKEBOX_PLAYABLE);
         if (p != null) {
             p.song().unwrap(level.registryAccess()).ifPresent(song -> disc.play(level, song));
+        } else if (sourceKind() == 3) {
+            startPc((ServerLevel) level, i);
         } else {
             List<MusicFiles.Track> list = playlist();
             if (list.isEmpty()) return;
@@ -237,6 +283,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         if (be.mode == RECEIVE) be.receive();
         else if (be.current != null && level.getGameTime() - be.trackStart > be.current.durationMs() / 50 + 20) be.skip(1);
         else if (be.wantPlay && !be.isPlaying() && be.tick > 21) be.startSource(be.index);   // nach dem Laden / Liedende der Platte
+        if (be.mode == SOURCE) be.preload();
         be.sound.update();
         be.updateLit();
     }
@@ -276,7 +323,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         super.preRemoveSideEffects(pos, state);
     }
 
-    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl, Play gedrückt?, Strom (−1 = Strom ist ausgeschaltet). */
+    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl, Play gedrückt?, Strom (−1 = Strom ist ausgeschaltet), Lieder vom PC möglich? */
     public net.minecraft.world.inventory.ContainerData menuData() {
         return new net.minecraft.world.inventory.ContainerData() {
             @Override
@@ -289,6 +336,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
                     case 4 -> index;
                     case 5 -> sourceKind() == 1 ? 1 : playlist().size();
                     case 6 -> wantPlay ? 1 : 0;
+                    case 8 -> PlayerMusic.available() ? 1 : 0;
                     default -> de.marcel1853.crazypc.config.CrazyConfig.energyEnabled() ? energy.getAmountAsInt() : -1;
                 };
             }
@@ -312,6 +360,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         out.putInt("Mode", mode);
         out.putInt("Index", index);
         out.putBoolean("Play", wantPlay);
+        if (pc != null) out.putString("Pc", pc.toString());
         peripheral.netName.save(out);
         if (!slot.getItem(0).isEmpty()) out.store("Item", ItemStack.CODEC, slot.getItem(0));
     }
@@ -324,6 +373,8 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         mode = in.getIntOr("Mode", SOURCE);
         index = in.getIntOr("Index", 0);
         wantPlay = in.getBooleanOr("Play", true);
+        String id = in.getStringOr("Pc", "");
+        pc = id.isEmpty() ? null : java.util.UUID.fromString(id);
         peripheral.netName.load(in);
         slot.setItem(0, in.read("Item", ItemStack.CODEC).orElse(ItemStack.EMPTY));
         shownTitle = in.getStringOr("Title", "");

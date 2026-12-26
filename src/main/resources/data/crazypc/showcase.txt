@@ -414,9 +414,9 @@ setblock ~-14 ~ ~-41 minecraft:barrel[facing=up]
 setblock ~-12 ~ ~-41 minecraft:barrel[facing=up]
 setblock ~-10 ~ ~-41 minecraft:redstone_lamp
 setblock ~-10 ~ ~-42 crazypc:adapter[facing=south]
-setblock ~-12 ~ ~-42 crazypc:conduit{Types:262144}
+setblock ~-12 ~ ~-42 crazypc:conduit{Types:262176,Connectors:[{At:21,Items:[{Slot:10b,id:"crazypc:pipe_computer",count:1}]}]}
 setblock ~-13 ~ ~-42 crazypc:conduit{Types:262144}
-setblock ~-14 ~ ~-42 crazypc:conduit{Types:262176,PipeManual:1b,Connectors:[{At:21,Items:[{Slot:9b,id:"crazypc:pipe_computer",count:1}]}]}
+setblock ~-14 ~ ~-42 crazypc:conduit{Types:262176,PipeManual:1b,Connectors:[{At:21,Items:[{Slot:10b,id:"crazypc:pipe_computer",count:1}]}]}
 item replace block ~-14 ~ ~-41 container.0 with minecraft:diamond 64
 setblock ~-9 ~ ~-42 minecraft:smooth_stone
 setblock ~-9 ~1 ~-42 minecraft:lever[face=floor,facing=south]

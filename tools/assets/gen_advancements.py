@@ -8,7 +8,7 @@ OUT = RES + "data/crazypc/advancement/"
 
 def items(*groups):
     """Alle Gruppen müssen im Inventar sein; aus einer Gruppe (Liste) reicht eins."""
-    ids = [["crazypc:" + i for i in g] if isinstance(g, list) else "crazypc:" + g for g in groups]
+    ids = [["crazypc:" + i for i in g] if isinstance(g, list) else "#crazypc:" + g[1:] if g[0] == "#" else "crazypc:" + g for g in groups]
     return {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": i} for i in ids]}}
 
 
@@ -40,7 +40,7 @@ LIST = {
     "program": ("boot", "keyboard", T, "Unter die Programmierer gegangen", "Speichere ein Lua-Programm auf einem Computer", "Now You Are a Programmer", "Save a Lua program on a computer", action("program")),
     "blueprint": ("program", "redstone_conduit", T, "Strippenzieher", "Speichere ein Blueprint", "Pulling the Strings", "Save a blueprint", action("blueprint")),
     "high_end": ("boot", "gpu_3", C, "Läuft flüssig", "Trage CPU, RAM, Grafikkarte der Stufe 3 und eine NVMe-SSD bei dir", "Runs Smoothly", "Carry a tier 3 CPU, RAM and graphics card and an NVMe SSD", items("cpu_3", "ram_3", "gpu_3", "nvme")),
-    "burnt": ("boot", "broken_part", T, "Das riecht verbrannt", "Hole ein durchgebranntes Bauteil aus einem Computer", "Something Smells Burnt", "Take a burnt-out part out of a computer", items("broken_part")),
+    "burnt": ("boot", "broken_part", T, "Das riecht verbrannt", "Hole ein durchgebranntes Bauteil aus einem Computer", "Something Smells Burnt", "Take a burnt-out part out of a computer", items("#broken_parts")),
     "water_cooling": ("boot", "water_block", T, "Bleib cool", "Stelle einen Wasserkühler her", "Stay Cool", "Craft a water block", items("water_block")),
     "coolant": ("water_cooling", "coolant", G, "Eiskalt berechnet", "Stelle Kühlflüssigkeit her", "Ice-Cold Calculation", "Craft coolant", items("coolant")),
     "monitor": ("boot", "advanced_expandable_monitor", T, "Großes Kino", "Stelle einen erweiterten Wandmonitor her", "Big Screen", "Craft an advanced wall monitor", items("advanced_expandable_monitor")),

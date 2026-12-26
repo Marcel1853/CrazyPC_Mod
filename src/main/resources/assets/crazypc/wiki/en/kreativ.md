@@ -8,7 +8,7 @@ Just place it right next to the [computer](computer). It gives power to all six 
 > Note: The creative energy source is only available in creative mode.
 
 ## Showcase
-`/crazypc showcase` builds an exhibition with all blocks, parts and running demo programs. Stand on an empty, flat area for it: it needs 81 × 151 blocks and goes north from you. If something is in the way, nothing is built.
+`/crazypc showcase` builds an exhibition with all blocks, parts and running demo programs. Stand on flat ground for it, ideally in a superflat world: it needs 81 × 151 blocks and goes north from you. **Whatever stands there is replaced.** The command only asks first if there are filled chests or devices from mods. With `/crazypc showcase force` it builds without asking.
 
 Remove it with `/crazypc showcase remove confirm`. This also deletes everything you built there.
 

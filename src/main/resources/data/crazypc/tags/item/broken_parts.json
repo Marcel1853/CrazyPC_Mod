@@ -1,0 +1,14 @@
+{
+  "values": [
+    "crazypc:broken_part",
+    "crazypc:broken_ram",
+    "crazypc:broken_hdd",
+    "crazypc:broken_ssd",
+    "crazypc:broken_nvme",
+    "crazypc:broken_gpu",
+    "crazypc:broken_sound_card",
+    "crazypc:broken_fan",
+    "crazypc:broken_heatsink",
+    "crazypc:broken_water_block"
+  ]
+}

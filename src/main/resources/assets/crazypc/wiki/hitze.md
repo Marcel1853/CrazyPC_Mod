@@ -8,9 +8,9 @@ Wer viel rechnet, wird warm – auch in Minecraft. Je mehr Wärme die Teile erze
 | ab 90 °C | Rauch steigt auf, ein Warnton erklingt, Programme bekommen das Ereignis `overheat` |
 | ab 110 °C | Teile können **durchbrennen** |
 
-> Achtung: Ein durchgebranntes Teil ist kaputt und muss ersetzt werden. Behalte die Temperatur im Blick, wenn du große Teile einbaust.
+> Achtung: Durchbrennen kann jedes Teil, am häufigsten der Prozessor. Du findest es verkohlt in seinem Steckplatz und musst es ersetzen. Bei einer Festplatte sind auch die Dateien darauf weg. Behalte die Temperatur im Blick, wenn du große Teile einbaust.
 
-@items crazypc:broken_part
+@items crazypc:broken_part crazypc:broken_ram crazypc:broken_hdd crazypc:broken_ssd crazypc:broken_nvme crazypc:broken_gpu crazypc:broken_sound_card crazypc:broken_fan crazypc:broken_heatsink crazypc:broken_water_block
 
 ## So bleibt er kühl
 - **Lüfter** kühlen kräftig, brauchen aber etwas Strom.

@@ -64,4 +64,19 @@ final class BootTests {
         h.runAfterDelay(170, () -> h.succeedWhen(() ->
                 h.assertTrue(TestRig.screenContains(c.terminal, "von Diskette"), "Autostart von Diskette fehlt: " + TestRig.screen(c.terminal))));
     }
+
+    /** HDD-Absturz: Meldung statt Programm, danach von selbst wieder an, Dateien heil. */
+    static void absturz(GameTestHelper h) {
+        TestRig.writeFile(h, 9957, "startup.lua", "print('wieder da')");
+        Computer c = computer(h, new BlockPos(3, 2, 3), 9957, PartKind.HDD);
+        h.runAfterDelay(5, c::turnOn);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(TestRig.screenContains(c.terminal, "wieder da"), "läuft nicht: " + TestRig.screen(c.terminal));
+            c.hddCrash();
+            h.assertTrue(c.getState() == Computer.State.CRASHED && TestRig.screenContains(c.terminal, "abgestürzt"), "Absturzbild fehlt: " + TestRig.screen(c.terminal));
+        });
+        h.runAfterDelay(220, () -> h.assertTrue(c.getState() == Computer.State.CRASHED, "startet zu früh neu"));
+        h.runAfterDelay(240, () -> h.succeedWhen(() -> h.assertTrue(c.getState() == Computer.State.RUNNING && !c.isBooting()
+                && TestRig.screenContains(c.terminal, "wieder da"), "kein Neustart: " + TestRig.screen(c.terminal))));
+    }
 }

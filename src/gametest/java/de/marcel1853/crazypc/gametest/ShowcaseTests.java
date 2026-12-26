@@ -44,18 +44,33 @@ final class ShowcaseTests {
         ServerLevel l = h.getLevel();
         BlockPos at = new BlockPos(6000, l.getMaxBuildHeight() - 1 - 40, 6000);
         List<String> said = new ArrayList<>();
-        Showcase s = new Showcase(l, at, new PlayerRef(UUID.randomUUID(), "Tester"), false, (k, a) -> said.add(k));
-        Showcase.start(s);
+        Showcase s = new Showcase(l, at, new PlayerRef(UUID.randomUUID(), "Tester"), false, true, (k, a) -> said.add(k));
+        // Im Weg: Ein Haus aus Stein wird einfach ersetzt, vor einer vollen Kiste fragt der Befehl erst
+        BlockPos wall = at.offset(6, 0, -20), chest = at.offset(-6, 0, -20);
+        BlockPos.betweenClosed(wall, wall.offset(2, 3, 2)).forEach(p -> l.setBlockAndUpdate(p, Blocks.STONE.defaultBlockState()));
+        l.setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
+        ((net.minecraft.world.Container) l.getBlockEntity(chest)).setItem(0, new net.minecraft.world.item.ItemStack(Items.DIAMOND));
+        Showcase first = new Showcase(l, at, PlayerRef.NONE, false, false, (k, a) -> said.add(k)), twice = new Showcase(l, at.offset(50, 0, 0), PlayerRef.NONE, false, true, (k, a) -> said.add(k));
+        Showcase.start(first);
         List<ChunkPos> held = new ArrayList<>();
         BlockPos sensor = at.offset(33, 0, -41);
         Player player = h.makeMockPlayer(GameType.CREATIVE);
         boolean[] branch = new boolean[1];
         Showcase[] again = new Showcase[1];
         BlockEntity[] remote = new BlockEntity[1];
-        h.startSequence().thenWaitUntil(() -> check(h, s.done, "noch nicht fertig"))
+        h.startSequence().thenWaitUntil(() -> check(h, first.done, "prüft noch"))
+                .thenExecute(() -> {
+                    check(h, said.equals(List.of("ask")) && l.getBlockState(chest).is(Blocks.CHEST), "Volle Kiste nicht erkannt: " + said);
+                    said.clear();
+                    Showcase.start(s);
+                })
+                .thenWaitUntil(() -> check(h, s.done, "noch nicht fertig"))
                 .thenExecute(() -> {
                     check(h, said.equals(List.of("done")) && s.failed.isEmpty(), said + " " + s.failed.size() + ": " + (s.failed.isEmpty() ? "" : s.failed.getFirst()));
+                    check(h, !l.getBlockState(chest).is(Blocks.CHEST) && !l.getBlockState(wall.above(3)).is(Blocks.STONE), "Hindernis nicht ersetzt");
+                    Showcase.start(twice);
                 })
+                .thenWaitUntil(() -> check(h, twice.done && said.contains("overlap"), "Überschneidung nicht erkannt: " + said))
                 // Nach dem Bauen entlädt das Gebiet, wenn niemand da ist. Danach müssen die Computer von selbst weiterlaufen.
                 .thenWaitUntil(() -> check(h, !l.isLoaded(sensor), "noch geladen"))
                 .thenExecute(() -> {
@@ -109,7 +124,7 @@ final class ShowcaseTests {
                     check(h, right == 8, "Diamanten im rechten Fass: " + right);
                 })
                 // Abräumen nimmt auch die Gegenstationen wieder mit
-                .thenExecute(() -> Showcase.start(again[0] = new Showcase(l, at, PlayerRef.NONE, true, (k, a) -> said.add(k))))
+                .thenExecute(() -> Showcase.start(again[0] = new Showcase(l, at, PlayerRef.NONE, true, false, (k, a) -> said.add(k))))
                 .thenWaitUntil(() -> check(h, again[0].done, "noch nicht abgeräumt"))
                 .thenExecute(() -> check(h, l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                         new net.minecraft.world.phys.AABB(at).expandTowards(40, 12, -143).expandTowards(-40, 0, 7)).isEmpty(), "Beim Abräumen blieben Gegenstände liegen"))

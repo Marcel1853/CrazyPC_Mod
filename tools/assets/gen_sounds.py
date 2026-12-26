@@ -222,4 +222,25 @@ def floppy(steps):
 render("floppy_read1", 1.05, floppy([(0.05, 110), (0.2, 110), (0.35, 147), (0.62, 110), (0.77, 131)]))
 render("floppy_read2", 1.05, floppy([(0.05, 131), (0.3, 98), (0.45, 98), (0.6, 98), (0.85, 147)]))
 
+# --- Festplatte stürzt ab: Kreischen, dreimal klackt der Kopf, der Motor läuft aus
+scrape, clack, spin = Noise(6000), Noise(3500), Noise(900)
+
+
+def crash(t):
+    s = 0.0
+    if t < 0.35:
+        s += (0.7 * scrape() + 0.25 * math.sin(2 * math.pi * (2300 - 1500 * t) * t)) * math.sin(math.pi * t / 0.35)
+    n = clack()
+    for t0 in (0.5, 0.95, 1.4):
+        if t0 <= t < t0 + 0.12:
+            u = t - t0
+            s += (1.6 * n + 0.5 * math.sin(2 * math.pi * 420 * u)) * math.exp(-u * 55)
+    crash.phase += 2 * math.pi * 120 * max(0.0, 1 - t / 2.2) / RATE
+    s += (0.16 * math.sin(crash.phase) + 0.1 * math.sin(6 * crash.phase) + 0.3 * spin()) * max(0.0, 1 - t / 2.2)
+    return s
+
+
+crash.phase = 0.0
+render("hdd_crash", 2.2, crash)
+
 print("WAV fertig:", sorted(os.listdir(OUT)))

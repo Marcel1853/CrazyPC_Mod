@@ -77,5 +77,11 @@
       "crazypc:floppy_read1",
       "crazypc:floppy_read2"
     ]
+  },
+  "hdd_crash": {
+    "subtitle": "subtitles.crazypc.hdd_crash",
+    "sounds": [
+      "crazypc:hdd_crash"
+    ]
   }
 }

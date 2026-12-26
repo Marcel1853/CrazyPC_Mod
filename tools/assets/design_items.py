@@ -5,6 +5,7 @@ Bauteile kommen aus items_parts.py, hier: Medien, Leitungen, Material, Handbuch,
 """
 import math
 import os
+import random
 import sys
 
 from pixel import *
@@ -179,18 +180,34 @@ def monitor_stand():
     return outline(img)
 
 
-def broken_part():
-    img = cpu(1).copy()
+def burnt(part, seed):
+    """Verkohltes Bauteil: rußig, mit gezacktem Riss, Brandloch und Glutpunkten."""
+    img = part.copy()
+    rnd = random.Random(seed)
+    solid = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and img.getpixel((x, y))[3] > 200
+    inner = [(x, y) for y in range(32) for x in range(32) if solid(x, y) and all(solid(x + d, y + e) for d, e in ((2, 0), (-2, 0), (0, 2), (0, -2)))]
+    hx, hy = rnd.choice(sorted(inner, key=lambda p: math.hypot(p[0] - 15.5, p[1] - 15.5))[:40])
     for y in range(32):
         for x in range(32):
             r, g, b, a = img.getpixel((x, y))
             if a:
                 gray = (r + g + b) // 3
-                px(img, x, y, mix((gray, gray, gray), (40, 30, 20), 0.45))
-    for x, y in ((9, 7), (10, 8), (11, 10), (12, 11), (13, 13), (12, 14), (14, 15), (15, 17), (17, 18), (18, 20)):
-        px(img, x, y, (0, 0, 0)); px(img, x + 1, y, (60, 40, 30))
-    for x, y in ((20, 8), (21, 9), (22, 7)):
-        px(img, x, y, ORANGE[3])                                         # Glutpunkte
+                near = max(0, 1 - math.hypot(x - hx, y - hy) / 9)                # um das Brandloch am dunkelsten
+                px(img, x, y, mix(mix((r, g, b), (gray, gray, gray), 0.6), (28, 22, 18), min(0.9, 0.38 + 0.5 * near)))
+    for way in (-1, 1):                                                           # Riss läuft vom Brandloch nach oben und unten
+        x, y = hx, hy
+        while solid(x, y):
+            px(img, x, y, (0, 0, 0))
+            if solid(x + 1, y):
+                px(img, x + 1, y, (60, 40, 30))
+            y += way
+            x += rnd.choice((-1, 0, 1, 1) if way > 0 else (1, 0, -1, -1))
+    for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1), (1, 1)):
+        if solid(hx + dx, hy + dy):
+            px(img, hx + dx, hy + dy, (6, 4, 4))
+    for dx, dy, c in ((2, -1, 3), (-2, 1, 2), (1, 2, 4), (3, -3, 2), (-1, -2, 3)):
+        if solid(hx + dx, hy + dy):
+            px(img, hx + dx, hy + dy, ORANGE[c])                                  # Glutpunkte
     return img
 
 
@@ -252,8 +269,11 @@ def save(img, name):
 ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": heatsink(),
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
-         "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": broken_part(),
+         "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": burnt(cpu(1), 1),
          "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
+for i, (n, f) in enumerate((("ram", ram(1)), ("hdd", hdd()), ("ssd", ssd()), ("nvme", nvme()), ("gpu", gpu(1)), ("sound_card", sound_card(1)),
+                            ("fan", fan()), ("heatsink", heatsink()), ("water_block", water_block()))):
+    ITEMS["broken_" + n] = burnt(f, i + 2)
 for t in (1, 2, 3):
     ITEMS[f"conduit_upgrade_{t}"] = conduit_upgrade(t)
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)

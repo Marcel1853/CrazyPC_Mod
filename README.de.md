@@ -24,8 +24,7 @@ Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 22 laufenden 
 /crazypc showcase
 ```
 
-- Stell dich vorher auf eine leere, ebene Fläche. Gebraucht werden 81 × 151 Blöcke, von dir aus nach **Norden**. Ideal ist eine Flachwelt im Kreativmodus.
-- Vor dem Bauen wird der Platz geprüft. Steht etwas im Weg, wird nichts gebaut und du erfährst, wo.
+- Stell dich vorher auf eine ebene Fläche. **Was dort steht, wird ersetzt**, nur vor vollen Kisten und Geräten aus Mods fragt der Befehl erst. Gebraucht werden 81 × 151 Blöcke, von dir aus nach **Norden**. Ideal ist eine Flachwelt im Kreativmodus.
 - Du brauchst Cheats oder Operator-Rechte.
 - `/crazypc showcase remove confirm` räumt sie wieder ab, **samt allem, was du dort gebaut oder hineingelegt hast**.
 

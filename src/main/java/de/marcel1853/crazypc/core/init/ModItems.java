@@ -43,6 +43,20 @@ public final class ModItems {
     public static final DeferredItem<MediaItem> USB_STICK_2 = ITEMS.registerItem("usb_stick_2", p -> new MediaItem(p, Media.USB_2), p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<MediaItem> USB_STICK_3 = ITEMS.registerItem("usb_stick_3", p -> new MediaItem(p, Media.USB_3), p -> p.stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<Item> BROKEN_PART = ITEMS.registerSimpleItem("broken_part");
+    /** Durchgebrannte Teile je Art; ein Prozessor wird zu {@link #BROKEN_PART}. */
+    private static final Map<String, DeferredItem<Item>> BROKEN = new java.util.LinkedHashMap<>();
+
+    static {
+        for (String s : new String[]{"ram", "hdd", "ssd", "nvme", "gpu", "sound_card", "fan", "heatsink", "water_block"})
+            BROKEN.put(s, ITEMS.registerSimpleItem("broken_" + s));
+    }
+
+    /** Was von einem Teil übrig bleibt, z. B. ram_2 → broken_ram. */
+    public static Item broken(PartKind kind) {
+        DeferredItem<Item> i = BROKEN.get(kind.luaName().replaceAll("_\\d$", ""));
+        return i == null ? BROKEN_PART.get() : i.get();
+    }
+
     public static final DeferredItem<de.marcel1853.crazypc.item.MonitorStandItem> MONITOR_STAND =
             ITEMS.registerItem("monitor_stand", de.marcel1853.crazypc.item.MonitorStandItem::new);
 

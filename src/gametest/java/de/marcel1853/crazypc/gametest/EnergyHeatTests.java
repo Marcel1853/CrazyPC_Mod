@@ -100,9 +100,13 @@ final class EnergyHeatTests {
             if (h.getTick() > 5) TestAccess.setTemperature(be, 115);
         });
         h.runAfterDelay(6, () -> h.succeedWhen(() -> {
+            for (var k : de.marcel1853.crazypc.computer.PartKind.values()) {   // jede Art hat ihr eigenes kaputtes Teil
+                boolean cpu = k.slot == de.marcel1853.crazypc.computer.PartKind.Slot.CPU;
+                if ((ModItems.broken(k) == ModItems.BROKEN_PART.get()) != cpu) throw h.assertionException(Component.literal("Falsches kaputtes Teil: " + k));
+            }
             boolean broken = false;
             for (int i = 0; i < ComputerBlockEntity.SLOTS; i++) {
-                if (be.getParts().getItem(i).is(ModItems.BROKEN_PART.get())) broken = true;
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(be.getParts().getItem(i).getItem()).getPath().startsWith("broken_")) broken = true;
             }
             if (!broken) throw h.assertionException(Component.literal("Noch kein Teil durchgebrannt"));
             if (state(be) == Computer.State.RUNNING) throw h.assertionException(Component.literal("Computer läuft trotz Schaden weiter"));

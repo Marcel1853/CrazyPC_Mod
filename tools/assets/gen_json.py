@@ -174,7 +174,7 @@ BLOCKS = ["computer", "advanced_computer", "tower", "monitor", "advanced_monitor
           "server_rack", "pump", "radiator", "tank", "power_cell", "solar_panel",
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "server_console", "holo_console", "radio"]
 ITEMS = ["cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
-         "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part",
+         "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part", "broken_ram", "broken_hdd", "broken_ssd", "broken_nvme", "broken_gpu", "broken_sound_card", "broken_fan", "broken_heatsink", "broken_water_block",
          "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3", "pipe_computer", "keycard", "facade", "tablet", "printout",
          "interface_stick_1", "interface_stick_2", "interface_stick_3"]
 

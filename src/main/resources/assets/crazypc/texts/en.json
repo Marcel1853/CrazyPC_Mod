@@ -1479,5 +1479,10 @@
   "Prozessor": "Processor",
   "Startlaufwerk": "Boot drive",
   "Diskette": "Floppy disk",
-  "CrazyOS wird geladen ...": "Loading CrazyOS ..."
+  "CrazyOS wird geladen ...": "Loading CrazyOS ...",
+  "CrazyOS ist abgestürzt.": "CrazyOS has crashed.",
+  "Die Festplatte (HDD) antwortet nicht.": "The hard drive (HDD) is not responding.",
+  "Deine Dateien sind sicher.": "Your files are safe.",
+  "Der Computer startet gleich neu ...": "The computer will restart shortly ...",
+  "Tipp: SSD und NVMe stürzen nicht ab.": "Tip: SSD and NVMe do not crash."
 }

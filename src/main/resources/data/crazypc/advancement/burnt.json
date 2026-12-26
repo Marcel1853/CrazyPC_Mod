@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "crazypc:broken_part"
+            "items": "#crazypc:broken_parts"
           }
         ]
       }

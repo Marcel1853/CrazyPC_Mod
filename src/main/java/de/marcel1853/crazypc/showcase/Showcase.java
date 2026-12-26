@@ -6,6 +6,10 @@ import de.marcel1853.crazypc.computer.RomMount;
 import de.marcel1853.crazypc.security.PlayerRef;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.Container;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -33,7 +37,8 @@ import java.util.regex.Pattern;
 
 /**
  * Baut die Ausstellung mit allen Blöcken, Teilen und Vorführ-Programmen nach dem Bauplan showcase.txt (aus gen_showcase.py)
- * oder räumt sie ab. Auf viele Ticks verteilt, damit der Server nicht stockt. Baut nur, wenn der Platz wirklich leer ist.
+ * oder räumt sie ab. Auf viele Ticks verteilt, damit der Server nicht stockt. Ersetzt, was im Weg steht; vor vollen Kisten
+ * und fremden Geräten fragt es erst (force = trotzdem bauen).
  */
 public final class Showcase {
     /** Fläche ab dem Eingang: links/rechts, nach Norden, nach Süden, Höhe. */
@@ -46,7 +51,7 @@ public final class Showcase {
     private final ServerLevel level;
     private final BlockPos at;
     private final PlayerRef owner;
-    private final boolean remove;
+    private final boolean remove, force;
     private final BiConsumer<String, Object[]> say;
     private final List<ChunkPos> chunks = new ArrayList<>();
     /** Nur die, die nicht schon vorher dauerhaft geladen waren. */
@@ -58,11 +63,12 @@ public final class Showcase {
     public final List<String> failed = new ArrayList<>();
     public boolean done;
 
-    public Showcase(ServerLevel level, BlockPos at, PlayerRef owner, boolean remove, BiConsumer<String, Object[]> say) {
+    public Showcase(ServerLevel level, BlockPos at, PlayerRef owner, boolean remove, boolean force, BiConsumer<String, Object[]> say) {
         this.level = level;
         this.at = at;
         this.owner = owner;
         this.remove = remove;
+        this.force = force;
         this.say = say;
         for (int x = (at.getX() - SIDE) >> 4; x <= (at.getX() + SIDE) >> 4; x++)
             for (int z = (at.getZ() - NORTH) >> 4; z <= (at.getZ() + SOUTH) >> 4; z++) chunks.add(new ChunkPos(x, z));
@@ -92,13 +98,20 @@ public final class Showcase {
     /** Ein Arbeitsschritt; true = fertig. */
     private boolean work() {
         if (phase < 2) {
+            if (phase == 0 && step == 0 && !remove) {
+                String no = !fitsHeight() ? "height" : overlaps() ? "overlap" : null;
+                if (no != null) {
+                    say(no);
+                    return end();
+                }
+            }
             ChunkPos c = chunks.get(step++);
             if (phase == 0) {
                 if (level.setChunkForced(c.x(), c.z(), true)) forced.add(c);
                 level.getChunk(c.x(), c.z());
-                BlockPos bad = remove ? null : blocked(c);
+                BlockPos bad = remove || force ? null : valuable(c);
                 if (bad != null) {
-                    say("blocked", bad.getX(), bad.getY(), bad.getZ());
+                    say("ask", level.getBlockState(bad).getBlock().getName(), bad.getX(), bad.getY(), bad.getZ());
                     return end();
                 }
             } else clear(c);
@@ -150,12 +163,25 @@ public final class Showcase {
                 Math.min(at.getX() + SIDE, c.getMaxBlockX()), at.getY() + to, Math.min(at.getZ() + SOUTH, c.getMaxBlockZ()));
     }
 
-    /** Das erste Feld, das im Weg ist: über dem Boden alles außer Gras und Blumen, im Boden Kisten und Geräte. */
-    private @Nullable BlockPos blocked(ChunkPos c) {
-        if (at.getY() - 2 < level.getMinY() || at.getY() + HEIGHT > level.getMaxY()) return at;
+    private boolean fitsHeight() {
+        return at.getY() - 2 >= level.getMinY() && at.getY() + HEIGHT <= level.getMaxY();
+    }
+
+    /** Steht hier schon eine Ausstellung, die sich mit der neuen überschneidet? */
+    private boolean overlaps() {
+        for (BlockPos o : entrances(level))
+            if (Math.abs(o.getX() - at.getX()) <= 2 * SIDE && Math.abs(o.getZ() - at.getZ()) <= NORTH + SOUTH && Math.abs(o.getY() - at.getY()) <= HEIGHT + 2) return true;
+        return false;
+    }
+
+    /** Hier hat jemand etwas gelagert oder Geräte aufgebaut. Dorfkisten mit ungeöffneter Beute zählen nicht. */
+    private @Nullable BlockPos valuable(ChunkPos c) {
         for (BlockPos p : area(c, -2, HEIGHT)) {
-            BlockState s = level.getBlockState(p);
-            if (p.getY() < at.getY() ? s.hasBlockEntity() : !s.isAir() && (!s.canBeReplaced() || !s.getFluidState().isEmpty())) return p.immutable();
+            if (!level.getBlockState(p).hasBlockEntity()) continue;
+            BlockEntity be = level.getBlockEntity(p);
+            if (be == null || be instanceof RandomizableContainer r && r.getLootTable() != null) continue;
+            boolean vanilla = BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock()).getNamespace().equals("minecraft");
+            if (!vanilla || be instanceof Container box && !box.isEmpty()) return p.immutable();
         }
         return null;
     }
@@ -171,7 +197,7 @@ public final class Showcase {
         for (BlockPos p : area(c, 0, HEIGHT)) if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
         for (BlockPos p : area(c, -2, -1)) {
             BlockState s = level.getBlockState(p);
-            if (remove || !s.isCollisionShapeFullBlock(level, p))
+            if (remove || s.hasBlockEntity() || !s.isCollisionShapeFullBlock(level, p))
                 level.setBlock(p, (p.getY() == at.getY() - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), FLAGS);
         }
     }
@@ -253,12 +279,19 @@ public final class Showcase {
 
     /** Eingang der Ausstellung, auf deren Fläche p liegt. */
     static @Nullable BlockPos find(ServerLevel level, BlockPos p) {
+        for (BlockPos at : entrances(level))
+            if (Math.abs(p.getX() - at.getX()) <= SIDE && p.getZ() - at.getZ() <= SOUTH && at.getZ() - p.getZ() <= NORTH) return at;
+        return null;
+    }
+
+    /** Eingänge aller Ausstellungen in dieser Dimension. */
+    private static List<BlockPos> entrances(ServerLevel level) {
+        List<BlockPos> out = new ArrayList<>();
         for (String l : known(level)) {
             String[] v = l.split(" ");
             if (v.length != 4 || !v[0].equals(level.dimension().identifier().toString())) continue;
-            BlockPos at = new BlockPos(Integer.parseInt(v[1]), Integer.parseInt(v[2]), Integer.parseInt(v[3]));
-            if (Math.abs(p.getX() - at.getX()) <= SIDE && p.getZ() - at.getZ() <= SOUTH && at.getZ() - p.getZ() <= NORTH) return at;
+            out.add(new BlockPos(Integer.parseInt(v[1]), Integer.parseInt(v[2]), Integer.parseInt(v[3])));
         }
-        return null;
+        return out;
     }
 }

@@ -112,7 +112,7 @@ final class ComputerPower {
         if (candidates.isEmpty()) return;
         int slot = candidates.get(level.getRandom().nextInt(candidates.size()));
         Component name = parts.getItem(slot).getHoverName();
-        parts.setItem(slot, new ItemStack(ModItems.BROKEN_PART.get()));
+        parts.setItem(slot, new ItemStack(ModItems.broken(((PartItem) parts.getItem(slot).getItem()).kind)));
         if (c.isOn()) c.shutdown();
         c.terminal.reset();
         c.terminal.setTextColor(14);

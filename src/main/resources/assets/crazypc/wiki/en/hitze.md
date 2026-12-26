@@ -8,9 +8,9 @@ Heavy computing makes things warm – in Minecraft too. The more heat the parts 
 | from 90 °C | smoke rises, a warning sound plays, programs receive the `overheat` event |
 | from 110 °C | parts can **burn out** |
 
-> Warning: A burnt-out part is broken and must be replaced. Keep an eye on the temperature when you install big parts.
+> Warning: Any part can burn out, most often the processor. You find it charred in its slot and must replace it. With a storage drive, the files on it are gone too. Keep an eye on the temperature when you install big parts.
 
-@items crazypc:broken_part
+@items crazypc:broken_part crazypc:broken_ram crazypc:broken_hdd crazypc:broken_ssd crazypc:broken_nvme crazypc:broken_gpu crazypc:broken_sound_card crazypc:broken_fan crazypc:broken_heatsink crazypc:broken_water_block
 
 ## Keeping it cool
 - **Fans** cool strongly but need a little power.

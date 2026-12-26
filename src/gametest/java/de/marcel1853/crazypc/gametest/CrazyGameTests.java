@@ -125,6 +125,7 @@ public final class CrazyGameTests {
             add(r, "sprache", OsTests::sprache);
             add(r, "hochfahren", BootTests::dauer);
             add(r, "hochfahren_diskette", BootTests::diskette);
+            add(r, "hdd_absturz", BootTests::absturz);
             add(r, "farbadapter", ConnectorTests::adapter);
             add(r, "internet", WebTests::internet);
             add(r, "uhr", ClockTests::uhr);

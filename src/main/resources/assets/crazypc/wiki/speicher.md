@@ -12,6 +12,8 @@ Auf der Festplatte liegen alle Dateien deines Computers – Programme, Notizen, 
 
 Ohne Festplatte startet der Computer auch von einer Diskette mit `startup.lua`. Das dauert 8 Sekunden. Was du beim Hochfahren tippst, kommt danach in der Shell an. In den Einstellungen der Mod schaltet `bootTime` die Wartezeit ab.
 
+> Hinweis: Ganz selten, im Schnitt einmal in 6 Stunden Laufzeit, stürzt ein Computer mit **HDD** ab. Er zeigt einen blauen Bildschirm und startet nach 10 Sekunden von selbst neu. Gespeicherte Dateien bleiben heil, `startup.lua` läuft wieder an. SSD und NVMe stürzen nicht ab. Abschalten: `hddCrashes = false`.
+
 > Tipp: Die Dateien bleiben auf dem Bauteil. Baust du die Festplatte in einen anderen Computer, nimmst du alles mit.
 
 Jedes Laufwerk hat eine eigene Nummer. Sie steht beim Einschalten neben der Computer-Nummer, im Befehl `id` und beim Laufwerk, wenn du mit der Maus darauf zeigst. In Programmen liefert sie `os.getDriveID()`. Im Weltordner liegen die Dateien unter `crazypc/drives/<Nummer>`.

@@ -59,6 +59,7 @@ public final class Computer extends ComputerIO {
     volatile int day;
 
     private volatile Boot boot;   // solange er hochfährt
+    private int restartIn;            // nach einem Absturz der HDD
     private boolean pendingReboot;
     private boolean pendingShutdown;
 
@@ -215,11 +216,22 @@ public final class Computer extends ComputerIO {
         mainTasks.add(music::reset);
     }
 
+    /** Die HDD hängt: blauer Bildschirm, dann Neustart von selbst. */
+    public void hddCrash() {
+        killThread();
+        HddCrash.show(terminal, language);
+        state = State.CRASHED;
+        restartIn = HddCrash.RESTART_TICKS;
+        host.onComputerStateChanged();
+        host.playSound(de.marcel1853.crazypc.core.init.ModSounds.HDD_CRASH.get());
+    }
+
     /** Schaltet sofort aus (Server-Thread). */
     public void shutdown() {
         if (state == State.OFF) return;
         killThread();
         boot = null;
+        restartIn = 0;
         state = State.OFF;
         terminal.reset();
         for (int i = 0; i < 6; i++) rsOut.set(i, 0);
@@ -279,6 +291,10 @@ public final class Computer extends ComputerIO {
             shutdown();
             return;
         }
+        if (restartIn > 0 && --restartIn == 0) {
+            reboot();
+            return;
+        }
         if (state == State.OFF) return;
         ServerLevel level = (ServerLevel) host.getLevel();
         dayTime = level.getOverworldClockTime();
@@ -305,6 +321,10 @@ public final class Computer extends ComputerIO {
         gpu.tick();
         music.tick();
         ticksRunning++;
+        if (HddCrash.due(hw, ticksRunning, level.getRandom())) {
+            hddCrash();
+            return;
+        }
 
         for (Map.Entry<Integer, Integer> t : timers.entrySet()) {
             int left = t.getValue() - 1;

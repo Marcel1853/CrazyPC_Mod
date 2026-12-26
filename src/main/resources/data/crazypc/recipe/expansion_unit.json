@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "2": "crazypc:circuit_board_2",
+    "E": "crazypc:plastic_sheet",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PEP",
+    "121",
+    "PWP"
+  ],
+  "result": {
+    "id": "crazypc:expansion_unit"
+  }
+}

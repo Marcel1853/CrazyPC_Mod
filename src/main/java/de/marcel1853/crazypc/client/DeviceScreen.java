@@ -31,6 +31,7 @@ public class DeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen
     private final Map<Integer, String> sent = new HashMap<>();
     private final java.util.Set<Integer> locked = new java.util.HashSet<>();
     private final HelpButton help = new HelpButton();
+    private final SoundButton sound = new SoundButton();
     private @Nullable String tip;
     private long copied;
     /** Höhe des Fensters, wächst mit dem Inhalt. */
@@ -46,6 +47,10 @@ public class DeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen
 
     private @Nullable State state() {
         return data != null && data.menu() == menu.containerId ? data : null;
+    }
+
+    private static boolean box(State s) {
+        return s.page().equals("boxen") || s.page().equals("subwoofer");
     }
 
     private static void send(int id, String value) {
@@ -122,6 +127,7 @@ public class DeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen
         State s = state();
         help.draw(g, font, leftPos + W - 19, topPos + 6, mouseX, mouseY, "");
         if (s == null) return;
+        if (box(s)) sound.draw(g, font, leftPos + W - 33, topPos + 6, mouseX, mouseY);
         tip = null;
         int y = 24;
         for (Row r : s.rows()) {
@@ -212,7 +218,7 @@ public class DeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         State s = state();
         if (s == null) return super.mouseClicked(e, doubleClick);
-        if (help.click(e.x(), e.y(), s.page())) return true;
+        if (help.click(e.x(), e.y(), s.page()) || box(s) && sound.click(e.x(), e.y())) return true;
         flush();
         fields.values().forEach(f -> f.setFocused(false));
         setFocused(null);

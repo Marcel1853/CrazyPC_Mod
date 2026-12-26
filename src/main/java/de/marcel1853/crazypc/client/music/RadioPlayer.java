@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.client.music;
 
+import de.marcel1853.crazypc.config.SoundSettings;
 import de.marcel1853.crazypc.music.Tone;
 import de.marcel1853.crazypc.network.RadioPayload;
 import net.minecraft.client.Minecraft;
@@ -59,10 +60,16 @@ public final class RadioPlayer {
         if (w != null) w.tone().unpack(packed);
         RadioSound s = PLAYING.get(pos);
         if (s == null) return;
-        Tone t = Tone.of(packed);
+        s.server = packed;
+        Tone t = SoundSettings.mix(Tone.of(packed));
         s.tone.volume = t.volume;
-        if (t.bass != s.tone.bass || t.treble != s.tone.treble || t.sub != s.tone.sub) RETUNE.put(pos, new Retune(packed, System.currentTimeMillis()));
+        if (t.bass != s.tone.bass || t.treble != s.tone.treble || t.sub != s.tone.sub || t.boost != s.tone.boost) RETUNE.put(pos, new Retune(packed, System.currentTimeMillis()));
         else RETUNE.remove(pos);
+    }
+
+    /** Eigene Regler verstellt: auf alles anwenden, was gerade läuft. */
+    public static void settingsChanged() {
+        PLAYING.forEach((pos, s) -> retune(pos, s.server));
     }
 
     /** Jeden Client-Tick: Klänge, an deren Reglern gerade niemand mehr dreht, neu ansetzen. */

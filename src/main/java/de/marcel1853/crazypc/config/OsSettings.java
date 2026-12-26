@@ -81,6 +81,7 @@ public final class OsSettings {
         WALLPAPER = b.comment("Hintergrundbild des Schreibtischs / Desktop wallpaper").defineEnum("wallpaper", Wallpaper.DAEMMERUNG);
         GLOW = b.comment("Farbe der Kommandozentrale / Command center color").defineEnum("glow", Glow.BERNSTEIN);
         b.pop();
+        SoundSettings.define(b);
         SPEC = b.build();
     }
 

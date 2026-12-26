@@ -42,6 +42,7 @@ Mit **Simple Voice Chat** musst du nichts auf den Server hochladen:
 
 | Befehl | Wirkung |
 |---|---|
+| `/crazypc sound` | öffnet das Fenster [Ton](ton), dort geht alles per Maus |
 | `/crazypc voice` | zeigt, was gerade gilt |
 | `/crazypc voice off` / `on` | Voice-Chat für CrazyPC aus oder ein; aus heißt: Musik läuft über Minecraft |
 | `/crazypc voice listed` | nur Spieler auf der Liste nutzen den Voice-Chat |

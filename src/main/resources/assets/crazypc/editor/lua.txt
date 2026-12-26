@@ -518,6 +518,10 @@ getLimit()||Grenze in FE/t, nil = keine|limit in FE/t, nil = none
 setLimit(menge)|setLimit(amount)|Grenze in FE/t, nil = keine|limit in FE/t, nil = none
 setEnabled(an)|setEnabled(on)|Strom durchlassen oder sperren|let power through or block it
 isEnabled()||lässt er Strom durch?|does it let power through?
+[@expansion]
+getComputer()||Nummer des Computers, zu dem der Block gehört|number of the computer the unit belongs to
+isActive()||benutzt der Computer die Karten gerade?|is the computer using the cards right now?
+getParts()||Namen der eingebauten Karten|names of the installed cards
 [@player_locker]
 size()||Anzahl der Plätze|number of slots
 list()||Inhalt: {name, count} je Platz|content: {name, count} per slot

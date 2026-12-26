@@ -87,6 +87,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("sensor_station", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.station.SensorStation::new, ModBlocks.SENSOR_STATION.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PowerMeter>> POWER_METER =
             BLOCK_ENTITIES.register("power_meter", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.expansion.ExpansionUnit>> EXPANSION_UNIT =
+            BLOCK_ENTITIES.register("expansion_unit", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.expansion.ExpansionUnit::new, ModBlocks.EXPANSION_UNIT.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PlayerLocker>> PLAYER_LOCKER =
             BLOCK_ENTITIES.register("player_locker", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.station.PlayerLocker::new, ModBlocks.PLAYER_LOCKER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.print.Printer>> PRINTER =

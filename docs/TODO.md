@@ -2,7 +2,7 @@
 
 Nur Offenes. Was fertig ist, steht in [ERLEDIGT.md](ERLEDIGT.md). Ist hier etwas erledigt, wandert es dorthin.
 
-Stand: 25.12.2026. Ziel: programmierbare Computer für Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand,
+Stand: 26.12.2026. Ziel: programmierbare Computer für Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand,
 im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 
 ## Veröffentlichung 0.0.1
@@ -22,6 +22,8 @@ im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
 - [ ] Marcels Urteil: neue Leitungen, Leitungs-Items, Itemleitung, Schraubenschlüssel und Anschlussfenster
 - [ ] Marcels Urteil: Farbadapter, Switch und Router mit Strom, neue Namen, englische Fassung (von Claude am 24.12. angesehen)
 - [ ] Radio: Einstieg mitten im Lied; eigene Lieder über Simple Voice Chat
+- [ ] Marcels Urteil: Fenster „Ton“, Lautstärke der Musik, unterschiedliche Bewegung der Membranen, Sichtweite
+- [ ] Marcels Urteil: Erweiterungsblock mit eingesteckten Karten
 - [ ] Übriges gründlich durchgehen
 - [ ] Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal im Spiel ansehen; auch mit dem neuen Lorenverhalten (Experiment) probieren
 

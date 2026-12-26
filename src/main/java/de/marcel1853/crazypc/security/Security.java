@@ -50,6 +50,11 @@ public final class Security {
         return player.hasPermissions(2);
     }
 
+    /** Darf Einstellungen des Servers ändern: Spielleiter, und wer die Welt selbst geöffnet hat. */
+    public static boolean serverOwner(ServerPlayer player) {
+        return bypass(player) || player.level().getServer().isSingleplayerOwner(player.getGameProfile());
+    }
+
     public static boolean allowed(ServerPlayer player, BlockPos pos) {
         return bypass(player) || allowed(player.level(), pos, player.getUUID());
     }

@@ -608,3 +608,12 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
   Bauplan ändern: `tools/assets/gen_showcase.py`; Programme (auch die Spiele): `data/crazypc/lua/demos`, zweisprachig. Test: `ausstellung`
 - Testserver: Eingang bei 330 −60 560
 - [x] Bibliotheken für ComputerCraft-Programme: `window`, `paintutils`, `vector`, `settings`, `bit32` (laden erst bei Bedarf), dazu `textutils.unserializeJSON`, `fs.find`, `peripheral.getName`, `colors.fromBlit/packRGB/unpackRGB` (25.12.)
+
+## Boxen und Klang (26.12.)
+- [x] 10 neue Boxen, Entwurf in `docs/blockbench/boxen_entwurf.bbmodel`, erzeugt mit `tools/assets/design_boxes.py` (ersetzt `speaker_v2`
+  und `subwoofer_v2`). Fünf davon verbinden sich zu großen: `box/StackBoxBlock`, Größen und Reichweiten in `box/BoxKind`
+- [x] Eigene Lautstärke, Bass und Höhen je Box, im Fenster und per Lua; bewegte Membranen nach `music/BeatMap`
+- [x] Gemessen mit 203 spielenden Boxen: höchstens 0,5 ms je Bild, mit 60-FPS-Grenze keine messbare GPU-Last
+- [x] Erweiterungsblock: zusätzliche Kartenplätze für einen Computer (`expansion/ExpansionUnit`)
+- [x] Fenster „Ton“ (`/crazypc sound`) für Spieler und Serverbetreiber, Musik lauter, Sichtweite der Membranen einstellbar
+- [x] Membranen folgen getrennt Bass, Mitten und Höhen; Hochtöner sind eigene Teile (`boxen/bewegt/*_hoch`)

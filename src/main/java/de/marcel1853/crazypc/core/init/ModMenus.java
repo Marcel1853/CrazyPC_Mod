@@ -40,6 +40,8 @@ public final class ModMenus {
             MENUS.register("ender_transmitter", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.enet.EnderMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.security.SecurityMenu>> SECURITY =
             MENUS.register("security_block", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.security.SecurityMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.expansion.ExpansionMenu>> EXPANSION =
+            MENUS.register("expansion_unit", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.expansion.ExpansionMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.station.LockerMenu>> LOCKER =
             MENUS.register("player_locker", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.station.LockerMenu(id, inv)));
     /** Einfache Gerätefenster: Chat-Gerät, Sensor-Station, Stromzähler, Rechen-Beschleuniger. */

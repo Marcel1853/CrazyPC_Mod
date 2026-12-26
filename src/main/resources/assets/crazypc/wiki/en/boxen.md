@@ -43,6 +43,14 @@ end
 ```
 
 ## Moving to the music
-When a computer plays music, the cones move to the beat of the bass. You can see this up to 32 blocks away. The server works out the beats only once per song, after that it costs nothing.
+When a computer plays music, the cones move along, each the way it sounds:
+- **Subwoofers** and the lower cones of the tower speaker follow only the bass.
+- **Normal speakers** follow bass and voices; horn speaker, soundbar and guitar amp almost only voices and instruments.
+- **Tweeters** tremble with cymbals and hissing sounds. You only see that from close up.
+
+How far away you can see it is set under [Sound Settings](ton), 64 blocks by default. The server works out the beats only once per song, after that it costs nothing.
+
+## Several speakers
+Every player hears a song only from the speaker that is loudest for them, otherwise it would sound doubled. Speakers no more than 12 blocks apart play louder instead: two by 2 dB, four by 4 dB, eight or more by 6 dB.
 
 > Tip: Put the stage speaker on a stage subwoofer of the same width, they look like one piece.

@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.music;
 
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.network.BoxMotionPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,8 +19,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * nur noch Nachricht, wenn sich etwas ändert.
  */
 final class BoxMotion {
-    /** So nah muss ein Spieler sein; gezeichnet wird ab 32 Blöcken. */
-    private static final int NEAR = 48;
+    /** Etwas früher Bescheid geben, als gezeichnet wird. */
+    private static final int AHEAD = 16;
     private static final AtomicInteger IDS = new AtomicInteger();
 
     /** Ein Block mit Membranen und sein Hub 0–100. */
@@ -41,9 +42,10 @@ final class BoxMotion {
         this.level = level;
         this.song = song;
         cones = List.copyOf(now);
+        int range = CrazyConfig.motionRange(), near = range + AHEAD;
         Set<UUID> here = new HashSet<>();
         for (ServerPlayer p : level.players()) {
-            if (cones.stream().noneMatch(c -> p.blockPosition().closerThan(c.pos(), NEAR)) || !p.connection.hasChannel(BoxMotionPayload.TYPE)) continue;
+            if (range == 0 || cones.stream().noneMatch(c -> p.blockPosition().closerThan(c.pos(), near)) || !p.connection.hasChannel(BoxMotionPayload.TYPE)) continue;
             here.add(p.getUUID());
             boolean fresh = !told.contains(p.getUUID());
             if (fresh || changed) PacketDistributor.sendToPlayer(p, payload(offsetMs, fresh ? beats : new byte[0]));

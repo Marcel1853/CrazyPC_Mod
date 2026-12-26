@@ -1,0 +1,141 @@
+package de.marcel1853.crazypc.gametest;
+
+import de.marcel1853.crazypc.computer.Ids;
+import de.marcel1853.crazypc.config.CrazyConfig;
+import de.marcel1853.crazypc.config.SoundSettings;
+import de.marcel1853.crazypc.music.BeatMap;
+import de.marcel1853.crazypc.music.PcmSources;
+import de.marcel1853.crazypc.music.SoundGroup;
+import de.marcel1853.crazypc.music.Tone;
+import de.marcel1853.crazypc.music.ToneFilter;
+import de.marcel1853.crazypc.music.MusicFiles;
+import de.marcel1853.crazypc.network.SoundPayloads.Set;
+import de.marcel1853.crazypc.network.SoundPayloads.State;
+import it.unimi.dsi.fastutil.floats.FloatConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+/** Spieltests zum Fenster „Ton“: Lautheit, eigene Regler, Rechte und die drei Tonlagen der Membranen. */
+final class SoundTests {
+    private SoundTests() {
+    }
+
+    /** Bass auf den Schlag, Zischen genau dazwischen: Tieftöner und Hochtöner bewegen sich abwechselnd. */
+    static void lagen(GameTestHelper h) {
+        try {
+            byte[] map = BeatMap.compute(new PcmSources.Source() {
+                private int i;
+
+                public int channels() { return 2; }
+
+                public float rate() { return 44100; }
+
+                public boolean next(FloatConsumer out) {
+                    for (int k = 0; k < 4410; k++, i++) {
+                        double t = i / 44100.0, b = t % 0.5, c = (t + 0.25) % 0.5;
+                        float v = (float) ((b < 0.1 ? 0.6 * Math.sin(2 * Math.PI * 60 * b) : 0) + (c < 0.1 ? 0.2 * Math.sin(2 * Math.PI * 9000 * c) : 0));
+                        out.accept(v);
+                        out.accept(v);
+                    }
+                    return i < 44100 * 4;
+                }
+
+                public void close() { }
+            });
+            for (int beat = 2; beat < 7; beat++) {
+                float bass = top(map, BeatMap.BASS, beat * 500), bassOff = top(map, BeatMap.BASS, beat * 500 + 250);
+                float high = top(map, BeatMap.HIGH, beat * 500 + 250), highOff = top(map, BeatMap.HIGH, beat * 500);
+                h.assertTrue(bass > 0.6f && bassOff < 0.3f && high > 0.6f && highOff < 0.3f, "Schlag " + beat + ": " + bass + " " + bassOff + " " + high + " " + highOff);
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+        byte[] unknown = {0};
+        h.assertTrue(BeatMap.level(unknown, BeatMap.BASS, 1000) > 0.5f && BeatMap.level(unknown, BeatMap.MID, 1000) < 0.2f, "unbekanntes Lied");
+        h.succeed();
+    }
+
+    private static float top(byte[] map, int band, long ms) {
+        return Math.max(BeatMap.level(map, band, ms + 25), BeatMap.level(map, band, ms + 60));
+    }
+
+    /** Lautheit hebt leise Musik voll an, laute nur bis zum Begrenzer; eigene Regler kommen dazu. */
+    static void lautheit(GameTestHelper h) {
+        Tone t = new Tone();
+        double quiet = peak(t, 0.1), loud = peak(t, 0.85);
+        t.boost = 6;
+        h.assertTrue(Math.abs(peak(t, 0.1) / quiet - 2) < 0.1, "leise: " + peak(t, 0.1) / quiet);
+        t.boost = 12;
+        double most = peak(t, 0.85);
+        h.assertTrue(most >= loud * 0.98 && most <= 0.9, "laut: " + loud + " → " + most);
+        h.assertTrue(Tone.of(t.pack()).boost == 12 && !Tone.of(t.pack()).small, "gepackt");
+        Tone server = new Tone();
+        server.volume = 60;
+        server.boost = 6;
+        Tone half = SoundSettings.mix(server, 50, 70, 50), twice = SoundSettings.mix(server, 200, 50, 50), same = SoundSettings.mix(server, 100, 50, 50);
+        h.assertTrue(half.volume == 30 && half.bass == 70 && half.boost == 6, "halb: " + half.volume + " " + half.bass);
+        h.assertTrue(twice.volume == 60 && twice.boost == 15 && same.pack() == server.pack(), "doppelt: " + twice.boost);
+        h.assertTrue(peak(SoundSettings.mix(server, 0, 50, 50), 0.5) == 0, "stumm");
+        h.succeed();
+    }
+
+    private static double peak(Tone t, double loud) {
+        ToneFilter f = new ToneFilter(t, 48000, true);
+        double max = 0;
+        for (int i = 0; i < 48000; i++) {
+            float v = f.next((float) (loud * Math.sin(2 * Math.PI * 700 * i / 48000)));
+            if (i > 24000) max = Math.max(max, Math.abs(v));
+        }
+        return max;
+    }
+
+    /** Ändern darf nur ein Betreiber; Werte bleiben in ihren Grenzen; Nachbarboxen spielen lauter. Alles in einem Tick. */
+    static void server(GameTestHelper h) {
+        int loud = CrazyConfig.loudness(), hear = CrazyConfig.hearing(), motion = CrazyConfig.motionRange();
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        var players = h.getLevel().getServer().getPlayerList();
+        SoundGroup g = new SoundGroup(new Tone());
+        try {
+            players.deop(p.getGameProfile());
+            h.assertTrue(!Set.apply(p, new Set(Set.LOUDNESS, 11, "")) && CrazyConfig.loudness() == loud, "ohne Rechte geändert");
+            h.assertTrue(!State.now(p).has(State.MAY_EDIT) && State.now(p).players().isEmpty(), "ohne Rechte: " + State.now(p));
+            // „op“ gibt auf dem Testserver nur Stufe 0, darum die Stufe selbst eintragen
+            players.getOps().add(new net.minecraft.server.players.ServerOpListEntry(p.getGameProfile(), 2, false));
+            h.assertTrue(State.now(p).has(State.MAY_EDIT), "Betreiber darf nicht");
+            h.assertTrue(Set.apply(p, new Set(Set.LOUDNESS, 99, "")) && CrazyConfig.loudness() == CrazyConfig.MAX_LOUDNESS, "Grenze");
+            Set.apply(p, new Set(Set.LOUDNESS, 3, ""));
+            Set.apply(p, new Set(Set.HEARING, 150, ""));
+            Set.apply(p, new Set(Set.MOTION, 32, ""));
+            State s = State.now(p);
+            h.assertTrue(s.loudness() == 3 && s.hearing() == 150 && s.motion() == 32 && CrazyConfig.hearing(48) == 72, "Stand: " + s);
+            h.assertFalse(Set.apply(p, new Set(Set.PLAYER, 1, "a b")), "falscher Name");
+            h.assertFalse(Set.apply(p, new Set(Set.ASK, 1, "")), "nur nachsehen");
+
+            Path song = Ids.baseDir(h.getLevel().getServer()).resolve("ton_test.wav");
+            Files.createDirectories(song.getParent());
+            MusicTests.silentWav(song);
+            BlockPos b = h.absolutePos(new BlockPos(2, 2, 2));
+            g.play(h.getLevel(), List.of(b), MusicFiles.track(song), h.getLevel().getGameTime());
+            h.assertTrue(g.outs().getFirst().range() == 72 && g.outs().getFirst().tone().boost == 3, "eine Stelle: " + g.outs());
+            Set.apply(p, new Set(Set.HEARING, 100, ""));
+            Set.apply(p, new Set(Set.LOUDNESS, 5, ""));
+            g.update();
+            h.assertTrue(g.outs().getFirst().range() == 48 && g.outs().getFirst().tone().boost == 5, "mitten im Lied: " + g.outs());
+            g.play(h.getLevel(), List.of(b, b.above(), b.above(2), b.above(3)), MusicFiles.track(song), h.getLevel().getGameTime());
+            h.assertTrue(g.outs().getFirst().tone().boost == 9, "vier Boxen: " + g.outs().getFirst().tone().boost);
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        } finally {
+            g.stop();
+            CrazyConfig.setSound(loud, hear, motion);
+            players.deop(p.getGameProfile());
+            players.remove(p);
+        }
+        h.succeed();
+    }
+}

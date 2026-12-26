@@ -69,6 +69,7 @@
     "crazypc:tower_speaker",
     "crazypc:line_array",
     "crazypc:stage_speaker",
-    "crazypc:stage_subwoofer"
+    "crazypc:stage_subwoofer",
+    "crazypc:expansion_unit"
   ]
 }

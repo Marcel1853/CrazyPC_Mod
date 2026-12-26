@@ -43,6 +43,14 @@ end
 ```
 
 ## Bewegung zur Musik
-Spielt ein Computer Musik, schwingen die Membranen im Takt des Basses. Das siehst du bis 32 Blöcke weit. Der Server rechnet die Takte nur einmal je Lied aus, danach kostet es ihn nichts mehr.
+Spielt ein Computer Musik, schwingen die Membranen mit, jede so, wie sie klingt:
+- **Subwoofer** und die unteren Membranen der Standbox folgen nur dem Bass.
+- **Normale Boxen** folgen Bass und Stimmen, Hornlautsprecher, Soundbar und Gitarrenverstärker fast nur den Stimmen und Instrumenten.
+- **Hochtöner** zittern bei Becken und Zischlauten. Das siehst du nur aus der Nähe.
+
+Wie weit weg du es siehst, stellst du unter [Ton einstellen](ton) ein, normal sind 64 Blöcke. Der Server rechnet die Takte nur einmal je Lied aus, danach kostet es ihn nichts mehr.
+
+## Mehrere Boxen
+Jeder Spieler hört ein Lied nur von der Box, die bei ihm am lautesten ist, sonst klänge es doppelt. Stehen mehrere Boxen höchstens 12 Blöcke auseinander, spielen sie dafür lauter: zwei um 2 dB, vier um 4 dB, ab acht um 6 dB.
 
 > Tipp: Stell die Bühnenbox auf einen Bühnen-Subwoofer gleicher Breite, das sieht aus wie aus einem Guss.

@@ -8,6 +8,7 @@ import de.marcel1853.crazypc.box.BoxBlockEntity;
 import de.marcel1853.crazypc.box.PanelBoxBlock;
 import de.marcel1853.crazypc.box.StackBoxBlock;
 import de.marcel1853.crazypc.client.music.BoxPulse;
+import de.marcel1853.crazypc.config.SoundSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Sheets;
 import de.marcel1853.crazypc.port.model.SubmitNodeCollector;
@@ -31,18 +32,30 @@ import java.util.Map;
  * ist die Box ein ganz normales Blockmodell und kostet nichts.
  */
 public class BoxRenderer<T extends BoxBlockEntity> implements BlockEntityRenderer<T, BoxRenderer.State> {
-    /** Modell unter boxen/bewegt → größter Hub in Pixeln (nie weiter als bis zur Front). */
-    private static final Map<String, Float> PARTS = Map.ofEntries(Map.entry("lautsprecher", 0.9f), Map.entry("regalbox", 0.85f), Map.entry("studiomonitor", 0.9f),
-            Map.entry("einbau", 0.8f), Map.entry("horn", 1.2f), Map.entry("verstaerker", 1.1f), Map.entry("soundbar_kern", 0.5f),
-            Map.entry("standbox_einzeln", 0.95f), Map.entry("standbox_unten", 0.95f), Map.entry("standbox_mitte", 0.95f), Map.entry("standbox_oben", 0.95f),
-            Map.entry("array_kern", 0.85f), Map.entry("buehnenbox_kern", 1.0f), Map.entry("buehnensub_kern", 1.5f), Map.entry("subwoofer", 1.3f));
+    /** Bewegliches Teil: größter Hub in Pixeln (nie weiter als bis zur Front) und wie stark es Bass, Mitten und Höhen folgt. */
+    private record Cone(float travel, float... mix) {
+    }
+
+    /** Modell unter boxen/bewegt. Tieftöner folgen dem Bass, kleine Membranen eher den Stimmen, Hochtöner (_hoch) zittern nur. */
+    private static final Map<String, Cone> PARTS = Map.ofEntries(Map.entry("lautsprecher", new Cone(0.9f, 0.7f, 0.35f, 0)),
+            Map.entry("regalbox", new Cone(0.85f, 0.5f, 0.55f, 0)), Map.entry("studiomonitor", new Cone(0.9f, 0.55f, 0.5f, 0)),
+            Map.entry("einbau", new Cone(0.8f, 0.4f, 0.65f, 0)), Map.entry("horn", new Cone(1.2f, 0, 0.8f, 0.2f)),
+            Map.entry("verstaerker", new Cone(1.1f, 0.25f, 0.8f, 0)), Map.entry("soundbar_kern", new Cone(0.5f, 0.2f, 0.7f, 0.2f)),
+            Map.entry("standbox_einzeln", new Cone(0.95f, 0.65f, 0.4f, 0)), Map.entry("standbox_unten", new Cone(0.95f, 1, 0, 0)),
+            Map.entry("standbox_mitte", new Cone(0.95f, 1, 0, 0)), Map.entry("standbox_oben", new Cone(0.8f, 0.1f, 0.9f, 0)),
+            Map.entry("array_kern", new Cone(0.85f, 0.3f, 0.75f, 0)), Map.entry("buehnenbox_kern", new Cone(1, 0.55f, 0.5f, 0)),
+            Map.entry("buehnensub_kern", new Cone(1.5f, 1, 0, 0)), Map.entry("subwoofer", new Cone(1.3f, 1, 0, 0)),
+            Map.entry("lautsprecher_hoch", new Cone(0.4f, 0, 0, 1)), Map.entry("regalbox_hoch", new Cone(0.35f, 0, 0, 1)),
+            Map.entry("studiomonitor_hoch", new Cone(0.35f, 0, 0, 1)), Map.entry("standbox_einzeln_hoch", new Cone(0.4f, 0, 0, 1)),
+            Map.entry("standbox_oben_hoch", new Cone(0.4f, 0, 0, 1)), Map.entry("buehnenbox_kern_hoch", new Cone(0.4f, 0, 0, 1)));
     private static final Map<String, ModelResourceLocation> KEYS = new HashMap<>();
-    private static final int DISTANCE = 32;
+    /** Das Zittern der Hochtöner ist von weiter weg nicht zu sehen. */
+    private static final int TWEETER = 24;
 
     public static class State extends BlockEntityRenderer.State {
         String part = "";
         Direction facing = Direction.NORTH;
-        float out;
+        float out, high;   // high < 0: Hochtöner nicht zeichnen
     }
 
     public BoxRenderer(BlockEntityRendererProvider.Context context) {
@@ -76,12 +89,12 @@ public class BoxRenderer<T extends BoxBlockEntity> implements BlockEntityRendere
 
     @Override
     public boolean shouldRender(T be, Vec3 camera) {
-        return BoxPulse.moving(be.getBlockPos()) && BlockEntityRenderer.super.shouldRender(be, camera);
+        return SoundSettings.distance() > 0 && BoxPulse.moving(be.getBlockPos()) && BlockEntityRenderer.super.shouldRender(be, camera);
     }
 
     @Override
     public int getViewDistance() {
-        return DISTANCE;
+        return SoundSettings.distance();
     }
 
     @Override
@@ -90,18 +103,30 @@ public class BoxRenderer<T extends BoxBlockEntity> implements BlockEntityRendere
         BlockState state = be.getBlockState();
         s.part = part(be, state);
         s.facing = state.getValue(state.getBlock() instanceof PanelBoxBlock ? PanelBoxBlock.FACING : FacingEntityBlock.FACING);
-        s.out = 0.02f + BoxPulse.level(be.getBlockPos()) * PARTS.get(s.part);
+        s.out = out(be, PARTS.get(s.part));
+        Cone small = PARTS.get(s.part + "_hoch");
+        s.high = small != null && Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, TWEETER) ? out(be, small) : -1;
+    }
+
+    private static float out(BoxBlockEntity be, Cone c) {
+        return 0.02f + BoxPulse.level(be.getBlockPos(), c.mix()) * c.travel();
     }
 
     @Override
     public void submit(State s, PoseStack pose, SubmitNodeCollector out, @Nullable Object camera) {
-        BakedModel model = s.part.isEmpty() ? null : Minecraft.getInstance().getModelManager().getModel(KEYS.get(s.part));
+        if (s.part.isEmpty()) return;
+        draw(s.part, s.out, s, pose, out);
+        if (s.high >= 0) draw(s.part + "_hoch", s.high, s, pose, out);
+    }
+
+    private static void draw(String part, float travel, State s, PoseStack pose, SubmitNodeCollector out) {
+        BakedModel model = Minecraft.getInstance().getModelManager().getModel(KEYS.get(part));
         if (model == null) return;
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         if (s.facing.getAxis().isVertical()) pose.mulPose(Axis.XP.rotationDegrees(s.facing == Direction.UP ? 90 : -90));
         else pose.mulPose(Axis.YP.rotationDegrees(180 - s.facing.toYRot()));
-        pose.translate(-0.5f, -0.5f, -0.5f - s.out / 16);
+        pose.translate(-0.5f, -0.5f, -0.5f - travel / 16);
         out.submitBlockModel(pose, Sheets.cutoutBlockSheet(), model, s.lightCoords, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }

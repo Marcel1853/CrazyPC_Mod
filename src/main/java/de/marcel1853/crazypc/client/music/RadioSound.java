@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.client.music;
 
+import de.marcel1853.crazypc.config.SoundSettings;
 import de.marcel1853.crazypc.core.init.ModSounds;
 import de.marcel1853.crazypc.music.Tone;
 import net.minecraft.client.resources.sounds.AbstractSoundInstance;
@@ -21,17 +22,20 @@ import java.util.concurrent.CompletableFuture;
 final class RadioSound extends AbstractSoundInstance implements TickableSoundInstance {
     private final Path file;
     private final long offsetMs;
+    /** Klang laut Server und der mit den eigenen Reglern. */
+    int server;
     final Tone tone;
     private final long started = System.currentTimeMillis();
 
     private final int range;
     private @Nullable Sound ranged;
 
-    RadioSound(BlockPos pos, Path file, long offsetMs, Tone tone, int range) {
+    RadioSound(BlockPos pos, Path file, long offsetMs, Tone server, int range) {
         super(ModSounds.RADIO_STREAM.get(), SoundSource.RECORDS, RandomSource.create());
         this.file = file;
         this.offsetMs = offsetMs;
-        this.tone = tone;
+        this.server = server.pack();
+        this.tone = SoundSettings.mix(server);
         this.range = range;
         this.x = pos.getX() + 0.5;
         this.y = pos.getY() + 0.5;

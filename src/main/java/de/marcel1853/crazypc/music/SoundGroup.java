@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.music;
 
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.network.RadioPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -59,11 +60,34 @@ public final class SoundGroup {
 
     /** Lied t (Beginn: Spielzeit start) an allen spots neu starten, ab der Stelle, an der es jetzt ist. */
     public void play(ServerLevel level, List<BlockPos> spots, MusicFiles.Track t, long start) {
-        playAt(level, spots.stream().map(p -> new Out(p, HEAR, tone)).toList(), t, start);
+        near = CrazyConfig.hearing(HEAR);
+        playAt(level, spots.stream().map(p -> new Out(p, near, tone)).toList(), t, start);
+    }
+
+    /** Hörweite, mit der {@link #play} gestartet hat (0 = Boxen, die bestimmt der Computer). */
+    private int near;
+    /** Boxen in diesem Abstand zählen als eine Wand und spielen zusammen lauter. */
+    private static final int WALL = 12;
+
+    /**
+     * Jeder hört das Lied nur von einer Stelle, viele Boxen wären so nicht lauter als eine. Darum bekommt jede Box je
+     * Verdopplung ihrer Nachbarn 2 dB dazu (höchstens 6), und alle die Lautheit, die der Server vorgibt.
+     */
+    private static boolean loudness(List<Out> outs) {
+        boolean changed = false;
+        for (Out o : outs) {
+            int n = 0;
+            for (Out x : outs) if (n < 8 && x.pos().closerThan(o.pos(), WALL)) n++;
+            int want = Math.min(Tone.MAX_BOOST, CrazyConfig.loudness() + 2 * (31 - Integer.numberOfLeadingZeros(Math.max(1, n))));
+            changed |= o.tone().boost != want;
+            o.tone().boost = want;
+        }
+        return changed;
     }
 
     /** Dasselbe Lied ist schon an denselben Stellen zu hören? Dann nur den Klang nachstellen, sonst neu starten. */
     void playOrTune(ServerLevel level, List<Out> now, MusicFiles.Track t, long start) {
+        loudness(now);
         List<Out> old = outs;
         boolean same = track != null && now.size() == old.size();
         for (int i = 0; same && i < now.size(); i++) same = now.get(i).pos().equals(old.get(i).pos()) && now.get(i).range() == old.get(i).range();
@@ -83,6 +107,7 @@ public final class SoundGroup {
         stop();
         if (now.isEmpty()) return;
         this.level = level;
+        loudness(now);
         outs = List.copyOf(now);
         this.track = t;
         this.start = start;
@@ -167,6 +192,11 @@ public final class SoundGroup {
     /** Etwa jede Sekunde aufrufen: Ist noch jemand in der Nähe, und wer hört zu? */
     public void update() {
         if (level == null) return;
+        if (near != 0 && track != null && near != CrazyConfig.hearing(HEAR)) {   // der Server hat die Hörweite geändert
+            play(level, spots(), track, start);
+            return;
+        }
+        if (near != 0 && loudness(outs)) toneChanged();
         updateVoice();
         updateListeners();
     }

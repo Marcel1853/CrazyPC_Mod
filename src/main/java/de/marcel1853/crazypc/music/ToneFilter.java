@@ -14,7 +14,7 @@ public final class ToneFilter {
     private final float rate;
     private final boolean withVolume;
     private final Biquad rumble = new Biquad(), bass = new Biquad(), treble = new Biquad();
-    private float bassDb = Float.NaN, trebleDb, pre = 1, volume, volumeGoal, boostPeak;
+    private float bassDb = Float.NaN, trebleDb, pre = 1, volume, volumeGoal, boostPeak, drive = 1, driveGoal = 1;
 
     // Begrenzer: Der Ton läuft window Samples verzögert, so lange im Voraus ist die nötige Absenkung bekannt
     private final int window;
@@ -43,11 +43,13 @@ public final class ToneFilter {
         boostFall = (float) Math.exp(-1 / (0.4 * rate));
         rumble.highPass(RUMBLE_HZ, rate);
         settings();
+        drive = driveGoal;
     }
 
     /** Regler lesen; vor jedem Stück Musik aufrufen. */
     public void settings() {
         volumeGoal = withVolume ? tone.gain() : 1;
+        driveGoal = (float) Math.pow(10, tone.boost / 20.0);
         float b = tone.bassDb(), h = tone.trebleDb();
         if (b == bassDb && h == trebleDb) return;
         bassDb = b;
@@ -62,7 +64,8 @@ public final class ToneFilter {
         float dry = rumble.next(in * pre), boost = bass.next(dry) - dry;
         boostPeak = Math.max(Math.abs(boost), boostPeak * boostFall);
         if (bassDb > 0 && boostPeak > BOOST) boost *= BOOST / boostPeak;
-        float v = treble.next(dry + boost);
+        drive += (driveGoal - drive) * ramp;
+        float v = treble.next(dry + boost) * drive;
         float a = Math.abs(v), need = a > CEILING ? CEILING / a : 1;
         // Kleinster Wert der letzten window Samples
         while (size > 0 && low[(head + size - 1) % low.length] >= need) size--;

@@ -5,7 +5,9 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.block.SpeakerBlockEntity;
 import de.marcel1853.crazypc.block.SubwooferBlockEntity;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.Hardware;
 import de.marcel1853.crazypc.computer.PartKind;
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.enet.EnetNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -258,8 +260,8 @@ public final class MusicPlayer {
 
     /** Boxen und Subwoofer neu bestimmen. Subwoofer sind kein eigener Ton, sie heben den Bass im Lied an (der stärkste zählt). */
     private void refresh() {
-        PartKind card = card();
-        if (card == null || track == null || !(computer.host.getLevel() instanceof ServerLevel level)) return;
+        Hardware hw = computer.hardware();
+        if (card() == null || track == null || !(computer.host.getLevel() instanceof ServerLevel level)) return;
         List<SpeakerBlockEntity> boxesNow = new ArrayList<>();
         List<SubwooferBlockEntity> subsNow = new ArrayList<>();
         List<BlockEntity> near = computer.attachedPeripherals().stream().filter(BlockEntity.class::isInstance).map(BlockEntity.class::cast)
@@ -268,15 +270,15 @@ public final class MusicPlayer {
                         .thenComparing(BlockEntity::getBlockPos)).toList();
         int stage = 0;
         for (BlockEntity b : near) {
-            if (b instanceof SpeakerBlockEntity s && boxesNow.size() < card.maxSpeakers) boxesNow.add(s);
-            else if (b instanceof SubwooferBlockEntity s && s.bass() > 0 && subsNow.size() < card.maxSubwoofers) {
+            if (b instanceof SpeakerBlockEntity s && boxesNow.size() < hw.maxSpeakers()) boxesNow.add(s);
+            else if (b instanceof SubwooferBlockEntity s && s.bass() > 0 && subsNow.size() < hw.maxSubwoofers()) {
                 subsNow.add(s);
                 stage = Math.max(stage, s.bass());
             }
         }
         // Subwoofer ohne Kabel spielen mit, wenn sie nah genug an einer Box stehen
         for (SubwooferBlockEntity s : SubwooferBlockEntity.near(level, boxesNow.stream().map(BlockEntity::getBlockPos).toList())) {
-            if (subsNow.size() >= card.maxSubwoofers || s.bass() == 0 || subsNow.contains(s) || !free(level, s.getBlockPos())) continue;
+            if (subsNow.size() >= hw.maxSubwoofers() || s.bass() == 0 || subsNow.contains(s) || !free(level, s.getBlockPos())) continue;
             subsNow.add(s);
             stage = Math.max(stage, s.bass());
         }
@@ -294,7 +296,7 @@ public final class MusicPlayer {
         for (SpeakerBlockEntity s : boxesNow) {   // ein Verbund klingt als Ganzes, aus seiner Mitte
             List<BlockPos> all = s.members();
             Tone t = s.mix(tone);
-            outs.add(new SoundGroup.Out(all.get(all.size() / 2), s.kind().range(all.size()), t));
+            outs.add(new SoundGroup.Out(all.get(all.size() / 2), CrazyConfig.hearing(s.kind().range(all.size())), t));
             all.forEach(p -> cones.add(new BoxMotion.Cone(p, t.volume)));
         }
         for (SubwooferBlockEntity s : subsNow) s.members().forEach(p -> cones.add(new BoxMotion.Cone(p, tone.volume * s.bass() / SubwooferBlockEntity.MAX_BASS)));

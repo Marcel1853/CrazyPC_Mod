@@ -22,7 +22,7 @@ public record BoxMotionPayload(int id, List<BlockPos> boxes, byte[] strength, lo
             BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_BOXES)), BoxMotionPayload::boxes,
             ByteBufCodecs.byteArray(MAX_BOXES), BoxMotionPayload::strength,
             ByteBufCodecs.VAR_LONG, BoxMotionPayload::offsetMs,
-            ByteBufCodecs.byteArray(128 * 1024), BoxMotionPayload::beats,
+            ByteBufCodecs.byteArray(de.marcel1853.crazypc.music.BeatMap.MAX_MAP), BoxMotionPayload::beats,
             BoxMotionPayload::new);
 
     @Override

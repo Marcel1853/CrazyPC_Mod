@@ -11,13 +11,9 @@ import de.marcel1853.crazypc.lua.MemoryMeter;
 import net.minecraft.server.level.ServerLevel;
 
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
@@ -62,6 +58,7 @@ public final class Computer extends ComputerIO {
     volatile long dayTime;
     volatile int day;
 
+    private volatile Boot boot;   // solange er hochfährt
     private boolean pendingReboot;
     private boolean pendingShutdown;
 
@@ -115,24 +112,27 @@ public final class Computer extends ComputerIO {
     // Ein- / Ausschalten (nur Server-Thread)
     // ==================================================================
 
+    /** Einschalten mit Startphase (so schaltet ein Spieler ein). */
+    public void powerOn() {
+        start(true);
+    }
+
+    /** Sofort weiterlaufen, z. B. nach dem Laden der Welt. */
     public void turnOn() {
+        start(false);
+    }
+
+    public boolean isBooting() {
+        return boot != null;
+    }
+
+    private void start(boolean slowly) {
         if (state != State.OFF) return;
         terminal.reset();
         hw = host.readHardware();
-        if (hw.cpu() == null) {
-            showMessage("Kein Prozessor eingebaut.", "Schleichen + Rechtsklick: Teile einbauen.");
-            return;
-        }
-        if (hw.ram().isEmpty()) {
-            showMessage("Kein Arbeitsspeicher eingebaut.", "Schleichen + Rechtsklick: Teile einbauen.");
-            return;
-        }
-        if (!host.hasEnergyFor(hw.energyPerTick(0.1))) {
-            showMessage("Kein Strom.", "Der Computer braucht Energie (FE/RF).");
-            return;
-        }
-        if (host.isOverheated()) {
-            showMessage("Zu heiß!", "Erst abkühlen lassen.");
+        String[] problem = Boot.problem(host, hw);
+        if (problem != null) {
+            showMessage(problem[0], problem[1]);
             return;
         }
         gpu.reset(hw.gpu());
@@ -155,9 +155,13 @@ public final class Computer extends ComputerIO {
         updateRedstoneInputs(false);
         scanPeripherals(false);
         state = State.RUNNING;
+        if (slowly && de.marcel1853.crazypc.config.CrazyConfig.bootTime()) boot = new Boot(this);
+        else startSystem();
         host.onComputerStateChanged();
-        host.playSound(de.marcel1853.crazypc.core.init.ModSounds.COMPUTER_START.get());
+    }
 
+    private void startSystem() {
+        host.playSound(de.marcel1853.crazypc.core.init.ModSounds.COMPUTER_START.get());
         LuaState state = new LuaState(this::waitForBudget);
         state.maxTableSize = hw.tableLimit();
         state.maxStringLength = hw.stringLimit();
@@ -215,6 +219,7 @@ public final class Computer extends ComputerIO {
     public void shutdown() {
         if (state == State.OFF) return;
         killThread();
+        boot = null;
         state = State.OFF;
         terminal.reset();
         for (int i = 0; i < 6; i++) rsOut.set(i, 0);
@@ -234,7 +239,7 @@ public final class Computer extends ComputerIO {
 
     public void reboot() {
         shutdown();
-        turnOn();
+        powerOn();
     }
 
     /** Beendet den Lua-Thread, ohne Zustand zu ändern (z. B. beim Entladen des Chunks). */
@@ -283,6 +288,13 @@ public final class Computer extends ComputerIO {
         int n = 0;
         while (n++ < 256 && (r = mainTasks.poll()) != null) r.run();
         if (state != State.RUNNING) return;
+        if (boot != null) {
+            if (!boot.tick()) return;
+            updateRedstoneInputs(false);
+            scanPeripherals(false);
+            boot = null;
+            startSystem();
+        }
 
         synchronized (budgetLock) {
             tickCounter++;
@@ -351,6 +363,7 @@ public final class Computer extends ComputerIO {
     @Override
     public void queueEvent(Object... ev) {
         if (state != State.RUNNING) return;
+        if (boot != null && !Boot.keeps(ev[0])) return;
         if (events.size() < 256) events.add(ev);
     }
 
@@ -366,32 +379,7 @@ public final class Computer extends ComputerIO {
 
     /** Führt etwas auf dem Server-Thread aus und wartet auf das Ergebnis (Lua-Thread). */
     public <T> T callMain(Supplier<T> task) {
-        CompletableFuture<T> f = new CompletableFuture<>();
-        mainTasks.add(() -> {
-            try {
-                f.complete(task.get());
-            } catch (Throwable t) {
-                f.completeExceptionally(t);
-            }
-        });
-        try {
-            long since = ticks();
-            while (true) {
-                try {
-                    return f.get(10, TimeUnit.SECONDS);
-                } catch (TimeoutException e) {
-                    // Ist niemand in der Nähe, ruht der Block: dann geht es später weiter, das ist kein Fehler
-                    if (ticks() - since > 100) throw new LuaError(tr("Zeitüberschreitung"));
-                    since = ticks();
-                }
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new LuaKilled();
-        } catch (ExecutionException e) {
-            if (e.getCause() instanceof LuaError le) throw le;
-            throw new LuaError(tr("Fehler: ") + e.getCause());
-        }
+        return MainCalls.call(mainTasks, this::ticks, task);
     }
 
     private long ticks() {

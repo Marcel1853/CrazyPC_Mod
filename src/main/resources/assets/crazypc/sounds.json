@@ -50,5 +50,32 @@
         "attenuation_distance": 48
       }
     ]
+  },
+  "computer_power": {
+    "subtitle": "subtitles.crazypc.computer_power",
+    "sounds": [
+      "crazypc:computer_power"
+    ]
+  },
+  "hdd_spinup": {
+    "subtitle": "subtitles.crazypc.hdd_spinup",
+    "sounds": [
+      "crazypc:hdd_spinup"
+    ]
+  },
+  "hdd_seek": {
+    "subtitle": "subtitles.crazypc.hdd_seek",
+    "sounds": [
+      "crazypc:hdd_seek1",
+      "crazypc:hdd_seek2",
+      "crazypc:hdd_seek3"
+    ]
+  },
+  "floppy_read": {
+    "subtitle": "subtitles.crazypc.floppy_read",
+    "sounds": [
+      "crazypc:floppy_read1",
+      "crazypc:floppy_read2"
+    ]
   }
 }

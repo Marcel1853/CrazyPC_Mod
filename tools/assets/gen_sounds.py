@@ -142,4 +142,84 @@ def burnout(t):
 
 burnout.spark = 0.0
 render("part_burnout", 0.9, burnout)
+# --- Einschalten: Taste klickt, Netzteil und Lüfter laufen an
+click3, fan3 = Noise(4000), Noise(500)
+
+
+def power(t):
+    s = 1.6 * click3() * (math.exp(-t * 180) + (0.6 * math.exp(-(t - 0.09) * 200) if t > 0.09 else 0))
+    up = min(1, t / 0.9)
+    s += 0.9 * fan3() * up * math.exp(-max(0, t - 1.0) * 4)
+    s += 0.05 * math.sin(2 * math.pi * (60 * t + 45 * t * t)) * up * math.exp(-max(0, t - 1.0) * 4)
+    return s
+
+
+render("computer_power", 1.6, power)
+
+# --- Festplatte läuft an: Motor wird schneller, dann lösen sich die Köpfe
+air, head = Noise(1200), Noise(5000)
+
+
+def spinup(t):
+    f = 120 * (1 - math.exp(-t * 2.2))
+    spinup.phase += 2 * math.pi * f / RATE
+    p, g = spinup.phase, min(1, t / 0.5) * min(1, (2.1 - t) / 0.3)
+    s = g * (0.35 * math.sin(p) + 0.2 * math.sin(6 * p) + 0.12 * math.sin(12 * p) + 0.5 * air() * f / 120)
+    n = head()
+    for t0 in (1.55, 1.68):
+        if t >= t0:
+            s += 1.1 * n * math.exp(-(t - t0) * 120)
+    return s
+
+
+spinup.phase = 0.0
+render("hdd_spinup", 2.1, spinup)
+
+
+def seek(times):
+    """Festplatte sucht: Köpfe rattern über dem Laufgeräusch."""
+    hum, tick = Noise(1200), Noise(5000)
+
+    def fn(t):
+        g = min(1, t / 0.08) * min(1, (1.05 - t) / 0.08)
+        s = g * (0.12 * math.sin(2 * math.pi * 120 * t) + 0.06 * math.sin(2 * math.pi * 720 * t) + 0.3 * hum())
+        n = tick()
+        for t0, v in times:
+            if t0 <= t < t0 + 0.06:
+                u = t - t0
+                s += v * (1.3 * n + 0.35 * math.sin(2 * math.pi * 1500 * u)) * math.exp(-u * 160)
+        return s
+    return fn
+
+
+for nr in (1, 2, 3):
+    times, t0 = [], 0.06
+    while t0 < 0.95:
+        for _ in range(random.randint(2, 6)):
+            times.append((t0, random.uniform(0.5, 1.0)))
+            t0 += random.uniform(0.022, 0.05)
+        t0 += random.uniform(0.05, 0.16)
+    render(f"hdd_seek{nr}", 1.05, seek([x for x in times if x[0] < 0.97]))
+
+
+def floppy(steps):
+    """Diskettenlaufwerk: Schrittmotor brummt Spur für Spur, die Scheibe schleift."""
+    rub, knock = Noise(1500), Noise(2500)
+
+    def fn(t):
+        g = min(1, t / 0.08) * min(1, (1.05 - t) / 0.08)
+        s = g * 0.45 * rub() * (1 + 0.5 * math.sin(2 * math.pi * 5 * t))
+        n = knock()
+        for t0, f in steps:
+            if t0 <= t < t0 + 0.11:
+                u = t - t0
+                buzz = sum(math.sin(2 * math.pi * f * k * u) / k for k in (1, 3, 5))
+                s += (0.4 * buzz + 0.5 * n) * math.sin(math.pi * u / 0.11)
+        return s
+    return fn
+
+
+render("floppy_read1", 1.05, floppy([(0.05, 110), (0.2, 110), (0.35, 147), (0.62, 110), (0.77, 131)]))
+render("floppy_read2", 1.05, floppy([(0.05, 131), (0.3, 98), (0.45, 98), (0.6, 98), (0.85, 147)]))
+
 print("WAV fertig:", sorted(os.listdir(OUT)))

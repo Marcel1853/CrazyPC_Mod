@@ -123,6 +123,8 @@ public final class CrazyGameTests {
             add(r, "anschluss_tanks", ConnectorTests::tanks);
             add(r, "anschluss_redstone", ConnectorTests::redstone);
             add(r, "sprache", OsTests::sprache);
+            add(r, "hochfahren", BootTests::dauer);
+            add(r, "hochfahren_diskette", BootTests::diskette);
             add(r, "farbadapter", ConnectorTests::adapter);
             add(r, "internet", WebTests::internet);
             add(r, "uhr", ClockTests::uhr);

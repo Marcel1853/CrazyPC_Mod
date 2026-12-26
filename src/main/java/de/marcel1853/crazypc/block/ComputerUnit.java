@@ -286,7 +286,7 @@ public final class ComputerUnit implements ComputerHost {
         if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
         Computer c = getComputer();
         c.language = player.clientInformation().language();
-        if (!c.isOn()) c.turnOn();
+        if (!c.isOn()) c.powerOn();
         de.marcel1853.crazypc.tablet.TabletBattery.closed(player.getUUID());   // das Tablet meldet sich gleich selbst wieder an
         addViewer(player);
         PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true));
@@ -296,7 +296,7 @@ public final class ComputerUnit implements ComputerHost {
     public void openTyping(ServerPlayer player) {
         if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
         getComputer().language = player.clientInformation().language();
-        if (!getComputer().isOn()) getComputer().turnOn();
+        if (!getComputer().isOn()) getComputer().powerOn();
         addViewer(player);
         PacketDistributor.sendToPlayer(player, new KeyboardPayload(owner.ownerPos(), slot), UnitStats.payload(this, false));
     }

@@ -1475,5 +1475,9 @@
   "settings: Name muss Text sein": "settings: name must be a string",
   "settings: falscher Wert für ": "settings: wrong value for ",
   "Fehler im JSON an Stelle ": "JSON error at position ",
-  "unserializeJSON: Text erwartet": "unserializeJSON: string expected"
+  "unserializeJSON: Text erwartet": "unserializeJSON: string expected",
+  "Prozessor": "Processor",
+  "Startlaufwerk": "Boot drive",
+  "Diskette": "Floppy disk",
+  "CrazyOS wird geladen ...": "Loading CrazyOS ..."
 }

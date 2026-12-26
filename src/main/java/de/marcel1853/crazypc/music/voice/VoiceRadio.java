@@ -70,7 +70,7 @@ final class VoiceRadio implements VoiceBridge.Impl {
         List<LocationalAudioChannel> channels = new ArrayList<>();
         for (SoundGroup.Out o : owner.outs()) {
             BlockPos p = o.pos();
-            LocationalAudioChannel ch = api.createLocationalAudioChannel(UUID.randomUUID(), api.fromServerLevel(level),
+            LocationalAudioChannel ch = api.createLocationalAudioChannel(OwnSound.channel(), api.fromServerLevel(level),
                     api.createPosition(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5));
             if (ch == null) return false;
             ch.setDistance(o.range());

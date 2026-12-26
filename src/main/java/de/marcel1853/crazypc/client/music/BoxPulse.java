@@ -39,10 +39,14 @@ public final class BoxPulse {
         return !BOXES.isEmpty() && BOXES.containsKey(pos);
     }
 
-    /** Auslenkung 0–1. */
-    public static float level(BlockPos pos) {
+    /** Auslenkung 0–1; mix sagt, wie stark die Membran Bass, Mitten und Höhen folgt. */
+    public static float level(BlockPos pos, float[] mix) {
         Box b = BOXES.get(pos);
-        return b == null ? 0 : b.strength() * BeatMap.level(b.motion().beats(), System.currentTimeMillis() - b.motion().start());
+        if (b == null) return 0;
+        long at = System.currentTimeMillis() - b.motion().start();
+        float sum = 0;
+        for (int band = 0; band < BeatMap.BANDS; band++) if (mix[band] > 0) sum += mix[band] * BeatMap.level(b.motion().beats(), band, at);
+        return b.strength() * Math.min(1, sum);
     }
 
     public static void reset() {

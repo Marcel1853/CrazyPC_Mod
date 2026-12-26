@@ -32,6 +32,7 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
     /** Lautstärkeregler rechts neben „Inventar“. */
     private static final int VOL_X = 118, VOL_W = 50, VOL_Y = 95, VOL_H = 9;
     private boolean dragVolume;
+    private final SoundButton sound = new SoundButton();
 
     private boolean overVolume(int rx, int ry) {
         return rx >= VOL_X - 2 && rx < VOL_X + VOL_W + 2 && ry >= VOL_Y && ry < VOL_Y + VOL_H;
@@ -150,11 +151,13 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> {
         if (overVolume(rx, ry)) tip = tr("Lautstärke dieses Radios (ziehen oder Mausrad). Schallplatten sind immer gleich laut.");
         if (overPc(rx, ry)) tip = tr("Lieder von deinem PC: Leg sie in den Ordner crazypc_musik deines Minecraft-Profils. Nur mit Simple Voice Chat.");
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);
+        sound.draw(g, font, leftPos + 66, topPos + 94, mouseX, mouseY);
         extractTooltip(g, mouseX, mouseY);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        if (sound.click(e.x(), e.y())) return true;
         int rx = (int) e.x() - leftPos, ry = (int) e.y() - topPos;
         if (ry >= BTN_Y && ry < BTN_Y + BTN_H) {
             for (int[] b : BUTTONS) {

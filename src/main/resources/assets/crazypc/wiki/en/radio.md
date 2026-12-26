@@ -42,6 +42,7 @@ With **Simple Voice Chat** you do not have to upload anything to the server:
 
 | Command | Effect |
 |---|---|
+| `/crazypc sound` | opens the [Sound](ton) window, everything there works with the mouse |
 | `/crazypc voice` | shows what currently applies |
 | `/crazypc voice off` / `on` | voice chat for CrazyPC off or on; off means music plays through Minecraft |
 | `/crazypc voice listed` | only players on the list use the voice chat |

@@ -175,6 +175,11 @@ public final class CrazyGameTests {
             add(r, "box_einzeln", BoxTests::einzeln);
             add(r, "box_klang", BoxTests::klang);
             add(r, "box_takt", BoxTests::takt);
+            add(r, "ton_lagen", SoundTests::lagen);
+            add(r, "ton_lautheit", SoundTests::lautheit);
+            add(r, "ton_server", SoundTests::server);
+            add(r, "erweiterung_karten", ExpansionTests::cards);
+            add(r, "erweiterung_kabel", ExpansionTests::cable);
             add(r, "box_subwoofer", BoxTests::subwoofer);
             add(r, "kreativ_tabs", BoxTests::tabs);
             add(r, "musik_funk", BroadcastTests::funk);

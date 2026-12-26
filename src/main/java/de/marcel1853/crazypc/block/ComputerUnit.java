@@ -9,6 +9,7 @@ import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.computer.Ids;
 import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.config.CrazyConfig;
+import de.marcel1853.crazypc.expansion.ExpansionUnit;
 import de.marcel1853.crazypc.item.PartItem;
 import de.marcel1853.crazypc.network.KeyboardPayload;
 import de.marcel1853.crazypc.network.TerminalPayload;
@@ -98,6 +99,8 @@ public final class ComputerUnit implements ComputerHost {
     private PartKind @Nullable [] lastCoreParts;
 
     private @Nullable Computer computer;
+    /** Erweiterungsblock, dessen Karten seit dem Einschalten mitzählen. */
+    private @Nullable ExpansionUnit expansion;
     private final Set<UUID> viewers = new HashSet<>();
 
     public ComputerUnit(Owner owner, int slot, int slotCount) {
@@ -263,7 +266,26 @@ public final class ComputerUnit implements ComputerHost {
         if (storage != null && owner.ownerLevel() instanceof ServerLevel sl) {
             storageId = de.marcel1853.crazypc.computer.ProgramMedia.idOf(sl.getServer(), parts.getItem(SLOT_STORAGE));
         }
-        return new Hardware(kindIn(SLOT_CPU), ram, storage, storageId, cool, kindIn(SLOT_GPU), kindIn(PartSlots.soundSlot(parts.getContainerSize())));
+        List<PartKind> gpus = new ArrayList<>(), sounds = new ArrayList<>(), extra = List.of();
+        if (kindIn(SLOT_GPU) != null) gpus.add(kindIn(SLOT_GPU));
+        PartKind sound = kindIn(PartSlots.soundSlot(parts.getContainerSize())), storage2 = null;
+        if (sound != null) sounds.add(sound);
+        int storage2Id = -1;
+        ExpansionUnit e = expansion = ExpansionUnit.find(this);
+        if (e != null) {
+            extra = e.kinds(0, ExpansionUnit.SIZE);
+            ram.addAll(e.kinds(ExpansionUnit.RAM, ExpansionUnit.GPU));
+            gpus.addAll(e.kinds(ExpansionUnit.GPU, ExpansionUnit.SOUND));
+            sounds.addAll(e.kinds(ExpansionUnit.SOUND, ExpansionUnit.STORAGE));
+            cool.addAll(e.kinds(ExpansionUnit.COOLING, ExpansionUnit.SIZE));
+            storage2Id = e.driveId();
+            if (storage2Id >= 0) storage2 = e.kinds(ExpansionUnit.STORAGE, ExpansionUnit.COOLING).getFirst();
+        }
+        return new Hardware(kindIn(SLOT_CPU), ram, storage, storageId, cool, gpus, sounds, storage2, storage2Id, extra);
+    }
+
+    public @Nullable ExpansionUnit expansion() {
+        return expansion;
     }
 
     private PartKind[] coreParts() {
@@ -340,6 +362,7 @@ public final class ComputerUnit implements ComputerHost {
         tickCount++;
 
         c.tick();
+        if (tickCount % 10 == 0 && expansion != null && c.isOn() && !expansion.serves(c)) ExpansionUnit.stop(c, "Erweiterungsblock getrennt.");
         ComputerPower.tickEnergy(this, c);
         ComputerPower.tickHeat(this, level, c);
 

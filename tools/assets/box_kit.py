@@ -182,14 +182,24 @@ MEMBRAN, KAPPEN, TEILE = [], [], {}
 
 
 def schreibe(name, t, e):
-    """Modell schreiben und die Membranen, die seit dem letzten Modell dazugekommen sind, als bewegliches Teil daneben."""
+    """Modell schreiben und die Membranen, die seit dem letzten Modell dazugekommen sind, als bewegliche Teile daneben:
+    <name> sind die großen, <name>_hoch die Hochtöner."""
     TEILE[name] = (t, json.loads(json.dumps(e)))
     write_model(RES, "boxen/" + name, t, e)
     if not MEMBRAN:
         return
+    echt = [m for m in MEMBRAN if m[6] >= 1 or name == "horn"]    # kleinere Löcher sind Bassreflexrohre
+    gross = [m for m in echt if m[6] >= 2]
+    membranen(name, t, gross or echt)
+    if gross and len(gross) < len(echt):
+        membranen(name + "_hoch", t, [m for m in echt if m[6] < 2])
+    MEMBRAN.clear()
+    KAPPEN.clear()
+
+
+def membranen(name, t, liste):
     out = []
-    gross = [m for m in MEMBRAN if m[6] >= 2]             # Hochtöner stehen still, außer es gibt nur kleine
-    for x1, y1, z, tiefe, u, v, rad, stufe in gross or MEMBRAN:
+    for x1, y1, z, tiefe, u, v, rad, stufe in liste:
         rr = rad * 0.8 if stufe and rad >= 2.2 else rad
         n = max(6, round(rr * (2 if rr > 5 else 3)))
         for i in range(n):
@@ -199,8 +209,6 @@ def schreibe(name, t, e):
             out.append(rounded(with_face(q, "north", "#front", [round(w, 3) for w in (u - h, a, u + h, b)])))
         out += [k for ku, kv, teile in KAPPEN if (ku, kv) == (u, v) for k in teile]
     write_model(RES, "boxen/bewegt/" + name, t, json.loads(json.dumps(out)))
-    MEMBRAN.clear()
-    KAPPEN.clear()
 
 
 def ganz(name, t, *teile):

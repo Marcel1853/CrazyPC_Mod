@@ -21,6 +21,7 @@ repeat
   print(tr("Grafik: ") .. (p.gpu and (p.gpu .. tr(" (bis ") .. gpu.getMaxMonitors() .. tr(" Monitore)")) or tr("keine (Graustufen, 1 Monitor)")))
   print(tr("Ton: ") .. (p.sound and (p.sound .. tr(" (bis ") .. music.getMaxSpeakers() .. tr(" Boxen)")) or tr("keine Soundkarte")))
   print(tr("Kühlung: ") .. (#p.cooling > 0 and table.concat(p.cooling, ", ") or tr("keine")))
+  if #p.expansion > 0 then print(tr("Erweiterung: ") .. table.concat(p.expansion, ", ")) end
   print()
   line("CPU", hw.getCpuUsage())
   line("RAM", hw.getRamUsage(), string.format("%d/%d KB", hw.getRamUsed() // 1024, hw.getRamTotal() // 1024))

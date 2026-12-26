@@ -16,4 +16,4 @@ print(("Power: %d / %d FE"):format(hw.getEnergy(), hw.getEnergyCapacity()))
 | `getEnergy()`, `getEnergyCapacity()`, `getEnergyUsage()` | power |
 | `getDeviceEnergyUsage()` | share of the connected devices (monitors, drives …) in FE/t |
 | `isHeatEnabled()`, `isEnergyEnabled()` | are heat and power switched on? |
-| `getParts()` | table of all installed parts |
+| `getParts()` | table of all installed parts; `expansion` lists the cards in the [expansion unit](erweiterung) |

@@ -158,6 +158,8 @@ public final class ModBlocks {
             BLOCKS.registerBlock("sensor_station", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.SensorStation::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> POWER_METER =
             BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> EXPANSION_UNIT =
+            BLOCKS.registerBlock("expansion_unit", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.expansion.ExpansionUnit::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> PLAYER_LOCKER =
             BLOCKS.registerBlock("player_locker", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PlayerLocker::new, false), ModBlocks::machine);
     /** Drucker mit Fax und Scanner. */

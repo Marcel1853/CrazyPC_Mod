@@ -217,13 +217,13 @@ final class BoxTests {
     static void takt(GameTestHelper h) {
         try {
             byte[] map = BeatMap.compute(song(true));
-            h.assertTrue(map.length >= 40 && map.length <= 42, "Länge " + map.length);
+            h.assertTrue(map.length >= 120 && map.length <= 126, "Länge " + map.length);
             for (int beat = 2; beat < 7; beat++) {
-                float hit = Math.max(BeatMap.level(map, beat * 500 + 25), BeatMap.level(map, beat * 500 + 60)), rest = BeatMap.level(map, beat * 500 + 400);
+                float hit = Math.max(BeatMap.level(map, BeatMap.BASS, beat * 500 + 25), BeatMap.level(map, BeatMap.BASS, beat * 500 + 60)), rest = BeatMap.level(map, BeatMap.BASS, beat * 500 + 400);
                 h.assertTrue(hit > 0.6f && rest < 0.25f, "Schlag " + beat + ": " + hit + " / " + rest);
             }
-            h.assertTrue(BeatMap.level(map, 100_000) == 0 && BeatMap.level(map, -5) == 0, "außerhalb des Lieds");
-            float still = BeatMap.level(BeatMap.compute(song(false)), 2000);
+            h.assertTrue(BeatMap.level(map, BeatMap.BASS, 100_000) == 0 && BeatMap.level(map, BeatMap.BASS, -5) == 0, "außerhalb des Lieds");
+            float still = BeatMap.level(BeatMap.compute(song(false)), BeatMap.BASS, 2000);
             h.assertTrue(still <= 0.5f, "Dauerton: " + still);
         } catch (Exception e) {
             throw new IllegalStateException(e);

@@ -31,6 +31,7 @@ public class CrazyVoicePlugin implements VoicechatPlugin {
             VoiceBridge.set(radio = new VoiceRadio(api));
             CrazyPC.LOGGER.info("Simple Voice Chat gefunden: Radio-Musik läuft über den Voice-Chat");
         });
+        events.registerEvent(de.maxhenkel.voicechat.api.events.ClientReceiveSoundEvent.LocationalSound.class, OwnSound::receive);
         events.registerEvent(VoicechatServerStoppedEvent.class, e -> VoiceBridge.set(radio = null));
         events.registerEvent(de.maxhenkel.voicechat.api.events.MicrophonePacketEvent.class, e -> {
             VoiceRadio r = radio;

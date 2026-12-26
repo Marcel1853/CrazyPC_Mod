@@ -16,4 +16,4 @@ print(("Strom: %d / %d FE"):format(hw.getEnergy(), hw.getEnergyCapacity()))
 | `getEnergy()`, `getEnergyCapacity()`, `getEnergyUsage()` | Strom |
 | `getDeviceEnergyUsage()` | Anteil der angeschlossenen Geräte (Monitore, Laufwerke …) in FE/t |
 | `isHeatEnabled()`, `isEnergyEnabled()` | sind Hitze und Strom eingeschaltet? |
-| `getParts()` | Tabelle mit allen eingebauten Teilen |
+| `getParts()` | Tabelle mit allen eingebauten Teilen; `expansion` listet die Karten im [Erweiterungsblock](erweiterung) |

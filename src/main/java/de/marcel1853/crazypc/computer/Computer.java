@@ -142,7 +142,7 @@ public final class Computer extends ComputerIO {
             showMessage(problem[0], problem[1]);
             return;
         }
-        gpu.reset(hw.gpu());
+        gpu.reset(hw);
         budgetPerTick = hw.stepsPerTick();
         fs = createFileSystem(hw, ((ServerLevel) host.getLevel()).getServer());
         events.clear();

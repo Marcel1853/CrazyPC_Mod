@@ -614,3 +614,6 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
   und `subwoofer_v2`). Fünf davon verbinden sich zu großen: `box/StackBoxBlock`, Größen und Reichweiten in `box/BoxKind`
 - [x] Eigene Lautstärke, Bass und Höhen je Box, im Fenster und per Lua; bewegte Membranen nach `music/BeatMap`
 - [x] Gemessen mit 203 spielenden Boxen: höchstens 0,5 ms je Bild, mit 60-FPS-Grenze keine messbare GPU-Last
+- [x] Erweiterungsblock: zusätzliche Kartenplätze für einen Computer (`expansion/ExpansionUnit`)
+- [x] Fenster „Ton“ (`/crazypc sound`) für Spieler und Serverbetreiber, Musik lauter, Sichtweite der Membranen einstellbar
+- [x] Membranen folgen getrennt Bass, Mitten und Höhen; Hochtöner sind eigene Teile (`boxen/bewegt/*_hoch`)

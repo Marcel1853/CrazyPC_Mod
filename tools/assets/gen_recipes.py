@@ -188,6 +188,8 @@ shaped("sensor_station", [" L ", "gHg", "P1P"])
 shaped("power_meter", ["PgP", "WHW", "P1P"])
 shaped("player_locker", ["PTP", "g1g", "PHP"], T=M + "chest")
 
+shaped("expansion_unit", ["PEP", "121", "PWP"])
+
 shaped("card_reader", ["EgE", "WHW", "P1P"])
 shaped("keypad", ["BBB", "BgB", "P1P"], B=M + "stone_button")
 shaped("keycard", ["EEE", "WHW"], 4)

@@ -17,6 +17,9 @@ public final class Tone {
     private static final float SMALL = 0.63f;
     public volatile boolean small;
     public volatile int volume = FULL, bass = NEUTRAL, treble = NEUTRAL, sub;
+    /** So viel dB lauter vor dem Begrenzer: leise Stellen werden lauter, laute verzerren nicht. Setzt {@link SoundGroup}. */
+    public volatile int boost;
+    static final int MAX_BOOST = 15;
 
     public void reset() {
         volume = FULL;
@@ -26,7 +29,7 @@ public final class Tone {
 
     /** Alle Regler in einer Zahl (für das Netzwerkpaket). */
     public int pack() {
-        return volume | bass << 7 | treble << 14 | sub << 21 | (small ? 1 << 23 : 0);
+        return volume | bass << 7 | treble << 14 | sub << 21 | (small ? 1 << 23 : 0) | boost << 24;
     }
 
     public void unpack(int v) {
@@ -35,6 +38,7 @@ public final class Tone {
         treble = Math.min(100, v >> 14 & 127);
         sub = v >> 21 & 3;
         small = (v >> 23 & 1) != 0;
+        boost = v >> 24 & MAX_BOOST;
     }
 
     public static Tone of(int packed) {

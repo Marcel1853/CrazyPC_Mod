@@ -28,3 +28,6 @@ verschieben.
 - `eisenbahn.bbmodel` – Weiche, Gleismelder, Halteschiene, Signal (`design_rail.py`)
 - `tueren.bbmodel` – Kartenleser und Nummernpad (`design_doors.py`)
 - `stationen.bbmodel` – Chat-Gerät, Sensor-Station, Stromzähler, Spieler-Lager (`design_stations.py`) und die Festplatte im Laufwerk (`design_drive.py`)
+- `erweiterungsblock.bbmodel` – Erweiterungsblock aus und an (`design_expansion.py`)
+- `boxen_entwurf.bbmodel` – alle Boxen (`design_boxes.py`)
+- `boxen_bewegt.bbmodel` – die beweglichen Membranen der Boxen, `…_hoch` sind die Hochtöner (`design_boxes.py`)

@@ -24,6 +24,8 @@ public final class Gpu {
 
     private final Computer computer;
     private @Nullable PartKind kind;
+    /** Pixel pro Tick aller Karten zusammen. */
+    private volatile int budget;
     private final AtomicLong used = new AtomicLong();
     private final Object tickLock = new Object();
     private long tickCounter;
@@ -35,8 +37,9 @@ public final class Gpu {
         this.computer = computer;
     }
 
-    void reset(@Nullable PartKind kind) {
-        this.kind = kind;
+    void reset(Hardware hw) {
+        kind = hw.gpu();
+        budget = Math.max(1, hw.pixelsPerTick());
         used.set(0);
         load = 0;
         bound = null;
@@ -56,7 +59,7 @@ public final class Gpu {
     void tick() {
         PartKind k = kind;
         if (k == null) return;
-        double u = Math.min(1.0, used.getAndSet(0) / (double) k.pixelsPerTick);
+        double u = Math.min(1.0, used.getAndSet(0) / (double) budget);
         load = load * 0.85 + u * 0.15;
         synchronized (tickLock) {
             tickCounter++;
@@ -68,7 +71,7 @@ public final class Gpu {
     void charge(int pixels) {
         PartKind k = kind;
         if (k == null || pixels <= 0) return;
-        while (used.get() >= k.pixelsPerTick) {
+        while (used.get() >= budget) {
             synchronized (tickLock) {
                 long t = tickCounter;
                 while (tickCounter == t) {

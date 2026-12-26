@@ -19,6 +19,7 @@ laufwerk | Drive and Media | crazypc:disk_drive
 lautsprecher | Speaker | crazypc:speaker
 boxen | Speaker Types | crazypc:stage_speaker
 radio | Radio | crazypc:radio
+ton | Sound Settings | crazypc:studio_monitor
 kreativ | Creative Energy Source | crazypc:creative_energy
 bauformen | All-in-One and Tower | crazypc:tower
 mehrfachlaufwerke | Floppy Array and USB Hub | crazypc:floppy_array
@@ -26,6 +27,7 @@ subwoofer | Subwoofer | crazypc:subwoofer
 ## Components
 cpu | Processor (CPU) | crazypc:cpu_2
 ram | Memory (RAM) | crazypc:ram_2
+erweiterung | Expansion Unit | crazypc:expansion_unit
 speicher | Storage Drives | crazypc:ssd
 gpu | Graphics Card (GPU) | crazypc:gpu_2
 soundkarte | Sound Card | crazypc:sound_card_2

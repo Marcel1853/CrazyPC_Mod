@@ -54,7 +54,7 @@ final class MusicApi {
     static LuaTable create(Computer c) {
         LuaTable api = new LuaTable();
         reg(api, "getTier", (s, a) -> ret((double) c.hardware().soundTier()));
-        reg(api, "getMaxSpeakers", (s, a) -> ret((double) (c.hardware().sound() == null ? 0 : c.hardware().sound().maxSpeakers)));
+        reg(api, "getMaxSpeakers", (s, a) -> ret((double) c.hardware().maxSpeakers()));
         reg(api, "isMusic", (s, a) -> ret(MusicFiles.isAudio(checkString(a, 0, "isMusic"))));
         reg(api, "play", (s, a) -> {
             String path = FileSystem.sanitize(checkString(a, 0, "play"));

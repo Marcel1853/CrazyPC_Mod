@@ -4,6 +4,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.box.BoxBlockEntity;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.lua.Args;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -102,7 +103,7 @@ public class SpeakerBlockEntity extends BoxBlockEntity implements DevicePanel {
         r.button(NEUTRAL, "Zurücksetzen", false);
         r.info("Name im Netzwerk", networkName());
         if (kind().stacks()) r.info("Blöcke im Verbund", String.valueOf(members().size()));
-        r.info("Zu hören bis", range() + " m");
+        r.info("Zu hören bis", CrazyConfig.hearing(range()) + " m");
         r.text("Gilt nur für diese Box und kommt zu den Reglern am Computer dazu.");
     }
 

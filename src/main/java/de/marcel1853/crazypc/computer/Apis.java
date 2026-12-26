@@ -289,6 +289,7 @@ public final class Apis {
             t.put("cooling", cool);
             t.put("gpu", hw.gpu() == null ? null : hw.gpu().luaName());
             t.put("sound", hw.sound() == null ? null : hw.sound().luaName());
+            t.put("expansion", de.marcel1853.crazypc.expansion.ExpansionUnit.names(hw.expansion()));
             return ret(t);
         });
         return api;

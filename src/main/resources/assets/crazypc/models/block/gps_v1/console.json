@@ -1,0 +1,666 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gps_case": "crazypc:block/gps_case",
+    "gps_dark": "crazypc:block/gps_dark",
+    "gps_fins": "crazypc:block/gps_fins",
+    "gps_glow": "crazypc:block/gps_glow",
+    "gps_keys": "crazypc:block/gps_keys",
+    "gps_screen": "crazypc:block/gps_screen",
+    "particle": "crazypc:block/gps_case"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        1.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.5,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.5,
+            13.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.5,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            3.0,
+            14.5,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            3.0,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1.5,
+        6
+      ],
+      "to": [
+        13,
+        9,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            7.0,
+            13.0,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            2.0,
+            7.0,
+            10.0,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            3.0,
+            7.0,
+            13.0,
+            14.5
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            6.0,
+            7.0,
+            14.0,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            3.0,
+            6.0,
+            13.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            3.0,
+            2.0,
+            13.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        1.5,
+        14
+      ],
+      "to": [
+        10,
+        8,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_dark",
+          "uv": [
+            6.0,
+            8.0,
+            10.0,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#gps_dark",
+          "uv": [
+            1.0,
+            8.0,
+            2.0,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#gps_dark",
+          "uv": [
+            6.0,
+            8.0,
+            10.0,
+            14.5
+          ]
+        },
+        "west": {
+          "texture": "#gps_dark",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#gps_dark",
+          "uv": [
+            6.0,
+            14.0,
+            10.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_dark",
+          "uv": [
+            6.0,
+            1.0,
+            10.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        8.5,
+        1.5
+      ],
+      "to": [
+        15.5,
+        10.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_case",
+          "uv": [
+            0.5,
+            5.5,
+            15.5,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            6.0,
+            5.5,
+            14.5,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            0.5,
+            5.5,
+            15.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            1.5,
+            5.5,
+            10.0,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            0.5,
+            1.5,
+            15.5,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            0.5,
+            6.0,
+            15.5,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        10.5,
+        2.5
+      ],
+      "to": [
+        14,
+        10.9,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_keys",
+          "uv": [
+            2.0,
+            5.1,
+            14.0,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#gps_keys",
+          "uv": [
+            9.0,
+            5.1,
+            13.5,
+            5.5
+          ]
+        },
+        "south": {
+          "texture": "#gps_keys",
+          "uv": [
+            2.0,
+            5.1,
+            14.0,
+            5.5
+          ]
+        },
+        "west": {
+          "texture": "#gps_keys",
+          "uv": [
+            2.5,
+            5.1,
+            7.0,
+            5.5
+          ]
+        },
+        "up": {
+          "texture": "#gps_keys",
+          "uv": [
+            0.0,
+            0.0,
+            12.0,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#gps_keys",
+          "uv": [
+            2.0,
+            9.0,
+            14.0,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        10,
+        9.5
+      ],
+      "to": [
+        15.5,
+        21.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_case",
+          "uv": [
+            0,
+            0,
+            15.0,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            0,
+            0,
+            2.0,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            0,
+            0,
+            15.0,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            0,
+            0,
+            2.0,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            0.5,
+            9.5,
+            15.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            0.5,
+            4.5,
+            15.5,
+            6.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10.5,
+          10
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        1.5,
+        11,
+        9.3
+      ],
+      "to": [
+        14.5,
+        20.7,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_screen",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#gps_dark",
+          "uv": [
+            0,
+            0,
+            0.3,
+            9.7
+          ]
+        },
+        "south": {
+          "texture": "#gps_dark",
+          "uv": [
+            0,
+            0,
+            13.0,
+            9.7
+          ]
+        },
+        "west": {
+          "texture": "#gps_dark",
+          "uv": [
+            0,
+            0,
+            0.3,
+            9.7
+          ]
+        },
+        "up": {
+          "texture": "#gps_dark",
+          "uv": [
+            1.5,
+            9.3,
+            14.5,
+            9.6
+          ]
+        },
+        "down": {
+          "texture": "#gps_dark",
+          "uv": [
+            1.5,
+            6.4,
+            14.5,
+            6.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10.5,
+          10
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        13.2,
+        21.5,
+        10
+      ],
+      "to": [
+        14.4,
+        22.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_glow",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_glow",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_glow",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_glow",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_glow",
+          "uv": [
+            13.2,
+            10.0,
+            14.4,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_glow",
+          "uv": [
+            13.2,
+            5.0,
+            14.4,
+            6.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10.5,
+          10
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -1.5,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.32,
+        0.32,
+        0.32
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.32,
+        0.32,
+        0.32
+      ]
+    }
+  }
+}

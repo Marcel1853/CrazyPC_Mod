@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "crazypc:block/gps_v1/segment"
+    },
+    "formed=true": {
+      "model": "crazypc:block/gps_v1/hidden"
+    }
+  }
+}

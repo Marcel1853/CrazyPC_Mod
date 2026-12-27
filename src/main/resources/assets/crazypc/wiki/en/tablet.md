@@ -19,4 +19,7 @@ The battery holds **100,000 FE** and lasts for a good **20 minutes** with the sc
 
 To charge it, open a [power cell](stromnetz) and put the tablet into the **Tablet** slot. From empty to full takes about **10 seconds**.
 
+## Position (GPS)
+If you receive a [GPS station](gps), your position is shown above the hotbar while you hold the tablet.
+
 > Warning: If a [security block](netzwerkgeraete) protects the network, only players allowed there get in with the tablet. Without a security block, anyone holding your tablet can control the computer.

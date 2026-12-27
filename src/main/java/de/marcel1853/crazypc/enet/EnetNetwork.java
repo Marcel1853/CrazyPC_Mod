@@ -27,6 +27,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * seiner Reichweite (die Reichweite zählt beim Sender). Antenne, Mast und Ender-Sender leiten weiter, wenn ihre
  * Einstellungen (Relais an, Protokollfilter, Passwort) es erlauben. Ender-Sender erreichen alle anderen Ender-Sender
  * derselben Dimension und – gegen Treibstoff – die Ender-Sender anderer Dimensionen.
+ * Verbunden sind immer nur Geräte mit derselben Netz-ID, siehe {@link NetId}.
  * Alles hier läuft auf dem Server-Thread.
  */
 public final class EnetNetwork {
@@ -62,19 +63,19 @@ public final class EnetNetwork {
         if (set != null) set.remove(r);
     }
 
-    /** Andere laufende Ender-Sender in allen Dimensionen (geladene). */
+    /** Andere laufende Ender-Sender dieses Netzes in allen Dimensionen (geladene). */
     static int otherEnders(RadioBlockEntity self) {
         int n = 0;
-        for (Set<RadioBlockEntity> set : RADIOS.values()) for (RadioBlockEntity r : set) if (r != self && r.kind() == RadioKind.ENDER && r.isActive()) n++;
+        for (Set<RadioBlockEntity> set : RADIOS.values()) for (RadioBlockEntity r : set) if (r != self && r.kind() == RadioKind.ENDER && r.isActive() && r.net().equals(self.net())) n++;
         return n;
     }
 
-    /** Andere laufende Funkgeräte in Reichweite dieses Geräts (gleiche Dimension). */
+    /** Andere laufende Funkgeräte dieses Netzes in Reichweite (gleiche Dimension). */
     static int inRange(RadioBlockEntity self) {
         int n = 0;
         double max = (double) self.range() * self.range();
         for (RadioBlockEntity r : RADIOS.getOrDefault(self.dimension(), Set.of())) {
-            if (r != self && r.isActive() && r.getBlockPos().distSqr(self.getBlockPos()) <= max) n++;
+            if (r != self && r.isActive() && r.net().equals(self.net()) && r.getBlockPos().distSqr(self.getBlockPos()) <= max) n++;
         }
         return n;
     }
@@ -125,7 +126,7 @@ public final class EnetNetwork {
             Set<RadioBlockEntity> here = RADIOS.get(r.dimension());
             if (here != null) {
                 for (RadioBlockEntity o : here) {
-                    if (seen.contains(o) || !o.isActive()) continue;
+                    if (seen.contains(o) || !o.isActive() || !o.net().equals(r.net())) continue;
                     if (!reaches(r.kind(), r.getBlockPos(), r.range(), o.kind(), o.getBlockPos())) continue;
                     seen.add(o);
                     queue.add(o);
@@ -148,7 +149,7 @@ public final class EnetNetwork {
         ResourceKey<Level> target = r.target();
         if (target == null || dims.contains(target)) return;
         List<RadioBlockEntity> enders = new ArrayList<>();
-        for (RadioBlockEntity o : RADIOS.getOrDefault(target, Set.of())) if (o.kind() == RadioKind.ENDER && o.isActive()) enders.add(o);
+        for (RadioBlockEntity o : RADIOS.getOrDefault(target, Set.of())) if (o.kind() == RadioKind.ENDER && o.isActive() && o.net().equals(r.net())) enders.add(o);
         if (enders.isEmpty() || !r.payFuel()) return;
         dims.add(target);
         for (RadioBlockEntity o : enders) if (seen.add(o)) queue.add(o);

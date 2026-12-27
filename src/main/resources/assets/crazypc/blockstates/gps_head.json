@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "crazypc:block/gps_v1/head"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "3": "crazypc:circuit_board_3",
+    "G": "minecraft:gold_ingot",
+    "P": "#c:plates/iron",
+    "X": "minecraft:redstone_block",
+    "p": "minecraft:piston"
+  },
+  "pattern": [
+    "P3P",
+    "pXp",
+    "PGP"
+  ],
+  "result": {
+    "id": "crazypc:gps_head"
+  }
+}

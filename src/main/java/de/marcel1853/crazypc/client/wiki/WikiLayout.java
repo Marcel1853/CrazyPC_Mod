@@ -100,6 +100,7 @@ final class WikiLayout {
                 case TABLE -> y = WikiParts.table(font, ops, b.text(), y, width) + 8;
                 case CODE -> y = WikiParts.code(font, ops, b.text(), y, width) + 8;
                 case ITEMS -> y = WikiParts.items(font, ops, b.text(), y, width) + 8;
+                case PLAN -> y = WikiParts.plan(font, ops, y, width) + 8;
             }
         }
         y = footer(font, ops, page, y, width);

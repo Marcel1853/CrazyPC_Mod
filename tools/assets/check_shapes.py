@@ -22,6 +22,7 @@ MODEL = {
     "network_bridge": ["netdev/network_bridge"], "adapter": ["adapter"], "card_reader": ["doors_v1/card_reader"], "keypad": ["doors_v1/keypad"], **{n: ["stations_v1/" + n] for n in ("chat_station", "sensor_station", "power_meter", "player_locker")}, "microphone": ["microphone_v1/microphone"], "microphone_stand": ["microphone_v1/microphone_stand"], "expansion_unit": ["expansion_v1/expansion_unit"], **{n: ["office_v1/" + n] for n in ("printer", "phone", "accelerator")}, "rail_signal": ["rail_v1/signal"], "solar_panel": ["solar_v1/item"], "security_block": ["security_v1/off"], "server_rack": ["server_rack_v2/frame", "server_rack_v2/side_east", "server_rack_v2/side_west"],
     "server_console": ["console_v2/kvm"], "holo_console+holo_screens": ["console_v2/holo"], "radio_modem": ["radio_v2/modem"], "radio_antenna": ["radio_v2/antenna"],
     "radio_mast": ["radio_v2/mast_base"], "radio_mast_segment": ["radio_v2/mast_segment"], "radio_mast_top": ["radio_v2/mast_top"], "ender_transmitter": ["radio_v2/ender"],
+    **{"gps_" + n: ["gps_v1/" + n] for n in ("amplifier", "rail", "console", "head", "segment")},
 }
 
 

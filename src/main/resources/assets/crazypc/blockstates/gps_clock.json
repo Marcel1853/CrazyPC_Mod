@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazypc:block/gps_v1/clock"
+    },
+    "facing=east": {
+      "model": "crazypc:block/gps_v1/clock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazypc:block/gps_v1/clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazypc:block/gps_v1/clock",
+      "y": 270
+    }
+  }
+}

@@ -43,6 +43,8 @@ public final class ModTabs {
         tab("network", """
                 network_router network_switch network_bridge network_storage interface_stick_1 interface_stick_2 interface_stick_3 adapter
                 radio_modem radio_antenna radio_mast radio_mast_segment radio_mast_top ender_transmitter dimension_shard
+                gps_foundation gps_port gps_console gps_clock gps_amplifier
+                gps_rail gps_mast gps_head gps_segment
                 network_cable_white network_cable_light_gray network_cable_gray network_cable_black network_cable_brown network_cable_red
                 network_cable_orange network_cable_yellow network_cable_lime network_cable_green network_cable_cyan network_cable_light_blue
                 network_cable_blue network_cable_purple network_cable_magenta network_cable_pink cable_adapter

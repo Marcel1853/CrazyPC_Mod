@@ -33,3 +33,4 @@ verschieben.
 - `boxen_bewegt.bbmodel` – die beweglichen Membranen der Boxen, `…_hoch` sind die Hochtöner (`design_boxes.py`)
 - `mikrofon.bbmodel` – Mikrofon aus und bereit (`design_microphone.py`)
 - `mikrofonstaender.bbmodel` – Mikrofonständer, in Blockbench gezeichnet und **Quelle der Wahrheit**, `design_microphone.py` übernimmt ihn
+- `gps_station.bbmodel` – Entwurf der GPS-Bodenstation: ganze Station und jeder der neun Blöcke einzeln, in Blockbench gezeichnet und **Quelle der Wahrheit**

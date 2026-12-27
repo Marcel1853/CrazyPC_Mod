@@ -132,6 +132,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SECURITY_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.SECURITY_BLOCK,
             p -> p.rarity(Rarity.UNCOMMON));
 
+    public static final DeferredItem<BlockItem> GPS_FOUNDATION = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_FOUNDATION);
+    public static final DeferredItem<BlockItem> GPS_PORT = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_PORT);
+    public static final DeferredItem<BlockItem> GPS_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_CONSOLE);
+    public static final DeferredItem<BlockItem> GPS_CLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_CLOCK);
+    public static final DeferredItem<BlockItem> GPS_AMPLIFIER = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_AMPLIFIER);
+    public static final DeferredItem<BlockItem> GPS_RAIL = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_RAIL);
+    public static final DeferredItem<BlockItem> GPS_MAST = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_MAST);
+    public static final DeferredItem<BlockItem> GPS_HEAD = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_HEAD);
+    public static final DeferredItem<BlockItem> GPS_SEGMENT = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_SEGMENT);
     public static final DeferredItem<BlockItem> CHAT_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.CHAT_STATION);
     public static final DeferredItem<BlockItem> SENSOR_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.SENSOR_STATION);
     public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);

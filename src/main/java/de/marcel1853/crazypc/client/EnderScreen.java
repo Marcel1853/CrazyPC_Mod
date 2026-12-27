@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Fenster des Ender-Senders: oben Zustand und Weiterleiten, darunter die Zielwelt mit ihrem Treibstoff. */
 public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<EnderMenu> {
-    private static final int RELAY_Y = 62, FUEL_Y = 102, FUEL_H = 53, TAKE_Y = 126;
+    private static final int RELAY_Y = 62, FUEL_Y = 102, FUEL_H = 53, TAKE_Y = 126, NET_X = 124, NET_Y = 88, NET_W = 44;
 
     public EnderScreen(EnderMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 252);
@@ -25,6 +25,7 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         int x = (int) mx - leftPos, y = (int) my - topPos;
         if (x >= 8 && x < 168 && y >= RELAY_Y && y < RELAY_Y + 16) return EnderMenu.RELAY;
         if (x >= EnderMenu.FUEL_X - 1 && x < EnderMenu.FUEL_X + 17 && y >= TAKE_Y && y < TAKE_Y + 18) return EnderMenu.TAKE;
+        if (x >= NET_X && x < NET_X + NET_W && y >= NET_Y && y < NET_Y + 13) return EnderMenu.NETWORK;
         return -1;
     }
 
@@ -40,6 +41,7 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         Theme.card(g, x + 8, y + RELAY_Y, 160, 16, 3, hover == EnderMenu.RELAY ? Theme.PANEL_LIGHT : Theme.SLOT, menu.relay() ? Theme.OK : Theme.BORDER);
         Theme.card(g, x + 8, y + FUEL_Y, 138, FUEL_H, 3, Theme.SLOT, warn() ? Theme.alpha(Theme.WARN, 0x90) : Theme.BORDER);
         Theme.card(g, x + EnderMenu.FUEL_X - 1, y + EnderMenu.FUEL_Y - 1, 18, 18, 3, Theme.SLOT, Theme.VIOLET);
+        Theme.card(g, x + NET_X, y + NET_Y, NET_W, 13, 3, hover == EnderMenu.NETWORK ? Theme.PANEL_LIGHT : Theme.SLOT, menu.openNet() ? Theme.WARN : Theme.OK);
         // Treibstoff herausnehmen: Pfeil nach oben über einem Strich
         Theme.card(g, x + EnderMenu.FUEL_X - 1, y + TAKE_Y, 18, 18, 3, hover == EnderMenu.TAKE ? Theme.PANEL_LIGHT : Theme.SLOT, Theme.BORDER);
         int cx = x + EnderMenu.FUEL_X + 8, col = hover == EnderMenu.TAKE ? Theme.TEXT : Theme.MUTED;
@@ -76,7 +78,8 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         g.centeredText(font, menu.relay() ? tr("Weiterleiten: an") : tr("Weiterleiten: aus"), 88, RELAY_Y + 4, menu.relay() ? Theme.OK : Theme.TEXT);
         String filter = (menu.password() ? tr("Mit Passwort") : tr("Ohne Passwort")) + " · " + (menu.protocols() < 0 ? tr("alle Protokolle") : menu.protocols() + tr(" Protokolle"));
         g.text(font, filter, 8, 81, Theme.MUTED, false);
-        g.text(font, menu.secured() ? tr("Verschlüsselt (Sicherheitsblock)") : tr("Offen: ohne Sicherheitsblock"), 8, 91, menu.secured() ? Theme.OK : Theme.WARN, false);
+        g.text(font, menu.secured() ? tr("Sicherheitsblock an") : tr("Kein Sicherheitsblock"), 8, 91, menu.secured() ? Theme.OK : Theme.WARN, false);
+        g.centeredText(font, tr("Netz-ID"), NET_X + NET_W / 2, NET_Y + 3, menu.openNet() ? Theme.WARN : Theme.TEXT);
 
         var target = menu.target();
         if (target == null) {
@@ -105,6 +108,7 @@ public class EnderScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
 
     private @Nullable Component tip(int button, double mx, double my) {
         if (button == EnderMenu.RELAY) return Component.literal(tr("Gibt Nachrichten anderer Computer von selbst weiter. Passwort und Protokolle stellst du am Computer ein (Wiki: Ender-Netz)."));
+        if (button == EnderMenu.NETWORK) return Component.literal(tr("Netz-ID einstellen: Nur Funkgeräte mit derselben ID verbinden sich."));
         if (button == EnderMenu.TAKE) return Component.literal(tr("Treibstoff herausnehmen"));
         if (hoveredSlot != null && hoveredSlot.index == 0 && !hoveredSlot.hasItem()) return Component.literal(tr("Hier einlegen: Lohenrute für den Nether, Enderperle für das End, Grasblock für die Oberwelt, Weltensplitter für jede andere Welt."));
         int x = (int) mx - leftPos, y = (int) my - topPos;

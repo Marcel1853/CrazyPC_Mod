@@ -26,12 +26,13 @@ import java.util.Optional;
  * {@code - Aufzählung}, {@code 1. Schritt}, {@code > Tipp: …} / {@code > Achtung: …} / {@code > Hinweis: …},
  * Tabellen mit {@code | a | b |}, Codeblöcke mit {@code ```lua} oder {@code ```shell}, {@code `Code`},
  * {@code **fett**}, {@code [Text](seite)} als Link und {@code @items crazypc:cpu_1 crazypc:cpu_2} als Item-Karten.
+ * {@code @plan gps} zeigt die Knöpfe für das Hologramm ({@link de.marcel1853.crazypc.client.Hologram}).
  */
 public final class WikiPages {
     private WikiPages() {
     }
 
-    public enum Kind { TITLE, HEADING, PARAGRAPH, BULLET, NUMBERED, CALLOUT, TABLE, CODE, ITEMS }
+    public enum Kind { TITLE, HEADING, PARAGRAPH, BULLET, NUMBERED, CALLOUT, TABLE, CODE, ITEMS, PLAN }
 
     /** Ein Baustein; bei CODE ist die erste Zeile die Sprache, bei NUMBERED steht die Nummer vor „|“. */
     public record Block(Kind kind, String text) {
@@ -177,6 +178,9 @@ public final class WikiPages {
             } else if (line.startsWith("@items ")) {
                 flush(out, para, Kind.PARAGRAPH);
                 out.add(new Block(Kind.ITEMS, line.substring(7).strip()));
+            } else if (line.startsWith("@plan ")) {
+                flush(out, para, Kind.PARAGRAPH);
+                out.add(new Block(Kind.PLAN, line.substring(6).strip()));
             } else {
                 para.append(para.isEmpty() ? "" : " ").append(line);
             }

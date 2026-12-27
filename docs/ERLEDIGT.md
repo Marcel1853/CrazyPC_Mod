@@ -4,7 +4,18 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 24.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## GPS-Bodenstation, Netz-IDs und Hologramm (Marcel, 27.12.2026)
+
+- [x] Station aus 7 × 7 Fundament, Mast, Atomuhr, Verstärkern, Drehkopf und Schüssel (`gps/`), in Blockbench gezeichnet. Fundamente verbinden sich zu einer Platte
+- [x] Anschlussblock für Strom und Daten: ersetzt jedes Fundament, auch an der Ecke, Leitungen an jeder Seite
+- [x] `gps.locate()`, Baustein „Position (GPS)“, Anzeige mit dem Tablet in der Hand. 1, 2 oder 3 Stationen: auf 50, 10 oder 0 Blöcke genau
+- [x] Netz-ID für alle Funkgeräte (`enet/NetId`): Jeder Spieler hat ein eigenes Netz, gleiche ID verbindet, leer ist offen. Ältere Geräte kommen beim Laden ins Netz ihres Besitzers
+- [x] Bauplan als Hologramm aus dem Handbuch (`client/Hologram`): Schritt für Schritt oder alles auf einmal, Rot bei falschen Blöcken
+- [x] Fehler in 26.3 behoben: In der Suche des Handbuch-Items kam kein Buchstabe an
+- [~] Dieselbe Korrektur im Tippmodus der Tastatur, dort noch nicht im Spiel ausprobiert
+- [x] Tests `gps_station`, `gps_bauplan`, `gps_ortung`, `funk_netz_id`; in beiden Versionen im Spiel angesehen
 
 ## Mikrofon (Marcel, 26.12.2026)
 
@@ -119,9 +130,10 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
       nichts hängen bleibt (`RedstoneNetworks`). Tests `redstone_leitung`, `_staub`, `_stein`, `_computer`
 - [x] Leitungsnetze werden neu gesucht, wenn ein Chunk mit Leitungen geladen oder entladen wird
 
-- [~] Programme aus dem Internet laden: `import`, `pastebin`, `wget`, `http.get`, Knopf „Importieren“, zwei Blueprint-Bausteine.
+- [x] Programme aus dem Internet laden: `import`, `pastebin`, `wget`, `http.get`, Knopf „Importieren“, zwei Blueprint-Bausteine.
       Nur https, erlaubte Seiten und Größe in der Konfiguration, Heimnetz gesperrt (`WebAccess`). Test `internet` mit
-      nachgemachtem Internet; ein echter Download steht aus
+      nachgemachtem Internet
+  - [x] Mit echten Dateien geprüft: Pastebin (automatischer Test 24.12. und Marcel im Spiel), GitHub (Marcel im Spiel)
 - [x] Funkbrücke privat machen: Diamant oder Knopf im Fenster, koppelt dann nur mit eigenen Brücken (`BridgeAccess`). Test `bruecke_privat`
 - [~] Sicherheitsblock `crazypc:security_block`: Spieler erlauben, sperren, entfernen; schützt Benutzen und Abbauen aller Geräte
       im Leitungsnetz, nicht über Funk hinweg. Ohne Strom nur der Besitzer, der älteste Block im Netz gilt, Operatoren

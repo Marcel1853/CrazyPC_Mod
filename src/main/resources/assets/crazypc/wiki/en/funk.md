@@ -23,6 +23,18 @@ More under [enet – Radio Messages](enet).
 
 **Right-click** a radio device to open its window: power, range, other radio devices in range and connected computers. On the antenna and the mast you can also toggle relaying there.
 
+## Network ID: your own radio network
+Radio devices only connect if they have **the same network ID**. Every player has their own ID. Everything you place joins your network by itself, and other people's devices stay out.
+
+To change it, right-click the device and press **Network ID**:
+- **Shared network:** enter the same ID on all devices. It works like a password, so only give it to friends.
+- **Open network:** if the field is empty, the device connects to all other open devices. The button is orange then.
+- Only whoever placed the device can see and change the ID.
+
+If a computer has two radio devices with different IDs, it is in both networks. In a program use `setNetwork("MY-ID")` on the device. Radios still receive music by frequency, no matter which network ID.
+
+> Note: Devices from older versions of the mod join the network of their owner when they are first loaded.
+
 ## Relaying
 Radio antenna, radio mast and ender transmitter **forward messages by themselves**. With several antennas you cover great distances. A computer attached to the device can control this:
 ```lua

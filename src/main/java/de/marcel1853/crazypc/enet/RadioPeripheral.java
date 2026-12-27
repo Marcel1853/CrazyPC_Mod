@@ -33,6 +33,12 @@ final class RadioPeripheral {
         reg(m, "getEnergy", (s, a) -> ret((double) r.energy.getAmountAsInt()));
         reg(m, "getEnergyCapacity", (s, a) -> ret((double) r.energy.getCapacityAsInt()));
         reg(m, "getEnergyUsage", (s, a) -> ret((double) r.drain()));
+        reg(m, "isOpenNetwork", (s, a) -> ret(r.net().isEmpty()));
+        reg(m, "setNetwork", (s, a) -> {
+            String id = a.length > 0 && a[0] != null ? checkString(a, 0, "setNetwork") : "";
+            c.runMain(() -> r.setNet(id));
+            return ret();
+        });
         if (r.kind().relay) relay(m, r, c);
         if (r.kind() == RadioKind.MAST) {
             reg(m, "getSegments", (s, a) -> ret((double) r.segments()));

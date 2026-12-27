@@ -148,6 +148,26 @@ public final class ModBlocks {
             BLOCKS.registerBlock("chunk_anchor", de.marcel1853.crazypc.block.ChunkAnchorBlock::new,
                     p -> machine(p).strength(20.0f, 1200.0f).lightLevel(s -> s.getValue(de.marcel1853.crazypc.block.ChunkAnchorBlock.ON) ? 10 : 2));
     /** Sicherheitsblock: regelt, wer die Geräte in seinem Netz benutzen darf. */
+    // GPS-Bodenstation
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsFoundationBlock> GPS_FOUNDATION =
+            BLOCKS.registerBlock("gps_foundation", de.marcel1853.crazypc.gps.GpsFoundationBlock::new, p -> p.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsPortBlock> GPS_PORT =
+            BLOCKS.registerBlock("gps_port", de.marcel1853.crazypc.gps.GpsPortBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsPartBlock> GPS_CLOCK =
+            BLOCKS.registerBlock("gps_clock", de.marcel1853.crazypc.gps.GpsPartBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsPartBlock> GPS_AMPLIFIER =
+            BLOCKS.registerBlock("gps_amplifier", de.marcel1853.crazypc.gps.GpsPartBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsPartBlock> GPS_RAIL =
+            BLOCKS.registerBlock("gps_rail", de.marcel1853.crazypc.gps.GpsPartBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsMastBlock> GPS_MAST =
+            BLOCKS.registerBlock("gps_mast", de.marcel1853.crazypc.gps.GpsMastBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsConsoleBlock> GPS_CONSOLE =
+            BLOCKS.registerBlock("gps_console", de.marcel1853.crazypc.gps.GpsConsoleBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsHeadBlock> GPS_HEAD =
+            BLOCKS.registerBlock("gps_head", de.marcel1853.crazypc.gps.GpsHeadBlock::new, ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.gps.GpsSegmentBlock> GPS_SEGMENT =
+            BLOCKS.registerBlock("gps_segment", de.marcel1853.crazypc.gps.GpsSegmentBlock::new, ModBlocks::machine);
+
     public static final DeferredBlock<de.marcel1853.crazypc.security.SecurityBlock> SECURITY_BLOCK =
             BLOCKS.registerBlock("security_block", de.marcel1853.crazypc.security.SecurityBlock::new,
                     p -> machine(p).strength(10.0f, 1200.0f).lightLevel(s -> s.getValue(de.marcel1853.crazypc.security.SecurityBlock.ON) ? 5 : 0));

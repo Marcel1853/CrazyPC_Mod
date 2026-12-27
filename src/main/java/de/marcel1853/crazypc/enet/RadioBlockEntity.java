@@ -2,6 +2,8 @@ package de.marcel1853.crazypc.enet;
 
 import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.security.Security;
+import de.marcel1853.crazypc.station.DeviceMenu;
+import de.marcel1853.crazypc.station.DevicePanel;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -17,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import de.marcel1853.crazypc.port.ValueInput;
@@ -34,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Funkgerät des Ender-Netzes (Funkmodul, Funkantenne, Sockel des Sendemasts, Ender-Sender). Braucht Strom, meldet
  * sich im {@link EnetNetwork} an und ist Peripherie für angeschlossene Computer (Methoden in {@link RadioPeripheral}).
  */
-public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser {
+public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser, DevicePanel {
     /** Briefkasten: so lange (Ticks) und so viele Nachrichten hebt ein Mast auf. */
     public static final int MAIL_TICKS = 5 * 60 * 20, MAIL_MAX = 64;
 
@@ -53,6 +56,9 @@ public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity
     volatile boolean relay = true;
     volatile @Nullable Set<String> protocols;
     volatile @Nullable String password;
+    private volatile String net = "";
+    /** Vor der Netz-ID gespeichert: kommt beim Laden in das Netz des Besitzers. */
+    private boolean old;
 
     /** Ender-Sender: Zielwelt und Treibstoff. */
     final EnderTank tank = new EnderTank();
@@ -141,6 +147,16 @@ public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity
 
     public void setOwner(@Nullable UUID owner) {
         this.owner = owner;
+        setChanged();
+    }
+
+    /** Netz-ID; leer = offenes Netz, siehe {@link NetId}. */
+    public String net() {
+        return net;
+    }
+
+    public void setNet(String id) {
+        net = NetId.clean(id);
         setChanged();
     }
 
@@ -258,7 +274,10 @@ public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide()) EnetNetwork.add(this);
+        if (!(level instanceof ServerLevel sl)) return;
+        if (old && owner != null) setNet(NetId.own(sl.getServer(), owner));
+        old = false;
+        EnetNetwork.add(this);
     }
 
     @Override
@@ -275,6 +294,33 @@ public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity
             for (ItemStack s : takeAllFuel()) Block.popResource(sl, pos, s);
         }
         super.preRemoveSideEffects(pos, state);
+    }
+
+    // ------------------------------------------------------------------ Fenster „Funknetz“
+
+    @Override
+    public String wikiPage() {
+        return "funk";
+    }
+
+    @Override
+    public boolean mayEdit(ServerPlayer p) {
+        return owner == null || owner.equals(p.getUUID()) || Security.bypass(p);
+    }
+
+    @Override
+    public void rows(Rows r, DeviceMenu menu) {
+        r.text("Nur Funkgeräte mit derselben Netz-ID verbinden sich. Für ein gemeinsames Netz tragt ihr überall dieselbe ID ein.");
+        NetId.rows(r, 1, net, menu.mayEdit(this));
+        r.button(4, "Zurück", true);
+    }
+
+    @Override
+    public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
+        String n = NetId.action(p, 1, id, value);
+        if (n != null) setNet(n);
+        else if (kind == RadioKind.ENDER) EnderMenu.open(p, this);
+        else RadioStatusMenu.open(p, this);
     }
 
     // ------------------------------------------------------------------ Peripherie
@@ -320,6 +366,7 @@ public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity
         Set<String> p = protocols;
         if (p != null) out.putString("Protocols", String.join("\n", p));
         if (password != null) out.putString("Password", password);
+        out.putString("Net", net);
         if (owner != null) out.putString("Owner", owner.toString());
         String fuel = tank.save();
         if (!fuel.isEmpty()) out.putString("Fuel", fuel);
@@ -335,6 +382,9 @@ public class RadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity
         protocols = p.isEmpty() ? null : Set.copyOf(java.util.Arrays.asList(p.split("\n")));
         String pw = in.getStringOr("Password", "");
         password = pw.isEmpty() ? null : pw;
+        String n = in.getStringOr("Net", "?");
+        old = n.equals("?");
+        net = old ? "" : n;
         String o = in.getStringOr("Owner", "");
         try {
             owner = o.isEmpty() ? null : UUID.fromString(o);

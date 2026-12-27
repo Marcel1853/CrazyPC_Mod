@@ -1,58 +1,39 @@
 # CrazyPC – To-do-Liste
 
-Nur Offenes. Was fertig ist, steht in [ERLEDIGT.md](ERLEDIGT.md). Ist hier etwas erledigt, wandert es dorthin.
+Nur, was Claude noch bauen oder prüfen soll. Was Marcel testet, steht in [TESTEN.md](TESTEN.md), große Vorhaben in [IDEEN.md](IDEEN.md),
+Fertiges in [ERLEDIGT.md](ERLEDIGT.md).
 
-Stand: 26.12.2026. Ziel: programmierbare Computer für Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand,
-im Stil von CC:Tweaked und OpenComputers, aber sparsam bei der Leistung.
+Stand: 27.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand.
 
-## Veröffentlichung 0.0.1
+## Kann gleich gemacht werden
 
-- [x] Beide Versionen liegen seit 25.12. auf CurseForge. Hochladen: `tools/veroeffentlichen/curseforge.py`. Modrinth nicht: verbietet Projekte überwiegend aus KI-Inhalten
-- [ ] Mit zwei echten Spielern auf einem Server testen (Sicherheitsblock, private Funkbrücke, gemeinsamer Computer)
-- [ ] Import einmal mit echter Datei von GitHub testen (Pastebin geht, 25.12.)
+- [ ] Ausstellung (`/crazypc showcase`): Mikrofon, Mikrofonständer und Erweiterungsblock fehlen dort noch
+- [ ] Mit echten fremden Mods prüfen: Blöcke auslesen und Item-Pipe, am besten mit dem Modpack
+- [ ] Testserver zeigt in der Serverliste noch „0.0.2“
 
-## Rezepte und Maschinen
+## Von Marcel entschieden (27.12.), noch zu bauen
 
-- [ ] Marcels Urteil zum Schwierigkeitsgrad: Mahlwerk, Presse, Montageautomat und alle Rezepte einmal ohne Kreativmodus durchspielen
-- [ ] Häufigkeit von Zinn, Silber und Gummibäumen in einer echten Welt beurteilen
+- [ ] **Spieltests:** Mehrere Tests benutzen dieselbe Laufwerksnummer (9792–9797, 9811, 9861, 9862, 9871) und könnten sich gegenseitig stören. Eigene Nummern vergeben
+- [ ] Funkbrücke und Netzwerkspeicher brauchen Strom
+- [ ] GitHub baut beide Versionen selbst (Actions, ohne Cache)
 
-## Im Spiel ansehen
+## Große Vorhaben (Einzelheiten in IDEEN.md)
 
-- [ ] Erfolge: Reiter, Reihenfolge und Symbole im Spiel ansehen (Taste L)
-- [ ] Marcels Urteil: neue Leitungen, Leitungs-Items, Itemleitung, Schraubenschlüssel und Anschlussfenster
-- [ ] Marcels Urteil: Farbadapter, Switch und Router mit Strom, neue Namen, englische Fassung (von Claude am 24.12. angesehen)
-- [ ] Radio: Einstieg mitten im Lied; eigene Lieder über Simple Voice Chat
-- [ ] Marcels Urteil: Fenster „Ton“, Lautstärke der Musik, unterschiedliche Bewegung der Membranen, Sichtweite
-- [ ] Marcels Urteil: Erweiterungsblock mit eingesteckten Karten
-- [ ] Marcels Urteil: Mikrofon (Aussehen, Klang über die Boxen; allein mit „Sprecher hört sich selbst“)
-- [ ] Übriges gründlich durchgehen
-- [ ] Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal im Spiel ansehen; auch mit dem neuen Lorenverhalten (Experiment) probieren
+- [ ] Elektrische Eisenbahn, Stufe 3 bis 6: Züge und Lok, Fahrplan, Bahnhof, Rohstoffe
 
-## Zu mehreren testen
+## Wartet auf andere
 
-- [ ] Telefon: zwei Spieler mit Simple Voice Chat reden miteinander
-- [ ] Mikrofon: einer spricht hinein, der andere steht weit weg an einer Box
-- [ ] Zu zweit auf dem Testserver
-- [ ] Monitore, Touch, Musik, Funk und Blueprint-Programme müssen bei allen gleich ankommen, auch bei Spielern, die später
-      dazukommen; mit und ohne Simple Voice Chat
-- [ ] Mit einer echten fremden Mod ausprobieren (Blöcke auslesen, Itemleitung)
+- [ ] KubeJS für 26.3 testen, sobald es das gibt
 
-## Bekannte Grenzen und offene Fragen
+## Bekannte Grenzen
 
-- [ ] Funkbrücke und Netzwerkspeicher laufen noch ohne Strom – sollen sie welchen brauchen?
-- [ ] Schallplatte im Empfangsmodus startet beim Mitspieler von vorn (Vanilla-Platten kennen keinen Einstiegspunkt)
-- [ ] Ohne Voice-Chat hört ein Spieler höchstens die 4 nächsten Boxen + 2 Subwoofer (Minecraft: 8 Ströme)
-- [ ] Mouckivile Voice ersetzt Simple Voice Chat – nicht beide gleichzeitig aktivieren
-
-## Ideen von Marcel
-
-Drucker, Fax, Telefon, Tablet, Unicode und mehr stehen in [IDEEN.md](IDEEN.md).
-
-## Später
-
-- [ ] Wiki auf GitHub
+- Eine Schallplatte im Empfangsmodus startet beim Mitspieler von vorn, Minecraft kennt dort keinen Einstiegspunkt
+- Ohne Voice-Chat hört ein Spieler höchstens die 4 nächsten Boxen und 2 Subwoofer (Minecraft: 8 Ströme)
+- Mouckivile Voice ersetzt Simple Voice Chat, nicht beide gleichzeitig aktivieren
+- Modrinth geht nicht: verbietet Projekte überwiegend aus KI-Inhalten
 
 ## Merken
 
+- Serverwerkzeuge (`tools/server/`) bleiben nur auf Marcels PC, nie auf GitHub
 - Nur EIN Minecraft gleichzeitig auf Marcels PC (RAM)
-- Neuer Stand auf Testserver, Prism-Instanz und `.mrpack` immer zusammen
+- Neuer Stand auf Testserver, Testprofile und Modpack immer zusammen

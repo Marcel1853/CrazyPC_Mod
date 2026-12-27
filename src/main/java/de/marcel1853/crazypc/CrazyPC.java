@@ -65,6 +65,7 @@ public class CrazyPC {
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
         de.marcel1853.crazypc.music.PlayerMusic.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.music.SoundMix.register(NeoForge.EVENT_BUS);
+        de.marcel1853.crazypc.gps.GpsTablet.register(NeoForge.EVENT_BUS);
     }
 
     /**
@@ -87,6 +88,7 @@ public class CrazyPC {
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.battery);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.RADIO.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.MUSIC_RADIO.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.GPS_PORT.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.CHUNK_ANCHOR.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_CONSOLE.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.NET_DEVICE.get(), (be, side) -> be.device().kind.usage > 0 ? be.energy : null);

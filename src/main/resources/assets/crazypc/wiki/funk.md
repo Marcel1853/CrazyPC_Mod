@@ -23,6 +23,18 @@ Mehr dazu unter [enet – Funknachrichten](enet).
 
 **Rechtsklick** auf ein Funkgerät öffnet sein Fenster: Strom, Reichweite, andere Funkgeräte in Reichweite und angeschlossene Computer. Bei Funkantenne und Sendemast schaltest du dort auch das Weiterleiten um.
 
+## Netz-ID: dein eigenes Funknetz
+Funkgeräte verbinden sich nur, wenn sie **dieselbe Netz-ID** haben. Jeder Spieler hat eine eigene ID. Alles, was du aufstellst, kommt von selbst in dein Netz, und fremde Geräte bleiben draußen.
+
+Zum Ändern machst du einen Rechtsklick auf das Gerät und drückst **Netz-ID**:
+- **Gemeinsames Netz:** Tragt bei allen Geräten dieselbe ID ein. Sie wirkt wie ein Passwort, gib sie also nur Freunden.
+- **Offenes Netz:** Ist das Feld leer, verbindet sich das Gerät mit allen anderen offenen Geräten. Der Knopf ist dann orange.
+- Die ID sieht und ändert nur, wer das Gerät aufgestellt hat.
+
+Hängen an einem Computer zwei Funkgeräte mit verschiedenen IDs, ist er in beiden Netzen. Im Programm geht es mit `setNetwork("MEINE-ID")` am Gerät. Radios empfangen Musik weiter nach Frequenz, unabhängig von der Netz-ID.
+
+> Hinweis: Geräte aus älteren Versionen der Mod kommen beim ersten Laden in das Netz ihres Besitzers.
+
 ## Weiterleiten (Relais)
 Funkantenne, Sendemast und Ender-Sender leiten Nachrichten **von selbst weiter**. So kommst du mit mehreren Antennen über große Strecken. Hängt ein Computer am Gerät, kann er das steuern:
 ```lua

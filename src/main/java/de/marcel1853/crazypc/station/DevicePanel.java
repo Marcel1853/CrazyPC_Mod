@@ -22,6 +22,11 @@ public interface DevicePanel {
 
     void rows(Rows r, DeviceMenu menu);
 
+    /** Darf dieser Spieler das Gerät einstellen? */
+    default boolean mayEdit(ServerPlayer p) {
+        return true;
+    }
+
     /** Eingabe in Zeile {@code id}; {@code value} ist der Text eines Feldes oder „+“ und „-“ mit der Schrittweite. */
     void action(ServerPlayer p, DeviceMenu menu, int id, String value);
 

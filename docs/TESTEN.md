@@ -1,0 +1,43 @@
+# CrazyPC – Was Marcel testen soll
+
+Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
+
+Stand: 27.12.2026, Version 0.0.3.
+
+## Neu seit 0.0.3, allein testbar (noch nicht verteilt)
+
+- [ ] **GPS-Station:** im Handbuch auf „GPS-Bodenstation“ gehen, Hologramm hinstellen und nachbauen. Ist alles verständlich? Passen Größe, Strom und Rezepte?
+- [ ] **Anschlussblock:** Gefällt das neue Aussehen? Leitungen an verschiedenen Seiten ausprobieren
+- [ ] **Netz-ID:** Verbinden sich deine vorhandenen Funkgeräte noch? Fenster am Gerät über „Netz-ID“
+- [ ] **Tippmodus** der Tastatur in 26.3: Kommen Buchstaben und Umlaute an?
+
+## Neu in 0.0.3, allein testbar
+
+- [ ] **Modpack:** mit dem ganzen Pack auf den Server gehen, Quests zu CrazyPC ansehen
+- [ ] **Mikrofon und Mikrofonständer:** Aussehen und Klang über die Boxen. Allein geht es mit „Sprecher hört sich selbst“
+- [ ] **Fenster „Ton“** (`/crazypc sound`): Ist die Musik jetzt laut genug? Passen Bass und Höhen?
+- [ ] **Boxen:** Bewegen sich die Membranen je nach Box passend? Reicht die Sichtweite von 64 Blöcken? Gefallen die zehn neuen Boxen?
+- [ ] **Erweiterungsblock:** Karten einstecken, Computer neu starten, Aussehen beurteilen
+- [ ] **Lieder vom eigenen PC:** am Radio über den Knopf „PC“ und am Computer
+- [ ] **Item-Pipe:** jede Kiste mit eigenem Mini-PC und Netzwerkkabel. Ist das verständlich?
+
+## Zu zweit
+
+- [ ] Netz-ID: Eure Funkgeräte bleiben getrennt, mit derselben ID verbinden sie sich
+- [ ] Mikrofon: Einer spricht hinein, der andere steht weit weg an einer Box
+- [ ] Telefon: zwei Spieler reden über Simple Voice Chat miteinander
+- [ ] Beide am selben Computer; Sicherheitsblock und private Funkbrücke
+- [ ] Monitore, Touch, Musik, Funk und Blueprint-Programme kommen bei beiden gleich an, auch wenn einer später dazukommt, mit und ohne Simple Voice Chat
+
+## Ohne Kreativmodus
+
+- [ ] Schwierigkeit: Mahlwerk, Presse, Montageautomat und die Rezepte einmal normal durchspielen
+- [ ] Gibt es genug Zinn, Silber und Gummibäume?
+
+## Aussehen und Bedienung
+
+- [ ] Leitungen, Leitungs-Items, Item-Pipe, Schraubenschlüssel und Anschlussfenster
+- [ ] Farbadapter, Switch und Router mit Strom, neue Namen
+- [ ] Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal, auch mit dem neuen Lorenverhalten (Experiment)
+- [ ] Erfolge: Reiter, Reihenfolge und Symbole (Taste L)
+- [ ] Radio: mitten im Lied dazukommen

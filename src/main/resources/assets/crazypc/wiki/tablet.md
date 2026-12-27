@@ -19,4 +19,7 @@ Der Akku fasst **100 000 FE** und reicht für gut **20 Minuten** offenen Bildsch
 
 Zum Aufladen öffnest du eine [Powercell](stromnetz) und legst das Tablet auf den Platz **Tablet**. Von leer bis voll dauert es etwa **10 Sekunden**.
 
+## Position (GPS)
+Empfängst du eine [GPS-Station](gps), steht mit dem Tablet in der Hand deine Position über der Schnellleiste.
+
 > Achtung: Schützt ein [Sicherheitsblock](netzwerkgeraete) das Netz, kommt mit dem Tablet nur hinein, wer dort erlaubt ist. Ohne Sicherheitsblock kann jeder den Computer bedienen, der dein Tablet hat.

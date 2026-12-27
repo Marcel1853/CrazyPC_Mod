@@ -12,19 +12,13 @@ steuerbar und komplett selbst gebaut. In Stufen, damit nach jeder schon etwas f�
 - [ ] **5. Bahnhof:** Belader und Entlader für Kistenloren, passend zu Item-Pipe und automatischem Lager. Ladestelle für die Lok
 - [ ] **6. Rohstoffe:** neue Schienen (Stromschiene, schnellere Schiene), dafür neue Erze und Zwischenteile
 
-## Mikrofon zum Herausnehmen (26.12.)
+## Mikrofon zum Herausnehmen (26.12.) – zurückgestellt
+
+Marcel, 27.12.: eher nicht, zu kompliziert.
 
 - [ ] Das Mikrofon vom Mikrofonständer abnehmen, in der Hand herumtragen und hineinsprechen, danach wieder einstecken
 - [ ] Vorher klären: Kabel oder Funk, wie weit weg es noch geht, was passiert, wenn man damit wegläuft
 
 ## GPS-Bodenstation
 
-Ein richtiges Bauwerk aus eigenen Blöcken, das man nach Plan aufbaut – keine Blöcke, die einfach zusammenwachsen wie beim Tank.
-
-- [ ] **Neue Blöcke:** Fundament, Gittermast, Stromschiene (leitet Strom im Bauwerk nach oben), Signalverstärker, Atomuhr, Parabolschüssel, Steuerpult
-- [ ] **Aufbau:** Fundament unten, Atomuhr und Verstärker in der Mitte, Mast nach oben, Schüssel ganz oben mit freiem Himmel
-- [ ] **Bauhilfe:** Das Steuerpult zeigt fehlende Blöcke durchsichtig an ihrem Platz und sagt, was noch fehlt (kein Strom, kein Himmel)
-- [ ] **Anlauf:** Die Atomuhr braucht viel Strom und eine Weile, bis sie genau geht. Vorher ist die Position ungenau
-- [ ] **Reichweite und Genauigkeit:** Eine Station deckt einen großen Umkreis grob ab. Ab drei Stationen ist die Position auf den Block genau
-- [ ] **Nutzen:** `gps.locate()` in Lua und ein Baustein im Blueprint, dazu Tablet und später die Lok. Ohne Station gibt es keine Position
-- [ ] Privat oder für alle: Der Besitzer entscheidet, wer sein GPS benutzen darf
+Eingebaut am 27.12.2026, siehe [ERLEDIGT.md](ERLEDIGT.md). Offen bleibt die Position der Lok bei den nächsten Eisenbahn-Stufen.

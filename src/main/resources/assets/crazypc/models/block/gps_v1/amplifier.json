@@ -1,0 +1,699 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gps_amp": "crazypc:block/gps_amp",
+    "gps_case": "crazypc:block/gps_case",
+    "gps_copper": "crazypc:block/gps_copper",
+    "gps_fins": "crazypc:block/gps_fins",
+    "gps_steel": "crazypc:block/gps_steel",
+    "particle": "crazypc:block/gps_case"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            2.0,
+            13.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            2.0,
+            13.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            2.0,
+            13.0,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            2.0,
+            13.0,
+            14.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2.5,
+        1.4
+      ],
+      "to": [
+        14,
+        13.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_amp",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_case",
+          "uv": [
+            13.0,
+            2.5,
+            14.6,
+            13.5
+          ]
+        },
+        "south": {
+          "texture": "#gps_case",
+          "uv": [
+            2.0,
+            2.5,
+            14.0,
+            13.5
+          ]
+        },
+        "west": {
+          "texture": "#gps_case",
+          "uv": [
+            1.4,
+            2.5,
+            3.0,
+            13.5
+          ]
+        },
+        "up": {
+          "texture": "#gps_case",
+          "uv": [
+            2.0,
+            1.4,
+            14.0,
+            3.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_case",
+          "uv": [
+            2.0,
+            13.0,
+            14.0,
+            14.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        3.2
+      ],
+      "to": [
+        14,
+        5.4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            10.6,
+            14.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            10.6,
+            12.8,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            10.6,
+            14.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_steel",
+          "uv": [
+            3.2,
+            10.6,
+            14.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            3.2,
+            14.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            12.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        7,
+        3.2
+      ],
+      "to": [
+        14,
+        8.4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            7.6,
+            14.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            7.6,
+            12.8,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            7.6,
+            14.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_steel",
+          "uv": [
+            3.2,
+            7.6,
+            14.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            3.2,
+            14.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            12.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        10,
+        3.2
+      ],
+      "to": [
+        14,
+        11.4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            4.6,
+            14.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            4.6,
+            12.8,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            4.6,
+            14.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_steel",
+          "uv": [
+            3.2,
+            4.6,
+            14.0,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            3.2,
+            14.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#gps_steel",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            12.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.6,
+        2,
+        12.4
+      ],
+      "to": [
+        3.6,
+        14,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_copper",
+          "uv": [
+            12.4,
+            2.0,
+            14.4,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_copper",
+          "uv": [
+            1.6,
+            2.0,
+            3.6,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_copper",
+          "uv": [
+            1.6,
+            2.0,
+            3.6,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_copper",
+          "uv": [
+            12.4,
+            2.0,
+            14.4,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_copper",
+          "uv": [
+            1.6,
+            12.4,
+            3.6,
+            14.4
+          ]
+        },
+        "down": {
+          "texture": "#gps_copper",
+          "uv": [
+            1.6,
+            1.6,
+            3.6,
+            3.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.4,
+        2,
+        12.4
+      ],
+      "to": [
+        14.4,
+        14,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gps_copper",
+          "uv": [
+            1.6,
+            2.0,
+            3.6,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#gps_copper",
+          "uv": [
+            1.6,
+            2.0,
+            3.6,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#gps_copper",
+          "uv": [
+            12.4,
+            2.0,
+            14.4,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#gps_copper",
+          "uv": [
+            12.4,
+            2.0,
+            14.4,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#gps_copper",
+          "uv": [
+            12.4,
+            12.4,
+            14.4,
+            14.4
+          ]
+        },
+        "down": {
+          "texture": "#gps_copper",
+          "uv": [
+            12.4,
+            1.6,
+            14.4,
+            3.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        14,
+        12.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            12.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.6,
+        14,
+        12.4
+      ],
+      "to": [
+        12.4,
+        14,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.6,
+            12.4,
+            12.4,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        12.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.0,
+            3.6,
+            13.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.6,
+        2,
+        12.4
+      ],
+      "to": [
+        12.4,
+        2,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gps_fins",
+          "uv": [
+            3.6,
+            3.0,
+            12.4,
+            3.6
+          ]
+        }
+      }
+    }
+  ]
+}

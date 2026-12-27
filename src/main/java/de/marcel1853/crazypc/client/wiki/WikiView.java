@@ -57,6 +57,10 @@ public class WikiView {
     }
 
     public void open(String id) {
+        if (id != null && id.startsWith(WikiParts.HOLOGRAM)) {
+            de.marcel1853.crazypc.client.Hologram.command(id.substring(WikiParts.HOLOGRAM.length()));
+            return;
+        }
         if (id != null && id.startsWith("https://")) {
             openWeb.accept(URI.create(id));
             return;

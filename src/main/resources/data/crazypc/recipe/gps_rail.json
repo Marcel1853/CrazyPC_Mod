@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "W": "#c:wires/copper",
+    "b": "minecraft:iron_bars"
+  },
+  "pattern": [
+    "bCb",
+    "bWb",
+    "bCb"
+  ],
+  "result": {
+    "id": "crazypc:gps_rail",
+    "count": 4
+  }
+}

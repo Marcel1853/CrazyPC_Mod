@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 /** Fenster von Funkmodul, Funkantenne und Sendemast: oben die Reichweite mit laufenden Funkwellen, darunter Zustand und Weiterleiten. */
 public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerScreen<RadioStatusMenu> {
-    private static final int WAVE_Y = 21, WAVE_H = 30, RELAY_Y = 98;
+    private static final int WAVE_Y = 21, WAVE_H = 30, RELAY_Y = 98, NET_X = 124, NET_Y = 126, NET_W = 44;
 
     public RadioStatusScreen(RadioStatusMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 144);
@@ -22,6 +22,11 @@ public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerS
     private boolean overRelay(double mx, double my) {
         int x = (int) mx - leftPos, y = (int) my - topPos;
         return menu.kind().relay && x >= 8 && x < 168 && y >= RELAY_Y && y < RELAY_Y + 16;
+    }
+
+    private boolean overNet(double mx, double my) {
+        int x = (int) mx - leftPos, y = (int) my - topPos;
+        return x >= NET_X && x < NET_X + NET_W && y >= NET_Y && y < NET_Y + 14;
     }
 
     private static String num(int n) {
@@ -44,6 +49,7 @@ public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerS
             g.fill(wx + 1, mid - 5 - r / 2 + 1, wx + 2, mid - 10 + r / 2 + 1, col);
             g.fill(wx, mid - 10 + r / 2 + 1, wx + 1, mid - 7 + r / 2 + 1, col);
         }
+        Theme.card(g, x + NET_X, y + NET_Y, NET_W, 14, 3, overNet(mouseX, mouseY) ? Theme.PANEL_LIGHT : Theme.SLOT, menu.openNet() ? Theme.WARN : Theme.OK);
         if (menu.kind().relay) {
             Theme.card(g, x + 8, y + RELAY_Y, 160, 16, 3, overRelay(mouseX, mouseY) ? Theme.PANEL_LIGHT : Theme.SLOT, menu.relay() ? Theme.OK : Theme.BORDER);
         }
@@ -79,7 +85,8 @@ public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerS
             g.text(font, tr("Leitet nichts weiter – das kann"), 8, 100, Theme.MUTED, false);
             g.text(font, tr("die Funkantenne."), 8, 110, Theme.MUTED, false);
         }
-        g.text(font, menu.secured() ? tr("Verschlüsselt (Sicherheitsblock)") : tr("Offen: ohne Sicherheitsblock"), 8, 129, menu.secured() ? Theme.OK : Theme.WARN, false);
+        g.text(font, menu.secured() ? tr("Sicherheitsblock an") : tr("Kein Sicherheitsblock"), 8, 129, menu.secured() ? Theme.OK : Theme.WARN, false);
+        g.centeredText(font, tr("Netz-ID"), NET_X + NET_W / 2, NET_Y + 3, menu.openNet() ? Theme.WARN : Theme.TEXT);
     }
 
     private void right(GuiGraphicsExtractor g, String text, int y) {
@@ -89,6 +96,7 @@ public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerS
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractRenderState(g, mouseX, mouseY, a);
+        if (overNet(mouseX, mouseY)) g.setTooltipForNextFrame(font, font.split(Component.literal(tr("Netz-ID einstellen: Nur Funkgeräte mit derselben ID verbinden sich.")), 180), mouseX, mouseY);
         if (overRelay(mouseX, mouseY)) {
             Component tip = Component.literal(tr("Gibt Nachrichten anderer Computer von selbst weiter. Passwort und Protokolle stellst du am Computer ein (Wiki: Ender-Netz)."));
             g.setTooltipForNextFrame(font, font.split(tip, 180), mouseX, mouseY);
@@ -99,6 +107,10 @@ public class RadioStatusScreen extends de.marcel1853.crazypc.port.PortContainerS
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         if (overRelay(e.x(), e.y()) && minecraft.gameMode != null) {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, RadioStatusMenu.RELAY);
+            return true;
+        }
+        if (overNet(e.x(), e.y()) && minecraft.gameMode != null) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, RadioStatusMenu.NETWORK);
             return true;
         }
         return super.mouseClicked(e, doubleClick);

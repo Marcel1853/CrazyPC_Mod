@@ -5,6 +5,8 @@ import de.marcel1853.crazypc.blueprint.NodeDef.PinType;
 
 import static de.marcel1853.crazypc.blueprint.BlockNodes.device;
 
+import java.util.List;
+
 /** Bausteine für Chat-Gerät, Sensor-Station, Stromzähler, Spieler-Lager, Mini-PC in der Item-Pipe und Kraftwerke. */
 final class StationNodes {
     private StationNodes() {
@@ -66,6 +68,11 @@ final class StationNodes {
                 .out("zahl", "Anzahl", PinType.NUMBER)
                 .expr((c, n, o) -> "(function(d, r, b) if not d then return 0 end while d.isScanning() do sleep(0.2) end local t, z = d.scan(r, b) return z or 0 end)("
                         + device(c, n, "geraet", "sensor_station") + ", " + c.in(n, "umkreis") + ", " + c.in(n, "block") + ")");
+
+        lib.def("da_gps", "Position (GPS)", Category.DATA, "Wo steht dieser Computer? Braucht eine GPS-Station in Reichweite. Genauigkeit: so viele Blöcke kann die Position danebenliegen")
+                .out("empfang", "Signal da", PinType.BOOL).out("x", "X", PinType.NUMBER).out("y", "Y", PinType.NUMBER).out("z", "Z", PinType.NUMBER).out("genau", "Genauigkeit", PinType.NUMBER)
+                .expr((c, n, o) -> o.equals("empfang") ? "(gps.locate() ~= nil)"
+                        : "(function(i) local p = {gps.locate()} return p[1] and p[i] or 0 end)(" + (List.of("x", "y", "z", "genau").indexOf(o) + 1) + ")");
 
         lib.def("da_flow", "Stromfluss lesen", Category.DATA, "So viel Strom läuft durch den Stromzähler, in FE pro Tick. Gerät leer = erstes gefundenes")
                 .in("geraet", "Stromzähler", PinType.TEXT, "").out("fluss", "FE/t", PinType.NUMBER)

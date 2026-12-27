@@ -66,6 +66,7 @@ final class BlockTips {
         put("holo_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_HOLO));
         put("chunk_anchor", ChunkAnchorBlockEntity.CAPACITY, ChunkAnchorBlockEntity.CAPACITY / 20, 0, 0, "");
         POWER.get("chunk_anchor").add(line("chunk", ChunkAnchorBlockEntity.PER_CHUNK));
+        put("gps_port", de.marcel1853.crazypc.gps.GpsPortBlockEntity.CAPACITY, de.marcel1853.crazypc.gps.GpsPortBlockEntity.INPUT, 0, 0, de.marcel1853.crazypc.gps.GpsConsoleBlockEntity.RUN_USE + "–" + de.marcel1853.crazypc.gps.GpsConsoleBlockEntity.WARM_USE);
         put("security_block", SecurityBlockEntity.CAPACITY, SecurityBlockEntity.CAPACITY / 4, 0, 0, number(SecurityBlockEntity.USAGE));
         put("radio", MusicRadioBlockEntity.CAPACITY, 0, 0, 0, number(MusicRadioBlockEntity.USE));
         for (NetDeviceKind k : NetDeviceKind.values()) put(k.type, NetDeviceBlockEntity.CAPACITY, NetDeviceBlockEntity.CAPACITY / 4, 0, 0, number(k.usage));

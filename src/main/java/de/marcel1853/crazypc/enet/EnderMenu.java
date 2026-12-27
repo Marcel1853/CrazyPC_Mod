@@ -24,7 +24,7 @@ import java.util.List;
  * Einfüllplatz wandert sofort in den Sender, eine andere Sorte kommt dafür zurück. Passwort und Protokolle stellt weiter ein Computer ein.
  */
 public class EnderMenu extends de.marcel1853.crazypc.port.PortMenu {
-    public static final int RELAY = 0, TAKE = 1;
+    public static final int RELAY = 0, TAKE = 1, NETWORK = 2;
     public static final int FUEL_X = 152, FUEL_Y = 104, INV_Y = 170, SHOWN_X = 13, SHOWN_Y = 107;
     /** Statt der übrigen Nachrichten: Ziel ist die Welt, in der der Sender steht. */
     public static final int SAME_WORLD = -2;
@@ -91,7 +91,7 @@ public class EnderMenu extends de.marcel1853.crazypc.port.PortMenu {
             case 0 -> r.energy.getAmountAsInt() / 10;   // Datenfelder fassen nur 16 Bit
             case 1 -> r.energy.getCapacityAsInt() / 10;
             case 2 -> r.drain();
-            case 3 -> (r.isActive() ? 1 : 0) | (r.relay ? 2 : 0) | (r.isChunkLoaded() ? 4 : 0) | (r.password != null ? 8 : 0) | (r.secured() ? 16 : 0);
+            case 3 -> (r.isActive() ? 1 : 0) | (r.relay ? 2 : 0) | (r.isChunkLoaded() ? 4 : 0) | (r.password != null ? 8 : 0) | (r.secured() ? 16 : 0) | (r.net().isEmpty() ? 32 : 0);
             case 4 -> r.mailCount();
             case 5 -> EnetNetwork.otherEnders(r);
             case 6 -> r.computers().size();
@@ -132,6 +132,11 @@ public class EnderMenu extends de.marcel1853.crazypc.port.PortMenu {
     /** Schützt ein Sicherheitsblock dieses Netz? Dann sind seine Nachrichten verschlüsselt. */
     public boolean secured() {
         return (data.get(3) & 16) != 0;
+    }
+
+    /** Offenes Netz ohne eigene Netz-ID? */
+    public boolean openNet() {
+        return (data.get(3) & 32) != 0;
     }
 
     public int mail() {
@@ -199,6 +204,8 @@ public class EnderMenu extends de.marcel1853.crazypc.port.PortMenu {
             radio.setChanged();
         } else if (id == TAKE) {
             give(radio.takeAllFuel());
+        } else if (id == NETWORK && player instanceof ServerPlayer sp) {
+            de.marcel1853.crazypc.station.DeviceMenu.open(sp, radio);
         } else {
             return false;
         }

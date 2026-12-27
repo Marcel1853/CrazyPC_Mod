@@ -43,6 +43,11 @@ public abstract class StationBlockEntity extends de.marcel1853.crazypc.port.Port
         return owner;
     }
 
+    /** Einstellen darf der Besitzer; ohne Besitzer jeder. */
+    public boolean mayEdit(ServerPlayer p) {
+        return owner.isNone() || owner.is(p.getUUID()) || de.marcel1853.crazypc.security.Security.bypass(p);
+    }
+
     public void setOwner(PlayerRef p) {
         owner = p;
         setChanged();

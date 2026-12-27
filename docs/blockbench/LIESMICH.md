@@ -34,3 +34,7 @@ verschieben.
 - `mikrofon.bbmodel` – Mikrofon aus und bereit (`design_microphone.py`)
 - `mikrofonstaender.bbmodel` – Mikrofonständer, in Blockbench gezeichnet und **Quelle der Wahrheit**, `design_microphone.py` übernimmt ihn
 - `gps_station.bbmodel` – Entwurf der GPS-Bodenstation: ganze Station und jeder der neun Blöcke einzeln, in Blockbench gezeichnet und **Quelle der Wahrheit**
+- `roboter_entwurf.bbmodel` – vier Entwürfe für einen programmierbaren Roboter: Raupe, Drohne, Krabbler, Helfer (noch nichts davon eingebaut)
+- `roboter_block_entwurf.bbmodel` – sechs Entwürfe für den Roboter in Blockform: Würfel, Kapsel, Rahmen, Werkzeugkiste, Mini-Tower, Zweiteiler (noch nichts davon eingebaut)
+- `roboter_block2_entwurf.bbmodel` – Roboter in Blockform im Stil der Computer: Bildschirm, Augen, Pult, Achtkant; dazu „Augen“ mit steckbaren Modulen links, rechts und hinten (noch nichts davon eingebaut)
+- `roboter.bbmodel` – **ausgewählte Form** für den Roboter: Bildschirm mit Gesicht (bereit, Arbeit, Akku fast leer, Fehler, aus; „CrazyOS“ wird nicht benutzt) und Module Funk, Chunk-Loader, Sensor, Akku; `tools/assets/design_robot.py` baut daraus die Spielmodelle (bisher Gehäuse, Gesichter und Akku-Modul). Werkzeuge sind im Spiel die echten Items

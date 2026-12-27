@@ -410,6 +410,23 @@ setmetatable(_G, {__index = function(_, name)
   return rawget(_G, name)
 end})
 
+-- Roboter: kein CrazyOS, nur robot.lua vom Medium. Die Ausgaben bleiben danach stehen
+if robot then
+  local finish = robot.finish
+  robot.finish = nil
+  local path = "robot.lua"
+  for extension in pairs(os.languages()) do
+    if not fs.exists(path) and fs.exists("robot." .. extension) then path = "robot." .. extension end
+  end
+  local ok = false
+  if fs.exists(path) then ok = os.run({}, path) else printError(tr("Auf dem Medium fehlt die Datei robot.lua")) end
+  finish(ok)
+  term.setTextColor(colors.lightGray)
+  if ok then print(tr("Programm beendet")) end
+  os.shutdown()
+  return
+end
+
 -- Shell starten
 term.setTextColor(colors.white)
 term.setBackgroundColor(colors.black)

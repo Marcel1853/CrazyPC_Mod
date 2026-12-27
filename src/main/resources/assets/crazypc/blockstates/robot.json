@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,on=false": {
+      "model": "crazypc:block/robot_v1/robot_item"
+    },
+    "facing=north,on=true": {
+      "model": "crazypc:block/robot_v1/robot_item"
+    },
+    "facing=east,on=false": {
+      "model": "crazypc:block/robot_v1/robot_item",
+      "y": 90
+    },
+    "facing=east,on=true": {
+      "model": "crazypc:block/robot_v1/robot_item",
+      "y": 90
+    },
+    "facing=south,on=false": {
+      "model": "crazypc:block/robot_v1/robot_item",
+      "y": 180
+    },
+    "facing=south,on=true": {
+      "model": "crazypc:block/robot_v1/robot_item",
+      "y": 180
+    },
+    "facing=west,on=false": {
+      "model": "crazypc:block/robot_v1/robot_item",
+      "y": 270
+    },
+    "facing=west,on=true": {
+      "model": "crazypc:block/robot_v1/robot_item",
+      "y": 270
+    }
+  }
+}

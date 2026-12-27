@@ -6,6 +6,7 @@ Stand: 27.12.2026, Version 0.0.3.
 
 ## Neu seit 0.0.3, allein testbar
 
+- [ ] **Roboter:** am PC `edit disk/robot.lua` schreiben, das Medium in den Roboter stecken, laden und Start drücken. Laufen die Logs mit, auch mit einem zweiten Tab (`robot.tab`)? Gefallen Bewegung, Fenster und Gesichter? Eigenes Gesicht aus dem Handbuch ausprobieren, Spitzhacke links oder rechts einstecken
 - [ ] **Einstellungen:** kleiner viereckiger CrazyPC-Knopf im Hauptmenü und im Pausemenü. Sitzt er mit deinen anderen Mods gut? Fehlt eine Einstellung?
 - [ ] **GPS-Station:** im Handbuch auf „GPS-Bodenstation“ gehen, Hologramm hinstellen und nachbauen. Ist alles verständlich? Passen Größe, Strom und Rezepte?
 - [ ] **Stromschiene:** Lässt sie sich jetzt gut setzen? Einfach die Säule oder den Mast anklicken

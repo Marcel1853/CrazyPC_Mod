@@ -38,6 +38,7 @@ public final class ModNetwork {
         r.playToClient(de.marcel1853.crazypc.station.ToastPayload.TYPE, de.marcel1853.crazypc.station.ToastPayload.CODEC);
         r.playToClient(PlayerMusicPayloads.Request.TYPE, PlayerMusicPayloads.Request.CODEC);
         r.playToClient(SettingsPayloads.State.TYPE, SettingsPayloads.State.CODEC);
+        r.playToClient(RobotLogPayload.TYPE, RobotLogPayload.CODEC);
         // Client → Server
         r.playToServer(SettingsPayloads.Set.TYPE, SettingsPayloads.Set.CODEC, SettingsPayloads.Set::handle);
         r.playToServer(PlayerMusicPayloads.Songs.TYPE, PlayerMusicPayloads.Songs.CODEC, PlayerMusicPayloads.Songs::handle);

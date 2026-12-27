@@ -60,6 +60,8 @@ final class BlockTips {
             put(s, AmbientGeneratorBlockEntity.CAPACITY, 0, AmbientGeneratorBlockEntity.OUTPUT, AmbientGeneratorBlockEntity.MAX_RATE, "");
         for (MachineKind k : MachineKind.values()) put(k.getSerializedName(), MachineBlockEntity.CAPACITY, MachineBlockEntity.INPUT, 0, 0, number(k.usage));
         for (String s : List.of("computer", "advanced_computer", "tower")) put(s, ComputerBlockEntity.ENERGY_CAPACITY, 2_000, 0, 0, "");
+        put("robot", de.marcel1853.crazypc.robot.RobotBlockEntity.CAPACITY, 2_000, 0, 0, "");
+        put("robot_battery", de.marcel1853.crazypc.robot.RobotModule.BATTERY_ENERGY, 0, 0, 0, "");
         put("server_rack", ServerRackBlockEntity.ENERGY_CAPACITY, 8_000, 0, 0, "");
         put("pump", PumpBlockEntity.ENERGY_CAPACITY, 1_000, 0, 0, number(PumpBlockEntity.FE_PER_TICK));
         put("server_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_BASIC));

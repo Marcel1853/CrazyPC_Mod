@@ -71,6 +71,9 @@ public final class CrazyGameTests {
             add(r, "pumpe_pumpt", ForeignTests::pumpe);
             add(r, "shell_vorschlaege", ShellTests::vorschlaege);
             add(r, "editor_vorschlaege", EditorTests::vorschlaege);
+            add(r, "roboter_fahren", RobotTests::fahren);
+            add(r, "roboter_gesicht", RobotTests::gesicht);
+            add(r, "roboter_medium", RobotTests::medium);
             add(r, "stationen_befehle", StationTests::befehle);
             add(r, "chat_geraet", StationTests::chat);
             add(r, "stromzaehler", StationTests::stromzaehler);

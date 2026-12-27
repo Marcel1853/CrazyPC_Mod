@@ -74,13 +74,27 @@ public final class ComputerUnit implements ComputerHost {
             return false;
         }
 
+        /** Roboter: links und rechts aus seiner eigenen Sicht statt aus der des Betrachters. */
+        default boolean ownView() {
+            return false;
+        }
+
+        /** Roboter: führt nur das Programm vom Medium aus. */
+        default de.marcel1853.crazypc.computer.@Nullable ProgramHost program() {
+            return null;
+        }
+
+        /** Statt CrazyOS öffnet sich das eigene Fenster (nur mit {@link #program}). */
+        default void openWindow(ServerPlayer player) {
+        }
+
         /** Alle Wasserkühler im Block (ein Rack hat mehrere Einschübe). */
         default int totalWaterBlocks(ComputerUnit unit) {
             return unit.waterBlocks();
         }
     }
 
-    final Owner owner;
+    volatile Owner owner;
     final int slot;
     private final SimpleContainer parts;
 
@@ -120,6 +134,15 @@ public final class ComputerUnit implements ComputerHost {
                 return PartSlots.isValidPart(index, getContainerSize(), stack);
             }
         };
+    }
+
+    public Owner owner() {
+        return owner;
+    }
+
+    /** Der Roboter ist einen Block gefahren: Der laufende Computer zieht in den neuen Block um. */
+    public void moveTo(Owner next) {
+        owner = next;
     }
 
     // ------------------------------------------------------------------ ComputerHost
@@ -235,6 +258,16 @@ public final class ComputerUnit implements ComputerHost {
         return owner.hasSides();
     }
 
+    @Override
+    public boolean ownView() {
+        return owner.ownView();
+    }
+
+    @Override
+    public de.marcel1853.crazypc.computer.@Nullable ProgramHost program() {
+        return owner.program();
+    }
+
     public int getRedstoneOutput(Direction towards) {
         return computer == null ? 0 : computer.getOutputTowards(towards);
     }
@@ -258,6 +291,7 @@ public final class ComputerUnit implements ComputerHost {
     /** Liest die eingebauten Teile; vergibt beim Speicher eine ID, falls nötig. */
     @Override
     public Hardware readHardware() {
+        if (program() != null) return program().hardware();
         List<PartKind> ram = new ArrayList<>();
         for (int s : RAM_SLOTS) if (s != PartSlots.soundSlot(parts.getContainerSize()) && kindIn(s) != null) ram.add(kindIn(s));
         List<PartKind> cool = new ArrayList<>();
@@ -312,6 +346,10 @@ public final class ComputerUnit implements ComputerHost {
     // ------------------------------------------------------------------ Bedienung
 
     public void openTerminal(ServerPlayer player) {
+        if (program() != null) {
+            owner.openWindow(player);
+            return;
+        }
         boolean use = Security.allowed(player, owner.ownerPos());
         if (!use && !Security.maySee(player, owner.ownerPos())) {
             Security.deny(player);
@@ -327,13 +365,17 @@ public final class ComputerUnit implements ComputerHost {
 
     /** Der Computer, dessen Bildschirm man an diesem Block ansehen kann: Computer, Einschub im Rack oder Monitor. */
     public static @Nullable ComputerUnit shownAt(Level level, BlockPos pos, net.minecraft.world.phys.BlockHitResult hit) {
-        if (level.getBlockEntity(pos) instanceof ComputerBlockEntity c) return c.unit();
+        if (level.getBlockEntity(pos) instanceof ComputerBlockEntity c) return c.program() == null ? c.unit() : null;
         if (level.getBlockEntity(pos) instanceof ServerRackBlockEntity r) return r.unit(ServerRackBlock.bayAt(hit, pos));
         return MonitorBlock.computerFor(level, pos);
     }
 
     /** Tippmodus (Tastatur): Tasten gehen an den Computer, ohne Fenster – das Bild sieht man auf dem Monitor. */
     public void openTyping(ServerPlayer player) {
+        if (program() != null) {
+            owner.openWindow(player);
+            return;
+        }
         if (!Security.check(player, owner.ownerPos())) return;
         getComputer().language = player.clientInformation().language();
         if (!getComputer().isOn()) getComputer().powerOn();

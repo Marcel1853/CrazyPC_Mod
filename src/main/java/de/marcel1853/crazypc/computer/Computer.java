@@ -27,7 +27,9 @@ public final class Computer extends ComputerIO {
 
     public enum State { OFF, RUNNING, CRASHED }
 
-    public final Terminal terminal = new Terminal(TERM_WIDTH, TERM_HEIGHT, true);
+    public final Terminal terminal;
+    /** Nur beim Roboter: statt CrazyOS läuft das Programm vom Medium. */
+    private final ProgramHost program;
     public final Gpu gpu = new Gpu(this);
     private volatile State state = State.OFF;
 
@@ -73,6 +75,8 @@ public final class Computer extends ComputerIO {
 
     public Computer(ComputerHost host) {
         super(host);
+        program = host.program();
+        terminal = program == null ? new Terminal(TERM_WIDTH, TERM_HEIGHT, true) : program.screen();
     }
 
     public State getState() {
@@ -135,16 +139,22 @@ public final class Computer extends ComputerIO {
 
     private void start(boolean slowly) {
         if (state != State.OFF) return;
-        terminal.reset();
+        if (program == null) terminal.reset();
+        else program.starting();
         hw = host.readHardware();
         String[] problem = Boot.problem(host, hw);
         if (problem != null) {
             showMessage(problem[0], problem[1]);
             return;
         }
+        if (program != null && program.problem() != null) {
+            showMessage(program.problem(), null);
+            return;
+        }
         gpu.reset(hw);
         budgetPerTick = hw.stepsPerTick();
         fs = createFileSystem(hw, ((ServerLevel) host.getLevel()).getServer());
+        if (program != null) fs.mount("", program.medium(((ServerLevel) host.getLevel()).getServer()));
         events.clear();
         timers.clear();
         alarms.clear();
@@ -162,7 +172,7 @@ public final class Computer extends ComputerIO {
         updateRedstoneInputs(false);
         scanPeripherals(false);
         state = State.RUNNING;
-        if (slowly && de.marcel1853.crazypc.config.CrazyConfig.bootTime()) boot = new Boot(this);
+        if (slowly && program == null && de.marcel1853.crazypc.config.CrazyConfig.bootTime()) boot = new Boot(this);
         else startSystem();
         host.onComputerStateChanged();
     }
@@ -181,6 +191,11 @@ public final class Computer extends ComputerIO {
     }
 
     private void showMessage(String line1, String line2) {
+        if (program != null) {
+            program.log(14, Lang.tr(language, line1));
+            host.onComputerStateChanged();
+            return;
+        }
         terminal.reset();
         terminal.setTextColor(14);
         terminal.setCursorPos(1, 1);
@@ -211,12 +226,15 @@ public final class Computer extends ComputerIO {
 
     private void crash(String msg) {
         if (L != null && L.killed) return;
-        terminal.setTextColor(14);
-        terminal.setBackgroundColor(15);
-        terminal.scroll(1);
-        terminal.setCursorPos(0, TERM_HEIGHT - 1);
-        terminal.write(msg);
-        terminal.setCursorBlink(false);
+        if (program != null) program.log(14, msg);
+        else {
+            terminal.setTextColor(14);
+            terminal.setBackgroundColor(15);
+            terminal.scroll(1);
+            terminal.setCursorPos(0, TERM_HEIGHT - 1);
+            terminal.write(msg);
+            terminal.setCursorBlink(false);
+        }
         state = State.CRASHED;
         mainTasks.add(host::onComputerStateChanged);
         mainTasks.add(music::reset);
@@ -240,7 +258,7 @@ public final class Computer extends ComputerIO {
         boot = null;
         restartIn = 0;
         state = State.OFF;
-        terminal.reset();
+        if (program == null) terminal.reset();
         for (int i = 0; i < 6; i++) rsOut.set(i, 0);
         rsOutDirty = true;
         flushRedstone();

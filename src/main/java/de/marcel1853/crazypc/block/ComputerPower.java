@@ -45,6 +45,10 @@ final class ComputerPower {
             energy.set(0);
             be.energyDebt = 0;
             c.shutdown();
+            if (be.program() != null) {
+                be.program().log(14, tr("Kein Strom mehr."));
+                return;
+            }
             c.terminal.setTextColor(14);
             c.terminal.setCursorPos(1, 1);
             c.terminal.write(tr("Kein Strom mehr."));

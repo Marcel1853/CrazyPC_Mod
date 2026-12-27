@@ -83,9 +83,9 @@ public abstract class ComputerIO {
         };
     }
 
-    public static int toSide(Direction facing, Direction world) {
-        for (int i = 0; i < 6; i++) if (toWorld(facing, i) == world) return i;
-        return 0;
+    /** Weltrichtung einer Seite dieses Computers; beim Roboter sind links und rechts seine eigenen. */
+    private Direction worldSide(int side) {
+        return toWorld(host.getFacing(), host.ownView() && side >= 4 ? 9 - side : side);
     }
 
     public int getOutput(int side) {
@@ -104,7 +104,8 @@ public abstract class ComputerIO {
     /** Ausgangssignal für eine Weltrichtung (vom Block abgefragt). */
     public int getOutputTowards(Direction world) {
         if (!isOn()) return 0;
-        return rsOut.get(toSide(host.getFacing(), world));
+        for (int i = 0; i < 6; i++) if (worldSide(i) == world) return rsOut.get(i);
+        return 0;
     }
 
     protected void flushRedstone() {
@@ -117,10 +118,9 @@ public abstract class ComputerIO {
         Level level = host.getLevel();
         if (level == null || !host.hasSides()) return;
         BlockPos pos = host.getBlockPos();
-        Direction facing = host.getFacing();
         boolean changed = false;
         for (int i = 0; i < 6; i++) {
-            Direction d = toWorld(facing, i);
+            Direction d = worldSide(i);
             int v = level.getSignal(pos.relative(d), d);
             if (rsIn.getAndSet(i, v) != v) changed = true;
         }
@@ -143,9 +143,8 @@ public abstract class ComputerIO {
         Level level = host.getLevel();
         if (level == null) return;
         if (host.hasSides()) {
-            Direction facing = host.getFacing();
             for (int i = 0; i < 6; i++) {
-                Direction d = toWorld(facing, i);
+                Direction d = worldSide(i);
                 Peripheral now = null;
                 SecurityLevel may = level instanceof net.minecraft.server.level.ServerLevel ? NetGuard.touch(level, host.getBlockPos(), host.getBlockPos().relative(d)) : SecurityLevel.USE;
                 if (may == SecurityLevel.BLOCKED) {

@@ -13,6 +13,7 @@ import de.marcel1853.crazypc.enet.RadioBlockEntity;
 import de.marcel1853.crazypc.gps.GpsConsoleBlockEntity;
 import de.marcel1853.crazypc.gps.GpsConsoleBlockEntity.Status;
 import de.marcel1853.crazypc.gps.GpsNetwork;
+import de.marcel1853.crazypc.gps.GpsPartBlock;
 import de.marcel1853.crazypc.gps.GpsPlan;
 import de.marcel1853.crazypc.gps.GpsSegmentBlock;
 import de.marcel1853.crazypc.gps.GpsTablet;
@@ -25,9 +26,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -84,7 +88,7 @@ final class GpsTests {
                 check("wärmt auf", function() assert(s and s.getStatus() == "warming" and s.getEnergyUsage() == 300, s and s.getStatus() or "kein Gerät") end)
                 check("noch nichts", function() assert(gps.locate() == nil and not s.isRunning()) end)
                 for _ = 1, 100 do if s.isRunning() then break end sleep(0.1) end
-                check("sendet", function() assert(s.isRunning() and s.getWarmth() == 100 and s.getRange() == 3000 and s.getEnergyUsage() == 200, s.getStatus()) end)
+                check("sendet", function() assert(s.isRunning() and s.getWarmth() == 100 and s.getEnergyUsage() == 200, s.getStatus()) end)
                 check("nichts fehlt", function() assert(next(s.getMissing()) == nil and not s.isOpenNetwork()) end)
                 check("Position", function()
                   local x, y, z, genau = gps.locate()
@@ -106,9 +110,19 @@ final class GpsTests {
             desk.setNet("");
             h.assertTrue(GpsTablet.text(p) != null, "offene Station fehlt auf dem Tablet");
             p.discard();
-            h.setBlock(seg, Blocks.AIR);
+            // ganze Welt, egal wie weit; der Nether zählt einzeln
+            Vec3 far = new Vec3(2_000_000, 64, -2_000_000);
+            var nether = h.getLevel().getServer().getLevel(Level.NETHER);
+            h.assertTrue(GpsNetwork.locate(h.getLevel(), far, s -> s == desk) != null, "weit weg kein Empfang");
+            h.assertTrue(nether == null || GpsNetwork.locate(nether, far, s -> s == desk) == null, "Empfang im Nether");
+            h.assertTrue(nether == null || GpsConsoleBlockEntity.openSky(nether, new BlockPos(0, 40, 0)), "Station läuft im Nether nicht");
+            h.setBlock(MID.offset(GpsPlan.SECOND_AMPLIFIER), ModBlocks.GPS_RAIL.get());
         });
-        h.runAfterDelay(350, () -> {
+        h.runAfterDelay(345, () -> {
+            h.assertTrue(desk.isRunning() && GpsNetwork.locate(h.getLevel(), Vec3.ZERO, s -> s == desk) != null, "Schiene statt zweitem Verstärker: " + desk.status());
+            h.setBlock(MID.offset(2, GpsPlan.DISH_Y, 1), Blocks.AIR);
+        });
+        h.runAfterDelay(375, () -> {
             h.assertTrue(desk.status() == Status.MISSING && !desk.isRunning(), "läuft mit Loch: " + desk.status());
             h.assertFalse(h.getBlockState(MID.above(GpsPlan.DISH_Y)).getValue(GpsSegmentBlock.FORMED), "Schüssel noch ganz");
             h.setBlock(CORNER.below(), Blocks.STONE);
@@ -140,6 +154,27 @@ final class GpsTests {
         h.assertTrue(GpsPlan.check(level, mid).complete() && GpsPlan.check(level, mid).amplifiers() == 2, "nicht vollständig");
         h.setBlock(MID.offset(GpsPlan.SECOND_AMPLIFIER), Blocks.AIR);
         h.assertTrue(GpsPlan.check(level, mid).complete() && GpsPlan.check(level, mid).amplifiers() == 1, "zweiter Verstärker ist Pflicht");
+        h.succeed();
+    }
+
+    /** Klick auf den Mast oder unten auf die Säule setzt Verstärker und Schienen oben drauf, alle gleich gedreht. */
+    static void column(GameTestHelper h) {
+        h.setBlock(MID.above(), ModBlocks.GPS_CLOCK.get().defaultBlockState().setValue(GpsPartBlock.FACING, Direction.WEST));
+        for (GpsPlan.Spot s : GpsPlan.SPOTS) if (s.part() == GpsPlan.Part.MAST) h.setBlock(MID.offset(s.at()), s.state());
+        for (int y = 2; y <= 11; y++) h.setBlock(MID.above(y), net.minecraft.world.level.block.Blocks.AIR);   // Decke der Testfläche
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        p.setPos(h.absoluteVec(Vec3.atCenterOf(MID.offset(3, 1, 3))));
+        for (int y = 2; y <= 10; y++) {
+            BlockPos click = y % 2 == 0 ? MID.above() : MID.offset(1, Math.max(1, y - 4), 1);   // abwechselnd Säule und Mast, von der Seite
+            h.setBlock(click.south(), net.minecraft.world.level.block.Blocks.STONE);   // neben dem angeklickten Block ist kein Platz
+            ItemStack stack = new ItemStack(y <= 3 ? ModItems.GPS_AMPLIFIER.get() : ModItems.GPS_RAIL.get());
+            p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            BlockHitResult hit = new BlockHitResult(h.absoluteVec(Vec3.atCenterOf(click)), Direction.SOUTH, h.absolutePos(click), false);
+            stack.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, hit));
+            var state = h.getBlockState(MID.above(y));
+            h.assertTrue(state.is(y <= 3 ? ModBlocks.GPS_AMPLIFIER.get() : ModBlocks.GPS_RAIL.get()) && state.getValue(GpsPartBlock.FACING) == Direction.WEST, "Höhe " + y + ": " + state);
+        }
+        p.discard();
         h.succeed();
     }
 

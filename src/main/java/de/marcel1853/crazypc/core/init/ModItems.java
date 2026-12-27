@@ -136,8 +136,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GPS_PORT = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_PORT);
     public static final DeferredItem<BlockItem> GPS_CONSOLE = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_CONSOLE);
     public static final DeferredItem<BlockItem> GPS_CLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_CLOCK);
-    public static final DeferredItem<BlockItem> GPS_AMPLIFIER = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_AMPLIFIER);
-    public static final DeferredItem<BlockItem> GPS_RAIL = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_RAIL);
+    public static final DeferredItem<BlockItem> GPS_AMPLIFIER = ITEMS.registerItem("gps_amplifier",
+            p -> new de.marcel1853.crazypc.gps.GpsColumnItem(ModBlocks.GPS_AMPLIFIER.get(), p.useBlockDescriptionPrefix()));
+    public static final DeferredItem<BlockItem> GPS_RAIL = ITEMS.registerItem("gps_rail",
+            p -> new de.marcel1853.crazypc.gps.GpsColumnItem(ModBlocks.GPS_RAIL.get(), p.useBlockDescriptionPrefix()));
     public static final DeferredItem<BlockItem> GPS_MAST = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_MAST);
     public static final DeferredItem<BlockItem> GPS_HEAD = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_HEAD);
     public static final DeferredItem<BlockItem> GPS_SEGMENT = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_SEGMENT);

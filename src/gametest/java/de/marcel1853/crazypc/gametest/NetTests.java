@@ -233,6 +233,44 @@ final class NetTests {
         }));
     }
 
+    /** Mit /clone kopierte Geräte bekommen einen eigenen Namen, das Original behält seinen; auch schon doppelte trennen sich. */
+    static void names(GameTestHelper h) {
+        for (var block : List.of(ModBlocks.POWER_METER.get(), ModBlocks.NETWORK_STORAGE.get())) {
+            BlockPos a = new BlockPos(1, 2, 1), b = new BlockPos(3, 2, 1), c = new BlockPos(5, 2, 1);
+            h.setBlock(a, block);
+            String first = netName(h, a);
+            clone(h, a, b);
+            String second = netName(h, b);
+            clone(h, b, c);
+            h.assertTrue(java.util.Set.of(first, second, netName(h, c)).size() == 3, "doppelt: " + first + " " + second + " " + netName(h, c));
+            h.assertTrue(netName(h, a).equals(first) && netName(h, b).equals(second), "Original umbenannt");
+        }
+        // aus älteren Versionen: zwei Blöcke mit derselben Nummer, ohne gespeicherte Stelle
+        BlockPos a = new BlockPos(1, 2, 4), b = new BlockPos(3, 2, 4);
+        for (BlockPos p : List.of(a, b)) {
+            h.setBlock(p, ModBlocks.SENSOR_STATION.get());
+            BlockPos q = h.absolutePos(p);
+            run(h, "data merge block " + q.getX() + " " + q.getY() + " " + q.getZ() + " {NetId:987654}");
+        }
+        h.assertTrue(netName(h, a).equals("sensor_station_987654") && !netName(h, b).equals(netName(h, a)), "alte Doppelte: " + netName(h, a) + " " + netName(h, b));
+        h.succeed();
+    }
+
+    private static String netName(GameTestHelper h, BlockPos p) {
+        return ((de.marcel1853.crazypc.computer.PeripheralProvider) h.getLevel().getBlockEntity(h.absolutePos(p))).getPeripheral(net.minecraft.core.Direction.UP).networkName();
+    }
+
+    private static void clone(GameTestHelper h, BlockPos from, BlockPos to) {
+        BlockPos f = h.absolutePos(from), t = h.absolutePos(to);
+        String at = f.getX() + " " + f.getY() + " " + f.getZ();
+        run(h, "clone " + at + " " + at + " " + t.getX() + " " + t.getY() + " " + t.getZ());
+    }
+
+    private static void run(GameTestHelper h, String command) {
+        var server = h.getLevel().getServer();
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(h.getLevel()), command);
+    }
+
     static void passed(GameTestHelper h, int driveId, de.marcel1853.crazypc.computer.Terminal term) {
         String res = TestRig.readFile(h, driveId, "ergebnis.txt");
         if (res == null || !res.contains("FERTIG")) {

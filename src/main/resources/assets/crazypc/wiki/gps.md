@@ -25,22 +25,24 @@ Drück einen Knopf, schau auf den Boden und mach einen **Rechtsklick**. Dann ste
 
 @items crazypc:gps_foundation crazypc:gps_port crazypc:gps_console crazypc:gps_clock crazypc:gps_amplifier crazypc:gps_rail crazypc:gps_mast crazypc:gps_head crazypc:gps_segment
 
-An den stehenden Mastteilen kannst du **hochklettern**. Der Platz für den zweiten Verstärker bleibt frei, wenn du nur einen einbaust.
+An den stehenden Mastteilen kannst du **hochklettern**.
+
+> Tipp: Signalverstärker und Stromschienen stapeln sich von selbst. Mach einen Rechtsklick irgendwo auf die Säule oder auf den Mast daneben, dann kommt das nächste Stück oben drauf und ist gleich richtig gedreht. Baust du nur einen Verstärker ein, kommt auf den freien Platz eine achte Stromschiene.
 
 ## Strom und Daten
 Beides läuft nur über den **Anschlussblock**. Er ersetzt ein beliebiges Fundament, auch an der Ecke, und nimmt [Leitungen](leitungen) von jeder Seite an: seitlich, von oben und von unten.
 
 | Zustand | Strom |
 |---|---|
-| Atomuhr wärmt auf (5 Minuten) | 300 FE/t |
+| Atomuhr wärmt auf (5 Minuten, mit zwei Verstärkern 2½) | 300 FE/t |
 | Station sendet | 120 FE/t + 40 je Verstärker |
 
-Fällt der Strom aus, kühlt die Atomuhr wieder ab. Über der Schüssel muss der **Himmel frei** sein. Solange die Station Strom hat, bleibt ihr Gebiet geladen.
+Fällt der Strom aus, kühlt die Atomuhr wieder ab. Über der Schüssel muss der **Himmel frei** sein, nur in Nether und End ist das egal. Solange die Station Strom hat, bleibt ihr Gebiet geladen.
 
 ## Reichweite und Genauigkeit
-Ein Verstärker reicht **1 500 Blöcke** weit, zwei reichen **3 000**. Je mehr Stationen du empfängst, desto genauer wird die Position:
+Eine Station erreicht ihre **ganze Welt**, egal wie weit du weg bist. **Nether und End** zählen einzeln: Willst du dort auch GPS haben, baust du dort eigene Stationen. Je mehr Stationen du empfängst, desto genauer wird die Position:
 
-| Stationen in Reichweite | Genauigkeit |
+| Empfangene Stationen | Genauigkeit |
 |---|---|
 | 1 | bis 50 Blöcke daneben |
 | 2 | bis 10 Blöcke daneben |

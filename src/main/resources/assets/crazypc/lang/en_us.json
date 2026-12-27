@@ -465,7 +465,7 @@
   "desc.crazypc.gps_port": "Power and data for the GPS station. Replaces any foundation block; conduits connect on every side, top and bottom too.",
   "desc.crazypc.gps_console": "Stands on the foundation of the GPS station and shows its state and missing parts. Right-click opens the window.",
   "desc.crazypc.gps_clock": "Heart of the GPS station: stands in the centre of the foundation and needs 5 minutes to warm up.",
-  "desc.crazypc.gps_amplifier": "Goes above the atomic clock. Each adds 1,500 blocks of range, two at most.",
+  "desc.crazypc.gps_amplifier": "Goes above the atomic clock. A second one makes the atomic clock warm up twice as fast.",
   "desc.crazypc.gps_rail": "Links amplifier and rotary head inside the mast of the GPS station.",
   "desc.crazypc.gps_mast": "Lattice for the mast of the GPS station, upright or as a cross brace. You can climb upright parts.",
   "desc.crazypc.gps_head": "Sits on top of the mast of the GPS station and turns the dish.",

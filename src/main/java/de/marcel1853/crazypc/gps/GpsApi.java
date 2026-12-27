@@ -16,7 +16,7 @@ public final class GpsApi {
         LuaTable api = new LuaTable();
         BlockMethods.main(api, c, "locate", a -> {
             GpsNetwork.Fix f = GpsNetwork.locate(c);
-            return f == null ? ret(null, tr("Keine GPS-Station in Reichweite")) : ret((double) f.x(), (double) f.y(), (double) f.z(), (double) f.error());
+            return f == null ? ret(null, tr("Kein GPS-Empfang")) : ret((double) f.x(), (double) f.y(), (double) f.z(), (double) f.error());
         });
         BlockMethods.main(api, c, "getStations", a -> {
             GpsNetwork.Fix f = GpsNetwork.locate(c);

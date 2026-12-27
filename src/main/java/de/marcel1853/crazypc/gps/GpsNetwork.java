@@ -15,7 +15,10 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
-/** Alle geladenen GPS-Stationen und die Ortung. Je mehr Stationen man empfängt, desto genauer die Position. */
+/**
+ * Alle geladenen GPS-Stationen und die Ortung. Eine Station erreicht ihre ganze Welt; Nether und End brauchen eigene.
+ * Je mehr Stationen man empfängt, desto genauer die Position.
+ */
 public final class GpsNetwork {
     /** Höchster Fehler in Blöcken mit einer, zwei und drei Stationen. */
     private static final int[] ERROR = {50, 10, 0};
@@ -43,7 +46,7 @@ public final class GpsNetwork {
         int n = 0;
         long seed = Mth.getSeed(Mth.floor(at.x) / FIELD, 0, Mth.floor(at.z) / FIELD);
         for (GpsConsoleBlockEntity s : STATIONS.getOrDefault(level.dimension(), Set.of())) {
-            if (s.isRemoved() || !s.isRunning() || !inRange(s, at) || !usable.test(s)) continue;
+            if (s.isRemoved() || !s.isRunning() || !usable.test(s)) continue;
             n++;
             seed += s.getBlockPos().asLong() * 31;
         }
@@ -56,11 +59,6 @@ public final class GpsNetwork {
         Random r = new Random(seed * 0x9E3779B97F4A7C15L);
         double turn = r.nextDouble() * Math.PI * 2, far = error * (0.4 + 0.5 * r.nextDouble()), up = error * 0.3 * (r.nextDouble() * 2 - 1);
         return new Fix(Mth.floor(at.x + Math.cos(turn) * far), Mth.floor(at.y + up), Mth.floor(at.z + Math.sin(turn) * far), error, stations);
-    }
-
-    private static boolean inRange(GpsConsoleBlockEntity s, Vec3 at) {
-        double dx = s.getBlockPos().getX() + 0.5 - at.x, dz = s.getBlockPos().getZ() + 0.5 - at.z, r = s.range();
-        return dx * dx + dz * dz <= r * r;
     }
 
     /** Ein Computer empfängt offene Stationen, seine eigene am Kabel und die mit der Netz-ID eines seiner Funkgeräte. */

@@ -6,6 +6,14 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## GPS-Station: Nachbesserungen (Marcel, 27.12.2026)
+
+- [x] Keine Reichweitengrenze mehr: Eine Station gilt in ihrer ganzen Welt. Nether und End brauchen eigene Stationen, dort muss kein Himmel frei sein
+- [x] Zweiter Signalverstärker: Die Atomuhr wird doppelt so schnell warm, er darf fehlen
+- [x] Verstärker und Stromschiene lassen sich stapeln: Klick auf Säule oder Mast setzt das nächste Teil oben drauf, auch wenn daneben etwas steht. Schleichen setzt normal
+- [x] Fehler behoben: Mit `/clone` kopierte Geräte hatten denselben Namen im Netzwerk, der Computer sah nur eines davon. Kopien bekommen jetzt einen eigenen Namen, schon vorhandene Doppelte trennen sich von selbst (`computer/NetName`, `netdev/NetDevice`)
+- [x] Tests `gps_saeule` und `netz_namen`, `gps_station` erweitert
+
 ## GPS-Bodenstation, Netz-IDs und Hologramm (Marcel, 27.12.2026)
 
 - [x] Station aus 7 × 7 Fundament, Mast, Atomuhr, Verstärkern, Drehkopf und Schüssel (`gps/`), in Blockbench gezeichnet. Fundamente verbinden sich zu einer Platte

@@ -4,9 +4,12 @@ Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claud
 
 Stand: 27.12.2026, Version 0.0.3.
 
-## Neu seit 0.0.3, allein testbar (noch nicht verteilt)
+## Neu seit 0.0.3, allein testbar
 
 - [ ] **GPS-Station:** im Handbuch auf „GPS-Bodenstation“ gehen, Hologramm hinstellen und nachbauen. Ist alles verständlich? Passen Größe, Strom und Rezepte?
+- [ ] **Stromschiene:** Lässt sie sich jetzt gut setzen? Einfach die Säule oder den Mast anklicken
+- [ ] **GPS ohne Reichweitengrenze:** weit weg und im Nether ausprobieren, dort braucht es eine eigene Station
+- [ ] **Geklonte Türme:** Mit `/clone` kopieren und ans Datenkabel hängen. Zählt der Computer jede Station?
 - [ ] **Anschlussblock:** Gefällt das neue Aussehen? Leitungen an verschiedenen Seiten ausprobieren
 - [ ] **Netz-ID:** Verbinden sich deine vorhandenen Funkgeräte noch? Fenster am Gerät über „Netz-ID“
 - [ ] **Tippmodus** der Tastatur in 26.3: Kommen Buchstaben und Umlaute an?

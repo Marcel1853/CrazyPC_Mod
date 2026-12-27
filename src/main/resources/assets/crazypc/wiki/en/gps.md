@@ -35,12 +35,22 @@ Both only go through the **connection block**. It replaces any foundation block,
 | State | Power |
 |---|---|
 | Atomic clock warming up (5 minutes, 2½ with two amplifiers) | 300 FE/t |
-| Station transmitting | 120 FE/t + 40 per amplifier |
+| Station running | 120 FE/t + 40 per amplifier |
 
 If the power fails, the atomic clock cools down again. The **sky** above the dish must be open, except in the Nether and the End where it doesn't matter. As long as the station has power, its area stays loaded.
 
+## Transmitting
+The station itself does not transmit. It passes its signal through the data cable to a computer, and the computer sends it:
+1. Connect the connection block to a [computer](computer) with a **data cable**.
+2. Place a [radio device](funk) at the computer, for example a radio mast.
+3. Type `gps send` on the computer. The program shows all stations on the cable and transmits as long as it runs.
+
+With `gps send autostart` it starts on its own when the computer turns on.
+
+Several stations may share one computer, or each gets its own. The computer must be in a loaded area. Right next to the station that is always the case, further away a [chunk anchor](chunk_anker) helps.
+
 ## Range and accuracy
-A station reaches its **entire world**, no matter how far away you are. The **Nether and the End** count separately: if you want GPS there too, build stations there. The more stations you receive, the more accurate the position:
+The signal reaches the **entire world**, no matter which radio device is at the computer. **Nether and End** count separately: if you want GPS there, build stations there. The more stations you receive, the more accurate the position:
 
 | Stations received | Accuracy |
 |---|---|
@@ -48,13 +58,13 @@ A station reaches its **entire world**, no matter how far away you are. The **Ne
 | 2 | up to 10 blocks off |
 | 3 or more | exact to the block |
 
-## Who can use it?
-A new station belongs to your own **network ID**, just like your [radio devices](funk). It can be received by:
+## Who receives it?
+What counts is the **network ID** of the radio device that transmits. Your radio devices have your own by default. Then these receive it:
 - your tablet,
-- computers at the connection block,
-- computers with a radio device of the same network ID.
+- computers and [robots](roboter) with a radio device of the same network ID,
+- the computer on the cable, even without transmitting.
 
-At the control desk you change the network ID or open the station to everyone.
+If the transmitting radio device is set to “Open network to everyone”, everyone receives it, even without a radio device.
 
 ## In a program
 ```lua
@@ -67,6 +77,8 @@ else
 end
 ```
 In the [Blueprint editor](blueprint) the node is called **Position (GPS)**. With the tablet in your hand, your position is shown above the hotbar.
+
+`gps` alone shows the position in the terminal. To transmit yourself: `gps.broadcast(true)`.
 
 A computer at the connection block can also watch the station:
 ```lua

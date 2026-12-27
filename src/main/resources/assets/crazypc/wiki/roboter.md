@@ -146,7 +146,7 @@ Die Reichweite zählt beim Sender. Damit der Roboter von weit weg antworten kann
 ## Daten zurückschicken
 `roboter status` fragt den Roboter nach Strom, vollen Fächern, Blickrichtung und Standort. Beim Fernsteuern meldet er sich außerdem von selbst, alle 10 Sekunden. Wie oft, stellst du oben in der Datei mit `melden` ein.
 
-Den Standort kennt er nur mit [GPS](gps). Ohne laufende Station bleibt er unbekannt.
+Den Standort kennt er nur mit [GPS](gps). Ein Computer muss dafür das Signal einer Station senden, sonst bleibt er unbekannt.
 
 In eigenen Programmen schickst du, was du willst. Auf dem Roboter:
 ```lua

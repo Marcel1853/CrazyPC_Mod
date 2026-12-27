@@ -1,6 +1,10 @@
 package de.marcel1853.crazypc.gametest;
 
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
+import de.marcel1853.crazypc.blueprint.Graph;
+import de.marcel1853.crazypc.blueprint.LuaCompiler;
+import de.marcel1853.crazypc.blueprint.Node;
+import de.marcel1853.crazypc.blueprint.NodeLibrary;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlocks;
 import de.marcel1853.crazypc.core.init.ModItems;
@@ -215,6 +219,37 @@ final class RobotModuleTests {
             h.assertTrue(logs == 2, "Holz in der Kiste: " + logs);
             h.assertTrue(h.getBlockState(farmer.north()).is(Blocks.BIRCH_SAPLING), "nicht neu gepflanzt");
             h.assertTrue(tree.be().getBlockPos().equals(h.absolutePos(farmer)), "Baumroboter nicht zurück");
+        });
+    }
+
+    private static Node node(Graph g, String id, String... values) {
+        Node n = g.add(new NodeLibrary().get(id), 0, 0);
+        for (int i = 0; i < values.length; i += 2) n.values.put(values[i], values[i + 1]);
+        return n;
+    }
+
+    /** Ein Plan aus dem Blueprint-Editor als robot.lua: abbauen, fahren, bei „Geht nicht“ den Grund ausgeben. */
+    static void blueprint(GameTestHelper h) {
+        BlockPos pos = new BlockPos(4, 2, 5);
+        RobotCore core = RobotTests.robot(h, pos, 9850).core();
+        core.gear.setItem(RobotCore.LEFT, new ItemStack(Items.IRON_PICKAXE));
+        h.setBlock(pos.north(), Blocks.STONE);
+        h.setBlock(pos.north(2), Blocks.STONE);
+        Graph g = new Graph();
+        Node start = node(g, "ev_start"), dig = node(g, "ac_robot_work", "was", "dig"), move = node(g, "ac_robot_move", "wohin", "forward");
+        Node again = node(g, "ac_robot_move", "wohin", "forward"), face = node(g, "ac_robot_face", "gesicht", "work"), print = node(g, "ac_print");
+        g.connect(start, "then", dig, "in");
+        g.connect(dig, "then", move, "in");
+        g.connect(move, "then", face, "in");
+        g.connect(face, "then", again, "in");
+        g.connect(again, "sonst", print, "in");
+        g.connect(again, "grund", print, "text");
+        TestRig.writeFile(h, 9850, "robot.lua", LuaCompiler.compile(g, "robot").lua());
+        h.runAfterDelay(5, () -> core.start(null));
+        h.succeedWhen(() -> {
+            String log = TestRig.screen(core.log.main());
+            h.assertTrue(core.be().getBlockPos().equals(h.absolutePos(pos.north())), "steht bei " + h.relativePos(core.be().getBlockPos()) + ": " + log);
+            h.assertTrue(core.items.getItem(0).is(Items.COBBLESTONE) && log.contains("Weg"), log);
         });
     }
 }

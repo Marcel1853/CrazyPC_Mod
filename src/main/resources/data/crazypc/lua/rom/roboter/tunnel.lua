@@ -37,6 +37,7 @@ print(tr("Gegraben: ") .. weit)
 robot.turnRight()
 robot.turnRight()
 while weit > 0 do
+  robot.collect()   -- nachgerutschter Kies liegt am Boden
   if robot.forward() then weit = weit - 1
   elseif not frei("front") then sleep(2) end
 end

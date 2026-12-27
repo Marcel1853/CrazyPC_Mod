@@ -14,6 +14,8 @@ public final class EnetState {
 
     public volatile boolean open;
     public volatile @Nullable String key;
+    /** Funkt die Signale der GPS-Stationen an seinem Kabel weiter (gps.broadcast). */
+    public volatile boolean gps;
     /** Protokoll → Hostname */
     public final Map<String, String> hosts = new ConcurrentHashMap<>();
 

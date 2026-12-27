@@ -81,6 +81,7 @@ public final class CrazyGameTests {
             add(r, "roboter_sensor", RobotModuleTests::sensor);
             add(r, "roboter_chunks", RobotModuleTests::chunks);
             add(r, "roboter_programme", RobotModuleTests::programme);
+            add(r, "roboter_blueprint", RobotModuleTests::blueprint);
             add(r, "stationen_befehle", StationTests::befehle);
             add(r, "chat_geraet", StationTests::chat);
             add(r, "stromzaehler", StationTests::stromzaehler);

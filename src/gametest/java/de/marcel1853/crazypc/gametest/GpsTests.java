@@ -73,7 +73,12 @@ final class GpsTests {
         h.setBlock(pc.above(), ModBlocks.CREATIVE_ENERGY.get());
         ComputerBlockEntity be = TestRig.computer(h, pc, 9821);
         GpsConsoleBlockEntity desk = de.marcel1853.crazypc.gametest.PortTests.be(h, DESK, GpsConsoleBlockEntity.class);
-        desk.setNet("geheim");
+        // Funkgerät am Computer mit eigener Netz-ID
+        BlockPos modem = pc.east();
+        h.setBlock(modem.above(), ModBlocks.CREATIVE_ENERGY.get());
+        h.setBlock(modem, ModBlocks.RADIO_MODEM.get());
+        RadioBlockEntity radio = PortTests.be(h, modem, RadioBlockEntity.class);
+        radio.setNet("geheim");
         NodeLibrary lib = new NodeLibrary();
         Graph g = new Graph();
         Node start = g.add(lib.get("ev_start"), 0, 0), show = g.add(lib.get("ac_print"), 0, 0), where = g.add(lib.get("da_gps"), 0, 0);
@@ -89,11 +94,16 @@ final class GpsTests {
                 check("noch nichts", function() assert(gps.locate() == nil and not s.isRunning()) end)
                 for _ = 1, 100 do if s.isRunning() then break end sleep(0.1) end
                 check("sendet", function() assert(s.isRunning() and s.getWarmth() == 100 and s.getEnergyUsage() == 200, s.getStatus()) end)
-                check("nichts fehlt", function() assert(next(s.getMissing()) == nil and not s.isOpenNetwork()) end)
+                check("nichts fehlt", function() assert(next(s.getMissing()) == nil) end)
                 check("Position", function()
                   local x, y, z, genau = gps.locate()
                   assert(genau == 50 and gps.getStations() == 1 and math.abs(x - (%d)) <= 50 and math.abs(z - (%d)) <= 50, tostring(x) .. " " .. tostring(z))
                   assert(x == gps.locate(), "springt")
+                end)
+                check("senden", function()
+                  assert(not gps.isBroadcasting())
+                  local ok, grund = gps.broadcast(true)
+                  assert(ok and gps.isBroadcasting(), grund)
                 end)
                 """.formatted(real.getX(), real.getZ()));
         h.runAfterDelay(5, () -> be.getComputer().turnOn());
@@ -107,8 +117,13 @@ final class GpsTests {
             p.setPos(h.absoluteVec(Vec3.atCenterOf(MID.above(2))));
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.TABLET.get()));
             h.assertTrue(GpsTablet.text(p) == null, "fremde Station auf dem Tablet");
-            desk.setNet("");
-            h.assertTrue(GpsTablet.text(p) != null, "offene Station fehlt auf dem Tablet");
+            h.assertTrue(GpsNetwork.nets(desk).equals(java.util.Set.of("GEHEIM")), "Netze: " + GpsNetwork.nets(desk));
+            radio.setNet(NetId.own(h.getLevel().getServer(), p.getUUID()));
+            h.assertTrue(GpsTablet.text(p) != null, "eigenes Netz fehlt auf dem Tablet");
+            radio.setNet("");
+            h.assertTrue(GpsTablet.text(p) != null, "offenes Netz fehlt auf dem Tablet");
+            be.getComputer().shutdown();
+            h.assertTrue(GpsNetwork.nets(desk).isEmpty() && GpsTablet.text(p) == null, "Empfang ohne sendenden Computer");
             p.discard();
             // ganze Welt, egal wie weit; der Nether zählt einzeln
             Vec3 far = new Vec3(2_000_000, 64, -2_000_000);

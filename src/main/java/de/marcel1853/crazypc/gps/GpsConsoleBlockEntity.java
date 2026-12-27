@@ -1,6 +1,5 @@
 package de.marcel1853.crazypc.gps;
 
-import static de.marcel1853.crazypc.lua.Args.checkString;
 import static de.marcel1853.crazypc.lua.Args.ret;
 
 import de.marcel1853.crazypc.computer.Computer;
@@ -8,9 +7,7 @@ import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.enet.EnetChunks;
-import de.marcel1853.crazypc.enet.NetId;
 import de.marcel1853.crazypc.lua.LuaTable;
-import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.station.DeviceMenu;
 import de.marcel1853.crazypc.station.DevicePanel;
 import de.marcel1853.crazypc.station.StationBlock;
@@ -29,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** Steuerpult der GPS-Bodenstation: prüft den Bau, rechnet den Strom ab, wärmt die Atomuhr auf und hält die Station geladen. */
 public class GpsConsoleBlockEntity extends StationBlockEntity implements DevicePanel, PowerUser {
@@ -39,7 +37,7 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
 
     public enum Status {
         MISSING("Bauteile fehlen"), OTHER("Hier steht schon ein Steuerpult"), NO_POWER("kein Strom"), WARMING("Atomuhr wärmt auf"),
-        NO_SKY("kein freier Himmel"), RUNNING("sendet");
+        NO_SKY("kein freier Himmel"), RUNNING("läuft");
 
         final String label;
 
@@ -51,7 +49,6 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
     private Status status = Status.MISSING;
     private GpsPlan.@Nullable Check check;
     private @Nullable BlockPos center;
-    private String net = "";
     private boolean powered, sky, formed;
     private int warm, ticks;
     /** Von dieser Station geladen gehaltene Chunks. */
@@ -69,21 +66,6 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         return status;
     }
 
-    public String net() {
-        return net;
-    }
-
-    public void setNet(String id) {
-        net = NetId.clean(id);
-        setChanged();
-    }
-
-    @Override
-    public void setOwner(PlayerRef p) {
-        super.setOwner(p);
-        if (!p.isNone() && level instanceof ServerLevel sl) setNet(NetId.own(sl.getServer(), p.id()));
-    }
-
     public int warmth() {
         return warm * 100 / WARM_TICKS;
     }
@@ -91,6 +73,11 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
     /** Nur für Tests: Atomuhr sofort auf Betriebstemperatur. */
     public void setWarm(int ticks) {
         warm = Math.clamp(ticks, 0, WARM_TICKS);
+    }
+
+    /** Computer am Datenkabel des Anschlussblocks. */
+    Set<Computer> connected() {
+        return computers.keySet();
     }
 
     boolean hasComputer(Computer c) {
@@ -249,18 +236,18 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         } else if (check != null) {
             r.info("Atomuhr", warmth() + " %");
             r.info("Strom", num(stored()) + " FE  −" + num((int) powerUse()) + " FE/t");
-            r.word("Reichweite", "diese ganze Welt");
+            r.word("Funk", GpsNetwork.nets(this).isEmpty() ? "niemand sendet" : "in der ganzen Welt zu empfangen");
+            if (computers.isEmpty()) r.text("Schließ am Anschlussblock mit einem Datenkabel einen Computer an.");
+            else if (GpsNetwork.nets(this).isEmpty()) r.text("Der Computer braucht ein Funkgerät. Starte auf ihm: gps senden");
             if (!sky) r.text("Über der Schüssel muss der Himmel frei sein.");
             if (warm < WARM_TICKS && check.amplifiers() < 2) r.text("Mit einem zweiten Signalverstärker über dem ersten wird die Atomuhr doppelt so schnell warm.");
         }
         computerRow(r);
-        NetId.rows(r, 1, net, menu.mayEdit(this));
     }
 
+    /** Hier gibt es nichts einzustellen. */
     @Override
     public void action(ServerPlayer p, DeviceMenu menu, int id, String value) {
-        String n = NetId.action(p, 1, id, value);
-        if (n != null) setNet(n);
     }
 
     // ------------------------------------------------------------------ Peripherie: nur über den Anschlussblock
@@ -285,11 +272,6 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
             }
             return ret(t);
         });
-        BlockMethods.main(m, c, "isOpenNetwork", a -> ret(net.isEmpty()));
-        BlockMethods.main(m, c, "setNetwork", a -> {
-            setNet(a.length > 0 && a[0] != null ? checkString(a, 0, "setNetwork") : "");
-            return ret();
-        });
         return m;
     }
 
@@ -298,14 +280,12 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
     @Override
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
-        out.putString("Net", net);
         out.putInt("Warm", warm);
     }
 
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        net = in.getStringOr("Net", "");
         warm = in.getIntOr("Warm", 0);
     }
 }

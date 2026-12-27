@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.gps;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.core.init.ModItems;
+import de.marcel1853.crazypc.enet.NetId;
 import de.marcel1853.crazypc.tablet.TabletBattery;
 import de.marcel1853.crazypc.tablet.TabletItem;
 import net.minecraft.network.chat.Component;
@@ -31,9 +32,15 @@ public final class GpsTablet {
         ItemStack s = p.getMainHandItem().is(ModItems.TABLET.get()) ? p.getMainHandItem() : p.getOffhandItem();
         if (!s.is(ModItems.TABLET.get()) || !TabletBattery.usable(s)) return null;
         Computer c = TabletItem.linked(p, s.get(ModComponents.TABLET.get()));
-        GpsNetwork.Fix f = GpsNetwork.locate(p.serverLevel(), p.position(), g -> g.net().isEmpty() || g.owner().is(p.getUUID()) || c != null && GpsNetwork.usable(g, c));
+        GpsNetwork.Fix f = GpsNetwork.locate(p.serverLevel(), p.position(), g -> receives(p, g) || c != null && GpsNetwork.usable(g, c));
         if (f == null) return null;
         return f.error() == 0 ? Component.translatable("message.crazypc.gps", f.x(), f.y(), f.z())
                 : Component.translatable("message.crazypc.gps_rough", f.x(), f.y(), f.z(), f.error());
+    }
+
+    /** Offen gesendet oder im eigenen Funknetz des Spielers. */
+    private static boolean receives(ServerPlayer p, GpsConsoleBlockEntity g) {
+        var nets = GpsNetwork.nets(g);
+        return nets.contains("") || !nets.isEmpty() && nets.contains(NetId.own(p.level().getServer(), p.getUUID()));
     }
 }

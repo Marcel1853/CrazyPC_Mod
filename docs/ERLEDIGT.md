@@ -6,6 +6,12 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## GPS über Computer und Funkmast (Marcel, 27.12.2026)
+
+- [x] Die Station funkt nicht mehr selbst: Sie braucht einen Computer am Datenkabel, der ihr Signal mit `gps senden` über sein Funkgerät weitergibt
+- [x] Die Netz-ID des sendenden Funkgeräts entscheidet, wer empfängt; die eigene Netz-ID der Station entfällt. Reichweite weiter die ganze Welt
+- [x] Mehrere Stationen an einem Computer oder jede an ihrem eigenen
+
 ## Roboter, Schritt 3 und 4: Module, Funk, Programme (Marcel, 27.12.2026)
 
 - [x] Funkmodul: `enet`, `broadcast` und GPS auf dem Roboter, 128 Blöcke je Modul, Netz-ID des Besitzers (`enet/Radio`, `robot/RobotRadio`)

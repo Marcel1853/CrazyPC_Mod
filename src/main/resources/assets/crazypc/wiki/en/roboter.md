@@ -146,7 +146,7 @@ The range counts at the sender. To answer from far away, the robot needs several
 ## Sending data back
 `roboter status` asks the robot for power, used slots, facing and position. While you control it, it also reports on its own every 10 seconds. Set how often with `melden` at the top of the file.
 
-It only knows its position with [GPS](gps). Without a running station it stays unknown.
+It only knows its position with [GPS](gps). A computer must transmit the signal of a station for that, otherwise it stays unknown.
 
 In your own programs you send whatever you like. On the robot:
 ```lua

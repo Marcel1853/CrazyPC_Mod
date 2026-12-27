@@ -21,14 +21,16 @@ import java.util.Set;
  * Über „Vorschau“ lässt sich ein kleines Bild des Computerbildschirms einblenden (falls kein Monitor dran ist).
  */
 public class KeyboardScreen extends Screen {
-    private final ClientComputer computer;
+    final ClientComputer computer;
     private final Set<Integer> heldKeys = new HashSet<>();
+    private final TypingMouse mouse;
     private boolean preview;
     private int previewX, previewY, previewW, previewH;
 
     public KeyboardScreen(ClientComputer computer) {
         super(Component.literal(tr("Tippmodus")));
         this.computer = computer;
+        mouse = new TypingMouse(computer);
     }
 
     @Override
@@ -52,9 +54,10 @@ public class KeyboardScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, a);
         boolean on = computer.isRunning();
         String name = computer.label.isEmpty() ? "Computer" : computer.label;
-        String text = tr("Tippmodus · ") + name + (on ? "" : tr(" (aus)")) + tr("   Esc beendet · Strg+T bricht ab");
+        String text = tr("Tippmodus · ") + name + (on ? "" : tr(" (aus)")) + tr("   Esc beendet · Alt: frei bewegen · Strg+T bricht ab");
         String button = preview ? tr("Vorschau aus") : tr("Vorschau");
         int bw = font.width(button) + 10;
+        if (font.width(text) + 34 + bw > width) text = tr("Tippmodus · ") + name + tr("   Esc beendet · Alt: frei bewegen");   // schmales Fenster
         int w = font.width(text) + 26 + bw, h = 16;
         int x = (width - w) / 2, y = height - h - 26;
         Theme.card(g, x, y, w, h, 4, Theme.WINDOW, Theme.BORDER);
@@ -68,6 +71,7 @@ public class KeyboardScreen extends Screen {
         previewW = bw;
         previewH = h - 4;
         if (preview) drawPreview(g);
+        else mouse.preview(0, 0, 0);
     }
 
     /** Kleines Bild des Computerbildschirms oben rechts (halbe Größe). */
@@ -77,6 +81,7 @@ public class KeyboardScreen extends Screen {
         float s = Math.min(0.5f, (width * 0.4f) / tw);
         int pw = (int) (tw * s), ph = (int) (th * s), px = width - pw - 8, py = 8;
         Theme.card(g, px - 3, py - 3, pw + 6, ph + 6, 4, Theme.SCREEN, Theme.BORDER);
+        mouse.preview(px, py, s);
         g.pose().pushMatrix();
         g.pose().translate(px, py);
         g.pose().scale(s, s);
@@ -92,12 +97,39 @@ public class KeyboardScreen extends Screen {
             preview = !preview;
             return true;
         }
+        if (computer.isRunning()) mouse.click(e.x(), e.y(), KeyCodes.mouseButton(e.button()));
         return true;
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent e) {
+        mouse.release();
+        return true;
+    }
+
+    @Override
+    public void mouseMoved(double x, double y) {
+        mouse.moved(x, y);
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (computer.isRunning()) mouse.scroll(x, y, dy);
+        return true;
+    }
+
+    @Override
+    public void tick() {
+        if (computer.isRunning()) mouse.tick();
     }
 
     @Override
     public boolean keyPressed(KeyEvent e) {
         if (e.isEscape()) return super.keyPressed(e);
+        if (e.key() == TypingPause.KEY) {
+            TypingPause.start(this);
+            return true;
+        }
         if (!computer.isRunning()) return true;
         if (e.hasControlDown() && e.key() == InputConstants.KEY_T) {
             send(ComputerActionPayload.TERMINATE, 0, 0, "");
@@ -135,6 +167,12 @@ public class KeyboardScreen extends Screen {
         // gedrückte Tasten loslassen, damit im Programm nichts „hängen“ bleibt
         for (int key : heldKeys) send(ComputerActionPayload.KEY_UP, key, 0, "");
         heldKeys.clear();
+        mouse.release();
+        if (!TypingPause.is(this)) close();
+    }
+
+    /** Tippmodus ganz beenden. */
+    void close() {
         send(ComputerActionPayload.CLOSE, 0, 0, "");
         if (ClientComputer.current() == computer) ClientComputer.clear();
     }

@@ -2,9 +2,9 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 27.12.2026, Version 0.0.3.
+Stand: 28.12.2026, Version 0.0.4.
 
-## Neu seit 0.0.3, allein testbar
+## Neu in 0.0.4, allein testbar
 
 - [ ] **Roboter:** am PC `edit disk/robot.lua` schreiben, das Medium in den Roboter stecken, laden und Start drücken. Laufen die Logs mit, auch mit einem zweiten Tab (`robot.tab`)? Gefallen Bewegung, Fenster und Gesichter? Eigenes Gesicht aus dem Handbuch ausprobieren, Spitzhacke links oder rechts einstecken
 - [ ] **Roboter bei der Arbeit:** Spitzhacke einstecken und mit `robot.dig()` graben, mit `robot.place()` setzen, mit `robot.put()` und `robot.take()` eine Kiste füllen und leeren. Schlägt das Werkzeug sichtbar aus, siehst du die Risse, nutzt es sich ab? Mit einem Schwert auch `robot.attack()` an einem Tier oder Monster ausprobieren
@@ -19,6 +19,10 @@ Stand: 27.12.2026, Version 0.0.3.
 - [ ] **Geklonte Türme:** Mit `/clone` kopieren und ans Datenkabel hängen. Zählt der Computer jede Station?
 - [ ] **Anschlussblock:** Gefällt das neue Aussehen? Leitungen an verschiedenen Seiten ausprobieren
 - [ ] **Netz-ID:** Verbinden sich deine vorhandenen Funkgeräte noch? Fenster am Gerät über „Netz-ID“
+- [ ] **Tastatur am Kabel:** Netzwerkkabel vom Computer zur Tastatur, weit weg vom PC tippen
+- [ ] **Funktastatur:** Schleichen + Rechtsklick auf den Computer, dann vom Sofa aus spielen. Reichen 32 Blöcke, gefällt das Aussehen?
+- [ ] **Maus im Tippmodus:** auf dem großen Bildschirm klicken, ziehen und scrollen, zum Beispiel in der Malwand
+- [ ] **Alt im Tippmodus:** kurz frei bewegen, nochmal Alt tippt weiter. Ist Alt die richtige Taste?
 - [ ] **Tippmodus** der Tastatur in 26.3: Kommen Buchstaben und Umlaute an?
 
 ## Neu in 0.0.3, allein testbar

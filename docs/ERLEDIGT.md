@@ -700,3 +700,9 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 ## Telefon mit Pegelanzeige (27.12.)
 - [x] Zwei Balken im Gespräch zeigen, wer spricht. Gemessen am Server (`music/voice/VoiceMeter`), übertragen als `DataSlot` in `PhoneMenu`.
   Mit der echten Voice-Mod in beiden Versionen geprüft, Ablauf in `tools/spiel/telefontest.sh`
+
+## Tastatur zum Spielen (28.12.)
+- [x] Tastatur findet ihren Computer auch über Netzwerkkabel (`keyboard/KeyboardLink`)
+- [x] Funktastatur: an einen Computer gebunden, 32 Blöcke weit (`keyboard/WirelessKeyboardItem`), Entwurf in `docs/blockbench/funktastatur.bbmodel`
+- [x] Maus im Tippmodus auf erweiterten Monitoren und in der Vorschau (`client/TypingMouse`), neues Ereignis `monitor_move`, Maustaste als letzter Wert
+- [x] Alt gibt die Figur kurz frei, ohne den Tippmodus zu beenden (`client/TypingPause`)

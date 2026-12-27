@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.conduit.ConduitTarget;
+import de.marcel1853.crazypc.keyboard.KeyboardLink;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,10 +23,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Tastatur: Rechtsklick startet den Tippmodus für einen Computer in der Nähe (direkt angrenzend,
- * über einen angrenzenden Monitor oder bis 2 Blöcke weit). Die Tasten gehen an den Computer,
+ * über einen angrenzenden Monitor, bis 2 Blöcke weit oder über Netzwerkkabel). Die Tasten gehen an den Computer,
  * das Bild sieht man live auf dem Monitor in der Welt. Schleichen + Rechtsklick öffnet das normale Fenster.
  */
-public class KeyboardBlock extends Block {
+public class KeyboardBlock extends Block implements ConduitTarget {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public KeyboardBlock(Properties properties) {
@@ -62,12 +64,12 @@ public class KeyboardBlock extends Block {
         if (level.isClientSide() || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         ComputerUnit computer = findComputer(level, pos);
         if (computer != null && player.isShiftKeyDown()) computer.openTerminal(sp);
-        else if (computer != null) computer.openTyping(sp);
+        else if (computer != null) KeyboardLink.start(sp, computer, pos);
         else sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.crazypc.no_computer"));
         return InteractionResult.SUCCESS;
     }
 
-    private static ComputerUnit findComputer(Level level, BlockPos pos) {
+    public static ComputerUnit findComputer(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
             if (level.getBlockEntity(pos.relative(d)) instanceof ComputerBlockEntity c) return c.unit();
         }
@@ -81,6 +83,6 @@ public class KeyboardBlock extends Block {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, 1, 2))) {
             if (level.getBlockEntity(p) instanceof ComputerBlockEntity c) return c.unit();
         }
-        return null;
+        return KeyboardLink.wired(level, pos);
     }
 }

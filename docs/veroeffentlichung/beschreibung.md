@@ -20,10 +20,14 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Monitors:** place monitors side by side to form large touch screens.
 - **Networks:** colored network conduits, switch, router, wireless bridge, network storage and radio between dimensions.
 - **Conduits:** network, energy, water, item and redstone conduits share one block.
-- **Security:** make wireless bridges private, or decide with a security block who may use the devices in your network.
+- **Security:** network IDs keep wireless devices private, and a security block decides per player who may listen, view or use your network.
+- **Robot:** drives, digs, builds, fills chests and shows faces. Program it in Lua or with blueprint nodes, extend it with modules and steer it by radio.
+- **GPS:** build ground stations and let computers, robots and tablets find their position. The in-game wiki shows the plan as a hologram.
+- **Keyboards:** at the computer, over a network cable or wireless, with mouse support for your own games on big monitors.
 - **Music and radio:** sound cards, radios, broadcasts and twelve kinds of speakers, from shelf speaker to stage speaker. Cones move to the music, and every speaker has its own volume, bass and treble.
 - **Microphone:** stand in front of it, talk, and your voice comes out of the computer's speakers (needs Simple Voice Chat).
-- **Simple Voice Chat** is supported but not required. With it you can also play songs from your own PC. Server owners can turn it off or limit it to certain players with `/crazypc voice`; `/crazypc sound` opens all sound settings.
+- **Simple Voice Chat** is supported but not required. With it you can also play songs from your own PC. Server owners can turn it off or limit it to certain players with `/crazypc voice`.
+- **Settings menu:** one button in the main and pause menu for everything, for players and server owners.
 - **Office and communication:** printer, fax, phone, tablet and a chat station your programs can use.
 - **Doors and access:** card reader, keycards and keypad.
 - **Railroad:** switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program.

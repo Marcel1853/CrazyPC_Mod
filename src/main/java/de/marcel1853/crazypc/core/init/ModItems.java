@@ -162,6 +162,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> RAIL_SIGNAL = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SIGNAL);
     /** Tablet: Bildschirm eines gekoppelten Computers für unterwegs. */
     public static final DeferredItem<de.marcel1853.crazypc.tablet.TabletItem> TABLET = ITEMS.registerItem("tablet", de.marcel1853.crazypc.tablet.TabletItem::new, p -> p.stacksTo(1));
+    public static final DeferredItem<de.marcel1853.crazypc.keyboard.WirelessKeyboardItem> WIRELESS_KEYBOARD =
+            ITEMS.registerItem("wireless_keyboard", de.marcel1853.crazypc.keyboard.WirelessKeyboardItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<BlockItem> CARD_READER = ITEMS.registerSimpleBlockItem(ModBlocks.CARD_READER);
     public static final DeferredItem<BlockItem> KEYPAD = ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<de.marcel1853.crazypc.door.KeycardItem> KEYCARD = ITEMS.registerItem("keycard", de.marcel1853.crazypc.door.KeycardItem::new, p -> p.stacksTo(16));

@@ -75,7 +75,7 @@ public class CrazyPC {
     private static void sneakUse(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getEntity().isSecondaryUseActive()) return;
         Block b = event.getLevel().getBlockState(event.getPos()).getBlock();
-        if (event.getItemStack().is(ModItems.TABLET)) return;   // koppelt das Tablet
+        if (event.getItemStack().is(ModItems.TABLET) || event.getItemStack().is(ModItems.WIRELESS_KEYBOARD)) return;   // koppelt Tablet oder Funktastatur
         if (b instanceof ComputerBlock || b instanceof ServerRackBlock) event.setUseBlock(TriState.TRUE);
     }
 

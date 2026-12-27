@@ -35,12 +35,14 @@ public final class RemoteConsoles {
         if (!de.marcel1853.crazypc.tablet.TabletItem.powered(player, unitPos)) return false;
         if (inReach(player, unitPos, 64)) return true;
         de.marcel1853.crazypc.tablet.TabletItem.lost(player, unitPos);
+        de.marcel1853.crazypc.keyboard.KeyboardLink.lost(player, unitPos);
         return false;
     }
 
     /** Darf der Spieler den Computer an unitPos bedienen? Direkt in Reichweite, mit einem Tablet oder über eine Konsole in der Nähe. */
     public static boolean inReach(ServerPlayer player, BlockPos unitPos, double range) {
-        if (player.distanceToSqr(Vec3.atCenterOf(unitPos)) <= range * range || de.marcel1853.crazypc.tablet.TabletItem.connected(player, unitPos)) return true;
+        if (player.distanceToSqr(Vec3.atCenterOf(unitPos)) <= range * range || de.marcel1853.crazypc.tablet.TabletItem.connected(player, unitPos)
+                || de.marcel1853.crazypc.keyboard.KeyboardLink.connected(player, unitPos)) return true;
         BlockPos console = GRANTS.get(player.getUUID());
         if (console == null || !nearConsole(player, console)) return false;
         Level level = player.level();

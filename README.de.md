@@ -14,6 +14,9 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **Monitore**, die zu großen Touch-Bildschirmen zusammenwachsen, mit Pixelgrafik
 - **Netzwerke**: farbige Leitungen, Switch, Router, Funkbrücke, Netzwerkspeicher, Funk
 - **Geräte für Programme**: Drucker, Telefon, Tablet, Chat-Gerät, Sensor-Station, Stromzähler, Kartenleser, Nummernpad und mehr
+- **Roboter**, der fährt, gräbt, baut und Gesichter zeigt, programmiert in Lua oder mit Blueprint-Bausteinen und per Funk gesteuert
+- **GPS**-Bodenstationen für Computer, Roboter und Tablets
+- **Tastaturen** am Computer, am Kabel oder per Funk, mit Maus für eigene Spiele
 - **Eisenbahn**: Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles steuert dein Programm
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
 

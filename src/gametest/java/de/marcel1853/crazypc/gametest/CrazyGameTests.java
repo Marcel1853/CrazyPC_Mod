@@ -95,6 +95,9 @@ public final class CrazyGameTests {
             add(r, "telefon_spieler", OfficeTests::telefon);
             add(r, "tablet", TabletTests::tablet);
             add(r, "tablet_akku", TabletTests::akku);
+            add(r, "tastatur_kabel", KeyboardTests::kabel);
+            add(r, "tastatur_funk", KeyboardTests::funk);
+            add(r, "tastatur_maus", KeyboardTests::maus);
             add(r, "ton_umwandeln", OfficeTests::ton);
             add(r, "eisenbahn_weiche", RailTests::weiche);
             add(r, "eisenbahn_melder", RailTests::melder);

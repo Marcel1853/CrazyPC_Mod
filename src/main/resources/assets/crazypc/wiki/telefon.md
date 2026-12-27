@@ -12,6 +12,8 @@ Verbinde das Telefon mit einem Computer, direkt daneben oder mit einem [Netzwerk
 - **Reden:** Steht dort „Sprache verbunden“, hört ihr euch über Simple Voice Chat. Schreiben geht immer. Der Serverbetreiber kann das Reden [begrenzen](radio), es muss für beide erlaubt sein.
 - **Auflegen:** mit dem Knopf, oder du gehst mehr als 8 Blöcke weg.
 
+Zwei Balken zeigen, wer gerade spricht: links du, rechts der andere. Schlägt deiner nicht aus, kommt dein Mikrofon nicht beim Server an.
+
 Das Fenster darfst du beim Reden schließen. In der Liste stehen die letzten Anrufe, ein roter Punkt heißt verpasst. Als Besitzer schaltest du unten **Nicht stören** ein.
 
 > Hinweis: Wer in deiner Nähe steht, hört über Simple Voice Chat auch, was du sagst – wie im echten Leben.

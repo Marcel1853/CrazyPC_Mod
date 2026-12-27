@@ -36,6 +36,11 @@ public final class VoiceBridge {
         default void hangUp(java.util.UUID a, java.util.UUID b) {
         }
 
+        /** Wie laut dieser Spieler gerade ins Telefon spricht, 0 bis {@link #MAX_LEVEL}. */
+        default int level(java.util.UUID player) {
+            return 0;
+        }
+
         /** Ist jemand mit Voice-Chat in Hörweite einer der Stellen, bis zu margin Blöcke darüber hinaus? */
         default boolean near(ServerLevel level, SoundGroup g, int margin) {
             for (ServerPlayer p : level.players()) {
@@ -50,6 +55,8 @@ public final class VoiceBridge {
     }
 
     static volatile @Nullable Impl impl;
+
+    public static final int MAX_LEVEL = 15;
 
     public static void set(@Nullable Impl i) {
         impl = i;
@@ -79,6 +86,19 @@ public final class VoiceBridge {
     public static void hangUp(java.util.UUID a, java.util.UUID b) {
         Impl i = impl;
         if (i != null) i.hangUp(a, b);
+    }
+
+    public static int level(java.util.@Nullable UUID player) {
+        Impl i = impl;
+        return i == null || player == null ? 0 : Math.clamp(i.level(player), 0, MAX_LEVEL);
+    }
+
+    /** Pegel eines Sprachpakets: −54 dB und leiser ist 1, −12 dB und lauter der volle Ausschlag. */
+    public static int loudness(short[] pcm) {
+        double sum = 0;
+        for (short s : pcm) sum += (double) s * s;
+        double db = 20 * Math.log10(Math.max(1, Math.sqrt(sum / Math.max(1, pcm.length))) / 32768);
+        return Math.clamp(Math.round(1 + (db + 54) / 42 * (MAX_LEVEL - 1)), 1, MAX_LEVEL);
     }
 
     public static boolean installed() {

@@ -4,12 +4,17 @@ import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.client.os.LuaLibrary;
 import de.marcel1853.crazypc.core.init.ModBlocks;
 import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.music.MusicFiles;
+import de.marcel1853.crazypc.music.SoundGroup;
+import de.marcel1853.crazypc.music.VoiceBridge;
 import de.marcel1853.crazypc.phone.Phone;
 import de.marcel1853.crazypc.phone.PhoneActionPayload;
+import de.marcel1853.crazypc.phone.PhoneMenu;
 import de.marcel1853.crazypc.print.Poster;
 import de.marcel1853.crazypc.print.PrintText;
 import de.marcel1853.crazypc.print.Printer;
 import de.marcel1853.crazypc.station.StationBlock;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -255,6 +260,7 @@ final class OfficeTests {
                 h.assertTrue(a.state() == Phone.TALKING && b.state() == Phone.TALKING, "nicht verbunden");
                 press(p[0], PhoneActionPayload.SAY, 0, "Hallo du");
                 h.assertTrue(a.transcript().equals(List.of("Hallo du")) && b.transcript().equals(a.transcript()), "Text: " + a.transcript());
+                pegel(h, p[0], p[1]);
                 p[1].setPos(p[1].getX() + 30, p[1].getY(), p[1].getZ());
             } catch (RuntimeException e) {
                 for (ServerPlayer x : p) leave(h, x);
@@ -266,6 +272,32 @@ final class OfficeTests {
             h.assertTrue(a.state() == Phone.IDLE && b.state() == Phone.IDLE, "nicht aufgelegt");
             h.succeed();
         });
+    }
+
+    /** Jeder sieht den eigenen und den fremden Pegel; ohne Voice-Chat schlägt nichts aus. */
+    private static void pegel(GameTestHelper h, ServerPlayer p, ServerPlayer q) {
+        VoiceBridge.set(new VoiceBridge.Impl() {
+            public boolean hears(ServerPlayer x) { return true; }
+
+            public boolean start(SoundGroup s, ServerLevel l, List<BlockPos> spots, MusicFiles.Track t, long offsetMs) { return false; }
+
+            public void stop(SoundGroup s) { }
+
+            public int level(java.util.UUID id) { return id.equals(p.getUUID()) ? 3 : id.equals(q.getUUID()) ? 99 : 0; }
+        });
+        try {
+            for (ServerPlayer x : List.of(p, q)) x.containerMenu.broadcastChanges();
+            PhoneMenu a = (PhoneMenu) p.containerMenu, b = (PhoneMenu) q.containerMenu;
+            h.assertTrue(a.level(true) == 3 && a.level(false) == 15 && b.level(true) == 15 && b.level(false) == 3,
+                    "Pegel: " + a.level(true) + "/" + a.level(false) + " " + b.level(true) + "/" + b.level(false));
+        } finally {
+            VoiceBridge.set(null);
+        }
+        p.containerMenu.broadcastChanges();
+        h.assertTrue(((PhoneMenu) p.containerMenu).level(false) == 0, "Pegel ohne Voice-Chat");
+        short[] quiet = new short[960], loud = new short[960];
+        for (int i = 0; i < 960; i++) loud[i] = (short) (i % 48 < 24 ? 16_000 : -16_000);
+        h.assertTrue(VoiceBridge.loudness(quiet) == 1 && VoiceBridge.loudness(loud) == 15, "Lautstärke: " + VoiceBridge.loudness(quiet) + "/" + VoiceBridge.loudness(loud));
     }
 
     private static void press(ServerPlayer p, int action, int number, String text) {

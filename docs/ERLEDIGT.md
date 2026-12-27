@@ -696,3 +696,7 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [x] Erweiterungsblock: zusätzliche Kartenplätze für einen Computer (`expansion/ExpansionUnit`)
 - [x] Fenster „Ton“ (`/crazypc sound`) für Spieler und Serverbetreiber, Musik lauter, Sichtweite der Membranen einstellbar
 - [x] Membranen folgen getrennt Bass, Mitten und Höhen; Hochtöner sind eigene Teile (`boxen/bewegt/*_hoch`)
+
+## Telefon mit Pegelanzeige (27.12.)
+- [x] Zwei Balken im Gespräch zeigen, wer spricht. Gemessen am Server (`music/voice/VoiceMeter`), übertragen als `DataSlot` in `PhoneMenu`.
+  Mit der echten Voice-Mod in beiden Versionen geprüft, Ablauf in `tools/spiel/telefontest.sh`

@@ -15,12 +15,15 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 ## Das kannst du machen
 - **Vom Rohstoff zum Computer:** Zinn und Silber abbauen, Harz von Gummibäumen zapfen und daraus mit Mahlwerk, Presse und Montageautomat Platinen, Chips und Bauteile machen.
 - **Computer und Server:** All-in-Ones, Tower und Server-Racks mit austauschbaren Teilen. Sie brauchen Strom (FE), werden warm und brauchen Kühlung mit Luft oder Wasser.
+- **Erweiterungsblock:** zusätzliche Plätze für Arbeitsspeicher, eine Grafikkarte, Soundkarten, ein Laufwerk und Kühlung.
 - **CrazyOS:** Editor, Dateien, Terminal, Systemmonitor, Blueprint-Editor und ein Wiki im Spiel. Es gibt vier Oberflächen; neue Computer beginnen mit der klassischen, Oberflächen-Sticks bringen die anderen.
 - **Monitore:** nebeneinander gesetzt werden sie zu großen Touch-Bildschirmen.
 - **Netzwerke:** farbige Netzwerkleitungen, Switch, Router, Funkbrücke, Netzwerkspeicher und Funk zwischen den Dimensionen.
 - **Leitungen:** Netzwerk, Strom, Wasser, Items und Redstone teilen sich einen Block.
 - **Sicherheit:** Funkbrücken privat machen oder mit dem Sicherheitsblock festlegen, wer die Geräte im Netz benutzen darf.
-- **Musik und Radio:** Soundkarten, Lautsprecher und Sendungen. Simple Voice Chat wird unterstützt, ist aber nicht nötig; Serverbetreiber können es mit `/crazypc voice` abschalten oder auf bestimmte Spieler begrenzen.
+- **Musik und Radio:** Soundkarten, Radios, Sendungen und zwölf Arten von Boxen, von der Regalbox bis zur Bühnenbox. Die Membranen schwingen zur Musik, und jede Box hat eigene Regler für Lautstärke, Bass und Höhen.
+- **Mikrofon:** Stell dich davor und sprich, dann kommt deine Stimme aus den Boxen des Computers (braucht Simple Voice Chat).
+- **Simple Voice Chat** wird unterstützt, ist aber nicht nötig. Damit kannst du auch Lieder von deinem eigenen PC abspielen. Serverbetreiber können es mit `/crazypc voice` abschalten oder auf bestimmte Spieler begrenzen; `/crazypc sound` öffnet alle Ton-Einstellungen.
 - **Büro und Kommunikation:** Drucker, Fax, Telefon, Tablet und ein Chat-Gerät, die deine Programme benutzen können.
 - **Türen und Zutritt:** Kartenleser, Keycards und Nummernpad.
 - **Eisenbahn:** Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles von deinem Programm gesteuert.

@@ -59,6 +59,16 @@ public interface ComputerHost {
     /** -1 = eigener Computerblock, 0–3 = Einschub im Server-Rack. */
     int hostSlot();
 
+    /** Links und rechts aus Sicht des Geräts selbst (Roboter) statt aus Sicht des Betrachters. */
+    default boolean ownView() {
+        return false;
+    }
+
+    /** Roboter: nur das Programm vom Medium statt CrazyOS. Sonst null. */
+    default @Nullable ProgramHost program() {
+        return null;
+    }
+
     /** Nur Computerblöcke haben Seiten mit Redstone und direkt angrenzender Peripherie. */
     boolean hasSides();
 }

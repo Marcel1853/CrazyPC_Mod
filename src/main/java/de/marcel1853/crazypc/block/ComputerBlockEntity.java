@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import de.marcel1853.crazypc.port.ValueInput;
 import de.marcel1853.crazypc.port.ValueOutput;
@@ -37,14 +38,25 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     public static final int SLOTS = ComputerUnit.COMPUTER_SLOTS;
     public static final int ENERGY_CAPACITY = 50_000;
 
-    public final SimpleEnergyHandler energy = new SimpleEnergyHandler(ENERGY_CAPACITY, 2_000, 0) {
+    /** Strompuffer; beim Roboter wächst er mit Akku-Modulen. */
+    public final class Buffer extends SimpleEnergyHandler {
+        Buffer(int capacity) {
+            super(capacity, 2_000, 0);
+        }
+
         @Override
         protected void onEnergyChanged(int previousAmount) {
             setChanged();
         }
-    };
 
-    private final ComputerUnit unit = new ComputerUnit(this, -1, SLOTS);
+        public void resize(int size) {
+            capacity = size;
+            if (energy > size) set(size);
+        }
+    }
+
+    public final Buffer energy;
+    private ComputerUnit unit = new ComputerUnit(this, -1, SLOTS);
     private final NetOwner netOwner = new NetOwner(this::setChanged);
 
     @Override
@@ -53,7 +65,23 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     }
 
     public ComputerBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.COMPUTER.get(), pos, state);
+        this(ModBlockEntities.COMPUTER.get(), pos, state, ENERGY_CAPACITY);
+    }
+
+    protected ComputerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {
+        super(type, pos, state);
+        energy = new Buffer(capacity);
+    }
+
+    /** Übernimmt Computer, Strom und Besitzer eines Blocks, der gleich verschwindet. Der alte bleibt leer zurück. */
+    protected void takeOver(ComputerBlockEntity old) {
+        unit = old.unit;
+        old.unit = new ComputerUnit(old, -1, SLOTS);
+        netOwner.takeOver(old.netOwner);
+        energy.resize(old.energyCapacity());
+        energy.set(old.energy.getAmountAsInt());
+        old.energy.set(0);
+        unit.moveTo(this);
     }
 
     public ComputerUnit unit() {
@@ -135,7 +163,7 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
 
     @Override
     public int energyCapacity() {
-        return ENERGY_CAPACITY;
+        return (int) energy.getCapacityAsLong();
     }
 
     @Override

@@ -282,6 +282,25 @@ getCooling()||Wasserkühlung: {pumps, runningPumps, radiators, capacity, waterBl
 [gps]
 locate()||Position dieses Computers: x, y, z und Genauigkeit in Blöcken, sonst nil|position of this computer: x, y, z and accuracy in blocks, otherwise nil
 getStations()||so viele GPS-Stationen empfängt er gerade|how many GPS stations it receives right now
+[robot]
+forward()||einen Block vor; sonst false und der Grund|one block forward; otherwise false and the reason
+back()||einen Block zurück|one block back
+up()||einen Block hoch|one block up
+down()||einen Block runter|one block down
+turnLeft()||auf der Stelle nach links drehen|turn left on the spot
+turnRight()||auf der Stelle nach rechts drehen|turn right on the spot
+isFree(richtung)|isFree(direction)|ist "front", "back", "up" oder "down" frei?|is "front", "back", "up" or "down" free?
+getFacing()||Blickrichtung, z. B. "north"|facing, e.g. "north"
+getEnergy()||Strom im Akku in FE|power in the battery in FE
+getMaxEnergy()||so viel passt in den Akku|how much the battery holds
+select(fach)|select(slot)|Fach 1–16 auswählen|select slot 1–16
+getSelected()||gewähltes Fach|selected slot
+getItem(fach)|getItem(slot)|Item im Fach: {name, count, durability …}, sonst nil|item in the slot: {name, count, durability …}, otherwise nil
+equip(seite)|equip(side)|gewähltes Fach mit "left", "right" oder "back" tauschen|swap the selected slot with "left", "right" or "back"
+getEquipment(seite)|getEquipment(side)|was links, rechts oder hinten steckt|what is plugged in left, right or back
+face(gesicht, farben)|face(face, colors)|Gesicht zeigen: Name oder eigene Zeilen aus 0–f|show a face: a name or your own lines of 0–f
+getFaces()||Namen der fertigen Gesichter|names of the ready-made faces
+tab(name)||weiterer Tab in den Logs: wie term, dazu print|another tab in the logs: like term, plus print
 [enet]
 open()||Funkempfang einschalten|start receiving radio
 close()||Funkempfang ausschalten|stop receiving radio
@@ -634,6 +653,7 @@ mouse_drag||mit der Maus gezogen|mouse dragged
 mouse_scroll||Mausrad: Richtung, x, y|mouse wheel: direction, x, y
 monitor_touch||Monitor berührt: Seite, x, y|monitor touched: side, x, y
 monitor_resize||Monitor hat eine neue Größe|monitor changed size
+robot_done||Roboter: Bewegung fertig, Nummer, geklappt?, Grund|robot: move finished, number, success?, reason
 timer||Wecker abgelaufen: ID|timer finished: ID
 alarm||Uhrzeit aus setAlarm erreicht: ID|time from setAlarm reached: ID
 redstone||Redstone hat sich geändert|redstone changed

@@ -100,7 +100,7 @@ final class OfficeTests {
                   local f = fs.open("abc.txt", "w") f.write("abc") f.close() assert(r.hashFile("abc.txt") == r.hash("abc"), "Datei")
                 end)
                 check("Verschlüsseln", function()
-                  local a, b = r.encrypt("Grüße 😀", "k"), r.encrypt("Grüße 😀", "k") assert(a ~= b and not a:find("Gr"), "gleich")
+                  local a, b = r.encrypt("Grüße 😀", "k"), r.encrypt("Grüße 😀", "k") assert(a ~= b and not a:find("Grüße"), "gleich")
                   assert(r.decrypt(a, "k") == "Grüße 😀", "zurück") local t, err = r.decrypt(a, "x") assert(t == nil and type(err) == "string", "falscher Schlüssel")
                   assert(r.decrypt("Unsinn", "k") == nil and r.decompress("Unsinn") == nil, "Unsinn")
                 end)

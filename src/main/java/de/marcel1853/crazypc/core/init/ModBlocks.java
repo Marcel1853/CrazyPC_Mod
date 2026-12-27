@@ -45,6 +45,8 @@ public final class ModBlocks {
                     p -> p.mapColor(MapColor.COLOR_PURPLE).strength(-1.0f, 3600000.0f).sound(SoundType.METAL).noLootTable().noOcclusion());
     public static final DeferredBlock<ComputerBlock> TOWER =
             BLOCKS.registerBlock("tower", p -> new ComputerBlock(p, ComputerBlock.Kind.TOWER), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.robot.RobotBlock> ROBOT =
+            BLOCKS.registerBlock("robot", de.marcel1853.crazypc.robot.RobotBlock::new, ModBlocks::machine);
     public static final DeferredBlock<MonitorBlock> MONITOR =
             BLOCKS.registerBlock("monitor", p -> new MonitorBlock(p, false), ModBlocks::machine);
     public static final DeferredBlock<MonitorBlock> ADVANCED_MONITOR =

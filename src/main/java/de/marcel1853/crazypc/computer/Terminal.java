@@ -28,9 +28,43 @@ public final class Terminal {
     /** Pixelebene der Grafikkarte (nur wenn ein Programm Pixel zeichnet). */
     private PixelBuffer pixels;
 
+    /** Zeilen, die oben herausgelaufen sind (nur bei den Logs des Roboters). */
+    private record Row(char[] text, byte[] fg, byte[] bg) {
+    }
+
+    private final java.util.ArrayDeque<Row> history = new java.util.ArrayDeque<>();
+    private final int historyMax;
+
     public Terminal(int width, int height, boolean color) {
+        this(width, height, color, 0);
+    }
+
+    public Terminal(int width, int height, boolean color, int historyMax) {
         this.color = color;
+        this.historyMax = historyMax;
         resize(width, height);
+    }
+
+    /** Kopie mit dem ganzen Verlauf darüber. */
+    public synchronized Terminal withHistory() {
+        Terminal t = new Terminal(width, history.size() + height, color);
+        int y = 0;
+        for (Row r : history) t.row(y++, r);
+        for (int i = 0; i < height; i++) t.row(y++, new Row(text[i], fg[i], bg[i]));
+        return t;
+    }
+
+    /** Ausschnitt ab einer Zeile, zum Blättern. */
+    public synchronized Terminal part(int from, int rows) {
+        Terminal t = new Terminal(width, rows, color);
+        for (int i = 0; i < rows && from + i < height; i++) t.row(i, new Row(text[from + i], fg[from + i], bg[from + i]));
+        return t;
+    }
+
+    private void row(int y, Row r) {
+        text[y] = r.text.clone();
+        fg[y] = r.fg.clone();
+        bg[y] = r.bg.clone();
     }
 
     public synchronized void resize(int w, int h) {
@@ -139,6 +173,10 @@ public final class Terminal {
 
     public synchronized void scroll(int n) {
         if (n == 0) return;
+        for (int y = 0; historyMax > 0 && y < Math.min(n, height); y++) {
+            history.add(new Row(text[y], fg[y], bg[y]));
+            if (history.size() > historyMax) history.poll();
+        }
         char[][] nt = new char[height][];
         byte[][] nf = new byte[height][], nb = new byte[height][];
         for (int y = 0; y < height; y++) {
@@ -225,6 +263,7 @@ public final class Terminal {
     }
 
     public synchronized void reset() {
+        history.clear();
         pixels = null;
         curFg = WHITE;
         curBg = BLACK;

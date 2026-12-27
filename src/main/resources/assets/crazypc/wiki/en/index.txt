@@ -56,6 +56,7 @@ lager | Automatic Storage | crazypc:player_locker
 drucker | Printer and Fax | crazypc:printer
 telefon | Phone | crazypc:phone
 tablet | Tablet | crazypc:tablet
+roboter | Robot | crazypc:robot
 beschleuniger | Compute Accelerator | crazypc:accelerator
 eisenbahn | Railroad | crazypc:rail_signal
 powah | Power Plants (Mod Powah) | crazypc:power_cell

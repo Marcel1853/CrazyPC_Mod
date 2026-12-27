@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "S": "#c:ingots/silver",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "ESE",
+    "X1X",
+    "ESE"
+  ],
+  "result": {
+    "id": "crazypc:robot_battery"
+  }
+}

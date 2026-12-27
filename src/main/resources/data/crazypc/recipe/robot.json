@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "C": "minecraft:chest",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:computer",
+    "S": "minecraft:piston",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PQP",
+    "WCW",
+    "S2S"
+  ],
+  "result": {
+    "id": "crazypc:robot"
+  }
+}

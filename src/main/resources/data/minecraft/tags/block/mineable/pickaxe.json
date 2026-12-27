@@ -81,6 +81,7 @@
     "crazypc:gps_console",
     "crazypc:gps_mast",
     "crazypc:gps_head",
-    "crazypc:gps_segment"
+    "crazypc:gps_segment",
+    "crazypc:robot"
   ]
 }

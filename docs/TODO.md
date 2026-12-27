@@ -16,6 +16,12 @@ Stand: 27.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoF
 - [ ] **Spieltests:** Mehrere Tests benutzen dieselbe Laufwerksnummer (9792–9797, 9811, 9861, 9862, 9871) und könnten sich gegenseitig stören. Eigene Nummern vergeben
 - [ ] GitHub baut beide Versionen selbst (Actions, ohne Cache)
 
+## Roboter
+
+- [ ] Schritt 2: abbauen, setzen, aufheben, Kisten füllen und leeren; Werkzeug nutzt sich ab. Schutz fremder Netze und Grundstücke auch beim Fahren
+- [ ] Schritt 3: Module Funk, Chunk-Loader (zählt zur Grenze je Spieler), Sensor
+- [ ] Schritt 4: Blueprint-Bausteine, fertige Programme (Tunnel, Baum)
+
 ## Große Vorhaben (Einzelheiten in IDEEN.md)
 
 - [ ] Elektrische Eisenbahn, Stufe 3 bis 6: Züge und Lok, Fahrplan, Bahnhof, Rohstoffe

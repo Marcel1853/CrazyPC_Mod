@@ -36,6 +36,12 @@ public final class NetOwner {
         WiredNetworks.invalidate();
     }
 
+    /** Der Roboter ist umgezogen; das Netz ändert sich dadurch nicht. */
+    public void takeOver(NetOwner old) {
+        ref = old.ref;
+        settled = old.settled;
+    }
+
     public void tick(ServerLevel level, BlockPos pos) {
         if (settled) return;
         if (age++ % 10 == 0) {

@@ -83,6 +83,7 @@ public class CrazyPC {
         Capabilities.register(event, Capabilities.Fluid.BLOCK, ModBlockEntities.TANK.get(), (be, side) -> be.fluids);
         Capabilities.register(event, Capabilities.Fluid.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.content);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.COMPUTER.get(), (be, side) -> be.energy);
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.ROBOT.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SERVER_RACK.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.PUMP.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.POWER_CELL.get(), (be, side) -> be.battery);

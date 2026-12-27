@@ -35,12 +35,22 @@ Beides läuft nur über den **Anschlussblock**. Er ersetzt ein beliebiges Fundam
 | Zustand | Strom |
 |---|---|
 | Atomuhr wärmt auf (5 Minuten, mit zwei Verstärkern 2½) | 300 FE/t |
-| Station sendet | 120 FE/t + 40 je Verstärker |
+| Station läuft | 120 FE/t + 40 je Verstärker |
 
 Fällt der Strom aus, kühlt die Atomuhr wieder ab. Über der Schüssel muss der **Himmel frei** sein, nur in Nether und End ist das egal. Solange die Station Strom hat, bleibt ihr Gebiet geladen.
 
+## Senden
+Die Station selbst funkt nicht. Sie gibt ihr Signal über das Datenkabel an einen Computer, und der sendet es:
+1. Verbinde den Anschlussblock mit einem **Datenkabel** mit einem [Computer](computer).
+2. Stell an den Computer ein [Funkgerät](funk), zum Beispiel einen Funkmast.
+3. Tipp am Computer `gps senden`. Das Programm zeigt alle Stationen am Kabel und sendet, solange es läuft.
+
+Mit `gps senden autostart` startet es von selbst, sobald der Computer angeht.
+
+Mehrere Stationen dürfen am selben Computer hängen, oder jede bekommt ihren eigenen. Der Computer muss in einem geladenen Gebiet stehen. Direkt neben der Station ist das immer so, weiter weg hilft ein [Chunk-Anker](chunk_anker).
+
 ## Reichweite und Genauigkeit
-Eine Station erreicht ihre **ganze Welt**, egal wie weit du weg bist. **Nether und End** zählen einzeln: Willst du dort auch GPS haben, baust du dort eigene Stationen. Je mehr Stationen du empfängst, desto genauer wird die Position:
+Das Signal reicht durch die **ganze Welt**, egal welches Funkgerät am Computer steht. **Nether und End** zählen einzeln: Willst du dort auch GPS haben, baust du dort eigene Stationen. Je mehr Stationen du empfängst, desto genauer wird die Position:
 
 | Empfangene Stationen | Genauigkeit |
 |---|---|
@@ -48,13 +58,13 @@ Eine Station erreicht ihre **ganze Welt**, egal wie weit du weg bist. **Nether u
 | 2 | bis 10 Blöcke daneben |
 | 3 oder mehr | auf den Block genau |
 
-## Wer darf sie benutzen?
-Eine neue Station gehört zu deiner eigenen **Netz-ID**, genau wie deine [Funkgeräte](funk). Empfangen können sie:
+## Wer empfängt es?
+Es zählt die **Netz-ID** des Funkgeräts, das sendet. Deine Funkgeräte haben von selbst deine eigene. Dann empfangen es:
 - dein Tablet,
-- Computer am Anschlussblock,
-- Computer mit einem Funkgerät derselben Netz-ID.
+- Computer und [Roboter](roboter) mit einem Funkgerät derselben Netz-ID,
+- der Computer am Kabel, auch ohne zu senden.
 
-Im Steuerpult änderst du die Netz-ID oder öffnest die Station für alle.
+Steht am sendenden Funkgerät „Netz für alle öffnen“, empfängt es jeder, auch ohne Funkgerät.
 
 ## Im Programm
 ```lua
@@ -67,6 +77,8 @@ else
 end
 ```
 Im [Blueprint-Editor](blueprint) heißt der Baustein **Position (GPS)**. Mit dem Tablet in der Hand steht deine Position über der Schnellleiste.
+
+`gps` allein zeigt die Position im Terminal. Selbst senden: `gps.broadcast(true)`.
 
 Ein Computer am Anschlussblock kann die Station auch überwachen:
 ```lua

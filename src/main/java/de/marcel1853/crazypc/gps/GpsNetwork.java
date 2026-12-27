@@ -2,6 +2,8 @@ package de.marcel1853.crazypc.gps;
 
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.enet.EnetNetwork;
+import de.marcel1853.crazypc.enet.EnetState;
+import de.marcel1853.crazypc.enet.Radio;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -9,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -61,12 +64,26 @@ public final class GpsNetwork {
         return new Fix(Mth.floor(at.x + Math.cos(turn) * far), Mth.floor(at.y + up), Mth.floor(at.z + Math.sin(turn) * far), error, stations);
     }
 
-    /** Ein Computer empfängt offene Stationen, seine eigene am Kabel und die mit der Netz-ID eines seiner Funkgeräte. */
+    /** Ein Computer empfängt die Stationen am eigenen Kabel und alles, was andere Computer offen oder in seinem Funknetz senden. */
     public static @Nullable Fix locate(Computer c) {
         return c.host.getLevel() instanceof ServerLevel level ? locate(level, Vec3.atCenterOf(c.host.getBlockPos()), s -> usable(s, c)) : null;
     }
 
+    /** Hängt eine Station am Kabel dieses Computers? */
+    static boolean cabled(Computer c) {
+        return c.host.getLevel() instanceof ServerLevel level && STATIONS.getOrDefault(level.dimension(), Set.of()).stream().anyMatch(s -> !s.isRemoved() && s.hasComputer(c));
+    }
+
     static boolean usable(GpsConsoleBlockEntity s, Computer c) {
-        return s.net().isEmpty() || s.hasComputer(c) || EnetNetwork.radiosOf(c).stream().anyMatch(r -> r.net().equals(s.net()));
+        if (s.hasComputer(c)) return true;
+        Set<String> nets = nets(s);
+        return nets.contains("") || !nets.isEmpty() && EnetNetwork.radiosOf(c).stream().anyMatch(r -> nets.contains(r.net()));
+    }
+
+    /** Netz-IDs, in denen das Signal der Station zu empfangen ist: die der Funkgeräte jedes Computers, der es sendet. "" = offen für alle. */
+    public static Set<String> nets(GpsConsoleBlockEntity s) {
+        Set<String> out = new HashSet<>();
+        for (Computer c : s.connected()) if (c.isOn() && EnetState.of(c).gps) for (Radio r : EnetNetwork.radiosOf(c)) out.add(r.net());
+        return out;
     }
 }

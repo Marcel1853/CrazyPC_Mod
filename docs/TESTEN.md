@@ -15,6 +15,7 @@ Stand: 27.12.2026, Version 0.0.3.
 - [ ] **GPS-Station:** im Handbuch auf „GPS-Bodenstation“ gehen, Hologramm hinstellen und nachbauen. Ist alles verständlich? Passen Größe, Strom und Rezepte?
 - [ ] **Stromschiene:** Lässt sie sich jetzt gut setzen? Einfach die Säule oder den Mast anklicken
 - [ ] **GPS ohne Reichweitengrenze:** weit weg und im Nether ausprobieren, dort braucht es eine eigene Station
+- [ ] **GPS senden:** Station mit Datenkabel an einen PC, Funkmast daneben, `gps senden`. Kommt die Position am Tablet, an anderen PCs und am Roboter an? Ist das Programm verständlich?
 - [ ] **Geklonte Türme:** Mit `/clone` kopieren und ans Datenkabel hängen. Zählt der Computer jede Station?
 - [ ] **Anschlussblock:** Gefällt das neue Aussehen? Leitungen an verschiedenen Seiten ausprobieren
 - [ ] **Netz-ID:** Verbinden sich deine vorhandenen Funkgeräte noch? Fenster am Gerät über „Netz-ID“

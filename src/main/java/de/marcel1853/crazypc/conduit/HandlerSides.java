@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.conduit;
 
+import de.marcel1853.crazypc.security.NetGuard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +27,19 @@ final class HandlerSides {
             if ((found & 1 << d.ordinal()) != 0 && be.isOpen(ConduitTypes.ITEMS, d) && be.settings(be.slotOf(ConduitTypes.ITEMS), d).controller()) found |= 1 << d.ordinal() + 24;
             if (be.has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
             if (be.has(ConduitTypes.POWER) && PowerNetworks.foreign(sl, n, to) != null) found |= 1 << d.ordinal() + 18;
+        }
+        return found;
+    }
+
+    /** Seiten mit einem Computer, den der Sicherheitsblock in diesem Netz nicht hereinlässt. */
+    static int foreignComputers(ConduitBlockEntity be) {
+        if (!(be.getLevel() instanceof ServerLevel sl) || !be.hasNetwork()) return 0;
+        int found = 0;
+        for (Direction d : Direction.values()) {
+            BlockPos n = be.getBlockPos().relative(d);
+            if (!sl.isLoaded(n) || !(sl.getBlockEntity(n) instanceof WiredNetworks.ComputerContainer)) continue;
+            for (int t = 0; t < 16; t++)
+                if (be.has(t) && NetGuard.cuts(sl, WiredNetworks.net(sl, be.getBlockPos(), t).devices(), n)) found |= 1 << d.ordinal();
         }
         return found;
     }

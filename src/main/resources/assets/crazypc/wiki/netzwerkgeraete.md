@@ -42,16 +42,28 @@ Zwei Funkbrücken verbinden zwei Netze ohne Leitung dazwischen, bis 128 Blöcke 
 ## Sicherheitsblock
 Der Sicherheitsblock regelt, wer die Geräte in seinem Netz benutzen darf: Computer, Racks, Konsolen, Monitore und Netzwerkgeräte. Schließe ihn an eine Netzwerkleitung und an Strom an. Er gehört dem, der ihn setzt.
 
-- Im Fenster **erlaubst** oder **sperrst** du Spieler. Neue Spieler müssen dafür online sein. Das × nimmt sie wieder von der Liste.
-- Die Regel darüber gilt für alle anderen: **Nur erlaubte Spieler** oder **Alle dürfen, außer Gesperrte**.
-- Wer gesperrt wird, fliegt sofort aus einem offenen Computer.
+Im Fenster gibst du jedem Spieler eine Stufe, und eine für **Alle anderen**:
+
+| Stufe | Darf |
+|---|---|
+| **Gesperrt** | nichts |
+| **Hören** | öffentliche Sendungen auf einer Frequenz empfangen, mit dem eigenen [Radio](radio) oder Computer |
+| **Ansehen** | dazu Bildschirme und Dateien ansehen, aber nichts eintippen oder ändern |
+| **Bedienen** | alles benutzen und ändern, nur nicht die Liste |
+
+- Neue Spieler müssen online sein, damit du sie einstellen kannst. Das × nimmt sie wieder von der Liste.
+- Ein neuer Block sperrt alle anderen. Die Stufen gelten sofort: Wer gesperrt wird, fliegt aus einem offenen Computer.
 - Geschützte Geräte können Fremde auch nicht abbauen.
-- [Funknachrichten](enet) aus dem Netz sind automatisch verschlüsselt. Lesen können sie nur deine geschützten Netze und die von Spielern, die ihr euch gegenseitig erlaubt habt.
-- Funkbrücken im Netz koppeln nur mit Brücken von Spielern, die hinein dürfen.
+- [Funknachrichten](enet) aus dem Netz sind automatisch verschlüsselt. Lesen können sie nur deine geschützten Netze und die von Spielern, die ihr euch gegenseitig auf **Bedienen** gestellt habt.
+- Funkbrücken im Netz koppeln nur mit Brücken von Spielern, die alles bedienen dürfen.
 
-Ohne Strom kommt nur noch der Besitzer hinein. Stehen mehrere Sicherheitsblöcke im Netz, hat der älteste das Sagen. Operatoren kommen immer hinein.
+**Öffentliches Radio:** Stelle „Alle anderen“ auf **Hören** und deine Moderatoren auf **Bedienen**. Dann empfängt jeder deine Sendung, aber nur die Moderatoren kommen an den Computer.
 
-> Hinweis: Geschützt ist nur, was über Leitungen am Sicherheitsblock hängt. Leitungen selbst kann jeder abbauen – verlege sie am besten in der Wand. Netze hinter einer Funkbrücke brauchen einen eigenen Sicherheitsblock.
+**Fremde Computer:** Ein Computer oder Rack gehört dem, der es hinstellt, und bekommt dessen Stufe. Darf der Besitzer nicht ins Netz, verbindet sich das Kabel nicht mit seinem Computer: Seine Programme sehen nichts von deinem Netz, und deine Computer sehen ihn nicht. Er selbst kann ihn weiter benutzen. Mit **Ansehen** lesen seine Programme Geräte nur aus, ein Netzwerkspeicher ist schreibgeschützt. Bleibt ein Computer ohne Besitzer draußen, öffne ihn einmal selbst.
+
+Ohne Strom kommt nur noch der Besitzer hinein. Wer einen Sicherheitsblock in ein fremdes geschütztes Netz setzt, ändert dort nichts. Verbindet jemand zwei fertige geschützte Netze, gelten beide Blöcke, bis das Kabel wieder weg ist. Operatoren kommen immer hinein.
+
+> Hinweis: Geschützt ist nur, was über Leitungen am Sicherheitsblock hängt, und nur, solange er geladen ist. Bei langen Leitungen hilft ein [Chunk-Anker](chunk_anker) daneben. Leitungen selbst kann jeder abbauen – verlege sie am besten in der Wand. Netze hinter einer Funkbrücke brauchen einen eigenen Sicherheitsblock.
 
 ## Netzwerkspeicher
 Setze bis zu vier [Festplatten](speicher) ein. Alle Computer im Netz sehen sie zusammen als **einen** Ordner, zum Beispiel `/nas_0` – auch in der App Dateien. Jede Datei liegt ganz auf einer Platte: Nimmst du eine heraus, fehlen nur deren Dateien.
@@ -72,7 +84,7 @@ Die Geräte heißen im Netz `switch_0`, `router_0`, `bridge_0` und `nas_0`. Farb
 | Router | `getPorts()`, `setPort(farbe, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", erlaubt)` |
 | Funkbrücke | `getCode()`, `setCode(code)`, `getDistance()` |
 | Netzwerkspeicher | `getMountPath()`, `getFreeSpace()`, `getCapacity()` |
-| Sicherheitsblock | `isAllowed(name)`, `getPlayers()`, `getOwner()`, `isOpen()`, `isPowered()` (nur lesen) |
+| Sicherheitsblock | `getLevel(name)` (`blocked`, `listen`, `view`, `use`), `isAllowed(name)` (darf bedienen), `getPlayers()`, `getOwner()`, `isOpen()`, `isPowered()` (nur lesen) |
 
 ```lua
 local sw = peripheral.find("network_switch")

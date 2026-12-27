@@ -5,6 +5,7 @@ import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.security.NetOwner;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.menu.ComputerMenu;
@@ -66,6 +67,13 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
     private final RackDevices devices = new RackDevices(BAYS, this);
     /** Zuletzt an die Clients geschickter (Server) bzw. empfangener (Client) Anblick. */
     private int[] look = new int[BAYS];
+    private final NetOwner netOwner = new NetOwner(this::setChanged);
+
+    @Override
+    public NetOwner ownership() {
+        return netOwner;
+    }
+
     /** Während des Abbaus keine Blockzustände mehr setzen. */
     private boolean removing;
 
@@ -323,6 +331,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
     // ------------------------------------------------------------------ Tick, Lebenszyklus, Speichern
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ServerRackBlockEntity be) {
+        be.netOwner.tick((ServerLevel) level, pos);
         for (ComputerUnit u : be.units) if (u != null) u.tick((ServerLevel) level);
         for (int i = 0; i < BAYS; i++) if (be.device(i) != null) be.device(i).tick();
         if (level.getGameTime() % 20 == 0) for (int i = 0; i < BAYS; i++) if (be.device(i) != null) be.updateBayState(i);
@@ -361,6 +370,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         super.saveAdditional(out);
         energy.serialize(out.child("Energy"));
         devices.save(out);
+        netOwner.save(out);
         for (int i = 0; i < BAYS; i++) {
             if (units[i] != null) units[i].save(out.child("Bay" + i));
         }
@@ -382,6 +392,7 @@ public class ServerRackBlockEntity extends BlockEntity implements ComputerUnit.O
         }
         in.child("Energy").ifPresent(energy::deserialize);
         devices.load(in);
+        netOwner.load(in);
         for (int i = 0; i < BAYS; i++) {
             final int bay = i;
             units[i] = null;

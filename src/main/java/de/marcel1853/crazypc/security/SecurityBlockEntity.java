@@ -37,11 +37,13 @@ import static de.marcel1853.crazypc.lua.Args.ret;
 public class SecurityBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     public static final int USAGE = 5, CAPACITY = 10_000, MAX_PLAYERS = 100;
 
-    /** Eintrag der Liste: erlaubt oder gesperrt. */
-    public record Entry(PlayerRef player, boolean allow) {
+    /** Eintrag der Liste: Spieler und seine Stufe. */
+    public record Entry(PlayerRef player, SecurityLevel level) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 PlayerRef.CODEC.fieldOf("player").forGetter(Entry::player),
-                Codec.BOOL.fieldOf("allow").forGetter(Entry::allow)).apply(i, Entry::new));
+                Codec.BOOL.optionalFieldOf("allow", false).forGetter(e -> e.level() == SecurityLevel.USE),   // Stand bis 0.0.3
+                Codec.STRING.optionalFieldOf("level", "").forGetter(e -> e.level().name()))
+                .apply(i, (p, allow, level) -> new Entry(p, SecurityLevel.of(level, allow ? SecurityLevel.USE : SecurityLevel.BLOCKED))));
     }
 
     public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, CAPACITY / 4, 0) {
@@ -53,9 +55,12 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
     private final NetName netName = new NetName();
     private final Map<UUID, Entry> players = new LinkedHashMap<>();
     private PlayerRef owner = PlayerRef.NONE;
-    private boolean open;
+    /** Stufe aller Spieler, die nicht auf der Liste stehen. */
+    private SecurityLevel others = SecurityLevel.BLOCKED;
     private boolean powered;
     private long since;
+    /** In ein Netz gesetzt, dessen Sicherheitsblock den Besitzer nicht kennt. */
+    private boolean guest;
 
     public SecurityBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SECURITY.get(), pos, state);
@@ -68,6 +73,11 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
     public void setOwner(PlayerRef p) {
         owner = p;
         if (level != null) since = level.getGameTime();
+        if (level instanceof ServerLevel) {
+            NetGuard.add(this);
+            WiredNetworks.invalidate();
+            guest = NetGuard.all(level, worldPosition).stream().anyMatch(s -> s != this && !s.permits(p.id()));
+        }
         changed();
     }
 
@@ -76,13 +86,25 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
         return since;
     }
 
-    /** true: jeder darf, außer gesperrte Spieler; false: nur Spieler auf der Liste. */
+    boolean guest() {
+        return guest;
+    }
+
+    /** Darf jeder alles, der nicht auf der Liste steht? */
     public boolean isOpen() {
-        return open;
+        return others == SecurityLevel.USE;
     }
 
     public void setOpen(boolean o) {
-        open = o;
+        setOthers(o ? SecurityLevel.USE : SecurityLevel.BLOCKED);
+    }
+
+    public SecurityLevel others() {
+        return others;
+    }
+
+    public void setOthers(SecurityLevel l) {
+        others = l;
         changed();
     }
 
@@ -108,17 +130,26 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
         return owner.isNone() || owner.is(p.getUUID()) || Security.bypass(p);
     }
 
+    /** Darf alles benutzen? */
     public boolean permits(UUID id) {
-        if (owner.isNone() || owner.is(id)) return true;
-        if (!powered) return false;
-        Entry e = players.get(id);
-        return e == null ? open : e.allow();
+        return level(id) == SecurityLevel.USE;
     }
 
-    /** Spieler erlauben oder sperren; false, wenn die Liste voll ist oder es der Besitzer selbst ist. */
+    public SecurityLevel level(UUID id) {
+        if (owner.isNone() || owner.is(id)) return SecurityLevel.USE;
+        if (!powered) return SecurityLevel.BLOCKED;
+        Entry e = players.get(id);
+        return e == null ? others : e.level();
+    }
+
     public boolean put(PlayerRef p, boolean allow) {
+        return put(p, allow ? SecurityLevel.USE : SecurityLevel.BLOCKED);
+    }
+
+    /** Stufe eines Spielers festlegen; false, wenn die Liste voll ist oder es der Besitzer selbst ist. */
+    public boolean put(PlayerRef p, SecurityLevel level) {
         if (p.isNone() || owner.is(p.id()) || !players.containsKey(p.id()) && players.size() >= MAX_PLAYERS) return false;
-        players.put(p.id(), new Entry(p, allow));
+        players.put(p.id(), new Entry(p, level));
         changed();
         return true;
     }
@@ -156,12 +187,15 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level instanceof ServerLevel) WiredNetworks.invalidate();
+        if (!(level instanceof ServerLevel)) return;
+        NetGuard.add(this);
+        WiredNetworks.invalidate();
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
+        NetGuard.remove(this);
         if (level instanceof ServerLevel) WiredNetworks.invalidate();
     }
 
@@ -186,25 +220,29 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
     public LuaTable createMethods(Computer c, String side) {
         LuaTable m = new LuaTable();
         m.put("isPowered", LuaFunction.of("isPowered", (s, a) -> c.callMain(() -> ret(powered))));
-        m.put("isOpen", LuaFunction.of("isOpen", (s, a) -> c.callMain(() -> ret(open))));
+        m.put("isOpen", LuaFunction.of("isOpen", (s, a) -> c.callMain(() -> ret(isOpen()))));
         m.put("getOwner", LuaFunction.of("getOwner", (s, a) -> c.callMain(() -> ret(owner.name()))));
         m.put("isAllowed", LuaFunction.of("isAllowed", (s, a) -> {
             String name = checkString(a, 0, "isAllowed");
-            return c.callMain(() -> ret(allowsName(name)));
+            return c.callMain(() -> ret(levelOf(name) == SecurityLevel.USE));
+        }));
+        m.put("getLevel", LuaFunction.of("getLevel", (s, a) -> {
+            String name = checkString(a, 0, "getLevel");
+            return c.callMain(() -> ret(levelOf(name).name().toLowerCase(java.util.Locale.ROOT)));
         }));
         m.put("getPlayers", LuaFunction.of("getPlayers", (s, a) -> c.callMain(() -> {
             LuaTable t = new LuaTable();
-            for (Entry e : players.values()) t.put(e.player().name(), e.allow());
+            for (Entry e : players.values()) t.put(e.player().name(), e.level() == SecurityLevel.USE);
             return ret(t);
         })));
         return m;
     }
 
-    private boolean allowsName(String name) {
-        if (owner.isNone() || owner.name().equalsIgnoreCase(name)) return true;
-        if (!powered) return false;
-        for (Entry e : players.values()) if (e.player().name().equalsIgnoreCase(name)) return e.allow();
-        return open;
+    private SecurityLevel levelOf(String name) {
+        if (owner.isNone() || owner.name().equalsIgnoreCase(name)) return SecurityLevel.USE;
+        if (!powered) return SecurityLevel.BLOCKED;
+        for (Entry e : players.values()) if (e.player().name().equalsIgnoreCase(name)) return e.level();
+        return others;
     }
 
     // ------------------------------------------------------------------ Speichern
@@ -216,9 +254,11 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
         energy.serialize(out.child("Energy"));
         out.store("Owner", PlayerRef.CODEC, owner);
         out.store("Players", Entry.CODEC.listOf(), players());
-        out.putBoolean("Open", open);
+        out.putBoolean("Open", isOpen());
+        out.putString("Others", others.name());
         out.putBoolean("Powered", powered);
         out.putLong("Since", since);
+        out.putBoolean("Guest", guest);
     }
 
     @Override
@@ -229,8 +269,10 @@ public class SecurityBlockEntity extends BlockEntity implements PeripheralProvid
         owner = in.read("Owner", PlayerRef.CODEC).orElse(PlayerRef.NONE);
         players.clear();
         for (Entry e : in.read("Players", Entry.CODEC.listOf()).orElse(List.of())) players.put(e.player().id(), e);
-        open = in.getBooleanOr("Open", false);
+        // Bis 0.0.3 konnte jeder die Sendungen eines geschützten Netzes hören
+        others = SecurityLevel.of(in.getStringOr("Others", ""), in.getBooleanOr("Open", false) ? SecurityLevel.USE : SecurityLevel.LISTEN);
         powered = in.getBooleanOr("Powered", false);
         since = in.getLongOr("Since", 0);
+        guest = in.getBooleanOr("Guest", false);
     }
 }

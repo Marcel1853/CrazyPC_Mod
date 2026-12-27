@@ -5,6 +5,7 @@ import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.conduit.CoolingLoops;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.security.NetOwner;
 import de.marcel1853.crazypc.menu.ComputerMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,6 +45,12 @@ public class ComputerBlockEntity extends BlockEntity implements MenuProvider, Co
     };
 
     private final ComputerUnit unit = new ComputerUnit(this, -1, SLOTS);
+    private final NetOwner netOwner = new NetOwner(this::setChanged);
+
+    @Override
+    public NetOwner ownership() {
+        return netOwner;
+    }
 
     public ComputerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.COMPUTER.get(), pos, state);
@@ -194,6 +201,7 @@ public class ComputerBlockEntity extends BlockEntity implements MenuProvider, Co
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ComputerBlockEntity be) {
         if (be.creative() && be.unit.getComputerId() < 0) be.equip();
+        be.netOwner.tick((ServerLevel) level, pos);
         be.unit.tick((ServerLevel) level);
     }
 
@@ -216,6 +224,7 @@ public class ComputerBlockEntity extends BlockEntity implements MenuProvider, Co
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         unit.save(out);
+        netOwner.save(out);
         energy.serialize(out.child("Energy"));
     }
 
@@ -223,6 +232,7 @@ public class ComputerBlockEntity extends BlockEntity implements MenuProvider, Co
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         unit.load(in);
+        netOwner.load(in);
         in.child("Energy").ifPresent(energy::deserialize);
     }
 

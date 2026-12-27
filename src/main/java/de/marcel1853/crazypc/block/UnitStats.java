@@ -16,7 +16,7 @@ final class UnitStats {
     private UnitStats() {
     }
 
-    static TerminalPayload payload(ComputerUnit u, boolean open) {
+    static TerminalPayload payload(ComputerUnit u, boolean open, boolean viewOnly) {
         Computer c = u.getComputer();
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
         c.terminal.write(buf);
@@ -36,7 +36,8 @@ final class UnitStats {
                 CrazyConfig.heatEnabled() ? 1 : 0,
                 CrazyConfig.energyEnabled() ? 1 : 0,
                 CrazyConfig.interfacesLocked() ? u.interfaces : de.marcel1853.crazypc.computer.Interfaces.ALL,
-                c.bootProgress() + 1);
+                c.bootProgress() + 1,
+                viewOnly ? 1 : 0);
         return new TerminalPayload(u.owner.ownerPos(), u.slot, open, bytes, stats, u.getLabel() == null ? "" : u.getLabel());
     }
 

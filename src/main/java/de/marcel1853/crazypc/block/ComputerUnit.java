@@ -13,6 +13,7 @@ import de.marcel1853.crazypc.expansion.ExpansionUnit;
 import de.marcel1853.crazypc.item.PartItem;
 import de.marcel1853.crazypc.network.KeyboardPayload;
 import de.marcel1853.crazypc.network.TerminalPayload;
+import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -102,6 +103,7 @@ public final class ComputerUnit implements ComputerHost {
     /** Erweiterungsblock, dessen Karten seit dem Einschalten mitzählen. */
     private @Nullable ExpansionUnit expansion;
     private final Set<UUID> viewers = new HashSet<>();
+    private long netVersion;
 
     public ComputerUnit(Owner owner, int slot, int slotCount) {
         this.owner = owner;
@@ -310,22 +312,33 @@ public final class ComputerUnit implements ComputerHost {
     // ------------------------------------------------------------------ Bedienung
 
     public void openTerminal(ServerPlayer player) {
-        if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
+        boolean use = Security.allowed(player, owner.ownerPos());
+        if (!use && !Security.maySee(player, owner.ownerPos())) {
+            Security.deny(player);
+            return;
+        }
         Computer c = getComputer();
-        c.language = player.clientInformation().language();
-        if (!c.isOn()) c.powerOn();
+        if (use) c.language = player.clientInformation().language();
+        if (use && !c.isOn()) c.powerOn();
         de.marcel1853.crazypc.tablet.TabletBattery.closed(player.getUUID());   // das Tablet meldet sich gleich selbst wieder an
         addViewer(player);
-        PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true));
+        PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true, !use));
+    }
+
+    /** Der Computer, dessen Bildschirm man an diesem Block ansehen kann: Computer, Einschub im Rack oder Monitor. */
+    public static @Nullable ComputerUnit shownAt(Level level, BlockPos pos, net.minecraft.world.phys.BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof ComputerBlockEntity c) return c.unit();
+        if (level.getBlockEntity(pos) instanceof ServerRackBlockEntity r) return r.unit(ServerRackBlock.bayAt(hit, pos));
+        return MonitorBlock.computerFor(level, pos);
     }
 
     /** Tippmodus (Tastatur): Tasten gehen an den Computer, ohne Fenster – das Bild sieht man auf dem Monitor. */
     public void openTyping(ServerPlayer player) {
-        if (!de.marcel1853.crazypc.security.Security.check(player, owner.ownerPos())) return;
+        if (!Security.check(player, owner.ownerPos())) return;
         getComputer().language = player.clientInformation().language();
         if (!getComputer().isOn()) getComputer().powerOn();
         addViewer(player);
-        PacketDistributor.sendToPlayer(player, new KeyboardPayload(owner.ownerPos(), slot), UnitStats.payload(this, false));
+        PacketDistributor.sendToPlayer(player, new KeyboardPayload(owner.ownerPos(), slot), UnitStats.payload(this, false, false));
     }
 
     public void addViewer(Player player) {
@@ -360,6 +373,9 @@ public final class ComputerUnit implements ComputerHost {
             c.turnOn();
         }
         tickCount++;
+        long now = de.marcel1853.crazypc.conduit.WiredNetworks.version();
+        if (now != netVersion && !viewers.isEmpty()) Security.kick(level, this);   // neues Kabel: darf noch jeder zusehen?
+        netVersion = now;
 
         c.tick();
         if (tickCount % 10 == 0 && expansion != null && c.isOn() && !expansion.serves(c)) ExpansionUnit.stop(c, "Erweiterungsblock getrennt.");
@@ -378,11 +394,11 @@ public final class ComputerUnit implements ComputerHost {
         if (tickCount % 20 == 0) statsDirty = true;
         boolean termDirty = c.terminal.pollDirty();
         if (!viewers.isEmpty() && (termDirty || statsDirty)) {
-            TerminalPayload payload = UnitStats.payload(this, false);
+            TerminalPayload payload = UnitStats.payload(this, false, false), look = UnitStats.payload(this, false, true);
             viewers.removeIf(id -> {
                 ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
                 if (p == null || p.level() != level || !RemoteConsoles.stillWatching(p, owner.ownerPos())) return true;
-                PacketDistributor.sendToPlayer(p, payload);
+                PacketDistributor.sendToPlayer(p, Security.allowed(p, owner.ownerPos()) ? payload : look);
                 return false;
             });
         }

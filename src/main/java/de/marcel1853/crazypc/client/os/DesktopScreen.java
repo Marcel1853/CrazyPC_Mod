@@ -256,6 +256,12 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
         if (booting()) powerScreen.boot(g, font, left, top, W, H);
         else shell.render(g, mx, my);
         g.nextStratum();
+        if (computer.viewOnly) {
+            String s = tr("Nur ansehen");
+            int w = font.width(s) + 12, x = left + (W - w) / 2;
+            Theme.card(g, x, top + 2, w, 13, 3, Theme.PANEL_LIGHT, Theme.WARN);
+            g.text(font, s, x + 6, top + 5, Theme.WARN, false);
+        }
         drawToast(g);
         if (dialog != null) {
             if (dialog.closed) dialog = null;

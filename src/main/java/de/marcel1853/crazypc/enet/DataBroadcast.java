@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.enet;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetworkApi;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 
 import java.util.Collection;
@@ -65,10 +66,12 @@ public final class DataBroadcast {
         List<RadioBlockEntity> senders = reached.stream().filter(r -> own.contains(r) || r.forwards(m)).toList();
         senders.forEach(RadioBlockEntity::markOnAir);
         Map<Computer, Double> best = new HashMap<>();
+        List<de.marcel1853.crazypc.security.SecurityBlockEntity> locks = EnetCrypt.locks(from);
         for (RadioBlockEntity r : reached) {
             for (Computer c : r.computers()) {
                 State st = STATES.get(c);
                 if (c == from || !c.isOn() || st == null || !st.open.contains(frequency)) continue;
+                if (!Security.hears(r.getLevel(), locks, c.host.getBlockPos(), Security.ownerOf(r.getLevel(), c.host.getBlockPos()))) continue;
                 double q = 0;
                 for (RadioBlockEntity s : senders) {
                     if (s != r) q = Math.max(q, quality(s.kind(), s.getBlockPos(), s.range(), r.kind(), r.getBlockPos()));

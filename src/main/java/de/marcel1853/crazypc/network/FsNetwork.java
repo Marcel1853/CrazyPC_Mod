@@ -8,6 +8,7 @@ import de.marcel1853.crazypc.computer.FileSystem;
 import de.marcel1853.crazypc.computer.NodeScanner;
 import de.marcel1853.crazypc.computer.WebAccess;
 import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.security.Security;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -27,10 +28,15 @@ public final class FsNetwork {
 
     private static void handle(FsRequestPayload p, ServerPlayer player) {
         ComputerUnit be = ModNetwork.find(player, p.pos(), p.slot());
-        if (be == null || !be.isViewer(player)) return;
+        if (be == null || !be.isViewer(player) || !Security.maySee(player, p.pos())) return;
         Computer c = be.getComputer();
         FileSystem fs = c.fileSystem();
         String path = FileSystem.sanitize(p.path());
+        boolean reads = p.op() == FsRequestPayload.LIST || p.op() == FsRequestPayload.READ || p.op() == FsRequestPayload.NODES || p.op() == FsRequestPayload.DEVICES;
+        if (!reads && !Security.allowed(player, p.pos())) {
+            reply(player, p, path, false, tr("Du darfst hier nur ansehen."), List.of());
+            return;
+        }
         if (!c.isOn() || fs == null) {
             reply(player, p, path, false, tr("Der Computer ist aus."), List.of());
             return;

@@ -4,6 +4,9 @@ import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.enet.EnetNetwork;
 import de.marcel1853.crazypc.enet.EnetState;
 import de.marcel1853.crazypc.enet.RadioBlockEntity;
+import de.marcel1853.crazypc.security.PlayerRef;
+import de.marcel1853.crazypc.security.Security;
+import de.marcel1853.crazypc.security.SecurityBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +33,7 @@ public final class MusicBroadcast {
 
     /** Eine Sendung: {@code reached} = erreichte Funkgeräte, {@code senders} = die davon, die selbst abstrahlen. */
     public record Station(int frequency, MusicFiles.Track track, long start, long seen,
-                          Set<RadioBlockEntity> reached, List<RadioBlockEntity> senders) {
+                          Set<RadioBlockEntity> reached, List<RadioBlockEntity> senders, List<SecurityBlockEntity> locks) {
         private double distance(BlockPos p) {
             return senders.stream().mapToDouble(s -> s.getBlockPos().distSqr(p)).min().orElse(Double.MAX_VALUE);
         }
@@ -50,7 +53,7 @@ public final class MusicBroadcast {
         List<RadioBlockEntity> senders = reached.stream().filter(r -> own.contains(r) || r.forwards(m)).toList();
         senders.forEach(RadioBlockEntity::markOnAir);
         STATIONS.computeIfAbsent(level.dimension(), k -> new ConcurrentHashMap<>())
-                .put(player, new Station(frequency, track, start, level.getGameTime(), Set.copyOf(reached), senders));
+                .put(player, new Station(frequency, track, start, level.getGameTime(), Set.copyOf(reached), senders, Security.locks(level, c.host.getBlockPos())));
         return true;
     }
 
@@ -60,7 +63,9 @@ public final class MusicBroadcast {
 
     /** Nächste Sendung, die an dieser Stelle zu empfangen ist (für den Radio-Block). */
     public static @Nullable Station at(ServerLevel level, BlockPos pos, int frequency) {
+        PlayerRef owner = level.getBlockEntity(pos) instanceof MusicRadioBlockEntity r ? r.owner() : PlayerRef.NONE;
         return nearest(level, frequency, s -> {
+            if (!Security.hears(level, s.locks(), pos, owner)) return Double.MAX_VALUE;
             double best = Double.MAX_VALUE;
             for (RadioBlockEntity r : s.senders()) {
                 double d = r.getBlockPos().distSqr(pos);
@@ -74,7 +79,8 @@ public final class MusicBroadcast {
     static @Nullable Station of(Computer c, int frequency) {
         if (!(c.host.getLevel() instanceof ServerLevel level)) return null;
         Collection<RadioBlockEntity> own = EnetNetwork.radiosOf(c);
-        return nearest(level, frequency, s -> own.stream().filter(s.reached()::contains)
+        PlayerRef owner = Security.ownerOf(level, c.host.getBlockPos());
+        return nearest(level, frequency, s -> !Security.hears(level, s.locks(), c.host.getBlockPos(), owner) ? Double.MAX_VALUE : own.stream().filter(s.reached()::contains)
                 .mapToDouble(r -> s.distance(r.getBlockPos())).min().orElse(Double.MAX_VALUE));
     }
 

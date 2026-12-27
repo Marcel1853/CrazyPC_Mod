@@ -143,6 +143,12 @@ public final class CrazyGameTests {
             add(r, "bruecke_privat", SecurityTests::privat);
             add(r, "sicherheitsblock", SecurityTests::liste);
             add(r, "sicherheit_fremd", SecurityTests::fremd);
+            add(r, "sicherheit_fremder_pc", SecurityTests::fremderPc);
+            add(r, "sicherheit_rauswurf", SecurityTests::rauswurf);
+            add(r, "sicherheit_uebernahme", SecurityTests::uebernahme);
+            add(r, "sicherheit_schleichwege", SecurityTests::schleichwege);
+            add(r, "sicherheit_stufen", SecurityTests::stufen);
+            add(r, "sicherheit_alter_block", SecurityTests::alterBlock);
             add(r, "sicherheit_funk", SecurityTests::funk);
             add(r, "redstone_leitung", RedstoneConduitTests::leitung);
             add(r, "redstone_staub", RedstoneConduitTests::staub);

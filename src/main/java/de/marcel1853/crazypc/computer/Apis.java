@@ -9,6 +9,7 @@ import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaState;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.security.ReadOnlyPeripheral;
 
 import java.util.List;
 
@@ -212,6 +213,20 @@ public final class Apis {
     // peripheral
     // ==================================================================
 
+    /** Methoden eines Geräts, die nur gehen, solange der Computer es noch benutzen darf – auch wenn das Programm sie sich gemerkt hat. */
+    private static LuaTable connected(Computer c, String side, Peripheral p) {
+        LuaTable all = p.createMethods(c, side), out = new LuaTable();
+        for (Object[] e = all.next(null); e != null; e = all.next(e[0])) {
+            Object fn = e[1];
+            out.set(e[0], !(fn instanceof LuaFunction f) ? fn : LuaFunction.of(f.name, (s, a) -> {
+                Peripheral now = c.getPeripheral(side);
+                if (now == null || now instanceof ReadOnlyPeripheral && !(p instanceof ReadOnlyPeripheral)) throw new LuaError(tr("Kein Gerät „") + side + "“");
+                return f.call(s, a);
+            }));
+        }
+        return out;
+    }
+
     private static LuaTable peripheralApi(Computer c) {
         LuaTable api = new LuaTable();
         reg(api, "getNames", (s, a) -> {
@@ -233,7 +248,7 @@ public final class Apis {
         reg(api, "wrap", (s, a) -> {
             String side = checkString(a, 0, "wrap");
             Peripheral p = c.getPeripheral(side);
-            return ret(p == null ? null : p.createMethods(c, side));
+            return ret(p == null ? null : connected(c, side, p));
         });
         reg(api, "getMethods", (s, a) -> {
             String side = checkString(a, 0, "getMethods");

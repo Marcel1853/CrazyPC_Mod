@@ -95,7 +95,7 @@ public class TabletItem extends Item {
             say(p, "no_link");
             return false;
         }
-        if (!Security.allowed(p, link.pos().pos())) {
+        if (!Security.maySee(p, link.pos().pos())) {
             Security.deny(p);
             return false;
         }

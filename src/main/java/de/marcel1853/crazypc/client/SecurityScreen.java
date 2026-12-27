@@ -17,17 +17,17 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-/** Fenster des Sicherheitsblocks: oben Zustand und Regel, darunter alle Spieler mit Erlauben, Sperren, Entfernen. */
+/** Fenster des Sicherheitsblocks: oben Zustand und Regel, darunter alle Spieler mit ihrer Stufe. */
 public class SecurityScreen extends AbstractContainerScreen<SecurityMenu> {
     private static final int TOP = 68, ROW = 16, ROWS = 7, MODE_Y = 36;
-    private static final int X_NAME = 20, X_ALLOW = 116, X_BLOCK = 162, X_REMOVE = 208, W = 42;
+    private static final int X_NAME = 20, X_LEVEL = 88, X_REMOVE = 296, W = 50, STEP = 52;
 
     private static @Nullable SecurityListPayload data;
     private int scroll;
     private @Nullable String tip;
 
     public SecurityScreen(SecurityMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 232, 200);
+        super(menu, inventory, title, 318, 200);
     }
 
     public static void receive(SecurityListPayload p) {
@@ -75,10 +75,8 @@ public class SecurityScreen extends AbstractContainerScreen<SecurityMenu> {
             };
         }
         g.text(font, font.plainSubstrByWidth(tr("Besitzer: ") + d.owner().name(), imageWidth - 16), 8, 22, Theme.MUTED, false);
-        boolean onMode = rx >= 8 && rx < imageWidth - 8 && ry >= MODE_Y && ry < MODE_Y + 16;
-        Theme.card(g, 8, MODE_Y, imageWidth - 16, 16, 3, onMode ? Theme.PANEL_LIGHT : Theme.SLOT, d.open() ? Theme.WARN : Theme.OK);
-        g.centeredText(font, d.open() ? tr("Alle dürfen, außer Gesperrte") : tr("Nur erlaubte Spieler"), imageWidth / 2, MODE_Y + 4, Theme.TEXT);
-        if (onMode) tip = tr("Klick wechselt die Regel für Spieler, die nicht auf der Liste stehen.");
+        g.text(font, font.plainSubstrByWidth(tr("Alle anderen"), X_LEVEL - 12), 8, MODE_Y + 4, Theme.TEXT, false);
+        levels(g, MODE_Y + 4, d.others(), rx, ry);
         g.fill(8, TOP - 8, imageWidth - 8, TOP - 7, Theme.BORDER);
         List<Row> rows = d.rows();
         scroll = Math.max(0, Math.min(scroll, rows.size() - ROWS));
@@ -93,14 +91,32 @@ public class SecurityScreen extends AbstractContainerScreen<SecurityMenu> {
 
     private void row(GuiGraphicsExtractor g, Row r, int y, int rx, int ry) {
         Theme.dot(g, 11, y + 4, r.online() ? Theme.OK : Theme.MUTED);
-        g.text(font, font.plainSubstrByWidth(r.player().name(), X_ALLOW - X_NAME - 4), X_NAME, y,
+        g.text(font, font.plainSubstrByWidth(r.player().name(), X_LEVEL - X_NAME - 4), X_NAME, y,
                 r.state() == SecurityListPayload.UNLISTED ? Theme.MUTED : Theme.TEXT, false);
-        button(g, X_ALLOW, y, W, tr("Erlauben"), Theme.OK, r.state() == SecurityListPayload.ALLOWED, rx, ry);
-        button(g, X_BLOCK, y, W, tr("Sperren"), Theme.BAD, r.state() == SecurityListPayload.BLOCKED, rx, ry);
+        if (hit(X_NAME, y, X_LEVEL - X_NAME - 4, rx, ry) && font.width(r.player().name()) > X_LEVEL - X_NAME - 4) tip = r.player().name();
+        levels(g, y, r.state() - 1, rx, ry);
         if (r.state() != SecurityListPayload.UNLISTED) {
             button(g, X_REMOVE, y, 14, "×", Theme.MUTED, false, rx, ry);
             if (hit(X_REMOVE, y, 14, rx, ry)) tip = tr("Von der Liste nehmen");
         }
+    }
+
+    /** Die vier Stufen nebeneinander; on = gewählte, −1 = keine. */
+    private void levels(GuiGraphicsExtractor g, int y, int on, int rx, int ry) {
+        String[] names = {tr("Gesperrt"), tr("Hören"), tr("Ansehen"), tr("Bedienen")};
+        String[] tips = {tr("Darf nichts."), tr("Empfängt öffentliche Sendungen auf einer Frequenz mit dem eigenen Radio oder Computer, sonst nichts."),
+                tr("Sieht Bildschirme und Dateien, kann aber nichts eintippen oder ändern. Eigene Computer lesen Geräte nur aus."), tr("Darf alles benutzen und ändern, nur nicht diese Liste.")};
+        int[] colors = {Theme.BAD, Theme.ACCENT, Theme.WARN, Theme.OK};
+        for (int i = 0; i < names.length; i++) {
+            button(g, X_LEVEL + i * STEP, y, W, names[i], colors[i], i == on, rx, ry);
+            if (hit(X_LEVEL + i * STEP, y, W, rx, ry)) tip = tips[i];
+        }
+    }
+
+    /** Stufe unter der Maus oder −1. */
+    private static int levelAt(int y, int rx, int ry) {
+        for (int i = 0; i < 4; i++) if (hit(X_LEVEL + i * STEP, y, W, rx, ry)) return i;
+        return -1;
     }
 
     private static boolean hit(int x, int y, int w, int rx, int ry) {
@@ -122,20 +138,21 @@ public class SecurityScreen extends AbstractContainerScreen<SecurityMenu> {
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         int rx = (int) e.x() - leftPos, ry = (int) e.y() - topPos;
-        if (rx >= 8 && rx < imageWidth - 8 && ry >= MODE_Y && ry < MODE_Y + 16) return send(SecurityActionPayload.MODE, PlayerRef.NONE);
+        int all = levelAt(MODE_Y + 4, rx, ry);
+        if (all >= 0) return send(SecurityActionPayload.OTHERS, PlayerRef.NONE, all);
         int i = Math.floorDiv(ry - TOP + 2, ROW);
         if (i >= 0 && i < ROWS && scroll + i < rows().size()) {
             Row r = rows().get(scroll + i);
             int y = TOP + i * ROW;
-            if (hit(X_ALLOW, y, W, rx, ry)) return send(SecurityActionPayload.ALLOW, r.player());
-            if (hit(X_BLOCK, y, W, rx, ry)) return send(SecurityActionPayload.BLOCK, r.player());
-            if (r.state() != SecurityListPayload.UNLISTED && hit(X_REMOVE, y, 14, rx, ry)) return send(SecurityActionPayload.REMOVE, r.player());
+            int l = levelAt(y, rx, ry);
+            if (l >= 0) return send(SecurityActionPayload.SET, r.player(), l);
+            if (r.state() != SecurityListPayload.UNLISTED && hit(X_REMOVE, y, 14, rx, ry)) return send(SecurityActionPayload.REMOVE, r.player(), 0);
         }
         return super.mouseClicked(e, doubleClick);
     }
 
-    private static boolean send(int action, PlayerRef p) {
-        ClientPacketDistributor.sendToServer(new SecurityActionPayload(action, p.id()));
+    private static boolean send(int action, PlayerRef p, int level) {
+        ClientPacketDistributor.sendToServer(new SecurityActionPayload(action, p.id(), level));
         return true;
     }
 

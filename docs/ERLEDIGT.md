@@ -6,6 +6,16 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Geschütztes Netz: fremde Computer und Stufen (Marcel, 27.12.2026)
+
+- [x] Computer und Racks gehören dem, der sie hinstellt (`security/NetOwner`). Darf er nicht ins Netz, verbindet sich das Kabel nicht, und beide Seiten sehen sich nicht (`security/NetGuard`)
+- [x] Ein Sicherheitsblock in einem fremden geschützten Netz ändert dort nichts
+- [x] Vier Stufen je Spieler und für alle anderen: Gesperrt, Hören, Ansehen, Bedienen (`security/SecurityLevel`). Alte Blöcke behalten ihre Liste, alle anderen dürfen dort hören wie bisher
+- [x] Hören: Musik und Daten auf einer Frequenz. Es zählt, wem das Radio oder der Computer gehört
+- [x] Ansehen: Bildschirm und Dateien mit Hinweis „Nur ansehen“; eigene Computer lesen Geräte nur aus (`security/ReadOnlyPeripheral`)
+- [x] Wird jemand herabgestuft, verlieren auch laufende Programme das Gerät sofort
+- [x] Tests `sicherheit_fremder_pc`, `_rauswurf`, `_uebernahme`, `_schleichwege`, `_stufen`, `_alter_block`; Fenster, Kabel und „Nur ansehen“ im Spiel angesehen
+
 ## GPS-Station: Nachbesserungen (Marcel, 27.12.2026)
 
 - [x] Keine Reichweitengrenze mehr: Eine Station gilt in ihrer ganzen Welt. Nether und End brauchen eigene Stationen, dort muss kein Himmel frei sein

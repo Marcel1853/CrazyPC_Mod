@@ -80,6 +80,13 @@ public class ServerRackBlock extends FacingEntityBlock implements ConduitTarget 
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.@Nullable LivingEntity by, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, by, stack);
+        if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof de.marcel1853.crazypc.conduit.WiredNetworks.ComputerContainer cc)
+            cc.setNetOwner(de.marcel1853.crazypc.security.PlayerRef.of(p));
+    }
+
+    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ServerRackBlockEntity(pos, state);
     }

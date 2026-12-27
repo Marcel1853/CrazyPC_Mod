@@ -3,6 +3,9 @@ package de.marcel1853.crazypc.computer;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.security.NetGuard;
+import de.marcel1853.crazypc.security.ReadOnlyPeripheral;
+import de.marcel1853.crazypc.security.SecurityLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
@@ -144,12 +147,15 @@ public abstract class ComputerIO {
             for (int i = 0; i < 6; i++) {
                 Direction d = toWorld(facing, i);
                 Peripheral now = null;
-                if (level.getBlockEntity(host.getBlockPos().relative(d)) instanceof PeripheralProvider pp) {
+                SecurityLevel may = level instanceof net.minecraft.server.level.ServerLevel ? NetGuard.touch(level, host.getBlockPos(), host.getBlockPos().relative(d)) : SecurityLevel.USE;
+                if (may == SecurityLevel.BLOCKED) {
+                    now = null;   // Gerät eines geschützten Netzes, fremder Computer
+                } else if (level.getBlockEntity(host.getBlockPos().relative(d)) instanceof PeripheralProvider pp) {
                     now = pp.getPeripheral(d.getOpposite());
                 } else {   // Kiste, Tank, Stromspeicher … auch aus anderen Mods
                     now = de.marcel1853.crazypc.world.BlockPeripheral.at(level, host.getBlockPos().relative(d), d.getOpposite(), false);
                 }
-                setPeripheral(SIDES[i], now, fireEvents);
+                setPeripheral(SIDES[i], now != null && may == SecurityLevel.VIEW ? new ReadOnlyPeripheral(now) : now, fireEvents);
             }
         }
         scanNetwork(level, fireEvents);
@@ -157,7 +163,7 @@ public abstract class ComputerIO {
 
     private void setPeripheral(String name, Peripheral now, boolean fireEvents) {
         Peripheral old = peripherals.get(name);
-        if (old == now) return;
+        if (old == now || old instanceof ReadOnlyPeripheral && old.equals(now)) return;
         if (old != null) {
             peripherals.remove(name);
             old.detach((Computer) this, name);

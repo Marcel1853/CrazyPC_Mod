@@ -47,6 +47,12 @@ public class MusicRadioBlock extends FacingEntityBlock implements de.marcel1853.
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.@Nullable LivingEntity by, net.minecraft.world.item.ItemStack stack) {
+        super.setPlacedBy(level, pos, state, by, stack);
+        if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof MusicRadioBlockEntity be) be.setOwner(de.marcel1853.crazypc.security.PlayerRef.of(p));
+    }
+
+    @Override
     public boolean connectsPower(BlockState state) {
         return true;
     }

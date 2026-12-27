@@ -13,12 +13,13 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import java.util.UUID;
 
 /** Client → Server: Knopf im offenen Fenster des Sicherheitsblocks. Welcher Block gemeint ist, weiß der Server selbst. */
-public record SecurityActionPayload(int action, UUID player) implements CustomPacketPayload {
-    public static final int ALLOW = 0, BLOCK = 1, REMOVE = 2, MODE = 3;
+public record SecurityActionPayload(int action, UUID player, int level) implements CustomPacketPayload {
+    public static final int SET = 0, REMOVE = 1, OTHERS = 2;
 
     public static final Type<SecurityActionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "security_action"));
     public static final StreamCodec<ByteBuf, SecurityActionPayload> CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, SecurityActionPayload::action, UUIDUtil.STREAM_CODEC, SecurityActionPayload::player, SecurityActionPayload::new);
+            ByteBufCodecs.VAR_INT, SecurityActionPayload::action, UUIDUtil.STREAM_CODEC, SecurityActionPayload::player,
+            ByteBufCodecs.VAR_INT, SecurityActionPayload::level, SecurityActionPayload::new);
 
     public static void handle(SecurityActionPayload p, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer sp) || !(sp.containerMenu instanceof SecurityMenu menu) || !menu.stillValid(sp)) return;
@@ -28,15 +29,15 @@ public record SecurityActionPayload(int action, UUID player) implements CustomPa
 
     private static void apply(ServerPlayer sp, SecurityBlockEntity be, SecurityActionPayload p) {
         switch (p.action()) {
-            case ALLOW, BLOCK -> {
+            case SET -> {
                 // nur Spieler, die online oder schon auf der Liste sind – den Namen liefert der Server, nicht der Client
                 ServerPlayer online = sp.level().getServer().getPlayerList().getPlayer(p.player());
                 SecurityBlockEntity.Entry old = be.entry(p.player());
                 PlayerRef ref = online != null ? PlayerRef.of(online) : old != null ? old.player() : PlayerRef.NONE;
-                be.put(ref, p.action() == ALLOW);
+                be.put(ref, SecurityLevel.of(p.level()));
             }
             case REMOVE -> be.remove(p.player());
-            case MODE -> be.setOpen(!be.isOpen());
+            case OTHERS -> be.setOthers(SecurityLevel.of(p.level()));
             default -> {
             }
         }

@@ -169,6 +169,6 @@ public class ComputerMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return valid.getAsBoolean() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 64;
+        return valid.getAsBoolean() && (!(player instanceof net.minecraft.server.level.ServerPlayer sp) || de.marcel1853.crazypc.security.Security.allowed(sp, pos)) && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 64;
     }
 }

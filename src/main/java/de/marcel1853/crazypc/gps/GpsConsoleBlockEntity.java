@@ -36,7 +36,6 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
     public static final int WARM_TICKS = 6_000;
     /** Strom je Tick: beim Aufwärmen, danach, und je Signalverstärker zusätzlich. */
     public static final int WARM_USE = 300, RUN_USE = 120, AMPLIFIER_USE = 40;
-    public static final int RANGE_PER_AMPLIFIER = 1_500;
 
     public enum Status {
         MISSING("Bauteile fehlen"), OTHER("Hier steht schon ein Steuerpult"), NO_POWER("kein Strom"), WARMING("Atomuhr wärmt auf"),
@@ -85,10 +84,6 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         if (!p.isNone() && level instanceof ServerLevel sl) setNet(NetId.own(sl.getServer(), p.id()));
     }
 
-    public int range() {
-        return check == null ? 0 : check.amplifiers() * RANGE_PER_AMPLIFIER;
-    }
-
     public int warmth() {
         return warm * 100 / WARM_TICKS;
     }
@@ -119,7 +114,7 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         if (ticks++ % 20 == 0) inspect(server());
         if (check == null || status == Status.OTHER) return;
         powered = check.complete() && (!CrazyConfig.energyEnabled() || take((int) powerUse()));
-        warm = Math.clamp(powered ? warm + 1 : warm - 2, 0, WARM_TICKS);
+        warm = Math.clamp(powered ? warm + Math.max(1, check.amplifiers()) : warm - 2, 0, WARM_TICKS);
         show(!check.complete() ? Status.MISSING : !powered ? Status.NO_POWER : warm < WARM_TICKS ? Status.WARMING : sky ? Status.RUNNING : Status.NO_SKY);
         if (powered != loaded && ticks % 20 == 1) load(powered);
         if (ticks % 100 == 0) setChanged();
@@ -154,8 +149,13 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         center = c;
         check = now;
         formed = now.complete();
-        sky = formed && sl.canSeeSky(c.above(GpsPlan.DISH_Y + 1));
+        sky = formed && openSky(sl, c.above(GpsPlan.DISH_Y + 1));
         if (was != formed) shape();
+    }
+
+    /** Im Nether und im End gibt es keinen Himmel, dort läuft die Station überall. */
+    public static boolean openSky(ServerLevel level, BlockPos pos) {
+        return !level.dimensionType().hasSkyLight() || level.canSeeSky(pos);
     }
 
     private List<GpsPortBlockEntity> ports(GpsPlan.Check c) {
@@ -249,9 +249,9 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         } else if (check != null) {
             r.info("Atomuhr", warmth() + " %");
             r.info("Strom", num(stored()) + " FE  −" + num((int) powerUse()) + " FE/t");
-            r.info("Reichweite", num(range()) + " m");
+            r.word("Reichweite", "diese ganze Welt");
             if (!sky) r.text("Über der Schüssel muss der Himmel frei sein.");
-            if (range() == RANGE_PER_AMPLIFIER) r.text("Ein zweiter Signalverstärker über dem ersten verdoppelt die Reichweite.");
+            if (warm < WARM_TICKS && check.amplifiers() < 2) r.text("Mit einem zweiten Signalverstärker über dem ersten wird die Atomuhr doppelt so schnell warm.");
         }
         computerRow(r);
         NetId.rows(r, 1, net, menu.mayEdit(this));
@@ -276,7 +276,6 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         BlockMethods.main(m, c, "isRunning", a -> ret(isRunning()));
         BlockMethods.main(m, c, "getStatus", a -> ret(status.name().toLowerCase(Locale.ROOT)));
         BlockMethods.main(m, c, "getWarmth", a -> ret((double) warmth()));
-        BlockMethods.main(m, c, "getRange", a -> ret((double) range()));
         BlockMethods.main(m, c, "getEnergy", a -> ret((double) stored()));
         BlockMethods.main(m, c, "getEnergyUsage", a -> ret(powered ? powerUse() : 0.0));
         BlockMethods.main(m, c, "getMissing", a -> {

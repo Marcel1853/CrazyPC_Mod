@@ -149,9 +149,10 @@ public final class Hologram {
                     continue;
                 }
                 if (s.fits(now)) continue;
-                out.add(ghost(at, now, s.state()));
                 boolean extra = s.at().equals(GpsPlan.SECOND_AMPLIFIER);
-                if (extra) notes.add(note(at, "Zweiter Signalverstärker: doppelte Reichweite, darf fehlen"));
+                if (extra && now.is(de.marcel1853.crazypc.core.init.ModBlocks.GPS_RAIL.get())) continue;   // Schiene statt zweitem Verstärker ist erlaubt
+                out.add(ghost(at, now, s.state()));
+                if (extra) notes.add(note(at, "Zweiter Signalverstärker: Atomuhr wird doppelt so schnell warm, darf fehlen"));
                 open |= !extra;
                 if (step < 0) count.merge(s.part(), 1, Integer::sum);
             }

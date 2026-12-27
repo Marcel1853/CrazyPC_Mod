@@ -115,6 +115,7 @@ public final class NetDevice implements Peripheral, PowerUser {
     public void start() {
         if (!(owner.netLevel() instanceof ServerLevel)) return;
         active = true;
+        if (config.id() >= 0) networkName();   // Namen belegen, bevor jemand den Block kopiert
         if (kind == NetDeviceKind.BRIDGE) BRIDGES.add(this);
         powered = hasEnergy(usage() * 20);
         updatePool();
@@ -293,11 +294,17 @@ public final class NetDevice implements Peripheral, PowerUser {
     /** Fester Name im Netz, z. B. "nas_0" (Server-Thread vergibt die Nummer beim ersten Bedarf). */
     @Override
     public String networkName() {
-        if (config.id() < 0 && owner.netLevel() instanceof ServerLevel sl) {
+        if (owner.netLevel() instanceof ServerLevel sl && (config.id() < 0 || copied())) {
             config = config.withId(Ids.next(sl.getServer(), "net_" + kind.prefix));
+            copied();   // neuen Namen gleich belegen
             owner.netChanged();
         }
         return mountName();
+    }
+
+    /** Trägt schon ein anderer Block diesen Namen (kopiert mit /clone)? Sonst ist er ab jetzt belegt. */
+    private boolean copied() {
+        return owner instanceof net.minecraft.world.level.block.entity.BlockEntity be && de.marcel1853.crazypc.computer.NetName.taken(be, mountName());
     }
 
     private String mountName() {

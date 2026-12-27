@@ -502,7 +502,6 @@ getTalker()||Name dessen, der gerade hineinspricht, sonst nil|name of whoever is
 isRunning()||sendet die Station?|is the station transmitting?
 getStatus()||running, warming, no_power, no_sky, missing|running, warming, no_power, no_sky, missing
 getWarmth()||wie warm ist die Atomuhr, in Prozent|how warm the atomic clock is, in percent
-getRange()||Reichweite in Blöcken|range in blocks
 getEnergy()||gespeicherter Strom in FE|stored power in FE
 getEnergyUsage()||Verbrauch in FE pro Tick|usage in FE per tick
 getMissing()||fehlende Bauteile: Block → Anzahl|missing parts: block → amount

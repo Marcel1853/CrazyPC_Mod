@@ -25,22 +25,24 @@ Press a button, look at the ground and **right-click**. The blueprint then stand
 
 @items crazypc:gps_foundation crazypc:gps_port crazypc:gps_console crazypc:gps_clock crazypc:gps_amplifier crazypc:gps_rail crazypc:gps_mast crazypc:gps_head crazypc:gps_segment
 
-You can **climb** the upright mast parts. The spot for the second amplifier stays empty if you only use one.
+You can **climb** the upright mast parts.
+
+> Tip: Signal amplifiers and power rails stack by themselves. Right-click anywhere on the column or on the mast next to it, and the next piece goes on top, already facing the right way. If you only use one amplifier, an eighth power rail fills the free spot.
 
 ## Power and data
 Both only go through the **connection block**. It replaces any foundation block, even at a corner, and takes [conduits](leitungen) from every side: from the side, from above and from below.
 
 | State | Power |
 |---|---|
-| Atomic clock warming up (5 minutes) | 300 FE/t |
+| Atomic clock warming up (5 minutes, 2½ with two amplifiers) | 300 FE/t |
 | Station transmitting | 120 FE/t + 40 per amplifier |
 
-If the power fails, the atomic clock cools down again. The **sky** above the dish must be open. As long as the station has power, its area stays loaded.
+If the power fails, the atomic clock cools down again. The **sky** above the dish must be open, except in the Nether and the End where it doesn't matter. As long as the station has power, its area stays loaded.
 
 ## Range and accuracy
-One amplifier reaches **1,500 blocks**, two reach **3,000**. The more stations you receive, the more accurate the position:
+A station reaches its **entire world**, no matter how far away you are. The **Nether and the End** count separately: if you want GPS there too, build stations there. The more stations you receive, the more accurate the position:
 
-| Stations in range | Accuracy |
+| Stations received | Accuracy |
 |---|---|
 | 1 | up to 50 blocks off |
 | 2 | up to 10 blocks off |

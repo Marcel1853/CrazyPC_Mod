@@ -465,7 +465,7 @@
   "desc.crazypc.gps_port": "Strom und Daten für die GPS-Station. Ersetzt ein beliebiges Fundament; Leitungen gehen an jede Seite, auch oben und unten.",
   "desc.crazypc.gps_console": "Steht auf dem Fundament der GPS-Station, zeigt ihren Zustand und fehlende Bauteile. Rechtsklick öffnet das Fenster.",
   "desc.crazypc.gps_clock": "Herz der GPS-Station: steht in der Mitte des Fundaments und muss 5 Minuten aufwärmen.",
-  "desc.crazypc.gps_amplifier": "Kommt über die Atomuhr. Jeder bringt 1 500 Blöcke Reichweite, höchstens zwei.",
+  "desc.crazypc.gps_amplifier": "Kommt über die Atomuhr. Mit einem zweiten wird die Atomuhr doppelt so schnell warm.",
   "desc.crazypc.gps_rail": "Verbindet Signalverstärker und Drehkopf im Mast der GPS-Station.",
   "desc.crazypc.gps_mast": "Gitter für den Mast der GPS-Station, stehend oder als Querstrebe. An stehenden Teilen kannst du hochklettern.",
   "desc.crazypc.gps_head": "Sitzt oben auf dem Mast der GPS-Station und dreht die Schüssel.",

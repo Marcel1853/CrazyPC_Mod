@@ -31,6 +31,11 @@ public class GpsPartBlock extends de.marcel1853.crazypc.port.PortBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        // In der Säule zeigt alles in dieselbe Richtung wie das Teil darunter oder darüber
+        for (Direction d : new Direction[]{Direction.DOWN, Direction.UP}) {
+            BlockState next = ctx.getLevel().getBlockState(ctx.getClickedPos().relative(d));
+            if (next.getBlock() instanceof GpsPartBlock) return defaultBlockState().setValue(FACING, next.getValue(FACING));
+        }
         return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 

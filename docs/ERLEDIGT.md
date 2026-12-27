@@ -6,6 +6,16 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Roboter, Schritt 3 und 4: Module, Funk, Programme (Marcel, 27.12.2026)
+
+- [x] Funkmodul: `enet`, `broadcast` und GPS auf dem Roboter, 128 Blöcke je Modul, Netz-ID des Besitzers (`enet/Radio`, `robot/RobotRadio`)
+- [x] Fernsteuerung `roboter steuern` und Abfrage `roboter status`; der Roboter antwortet und meldet sich von selbst mit Strom, Fächern und Standort
+- [x] Nachrichten, die beim Fahren oder Arbeiten ankommen, gehen nicht mehr verloren
+- [x] Chunk-Loader-Modul: 3 × 3 Chunks, fährt mit, zählt zur Grenze je Spieler
+- [x] Sensor-Modul: `robot.scan` und `robot.getEntities`, Orte aus Sicht des Roboters
+- [x] Fertige Programme `tunnel`, `baum` und `funk`, dazu Blueprint-Bausteine für Roboter und Funk
+- [x] Vier neue Tests; Fernsteuerung, GPS-Standort und Chunk-Loader im Spiel angesehen
+
 ## Roboter, Schritt 2: arbeiten (Marcel, 27.12.2026)
 
 - [x] Abbauen, setzen, aufheben, fallen lassen, Kisten füllen und leeren (`dig`, `place`, `collect`, `drop`, `put`, `take`, `inspect`); Werkzeug nutzt sich ab, schwingt sichtbar, der Block zeigt Risse

@@ -13,6 +13,7 @@ import de.marcel1853.crazypc.computer.ProgramHost;
 import de.marcel1853.crazypc.computer.ProgramMedia;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.item.Media;
+import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.MinecraftServer;
@@ -103,6 +104,8 @@ public final class RobotCore implements ProgramHost {
     private @Nullable Order running;
     private @Nullable RobotWorker work;
     private int left, sinceWork = 100;
+    final RobotRadio radio = new RobotRadio(this);
+    final RobotChunks chunks = new RobotChunks(this);
 
     RobotCore(RobotBlockEntity be) {
         this.be = be;
@@ -122,6 +125,11 @@ public final class RobotCore implements ProgramHost {
         int n = 0;
         for (int i = 0; i < GEAR; i++) if (gear.getItem(i).getItem() instanceof RobotModuleItem m && m.module == kind) n++;
         return n;
+    }
+
+    /** Hält das Chunk-Loader-Modul gerade Chunks geladen? */
+    public boolean chunkLoading() {
+        return chunks.anchor != null;
     }
 
     public int selected() {
@@ -170,6 +178,11 @@ public final class RobotCore implements ProgramHost {
     }
 
     @Override
+    public RobotRadio radio() {
+        return radio;
+    }
+
+    @Override
     public FileSystem.Mount medium(MinecraftServer server) {
         ItemStack s = medium.getItem(0);
         return new DirMount(Ids.driveDir(server, ProgramMedia.idOf(server, s)), Media.of(s).capacity);
@@ -214,6 +227,7 @@ public final class RobotCore implements ProgramHost {
     /** Ergebnis einer Arbeit: true, eine Anzahl oder der Grund, warum es nicht ging. */
     private void finish(Order o, Object result) {
         if (result instanceof String problem) done(o, problem);
+        else if (result instanceof LuaTable t) be.getComputer().queueEvent("robot_done", (double) o.id, true, t);
         else if (result instanceof Integer n) be.getComputer().queueEvent("robot_done", (double) o.id, true, (double) n);
         else done(o, null);
     }
@@ -231,6 +245,8 @@ public final class RobotCore implements ProgramHost {
 
     void tick(ServerLevel level) {
         Computer c = be.getComputer();
+        radio.tick();
+        chunks.tick(level, be.unit().isOn());
         if (!c.isOn()) {
             orders.clear();
             running = null;

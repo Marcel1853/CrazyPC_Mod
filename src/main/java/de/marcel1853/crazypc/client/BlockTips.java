@@ -62,6 +62,8 @@ final class BlockTips {
         for (String s : List.of("computer", "advanced_computer", "tower")) put(s, ComputerBlockEntity.ENERGY_CAPACITY, 2_000, 0, 0, "");
         put("robot", de.marcel1853.crazypc.robot.RobotBlockEntity.CAPACITY, 2_000, 0, 0, "");
         put("robot_battery", de.marcel1853.crazypc.robot.RobotModule.BATTERY_ENERGY, 0, 0, 0, "");
+        put("robot_radio", 0, 0, 0, 0, number(de.marcel1853.crazypc.robot.RobotRadio.USE));
+        put("robot_chunks", 0, 0, 0, 0, number(de.marcel1853.crazypc.robot.RobotModule.CHUNKS_USE));
         put("server_rack", ServerRackBlockEntity.ENERGY_CAPACITY, 8_000, 0, 0, "");
         put("pump", PumpBlockEntity.ENERGY_CAPACITY, 1_000, 0, 0, number(PumpBlockEntity.FE_PER_TICK));
         put("server_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_BASIC));

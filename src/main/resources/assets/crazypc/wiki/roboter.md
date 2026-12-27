@@ -1,7 +1,7 @@
 # Roboter
 Er fährt Block für Block, auch nach oben und unten, und ein Gesicht hat er auch. Du schreibst ein [Programm](lua), steckst es ein, und er macht genau das, was darin steht.
 
-@items crazypc:robot crazypc:robot_battery
+@items crazypc:robot crazypc:robot_battery crazypc:robot_radio crazypc:robot_chunks crazypc:robot_sensor
 
 ## Losfahren
 1. Steck ein Speichermedium in ein [Laufwerk](laufwerk) neben einem [Computer](computer): Diskette, USB-Stick, HDD, SSD oder NVMe.
@@ -46,8 +46,22 @@ Das Werkzeug hängt sichtbar an seiner Seite. Module:
 | Modul | Wirkung |
 |---|---|
 | Akku-Modul | 60.000 FE mehr Speicher je Modul |
+| Funkmodul | Funk mit Computern, Tablets und anderen Robotern, 128 Blöcke weit je Modul |
+| Chunk-Loader-Modul | hält 3 × 3 Chunks um ihn geladen, auch unterwegs |
+| Sensor-Modul | findet Blöcke, Tiere und Monster |
 
-> Noch in Arbeit: Weitere Module kommen als Nächstes.
+## Fertige Programme
+Steck ein Medium ins Laufwerk eines Computers und hol dir ein Programm darauf:
+
+| Befehl | Was der Roboter dann macht |
+|---|---|
+| `roboter neu tunnel` | gräbt einen Gang, kommt zurück und leert sich in die Kiste |
+| `roboter neu baum` | pflanzt Setzlinge, fällt die Bäume und legt das Holz in die Kiste |
+| `roboter neu funk` | lässt sich fernsteuern und schickt Daten zurück |
+
+Beim Tunnel und bei der Baumfarm steht er mit dem Rücken direkt vor einer Kiste. Der Baum braucht vor ihm einen Block Erde. Oben in jeder Datei stehen die Einstellungen, zum Beispiel die Länge des Tunnels. Ändern darfst du natürlich alles.
+
+> Die Baumfarm fällt gerade Stämme wie bei Birke und Fichte. Die Äste großer Eichen bleiben stehen.
 
 ## Strom
 | Was | Kosten |
@@ -56,6 +70,9 @@ Das Werkzeug hängt sichtbar an seiner Seite. Module:
 | eine Drehung | 10 FE |
 | einen Block abbauen oder zuschlagen | 60 FE |
 | setzen, aufheben oder an die Kiste gehen | 10 FE |
+| Blöcke suchen | 20 FE je Block Umkreis |
+| Funkmodul | 5 FE/t je Modul |
+| Chunk-Loader-Modul | 10 FE/t |
 
 Dazu kommt ein wenig Strom, solange das Programm läuft. Voll geladen hat er 100.000 FE. Ist der Akku fast leer, wird sein Gesicht müde.
 
@@ -114,6 +131,56 @@ end
 
 - Spieler, gezähmte Tiere und alles mit Namensschild lässt er in Ruhe.
 - Die Waffe nutzt sich ab, die Beute kommt in seine Fächer.
+
+## Fernsteuern
+1. Steck dem Roboter ein **Funkmodul** ein und starte auf ihm das Programm `funk` (siehe oben).
+2. Dein Computer braucht ein [Funkgerät](funk). Mit dem [Tablet](tablet) geht es dann auch unterwegs.
+3. Tipp am Computer `roboter steuern`. Die Tasten stehen auf dem Bildschirm.
+
+Gibt es mehrere Roboter, nimm die Nummer dazu: `roboter steuern 12`. Drückst du eine Taste, macht der Roboter **einen** Schritt und meldet, ob es geklappt hat.
+
+Er hört nur auf Geräte mit deiner **Netz-ID**. Zusätzlich kannst du oben in der Datei einen Schlüssel eintragen und ihn am Computer dahinter schreiben: `roboter steuern 12 geheim`.
+
+Die Reichweite zählt beim Sender. Damit der Roboter von weit weg antworten kann, braucht er mehrere Funkmodule, oder es steht eine Antenne dazwischen.
+
+## Daten zurückschicken
+`roboter status` fragt den Roboter nach Strom, vollen Fächern, Blickrichtung und Standort. Beim Fernsteuern meldet er sich außerdem von selbst, alle 10 Sekunden. Wie oft, stellst du oben in der Datei mit `melden` ein.
+
+Den Standort kennt er nur mit [GPS](gps). Ohne laufende Station bleibt er unbekannt.
+
+In eigenen Programmen schickst du, was du willst. Auf dem Roboter:
+```lua
+enet.open()
+while true do
+  enet.broadcast(robot.getStatus(), "standort")
+  sleep(10)
+end
+```
+Am Computer:
+```lua
+enet.open()
+while true do
+  local von, s = enet.receive("standort")
+  print(von, s.energy, s.x, s.y, s.z)
+end
+```
+Nachrichten, die beim Fahren oder Arbeiten ankommen, gehen nicht verloren. Dein Programm bekommt sie danach. Mehr dazu unter [enet](enet).
+
+## Suchen
+```lua
+local erze = robot.scan(8, "#c:ores")
+if erze and erze[1] then
+  local e = erze[1]
+  print(e.name, e.front, e.right, e.up)
+end
+```
+Mit dem **Sensor-Modul** findet `robot.scan` Blöcke bis 8 weit, die nächsten zuerst. `front`, `right` und `up` sagen, wie viele Blöcke es nach vorn, rechts und oben sind, negative Zahlen zeigen in die andere Richtung. `robot.getEntities(16, "monster")` findet Monster, mit `"animal"` sind es Tiere und mit `"item"` herumliegende Items. Spieler verrät er nicht.
+
+## Unterwegs wach bleiben
+Mit dem **Chunk-Loader-Modul** fährt er auch dort weiter, wo gerade kein Spieler ist. Es arbeitet nur, solange das Programm läuft und Strom da ist, und zählt wie ein Gerät zu deiner Grenze für Chunk-Loader. Ist sie erreicht, steht es in den Logs.
+
+## Mit Blueprint
+Im [Blueprint-Editor](blueprint) gibt es Bausteine für den Roboter und für Funk. Speichere den Plan auf dem Medium als `robot`, dann entsteht daraus die `robot.lua`.
 
 ## Wo er nicht darf
 Der Roboter handelt im Namen dessen, der ihn hingestellt hat. Was du dort nicht darfst, darf er auch nicht:
@@ -179,5 +246,5 @@ Andere Farbtöne gibst du dahinter an: `robot.face(auf, {["3"] = 0xFF66CC})`. Au
 - Nach dem Laden der Welt startet ein laufendes Programm wieder von vorn. Was es sich merken soll, schreibst du mit [fs](fs) auf das Medium.
 - Bricht das Programm mit einem Fehler ab, zeigt er das Fehlergesicht. Der Grund steht in den Logs.
 - Geräte neben dem Roboter erreicht dein Programm wie am Computer, siehe [Peripherie](peripherie).
-- Fährt er aus dem geladenen Gebiet, bleibt er am Rand stehen. Ein [Chunk-Anker](chunk_anker) hält das Gebiet wach.
+- Fährt er aus dem geladenen Gebiet, bleibt er am Rand stehen. Dagegen hilft das Chunk-Loader-Modul oder ein [Chunk-Anker](chunk_anker).
 - Beim Abbauen fällt alles heraus, was in ihm steckt.

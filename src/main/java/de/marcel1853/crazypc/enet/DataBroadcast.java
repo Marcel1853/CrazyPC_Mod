@@ -60,20 +60,20 @@ public final class DataBroadcast {
 
     /** An alle Computer in Reichweite, die die Frequenz abhören: Ereignis broadcast_message. */
     static void send(Computer from, int frequency, Object data, Random random) {
-        Collection<RadioBlockEntity> own = EnetNetwork.radiosOf(from);
+        Collection<Radio> own = EnetNetwork.radiosOf(from);
         EnetNetwork.Message m = EnetNetwork.message(from.getId(), -1, null, PROTOCOL, EnetState.of(from).key);
-        List<RadioBlockEntity> reached = EnetNetwork.reach(own, m, false);
-        List<RadioBlockEntity> senders = reached.stream().filter(r -> own.contains(r) || r.forwards(m)).toList();
-        senders.forEach(RadioBlockEntity::markOnAir);
+        List<Radio> reached = EnetNetwork.reach(own, m, false);
+        List<Radio> senders = reached.stream().filter(r -> own.contains(r) || r.forwards(m)).toList();
+        senders.forEach(Radio::markOnAir);
         Map<Computer, Double> best = new HashMap<>();
         List<de.marcel1853.crazypc.security.SecurityBlockEntity> locks = EnetCrypt.locks(from);
-        for (RadioBlockEntity r : reached) {
+        for (Radio r : reached) {
             for (Computer c : r.computers()) {
                 State st = STATES.get(c);
                 if (c == from || !c.isOn() || st == null || !st.open.contains(frequency)) continue;
                 if (!Security.hears(r.getLevel(), locks, c.host.getBlockPos(), Security.ownerOf(r.getLevel(), c.host.getBlockPos()))) continue;
                 double q = 0;
-                for (RadioBlockEntity s : senders) {
+                for (Radio s : senders) {
                     if (s != r) q = Math.max(q, quality(s.kind(), s.getBlockPos(), s.range(), r.kind(), r.getBlockPos()));
                 }
                 // Beide Computer hängen am selben Funkgerät

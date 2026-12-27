@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "G": "minecraft:spyglass",
+    "H": "crazypc:microchip",
+    "S": "#c:ingots/silver"
+  },
+  "pattern": [
+    "EGE",
+    "H1H",
+    "ESE"
+  ],
+  "result": {
+    "id": "crazypc:robot_sensor"
+  }
+}

@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.enet;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetworkApi;
 import de.marcel1853.crazypc.computer.Peripheral;
+import de.marcel1853.crazypc.computer.ProgramHost;
 import de.marcel1853.crazypc.security.SecurityBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -34,7 +35,7 @@ public final class EnetNetwork {
     private EnetNetwork() {
     }
 
-    private static final Map<ResourceKey<Level>, Set<RadioBlockEntity>> RADIOS = new ConcurrentHashMap<>();
+    private static final Map<ResourceKey<Level>, Set<Radio>> RADIOS = new ConcurrentHashMap<>();
     private static final AtomicLong NEXT_ID = new AtomicLong();
 
     /** Eine Nachricht; {@code target} &lt; 0 = an alle. */
@@ -54,38 +55,40 @@ public final class EnetNetwork {
         return new Message(NEXT_ID.incrementAndGet(), from.getId(), target, payload, protocol, EnetState.of(from).key, EnetCrypt.locks(from));
     }
 
-    static void add(RadioBlockEntity r) {
+    public static void add(Radio r) {
         RADIOS.computeIfAbsent(r.dimension(), k -> ConcurrentHashMap.newKeySet()).add(r);
     }
 
-    static void remove(RadioBlockEntity r) {
-        Set<RadioBlockEntity> set = RADIOS.get(r.dimension());
+    public static void remove(Radio r) {
+        Set<Radio> set = RADIOS.get(r.dimension());
         if (set != null) set.remove(r);
     }
 
     /** Andere laufende Ender-Sender dieses Netzes in allen Dimensionen (geladene). */
-    static int otherEnders(RadioBlockEntity self) {
+    static int otherEnders(Radio self) {
         int n = 0;
-        for (Set<RadioBlockEntity> set : RADIOS.values()) for (RadioBlockEntity r : set) if (r != self && r.kind() == RadioKind.ENDER && r.isActive() && r.net().equals(self.net())) n++;
+        for (Set<Radio> set : RADIOS.values()) for (Radio r : set) if (r != self && r.kind() == RadioKind.ENDER && r.isActive() && r.net().equals(self.net())) n++;
         return n;
     }
 
     /** Andere laufende Funkgeräte dieses Netzes in Reichweite (gleiche Dimension). */
-    static int inRange(RadioBlockEntity self) {
+    static int inRange(Radio self) {
         int n = 0;
         double max = (double) self.range() * self.range();
-        for (RadioBlockEntity r : RADIOS.getOrDefault(self.dimension(), Set.of())) {
+        for (Radio r : RADIOS.getOrDefault(self.dimension(), Set.of())) {
             if (r != self && r.isActive() && r.net().equals(self.net()) && r.getBlockPos().distSqr(self.getBlockPos()) <= max) n++;
         }
         return n;
     }
 
     /** Aktive Funkgeräte, die an einem Computer hängen (an einer Seite oder übers Kabel). */
-    public static List<RadioBlockEntity> radiosOf(Computer c) {
-        Set<RadioBlockEntity> out = new LinkedHashSet<>();
+    public static List<Radio> radiosOf(Computer c) {
+        Set<Radio> out = new LinkedHashSet<>();
         for (Peripheral p : c.getPeripherals().values()) {
-            if (p instanceof RadioBlockEntity r && !r.isRemoved() && r.isActive()) out.add(r);
+            if (p instanceof Radio r && r.isActive()) out.add(r);
         }
+        ProgramHost robot = c.host.program();
+        if (robot != null && robot.radio() != null && robot.radio().isActive()) out.add(robot.radio());
         return new ArrayList<>(out);
     }
 
@@ -96,23 +99,23 @@ public final class EnetNetwork {
     }
 
     /** Alle Geräte, die die Nachricht erreicht, in der Reihenfolge, in der sie sie bekommen (Startgeräte zuerst). */
-    public static List<RadioBlockEntity> reach(Collection<RadioBlockEntity> origins, Message m) {
+    public static List<Radio> reach(Collection<Radio> origins, Message m) {
         return reach(origins, m, true);
     }
 
     /** Wie oben; {@code otherDims} false = in der Dimension bleiben (kostet dann nie Treibstoff). */
-    public static List<RadioBlockEntity> reach(Collection<RadioBlockEntity> origins, Message m, boolean otherDims) {
-        List<RadioBlockEntity> out = new ArrayList<>();
-        Set<RadioBlockEntity> seen = new HashSet<>();
+    public static List<Radio> reach(Collection<Radio> origins, Message m, boolean otherDims) {
+        List<Radio> out = new ArrayList<>();
+        Set<Radio> seen = new HashSet<>();
         Set<ResourceKey<Level>> dims = new HashSet<>();
-        ArrayDeque<RadioBlockEntity> queue = new ArrayDeque<>();
-        for (RadioBlockEntity o : origins) {
+        ArrayDeque<Radio> queue = new ArrayDeque<>();
+        for (Radio o : origins) {
             if (o.isActive() && seen.add(o)) {
                 queue.add(o);
                 dims.add(o.dimension());
             }
         }
-        ArrayDeque<RadioBlockEntity> gates = new ArrayDeque<>();   // Ender-Sender, die noch in ihre Zielwelt senden dürfen
+        ArrayDeque<Radio> gates = new ArrayDeque<>();   // Ender-Sender, die noch in ihre Zielwelt senden dürfen
         while (true) {
             if (queue.isEmpty()) {
                 // Erst wenn in den erreichten Welten nichts mehr zu tun ist, kostet es Treibstoff
@@ -120,12 +123,12 @@ public final class EnetNetwork {
                 otherWorld(gates.poll(), dims, seen, queue);
                 continue;
             }
-            RadioBlockEntity r = queue.poll();
+            Radio r = queue.poll();
             out.add(r);
             if (!origins.contains(r) && !r.forwards(m)) continue;
-            Set<RadioBlockEntity> here = RADIOS.get(r.dimension());
+            Set<Radio> here = RADIOS.get(r.dimension());
             if (here != null) {
-                for (RadioBlockEntity o : here) {
+                for (Radio o : here) {
                     if (seen.contains(o) || !o.isActive() || !o.net().equals(r.net())) continue;
                     if (!reaches(r.kind(), r.getBlockPos(), r.range(), o.kind(), o.getBlockPos())) continue;
                     seen.add(o);
@@ -138,21 +141,21 @@ public final class EnetNetwork {
     }
 
     /** Hat eine Nachricht an einen bestimmten Computer ihn schon erreicht? */
-    private static boolean arrived(Set<RadioBlockEntity> seen, Message m) {
+    private static boolean arrived(Set<Radio> seen, Message m) {
         if (m.target() < 0) return false;
-        for (RadioBlockEntity r : seen) for (Computer c : r.computers()) if (accepts(c, m)) return true;
+        for (Radio r : seen) for (Computer c : r.computers()) if (accepts(c, m)) return true;
         return false;
     }
 
     /** Ein Ender-Sender sendet in seine Zielwelt: einmal Treibstoff je Nachricht, und nur, wenn dort jemand empfängt. */
-    private static void otherWorld(RadioBlockEntity r, Set<ResourceKey<Level>> dims, Set<RadioBlockEntity> seen, ArrayDeque<RadioBlockEntity> queue) {
+    private static void otherWorld(Radio r, Set<ResourceKey<Level>> dims, Set<Radio> seen, ArrayDeque<Radio> queue) {
         ResourceKey<Level> target = r.target();
         if (target == null || dims.contains(target)) return;
-        List<RadioBlockEntity> enders = new ArrayList<>();
-        for (RadioBlockEntity o : RADIOS.getOrDefault(target, Set.of())) if (o.kind() == RadioKind.ENDER && o.isActive() && o.net().equals(r.net())) enders.add(o);
+        List<Radio> enders = new ArrayList<>();
+        for (Radio o : RADIOS.getOrDefault(target, Set.of())) if (o.kind() == RadioKind.ENDER && o.isActive() && o.net().equals(r.net())) enders.add(o);
         if (enders.isEmpty() || !r.payFuel()) return;
         dims.add(target);
-        for (RadioBlockEntity o : enders) if (seen.add(o)) queue.add(o);
+        for (Radio o : enders) if (seen.add(o)) queue.add(o);
     }
 
     /** Nimmt der Computer diese Nachricht an? (an, enet geöffnet, Empfänger passt, kann sie entschlüsseln) */
@@ -167,11 +170,11 @@ public final class EnetNetwork {
      *
      * @return Anzahl der Computer, die sie bekommen haben
      */
-    public static int transmit(@Nullable Computer from, Collection<RadioBlockEntity> origins, Message m, boolean store) {
-        List<RadioBlockEntity> reached = reach(origins, m);
+    public static int transmit(@Nullable Computer from, Collection<Radio> origins, Message m, boolean store) {
+        List<Radio> reached = reach(origins, m);
         Set<Computer> got = new HashSet<>();
         boolean toTarget = false;
-        for (RadioBlockEntity r : reached) {
+        for (Radio r : reached) {
             for (Computer c : r.computers()) {
                 if (c == from || !accepts(c, m) || !got.add(c)) continue;
                 c.queueEvent("enet_message", (double) m.sender(), NetworkApi.copy(m.payload()), m.protocol(), m.encrypted());
@@ -179,8 +182,8 @@ public final class EnetNetwork {
             }
         }
         if (store && m.target() >= 0 && !toTarget) {
-            RadioBlockEntity box = null;
-            for (RadioBlockEntity r : reached) {
+            Radio box = null;
+            for (Radio r : reached) {
                 if (r.kind().chunkLoader && (origins.contains(r) || r.forwards(m))) box = r;
             }
             if (box != null) box.storeMail(m);
@@ -192,17 +195,17 @@ public final class EnetNetwork {
     public static Set<Computer> linked(Computer from, String protocol) {
         Message m = message(from, -1, null, protocol);
         Set<Computer> out = new HashSet<>();
-        for (RadioBlockEntity r : reach(radiosOf(from), m)) {
+        for (Radio r : reach(radiosOf(from), m)) {
             for (Computer c : r.computers()) if (c != from && c.isOn() && EnetCrypt.readable(m, c)) out.add(c);
         }
         return out;
     }
 
     /** Computer in Reichweite, die das Protokoll anbieten (enet.host); hostname null = alle. */
-    public static List<Integer> lookup(Computer from, Collection<RadioBlockEntity> origins, Message m, @Nullable String hostname) {
+    public static List<Integer> lookup(Computer from, Collection<Radio> origins, Message m, @Nullable String hostname) {
         List<Integer> out = new ArrayList<>();
         Set<Computer> seen = new HashSet<>();
-        for (RadioBlockEntity r : reach(origins, m)) {
+        for (Radio r : reach(origins, m)) {
             for (Computer c : r.computers()) {
                 if (c == from || !c.isOn() || !seen.add(c)) continue;
                 EnetState st = EnetState.of(c);

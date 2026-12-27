@@ -31,7 +31,7 @@ public final class EnetApi {
         reg(api, "isAvailable", (s, a) -> c.callMain(() -> ret(!EnetNetwork.radiosOf(c).isEmpty())));
         reg(api, "getRange", (s, a) -> c.callMain(() -> {
             int best = 0;
-            for (RadioBlockEntity r : EnetNetwork.radiosOf(c)) best = Math.max(best, r.range());
+            for (Radio r : EnetNetwork.radiosOf(c)) best = Math.max(best, r.range());
             return ret((double) best);
         }));
         reg(api, "open", (s, a) -> c.callMain(() -> {

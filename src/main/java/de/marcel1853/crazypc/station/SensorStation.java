@@ -10,23 +10,12 @@ import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import de.marcel1853.crazypc.port.ValueInput;
 import de.marcel1853.crazypc.port.ValueOutput;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -39,7 +28,7 @@ import java.util.function.Predicate;
 public class SensorStation extends StationBlockEntity implements DevicePanel {
     /** Namen der Mondphasen, 0 = Vollmond. */
     private static final String[] MOON = {"full_moon", "waning_gibbous", "third_quarter", "waning_crescent", "new_moon", "waxing_crescent", "first_quarter", "waxing_gibbous"};
-    public static final int MAX_SCAN = 10, SCAN_TIME = 60, MAX_RESULTS = 256, MAX_ENTITIES = 100;
+    public static final int MAX_SCAN = 10, SCAN_TIME = 60;
     private static final double USAGE = 3;
 
     private int watch = 16;
@@ -137,7 +126,7 @@ public class SensorStation extends StationBlockEntity implements DevicePanel {
             }
             return ret(t);
         });
-        BlockMethods.main(m, c, "getEntities", a -> ret(entities(optNumber(a, 0, "getEntities", 16), optString(a, 1, "getEntities", null))));
+        BlockMethods.main(m, c, "getEntities", a -> ret(SensorScan.entities(server(), worldPosition, optNumber(a, 0, "getEntities", 16), optString(a, 1, "getEntities", null))));
         BlockMethods.main(m, c, "setWatchRange", a -> {
             watch = (int) Math.max(1, Nearby.range(checkNumber(a, 0, "setWatchRange")));
             setChanged();
@@ -149,38 +138,6 @@ public class SensorStation extends StationBlockEntity implements DevicePanel {
         return m;
     }
 
-    private static String kind(Entity e) {
-        return e instanceof Enemy ? "monster" : e instanceof Animal ? "animal" : e instanceof ItemEntity ? "item" : e instanceof LivingEntity ? "other" : "object";
-    }
-
-    /** Tiere, Monster und Gegenstände, die nächsten zuerst; Spieler gibt es nur über getPlayers. */
-    private LuaTable entities(double range, String only) {
-        double r = Nearby.range(range);
-        List<Entity> all = server().getEntities((Entity) null, new AABB(worldPosition).inflate(r),
-                e -> !(e instanceof Player) && !e.isInvisible() && Nearby.near(worldPosition, e, r) && (only == null || only.equals(kind(e)) || only.equals(id(e))));
-        all.sort(Comparator.comparingDouble(e -> e.distanceToSqr(Vec3.atCenterOf(worldPosition))));
-        LuaTable t = new LuaTable();
-        int i = 1;
-        for (Entity e : all.subList(0, Math.min(all.size(), MAX_ENTITIES))) {
-            LuaTable x = Nearby.place(worldPosition, e.blockPosition());
-            x.put("name", id(e));
-            x.put("kind", kind(e));
-            x.put("displayName", e.getDisplayName().getString());
-            if (e instanceof LivingEntity l) {
-                x.put("health", (double) l.getHealth());
-                x.put("maxHealth", (double) l.getMaxHealth());
-                x.put("baby", l.isBaby());
-            }
-            if (e instanceof ItemEntity item) x.put("count", (double) item.getItem().getCount());
-            t.set(i++, x);
-        }
-        return t;
-    }
-
-    private static String id(Entity e) {
-        return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
-    }
-
     /** Würfel um die Station absuchen; nur geladene Chunks, die nächsten Treffer zuerst. */
     private Object[] scan(int radius, String what) {
         if (radius < 1 || radius > MAX_SCAN) throw new LuaError(tr("Umkreis der Suche: 1 bis ") + MAX_SCAN);
@@ -188,26 +145,8 @@ public class SensorStation extends StationBlockEntity implements DevicePanel {
         if (scanning()) return ret(null, tr("Die letzte Suche läuft noch"));
         scanUntil = server().getGameTime() + SCAN_TIME;
         scanPower = 10 * radius;
-        List<BlockPos> found = new ArrayList<>();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                p.setWithOffset(worldPosition, x, 0, z);
-                if (!server().isLoaded(p)) continue;
-                for (int y = -radius; y <= radius; y++) {
-                    p.setWithOffset(worldPosition, x, y, z);
-                    if (!p.equals(worldPosition) && wanted.test(server().getBlockState(p))) found.add(p.immutable());
-                }
-            }
-        }
-        found.sort(Comparator.comparingDouble(q -> q.distSqr(worldPosition)));
-        LuaTable t = new LuaTable();
-        for (int i = 0; i < Math.min(found.size(), MAX_RESULTS); i++) {
-            LuaTable e = Nearby.place(worldPosition, found.get(i));
-            e.put("name", BuiltInRegistries.BLOCK.getKey(server().getBlockState(found.get(i)).getBlock()).toString());
-            t.set(i + 1, e);
-        }
-        return ret(t, (double) found.size());
+        List<BlockPos> found = SensorScan.find(server(), worldPosition, radius, wanted);
+        return ret(SensorScan.table(server(), worldPosition, found), (double) found.size());
     }
 
     @Override

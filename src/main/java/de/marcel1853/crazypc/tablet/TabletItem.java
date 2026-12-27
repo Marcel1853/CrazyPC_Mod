@@ -6,7 +6,7 @@ import de.marcel1853.crazypc.block.ServerRackBlock;
 import de.marcel1853.crazypc.block.ServerRackBlockEntity;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.enet.EnetNetwork;
-import de.marcel1853.crazypc.enet.RadioBlockEntity;
+import de.marcel1853.crazypc.enet.Radio;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.ChatFormatting;
@@ -131,7 +131,7 @@ public class TabletItem extends de.marcel1853.crazypc.port.PortItem {
         if (unit == null) return null;
         Computer c = unit.getComputer();
         if (!c.isOn() || c.getId() != link.computer()) return null;
-        for (RadioBlockEntity r : EnetNetwork.reach(EnetNetwork.radiosOf(c), EnetNetwork.message(c.getId(), -1, null, "tablet", null), false)) {
+        for (Radio r : EnetNetwork.reach(EnetNetwork.radiosOf(c), EnetNetwork.message(c.getId(), -1, null, "tablet", null), false)) {
             double range = r.range();
             if (p.distanceToSqr(Vec3.atCenterOf(r.getBlockPos())) <= range * range) return unit;
         }

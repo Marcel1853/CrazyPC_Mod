@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.robot;
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.computer.ProgramHost;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.enet.EnetNetwork;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -44,10 +45,24 @@ public class RobotBlockEntity extends ComputerBlockEntity {
     /** Einen Block weiter: Der neue Block übernimmt alles, der alte bleibt leer und verschwindet. */
     void takeOver(RobotBlockEntity old) {
         super.takeOver(old);
+        EnetNetwork.remove(core.radio);
         core = old.core;
         old.core = new RobotCore(old);
         core.be = this;
+        EnetNetwork.add(core.radio);
         setChanged();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) EnetNetwork.add(core.radio);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && !level.isClientSide()) EnetNetwork.remove(core.radio);
     }
 
     static void robotTick(Level level, BlockPos pos, BlockState state, RobotBlockEntity be) {
@@ -81,6 +96,7 @@ public class RobotBlockEntity extends ComputerBlockEntity {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level != null) {
+            if (level instanceof ServerLevel sl) core.chunks.release(sl);
             Containers.dropContents(level, pos, core.items);
             Containers.dropContents(level, pos, core.gear);
             Containers.dropContents(level, pos, core.medium);
@@ -111,6 +127,8 @@ public class RobotBlockEntity extends ComputerBlockEntity {
         save(out, "Gear", core.gear);
         save(out, "Medium", core.medium);
         out.putInt("Selected", core.selected);
+        if (core.radio.net != null) out.putString("Net", core.radio.net);
+        if (core.chunks.anchor != null) out.putLong("ChunkAnchor", core.chunks.anchor.asLong());
     }
 
     private static void save(ValueOutput out, String key, SimpleContainer c) {
@@ -133,6 +151,9 @@ public class RobotBlockEntity extends ComputerBlockEntity {
         load(in, "Medium", core.medium);
         load(in, "Gear", core.gear);   // vor dem Strom: Akku-Module vergrößern den Speicher
         core.selected = Math.clamp(in.getIntOr("Selected", 0), 0, RobotCore.ITEMS - 1);
+        core.radio.net = in.getString("Net").orElse(null);
+        long anchor = in.getLongOr("ChunkAnchor", Long.MIN_VALUE);
+        core.chunks.anchor = anchor == Long.MIN_VALUE ? null : BlockPos.of(anchor);
         super.loadAdditional(in);
     }
 

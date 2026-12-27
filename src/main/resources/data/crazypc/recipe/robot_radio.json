@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "L": "minecraft:lightning_rod",
+    "S": "#c:ingots/silver"
+  },
+  "pattern": [
+    "ELE",
+    "H1H",
+    "ESE"
+  ],
+  "result": {
+    "id": "crazypc:robot_radio"
+  }
+}

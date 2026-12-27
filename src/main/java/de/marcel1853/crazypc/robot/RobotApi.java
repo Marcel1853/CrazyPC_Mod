@@ -6,9 +6,12 @@ import static de.marcel1853.crazypc.lua.Args.*;
 import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Apis;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.enet.NetId;
+import de.marcel1853.crazypc.gps.GpsNetwork;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.station.Nearby;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +27,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Lua-API {@code robot}; es gibt sie nur auf Robotern. Das Warten auf das Ende einer Bewegung steht in rom/apis/robot.lua. */
 public final class RobotApi {
     static final List<String> MOVES = List.of("forward", "back", "up", "down", "turnLeft", "turnRight");
-    private static final List<String> WORK = List.of("dig", "place", "put", "take", "drop", "collect", "attack");
+    private static final List<String> WORK = List.of("dig", "place", "put", "take", "drop", "collect", "attack", "scan");
     private static final List<String> SIDES = List.of("left", "right", "back");
     private static final AtomicInteger NEXT = new AtomicInteger();
 
@@ -44,6 +47,14 @@ public final class RobotApi {
         api.put("start", LuaFunction.of("start", (s, a) -> {
             String what = checkString(a, 0, "start");
             if (!MOVES.contains(what) && !WORK.contains(what)) throw new LuaError(tr("Diese Bewegung gibt es nicht: ") + what);
+            if (what.equals("scan")) {
+                String wanted = optString(a, 1, what, "#c:ores");
+                int radius = optInt(a, 2, what, RobotSensor.MAX), id = NEXT.incrementAndGet();
+                Nearby.block(wanted);   // falschen Namen sofort melden
+                if (radius < 1 || radius > RobotSensor.MAX) throw new LuaError(tr("Umkreis der Suche: 1 bis ") + RobotSensor.MAX);
+                c.runMain(() -> core(c).order(new RobotCore.Order(id, what, wanted, radius)));
+                return ret((double) id);
+            }
             String dir = MOVES.contains(what) || what.equals("collect") ? null : optString(a, 1, what, "front");
             if (dir != null) direction(Direction.NORTH, dir);   // falsche Richtung sofort melden
             int count = Math.max(1, optInt(a, 2, what, 64)), id = NEXT.incrementAndGet();
@@ -66,6 +77,19 @@ public final class RobotApi {
             BlockPos at = be.getBlockPos().relative(direction(be.getFacing(), optString(a, 0, "inspect", "front")));
             return ret(!be.getLevel().isLoaded(at) || be.getLevel().getBlockState(at).isAir() ? null : BlockMethods.describe(be.getLevel(), at));
         });
+        BlockMethods.main(api, c, "getEntities", a -> {
+            RobotCore core = core(c);
+            Object found = RobotSensor.entities((ServerLevel) core.be.getLevel(), core, Nearby.range(optNumber(a, 0, "getEntities", RobotSensor.RANGE)), optString(a, 1, "getEntities", null));
+            return found instanceof String ? ret(false, found) : ret(found);
+        });
+        BlockMethods.main(api, c, "getStatus", a -> ret(status(c)));
+        BlockMethods.main(api, c, "getNet", a -> ret(core(c).radio.net()));
+        BlockMethods.main(api, c, "setNet", a -> {
+            core(c).radio.net = a.length == 0 || a[0] == null ? null : NetId.clean(checkString(a, 0, "setNet"));
+            core(c).be.setChanged();
+            return ret();
+        });
+        BlockMethods.main(api, c, "isChunkLoaded", a -> ret(core(c).chunks.active()));
         BlockMethods.main(api, c, "getFacing", a -> ret(core(c).be.getFacing().getName()));
         BlockMethods.main(api, c, "getEnergy", a -> ret((double) core(c).be.getEnergyStored()));
         BlockMethods.main(api, c, "getMaxEnergy", a -> ret((double) core(c).be.energyCapacity()));
@@ -92,6 +116,27 @@ public final class RobotApi {
             return ret(t);
         }));
         return api;
+    }
+
+    /** Alles Wichtige auf einmal, z. B. zum Funken; der Standort nur mit GPS-Empfang. */
+    private static LuaTable status(Computer c) {
+        RobotCore core = core(c);
+        LuaTable t = new LuaTable();
+        int used = 0;
+        for (int i = 0; i < RobotCore.ITEMS; i++) if (!core.items.getItem(i).isEmpty()) used++;
+        t.put("id", (double) c.getId());
+        t.put("energy", (double) core.be.getEnergyStored());
+        t.put("maxEnergy", (double) core.be.energyCapacity());
+        t.put("facing", core.be.getFacing().getName());
+        t.put("usedSlots", (double) used);
+        t.put("mood", core.mood);
+        GpsNetwork.Fix f = GpsNetwork.locate(c);
+        if (f == null) return t;
+        t.put("x", (double) f.x());
+        t.put("y", (double) f.y());
+        t.put("z", (double) f.z());
+        t.put("error", (double) f.error());
+        return t;
     }
 
     private static int slot(Object[] a, int i, String fname) {

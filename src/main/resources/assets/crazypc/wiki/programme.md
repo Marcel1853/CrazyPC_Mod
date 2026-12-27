@@ -57,6 +57,7 @@ Als Adresse geht ein Pastebin-Code, eine GitHub-Seite oder kurz `nutzer/projekt/
 | `redstone` | zeigt alle Redstone-Ein- und -Ausgänge |
 | `grafik [seite]` | kleine Vorführung der [Grafikkarte](gpu) |
 | `musik [datei]` | Musik-Player, braucht eine [Soundkarte](soundkarte) |
+| `roboter neu`, `roboter status`, `roboter steuern` | Programme, Daten und Fernsteuerung für den [Roboter](roboter) |
 | `tv senden <frequenz>` / `tv <frequenz>` | bewegte Bilder über Funk senden und ansehen, siehe [broadcast](broadcast) |
 | `tuer [autostart]` | steuert Kartenleser und Nummernpad, siehe [Keycard und Nummernpad](tueren) |
 | `drucken <datei> [kopien]`, `faxen <nummer> <datei>` | druckt oder faxt eine Datei, siehe [Drucker und Fax](drucker) |

@@ -168,6 +168,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ROBOT = ITEMS.registerSimpleBlockItem(ModBlocks.ROBOT, p -> p.rarity(Rarity.UNCOMMON));
     public static final DeferredItem<de.marcel1853.crazypc.robot.RobotModuleItem> ROBOT_BATTERY = ITEMS.registerItem("robot_battery",
             p -> new de.marcel1853.crazypc.robot.RobotModuleItem(p, de.marcel1853.crazypc.robot.RobotModule.BATTERY), p -> p.stacksTo(16));
+    public static final DeferredItem<de.marcel1853.crazypc.robot.RobotModuleItem> ROBOT_RADIO = ITEMS.registerItem("robot_radio",
+            p -> new de.marcel1853.crazypc.robot.RobotModuleItem(p, de.marcel1853.crazypc.robot.RobotModule.RADIO), p -> p.stacksTo(16));
+    public static final DeferredItem<de.marcel1853.crazypc.robot.RobotModuleItem> ROBOT_CHUNKS = ITEMS.registerItem("robot_chunks",
+            p -> new de.marcel1853.crazypc.robot.RobotModuleItem(p, de.marcel1853.crazypc.robot.RobotModule.CHUNKS), p -> p.stacksTo(16));
+    public static final DeferredItem<de.marcel1853.crazypc.robot.RobotModuleItem> ROBOT_SENSOR = ITEMS.registerItem("robot_sensor",
+            p -> new de.marcel1853.crazypc.robot.RobotModuleItem(p, de.marcel1853.crazypc.robot.RobotModule.SENSOR), p -> p.stacksTo(16));
     /** Karte für den Sicherheitsblock, an einen Spieler gebunden. */
     public static final DeferredItem<de.marcel1853.crazypc.security.SecurityCardItem> SECURITY_CARD = ITEMS.registerItem("security_card", de.marcel1853.crazypc.security.SecurityCardItem::new, p -> p.stacksTo(16));
     public static final DeferredItem<de.marcel1853.crazypc.item.DimensionShardItem> DIMENSION_SHARD = ITEMS.registerItem("dimension_shard", de.marcel1853.crazypc.item.DimensionShardItem::new, p -> p);

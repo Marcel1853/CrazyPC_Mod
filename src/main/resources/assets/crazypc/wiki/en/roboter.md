@@ -1,7 +1,7 @@
 # Robot
 It drives block by block, up and down as well, and it has a face too. Write a [program](lua), insert it, and it does exactly what the program says.
 
-@items crazypc:robot crazypc:robot_battery
+@items crazypc:robot crazypc:robot_battery crazypc:robot_radio crazypc:robot_chunks crazypc:robot_sensor
 
 ## Getting started
 1. Put a storage medium into a [drive](laufwerk) next to a [computer](computer): floppy disk, USB stick, HDD, SSD or NVMe.
@@ -46,8 +46,22 @@ The tool hangs visibly at its side. Modules:
 | Module | Effect |
 |---|---|
 | Battery Module | 60,000 FE more storage per module |
+| Robot Radio Module | radio to computers, tablets and other robots, 128 blocks per module |
+| Chunk Loader Module | keeps 3 × 3 chunks around it loaded, even on the move |
+| Sensor Module | finds blocks, animals and monsters |
 
-> Work in progress: more modules come next.
+## Ready-made programs
+Put a medium into the drive of a computer and copy a program onto it:
+
+| Command | What the robot does then |
+|---|---|
+| `roboter new tunnel` | digs a tunnel, comes back and empties itself into the chest |
+| `roboter new tree` | plants saplings, fells the trees and puts the wood into the chest |
+| `roboter new radio` | can be remote-controlled and sends data back |
+
+For the tunnel and the tree farm it stands with its back right in front of a chest. The tree needs a block of dirt in front of it. The settings are at the top of each file, for example the length of the tunnel. Of course you may change everything.
+
+> The tree farm fells straight trunks such as birch and spruce. The branches of big oaks stay.
 
 ## Power
 | What | Cost |
@@ -56,6 +70,9 @@ The tool hangs visibly at its side. Modules:
 | one turn | 10 FE |
 | mining a block or attacking | 60 FE |
 | placing, picking up or using a chest | 10 FE |
+| searching for blocks | 20 FE per block of range |
+| Robot Radio Module | 5 FE/t per module |
+| Chunk Loader Module | 10 FE/t |
 
 A running program uses a little power on top. Fully charged it holds 100,000 FE. When the battery is almost empty, its face gets tired.
 
@@ -114,6 +131,56 @@ end
 
 - It leaves players, tamed animals and everything with a name tag alone.
 - The weapon wears out, the loot goes into its slots.
+
+## Remote control
+1. Give the robot a **radio module** and start the `radio` program on it (see above).
+2. Your computer needs a [radio device](funk). With the [tablet](tablet) it also works on the go.
+3. Type `roboter drive` on the computer. The keys are shown on the screen.
+
+If there are several robots, add the number: `roboter drive 12`. When you press a key, the robot takes **one** step and reports whether it worked.
+
+It only listens to devices with your **network ID**. You can also set a key at the top of the file and add it on the computer: `roboter drive 12 secret`.
+
+The range counts at the sender. To answer from far away, the robot needs several radio modules, or an antenna in between.
+
+## Sending data back
+`roboter status` asks the robot for power, used slots, facing and position. While you control it, it also reports on its own every 10 seconds. Set how often with `melden` at the top of the file.
+
+It only knows its position with [GPS](gps). Without a running station it stays unknown.
+
+In your own programs you send whatever you like. On the robot:
+```lua
+enet.open()
+while true do
+  enet.broadcast(robot.getStatus(), "position")
+  sleep(10)
+end
+```
+On the computer:
+```lua
+enet.open()
+while true do
+  local from, s = enet.receive("position")
+  print(from, s.energy, s.x, s.y, s.z)
+end
+```
+Messages that arrive while it drives or works are not lost. Your program gets them afterwards. More at [enet](enet).
+
+## Searching
+```lua
+local ores = robot.scan(8, "#c:ores")
+if ores and ores[1] then
+  local e = ores[1]
+  print(e.name, e.front, e.right, e.up)
+end
+```
+With the **sensor module**, `robot.scan` finds blocks up to 8 away, the nearest first. `front`, `right` and `up` tell how many blocks it is forward, right and up, negative numbers point the other way. `robot.getEntities(16, "monster")` finds monsters, with `"animal"` it is animals and with `"item"` items lying around. It does not reveal players.
+
+## Staying awake on the way
+With the **chunk loader module** it keeps driving where no player is around. It only works while the program runs and there is power, and counts as one device towards your chunk loader limit. If the limit is reached, the logs say so.
+
+## With Blueprint
+The [Blueprint editor](blueprint) has nodes for the robot and for radio. Save the plan on the medium as `robot`, and it becomes the `robot.lua`.
 
 ## Where it may not work
 The robot acts on behalf of whoever placed it. What you may not do there, it may not do either:
@@ -179,5 +246,5 @@ Add other shades after it: `robot.face(open, {["3"] = 0xFF66CC})`. A picture fro
 - After loading the world, a running program starts from the beginning. Use [fs](fs) to write to the medium whatever it should remember.
 - If the program stops with an error, the robot shows the error face. The reason is in the logs.
 - Your program reaches devices next to the robot just like on a computer, see [Peripherals](peripherie).
-- If it would leave the loaded area, it stops at the edge. A [chunk anchor](chunk_anker) keeps the area awake.
+- If it would leave the loaded area, it stops at the edge. The chunk loader module or a [chunk anchor](chunk_anker) helps.
 - When you break it, everything inside drops out.

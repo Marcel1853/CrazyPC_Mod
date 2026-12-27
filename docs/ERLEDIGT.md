@@ -6,6 +6,14 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Roboter, Schritt 2: arbeiten (Marcel, 27.12.2026)
+
+- [x] Abbauen, setzen, aufheben, fallen lassen, Kisten füllen und leeren (`dig`, `place`, `collect`, `drop`, `put`, `take`, `inspect`); Werkzeug nutzt sich ab, schwingt sichtbar, der Block zeigt Risse
+- [x] Zuschlagen mit Schwert oder Axt (`attack`); Spieler, gezähmte Tiere und Namensschilder bleiben verschont
+- [x] Er handelt im Namen seines Besitzers: Sicherheitsblock, Spawnschutz und Grundstücks-Mods gelten, auch beim Fahren
+- [x] Axt und Hacke zeigen mit der Schneide nach vorn
+- [x] `Computer.java` und `ComputerUnit.java` aufgeteilt
+
 ## Einstellungsmenü (Marcel, 27.12.2026)
 
 - [x] Viereckiger CrazyPC-Knopf im Haupt- und Pausemenü (`client/settings/MenuButton`), sucht sich einen freien Platz neben den vorhandenen Knöpfen

@@ -14,8 +14,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 
 /**
@@ -41,17 +39,10 @@ public final class Computer extends ComputerIO {
     private final LinkedBlockingQueue<Object[]> events = new LinkedBlockingQueue<>();
     private final ConcurrentLinkedQueue<Runnable> mainTasks = new ConcurrentLinkedQueue<>();
 
-    // Timer
-    private final Map<Integer, Integer> timers = new ConcurrentHashMap<>();
-    private final AtomicInteger nextTimerId = new AtomicInteger(1);
+    private final Timers timers = new Timers();
     final ClockApi.Alarms alarms = new ClockApi.Alarms();
 
-    // Rechenbudget
-    private final Object budgetLock = new Object();
-    private long tickCounter;
-    private volatile int budgetPerTick = 1000;
-    private final AtomicLong stepsUsed = new AtomicLong();
-    private volatile double cpuUsage;
+    private final CpuBudget budget = new CpuBudget();
     private volatile long ramUsedEstimate;
     private long lastMemoryMeasure;
     private volatile long ticksRunning;
@@ -98,7 +89,7 @@ public final class Computer extends ComputerIO {
     }
 
     public double getCpuUsage() {
-        return state == State.RUNNING ? cpuUsage : 0;
+        return state == State.RUNNING ? budget.usage() : 0;
     }
 
     public long getRamUsed() {
@@ -113,9 +104,7 @@ public final class Computer extends ComputerIO {
         return host.getComputerId();
     }
 
-    // ==================================================================
-    // Ein- / Ausschalten (nur Server-Thread)
-    // ==================================================================
+    // ------------------------------------------------------------------ Ein- / Ausschalten (nur Server-Thread)
 
     /** Einschalten mit Startphase (so schaltet ein Spieler ein). */
     public void powerOn() {
@@ -152,7 +141,7 @@ public final class Computer extends ComputerIO {
             return;
         }
         gpu.reset(hw);
-        budgetPerTick = hw.stepsPerTick();
+        budget.reset(hw.stepsPerTick());
         fs = createFileSystem(hw, ((ServerLevel) host.getLevel()).getServer());
         if (program != null) fs.mount("", program.medium(((ServerLevel) host.getLevel()).getServer()));
         events.clear();
@@ -162,8 +151,6 @@ public final class Computer extends ComputerIO {
         diskMounts.clear();
         peripherals.clear();
         resetNetwork();
-        stepsUsed.set(0);
-        cpuUsage = 0;
         ramUsedEstimate = 0;
         ticksRunning = 0;
         lastMemoryMeasure = 0;
@@ -183,7 +170,7 @@ public final class Computer extends ComputerIO {
         state.maxTableSize = hw.tableLimit();
         state.maxStringLength = hw.stringLimit();
         state.maxCoroutines = hw.coroutineLimit();
-        state.setRemaining(budgetPerTick);
+        state.setRemaining(budget.perTick());
         L = state;
         Apis.install(this, state);
         RUNNING.add(this);
@@ -269,7 +256,7 @@ public final class Computer extends ComputerIO {
         timers.clear();
         alarms.clear();
         events.clear();
-        cpuUsage = 0;
+        budget.idle();
         host.onComputerStateChanged();
         host.playSound(de.marcel1853.crazypc.core.init.ModSounds.COMPUTER_SHUTDOWN.get());
     }
@@ -287,9 +274,7 @@ public final class Computer extends ComputerIO {
         if (l != null) l.kill();
         Thread t = thread;
         if (t != null) t.interrupt();
-        synchronized (budgetLock) {
-            budgetLock.notifyAll();
-        }
+        budget.wake();
         thread = null;
         L = null;
     }
@@ -300,9 +285,7 @@ public final class Computer extends ComputerIO {
         else pendingShutdown = true;
     }
 
-    // ==================================================================
-    // Tick (Server-Thread)
-    // ==================================================================
+    // ------------------------------------------------------------------ Tick (Server-Thread)
 
     public void tick() {
         if (pendingReboot) {
@@ -337,12 +320,7 @@ public final class Computer extends ComputerIO {
             startSystem();
         }
 
-        synchronized (budgetLock) {
-            tickCounter++;
-            budgetLock.notifyAll();
-        }
-        double used = Math.min(1.0, (stepsUsed.getAndSet(0) + music.cpuSteps()) / (double) Math.max(1, budgetPerTick));
-        cpuUsage = cpuUsage * 0.9 + used * 0.1;
+        budget.nextTick(music.cpuSteps());
         gpu.tick();
         music.tick();
         ticksRunning++;
@@ -351,15 +329,7 @@ public final class Computer extends ComputerIO {
             return;
         }
 
-        for (Map.Entry<Integer, Integer> t : timers.entrySet()) {
-            int left = t.getValue() - 1;
-            if (left <= 0) {
-                timers.remove(t.getKey());
-                queueEvent("timer", (double) t.getKey());
-            } else {
-                t.setValue(left);
-            }
-        }
+        timers.tick(id -> queueEvent("timer", (double) id));
         alarms.tick(dayTime, id -> queueEvent("alarm", (double) id));
         flushRedstone();
         updateRedstoneInputs(true);
@@ -367,37 +337,26 @@ public final class Computer extends ComputerIO {
     }
 
     public double getCpuLoadForEnergy() {
-        return cpuUsage;
+        return budget.usage();
     }
 
-    // ==================================================================
-    // Rechenbudget (Lua-Thread)
-    // ==================================================================
+    // ------------------------------------------------------------------ Rechenbudget (Lua-Thread)
 
     private int waitForBudget() throws InterruptedException {
-        stepsUsed.addAndGet(budgetPerTick);
-        synchronized (budgetLock) {
-            long t = tickCounter;
-            while (tickCounter == t) {
-                LuaState l = L;
-                if (l == null || l.killed) throw new InterruptedException();
-                budgetLock.wait();
-            }
-        }
-        return Math.max(100, budgetPerTick - music.cpuSteps());   // Musik nimmt Rechenzeit weg
+        budget.waitForNext(() -> L);
+        return Math.max(100, budget.perTick() - music.cpuSteps());   // Musik nimmt Rechenzeit weg
     }
 
     /** Blockiert bis zum nächsten Ereignis (Lua-Thread, nur außerhalb von Koroutinen). */
     public Object[] pullEvent(LuaState L) {
-        int consumed = budgetPerTick - L.getRemaining();
-        if (consumed > 0) stepsUsed.addAndGet(consumed);
+        budget.use(budget.perTick() - L.getRemaining());
         if (ticksRunning - lastMemoryMeasure > 100) {
             lastMemoryMeasure = ticksRunning;
             ramUsedEstimate = MemoryMeter.estimate(L, 200_000);
         }
         try {
             Object[] ev = events.take();
-            L.setRemaining(budgetPerTick);
+            L.setRemaining(budget.perTick());
             return ev;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -413,24 +372,16 @@ public final class Computer extends ComputerIO {
     }
 
     public int startTimer(double seconds) {
-        int id = nextTimerId.getAndIncrement();
-        timers.put(id, Math.max(1, (int) Math.round(seconds * 20)));
-        return id;
+        return timers.start(seconds);
     }
 
     public void cancelTimer(int id) {
-        timers.remove(id);
+        timers.cancel(id);
     }
 
     /** Führt etwas auf dem Server-Thread aus und wartet auf das Ergebnis (Lua-Thread). */
     public <T> T callMain(Supplier<T> task) {
-        return MainCalls.call(mainTasks, this::ticks, task);
-    }
-
-    private long ticks() {
-        synchronized (budgetLock) {
-            return tickCounter;
-        }
+        return MainCalls.call(mainTasks, budget::ticks, task);
     }
 
     /** Führt etwas auf dem Server-Thread aus, ohne zu warten. */

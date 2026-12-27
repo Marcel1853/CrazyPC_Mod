@@ -36,7 +36,7 @@ public final class BlockMethods {
 
     static LuaTable create(BlockPeripheral b, Computer c) {
         LuaTable m = new LuaTable();
-        main(m, c, "getBlock", a -> ret(describe(b)));
+        main(m, c, "getBlock", a -> ret(describe(b.level(), b.pos())));
         main(m, c, "getComparator", a -> {
             Level l = b.level();
             BlockState st = l.getBlockState(b.pos());
@@ -60,12 +60,12 @@ public final class BlockMethods {
     }
 
     /** {name = "minecraft:furnace", state = {lit = true, facing = "north"}} */
-    private static LuaTable describe(BlockPeripheral b) {
-        BlockState st = b.level().getBlockState(b.pos());
+    public static LuaTable describe(Level level, net.minecraft.core.BlockPos pos) {
+        BlockState st = level.getBlockState(pos);
         LuaTable state = new LuaTable();
         for (Property<?> p : st.getProperties()) state.put(p.getName(), value(st, p));
         LuaTable t = new LuaTable();
-        t.put("name", b.blockId());
+        t.put("name", BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString());
         t.put("state", state);
         return t;
     }

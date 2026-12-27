@@ -47,13 +47,15 @@ The tool hangs visibly at its side. Modules:
 |---|---|
 | Battery Module | 60,000 FE more storage per module |
 
-> Work in progress: the robot cannot mine with its tool yet. That comes next, followed by more modules.
+> Work in progress: more modules come next.
 
 ## Power
 | What | Cost |
 |---|---|
 | one block | 40 FE |
 | one turn | 10 FE |
+| mining a block or attacking | 60 FE |
+| placing, picking up or using a chest | 10 FE |
 
 A running program uses a little power on top. Fully charged it holds 100,000 FE. When the battery is almost empty, its face gets tired.
 
@@ -71,6 +73,53 @@ robot.turnRight()
 There are `forward`, `back`, `up`, `down`, `turnLeft` and `turnRight`. They all wait until it has arrived. If it does not work you get `false` and the reason. `robot.isFree("front")` asks beforehand, also with `"back"`, `"up"` and `"down"`.
 
 It drives through grass and water. It stops in front of blocks, players and animals, and where the world is not loaded.
+
+## Mining and placing
+```lua
+robot.select(1)
+while robot.dig() do
+  robot.forward()
+  robot.place("back")
+end
+```
+`robot.dig()` mines the block in front of it, `robot.place()` places one from the selected slot. Both also take `"back"`, `"up"` and `"down"`.
+
+- It picks the faster of its two tools on its own. The tool wears out and breaks at some point, enchantments work just like for you.
+- If its tool would drop nothing, it leaves the block alone. It manages dirt and wood without a tool.
+- Drops go into its slots. When everything is full, they stay on the ground.
+- `robot.inspect()` tells you beforehand what is there: `robot.inspect("up").name`.
+
+## Chests and items
+```lua
+robot.select(1)
+local n, reason = robot.put("front")
+if n then print("Stored " .. n) else print(reason) end
+```
+| Command | What it does |
+|---|---|
+| `robot.put("front", 16)` | puts up to 16 items from the selected slot into the chest |
+| `robot.take("up", 16)` | takes up to 16 items from the chest |
+| `robot.drop()` | throws the selected slot onto the ground in front |
+| `robot.collect()` | picks up everything lying around it |
+
+Without a number it is up to 64. All of them return how many it really was, otherwise `false` and the reason. This also works with machines and other storage. As with [conduits](leitungen), the side it stands at matters there.
+
+## Attacking
+```lua
+while true do
+  if not robot.attack() then sleep(1) end
+end
+```
+`robot.attack()` hits the animal or monster in front of it, also with `"back"`, `"up"` and `"down"`. It needs a sword or an axe on its left or right. With both it uses the one that deals more damage per second. After a hit it winds up for as long as you would.
+
+- It leaves players, tamed animals and everything with a name tag alone.
+- The weapon wears out, the loot goes into its slots.
+
+## Where it may not work
+The robot acts on behalf of whoever placed it. What you may not do there, it may not do either:
+- mine devices in someone else's [protected network](sicherheit)
+- work inside the server's spawn protection
+- build, mine, use chests or drive in on other people's claims, if the server has a mod for that
 
 ## Slots and equipment
 ```lua

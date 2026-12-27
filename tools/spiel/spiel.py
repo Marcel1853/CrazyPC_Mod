@@ -109,6 +109,7 @@ def cmd(*lines):
             sys.exit("Zu lang für den Chat: " + s)
         key("t")
         time.sleep(.2)
+        key("BackSpace")   # 1.21.1 schreibt das t mit ins Feld
         text(s)
         key("Return")
         time.sleep(.15)

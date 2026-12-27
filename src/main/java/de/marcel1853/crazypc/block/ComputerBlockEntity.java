@@ -30,7 +30,7 @@ import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 /** Der Computerblock: ein Gehäuse mit genau einer {@link ComputerUnit}, eigenem Strompuffer und Bildschirm. */
-public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements MenuProvider, ComputerUnit.Owner,
+public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements MenuProvider, UnitOwner,
         WiredNetworks.ComputerContainer, CoolingLoops.WaterCooled {
     public static final int SLOT_CPU = ComputerUnit.SLOT_CPU, SLOT_RAM1 = ComputerUnit.SLOT_RAM1, SLOT_RAM2 = ComputerUnit.SLOT_RAM2,
             SLOT_STORAGE = ComputerUnit.SLOT_STORAGE, SLOT_COOL1 = ComputerUnit.SLOT_COOL1, SLOT_COOL2 = ComputerUnit.SLOT_COOL2,
@@ -138,7 +138,7 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     }
 
     // ==================================================================
-    // ComputerUnit.Owner
+    // UnitOwner
     // ==================================================================
 
     @Override

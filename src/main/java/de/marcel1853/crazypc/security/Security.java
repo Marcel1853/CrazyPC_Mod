@@ -160,7 +160,7 @@ public final class Security {
         if (!allowed(player, event.getPos())) {
             event.setCanceled(true);
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
-            ComputerUnit unit = maySee(player, event.getPos()) ? ComputerUnit.shownAt(event.getLevel(), event.getPos(), event.getHitVec()) : null;
+            ComputerUnit unit = !(player instanceof net.neoforged.neoforge.common.util.FakePlayer) && maySee(player, event.getPos()) ? ComputerUnit.shownAt(event.getLevel(), event.getPos(), event.getHitVec()) : null;
             if (unit != null) unit.openTerminal(player);   // nur ansehen
             else deny(player);
         } else if (event.getLevel().getBlockEntity(event.getPos()) instanceof ComputerContainer cc && cc.netOwner().isNone()

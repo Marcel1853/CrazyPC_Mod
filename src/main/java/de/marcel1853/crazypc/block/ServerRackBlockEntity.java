@@ -47,7 +47,7 @@ import java.util.List;
  * Strompuffer; Netzwerkkabel und Wasserleitungen am Rack erreichen alle Einschübe. Mehrere Racks bilden eine
  * {@link ServerWall}: Strom, Netz und Wasser gelten dann für die ganze Wand.
  */
-public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements ComputerUnit.Owner, WiredNetworks.ComputerContainer,
+public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements UnitOwner, WiredNetworks.ComputerContainer,
         CoolingLoops.WaterCooled, WiredNetworks.NetDeviceHolder {
     public static final int BAYS = 4;
     public static final int ENERGY_CAPACITY = 200_000;
@@ -184,7 +184,7 @@ public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         if (!player.getInventory().add(stack) && level != null) Block.popResource(level, worldPosition, stack);
     }
 
-    // ------------------------------------------------------------------ ComputerUnit.Owner
+    // ------------------------------------------------------------------ UnitOwner
 
     @Override
     public @Nullable Level ownerLevel() {

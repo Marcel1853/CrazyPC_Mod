@@ -47,13 +47,15 @@ Das Werkzeug hängt sichtbar an seiner Seite. Module:
 |---|---|
 | Akku-Modul | 60.000 FE mehr Speicher je Modul |
 
-> Noch in Arbeit: Mit dem Werkzeug abbauen kann der Roboter noch nicht. Das kommt als Nächstes, danach weitere Module.
+> Noch in Arbeit: Weitere Module kommen als Nächstes.
 
 ## Strom
 | Was | Kosten |
 |---|---|
 | ein Block | 40 FE |
 | eine Drehung | 10 FE |
+| einen Block abbauen oder zuschlagen | 60 FE |
+| setzen, aufheben oder an die Kiste gehen | 10 FE |
 
 Dazu kommt ein wenig Strom, solange das Programm läuft. Voll geladen hat er 100.000 FE. Ist der Akku fast leer, wird sein Gesicht müde.
 
@@ -71,6 +73,53 @@ robot.turnRight()
 Es gibt `forward`, `back`, `up`, `down`, `turnLeft` und `turnRight`. Alle warten, bis er angekommen ist. Geht es nicht, bekommst du `false` und den Grund. `robot.isFree("front")` fragt vorher nach, auch mit `"back"`, `"up"` und `"down"`.
 
 Durch Gras und Wasser fährt er hindurch. Vor Blöcken, Spielern und Tieren hält er an, ebenso dort, wo die Welt nicht geladen ist.
+
+## Abbauen und Setzen
+```lua
+robot.select(1)
+while robot.dig() do
+  robot.forward()
+  robot.place("back")
+end
+```
+`robot.dig()` baut den Block vor ihm ab, `robot.place()` setzt einen aus dem gewählten Fach. Beide nehmen auch `"back"`, `"up"` und `"down"`.
+
+- Er nimmt von selbst das schnellere der beiden Werkzeuge. Das nutzt sich ab und geht irgendwann kaputt, Verzauberungen wirken wie bei dir.
+- Fällt mit seinem Werkzeug nichts heraus, lässt er den Block stehen. Erde und Holz schafft er auch ohne.
+- Was herausfällt, landet in seinen Fächern. Ist alles voll, bleibt es liegen.
+- `robot.inspect()` sagt dir vorher, was da steht: `robot.inspect("up").name`.
+
+## Kisten und Items
+```lua
+robot.select(1)
+local n, grund = robot.put("front")
+if n then print(n .. " Stück abgelegt") else print(grund) end
+```
+| Befehl | Was er macht |
+|---|---|
+| `robot.put("front", 16)` | legt bis zu 16 Stück aus dem gewählten Fach in die Kiste |
+| `robot.take("up", 16)` | nimmt bis zu 16 Stück aus der Kiste |
+| `robot.drop()` | wirft das gewählte Fach vor sich auf den Boden |
+| `robot.collect()` | hebt alles auf, was rundherum liegt |
+
+Ohne Anzahl sind es bis zu 64. Alle liefern, wie viele es wirklich waren, sonst `false` und den Grund. Das geht auch mit Maschinen und anderen Lagern. Bei ihnen zählt wie bei [Leitungen](leitungen) die Seite, an der er steht.
+
+## Zuschlagen
+```lua
+while true do
+  if not robot.attack() then sleep(1) end
+end
+```
+`robot.attack()` schlägt auf das Tier oder Monster vor ihm, auch mit `"back"`, `"up"` und `"down"`. Dafür braucht er links oder rechts ein Schwert oder eine Axt. Hat er beides, nimmt er, was pro Sekunde mehr Schaden macht. Nach dem Schlag holt er so lange aus wie du.
+
+- Spieler, gezähmte Tiere und alles mit Namensschild lässt er in Ruhe.
+- Die Waffe nutzt sich ab, die Beute kommt in seine Fächer.
+
+## Wo er nicht darf
+Der Roboter handelt im Namen dessen, der ihn hingestellt hat. Was du dort nicht darfst, darf er auch nicht:
+- Geräte in einem fremden [geschützten Netz](sicherheit) abbauen
+- im Spawnschutz des Servers arbeiten
+- auf fremden Grundstücken bauen, abbauen, an Kisten gehen oder hineinfahren, wenn der Server eine Mod dafür hat
 
 ## Fächer und Steckplätze
 ```lua

@@ -75,7 +75,7 @@ Der Splitter führt in jede Welt. Vier Stück stellst du aus einer Enderperle un
 > Tipp für Modpacks: Datenpakete können jeder Welt einen eigenen Gegenstand geben – eine Datei in `data/<name>/crazypc/enet_fuel/`, z. B. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. Bei `"count": 0` wird er nicht verbraucht. `"dimension": "*"` legt fest, wie weit der Weltensplitter reicht.
 
 ## Chunks und Briefkasten
-Sendemast und Ender-Sender halten **ihren Chunk geladen**, solange sie laufen (kostet 25 FE/t extra). Je Spieler geht das bei höchstens 4 Geräten; in der Konfiguration (`enet.chunkLoading`, `enet.chunkLimit`) lässt sich das ändern.
+Sendemast und Ender-Sender halten **ihren Chunk geladen**, solange sie laufen (kostet 25 FE/t extra). Je Spieler geht das bei höchstens 4 Geräten; in den [Einstellungen](einstellungen) auf der Seite **Geräte** lässt sich das ändern.
 
 Ist der Empfänger gerade nicht erreichbar (Chunk nicht geladen, Computer aus), hebt der **letzte Mast oder Ender-Sender** auf dem Weg die Nachricht auf: bis zu 64 Nachrichten für 5 Minuten. Sobald der Empfänger wieder da ist, kommt sie an.
 

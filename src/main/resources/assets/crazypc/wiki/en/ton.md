@@ -1,5 +1,5 @@
 # Sound Settings
-Is the music too quiet or the bass too strong? You set that in the **Sound** window. Open it with the small speaker button in the window of a radio, speaker or subwoofer, or with the command `/crazypc sound`.
+Is the music too quiet or the bass too strong? Change it in the [settings](einstellungen) on the **Sound** page. The quickest way is the small speaker button in the window of a radio, speaker or subwoofer.
 
 ## For me
 These sliders only apply to you, in every world and on every server. Drag them or use the mouse wheel.
@@ -15,13 +15,13 @@ Above 100 % mainly the quiet parts get louder. A limiter holds back the loud par
 > Still too quiet? With Simple Voice Chat the volume in its own menu counts as well, there is a slider “Radio (CrazyPC)”. Without the mod, the Minecraft slider **Jukebox/Note Blocks** counts.
 
 ## Server
-This page applies to everyone. Anyone can look at it, only server operators and whoever opened the world themselves may change it.
+The pages **Music** and **Voice chat** apply to everyone. Anyone can look at them, only server operators and whoever opened the world themselves may change them.
 
 | Setting | Effect |
 |---|---|
-| Music via Simple Voice Chat | off means music plays through Minecraft |
+| Use voice chat | off means music plays through Minecraft |
 | Music from players' PCs | allows the **PC** button in the [radio](radio) |
-| Only players on the list | only they listen through the voice chat; enter names below |
+| Only certain players | only they listen through the voice chat; enter names below |
 | Loudness | 0 to 12 dB for all music, 6 by default |
 | Hearing range | 50 to 200 % of the normal range |
 | Cones at most up to | upper limit for everyone, 0 turns the movement off |

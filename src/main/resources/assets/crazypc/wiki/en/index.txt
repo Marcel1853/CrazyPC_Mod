@@ -11,6 +11,7 @@ rohstoffe | Ores and Rubber Trees | crazypc:rubber_resin
 maschinen | Machines | crazypc:assembler
 maschinenrezepte | Machine Recipes | crazypc:circuit_board_2
 hitze | Heat and Cooling | crazypc:fan
+einstellungen | Settings | crazypc:manual
 ## Blocks
 computer | Computer | crazypc:computer
 monitor | Monitors | crazypc:advanced_monitor
@@ -37,6 +38,7 @@ kuehlung | Fans and Heatsinks | crazypc:heatsink
 leitungen | Laying Conduits | crazypc:network_cable_lime
 netzwerk | Network | crazypc:network_cable_red
 netzwerkgeraete | Switch, Router, Bridge, Storage | crazypc:network_switch
+sicherheit | Security Block | crazypc:security_block
 server | Server Rack | crazypc:server_rack
 serverkonsole | Server Console | crazypc:server_console
 wasserkuehlung | Water Cooling | crazypc:pump

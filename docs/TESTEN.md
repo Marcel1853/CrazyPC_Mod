@@ -6,6 +6,7 @@ Stand: 27.12.2026, Version 0.0.3.
 
 ## Neu seit 0.0.3, allein testbar
 
+- [ ] **Einstellungen:** kleiner viereckiger CrazyPC-Knopf im Hauptmenü und im Pausemenü. Sitzt er mit deinen anderen Mods gut? Fehlt eine Einstellung?
 - [ ] **GPS-Station:** im Handbuch auf „GPS-Bodenstation“ gehen, Hologramm hinstellen und nachbauen. Ist alles verständlich? Passen Größe, Strom und Rezepte?
 - [ ] **Stromschiene:** Lässt sie sich jetzt gut setzen? Einfach die Säule oder den Mast anklicken
 - [ ] **GPS ohne Reichweitengrenze:** weit weg und im Nether ausprobieren, dort braucht es eine eigene Station
@@ -18,7 +19,7 @@ Stand: 27.12.2026, Version 0.0.3.
 
 - [ ] **Modpack:** mit dem ganzen Pack auf den Server gehen, Quests zu CrazyPC ansehen
 - [ ] **Mikrofon und Mikrofonständer:** Aussehen und Klang über die Boxen. Allein geht es mit „Sprecher hört sich selbst“
-- [ ] **Fenster „Ton“** (`/crazypc sound`): Ist die Musik jetzt laut genug? Passen Bass und Höhen?
+- [ ] **Ton** (Einstellungen, Seite „Ton“): Ist die Musik jetzt laut genug? Passen Bass und Höhen?
 - [ ] **Boxen:** Bewegen sich die Membranen je nach Box passend? Reicht die Sichtweite von 64 Blöcken? Gefallen die zehn neuen Boxen?
 - [ ] **Erweiterungsblock:** Karten einstecken, Computer neu starten, Aussehen beurteilen
 - [ ] **Lieder vom eigenen PC:** am Radio über den Knopf „PC“ und am Computer
@@ -26,8 +27,10 @@ Stand: 27.12.2026, Version 0.0.3.
 
 ## Zu zweit
 
+- [ ] Einstellungen: Ein Mitspieler ohne Betreiberrechte sieht die Serverseiten, kann dort aber nichts ändern
 - [ ] Netz-ID: Eure Funkgeräte bleiben getrennt, mit derselben ID verbinden sie sich
 - [ ] Sicherheitsblock, Stufen: „Alle anderen“ auf Hören stellen. Der andere hört deine Sendung an seinem Radio, kommt aber nicht an den Computer. Danach Ansehen und Bedienen probieren
+- [ ] Sicherheitskarte: Der andere bindet sie mit Schleichen + Rechtsklick an sich, du legst sie in den Sicherheitsblock. Kommt er hinein, und nach dem Herausnehmen nicht mehr?
 - [ ] Fremder Computer: Der andere stellt seinen PC an dein geschütztes Netz. Bleibt das Kabel getrennt?
 - [ ] Mikrofon: Einer spricht hinein, der andere steht weit weg an einer Box
 - [ ] Telefon: zwei Spieler reden über Simple Voice Chat miteinander

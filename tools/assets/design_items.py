@@ -91,6 +91,21 @@ def keycard():
     return outline(img)
 
 
+def security_card():
+    """Sicherheitskarte: dunkle Karte mit Schild, Namensfeld und Lichtstreifen."""
+    img = new()
+    rect(img, 3, 8, 28, 24, GRAPHITE[3]); bevel(img, 3, 8, 28, 24, GRAPHITE)
+    for y, half in enumerate((4, 4, 4, 4, 4, 4, 3, 3, 2, 1, 0)):            # Schild
+        for x in range(-half, half + 1):
+            px(img, 10 + x, 11 + y, GREEN[5] if y == 0 or x == -half else GREEN[4] if x < 1 else GREEN[3])
+    for x, y in ((8, 15), (9, 16), (10, 17), (11, 16), (12, 15), (13, 14)): # Haken
+        px(img, x, y, ALU[5])
+    rect(img, 17, 11, 26, 14, ALU[4]); rect(img, 17, 14, 26, 14, ALU[2])      # Namensfeld
+    rect(img, 17, 17, 25, 17, GRAPHITE[5]); rect(img, 17, 19, 22, 19, GRAPHITE[5])
+    rect(img, 4, 23, 27, 23, GREEN[3])
+    return outline(img)
+
+
 def dimension_shard():
     """Weltensplitter: violetter Kristall, in der Mitte schimmert eine andere Welt durch."""
     img = new()
@@ -294,7 +309,7 @@ ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": h
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
          "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": burnt(cpu(1), 1),
-         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "dimension_shard": dimension_shard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
+         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "security_card": security_card(), "dimension_shard": dimension_shard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
 for i, (n, f) in enumerate((("ram", ram(1)), ("hdd", hdd()), ("ssd", ssd()), ("nvme", nvme()), ("gpu", gpu(1)), ("sound_card", sound_card(1)),
                             ("fan", fan()), ("heatsink", heatsink()), ("water_block", water_block()))):
     ITEMS["broken_" + n] = burnt(f, i + 2)

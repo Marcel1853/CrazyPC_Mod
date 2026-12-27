@@ -38,11 +38,10 @@ With **Simple Voice Chat** you do not have to upload anything to the server:
 - Other players see the names of your songs and can play them on computers, too. Only put in what everyone may see.
 - On a computer they are at `/spieler/<name>`, see [music](music).
 
-**For server owners:** Music through the voice chat costs the server computing time. These commands limit it, they take effect at once and are saved:
+**For server owners:** Music through the voice chat costs the server computing time. Limit it in the [settings](einstellungen) on the **Voice chat** page or with these commands, also in the server console. Both take effect at once and are saved:
 
 | Command | Effect |
 |---|---|
-| `/crazypc sound` | opens the [Sound](ton) window, everything there works with the mouse |
 | `/crazypc voice` | shows what currently applies |
 | `/crazypc voice off` / `on` | voice chat for CrazyPC off or on; off means music plays through Minecraft |
 | `/crazypc voice listed` | only players on the list use the voice chat |
@@ -54,7 +53,7 @@ Players who are not on the list still hear the music, just through the download.
 ## Receiving broadcasts
 The button on the right switches between **playing** your own music ("Abspielen") and **receiving** ("Empfang"). While receiving, set a frequency from 1 to 99 with the **−** and **+** buttons, or with the mouse wheel over the display (hold Shift for steps of ten). The radio then plays along with whatever a computer sends on that frequency.
 
-If a computer broadcasts from a network with a [security block](netzwerkgeraete), you only receive it if you have at least the **Listen** level there.
+If a computer broadcasts from a network with a [security block](sicherheit), you only receive it if you have at least the **Listen** level there.
 
 The radio itself cannot send: for that you need a [computer with a sound card and a radio device](music).
 

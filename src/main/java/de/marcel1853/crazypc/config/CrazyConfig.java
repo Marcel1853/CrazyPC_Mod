@@ -10,26 +10,26 @@ public final class CrazyConfig {
     }
 
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue HEAT;
-    private static final ModConfigSpec.BooleanValue ENERGY;
-    private static final ModConfigSpec.BooleanValue INTERFACES;
-    private static final ModConfigSpec.BooleanValue PART_DAMAGE;
-    private static final ModConfigSpec.BooleanValue BOOT_TIME;
-    private static final ModConfigSpec.BooleanValue HDD_CRASHES;
-    private static final ModConfigSpec.BooleanValue ENET_CHUNKS;
-    private static final ModConfigSpec.IntValue ENET_CHUNK_LIMIT;
-    private static final ModConfigSpec.BooleanValue INTERNET;
-    private static final ModConfigSpec.ConfigValue<List<? extends String>> INTERNET_HOSTS;
-    private static final ModConfigSpec.IntValue INTERNET_SIZE;
-    private static final ModConfigSpec.IntValue STATION_RANGE;
-    private static final ModConfigSpec.BooleanValue STATION_BROADCAST;
-    private static final ModConfigSpec.BooleanValue VOICE;
-    private static final ModConfigSpec.BooleanValue VOICE_LISTED;
-    private static final ModConfigSpec.BooleanValue PLAYER_MUSIC;
-    private static final ModConfigSpec.IntValue LOUDNESS, HEARING, MOTION_RANGE;
+    static final ModConfigSpec.BooleanValue HEAT;
+    static final ModConfigSpec.BooleanValue ENERGY;
+    static final ModConfigSpec.BooleanValue INTERFACES;
+    static final ModConfigSpec.BooleanValue PART_DAMAGE;
+    static final ModConfigSpec.BooleanValue BOOT_TIME;
+    static final ModConfigSpec.BooleanValue HDD_CRASHES;
+    static final ModConfigSpec.BooleanValue ENET_CHUNKS;
+    static final ModConfigSpec.IntValue ENET_CHUNK_LIMIT;
+    static final ModConfigSpec.BooleanValue INTERNET;
+    static final ModConfigSpec.ConfigValue<List<? extends String>> INTERNET_HOSTS;
+    static final ModConfigSpec.IntValue INTERNET_SIZE;
+    static final ModConfigSpec.IntValue STATION_RANGE;
+    static final ModConfigSpec.BooleanValue STATION_BROADCAST;
+    static final ModConfigSpec.BooleanValue VOICE;
+    static final ModConfigSpec.BooleanValue VOICE_LISTED;
+    static final ModConfigSpec.BooleanValue PLAYER_MUSIC;
+    static final ModConfigSpec.IntValue LOUDNESS, HEARING, MOTION_RANGE;
     public static final int MAX_LOUDNESS = 12, MIN_HEARING = 50, MAX_HEARING = 200, MAX_MOTION = 128;
     private static final int DEFAULT_LOUDNESS = 6;
-    private static final ModConfigSpec.ConfigValue<List<? extends String>> VOICE_PLAYERS;
+    static final ModConfigSpec.ConfigValue<List<? extends String>> VOICE_PLAYERS;
     private static final List<String> DEFAULT_HOSTS = List.of("pastebin.com", "raw.githubusercontent.com", "gist.githubusercontent.com");
 
     static {
@@ -71,7 +71,7 @@ public final class CrazyConfig {
         VOICE_PLAYERS = b.comment("Spielernamen für voiceOnlyListed.", "Player names for voiceOnlyListed.")
                 .defineListAllowEmpty("voicePlayers", List.of(), () -> "", o -> o instanceof String);
         b.pop();
-        b.comment("Musik aus Radios und Boxen, auch im Fenster „Ton“ / Music from radios and speakers, also in the “Sound” window").push("sound");
+        b.comment("Musik aus Radios und Boxen, auch im Einstellungsfenster / Music from radios and speakers, also in the settings window").push("sound");
         LOUDNESS = b.comment("So viel dB lauter spielt Musik. Laute Stellen verzerren dabei nicht.", "Music plays this many dB louder. Loud parts do not distort.")
                 .defineInRange("loudness", DEFAULT_LOUDNESS, 0, MAX_LOUDNESS);
         HEARING = b.comment("Hörweite von Radios und Boxen in Prozent.", "Hearing range of radios and speakers in percent.").defineInRange("hearingRange", 100, MIN_HEARING, MAX_HEARING);
@@ -210,11 +210,6 @@ public final class CrazyConfig {
         LOUDNESS.set(Math.clamp(loudness, 0, MAX_LOUDNESS));
         HEARING.set(Math.clamp(hearing, MIN_HEARING, MAX_HEARING));
         MOTION_RANGE.set(Math.clamp(motion, 0, MAX_MOTION));
-        SPEC.save();
-    }
-
-    public static void setPlayerMusic(boolean on) {
-        PLAYER_MUSIC.set(on);
         SPEC.save();
     }
 

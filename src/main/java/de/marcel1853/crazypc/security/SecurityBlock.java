@@ -3,7 +3,9 @@ package de.marcel1853.crazypc.security;
 import de.marcel1853.crazypc.block.FacingEntityBlock;
 import de.marcel1853.crazypc.conduit.ConduitTarget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.door.KeycardItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -54,6 +56,23 @@ public class SecurityBlock extends FacingEntityBlock implements ConduitTarget {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
         super.setPlacedBy(level, pos, state, by, stack);
         if (by instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof SecurityBlockEntity be) be.setOwner(PlayerRef.of(p));
+    }
+
+    /** Rechtsklick mit einer gebundenen Sicherheitskarte steckt sie gleich ein. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (!SecurityCardItem.isBound(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof SecurityBlockEntity be) {
+            if (be.mayManage(sp) && !be.owner().isNone()) say(sp, stack, be);
+            else Security.deny(sp);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Karte einstecken und das Ergebnis über der Schnellleiste melden. */
+    static void say(ServerPlayer p, ItemStack card, SecurityBlockEntity be) {
+        String name = KeycardItem.owner(card).name(), problem = be.insert(card);
+        p.sendOverlayMessage(Component.translatable("message.crazypc." + (problem == null ? "security_card_in" : problem), name));
     }
 
     @Override

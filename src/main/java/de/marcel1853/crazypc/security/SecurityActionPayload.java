@@ -36,7 +36,10 @@ public record SecurityActionPayload(int action, UUID player, int level) implemen
                 PlayerRef ref = online != null ? PlayerRef.of(online) : old != null ? old.player() : PlayerRef.NONE;
                 be.put(ref, SecurityLevel.of(p.level()));
             }
-            case REMOVE -> be.remove(p.player());
+            case REMOVE -> {
+                net.minecraft.world.item.ItemStack card = be.remove(p.player());
+                if (!card.isEmpty()) sp.getInventory().placeItemBackInInventory(card, net.minecraft.util.Prediction.SERVER_ONLY);
+            }
             case OTHERS -> be.setOthers(SecurityLevel.of(p.level()));
             default -> {
             }

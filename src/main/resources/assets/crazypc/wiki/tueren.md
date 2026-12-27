@@ -28,7 +28,7 @@ Einen Code mit 3 bis 8 Ziffern legst du unter **Einstellungen** fest. Tippen geh
 | Einstellung | Wirkung |
 |---|---|
 | Tür bleibt offen | 1 bis 60 Sekunden, ∞ = bis dein Programm sie schließt |
-| Sicherheitsblock gilt | wer in deinem [Sicherheitsblock](netzwerkgeraete) erlaubt ist, braucht weder Karte noch Code |
+| Sicherheitsblock gilt | wer in deinem [Sicherheitsblock](sicherheit) erlaubt ist, braucht weder Karte noch Code |
 | Computer | dieser Computer steuert die Tür, der grüne Punkt heißt: er läuft |
 
 Der Computer, der zuerst angeschlossen ist, gehört fest zum Schloss. Andere werden abgewiesen, so kann niemand deine Tür mit seinem eigenen Computer öffnen. Nach einem Umbau klickst du im Fenster auf die Zeile **Computer**, dann gilt der neue.

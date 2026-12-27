@@ -37,7 +37,7 @@ Every message arrives as the [event](ereignisse) `enet_message` with sender, mes
 ## Encryption
 Without protection, everyone in range can read what you send with `broadcast`. One of these two ways helps:
 
-- **Security block:** If one is attached to your network, everything is encrypted automatically. Only your own protected networks can read it, and those of players where you both allowed each other in the [security block](netzwerkgeraete).
+- **Security block:** If one is attached to your network, everything is encrypted automatically. Only your own protected networks can read it, and those of players where you both allowed each other in the [security block](sicherheit).
 - **Key:** Set the same one on all computers that belong together: `enet.setKey("secret")`. It takes priority and also works without a security block. After a restart your program sets it again.
 
 This works both ways: a protected computer does not accept messages from strangers either, and `lookup` hides its services from them. Relays of other players pass encrypted messages on, but cannot read them.

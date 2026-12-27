@@ -26,4 +26,4 @@ Ein Computer kühlt nie unter die Umgebungstemperatur ab – und die hängt davo
 ## Die größten Hitzköpfe
 Schnelle [Prozessoren](cpu) unter Last, die [Grafikkarte](gpu) beim Zeichnen und die [NVMe-SSD](speicher).
 
-> Hinweis: In der CrazyPC-Konfiguration schaltet `heatEnabled = false` die Hitze ganz ab, `partDamage = false` nur das Durchbrennen.
+> Hinweis: In den [Einstellungen](einstellungen) schaltest du auf der Seite **Computer** die Hitze ganz ab oder mit „Teile gehen kaputt“ nur das Durchbrennen.

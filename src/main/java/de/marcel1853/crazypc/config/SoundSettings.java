@@ -14,7 +14,7 @@ public final class SoundSettings {
     }
 
     static void define(ModConfigSpec.Builder b) {
-        b.comment("Musik aus Radios und Boxen – im Spiel: /crazypc sound", "Music from radios and speakers – in game: /crazypc sound").push("music");
+        b.comment("Musik aus Radios und Boxen – im Spiel über den CrazyPC-Knopf im Menü", "Music from radios and speakers – in game with the CrazyPC button in the menu").push("music");
         VOLUME = b.comment("Lautstärke in Prozent / Volume in percent").defineInRange("musicVolume", 100, 0, MAX_VOLUME);
         BASS = b.comment("Bass, 50 = neutral").defineInRange("musicBass", Tone.NEUTRAL, 0, 100);
         TREBLE = b.comment("Höhen / Treble, 50 = neutral").defineInRange("musicTreble", Tone.NEUTRAL, 0, 100);

@@ -75,7 +75,7 @@ The shard leads to any world. An ender pearl and three amethyst shards make four
 > Tip for modpacks: data packs can give every world its own item – one file in `data/<name>/crazypc/enet_fuel/`, e.g. `{"dimension": "twilightforest:twilight_forest", "item": "twilightforest:naga_scale", "count": 1, "messages": 16}`. With `"count": 0` it is not used up. `"dimension": "*"` sets how long the world shard lasts.
 
 ## Chunks and mailbox
-Radio mast and ender transmitter **keep their chunk loaded** while they run (costs 25 FE/t extra). Per player this works for at most 4 devices; the configuration (`enet.chunkLoading`, `enet.chunkLimit`) can change that.
+Radio mast and ender transmitter **keep their chunk loaded** while they run (costs 25 FE/t extra). Per player this works for at most 4 devices; the **Devices** page of the [settings](einstellungen) can change that.
 
 If the receiver can't be reached right now (chunk not loaded, computer off), the **last mast or ender transmitter** on the way keeps the message: up to 64 messages for 5 minutes. As soon as the receiver is back, it arrives.
 

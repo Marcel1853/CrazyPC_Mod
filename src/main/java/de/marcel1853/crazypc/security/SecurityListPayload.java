@@ -19,9 +19,10 @@ public record SecurityListPayload(BlockPos pos, PlayerRef owner, int status, int
     /** Spieler steht nicht auf der Liste (gerade online); sonst ist state seine Stufe + 1. */
     public static final int UNLISTED = 0;
 
-    public record Row(PlayerRef player, int state, boolean online) {
+    public record Row(PlayerRef player, int state, boolean online, boolean card) {
         static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(PlayerRef.STREAM_CODEC, Row::player,
-                ByteBufCodecs.VAR_INT, Row::state, ByteBufCodecs.BOOL, Row::online, Row::new);
+                ByteBufCodecs.VAR_INT, Row::state, ByteBufCodecs.BOOL, Row::online,
+                ByteBufCodecs.BOOL, Row::card, Row::new);
     }
 
     public static final Type<SecurityListPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "security_list"));
@@ -35,10 +36,10 @@ public record SecurityListPayload(BlockPos pos, PlayerRef owner, int status, int
         var online = viewer.level().getServer().getPlayerList();
         List<Row> rows = new ArrayList<>();
         for (SecurityBlockEntity.Entry e : be.players()) {
-            rows.add(new Row(e.player(), e.level().ordinal() + 1, online.getPlayer(e.player().id()) != null));
+            rows.add(new Row(e.player(), e.level().ordinal() + 1, online.getPlayer(e.player().id()) != null, e.card().isPresent()));
         }
         for (ServerPlayer p : online.getPlayers()) {
-            if (rows.size() < 1024 && !be.owner().is(p.getUUID()) && be.entry(p.getUUID()) == null) rows.add(new Row(PlayerRef.of(p), UNLISTED, true));
+            if (rows.size() < 1024 && !be.owner().is(p.getUUID()) && be.entry(p.getUUID()) == null) rows.add(new Row(PlayerRef.of(p), UNLISTED, true, false));
         }
         BlockPos pos = be.getBlockPos();
         int devices = Security.network(viewer.level(), pos).size() - 1;

@@ -14,9 +14,9 @@ import org.jspecify.annotations.Nullable;
 
 /** Fenster von Funkmodul, Funkantenne und Sendemast: Zustand, Strom, Reichweite und (außer beim Modul) Weiterleiten an/aus. */
 public class RadioStatusMenu extends AbstractContainerMenu {
-    public static final int RELAY = 0;
+    public static final int RELAY = 0, NETWORK = 1;
     private static final int DATA = 11;
-    private static final int ACTIVE = 1, RELAYS = 2, CHUNK = 4, PASSWORD = 8, SECURED = 16, COMPLETE = 32, ON_AIR = 64;
+    private static final int ACTIVE = 1, RELAYS = 2, CHUNK = 4, PASSWORD = 8, SECURED = 16, COMPLETE = 32, ON_AIR = 64, OPEN = 128;
 
     private final ContainerData data;
     private final @Nullable RadioBlockEntity radio;   // nur auf dem Server
@@ -57,7 +57,7 @@ public class RadioStatusMenu extends AbstractContainerMenu {
             case 2 -> r.energy.getCapacityAsInt() / 10;
             case 3 -> r.drain();
             case 4 -> (r.isActive() ? ACTIVE : 0) | (r.relay ? RELAYS : 0) | (r.isChunkLoaded() ? CHUNK : 0) | (r.password != null ? PASSWORD : 0)
-                    | (r.secured() ? SECURED : 0) | (r.isComplete() ? COMPLETE : 0) | (r.onAir() ? ON_AIR : 0);
+                    | (r.secured() ? SECURED : 0) | (r.isComplete() ? COMPLETE : 0) | (r.onAir() ? ON_AIR : 0) | (r.net().isEmpty() ? OPEN : 0);
             case 5 -> r.range();
             case 6 -> EnetNetwork.inRange(r);
             case 7 -> r.computers().size();
@@ -116,6 +116,11 @@ public class RadioStatusMenu extends AbstractContainerMenu {
         return flag(ON_AIR);
     }
 
+    /** Offenes Netz ohne eigene Netz-ID? */
+    public boolean openNet() {
+        return flag(OPEN);
+    }
+
     public int range() {
         return data.get(5);
     }
@@ -144,6 +149,10 @@ public class RadioStatusMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (radio != null && id == NETWORK && player instanceof ServerPlayer sp) {
+            de.marcel1853.crazypc.station.DeviceMenu.open(sp, radio);
+            return true;
+        }
         if (radio == null || id != RELAY || !radio.kind().relay) return false;
         radio.relay = !radio.relay;
         radio.setChanged();

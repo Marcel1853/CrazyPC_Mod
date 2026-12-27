@@ -183,6 +183,10 @@ public final class CrazyGameTests {
             add(r, "ton_server", SoundTests::server);
             add(r, "erweiterung_karten", ExpansionTests::cards);
             add(r, "erweiterung_kabel", ExpansionTests::cable);
+            add(r, "gps_station", GpsTests::station);
+            add(r, "gps_bauplan", GpsTests::plan);
+            add(r, "gps_ortung", GpsTests::fix);
+            add(r, "funk_netz_id", GpsTests::netId);
             add(r, "box_subwoofer", BoxTests::subwoofer);
             add(r, "kreativ_tabs", BoxTests::tabs);
             add(r, "musik_funk", BroadcastTests::funk);

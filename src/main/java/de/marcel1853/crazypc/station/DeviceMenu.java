@@ -1,7 +1,6 @@
 package de.marcel1853.crazypc.station;
 
 import de.marcel1853.crazypc.core.init.ModMenus;
-import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -45,12 +44,12 @@ public class DeviceMenu extends AbstractContainerMenu {
     }
 
     /** Darf der Spieler vor diesem Fenster das Gerät einstellen? */
-    boolean mayEdit(StationBlockEntity be) {
-        return player != null && (be.owner().isNone() || be.owner().is(player.getUUID()) || Security.bypass(player));
+    public boolean mayEdit(DevicePanel p) {
+        return player != null && p.mayEdit(player);
     }
 
     public List<DevicePanel.Row> build(DevicePanel p) {
-        DevicePanel.Rows r = new DevicePanel.Rows(!(p instanceof StationBlockEntity s) || mayEdit(s));
+        DevicePanel.Rows r = new DevicePanel.Rows(mayEdit(p));
         p.rows(r, this);
         return r.list;
     }

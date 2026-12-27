@@ -117,6 +117,13 @@ public class TabletItem extends Item {
         return be instanceof ServerRackBlockEntity rack ? rack.unit(slot) : null;
     }
 
+    /** Der gekoppelte Computer, auch außer Reichweite; null, wenn er aus oder nicht geladen ist. */
+    public static @Nullable Computer linked(ServerPlayer p, @Nullable TabletLink link) {
+        if (link == null || link.pos().dimension() != p.level().dimension()) return null;
+        ComputerUnit unit = unit(p.level(), link.pos().pos(), link.slot());
+        return unit != null && unit.getComputer().isOn() && unit.getComputer().getId() == link.computer() ? unit.getComputer() : null;
+    }
+
     /** Der gekoppelte Computer, wenn er läuft und sein Funknetz bis zum Spieler reicht. */
     private static @Nullable ComputerUnit reachable(ServerPlayer p, TabletLink link) {
         if (link.pos().dimension() != p.level().dimension()) return null;

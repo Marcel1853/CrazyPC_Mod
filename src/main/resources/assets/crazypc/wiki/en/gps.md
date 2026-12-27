@@ -1,0 +1,74 @@
+# GPS Ground Station
+With a GPS station your computers and your [tablet](tablet) know **where they are**. The station is a big build: a floor of 7 × 7 blocks, a mast and a turning dish on top.
+
+## Blueprint as a hologram
+Press a button, look at the ground and **right-click**. The blueprint then stands see-through in the world and you build it up. Only you can see it. Red means: a wrong block is in the way.
+
+@plan gps
+
+- **Step by step** only shows the next layer and tells you what is still missing.
+- **Show everything** shows the whole station.
+- Sneak + right-click cancels placing.
+
+## Parts
+| Part | Amount | Where |
+|---|---|---|
+| GPS Foundation | 48 | floor, 7 × 7 blocks |
+| GPS Connection Block | 1 | in the floor, **anywhere** |
+| GPS Control Desk | 1 | on the floor, **anywhere** there is room |
+| Atomic Clock | 1 | on the centre of the floor |
+| Signal Amplifier | 1 or 2 | above the atomic clock |
+| Power Rail | 7 | above the second amplifier |
+| GPS Mast Part | 52 | four legs and three rings of cross braces |
+| Rotary Head | 1 | on top of the power rail |
+| Dish Segment | 37 | one layer above the rotary head |
+
+@items crazypc:gps_foundation crazypc:gps_port crazypc:gps_console crazypc:gps_clock crazypc:gps_amplifier crazypc:gps_rail crazypc:gps_mast crazypc:gps_head crazypc:gps_segment
+
+You can **climb** the upright mast parts. The spot for the second amplifier stays empty if you only use one.
+
+## Power and data
+Both only go through the **connection block**. It replaces any foundation block, even at a corner, and takes [conduits](leitungen) from every side: from the side, from above and from below.
+
+| State | Power |
+|---|---|
+| Atomic clock warming up (5 minutes) | 300 FE/t |
+| Station transmitting | 120 FE/t + 40 per amplifier |
+
+If the power fails, the atomic clock cools down again. The **sky** above the dish must be open. As long as the station has power, its area stays loaded.
+
+## Range and accuracy
+One amplifier reaches **1,500 blocks**, two reach **3,000**. The more stations you receive, the more accurate the position:
+
+| Stations in range | Accuracy |
+|---|---|
+| 1 | up to 50 blocks off |
+| 2 | up to 10 blocks off |
+| 3 or more | exact to the block |
+
+## Who can use it?
+A new station belongs to your own **network ID**, just like your [radio devices](funk). It can be received by:
+- your tablet,
+- computers at the connection block,
+- computers with a radio device of the same network ID.
+
+At the control desk you change the network ID or open the station to everyone.
+
+## In a program
+```lua
+local x, y, z, accuracy = gps.locate()
+if x then
+  print("I am at " .. x .. " " .. y .. " " .. z)
+  print("At most " .. accuracy .. " blocks off")
+else
+  print("No reception")
+end
+```
+In the [Blueprint editor](blueprint) the node is called **Position (GPS)**. With the tablet in your hand, your position is shown above the hotbar.
+
+A computer at the connection block can also watch the station:
+```lua
+local s = peripheral.find("gps_station")
+print(s.getStatus(), s.getWarmth() .. " %")
+for block, n in pairs(s.getMissing()) do print(n, block) end
+```

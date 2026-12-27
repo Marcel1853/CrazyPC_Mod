@@ -33,6 +33,24 @@ public final class EnetChunks {
         event.register(TICKETS);
     }
 
+    /** Wie unten, für ein Gerät, das auch in Nachbarchunks steht: alle Chunks im Umkreis der Mitte, gezählt als eines. */
+    public static boolean claim(ServerLevel level, BlockPos pos, @Nullable UUID owner, BlockPos center, int radius) {
+        if (!claim(level, pos, owner)) return false;
+        force(level, pos, center, radius, true);
+        return true;
+    }
+
+    public static void release(ServerLevel level, BlockPos pos, @Nullable UUID owner, BlockPos center, int radius) {
+        force(level, pos, center, radius, false);
+        release(level, pos, owner);
+    }
+
+    private static void force(ServerLevel level, BlockPos pos, BlockPos center, int radius, boolean on) {
+        for (int x = center.getX() - radius >> 4; x <= center.getX() + radius >> 4; x++) {
+            for (int z = center.getZ() - radius >> 4; z <= center.getZ() + radius >> 4; z++) TICKETS.forceChunk(level, pos, x, z, on, true);
+        }
+    }
+
     /** Chunk laden; false = abgeschaltet oder Grenze des Spielers erreicht. */
     static boolean claim(ServerLevel level, BlockPos pos, @Nullable UUID owner) {
         if (!CrazyConfig.enetChunkLoading()) return false;

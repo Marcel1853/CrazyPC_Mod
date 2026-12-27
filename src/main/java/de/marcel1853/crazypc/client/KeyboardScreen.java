@@ -31,6 +31,11 @@ public class KeyboardScreen extends Screen {
         this.computer = computer;
     }
 
+    @Override
+    protected void init() {
+        minecraft.onTextInputFocusChange(this, true);   // sonst kommen keine Buchstaben an
+    }
+
     private void send(int action, int a, int b, String text) {
         ClientPacketDistributor.sendToServer(new ComputerActionPayload(computer.pos, computer.slot, action, a, b, 0, text));
     }
@@ -126,6 +131,7 @@ public class KeyboardScreen extends Screen {
 
     @Override
     public void removed() {
+        minecraft.onTextInputFocusChange(this, false);
         // gedrückte Tasten loslassen, damit im Programm nichts „hängen“ bleibt
         for (int key : heldKeys) send(ComputerActionPayload.KEY_UP, key, 0, "");
         heldKeys.clear();

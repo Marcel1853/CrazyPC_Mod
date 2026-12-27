@@ -37,15 +37,15 @@ final class ExpansionTests {
     /** Alle Kartenarten wirken, das zweite Laufwerk ist /platte2; Kühlung darf man im Betrieb wechseln, RAM nicht. */
     static void cards(GameTestHelper h) {
         BlockPos pc = new BlockPos(2, 2, 2);
-        ComputerBlockEntity be = TestRig.computer(h, pc, 9930);
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9836);
         TestRig.power(h, pc);
         be.getParts().setItem(7, TestRig.part(PartKind.SOUND_CARD_3));
         ExpansionUnit e = unit(h, pc.east(), PartKind.RAM_1, PartKind.RAM_1, PartKind.GPU_1, PartKind.SOUND_CARD_3, PartKind.SOUND_CARD_3, PartKind.FAN);
         ItemStack disk = TestRig.part(PartKind.SSD);
-        disk.set(ModComponents.DRIVE_ID.get(), 9931);
+        disk.set(ModComponents.DRIVE_ID.get(), 9837);
         e.cards.setItem(ExpansionUnit.STORAGE, disk);
         h.assertTrue(!ExpansionUnit.fits(0, TestRig.part(PartKind.CPU_1)) && !ExpansionUnit.fits(ExpansionUnit.COOLING, TestRig.part(PartKind.WATER_BLOCK)), "CPU oder Wasserkühler passt");
-        TestRig.script(h, 9930, """
+        TestRig.script(h, 9836, """
                 local p, e = hw.getParts(), peripheral.find("expansion")
                 check("Teile", function() assert(#p.ram == 3 and p.gpu == "gpu_1" and #p.cooling == 1 and #p.expansion == 7, #p.ram .. " " .. #p.expansion) end)
                 check("Werte", function() assert(hw.getRamTotal() == 3 * 16384 * 48 and gpu.getMaxMonitors() == 2 and music.getMaxSpeakers() == 24) end)
@@ -55,10 +55,10 @@ final class ExpansionTests {
         CrazyGameTests.bootLater(h, be);
         boolean[] pulled = {false};
         h.succeedWhen(() -> {
-            String res = TestRig.readFile(h, 9930, "ergebnis.txt");
+            String res = TestRig.readFile(h, 9836, "ergebnis.txt");
             h.assertTrue(res != null && res.contains("FERTIG") && !res.contains("FEHLER"), "Ergebnis: " + res + " / " + TestRig.screen(be.getComputer().terminal));
             if (!pulled[0]) {
-                h.assertTrue("hier".equals(TestRig.readFile(h, 9931, "hallo.txt")), "Datei nicht auf dem zweiten Laufwerk");
+                h.assertTrue("hier".equals(TestRig.readFile(h, 9837, "hallo.txt")), "Datei nicht auf dem zweiten Laufwerk");
                 h.assertTrue(be.getComputer().hardware().maxSubwoofers() == 6, "Subwoofer");
                 e.cards.setItem(ExpansionUnit.COOLING, ItemStack.EMPTY);
                 h.assertTrue(on(be), "aus nach Wechsel der Kühlung");

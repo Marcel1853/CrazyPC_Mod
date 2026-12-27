@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:funk_netz_id",
+  "environment": "minecraft:default",
+  "structure": "crazypc:test_area",
+  "max_ticks": 400
+}

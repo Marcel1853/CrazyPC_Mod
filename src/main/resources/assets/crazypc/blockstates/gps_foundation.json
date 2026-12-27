@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "east=true,north=true,south=true,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_0"
+    },
+    "east=true,north=true,south=true,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_8"
+    },
+    "east=true,north=true,south=false,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_4"
+    },
+    "east=true,north=true,south=false,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_12"
+    },
+    "east=false,north=true,south=true,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_2"
+    },
+    "east=false,north=true,south=true,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_10"
+    },
+    "east=false,north=true,south=false,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_6"
+    },
+    "east=false,north=true,south=false,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_14"
+    },
+    "east=true,north=false,south=true,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_1"
+    },
+    "east=true,north=false,south=true,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_9"
+    },
+    "east=true,north=false,south=false,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_5"
+    },
+    "east=true,north=false,south=false,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_13"
+    },
+    "east=false,north=false,south=true,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_3"
+    },
+    "east=false,north=false,south=true,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_11"
+    },
+    "east=false,north=false,south=false,west=true": {
+      "model": "crazypc:block/gps_v1/foundation_7"
+    },
+    "east=false,north=false,south=false,west=false": {
+      "model": "crazypc:block/gps_v1/foundation_15"
+    }
+  }
+}

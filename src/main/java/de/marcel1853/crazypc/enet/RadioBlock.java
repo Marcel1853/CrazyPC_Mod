@@ -71,6 +71,7 @@ public class RadioBlock extends FacingEntityBlock implements ConduitTarget {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!level.isClientSide() && placer instanceof Player p && level.getBlockEntity(pos) instanceof RadioBlockEntity r) {
             r.setOwner(p.getUUID());
+            r.setNet(NetId.own(level.getServer(), p.getUUID()));
         }
     }
 

@@ -42,6 +42,13 @@ public class WikiScreen extends Screen {
         left = (width - winW) / 2;
         top = (height - winH) / 2;
         view.layout(left + 1, top + BAR, winW - 2, winH - BAR - 1);
+        minecraft.onTextInputFocusChange(this, true);   // sonst kommt in der Suche kein Buchstabe an
+    }
+
+    @Override
+    public void removed() {
+        minecraft.onTextInputFocusChange(this, false);
+        super.removed();
     }
 
     @Override

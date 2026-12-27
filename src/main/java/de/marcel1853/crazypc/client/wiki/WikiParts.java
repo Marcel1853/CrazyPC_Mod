@@ -173,4 +173,20 @@ final class WikiParts {
         int rowsN = (stacks.size() + cols - 1) / cols;
         return y + rowsN * (h + gap) - gap;
     }
+
+    static final String HOLOGRAM = "hologram:";
+
+    /** Drei Knöpfe für den Bauplan als Hologramm. */
+    static int plan(Font font, List<WikiLayout.Op> ops, int y, int width) {
+        String[] what = {"steps", "all", "remove"};
+        int gap = 4, w = (width - gap * 2) / 3, h = 20;
+        for (int i = 0; i < 3; i++) {
+            int x = i * (w + gap);
+            Component t = Component.literal(font.plainSubstrByWidth(WikiPages.tr("wiki.crazypc.plan_" + what[i]), w - 6));
+            ops.add(new WikiLayout.Card(x, y, w, h, 5, Theme.PANEL_LIGHT, i < 2 ? Theme.ACCENT : Theme.BORDER));
+            ops.add(new WikiLayout.Area(x, y, x + w, y + h, HOLOGRAM + what[i]));
+            ops.add(new WikiLayout.Text(x + (w - font.width(t)) / 2, y + 6, t, i < 2 ? Theme.TEXT : Theme.MUTED, null, font.width(t)));
+        }
+        return y + h;
+    }
 }

@@ -72,6 +72,15 @@
     "crazypc:stage_subwoofer",
     "crazypc:expansion_unit",
     "crazypc:microphone",
-    "crazypc:microphone_stand"
+    "crazypc:microphone_stand",
+    "crazypc:gps_foundation",
+    "crazypc:gps_port",
+    "crazypc:gps_clock",
+    "crazypc:gps_amplifier",
+    "crazypc:gps_rail",
+    "crazypc:gps_console",
+    "crazypc:gps_mast",
+    "crazypc:gps_head",
+    "crazypc:gps_segment"
   ]
 }

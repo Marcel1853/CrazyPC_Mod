@@ -42,6 +42,7 @@ public final class ClientSetup {
         modBus.addListener(ClientSetup::registerPayloads);
         modBus.addListener(MachineRenderer::registerModels);
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> BoxRenderer.registerModels(e));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> GpsDishRenderer.registerModel(e));
         PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
@@ -56,6 +57,9 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
                 de.marcel1853.crazypc.client.music.RadioPlayer.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HologramRenderer::submit);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Hologram::click);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> Hologram.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent e) ->
                 de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeMap()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlockTips::add);
@@ -110,6 +114,7 @@ public final class ClientSetup {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.GPS_HEAD.get(), GpsDishRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SUBWOOFER.get(), BoxRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));

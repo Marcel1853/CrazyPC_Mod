@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "#c:plates/iron",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PPP",
+    "CWC"
+  ],
+  "result": {
+    "id": "crazypc:gps_segment",
+    "count": 8
+  }
+}

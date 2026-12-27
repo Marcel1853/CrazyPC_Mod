@@ -246,4 +246,15 @@ shaped("radio_mast", ["PQP", "TXT", "TTT"], Q="radio_antenna", T=M + "white_conc
 shaped("radio_mast_segment", ["b b", "bTb", "b b"], 4, T=M + "ladder")
 shaped("radio_mast_top", ["LTL", "bQb", "b b"], T=M + "ender_eye", Q="radio_antenna")
 shaped("ender_transmitter", ["TYT", "VQV", "B3B"], T=M + "end_rod", Y=M + "ender_eye", V=M + "purpur_block", Q="radio_antenna", B=M + "obsidian")
+
+# ================ GPS-Bodenstation ================
+shaped("gps_foundation", ["QQQ", "QPQ", "QQQ"], 16, category="building", Q=M + "gray_concrete")
+shaped("gps_port", ["CWC", "KQK", "CWC"], Q="gps_foundation")
+shaped("gps_console", ["gHg", "K2K", "PWP"])
+shaped("gps_clock", ["S3S", "HTH", "SXS"], T=M + "clock")
+shaped("gps_amplifier", ["CHC", "L3L", "CXC"])
+shaped("gps_rail", ["bCb", "bWb", "bCb"], 4)
+shaped("gps_mast", ["b b", " I ", "b b"], 8)
+shaped("gps_head", ["P3P", "pXp", "PGP"])
+shaped("gps_segment", ["PPP", "CWC"], 8)
 print("Rezepte fertig:", len(names))

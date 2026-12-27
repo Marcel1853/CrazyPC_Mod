@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "crazypc:block/gps_v1/mast"
+    },
+    "axis=z": {
+      "model": "crazypc:block/gps_v1/mast",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "crazypc:block/gps_v1/mast",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

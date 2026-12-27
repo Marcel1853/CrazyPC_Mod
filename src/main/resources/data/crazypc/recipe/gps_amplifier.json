@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "3": "crazypc:circuit_board_3",
+    "C": "minecraft:copper_ingot",
+    "H": "crazypc:microchip",
+    "L": "minecraft:lightning_rod",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CHC",
+    "L3L",
+    "CXC"
+  ],
+  "result": {
+    "id": "crazypc:gps_amplifier"
+  }
+}

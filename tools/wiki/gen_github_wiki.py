@@ -153,6 +153,8 @@ def convert(text, t, name, lang):
         elif not code:
             if line.startswith("@items "):
                 line = "\n" + items(line, lang) + "\n"
+            elif line.startswith("@plan "):
+                continue   # Knöpfe für das Hologramm gibt es nur im Spiel
             else:
                 m = re.match(r"> (\w+): (.*)", line)
                 if m and m[1] in ALERT:

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#c:plates/iron",
+    "Q": "minecraft:gray_concrete"
+  },
+  "pattern": [
+    "QQQ",
+    "QPQ",
+    "QQQ"
+  ],
+  "result": {
+    "id": "crazypc:gps_foundation",
+    "count": 16
+  }
+}

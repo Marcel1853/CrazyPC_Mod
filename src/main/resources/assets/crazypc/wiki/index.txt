@@ -43,6 +43,7 @@ wasserkuehlung | Wasserkühlung | crazypc:pump
 stromnetz | Stromleitung und Powercell | crazypc:power_cell
 wassertank | Tank | crazypc:tank
 funk | Ender-Netz (Funk) | crazypc:radio_antenna
+gps | GPS-Bodenstation | crazypc:gps_head
 chunk_anker | Chunk-Anker und Datenbunker | crazypc:chunk_anchor
 ## Geräte für Computer
 tueren | Keycard und Nummernpad | crazypc:keycard

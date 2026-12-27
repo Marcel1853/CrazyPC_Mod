@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "3": "crazypc:circuit_board_3",
+    "H": "crazypc:microchip",
+    "S": "#c:ingots/silver",
+    "T": "minecraft:clock",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "S3S",
+    "HTH",
+    "SXS"
+  ],
+  "result": {
+    "id": "crazypc:gps_clock"
+  }
+}

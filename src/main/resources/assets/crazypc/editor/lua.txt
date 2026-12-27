@@ -279,6 +279,9 @@ receive(protokoll, sekunden)|receive(protocol, seconds)|auf eine Nachricht warte
 getEnergyUsage()||Verbrauch aller Geräte in FE/t|usage of all devices in FE/t
 getEnergyDevices()||Verbrauch je Gerät|usage per device
 getCooling()||Wasserkühlung: {pumps, runningPumps, radiators, capacity, waterBlocks, coolant}|water cooling: {pumps, runningPumps, radiators, capacity, waterBlocks, coolant}
+[gps]
+locate()||Position dieses Computers: x, y, z und Genauigkeit in Blöcken, sonst nil|position of this computer: x, y, z and accuracy in blocks, otherwise nil
+getStations()||so viele GPS-Stationen empfängt er gerade|how many GPS stations it receives right now
 [enet]
 open()||Funkempfang einschalten|start receiving radio
 close()||Funkempfang ausschalten|stop receiving radio
@@ -495,6 +498,16 @@ getVolume()||Lautstärke der Stimme|volume of the voice
 setRange(blöcke)|setRange(blocks)|so weit hört es, 1–8 Blöcke|how far it listens, 1–8 blocks
 getRange()||so weit hört es|how far it listens
 getTalker()||Name dessen, der gerade hineinspricht, sonst nil|name of whoever is talking into it, otherwise nil
+[@gps_station]
+isRunning()||sendet die Station?|is the station transmitting?
+getStatus()||running, warming, no_power, no_sky, missing|running, warming, no_power, no_sky, missing
+getWarmth()||wie warm ist die Atomuhr, in Prozent|how warm the atomic clock is, in percent
+getRange()||Reichweite in Blöcken|range in blocks
+getEnergy()||gespeicherter Strom in FE|stored power in FE
+getEnergyUsage()||Verbrauch in FE pro Tick|usage in FE per tick
+getMissing()||fehlende Bauteile: Block → Anzahl|missing parts: block → amount
+isOpenNetwork()||kann sie jeder empfangen?|can everyone receive it?
+setNetwork(id)||Netz-ID setzen, "" = offen für alle|set the network ID, "" = open to everyone
 [@chat_station]
 say(text, umkreis)|say(text, range)|an alle Spieler in der Nähe schreiben|write to all players nearby
 sayAll(text)||an alle auf dem Server, höchstens alle 5 Sekunden|to everyone on the server, at most every 5 seconds
@@ -634,6 +647,7 @@ network_message||Netzwerknachricht: Absender, Text|network message: sender, text
 enet_message||Funknachricht: Absender, Text|radio message: sender, text
 broadcast_message||Sendung empfangen|broadcast received
 music_end||Lied ist zu Ende|song has ended
+gps_station||GPS-Station: sendet jetzt?, Gerät|GPS station: transmitting now?, device
 microphone||Mikrofon: Spieler, spricht?, Gerät|microphone: player, talking?, device
 chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device
 keycard||Karte gelesen: Nummer, Name, Spieler, bekannt, Gerät, gebunden an ("" = niemand)|card read: id, name, player, known, device, bound to ("" = nobody)

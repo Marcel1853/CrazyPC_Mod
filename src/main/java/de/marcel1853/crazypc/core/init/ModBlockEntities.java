@@ -78,6 +78,12 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ChunkAnchorBlockEntity>> CHUNK_ANCHOR =
             BLOCK_ENTITIES.register("chunk_anchor", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.ChunkAnchorBlockEntity::new,
                     ModBlocks.CHUNK_ANCHOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.gps.GpsConsoleBlockEntity>> GPS_CONSOLE =
+            BLOCK_ENTITIES.register("gps_console", () -> new BlockEntityType<>(de.marcel1853.crazypc.gps.GpsConsoleBlockEntity::new, ModBlocks.GPS_CONSOLE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.gps.GpsPortBlockEntity>> GPS_PORT =
+            BLOCK_ENTITIES.register("gps_port", () -> new BlockEntityType<>(de.marcel1853.crazypc.gps.GpsPortBlockEntity::new, ModBlocks.GPS_PORT.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.gps.GpsHeadBlockEntity>> GPS_HEAD =
+            BLOCK_ENTITIES.register("gps_head", () -> new BlockEntityType<>(de.marcel1853.crazypc.gps.GpsHeadBlockEntity::new, ModBlocks.GPS_HEAD.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.security.SecurityBlockEntity>> SECURITY =
             BLOCK_ENTITIES.register("security_block", () -> new BlockEntityType<>(de.marcel1853.crazypc.security.SecurityBlockEntity::new,
                     ModBlocks.SECURITY_BLOCK.get()));

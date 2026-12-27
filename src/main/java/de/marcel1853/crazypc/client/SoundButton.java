@@ -2,11 +2,12 @@ package de.marcel1853.crazypc.client;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.client.settings.SettingsScreen;
 import net.minecraft.client.gui.Font;
 import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
-/** Kleiner Lautsprecher-Knopf in Radio- und Boxenfenstern: öffnet {@link SoundScreen}. */
+/** Kleiner Lautsprecher-Knopf in Radio- und Boxenfenstern: öffnet die Seite „Ton“ in {@link SettingsScreen}. */
 final class SoundButton {
     static final int SIZE = 11;
     private int x, y;
@@ -30,7 +31,7 @@ final class SoundButton {
 
     boolean click(double mx, double my) {
         if (!over(mx, my)) return false;
-        SoundScreen.open();
+        SettingsScreen.openSound();
         return true;
     }
 }

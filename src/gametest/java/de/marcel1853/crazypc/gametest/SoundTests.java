@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.gametest;
 
 import de.marcel1853.crazypc.computer.Ids;
 import de.marcel1853.crazypc.config.CrazyConfig;
+import de.marcel1853.crazypc.config.ServerOptions;
 import de.marcel1853.crazypc.config.SoundSettings;
 import de.marcel1853.crazypc.music.BeatMap;
 import de.marcel1853.crazypc.music.PcmSources;
@@ -9,8 +10,8 @@ import de.marcel1853.crazypc.music.SoundGroup;
 import de.marcel1853.crazypc.music.Tone;
 import de.marcel1853.crazypc.music.ToneFilter;
 import de.marcel1853.crazypc.music.MusicFiles;
-import de.marcel1853.crazypc.network.SoundPayloads.Set;
-import de.marcel1853.crazypc.network.SoundPayloads.State;
+import de.marcel1853.crazypc.network.SettingsPayloads.Set;
+import de.marcel1853.crazypc.network.SettingsPayloads.State;
 import it.unimi.dsi.fastutil.floats.FloatConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -102,19 +103,19 @@ final class SoundTests {
         SoundGroup g = new SoundGroup(new Tone());
         try {
             players.deop(p.getGameProfile());
-            h.assertTrue(!Set.apply(p, new Set(Set.LOUDNESS, 11, "")) && CrazyConfig.loudness() == loud, "ohne Rechte geändert");
-            h.assertTrue(!State.now(p).has(State.MAY_EDIT) && State.now(p).players().isEmpty(), "ohne Rechte: " + State.now(p));
+            h.assertTrue(!Set.apply(p, new Set("loudness", "11")) && CrazyConfig.loudness() == loud, "ohne Rechte geändert");
+            h.assertTrue(!State.now(p).mayEdit() && !State.now(p).values().containsKey("voicePlayers"), "ohne Rechte: " + State.now(p));
             // „op“ gibt auf dem Testserver nur Stufe 0, darum die Stufe selbst eintragen
             players.getOps().add(new net.minecraft.server.players.ServerOpListEntry(p.getGameProfile(), 2, false));
-            h.assertTrue(State.now(p).has(State.MAY_EDIT), "Betreiber darf nicht");
-            h.assertTrue(Set.apply(p, new Set(Set.LOUDNESS, 99, "")) && CrazyConfig.loudness() == CrazyConfig.MAX_LOUDNESS, "Grenze");
-            Set.apply(p, new Set(Set.LOUDNESS, 3, ""));
-            Set.apply(p, new Set(Set.HEARING, 150, ""));
-            Set.apply(p, new Set(Set.MOTION, 32, ""));
+            h.assertTrue(State.now(p).mayEdit(), "Betreiber darf nicht");
+            h.assertTrue(Set.apply(p, new Set("loudness", "99")) && CrazyConfig.loudness() == CrazyConfig.MAX_LOUDNESS, "Grenze");
+            Set.apply(p, new Set("loudness", "3"));
+            Set.apply(p, new Set("hearingRange", "150"));
+            Set.apply(p, new Set("motionRange", "32"));
             State s = State.now(p);
-            h.assertTrue(s.loudness() == 3 && s.hearing() == 150 && s.motion() == 32 && CrazyConfig.hearing(48) == 72, "Stand: " + s);
-            h.assertFalse(Set.apply(p, new Set(Set.PLAYER, 1, "a b")), "falscher Name");
-            h.assertFalse(Set.apply(p, new Set(Set.ASK, 1, "")), "nur nachsehen");
+            h.assertTrue(s.values().get("loudness").equals("3") && s.values().get("hearingRange").equals("150") && s.values().get("motionRange").equals("32") && CrazyConfig.hearing(48) == 72, "Stand: " + s);
+            h.assertFalse(Set.apply(p, new Set("voicePlayers", "a b")), "falscher Name");
+            h.assertFalse(Set.apply(p, new Set("", "")), "nur nachsehen");
 
             Path song = Ids.baseDir(h.getLevel().getServer()).resolve("ton_test.wav");
             Files.createDirectories(song.getParent());
@@ -122,8 +123,8 @@ final class SoundTests {
             BlockPos b = h.absolutePos(new BlockPos(2, 2, 2));
             g.play(h.getLevel(), List.of(b), MusicFiles.track(song), h.getLevel().getGameTime());
             h.assertTrue(g.outs().getFirst().range() == 72 && g.outs().getFirst().tone().boost == 3, "eine Stelle: " + g.outs());
-            Set.apply(p, new Set(Set.HEARING, 100, ""));
-            Set.apply(p, new Set(Set.LOUDNESS, 5, ""));
+            Set.apply(p, new Set("hearingRange", "100"));
+            Set.apply(p, new Set("loudness", "5"));
             g.update();
             h.assertTrue(g.outs().getFirst().range() == 48 && g.outs().getFirst().tone().boost == 5, "mitten im Lied: " + g.outs());
             g.play(h.getLevel(), List.of(b, b.above(), b.above(2), b.above(3)), MusicFiles.track(song), h.getLevel().getGameTime());
@@ -136,6 +137,31 @@ final class SoundTests {
             players.deop(p.getGameProfile());
             players.remove(p);
         }
+        h.succeed();
+    }
+
+    /** Jede Servereinstellung lässt sich lesen, setzen und zurücksetzen; Unsinn wird abgelehnt. */
+    static void einstellungen(GameTestHelper h) {
+        java.util.Map<String, String> before = new java.util.HashMap<>();
+        for (ServerOptions.Option o : ServerOptions.ALL.values()) before.put(o.key(), ServerOptions.get(o));
+        try {
+            for (ServerOptions.Option o : ServerOptions.ALL.values()) {
+                String now = before.get(o.key()), other = switch (o.kind()) {
+                    case SWITCH -> now.equals("true") ? "false" : "true";
+                    case NUMBER -> String.valueOf(now.equals("" + o.max()) ? o.min() : o.max());
+                    case LIST -> "Beispiel1\nBeispiel2";
+                };
+                h.assertTrue(ServerOptions.set(o.key(), other) && ServerOptions.get(o).equals(other), o.key() + ": " + ServerOptions.get(o));
+                h.assertFalse(ServerOptions.set(o.key(), "a b/ä"), o.key() + " nimmt Unsinn an");
+                h.assertTrue(ServerOptions.get(o).equals(other), o.key() + " nach Unsinn geändert");
+            }
+            h.assertTrue(CrazyConfig.voicePlayers().size() == 2 && CrazyConfig.internetHosts().contains("beispiel2"), "Listen nicht übernommen");
+            h.assertTrue(ServerOptions.set("allowedHosts", "") && CrazyConfig.internetHosts().isEmpty(), "Liste nicht leer");
+            h.assertFalse(ServerOptions.set("gibtEsNicht", "true"), "unbekannter Schlüssel");
+        } finally {
+            before.forEach(ServerOptions::set);
+        }
+        for (ServerOptions.Option o : ServerOptions.ALL.values()) h.assertTrue(ServerOptions.get(o).equals(before.get(o.key())), o.key() + " nicht zurückgesetzt");
         h.succeed();
     }
 }

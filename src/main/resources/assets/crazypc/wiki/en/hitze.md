@@ -26,4 +26,4 @@ A computer never cools below the ambient temperature – and that depends on whe
 ## The biggest hotheads
 Fast [processors](cpu) under load, the [graphics card](gpu) while drawing and the [NVMe SSD](speicher).
 
-> Note: In the CrazyPC configuration `heatEnabled = false` turns heat off completely, `partDamage = false` only the burning out.
+> Note: In the [settings](einstellungen) on the **Computer** page you can turn heat off completely, or only the burning out with “Parts break”.

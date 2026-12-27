@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.gametest;
 
+import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.core.init.ModBlocks;
@@ -27,13 +28,13 @@ final class SecurityTests {
     }
 
     private static final int RED = DyeColor.RED.getId();
-    private static final BlockPos PC = new BlockPos(1, 1, 1), LOCK = new BlockPos(3, 1, 1);
+    static final BlockPos PC = new BlockPos(1, 1, 1), LOCK = new BlockPos(3, 1, 1);
 
-    private static PlayerRef someone(String name) {
+    static PlayerRef someone(String name) {
         return new PlayerRef(UUID.randomUUID(), name);
     }
 
-    private static SecurityBlockEntity lock(GameTestHelper h, BlockPos pos, PlayerRef owner) {
+    static SecurityBlockEntity lock(GameTestHelper h, BlockPos pos, PlayerRef owner) {
         h.setBlock(pos, ModBlocks.SECURITY_BLOCK.get());
         SecurityBlockEntity be = de.marcel1853.crazypc.gametest.PortTests.be(h, pos, SecurityBlockEntity.class);
         be.energy.set(SecurityBlockEntity.CAPACITY);
@@ -252,31 +253,11 @@ final class SecurityTests {
         boolean[] down = {false};
         h.succeedWhen(() -> {
             var meter = (de.marcel1853.crazypc.station.PowerMeter) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(4, 1, 2)));
-            if (!down[0] && meter.saveWithoutMetadata(h.getLevel().registryAccess()).toString().contains("77")) {
+            if (!down[0] && meter.saveWithoutMetadata(h.getLevel().registryAccess()).toString().contains("Limit:77,")) {
                 down[0] = true;
                 lock.put(other, SecurityLevel.VIEW);
             }
             NetTests.passed(h, 9888, his.getComputer().terminal);
-        });
-    }
-
-    /** Sicherheitsblöcke aus 0.0.3: erlaubt = Bedienen, gesperrt = Gesperrt, alle anderen durften Sendungen hören. */
-    static void alterBlock(GameTestHelper h) {
-        PlayerRef friend = someone("Freund"), other = someone("Fremder"), third = someone("Dritter");
-        SecurityBlockEntity be = lock(h, LOCK, someone("Ich"));
-        be.put(friend, SecurityLevel.VIEW);
-        be.put(other, SecurityLevel.VIEW);
-        BlockPos p = h.absolutePos(LOCK);
-        String at = p.getX() + " " + p.getY() + " " + p.getZ();
-        h.runAfterDelay(3, () -> {
-            h.assertTrue(be.level(friend.id()) == SecurityLevel.VIEW && be.level(third.id()) == SecurityLevel.BLOCKED, "neu");
-            NetTests.run(h, "data remove block " + at + " Players[0].level");
-            NetTests.run(h, "data remove block " + at + " Others");
-            h.assertTrue(be.level(friend.id()) == SecurityLevel.BLOCKED && be.level(other.id()) == SecurityLevel.VIEW && be.level(third.id()) == SecurityLevel.LISTEN, "alt, gesperrt");
-            be.put(friend, SecurityLevel.USE);
-            NetTests.run(h, "data remove block " + at + " Players[0].level");
-            h.assertTrue(be.level(friend.id()) == SecurityLevel.USE, "alt, erlaubt");
-            h.succeed();
         });
     }
 

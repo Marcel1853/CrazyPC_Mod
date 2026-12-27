@@ -38,11 +38,10 @@ Mit **Simple Voice Chat** musst du nichts auf den Server hochladen:
 - Andere Spieler sehen die Namen deiner Lieder und können sie auch auf Computern abspielen. Leg nur hinein, was alle sehen dürfen.
 - Am Computer liegen sie unter `/spieler/<Name>`, siehe [music](music).
 
-**Für Serverbetreiber:** Musik über den Voice-Chat kostet den Server Rechenzeit. Mit diesen Befehlen begrenzt du das, sie wirken sofort und bleiben gespeichert:
+**Für Serverbetreiber:** Musik über den Voice-Chat kostet den Server Rechenzeit. Begrenzen kannst du das in den [Einstellungen](einstellungen) auf der Seite **Voice-Chat** oder mit diesen Befehlen, auch in der Serverkonsole. Beides wirkt sofort und bleibt gespeichert:
 
 | Befehl | Wirkung |
 |---|---|
-| `/crazypc sound` | öffnet das Fenster [Ton](ton), dort geht alles per Maus |
 | `/crazypc voice` | zeigt, was gerade gilt |
 | `/crazypc voice off` / `on` | Voice-Chat für CrazyPC aus oder ein; aus heißt: Musik läuft über Minecraft |
 | `/crazypc voice listed` | nur Spieler auf der Liste nutzen den Voice-Chat |
@@ -54,7 +53,7 @@ Wer nicht auf der Liste steht, hört die Musik trotzdem, nur eben über den Down
 ## Funk empfangen
 Mit dem rechten Knopf wechselst du zwischen **Abspielen** (eigene Musik) und **Empfang**. Im Empfang stellst du mit **−** und **+** eine Frequenz von 1 bis 99 ein, oder mit dem Mausrad über der Anzeige (mit Umschalt in Zehnerschritten). Das Radio spielt dann mit, was ein Computer auf dieser Frequenz sendet.
 
-Sendet ein Computer aus einem Netz mit [Sicherheitsblock](netzwerkgeraete), empfängst du ihn nur, wenn du dort mindestens **Hören** darfst.
+Sendet ein Computer aus einem Netz mit [Sicherheitsblock](sicherheit), empfängst du ihn nur, wenn du dort mindestens **Hören** darfst.
 
 Das Radio selbst kann nicht senden: Dafür brauchst du einen [Computer mit Soundkarte und Funkgerät](music).
 

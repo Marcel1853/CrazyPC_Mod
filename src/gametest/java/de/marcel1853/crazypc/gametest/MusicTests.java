@@ -59,7 +59,7 @@ final class MusicTests {
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
-        VoiceBridge.set(new VoiceBridge.Impl() {
+        VoiceBridge.Impl fake = new VoiceBridge.Impl() {
             public boolean hears(net.minecraft.server.level.ServerPlayer p) { return true; }
 
             public boolean start(SoundGroup g, net.minecraft.server.level.ServerLevel l, java.util.List<BlockPos> spots, MusicFiles.Track t, long offsetMs) { calls[0]++; return true; }
@@ -67,7 +67,7 @@ final class MusicTests {
             public void stop(SoundGroup g) { calls[1]++; }
 
             public boolean near(net.minecraft.server.level.ServerLevel l, SoundGroup g, int margin) { return near[0]; }
-        });
+        };
         BlockPos pos = new BlockPos(2, 1, 2);
         TestRig.radio(h, pos);
         h.runAfterDelay(2, () -> {
@@ -76,26 +76,31 @@ final class MusicTests {
             r.setFrequency(31);
             SoundGroup g = new SoundGroup(new Tone());
             java.util.List<BlockPos> spots = java.util.List.of(h.absolutePos(pos));
-            r.play();
-            h.assertTrue(calls[0] == 0, "Rechnet um, obwohl niemand zuhört");
-            near[0] = true;
-            r.stop();
-            r.play();
-            h.assertTrue(calls[0] == 1, "Voice-Kanal nicht gestartet");
-            r.stop();
-            h.assertTrue(calls[1] == 1, "Voice-Kanal nicht gestoppt");
-            // Zuhörer geht und kommt wieder, das Lied läuft weiter
-            g.play(h.getLevel(), spots, MusicFiles.track(dir.resolve("a_test_mp3.mp3")), h.getLevel().getGameTime());
-            near[0] = false;
-            g.update();
-            g.update();
-            h.assertTrue(calls[0] == 2 && calls[1] == 2, "Zuhörer weg: " + calls[0] + "/" + calls[1]);
-            near[0] = true;
-            g.update();
-            g.update();
-            h.assertTrue(calls[0] == 3 && calls[1] == 2, "Zuhörer zurück: " + calls[0] + "/" + calls[1]);
-            g.stop();
-            VoiceBridge.set(null);
+            // Erst hier und nur für diesen Tick: Alle Tests teilen sich die Brücke
+            VoiceBridge.set(fake);
+            try {
+                r.play();
+                h.assertTrue(calls[0] == 0, "Rechnet um, obwohl niemand zuhört");
+                near[0] = true;
+                r.stop();
+                r.play();
+                h.assertTrue(calls[0] == 1, "Voice-Kanal nicht gestartet");
+                r.stop();
+                h.assertTrue(calls[1] == 1, "Voice-Kanal nicht gestoppt");
+                // Zuhörer geht und kommt wieder, das Lied läuft weiter
+                g.play(h.getLevel(), spots, MusicFiles.track(dir.resolve("a_test_mp3.mp3")), h.getLevel().getGameTime());
+                near[0] = false;
+                g.update();
+                g.update();
+                h.assertTrue(calls[0] == 2 && calls[1] == 2, "Zuhörer weg: " + calls[0] + "/" + calls[1]);
+                near[0] = true;
+                g.update();
+                g.update();
+                h.assertTrue(calls[0] == 3 && calls[1] == 2, "Zuhörer zurück: " + calls[0] + "/" + calls[1]);
+                g.stop();
+            } finally {
+                VoiceBridge.set(null);
+            }
             h.succeed();
         });
     }

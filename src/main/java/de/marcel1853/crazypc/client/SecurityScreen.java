@@ -17,9 +17,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-/** Fenster des Sicherheitsblocks: oben Zustand und Regel, darunter alle Spieler mit ihrer Stufe. */
+/** Fenster des Sicherheitsblocks: oben Zustand und Regel, darunter alle Spieler mit ihrer Stufe, unten das Fach für Sicherheitskarten. */
 public class SecurityScreen extends de.marcel1853.crazypc.port.PortContainerScreen<SecurityMenu> {
-    private static final int TOP = 68, ROW = 16, ROWS = 7, MODE_Y = 36;
+    private static final int TOP = 68, ROW = 16, ROWS = 5, MODE_Y = 36;
     private static final int X_NAME = 20, X_LEVEL = 88, X_REMOVE = 296, W = 50, STEP = 52;
 
     private static @Nullable SecurityListPayload data;
@@ -27,7 +27,7 @@ public class SecurityScreen extends de.marcel1853.crazypc.port.PortContainerScre
     private @Nullable String tip;
 
     public SecurityScreen(SecurityMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 318, 200);
+        super(menu, inventory, title, 318, 236);
     }
 
     public static void receive(SecurityListPayload p) {
@@ -47,6 +47,9 @@ public class SecurityScreen extends de.marcel1853.crazypc.port.PortContainerScre
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         super.extractBackground(g, mouseX, mouseY, a);
         Theme.window(g, leftPos, topPos, imageWidth, imageHeight);
+        int x = leftPos + SecurityMenu.INV_X - 1, y = topPos + SecurityMenu.INV_Y - 1;
+        for (int i = 0; i < 36; i++) Theme.card(g, x + i % 9 * 18, y + (i < 27 ? i / 9 * 18 : 58), 18, 18, 3, Theme.SLOT, Theme.BORDER);
+        Theme.card(g, leftPos + SecurityMenu.CARD_X - 1, topPos + SecurityMenu.CARD_Y - 1, 18, 18, 3, Theme.SLOT, Theme.ACCENT);
     }
 
     @Override
@@ -86,7 +89,10 @@ public class SecurityScreen extends de.marcel1853.crazypc.port.PortContainerScre
             int h = ROWS * ROW, bh = Math.max(12, h * ROWS / rows.size()), by = TOP - 2 + (h - bh) * scroll / (rows.size() - ROWS);
             g.fill(imageWidth - 6, by, imageWidth - 4, by + bh, Theme.MUTED);
         }
-        g.text(font, tr("Neu hinzufügen: Spieler muss online sein"), 8, imageHeight - 14, Theme.MUTED, false);
+        int cx = SecurityMenu.CARD_X, cy = SecurityMenu.CARD_Y;
+        g.text(font, tr("Sicherheitskarte einlegen"), cx, cy - 13, Theme.TEXT, false);
+        int line = 0;
+        for (var l : font.split(Component.literal(tr("Der andere bindet sie mit Schleichen + Rechtsklick an sich.")), imageWidth - cx - 8)) g.text(font, l, cx, cy + 22 + line++ * 10, Theme.MUTED, false);
     }
 
     private void row(GuiGraphicsExtractor g, Row r, int y, int rx, int ry) {
@@ -96,8 +102,12 @@ public class SecurityScreen extends de.marcel1853.crazypc.port.PortContainerScre
         if (hit(X_NAME, y, X_LEVEL - X_NAME - 4, rx, ry) && font.width(r.player().name()) > X_LEVEL - X_NAME - 4) tip = r.player().name();
         levels(g, y, r.state() - 1, rx, ry);
         if (r.state() != SecurityListPayload.UNLISTED) {
-            button(g, X_REMOVE, y, 14, "×", Theme.MUTED, false, rx, ry);
-            if (hit(X_REMOVE, y, 14, rx, ry)) tip = tr("Von der Liste nehmen");
+            button(g, X_REMOVE, y, 14, r.card() ? "" : "×", r.card() ? Theme.ACCENT : Theme.MUTED, false, rx, ry);
+            if (r.card()) {
+                g.fill(X_REMOVE + 3, y + 1, X_REMOVE + 11, y + 7, Theme.ACCENT);   // kleine Karte
+                g.fill(X_REMOVE + 3, y + 2, X_REMOVE + 11, y + 3, Theme.SLOT);
+            }
+            if (hit(X_REMOVE, y, 14, rx, ry)) tip = r.card() ? tr("Karte herausnehmen: Der Spieler steht dann nicht mehr auf der Liste.") : tr("Von der Liste nehmen");
         }
     }
 

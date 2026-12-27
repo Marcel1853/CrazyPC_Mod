@@ -22,4 +22,4 @@ To charge it, open a [power cell](stromnetz) and put the tablet into the **Table
 ## Position (GPS)
 If you receive a [GPS station](gps), your position is shown above the hotbar while you hold the tablet.
 
-> Warning: If a [security block](netzwerkgeraete) protects the network, only players allowed there get in with the tablet. Without a security block, anyone holding your tablet can control the computer.
+> Warning: If a [security block](sicherheit) protects the network, only players allowed there get in with the tablet. Without a security block, anyone holding your tablet can control the computer.

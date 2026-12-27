@@ -148,7 +148,8 @@ public final class CrazyGameTests {
             add(r, "sicherheit_uebernahme", SecurityTests::uebernahme);
             add(r, "sicherheit_schleichwege", SecurityTests::schleichwege);
             add(r, "sicherheit_stufen", SecurityTests::stufen);
-            add(r, "sicherheit_alter_block", SecurityTests::alterBlock);
+            add(r, "sicherheit_alter_block", SecurityCardTests::alterBlock);
+            add(r, "sicherheit_karte", SecurityCardTests::karte);
             add(r, "sicherheit_funk", SecurityTests::funk);
             add(r, "redstone_leitung", RedstoneConduitTests::leitung);
             add(r, "redstone_staub", RedstoneConduitTests::staub);
@@ -187,6 +188,7 @@ public final class CrazyGameTests {
             add(r, "mikrofon_staender", MicrophoneTests::staender);
             add(r, "ton_lautheit", SoundTests::lautheit);
             add(r, "ton_server", SoundTests::server);
+            add(r, "einstellungen", SoundTests::einstellungen);
             add(r, "erweiterung_karten", ExpansionTests::cards);
             add(r, "erweiterung_kabel", ExpansionTests::cable);
             add(r, "gps_station", GpsTests::station);

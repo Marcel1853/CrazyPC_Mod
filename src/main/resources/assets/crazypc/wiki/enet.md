@@ -37,7 +37,7 @@ Jede Nachricht kommt als [Ereignis](ereignisse) `enet_message` mit Absender, Nac
 ## Verschlüsseln
 Ohne Schutz liest jeder in Reichweite mit, was du mit `broadcast` schickst. Dagegen hilft einer dieser beiden Wege:
 
-- **Sicherheitsblock:** Hängt einer in deinem Netz, ist alles automatisch verschlüsselt. Lesen können es nur deine eigenen geschützten Netze und die von Spielern, die ihr euch gegenseitig im [Sicherheitsblock](netzwerkgeraete) erlaubt habt.
+- **Sicherheitsblock:** Hängt einer in deinem Netz, ist alles automatisch verschlüsselt. Lesen können es nur deine eigenen geschützten Netze und die von Spielern, die ihr euch gegenseitig im [Sicherheitsblock](sicherheit) erlaubt habt.
 - **Schlüssel:** Setze auf allen Computern, die zusammengehören, denselben: `enet.setKey("geheim")`. Er geht vor und gilt auch ohne Sicherheitsblock. Nach einem Neustart setzt ihn dein Programm neu.
 
 Das wirkt in beide Richtungen: Ein geschützter Computer nimmt auch keine Nachrichten von Fremden an, und `lookup` zeigt ihnen seine Dienste nicht. Fremde Relais leiten Verschlüsseltes weiter, können es aber nicht lesen.

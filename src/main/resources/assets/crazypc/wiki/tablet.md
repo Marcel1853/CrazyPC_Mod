@@ -22,4 +22,4 @@ Zum Aufladen öffnest du eine [Powercell](stromnetz) und legst das Tablet auf de
 ## Position (GPS)
 Empfängst du eine [GPS-Station](gps), steht mit dem Tablet in der Hand deine Position über der Schnellleiste.
 
-> Achtung: Schützt ein [Sicherheitsblock](netzwerkgeraete) das Netz, kommt mit dem Tablet nur hinein, wer dort erlaubt ist. Ohne Sicherheitsblock kann jeder den Computer bedienen, der dein Tablet hat.
+> Achtung: Schützt ein [Sicherheitsblock](sicherheit) das Netz, kommt mit dem Tablet nur hinein, wer dort erlaubt ist. Ohne Sicherheitsblock kann jeder den Computer bedienen, der dein Tablet hat.

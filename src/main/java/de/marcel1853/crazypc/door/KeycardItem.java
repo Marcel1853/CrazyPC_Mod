@@ -23,13 +23,19 @@ public class KeycardItem extends de.marcel1853.crazypc.port.PortItem {
         super(properties);
     }
 
-    static PlayerRef owner(ItemStack stack) {
+    /** An wen die Karte gebunden ist. */
+    public static PlayerRef owner(ItemStack stack) {
         return stack.getOrDefault(ModComponents.CARD_OWNER.get(), PlayerRef.NONE);
     }
 
     /** Schleichen + Rechtsklick: Karte an sich binden, noch einmal löst sie wieder. */
     @Override
     public InteractionResult portUse(Level level, Player player, InteractionHand hand) {
+        return bind(player, hand);
+    }
+
+    /** Schleichen + Rechtsklick mit einer Karte: an den Spieler binden oder wieder lösen. */
+    public static InteractionResult bind(Player player, InteractionHand hand) {
         if (!player.isSecondaryUseActive()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         ItemStack stack = player.getItemInHand(hand);

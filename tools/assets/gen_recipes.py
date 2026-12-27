@@ -195,6 +195,7 @@ shaped("expansion_unit", ["PEP", "121", "PWP"])
 shaped("card_reader", ["EgE", "WHW", "P1P"])
 shaped("keypad", ["BBB", "BgB", "P1P"], B=M + "stone_button")
 shaped("keycard", ["EEE", "WHW"], 4)
+shaped("security_card", ["EHE", "EWE"], 4)
 shapeless("dimension_shard", ["O", M + "amethyst_shard", M + "amethyst_shard", M + "amethyst_shard"], 4)
 
 shaped("printer", ["EgE", "KpK", "P1P"])

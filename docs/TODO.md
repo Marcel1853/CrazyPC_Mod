@@ -7,14 +7,13 @@ Stand: 27.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoF
 
 ## Kann gleich gemacht werden
 
-- [ ] Ausstellung (`/crazypc showcase`): Mikrofon, Mikrofonständer und Erweiterungsblock fehlen dort noch
+- [ ] Ausstellung (`/crazypc showcase`): Mikrofon, Mikrofonständer, Erweiterungsblock und Sicherheitskarte fehlen dort noch
 - [ ] Mit echten fremden Mods prüfen: Blöcke auslesen und Item-Pipe, am besten mit dem Modpack
 - [ ] Testserver zeigt in der Serverliste noch „0.0.2“
 
 ## Von Marcel entschieden (27.12.), noch zu bauen
 
 - [ ] **Spieltests:** Mehrere Tests benutzen dieselbe Laufwerksnummer (9792–9797, 9811, 9861, 9862, 9871) und könnten sich gegenseitig stören. Eigene Nummern vergeben
-- [ ] Funkbrücke und Netzwerkspeicher brauchen Strom
 - [ ] GitHub baut beide Versionen selbst (Actions, ohne Cache)
 
 ## Große Vorhaben (Einzelheiten in IDEEN.md)

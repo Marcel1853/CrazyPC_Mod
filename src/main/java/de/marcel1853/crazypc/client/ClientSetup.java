@@ -29,7 +29,7 @@ public final class ClientSetup {
     public ClientSetup(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         // Mods → CrazyPC → Konfiguration: Einstellungen im Spiel ändern
         container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
-                (mod, parent) -> new net.neoforged.neoforge.client.gui.ConfigurationScreen(mod, parent));
+                (mod, parent) -> new de.marcel1853.crazypc.client.settings.SettingsScreen(parent));
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) ->   // Bilder der Schilder
@@ -56,12 +56,7 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) ->
                 de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeManager()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlockTips::add);
-        // Erst im nächsten Tick öffnen, sonst schließt der Chat das Fenster gleich wieder
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RegisterClientCommandsEvent e) ->
-                e.getDispatcher().register(net.minecraft.commands.Commands.literal("crazypc").then(net.minecraft.commands.Commands.literal("sound").executes(c -> {
-                    Minecraft.getInstance().tell(SoundScreen::open);
-                    return 1;
-                }))));
+        de.marcel1853.crazypc.client.settings.MenuButton.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -128,7 +123,7 @@ public final class ClientSetup {
         event.register(de.marcel1853.crazypc.network.ConsoleListPayload.TYPE, (p, ctx) -> ServerConsoleScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.RadioPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.RadioPlayer.handle(p));
         event.register(de.marcel1853.crazypc.network.BoxMotionPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.BoxPulse.handle(p));
-        event.register(de.marcel1853.crazypc.network.SoundPayloads.State.TYPE, (p, ctx) -> SoundScreen.receive(p));
+        event.register(de.marcel1853.crazypc.network.SettingsPayloads.State.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.settings.SettingsScreen.receive(p));
         event.register(de.marcel1853.crazypc.network.TrackDataPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.TrackCache.receive(p));
         event.register(de.marcel1853.crazypc.network.PlayerMusicPayloads.Request.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.music.PlayerMusicFolder.request(p));
         event.register(de.marcel1853.crazypc.station.ToastPayload.TYPE, (p, ctx) -> net.minecraft.client.gui.components.toasts.SystemToast.add(

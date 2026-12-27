@@ -6,6 +6,20 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## Einstellungsmenü (Marcel, 27.12.2026)
+
+- [x] Viereckiger CrazyPC-Knopf im Haupt- und Pausemenü (`client/settings/MenuButton`), sucht sich einen freien Platz neben den vorhandenen Knöpfen
+- [x] Ein Fenster für alles (`client/settings/SettingsScreen`): „Für mich“ mit Ton und CrazyOS, „Server“ mit allen Werten aus `CrazyConfig`. Auch über Mods → CrazyPC → Konfiguration
+- [x] Serverseiten ändern dürfen nur Betreiber, geprüft wird auf dem Server (`config/ServerOptions`, `network/SettingsPayloads`). Wirkt sofort, kein Neustart nötig
+- [x] Befehl `/crazypc sound` und das alte Ton-Fenster entfernt; `/crazypc voice` bleibt für die Serverkonsole
+- [x] Test `einstellungen`, neue Handbuchseite „Einstellungen“; in beiden Versionen im Spiel angesehen
+
+## Sicherheitskarte für den Sicherheitsblock (Marcel, 27.12.2026)
+
+- [x] Eigenes Item `security_card`: Der andere bindet es mit Schleichen + Rechtsklick an sich, der Besitzer legt es ins Kartenfach oder klickt damit auf den Block. Danach darf der Spieler alles bedienen, die Stufe ändert man in seiner Zeile
+- [x] Karte herausnehmen nimmt ihn von der Liste, beim Abbauen fallen alle Karten heraus. Wer online ist, steht weiter auch ohne Karte da. Test `sicherheit_karte`; in beiden Versionen im Spiel angesehen
+- [x] Zwei Spieltests waren vom Zufall abhängig: `sicherheit_stufen` (Netz-ID mit 77) und `musik_voice` (gemeinsame Voice-Attrappe)
+
 ## Geschütztes Netz: fremde Computer und Stufen (Marcel, 27.12.2026)
 
 - [x] Computer und Racks gehören dem, der sie hinstellt (`security/NetOwner`). Darf er nicht ins Netz, verbindet sich das Kabel nicht, und beide Seiten sehen sich nicht (`security/NetGuard`)

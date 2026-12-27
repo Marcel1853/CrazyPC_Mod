@@ -10,12 +10,15 @@ import de.marcel1853.crazypc.computer.PeripheralProvider;
 import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.door.KeycardItem;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +31,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import static de.marcel1853.crazypc.lua.Args.checkString;
@@ -37,13 +41,14 @@ import static de.marcel1853.crazypc.lua.Args.ret;
 public class SecurityBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements PeripheralProvider, Peripheral, PowerUser {
     public static final int USAGE = 5, CAPACITY = 10_000, MAX_PLAYERS = 100;
 
-    /** Eintrag der Liste: Spieler und seine Stufe. */
-    public record Entry(PlayerRef player, SecurityLevel level) {
+    /** Eintrag der Liste: Spieler, seine Stufe und die Sicherheitskarte, mit der er hereingekommen ist (leer = von Hand eingetragen). */
+    public record Entry(PlayerRef player, SecurityLevel level, Optional<ItemStack> card) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 PlayerRef.CODEC.fieldOf("player").forGetter(Entry::player),
                 Codec.BOOL.optionalFieldOf("allow", false).forGetter(e -> e.level() == SecurityLevel.USE),   // Stand bis 0.0.3
-                Codec.STRING.optionalFieldOf("level", "").forGetter(e -> e.level().name()))
-                .apply(i, (p, allow, level) -> new Entry(p, SecurityLevel.of(level, allow ? SecurityLevel.USE : SecurityLevel.BLOCKED))));
+                Codec.STRING.optionalFieldOf("level", "").forGetter(e -> e.level().name()),
+                ItemStack.CODEC.optionalFieldOf("card").forGetter(Entry::card))
+                .apply(i, (p, allow, level, card) -> new Entry(p, SecurityLevel.of(level, allow ? SecurityLevel.USE : SecurityLevel.BLOCKED), card)));
     }
 
     public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, CAPACITY / 4, 0) {
@@ -149,7 +154,8 @@ public class SecurityBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
     /** Stufe eines Spielers festlegen; false, wenn die Liste voll ist oder es der Besitzer selbst ist. */
     public boolean put(PlayerRef p, SecurityLevel level) {
         if (p.isNone() || owner.is(p.id()) || !players.containsKey(p.id()) && players.size() >= MAX_PLAYERS) return false;
-        players.put(p.id(), new Entry(p, level));
+        Entry old = players.get(p.id());
+        players.put(p.id(), new Entry(p, level, old == null ? Optional.empty() : old.card()));
         changed();
         return true;
     }
@@ -158,8 +164,36 @@ public class SecurityBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
         return players.get(id);
     }
 
-    public void remove(UUID id) {
-        if (players.remove(id) != null) changed();
+    /** Von der Liste nehmen; liefert die Sicherheitskarte, falls eine steckte. */
+    public ItemStack remove(UUID id) {
+        Entry old = players.remove(id);
+        if (old == null) return ItemStack.EMPTY;
+        changed();
+        return old.card().orElse(ItemStack.EMPTY);
+    }
+
+    /**
+     * Gebundene Sicherheitskarte einstecken: Der Spieler darf ab jetzt alles bedienen; stand er schon auf der Liste, behält er seine
+     * Stufe. Nimmt eine Karte vom Stapel. Liefert null oder den Grund, warum sie nicht passt (Schlüssel der Meldung).
+     */
+    public @Nullable String insert(ItemStack stack) {
+        PlayerRef p = KeycardItem.owner(stack);
+        if (p.isNone()) return "security_card_unbound";
+        if (owner.is(p.id())) return "security_card_owner";
+        Entry old = players.get(p.id());
+        if (old != null && old.card().isPresent()) return "security_card_twice";
+        if (old == null && players.size() >= MAX_PLAYERS) return "security_card_full";
+        players.put(p.id(), new Entry(p, old == null ? SecurityLevel.USE : old.level(), Optional.of(stack.split(1))));
+        changed();
+        return null;
+    }
+
+    /** Beim Abbauen fallen die Karten heraus. */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level != null) for (Entry e : players.values()) e.card().ifPresent(c -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), c.copy()));
+        players.clear();
+        super.preRemoveSideEffects(pos, state);
     }
 
     /** Rechte haben sich geändert: Funkbrücken neu koppeln und Ausgesperrte aus offenen Fenstern werfen. */

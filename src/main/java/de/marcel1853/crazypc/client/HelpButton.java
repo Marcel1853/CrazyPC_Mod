@@ -9,7 +9,7 @@ import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 /** Kleines Fragezeichen neben dem Fenstertitel: erklärt das Gerät und öffnet die Wiki-Seite. */
-final class HelpButton {
+public final class HelpButton {
     private static final int SIZE = 11;
     private int x, y;
 
@@ -17,7 +17,7 @@ final class HelpButton {
         return mx >= x && mx < x + SIZE && my >= y && my < y + SIZE;
     }
 
-    void draw(GuiGraphicsExtractor g, Font font, int x, int y, int mx, int my, String text) {
+    public void draw(GuiGraphicsExtractor g, Font font, int x, int y, int mx, int my, String text) {
         this.x = x;
         this.y = y;
         boolean hover = over(mx, my);
@@ -26,7 +26,7 @@ final class HelpButton {
         if (hover) g.setTooltipForNextFrame(font, font.split(Component.literal((text.isEmpty() ? "" : text + "\n\n") + tr("Klick: Seite im Handbuch öffnen")), 200), mx, my);
     }
 
-    boolean click(double mx, double my, String page) {
+    public boolean click(double mx, double my, String page) {
         if (page.isEmpty() || !over(mx, my)) return false;
         var player = Minecraft.getInstance().player;
         if (player != null) player.closeContainer();

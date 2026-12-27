@@ -28,7 +28,7 @@ Set a code with 3 to 8 digits under **Settings**. You can also type with the key
 | Setting | Effect |
 |---|---|
 | Door stays open | 1 to 60 seconds, ∞ = until your program closes it |
-| Security block applies | anyone allowed in your [security block](netzwerkgeraete) needs neither card nor code |
+| Security block applies | anyone allowed in your [security block](sicherheit) needs neither card nor code |
 | Computer | this computer controls the door, the green dot means it is running |
 
 The computer that is connected first belongs to the lock. Others are rejected, so nobody can open your door with their own computer. After rebuilding, click the **Computer** line in the window and the new one counts.

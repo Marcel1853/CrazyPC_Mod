@@ -30,4 +30,4 @@ Monitors, drives and speakers need **no power connection of their own**: they ru
 ## When the battery is empty
 Then the computer shuts down. Don't worry: your files are kept. As soon as power flows again, just switch it back on.
 
-> Note: If you want to play without power, set `energyEnabled = false` in the CrazyPC configuration.
+> Note: If you want to play without power, turn off “Power required” in the [settings](einstellungen) on the **Computer** page.

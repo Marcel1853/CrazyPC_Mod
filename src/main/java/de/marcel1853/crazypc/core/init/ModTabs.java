@@ -53,7 +53,7 @@ public final class ModTabs {
                 power_cell generator heat_generator void_generator solar_panel power_meter creative_energy
                 pump radiator tank coolant chunk_anchor""");
         tab("devices", """
-                printer phone accelerator chat_station sensor_station player_locker security_block card_reader keypad keycard
+                printer phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard
                 rail_switch rail_sensor rail_stop rail_signal""");
         tab(REST, "crusher press assembler extractor");
     }

@@ -48,6 +48,7 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity, Robo
 
     public static class State extends BlockEntityRenderState {
         float x, y, z, angle;
+        final float[] swing = new float[2];
         @Nullable Identifier face, own;
         final String[] modules = new String[RobotCore.GEAR];
         final ItemStackRenderState[] tools = {new ItemStackRenderState(), new ItemStackRenderState()};
@@ -102,6 +103,7 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity, Robo
         for (int i = 0; i < RobotCore.GEAR; i++) {
             ItemStack item = look.gear[i];
             s.modules[i] = item.getItem() instanceof RobotModuleItem m ? m.module.id + "_" + SIDES[i] : null;
+            if (i < 2) s.swing[i] = look.swing(i, partialTicks);
             if (i < 2) items.updateForTopItem(s.tools[i], s.modules[i] == null ? item : ItemStack.EMPTY, ItemDisplayContext.FIXED, be.getLevel(), null, 0);
         }
     }
@@ -114,8 +116,8 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity, Robo
         pose.translate(-0.5f, 0, -0.5f);
         part(s, pose, out, "robot");
         for (String m : s.modules) if (m != null) part(s, pose, out, m);
-        tool(s, s.tools[RobotCore.LEFT], pose, out, 1.2f);
-        tool(s, s.tools[RobotCore.RIGHT], pose, out, 14.8f);
+        tool(s, s.tools[RobotCore.LEFT], pose, out, 1.2f, s.swing[RobotCore.LEFT]);
+        tool(s, s.tools[RobotCore.RIGHT], pose, out, 14.8f, s.swing[RobotCore.RIGHT]);
         pose.scale(1 / 16f, 1 / 16f, 1 / 16f);
         if (s.face != null) picture(pose, out, s.face);
         if (s.own != null) picture(pose, out, s.own);
@@ -138,11 +140,16 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity, Robo
     }
 
     /** Werkzeug flach an der Seite, der Kopf zeigt nach vorn. */
-    private static void tool(State s, ItemStackRenderState item, PoseStack pose, SubmitNodeCollector out, float x) {
+    private static void tool(State s, ItemStackRenderState item, PoseStack pose, SubmitNodeCollector out, float x, float swing) {
         if (item.isEmpty()) return;
         pose.pushPose();
         pose.translate(x / 16, 8 / 16f, 7 / 16f);
+        pose.rotateDegrees(Axis.XP, -swing);   // schlägt nach vorn
         pose.rotateDegrees(Axis.YP, -90);
+        // um den Stiel wenden: Schneide von Axt und Hacke nach vorn
+        pose.rotateDegrees(Axis.ZP, 135);
+        pose.rotateDegrees(Axis.XP, 180);
+        pose.rotateDegrees(Axis.ZP, -135);
         pose.scale(0.7f, 0.7f, 0.7f);
         item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();

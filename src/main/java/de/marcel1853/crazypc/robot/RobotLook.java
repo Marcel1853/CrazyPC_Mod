@@ -11,6 +11,8 @@ public final class RobotLook {
     public String face = "off";
     /** Eigenes Gesicht aus dem Programm. */
     public @Nullable PixelBuffer own;
+    /** Steckplatz des Werkzeugs, das gerade arbeitet, sonst −1. */
+    int work = -1;
     private RobotFace shown = RobotFace.AUTO;
     private int motion, direction, turn, age = RobotCore.DURATION, blink;
 
@@ -49,6 +51,11 @@ public final class RobotLook {
     /** Drehung in Grad, die noch fehlt (im Uhrzeigersinn positiv). */
     public float angle(float partialTicks) {
         return -90f * turn * rest(partialTicks);
+    }
+
+    /** Ausschlag des Werkzeugs in Grad, solange es arbeitet. */
+    public float swing(int side, float partialTicks) {
+        return work == side ? 35 * (float) Math.abs(Math.sin((blink + partialTicks) * 0.45)) : 0;
     }
 
     /** Ab und zu blinzelt er. */

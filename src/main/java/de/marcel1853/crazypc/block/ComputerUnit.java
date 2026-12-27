@@ -12,7 +12,6 @@ import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.expansion.ExpansionUnit;
 import de.marcel1853.crazypc.item.PartItem;
 import de.marcel1853.crazypc.network.KeyboardPayload;
-import de.marcel1853.crazypc.network.TerminalPayload;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,14 +27,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.UUID;
 
 /**
  * Eine Recheneinheit: Teile, Computer, Temperatur und Zuschauer. Steckt in einem Computerblock
@@ -46,55 +41,8 @@ public final class ComputerUnit implements ComputerHost {
             SLOT_GPU = 6, SLOT_RAM3 = 7, SLOT_RAM4 = 8;
     /** Computer: 8 Plätze (7 = Soundkarte); Blade: 10 Plätze (7, 8 = RAM, 9 = Soundkarte). */
     public static final int COMPUTER_SLOTS = 8, BLADE_SLOTS = 10;
-    private static final int[] RAM_SLOTS = {SLOT_RAM1, SLOT_RAM2, SLOT_RAM3, SLOT_RAM4};
 
-    /** Was der Block (Computer oder Server-Rack) für eine Recheneinheit bereitstellt. */
-    public interface Owner {
-        @Nullable Level ownerLevel();
-
-        BlockPos ownerPos();
-
-        Direction ownerFacing();
-
-        SimpleEnergyHandler energy();
-
-        int energyCapacity();
-
-        void markDirty();
-
-        /** Der Computer wurde ein- oder ausgeschaltet (Blockzustand, Lämpchen). */
-        void onRunningChanged(ComputerUnit unit, boolean on);
-
-        void notifyRedstone();
-
-        boolean hasSides();
-
-        /** Kreativ-Computer: braucht keinen Strom und wird nicht warm. */
-        default boolean creative() {
-            return false;
-        }
-
-        /** Roboter: links und rechts aus seiner eigenen Sicht statt aus der des Betrachters. */
-        default boolean ownView() {
-            return false;
-        }
-
-        /** Roboter: führt nur das Programm vom Medium aus. */
-        default de.marcel1853.crazypc.computer.@Nullable ProgramHost program() {
-            return null;
-        }
-
-        /** Statt CrazyOS öffnet sich das eigene Fenster (nur mit {@link #program}). */
-        default void openWindow(ServerPlayer player) {
-        }
-
-        /** Alle Wasserkühler im Block (ein Rack hat mehrere Einschübe). */
-        default int totalWaterBlocks(ComputerUnit unit) {
-            return unit.waterBlocks();
-        }
-    }
-
-    volatile Owner owner;
+    volatile UnitOwner owner;
     final int slot;
     private final SimpleContainer parts;
 
@@ -116,10 +64,10 @@ public final class ComputerUnit implements ComputerHost {
     private @Nullable Computer computer;
     /** Erweiterungsblock, dessen Karten seit dem Einschalten mitzählen. */
     private @Nullable ExpansionUnit expansion;
-    private final Set<UUID> viewers = new HashSet<>();
+    private final UnitViewers viewers = new UnitViewers(this);
     private long netVersion;
 
-    public ComputerUnit(Owner owner, int slot, int slotCount) {
+    public ComputerUnit(UnitOwner owner, int slot, int slotCount) {
         this.owner = owner;
         this.slot = slot;
         this.parts = new SimpleContainer(slotCount) {
@@ -136,12 +84,12 @@ public final class ComputerUnit implements ComputerHost {
         };
     }
 
-    public Owner owner() {
+    public UnitOwner owner() {
         return owner;
     }
 
     /** Der Roboter ist einen Block gefahren: Der laufende Computer zieht in den neuen Block um. */
-    public void moveTo(Owner next) {
+    public void moveTo(UnitOwner next) {
         owner = next;
     }
 
@@ -292,32 +240,8 @@ public final class ComputerUnit implements ComputerHost {
     @Override
     public Hardware readHardware() {
         if (program() != null) return program().hardware();
-        List<PartKind> ram = new ArrayList<>();
-        for (int s : RAM_SLOTS) if (s != PartSlots.soundSlot(parts.getContainerSize()) && kindIn(s) != null) ram.add(kindIn(s));
-        List<PartKind> cool = new ArrayList<>();
-        if (kindIn(SLOT_COOL1) != null) cool.add(kindIn(SLOT_COOL1));
-        if (kindIn(SLOT_COOL2) != null) cool.add(kindIn(SLOT_COOL2));
-        PartKind storage = kindIn(SLOT_STORAGE);
-        int storageId = -1;
-        if (storage != null && owner.ownerLevel() instanceof ServerLevel sl) {
-            storageId = de.marcel1853.crazypc.computer.ProgramMedia.idOf(sl.getServer(), parts.getItem(SLOT_STORAGE));
-        }
-        List<PartKind> gpus = new ArrayList<>(), sounds = new ArrayList<>(), extra = List.of();
-        if (kindIn(SLOT_GPU) != null) gpus.add(kindIn(SLOT_GPU));
-        PartKind sound = kindIn(PartSlots.soundSlot(parts.getContainerSize())), storage2 = null;
-        if (sound != null) sounds.add(sound);
-        int storage2Id = -1;
-        ExpansionUnit e = expansion = ExpansionUnit.find(this);
-        if (e != null) {
-            extra = e.kinds(0, ExpansionUnit.SIZE);
-            ram.addAll(e.kinds(ExpansionUnit.RAM, ExpansionUnit.GPU));
-            gpus.addAll(e.kinds(ExpansionUnit.GPU, ExpansionUnit.SOUND));
-            sounds.addAll(e.kinds(ExpansionUnit.SOUND, ExpansionUnit.STORAGE));
-            cool.addAll(e.kinds(ExpansionUnit.COOLING, ExpansionUnit.SIZE));
-            storage2Id = e.driveId();
-            if (storage2Id >= 0) storage2 = e.kinds(ExpansionUnit.STORAGE, ExpansionUnit.COOLING).getFirst();
-        }
-        return new Hardware(kindIn(SLOT_CPU), ram, storage, storageId, cool, gpus, sounds, storage2, storage2Id, extra);
+        expansion = ExpansionUnit.find(this);
+        return UnitHardware.read(this, expansion);
     }
 
     public @Nullable ExpansionUnit expansion() {
@@ -384,15 +308,15 @@ public final class ComputerUnit implements ComputerHost {
     }
 
     public void addViewer(Player player) {
-        viewers.add(player.getUUID());
+        viewers.add(player);
     }
 
     public void removeViewer(Player player) {
-        viewers.remove(player.getUUID());
+        viewers.remove(player);
     }
 
     public boolean isViewer(Player player) {
-        return viewers.contains(player.getUUID());
+        return viewers.contains(player);
     }
 
     // ------------------------------------------------------------------ Tick (Server-Thread)
@@ -428,32 +352,20 @@ public final class ComputerUnit implements ComputerHost {
         if (wasOn != on) {
             wasOn = on;
             owner.markDirty();
-            if (on) award(level, ModTriggers.BOOT);
+            if (on) viewers.award(level, ModTriggers.BOOT);
         }
         owner.onRunningChanged(this, on);
 
         // ---- Bildschirm an Zuschauer senden ----
         if (tickCount % 20 == 0) statsDirty = true;
         boolean termDirty = c.terminal.pollDirty();
-        if (!viewers.isEmpty() && (termDirty || statsDirty)) {
-            TerminalPayload payload = UnitStats.payload(this, false, false), look = UnitStats.payload(this, false, true);
-            viewers.removeIf(id -> {
-                ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
-                if (p == null || p.level() != level || !RemoteConsoles.stillWatching(p, owner.ownerPos())) return true;
-                PacketDistributor.sendToPlayer(p, Security.allowed(p, owner.ownerPos()) ? payload : look);
-                return false;
-            });
-        }
+        if (termDirty || statsDirty) viewers.send(level);
         statsDirty = false;
-    }
-
-    private void award(ServerLevel level, String action) {
-        for (UUID id : viewers) ModTriggers.action(level.getServer().getPlayerList().getPlayer(id), action);
     }
 
     @Override
     public void programSaved() {
-        if (getLevel() instanceof ServerLevel level) award(level, ModTriggers.PROGRAM);
+        if (getLevel() instanceof ServerLevel level) viewers.award(level, ModTriggers.PROGRAM);
     }
 
     @Override

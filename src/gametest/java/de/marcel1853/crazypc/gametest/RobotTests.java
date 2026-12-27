@@ -26,7 +26,7 @@ final class RobotTests {
     private RobotTests() {
     }
 
-    private static RobotBlockEntity robot(GameTestHelper h, BlockPos pos, int drive) {
+    static RobotBlockEntity robot(GameTestHelper h, BlockPos pos, int drive) {
         h.setBlock(pos, ModBlocks.ROBOT.get());
         RobotBlockEntity be = h.getBlockEntity(pos, RobotBlockEntity.class);
         ItemStack stick = new ItemStack(ModItems.USB_STICK_1.get());
@@ -37,7 +37,7 @@ final class RobotTests {
     }
 
     /** Als robot.lua laufen lassen und danach nicht aufhören. */
-    private static void endless(GameTestHelper h, int drive) {
+    static void endless(GameTestHelper h, int drive) {
         TestRig.writeFile(h, drive, "robot.lua", "dofile('startup.lua') while true do sleep(1) end");
     }
 

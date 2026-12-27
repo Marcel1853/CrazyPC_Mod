@@ -18,7 +18,6 @@ Stand: 27.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoF
 
 ## Roboter
 
-- [ ] Schritt 2: abbauen, setzen, aufheben, Kisten füllen und leeren; Werkzeug nutzt sich ab. Schutz fremder Netze und Grundstücke auch beim Fahren
 - [ ] Schritt 3: Module Funk, Chunk-Loader (zählt zur Grenze je Spieler), Sensor
 - [ ] Schritt 4: Blueprint-Bausteine, fertige Programme (Tunnel, Baum)
 

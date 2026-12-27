@@ -138,6 +138,7 @@ public class RobotBlockEntity extends ComputerBlockEntity {
 
     private void loadLook(ValueInput in) {
         for (int i = 0; i < RobotCore.GEAR; i++) look.gear[i] = in.read(SIDES[i], ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        look.work = in.getIntOr("Work", 0) - 1;
         look.motion(in.getIntArray("Motion").orElse(new int[0]));
         look.face(in.getString("Face").orElse("off"), RobotFace.load("auto", in.getString("Pixels").orElse(""), in.getIntArray("Colors").orElse(null)));
     }
@@ -157,6 +158,7 @@ public class RobotBlockEntity extends ComputerBlockEntity {
             tag.putString("Pixels", f.pixels);
             tag.putIntArray("Colors", f.colors);
         }
+        if (core.swinging() >= 0) tag.putInt("Work", core.swinging() + 1);
         RobotCore.Motion m = core.motion;
         long age = level == null ? RobotCore.DURATION : level.getGameTime() - m.since();
         if (age < RobotCore.DURATION) tag.putIntArray("Motion", new int[]{m.id(), m.direction(), m.turn(), (int) Math.max(0, age)});

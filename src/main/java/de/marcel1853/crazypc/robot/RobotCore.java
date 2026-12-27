@@ -33,10 +33,13 @@ public final class RobotCore implements ProgramHost {
     public static final int ITEMS = 16, LEFT = 0, RIGHT = 1, BACK = 2, GEAR = 3;
     /** Ticks je Block oder Drehung. */
     public static final int DURATION = 8;
-    public static final int MOVE_ENERGY = 40, TURN_ENERGY = 10;
+    public static final int MOVE_ENERGY = 40, TURN_ENERGY = 10, DIG_ENERGY = 60, WORK_ENERGY = 10;
 
     /** Ein Auftrag aus dem Programm; die Nummer kommt im Ereignis robot_done zurück. */
-    record Order(int id, String what) {
+    record Order(int id, String what, @Nullable String direction, int count) {
+        boolean moves() {
+            return RobotApi.MOVES.contains(what);
+        }
     }
 
     /** Letzte Bewegung für die Anzeige: turn 0 = gefahren (from = Richtung), sonst 1 rechts oder −1 links herum. */
@@ -98,6 +101,7 @@ public final class RobotCore implements ProgramHost {
 
     private final ArrayDeque<Order> orders = new ArrayDeque<>();
     private @Nullable Order running;
+    private @Nullable RobotWorker work;
     private int left, sinceWork = 100;
 
     RobotCore(RobotBlockEntity be) {
@@ -207,13 +211,38 @@ public final class RobotCore implements ProgramHost {
         else c.queueEvent("robot_done", (double) o.id, false, problem);
     }
 
+    /** Ergebnis einer Arbeit: true, eine Anzahl oder der Grund, warum es nicht ging. */
+    private void finish(Order o, Object result) {
+        if (result instanceof String problem) done(o, problem);
+        else if (result instanceof Integer n) be.getComputer().queueEvent("robot_done", (double) o.id, true, (double) n);
+        else done(o, null);
+    }
+
+    /** Steckplatz des Werkzeugs, das gerade arbeitet (für die Anzeige), sonst −1. */
+    int swinging() {
+        return work == null ? -1 : work.side;
+    }
+
+    private void setWork(@Nullable RobotWorker w) {
+        int before = swinging();
+        work = w;
+        if (before != swinging()) be.lookChanged();
+    }
+
     void tick(ServerLevel level) {
         Computer c = be.getComputer();
         if (!c.isOn()) {
             orders.clear();
             running = null;
+            if (work != null) {
+                work.stop(level);
+                setWork(null);
+            }
             if (left > 0) left--;
             setFace(RobotFace.AUTO);
+        } else if (work != null) {
+            sinceWork = 0;
+            Lang.with(() -> c.language, () -> work(level));
         } else if (left > 0) {
             left--;
             sinceWork = 0;
@@ -228,7 +257,23 @@ public final class RobotCore implements ProgramHost {
         if (level.getGameTime() % 4 == 0) updateMood(c);
     }
 
+    private void work(ServerLevel level) {
+        Object result = work.tick(level);
+        if (result == null) return;
+        setWork(null);
+        finish(running, result);
+        running = null;
+    }
+
     private void start(ServerLevel level, Order o) {
+        if (!o.moves()) {
+            Object begun = RobotWorker.start(level, this, o);
+            if (begun instanceof RobotWorker w) {
+                running = o;
+                setWork(w);
+            } else finish(o, begun);
+            return;
+        }
         String problem = RobotMover.run(level, this, o.what);
         if (problem != null) {
             done(o, problem);

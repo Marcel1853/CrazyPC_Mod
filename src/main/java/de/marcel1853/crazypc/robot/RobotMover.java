@@ -43,6 +43,7 @@ final class RobotMover {
         BlockPos from = old.getBlockPos(), to = from.relative(dir);
         String problem = blocked(level, to);
         if (problem != null) return problem;
+        if (!RobotHand.with(level, core, dir, net.minecraft.world.item.ItemStack.EMPTY, p -> RobotHand.mayBuild(level, p, to, old.getBlockState()))) return tr("Hier darf der Roboter nicht hin");
         if (!core.pay(RobotCore.MOVE_ENERGY)) return tr("Zu wenig Strom");
         BlockState there = level.getBlockState(to), state = old.getBlockState();
         if (!there.isAir() && there.getFluidState().isEmpty()) level.destroyBlock(to, true);   // Gras, Schnee …

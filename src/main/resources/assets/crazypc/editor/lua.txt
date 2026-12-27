@@ -289,6 +289,14 @@ up()||einen Block hoch|one block up
 down()||einen Block runter|one block down
 turnLeft()||auf der Stelle nach links drehen|turn left on the spot
 turnRight()||auf der Stelle nach rechts drehen|turn right on the spot
+dig(richtung)|dig(direction)|Block vorn abbauen, auch "back", "up", "down"|mine the block in front, also "back", "up", "down"
+place(richtung)|place(direction)|Block aus dem gewählten Fach setzen|place the block from the selected slot
+put(richtung, anzahl)|put(direction, count)|gewähltes Fach in die Kiste legen; liefert die Anzahl|put the selected slot into the chest; returns the number
+take(richtung, anzahl)|take(direction, count)|aus der Kiste nehmen; liefert die Anzahl|take from the chest; returns the number
+drop(richtung, anzahl)|drop(direction, count)|gewähltes Fach fallen lassen|drop the selected slot
+attack(richtung)|attack(direction)|mit Schwert oder Axt auf Tier oder Monster schlagen|hit an animal or monster with sword or axe
+collect()||Items rundherum aufheben; liefert die Anzahl|pick up items all around; returns the number
+inspect(richtung)|inspect(direction)|Block vorn ansehen: {name, state …}, nil = Luft|look at the block in front: {name, state …}, nil = air
 isFree(richtung)|isFree(direction)|ist "front", "back", "up" oder "down" frei?|is "front", "back", "up" or "down" free?
 getFacing()||Blickrichtung, z. B. "north"|facing, e.g. "north"
 getEnergy()||Strom im Akku in FE|power in the battery in FE

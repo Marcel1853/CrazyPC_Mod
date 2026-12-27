@@ -23,7 +23,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /** Lua-API {@code robot}; es gibt sie nur auf Robotern. Das Warten auf das Ende einer Bewegung steht in rom/apis/robot.lua. */
 public final class RobotApi {
-    private static final List<String> MOVES = List.of("forward", "back", "up", "down", "turnLeft", "turnRight");
+    static final List<String> MOVES = List.of("forward", "back", "up", "down", "turnLeft", "turnRight");
+    private static final List<String> WORK = List.of("dig", "place", "put", "take", "drop", "collect", "attack");
     private static final List<String> SIDES = List.of("left", "right", "back");
     private static final AtomicInteger NEXT = new AtomicInteger();
 
@@ -42,9 +43,11 @@ public final class RobotApi {
         LuaTable api = new LuaTable();
         api.put("start", LuaFunction.of("start", (s, a) -> {
             String what = checkString(a, 0, "start");
-            if (!MOVES.contains(what)) throw new LuaError(tr("Diese Bewegung gibt es nicht: ") + what);
-            int id = NEXT.incrementAndGet();
-            c.runMain(() -> core(c).order(new RobotCore.Order(id, what)));
+            if (!MOVES.contains(what) && !WORK.contains(what)) throw new LuaError(tr("Diese Bewegung gibt es nicht: ") + what);
+            String dir = MOVES.contains(what) || what.equals("collect") ? null : optString(a, 1, what, "front");
+            if (dir != null) direction(Direction.NORTH, dir);   // falsche Richtung sofort melden
+            int count = Math.max(1, optInt(a, 2, what, 64)), id = NEXT.incrementAndGet();
+            c.runMain(() -> core(c).order(new RobotCore.Order(id, what, dir, count)));
             return ret((double) id);
         }));
         api.put("openTab", LuaFunction.of("openTab", (s, a) -> ret(Apis.termApi(core(c).log.open(checkString(a, 0, "tab")).screen()))));
@@ -57,6 +60,11 @@ public final class RobotApi {
             BlockPos to = be.getBlockPos().relative(direction(be.getFacing(), optString(a, 0, "isFree", "front")));
             String problem = RobotMover.blocked((ServerLevel) be.getLevel(), to);
             return problem == null ? ret(true) : ret(false, problem);
+        });
+        BlockMethods.main(api, c, "inspect", a -> {
+            RobotBlockEntity be = core(c).be;
+            BlockPos at = be.getBlockPos().relative(direction(be.getFacing(), optString(a, 0, "inspect", "front")));
+            return ret(!be.getLevel().isLoaded(at) || be.getLevel().getBlockState(at).isAir() ? null : BlockMethods.describe(be.getLevel(), at));
         });
         BlockMethods.main(api, c, "getFacing", a -> ret(core(c).be.getFacing().getName()));
         BlockMethods.main(api, c, "getEnergy", a -> ret((double) core(c).be.getEnergyStored()));
@@ -98,7 +106,7 @@ public final class RobotApi {
         return i;
     }
 
-    private static Direction direction(Direction facing, String name) {
+    static Direction direction(Direction facing, String name) {
         return switch (name) {
             case "front" -> facing;
             case "back" -> facing.getOpposite();

@@ -143,8 +143,10 @@ public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
     /** Server: nachsehen, ob Inventare oder Tanks daneben hinzukamen oder wegfielen. */
     void refreshSides() {
         int now = HandlerSides.find(this, sides);
-        if (now == sides) return;
+        long cut = ConduitGeometry.withCuts(blocked, HandlerSides.foreignComputers(this));
+        if (now == sides && cut == blocked) return;
         sides = now;
+        blocked = cut;
         changed();
     }
 

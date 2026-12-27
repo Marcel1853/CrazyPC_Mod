@@ -137,7 +137,7 @@ public class ExpansionUnit extends StationBlockEntity {
     private static Set<BlockPos> around(ServerLevel level, BlockPos pos, List<BlockPos> from, boolean sides) {
         Set<BlockPos> out = new LinkedHashSet<>();
         if (sides) for (Direction d : Direction.values()) if (level.isLoaded(pos.relative(d))) out.add(pos.relative(d));
-        WiredNetworks.explore(level, from, false).forEach((p, perms) -> {
+        WiredNetworks.explore(level, pos, from, false).forEach((p, perms) -> {
             if ((perms & WiredNetworks.DEVICES) != 0 && level.isLoaded(p)) out.add(p);
         });
         return out;

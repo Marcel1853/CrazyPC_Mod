@@ -42,16 +42,28 @@ Two bridges connect two networks without a conduit in between, up to 128 blocks 
 ## Security Block
 The security block decides who may use the devices in its network: computers, racks, consoles, monitors and network devices. Connect it to a network conduit and to power. It belongs to the player who places it.
 
-- In the window you **allow** or **block** players. New players must be online for that. The × removes them from the list.
-- The rule above the list applies to everyone else: **Only allowed players** or **Everyone except blocked players**.
-- A blocked player is thrown out of an open computer at once.
+In the window you give each player a level, and one for **Everyone else**:
+
+| Level | May |
+|---|---|
+| **Blocked** | do nothing |
+| **Listen** | receive public broadcasts on a frequency, with their own [radio](radio) or computer |
+| **View** | also look at screens and files, but not type or change anything |
+| **Use** | use and change everything except the list |
+
+- New players must be online before you can set them. The × removes them from the list.
+- A new block shuts everyone else out. Levels apply at once: a blocked player is thrown out of an open computer.
 - Strangers cannot break protected devices either.
-- [Radio messages](enet) from the network are encrypted automatically. Only your protected networks can read them, and those of players where you both allowed each other.
-- Wireless bridges in the network only connect to bridges of players who are allowed in.
+- [Radio messages](enet) from the network are encrypted automatically. Only your protected networks can read them, and those of players where you both set each other to **Use**.
+- Wireless bridges in the network only connect to bridges of players who may use everything.
 
-Without power only the owner gets in. If there are several security blocks in the network, the oldest one is in charge. Operators always get in.
+**Public radio:** Set "Everyone else" to **Listen** and your hosts to **Use**. Everybody receives your show, but only the hosts get to the computer.
 
-> Note: Only devices connected to the security block by conduits are protected. Anyone can break the conduits themselves – it is best to hide them in the wall. Networks behind a wireless bridge need their own security block.
+**Other players' computers:** A computer or rack belongs to the player who places it and gets that player's level. If the owner is not allowed into the network, the cable does not connect to their computer: their programs see nothing of your network and your computers do not see theirs. They can still use it themselves. With **View** their programs can only read devices, and network storage is write-protected. If a computer without an owner stays outside, open it once yourself.
+
+Without power only the owner gets in. Placing a security block into someone else's protected network changes nothing there. If somebody connects two finished protected networks, both blocks apply until the cable is gone. Operators always get in.
+
+> Note: Only devices connected to the security block by conduits are protected, and only while it is loaded. For long lines, a [chunk anchor](chunk_anker) next to it helps. Anyone can break the conduits themselves – it is best to hide them in the wall. Networks behind a wireless bridge need their own security block.
 
 ## Network Storage
 Insert up to four [drives](speicher). All computers in the network see them together as **one** folder, for example `/nas_0` – also in the Files app. Each file lies on one drive entirely: if you remove a drive, only its files are missing.
@@ -72,7 +84,7 @@ In the network the devices are called `switch_0`, `router_0`, `bridge_0` and `na
 | Router | `getPorts()`, `setPort(color, "a"/"b"/"off")`, `getRules()`, `setRule("messages"/"devices"/"storage", allowed)` |
 | Bridge | `getCode()`, `setCode(code)`, `getDistance()` |
 | Storage | `getMountPath()`, `getFreeSpace()`, `getCapacity()` |
-| Security block | `isAllowed(name)`, `getPlayers()`, `getOwner()`, `isOpen()`, `isPowered()` (read only) |
+| Security block | `getLevel(name)` (`blocked`, `listen`, `view`, `use`), `isAllowed(name)` (may use), `getPlayers()`, `getOwner()`, `isOpen()`, `isPowered()` (read only) |
 
 ```lua
 local sw = peripheral.find("network_switch")

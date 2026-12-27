@@ -5,6 +5,10 @@ import de.marcel1853.crazypc.computer.Peripheral;
 import de.marcel1853.crazypc.computer.PeripheralProvider;
 import de.marcel1853.crazypc.netdev.NetDevice;
 import de.marcel1853.crazypc.netdev.NetDeviceKind;
+import de.marcel1853.crazypc.security.NetGuard;
+import de.marcel1853.crazypc.security.NetOwner;
+import de.marcel1853.crazypc.security.PlayerRef;
+import de.marcel1853.crazypc.security.ReadOnlyPeripheral;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -209,11 +213,18 @@ public final class WiredNetworks {
      * unterwegs verbinden weitere Netze; jedes Netz wird höchstens einmal je neuem Recht besucht, Schleifen sind harmlos.
      */
     public static Map<BlockPos, Integer> explore(Level level, List<BlockPos> from) {
-        return explore(level, from, true);
+        return explore(level, from.get(0), from, true);
     }
 
-    /** wireless = false: Funkbrücken bleiben außen vor (für den Sicherheitsblock). */
-    public static Map<BlockPos, Integer> explore(Level level, List<BlockPos> from, boolean wireless) {
+    /** Dasselbe aus Sicht des Blocks self (bei einer Serverwand sind from alle Racks); was der Sicherheitsblock verbietet, fehlt. */
+    public static Map<BlockPos, Integer> explore(Level level, BlockPos self, List<BlockPos> from, boolean wireless) {
+        Map<BlockPos, Integer> out = trace(level, from, wireless);
+        NetGuard.filter(level, self, out);
+        return out;
+    }
+
+    /** Reiner Leitungsweg ohne Rechte, für den Sicherheitsblock selbst. wireless = false: Funkbrücken bleiben außen vor. */
+    public static Map<BlockPos, Integer> trace(Level level, List<BlockPos> from, boolean wireless) {
         Map<BlockPos, Integer> out = new LinkedHashMap<>();
         Map<Object, Integer> seen = new HashMap<>();   // Schlüssel: Net (vergleicht sich über die Identität) oder Hub
         ArrayDeque<Port> queue = new ArrayDeque<>();
@@ -302,27 +313,34 @@ public final class WiredNetworks {
         Set<Object> done = new java.util.HashSet<>();
         for (NetDevice d : own) peripherals.put(d.networkName(), d);
         Map<Net, PipeController> pipes = new LinkedHashMap<>();   // alle Mini-PCs einer Item-Pipe sind zusammen ein Gerät
-        Map<BlockPos, Integer> reach = explore(level, from);
+        Map<BlockPos, Integer> reach = trace(level, from, true);
+        Set<BlockPos> readOnly = NetGuard.readOnly(level, pos, reach);
+        Map<BlockPos, Integer> looks = new LinkedHashMap<>(reach);
+        looks.keySet().retainAll(readOnly);
+        NetGuard.filter(level, pos, reach);
+        reach.putAll(looks);
         for (Map.Entry<BlockPos, Integer> e : reach.entrySet()) {
             BlockPos p = e.getKey();
             if (from.contains(p)) continue;   // sich selbst sieht man nicht als Nachbarn
             int perms = e.getValue();
             BlockEntity be = level.getBlockEntity(p);
+            boolean look = readOnly.contains(p);
+            java.util.function.BiConsumer<String, Peripheral> add = (n, per) -> peripherals.putIfAbsent(n, look ? new ReadOnlyPeripheral(per) : per);
             if ((perms & MESSAGES) != 0 && be instanceof ComputerContainer cc) {
                 if (done.add(cc.connectors(p).get(0))) computers.addAll(cc.networkComputers());   // jede Wand nur einmal
             }
             if (be instanceof NetDeviceHolder h) {
                 for (NetDevice d : h.netDevices()) {
-                    if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) peripherals.putIfAbsent(d.networkName(), d);
+                    if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) add.accept(d.networkName(), d);
                 }
-            } else if ((perms & DEVICES) != 0 && be instanceof ConduitBlockEntity cb && PipeController.of(cb) != null) {
+            } else if (!look && (perms & DEVICES) != 0 && be instanceof ConduitBlockEntity cb && PipeController.of(cb) != null) {
                 pipes.merge(net(level, p, ConduitTypes.ITEMS), cb.pipes, PipeController::lead);
             } else if ((perms & DEVICES) != 0 && be instanceof MultiPeripheral mp) {
-                mp.netPeripherals().forEach(peripherals::putIfAbsent);
+                mp.netPeripherals().forEach(add);
             } else if ((perms & DEVICES) != 0 && be instanceof PeripheralProvider pp) {
                 Peripheral per = pp.getPeripheral(Direction.UP);
                 String name = per == null ? null : per.networkName();
-                if (name != null) peripherals.putIfAbsent(name, per);
+                if (name != null) add.accept(name, per);
             }
         }
         for (PipeController c : pipes.values()) peripherals.putIfAbsent(c.networkName(), c);
@@ -330,6 +348,7 @@ public final class WiredNetworks {
             computers.addAll(inside);
             computers.remove(self);
         }
+        computers.removeIf(c -> !NetGuard.visible(level, pos, c.host.getBlockPos()));   // fremde Racks in derselben Wand
         return new View(peripherals, List.copyOf(computers), cable || !reach.isEmpty());
     }
 
@@ -340,6 +359,17 @@ public final class WiredNetworks {
         /** Blöcke, an denen ein Kabel für diese Computer gilt (Serverwand: alle Racks). */
         default List<BlockPos> connectors(BlockPos self) {
             return List.of(self);
+        }
+
+        /** Wer den Computer gesetzt hat. */
+        NetOwner ownership();
+
+        default PlayerRef netOwner() {
+            return ownership().get();
+        }
+
+        default void setNetOwner(PlayerRef p) {
+            ownership().set(p);
         }
     }
 }

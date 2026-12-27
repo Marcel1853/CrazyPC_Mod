@@ -78,7 +78,7 @@ public final class ModNetwork {
             be.removeViewer(player);
             return;
         }
-        if (!be.isViewer(player)) return;
+        if (!be.isViewer(player) || !de.marcel1853.crazypc.security.Security.allowed(player, p.pos())) return;
         switch (p.action()) {
             case ComputerActionPayload.KEY -> c.queueEvent("key", (double) p.a(), p.b() == 1);
             case ComputerActionPayload.KEY_UP -> c.queueEvent("key_up", (double) p.a());

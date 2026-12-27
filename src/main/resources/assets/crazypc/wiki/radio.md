@@ -54,6 +54,8 @@ Wer nicht auf der Liste steht, hört die Musik trotzdem, nur eben über den Down
 ## Funk empfangen
 Mit dem rechten Knopf wechselst du zwischen **Abspielen** (eigene Musik) und **Empfang**. Im Empfang stellst du mit **−** und **+** eine Frequenz von 1 bis 99 ein, oder mit dem Mausrad über der Anzeige (mit Umschalt in Zehnerschritten). Das Radio spielt dann mit, was ein Computer auf dieser Frequenz sendet.
 
+Sendet ein Computer aus einem Netz mit [Sicherheitsblock](netzwerkgeraete), empfängst du ihn nur, wenn du dort mindestens **Hören** darfst.
+
 Das Radio selbst kann nicht senden: Dafür brauchst du einen [Computer mit Soundkarte und Funkgerät](music).
 
 ## Mit Lua steuern

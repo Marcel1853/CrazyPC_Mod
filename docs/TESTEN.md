@@ -27,6 +27,8 @@ Stand: 27.12.2026, Version 0.0.3.
 ## Zu zweit
 
 - [ ] Netz-ID: Eure Funkgeräte bleiben getrennt, mit derselben ID verbinden sie sich
+- [ ] Sicherheitsblock, Stufen: „Alle anderen“ auf Hören stellen. Der andere hört deine Sendung an seinem Radio, kommt aber nicht an den Computer. Danach Ansehen und Bedienen probieren
+- [ ] Fremder Computer: Der andere stellt seinen PC an dein geschütztes Netz. Bleibt das Kabel getrennt?
 - [ ] Mikrofon: Einer spricht hinein, der andere steht weit weg an einer Box
 - [ ] Telefon: zwei Spieler reden über Simple Voice Chat miteinander
 - [ ] Beide am selben Computer; Sicherheitsblock und private Funkbrücke

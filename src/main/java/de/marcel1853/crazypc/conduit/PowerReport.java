@@ -35,7 +35,7 @@ public final class PowerReport {
         Set<BlockPos> done = new HashSet<>();
         List<BlockPos> from = level.getBlockEntity(pos) instanceof WiredNetworks.ComputerContainer cc ? cc.connectors(pos) : List.of(pos);
         block(level, pos, true, done, out);
-        Map<BlockPos, Integer> reach = WiredNetworks.explore(level, from);
+        Map<BlockPos, Integer> reach = WiredNetworks.explore(level, pos, from, true);
         // Erst alles mit vollem Zugriff, dann Speicher, die ein Router einzeln freigibt
         reach.forEach((p, perms) -> {
             if ((perms & WiredNetworks.DEVICES) != 0) block(level, p, true, done, out);

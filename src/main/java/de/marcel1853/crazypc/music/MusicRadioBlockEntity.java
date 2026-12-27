@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.computer.Ids;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.item.MediaItem;
+import de.marcel1853.crazypc.security.PlayerRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -66,6 +67,8 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
     private java.util.@Nullable UUID pc;   // spielt die Lieder vom PC dieses Spielers
     private String waiting = "";          // so heißt das Lied, das gerade von dort kommt
     private @Nullable List<MusicFiles.Track> cached;
+    /** Wer das Radio hingestellt hat: Danach richtet sich, welche geschützten Sender es empfängt. */
+    private PlayerRef owner = PlayerRef.NONE;
     private long cachedAt;
 
     public MusicRadioBlockEntity(BlockPos pos, BlockState state) {
@@ -294,6 +297,15 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         be.updateLit();
     }
 
+    PlayerRef owner() {
+        return owner;
+    }
+
+    public void setOwner(PlayerRef p) {
+        owner = p;
+        setChanged();
+    }
+
     /** Empfang: dasselbe spielen wie die nächste Sendung eines Computers auf der Frequenz. */
     private void receive() {
         MusicBroadcast.Station s = wantPlay && hasPower() && level instanceof ServerLevel sl ? MusicBroadcast.at(sl, worldPosition, frequency) : null;
@@ -362,6 +374,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         out.putInt("Frequency", frequency);
         energy.serialize(out.child("Energy"));
         out.putInt("Mode", mode);
+        if (!owner.isNone()) out.store("Owner", PlayerRef.CODEC, owner);
         out.putInt("Index", index);
         out.putInt("Volume", volume());
         out.putBoolean("Play", wantPlay);
@@ -376,6 +389,7 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         frequency = in.getIntOr("Frequency", MIN_FREQ);
         in.child("Energy").ifPresent(energy::deserialize);
         mode = in.getIntOr("Mode", SOURCE);
+        owner = in.read("Owner", PlayerRef.CODEC).orElse(PlayerRef.NONE);
         index = in.getIntOr("Index", 0);
         sound.tone().volume = Math.clamp(in.getIntOr("Volume", Tone.FULL), 0, Tone.FULL);
         wantPlay = in.getBooleanOr("Play", true);

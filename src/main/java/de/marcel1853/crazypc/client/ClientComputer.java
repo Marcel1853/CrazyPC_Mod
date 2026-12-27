@@ -62,6 +62,9 @@ public final class ClientComputer {
         }
     }
 
+    /** Der Sicherheitsblock erlaubt nur Zusehen. */
+    public boolean viewOnly;
+
     private void update(TerminalPayload p) {
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.wrappedBuffer(p.term()));
         terminal.read(buf);
@@ -79,6 +82,7 @@ public final class ClientComputer {
         }
         if (s.size() >= 10) interfaces = s.get(9);
         boot = s.size() >= 11 && state == RUNNING ? (s.get(10) - 1) / 1000.0 : -1;
+        viewOnly = s.size() >= 12 && s.get(11) != 0;
         label = p.label();
     }
 

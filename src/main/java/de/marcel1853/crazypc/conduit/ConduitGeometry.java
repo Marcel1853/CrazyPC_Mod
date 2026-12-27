@@ -49,6 +49,15 @@ public final class ConduitGeometry {
         return blocked & ~(3L << shift) | (long) value << shift;
     }
 
+    /** Netzwerkkabel an Seite d getrennt, weil dort ein fremder Computer steht (Bits 48–53 der Sperren). */
+    static boolean cut(long blocked, Direction d) {
+        return (blocked >>> 48 + d.ordinal() & 1) != 0;
+    }
+
+    static long withCuts(long blocked, int sides) {
+        return blocked & ~(63L << 48) | (long) sides << 48;
+    }
+
     /** Sperrt alle Plätze an den Seiten in sides (Bits 0–5). */
     static long withDisabled(long blocked, int sides) {
         for (Direction d : Direction.values()) {
@@ -163,7 +172,7 @@ public final class ConduitGeometry {
                 int t = ordered[i];
                 if ((other & (1 << t)) != 0 || other != 0 && Adapters.own(n.adapters(), d) == t) {
                     masks[i] |= 1 << d.ordinal();
-                } else if (st != null && (blocked(blocked, slotOf[i], d) != OFF && accepts(t, st, n.handlerSides(), d)
+                } else if (st != null && (blocked(blocked, slotOf[i], d) != OFF && !(t < 16 && cut(blocked, d)) && accepts(t, st, n.handlerSides(), d)
                         || t < 16 && (n.handlerSides() & 1 << d.ordinal() + 24) != 0)) {   // Netzwerkkabel führt sichtbar zum Mini-PC
                     masks[i] |= 1 << d.ordinal();
                     plates |= 1 << d.ordinal();

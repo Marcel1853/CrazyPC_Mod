@@ -54,6 +54,8 @@ Players who are not on the list still hear the music, just through the download.
 ## Receiving broadcasts
 The button on the right switches between **playing** your own music ("Abspielen") and **receiving** ("Empfang"). While receiving, set a frequency from 1 to 99 with the **−** and **+** buttons, or with the mouse wheel over the display (hold Shift for steps of ten). The radio then plays along with whatever a computer sends on that frequency.
 
+If a computer broadcasts from a network with a [security block](netzwerkgeraete), you only receive it if you have at least the **Listen** level there.
+
 The radio itself cannot send: for that you need a [computer with a sound card and a radio device](music).
 
 ## Control with Lua

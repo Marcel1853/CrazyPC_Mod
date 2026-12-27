@@ -266,7 +266,7 @@ final class NetTests {
         run(h, "clone " + at + " " + at + " " + t.getX() + " " + t.getY() + " " + t.getZ());
     }
 
-    private static void run(GameTestHelper h, String command) {
+    static void run(GameTestHelper h, String command) {
         var server = h.getLevel().getServer();
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(h.getLevel()), command);
     }

@@ -52,6 +52,10 @@ final class RobotWorker {
 
     /** Beginnt die Arbeit; ein Text ist der Grund, warum es nicht geht. */
     static Object start(ServerLevel level, RobotCore core, RobotCore.Order o) {
+        if (o.what().equals("scan")) {
+            Object found = RobotSensor.scan(level, core, o.count(), o.direction());
+            return found instanceof String ? found : new RobotWorker(core, core.be.getBlockPos(), Direction.UP, null, -1, RobotSensor.TICKS, found);
+        }
         Direction dir = o.direction() == null ? core.be.getFacing() : RobotApi.direction(core.be.getFacing(), o.direction());
         BlockPos pos = core.be.getBlockPos().relative(dir);
         if (!level.isLoaded(pos)) return tr("Dort ist die Welt nicht geladen");

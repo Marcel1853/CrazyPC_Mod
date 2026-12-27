@@ -309,6 +309,12 @@ getEquipment(seite)|getEquipment(side)|was links, rechts oder hinten steckt|what
 face(gesicht, farben)|face(face, colors)|Gesicht zeigen: Name oder eigene Zeilen aus 0–f|show a face: a name or your own lines of 0–f
 getFaces()||Namen der fertigen Gesichter|names of the ready-made faces
 tab(name)||weiterer Tab in den Logs: wie term, dazu print|another tab in the logs: like term, plus print
+scan(umkreis, block)|scan(range, block)|Sensor-Modul: Blöcke suchen, bis 8 weit; {name, front, right, up …}|sensor module: search blocks, up to 8 away; {name, front, right, up …}
+getEntities(umkreis, art)|getEntities(range, kind)|Sensor-Modul: wer ist in der Nähe? bis 16 weit|sensor module: who is nearby? up to 16 away
+getStatus()||Strom, Fächer, Blickrichtung und mit GPS der Standort|power, slots, facing and with GPS the position
+getNet()||Netz-ID des Funkmoduls|network ID of the radio module
+setNet(id)||andere Netz-ID; ohne Angabe wieder deine eigene|another network ID; without one your own again
+isChunkLoaded()||hält das Chunk-Loader-Modul gerade Chunks geladen?|is the chunk loader module keeping chunks loaded?
 [enet]
 open()||Funkempfang einschalten|start receiving radio
 close()||Funkempfang ausschalten|stop receiving radio

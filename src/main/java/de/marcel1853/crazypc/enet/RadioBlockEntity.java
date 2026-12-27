@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Funkgerät des Ender-Netzes (Funkmodul, Funkantenne, Sockel des Sendemasts, Ender-Sender). Braucht Strom, meldet
  * sich im {@link EnetNetwork} an und ist Peripherie für angeschlossene Computer (Methoden in {@link RadioPeripheral}).
  */
-public class RadioBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser, DevicePanel {
+public class RadioBlockEntity extends BlockEntity implements PeripheralProvider, Peripheral, PowerUser, DevicePanel, Radio {
     /** Briefkasten: so lange (Ticks) und so viele Nachrichten hebt ein Mast auf. */
     public static final int MAIL_TICKS = 5 * 60 * 20, MAIL_MAX = 64;
 
@@ -82,14 +82,17 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         };
     }
 
+    @Override
     public RadioKind kind() {
         return kind;
     }
 
+    @Override
     public ResourceKey<Level> dimension() {
         return level != null ? level.dimension() : Level.OVERWORLD;
     }
 
+    @Override
     public boolean isActive() {
         return active && !isRemoved();
     }
@@ -106,6 +109,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         return chunkLoaded;
     }
 
+    @Override
     public int range() {
         return kind == RadioKind.MAST ? RadioKind.mastRange(segments) : kind.range;
     }
@@ -132,11 +136,13 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     }
 
     /** Jede Sekunde aufgerufen, solange eine Sendung über dieses Gerät läuft. */
+    @Override
     public void markOnAir() {
         if (level != null) onAirUntil = level.getGameTime() + 25;
     }
 
-    Set<Computer> computers() {
+    @Override
+    public Set<Computer> computers() {
         return computers;
     }
 
@@ -151,6 +157,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     }
 
     /** Netz-ID; leer = offenes Netz, siehe {@link NetId}. */
+    @Override
     public String net() {
         return net;
     }
@@ -161,6 +168,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     }
 
     /** Leitet dieses Gerät die Nachricht weiter? (Relais an, Protokoll erlaubt, Passwort stimmt) */
+    @Override
     public boolean forwards(EnetNetwork.Message m) {
         if (!kind.relay || !relay) return false;
         Set<String> p = protocols;
@@ -217,7 +225,8 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
 
     // ------------------------------------------------------------------ Briefkasten
 
-    void storeMail(EnetNetwork.Message m) {
+    @Override
+    public void storeMail(EnetNetwork.Message m) {
         if (level == null) return;
         if (mailbox.size() >= MAIL_MAX) mailbox.poll();
         mailbox.add(new Mail(m, level.getGameTime() + MAIL_TICKS));
@@ -258,11 +267,13 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     }
 
     /** Welt, in die dieser Ender-Sender sendet; null ohne Treibstoff-Item. */
+    @Override
     public @Nullable ResourceKey<Level> target() {
         return tank.target();
     }
 
     /** Einmal Treibstoff für eine Nachricht in die Zielwelt bezahlen. */
+    @Override
     public boolean payFuel() {
         if (!tank.pay()) return false;
         setChanged();

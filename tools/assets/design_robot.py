@@ -19,7 +19,7 @@ IMG = {t["name"][5:-4]: Image.open(io.BytesIO(base64.b64decode(t["source"].split
 T = "crazypc:block/robot/"
 SCREEN = (3, 4, 29, 26)   # Bildfläche in der Vorderseite
 FACES = {"normal": "g_normal", "work": "g_arbeit", "tired": "g_muede", "error": "g_fehler", "off": "g_aus"}
-MODULES = {"battery": "m_akku"}
+MODULES = {"battery": "m_akku", "radio": "m_funk", "chunks": "m_chunk", "sensor": "m_sensor"}
 
 
 def save(name, img):
@@ -63,7 +63,7 @@ for name, src in FACES.items():
 save("face_blink", blink().crop(SCREEN))
 save("front", empty(IMG["g_normal"]))
 save("front_item", IMG["g_normal"])
-for name, src in (("shell", "s"), ("side", "s_side"), ("back", "s_back"), ("top", "s_top"), ("dark", "dark"), ("module", "m_plain")):
+for name, src in (("shell", "s"), ("side", "s_side"), ("back", "s_back"), ("top", "s_top"), ("dark", "dark"), ("module", "m_plain"), ("steel", "steel"), ("glow", "glow")):
     save(name, IMG[src])
 for name, src in MODULES.items():
     save("module_" + name, IMG[src])
@@ -87,7 +87,11 @@ def module(name, side):
             "item": ((4.5, 4.5, 7.1), (11.5, 11.5, 8.9))}[side]
     face = {"right": "east", "left": "west", "back": "south", "item": "south"}[side]
     e = full(box(f, t, "#case"), {s: "#case" for s in ("north", "south", "east", "west", "up", "down")})
-    return [with_face(e, face, "#label")]
+    parts = [with_face(e, face, "#label")]
+    if name == "radio":   # Antenne wie im Entwurf
+        x, y, z = {"right": (14.9, 11.3, 5), "left": (1.1, 11.3, 10), "back": (10.5, 11.5, 14.4), "item": (10.5, 11.5, 8)}[side]
+        parts += [box((x - .3, y, z - .3), (x + .3, y + 4.1, z + .3), "#steel"), box((x - .5, y + 4.1, z - .5), (x + .5, y + 4.9, z + .5), "#glow", glow=True)]
+    return parts
 
 
 names = {n: T + n for n in ("shell", "side", "back", "top", "dark")}
@@ -95,7 +99,7 @@ for model, front in (("robot", "front"), ("robot_item", "front_item")):
     write_model(RES, "robot_v1/" + model, {**names, "front": T + front}, body(front), particle=T + "shell")
 for name in MODULES:
     for side in ("left", "right", "back", "item"):
-        write_model(RES, f"robot_v1/{name}_{side}", {"case": T + "module", "label": T + "module_" + name}, module(name, side), particle=T + "module")
+        write_model(RES, f"robot_v1/{name}_{side}", {"case": T + "module", "label": T + "module_" + name, **({"steel": T + "steel", "glow": T + "glow"} if name == "radio" else {})}, module(name, side), particle=T + "module")
     # Im Inventar schaut man auf die beschriftete Seite
     path = os.path.join(RES, f"assets/crazypc/models/block/robot_v1/{name}_item.json")
     data = json.load(open(path, encoding="utf-8"))

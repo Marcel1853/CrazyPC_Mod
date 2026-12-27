@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "3": "crazypc:circuit_board_3",
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "S": "#c:ingots/silver",
+    "Y": "minecraft:ender_eye"
+  },
+  "pattern": [
+    "EYE",
+    "H3H",
+    "ESE"
+  ],
+  "result": {
+    "id": "crazypc:robot_chunks"
+  }
+}

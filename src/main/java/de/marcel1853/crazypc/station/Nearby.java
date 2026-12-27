@@ -26,7 +26,7 @@ public final class Nearby {
     }
 
     /** Gewünschter Umkreis, höchstens der vom Serverbesitzer erlaubte. */
-    static double range(double wanted) {
+    public static double range(double wanted) {
         if (!(wanted > 0)) throw new LuaError(tr("Der Umkreis muss größer als 0 sein"));
         return Math.min(wanted, CrazyConfig.stationRange());
     }
@@ -66,7 +66,7 @@ public final class Nearby {
         return i -> BuiltInRegistries.ITEM.getKey(i).equals(id);
     }
 
-    static Predicate<BlockState> block(String text) {
+    public static Predicate<BlockState> block(String text) {
         if (text.startsWith("#")) {
             TagKey<Block> tag = TagKey.create(Registries.BLOCK, id(text.substring(1)));
             return s -> s.is(tag);

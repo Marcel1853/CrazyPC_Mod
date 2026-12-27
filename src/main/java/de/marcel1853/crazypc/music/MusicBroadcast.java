@@ -3,7 +3,7 @@ package de.marcel1853.crazypc.music;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.enet.EnetNetwork;
 import de.marcel1853.crazypc.enet.EnetState;
-import de.marcel1853.crazypc.enet.RadioBlockEntity;
+import de.marcel1853.crazypc.enet.Radio;
 import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.security.Security;
 import de.marcel1853.crazypc.security.SecurityBlockEntity;
@@ -33,7 +33,7 @@ public final class MusicBroadcast {
 
     /** Eine Sendung: {@code reached} = erreichte Funkgeräte, {@code senders} = die davon, die selbst abstrahlen. */
     public record Station(int frequency, MusicFiles.Track track, long start, long seen,
-                          Set<RadioBlockEntity> reached, List<RadioBlockEntity> senders, List<SecurityBlockEntity> locks) {
+                          Set<Radio> reached, List<Radio> senders, List<SecurityBlockEntity> locks) {
         private double distance(BlockPos p) {
             return senders.stream().mapToDouble(s -> s.getBlockPos().distSqr(p)).min().orElse(Double.MAX_VALUE);
         }
@@ -46,12 +46,12 @@ public final class MusicBroadcast {
     static boolean send(Computer c, MusicPlayer player, int frequency, MusicFiles.Track track, long start) {
         end(player);
         if (!(c.host.getLevel() instanceof ServerLevel level)) return false;
-        List<RadioBlockEntity> own = EnetNetwork.radiosOf(c);
+        List<Radio> own = EnetNetwork.radiosOf(c);
         if (own.isEmpty()) return false;
         EnetNetwork.Message m = EnetNetwork.message(c.getId(), -1, null, PROTOCOL, EnetState.of(c).key);
-        List<RadioBlockEntity> reached = EnetNetwork.reach(own, m, false);
-        List<RadioBlockEntity> senders = reached.stream().filter(r -> own.contains(r) || r.forwards(m)).toList();
-        senders.forEach(RadioBlockEntity::markOnAir);
+        List<Radio> reached = EnetNetwork.reach(own, m, false);
+        List<Radio> senders = reached.stream().filter(r -> own.contains(r) || r.forwards(m)).toList();
+        senders.forEach(Radio::markOnAir);
         STATIONS.computeIfAbsent(level.dimension(), k -> new ConcurrentHashMap<>())
                 .put(player, new Station(frequency, track, start, level.getGameTime(), Set.copyOf(reached), senders, Security.locks(level, c.host.getBlockPos())));
         return true;
@@ -67,7 +67,7 @@ public final class MusicBroadcast {
         return nearest(level, frequency, s -> {
             if (!Security.hears(level, s.locks(), pos, owner)) return Double.MAX_VALUE;
             double best = Double.MAX_VALUE;
-            for (RadioBlockEntity r : s.senders()) {
+            for (Radio r : s.senders()) {
                 double d = r.getBlockPos().distSqr(pos);
                 if (d <= (double) r.range() * r.range()) best = Math.min(best, d);
             }
@@ -78,7 +78,7 @@ public final class MusicBroadcast {
     /** Nächste Sendung, die eines der Funkgeräte des Computers erreicht. */
     static @Nullable Station of(Computer c, int frequency) {
         if (!(c.host.getLevel() instanceof ServerLevel level)) return null;
-        Collection<RadioBlockEntity> own = EnetNetwork.radiosOf(c);
+        Collection<Radio> own = EnetNetwork.radiosOf(c);
         PlayerRef owner = Security.ownerOf(level, c.host.getBlockPos());
         return nearest(level, frequency, s -> !Security.hears(level, s.locks(), c.host.getBlockPos(), owner) ? Double.MAX_VALUE : own.stream().filter(s.reached()::contains)
                 .mapToDouble(r -> s.distance(r.getBlockPos())).min().orElse(Double.MAX_VALUE));

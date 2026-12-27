@@ -19,6 +19,11 @@ public interface ProgramHost {
     /** Was außer fehlendem Strom den Start verhindert (Text zum Übersetzen) oder null. */
     @Nullable String problem();
 
+    /** Eingebautes Funkgerät oder null. */
+    default de.marcel1853.crazypc.enet.@Nullable Radio radio() {
+        return null;
+    }
+
     /** Das Medium als Hauptlaufwerk. */
     FileSystem.Mount medium(MinecraftServer server);
 }

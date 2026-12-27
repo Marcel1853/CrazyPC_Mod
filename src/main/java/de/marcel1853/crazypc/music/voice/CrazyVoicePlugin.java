@@ -38,7 +38,9 @@ public class CrazyVoicePlugin implements VoicechatPlugin {
         events.registerEvent(VoicechatServerStoppedEvent.class, e -> {
             VoiceRadio r = radio;
             VoiceBridge.set(radio = null);
-            if (r != null) r.mic.close();
+            if (r == null) return;
+            r.mic.close();
+            r.meter.close();
         });
         events.registerEvent(de.maxhenkel.voicechat.api.events.MicrophonePacketEvent.class, e -> {
             VoiceRadio r = radio;

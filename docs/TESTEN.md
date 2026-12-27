@@ -8,14 +8,14 @@ Stand: 27.12.2026, Version 0.0.3.
 
 - [ ] **Roboter:** am PC `edit disk/robot.lua` schreiben, das Medium in den Roboter stecken, laden und Start drücken. Laufen die Logs mit, auch mit einem zweiten Tab (`robot.tab`)? Gefallen Bewegung, Fenster und Gesichter? Eigenes Gesicht aus dem Handbuch ausprobieren, Spitzhacke links oder rechts einstecken
 - [ ] **Roboter bei der Arbeit:** Spitzhacke einstecken und mit `robot.dig()` graben, mit `robot.place()` setzen, mit `robot.put()` und `robot.take()` eine Kiste füllen und leeren. Schlägt das Werkzeug sichtbar aus, siehst du die Risse, nutzt es sich ab? Mit einem Schwert auch `robot.attack()` an einem Tier oder Monster ausprobieren
-- [ ] **Roboter fernsteuern:** Medium ins Laufwerk, `roboter neu funk`, Medium und Funkmodul in den Roboter, Start. Am PC mit Funkgerät `roboter steuern` und `roboter status`, auch vom Tablet. Ist die Steuerung angenehm? Mit GPS-Station auch den Standort ansehen
-- [ ] **Roboter, fertige Programme:** `roboter neu tunnel` und `roboter neu baum` mit einer Kiste hinter dem Roboter. Dazu Sensor-Modul (`robot.scan`), Chunk-Loader-Modul auf einer langen Fahrt und die Rezepte der Module
+- [x] **Roboter fernsteuern:** Medium ins Laufwerk, `roboter neu funk`, Medium und Funkmodul in den Roboter, Start. Am PC mit Funkgerät `roboter steuern` und `roboter status`, auch vom Tablet. Ist die Steuerung angenehm? Mit GPS-Station auch den Standort ansehen
+- [x] **Roboter, fertige Programme:** `roboter neu tunnel` und `roboter neu baum` mit einer Kiste hinter dem Roboter. Dazu Sensor-Modul (`robot.scan`), Chunk-Loader-Modul auf einer langen Fahrt und die Rezepte der Module
 - [ ] **Roboter mit Blueprint:** Bausteine „Roboter: …“ und „Funk: …“, Plan als `robot` auf dem Medium speichern. Fehlt ein Baustein?
 - [ ] **Einstellungen:** kleiner viereckiger CrazyPC-Knopf im Hauptmenü und im Pausemenü. Sitzt er mit deinen anderen Mods gut? Fehlt eine Einstellung?
 - [ ] **GPS-Station:** im Handbuch auf „GPS-Bodenstation“ gehen, Hologramm hinstellen und nachbauen. Ist alles verständlich? Passen Größe, Strom und Rezepte?
 - [ ] **Stromschiene:** Lässt sie sich jetzt gut setzen? Einfach die Säule oder den Mast anklicken
 - [ ] **GPS ohne Reichweitengrenze:** weit weg und im Nether ausprobieren, dort braucht es eine eigene Station
-- [ ] **GPS senden:** Station mit Datenkabel an einen PC, Funkmast daneben, `gps senden`. Kommt die Position am Tablet, an anderen PCs und am Roboter an? Ist das Programm verständlich?
+- [x] **GPS senden:** Station mit Datenkabel an einen PC, Funkmast daneben, `gps senden`. Kommt die Position am Tablet, an anderen PCs und am Roboter an? Ist das Programm verständlich?
 - [ ] **Geklonte Türme:** Mit `/clone` kopieren und ans Datenkabel hängen. Zählt der Computer jede Station?
 - [ ] **Anschlussblock:** Gefällt das neue Aussehen? Leitungen an verschiedenen Seiten ausprobieren
 - [ ] **Netz-ID:** Verbinden sich deine vorhandenen Funkgeräte noch? Fenster am Gerät über „Netz-ID“
@@ -39,7 +39,8 @@ Stand: 27.12.2026, Version 0.0.3.
 - [ ] Sicherheitskarte: Der andere bindet sie mit Schleichen + Rechtsklick an sich, du legst sie in den Sicherheitsblock. Kommt er hinein, und nach dem Herausnehmen nicht mehr?
 - [ ] Fremder Computer: Der andere stellt seinen PC an dein geschütztes Netz. Bleibt das Kabel getrennt?
 - [ ] Mikrofon: Einer spricht hinein, der andere steht weit weg an einer Box
-- [ ] Telefon: zwei Spieler reden über Simple Voice Chat miteinander
+- [ ] Telefon: zwei Spieler reden über Simple Voice Chat miteinander (27.12.2026: Anruf geht, am Handy fehlt der Ton, weil Simple Voice Chat dort nicht vollständig lädt; noch einmal mit zwei PCs testen)
+- [ ] Telefon, Pegelanzeige: Schlagen die beiden Balken aus, wenn du oder der andere spricht?
 - [ ] Beide am selben Computer; Sicherheitsblock und private Funkbrücke
 - [ ] Monitore, Touch, Musik, Funk und Blueprint-Programme kommen bei beiden gleich an, auch wenn einer später dazukommt, mit und ohne Simple Voice Chat
 

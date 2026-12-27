@@ -31,6 +31,9 @@ public class PhoneScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
     /** Echtes Eingabefeld, damit Mods wie JEI beim Tippen nicht dazwischenfunken; gezeichnet wird es hier. */
     private EditBox input;
     private int shown = -1;
+    /** Angezeigte Pegel (ich, der andere): springen hoch, fallen langsam. */
+    private final float[] bars = new float[2];
+    private long lastFrame;
     private final FlatButton dial = new FlatButton(tr("Anrufen"), Theme.OK, true, this::dial);
     private final FlatButton accept = new FlatButton(tr("Annehmen"), Theme.OK, true, () -> send(PhoneActionPayload.ACCEPT, 0, ""));
     private final FlatButton hangUp = new FlatButton(tr("Auflegen"), Theme.BAD, false, () -> send(PhoneActionPayload.HANG_UP, 0, ""));
@@ -149,7 +152,9 @@ public class PhoneScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
         boolean voice = d.is(PhoneStatePayload.VOICE);
         Theme.dot(g, 12, 41, voice ? Theme.OK : Theme.WARN);
         g.text(font, voice ? tr("Sprache verbunden") : tr("nur Text"), 20, 37, Theme.MUTED, false);
-        Theme.card(g, 8, 50, W - 16, H - 50 - 30, 3, Theme.SLOT, Theme.BORDER);
+        int top = voice ? 64 : 50;
+        if (voice) levels(g, d);
+        Theme.card(g, 8, top, W - 16, H - top - 30, 3, Theme.SLOT, Theme.BORDER);
         record Row(FormattedCharSequence text, int color) {
         }
         List<Row> rows = new ArrayList<>();
@@ -157,9 +162,25 @@ public class PhoneScreen extends de.marcel1853.crazypc.port.PortContainerScreen<
             boolean me = e.number() == d.number();
             for (FormattedCharSequence s : font.split(Component.literal((me ? tr("Du") : e.name()) + ": " + e.text()), W - 28)) rows.add(new Row(s, me ? Theme.ACCENT : Theme.TEXT));
         }
-        int fit = 10, from = Math.max(0, rows.size() - fit);
-        for (int i = from; i < rows.size(); i++) g.text(font, rows.get(i).text(), 14, 54 + (i - from) * 10, rows.get(i).color(), false);
+        int fit = voice ? 8 : 10, from = Math.max(0, rows.size() - fit);
+        for (int i = from; i < rows.size(); i++) g.text(font, rows.get(i).text(), 14, top + 4 + (i - from) * 10, rows.get(i).color(), false);
         field(g, 8, H - 26, W - 16, tr("Nachricht schreiben …"));
+    }
+
+    /** Zwei Pegel nebeneinander: links ich, rechts der andere. Gemessen am Server, also zeigt er, was dort ankommt. */
+    private void levels(GuiGraphicsExtractor g, PhoneStatePayload d) {
+        long now = System.nanoTime();
+        float fall = lastFrame == 0 ? 0 : (now - lastFrame) / 1e9f * 30;
+        lastFrame = now;
+        for (int i = 0; i < 2; i++) {
+            bars[i] = Math.max(menu.level(i == 0), bars[i] - fall);
+            int x = i == 0 ? 8 : W / 2 + 6;
+            g.text(font, font.plainSubstrByWidth(i == 0 ? tr("Du") : d.name(), 36), x, 52, bars[i] > 0 ? Theme.TEXT : Theme.MUTED, false);
+            for (int k = 0; k < 12; k++) {
+                int color = k >= 11 ? Theme.BAD : k >= 9 ? Theme.WARN : Theme.OK;
+                g.fill(x + 38 + k * 4, 52, x + 41 + k * 4, 59, bars[i] * 12 > k * 15 ? color : Theme.BORDER);
+            }
+        }
     }
 
     private void field(GuiGraphicsExtractor g, int x, int y, int w, String hint) {

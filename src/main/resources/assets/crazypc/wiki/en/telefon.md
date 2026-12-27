@@ -12,6 +12,8 @@ Connect the phone to a computer, right next to it or with a [network cable](leit
 - **Talk:** if it says "Voice connected", you hear each other through Simple Voice Chat. Writing always works. The server owner can [limit](radio) talking, it must be allowed for both.
 - **Hang up:** with the button, or by walking more than 8 blocks away.
 
+Two bars show who is talking: you on the left, the other player on the right. If yours stays flat, your microphone does not reach the server.
+
 You can close the window while talking. The list shows the recent calls, a red dot means missed. As the owner you can turn on **Do not disturb** at the bottom.
 
 > Note: Players standing near you also hear what you say through Simple Voice Chat – just like in real life.

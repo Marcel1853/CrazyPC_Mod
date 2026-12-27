@@ -31,10 +31,13 @@ final class VoiceRadio implements VoiceBridge.Impl {
 
     /** Stimmen, die in einen Mikrofon-Block sprechen. */
     final VoiceMic mic;
+    /** Pegel der Telefonierenden. */
+    final VoiceMeter meter;
 
     VoiceRadio(VoicechatServerApi api) {
         this.api = api;
         mic = new VoiceMic(api);
+        meter = new VoiceMeter(api);
     }
 
     @Override
@@ -56,6 +59,12 @@ final class VoiceRadio implements VoiceBridge.Impl {
     public void hangUp(UUID a, UUID b) {
         calls.remove(a, b);
         calls.remove(b, a);
+        for (UUID id : List.of(a, b)) if (!calls.containsKey(id)) meter.remove(id);
+    }
+
+    @Override
+    public int level(UUID player) {
+        return meter.level(player);
     }
 
     /** Mikrofonpaket eines Spielers: läuft ein Gespräch, geht es zusätzlich an den anderen, egal wie weit er weg ist. */
@@ -63,6 +72,7 @@ final class VoiceRadio implements VoiceBridge.Impl {
         mic.packet(e);
         VoicechatConnection from = e.getSenderConnection();
         UUID other = from == null ? null : calls.get(from.getPlayer().getUuid());
+        if (other != null) meter.packet(from.getPlayer().getUuid(), e.getPacket().getOpusEncodedData());
         VoicechatConnection to = other == null ? null : api.getConnectionOf(other);
         if (to == null || !to.isConnected() || to.isDisabled() || e.getPacket().getOpusEncodedData().length == 0) return;
         api.sendStaticSoundPacketTo(to, e.getPacket().staticSoundPacketBuilder().build());

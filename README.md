@@ -14,6 +14,9 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **Monitors** that join into large touch screens, with pixel graphics
 - **Networks**: colored conduits, switch, router, wireless bridge, network storage, radio
 - **Devices for programs**: printer, phone, tablet, chat station, sensor station, power meter, card reader, keypad and more
+- **Robot** that drives, digs, builds and shows faces, programmed in Lua or with blueprint nodes and steered by radio
+- **GPS** ground stations for computers, robots and tablets
+- **Keyboards** at the computer, over a cable or wireless, with mouse support for your own games
 - **Railroad**: switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
 

@@ -77,6 +77,7 @@ public final class ModNetwork {
         Computer c = be.getComputer();
         if (p.action() == ComputerActionPayload.CLOSE) {
             be.removeViewer(player);
+            de.marcel1853.crazypc.keyboard.KeyboardLink.stop(player.getUUID());
             return;
         }
         if (!be.isViewer(player) || !de.marcel1853.crazypc.security.Security.allowed(player, p.pos())) return;

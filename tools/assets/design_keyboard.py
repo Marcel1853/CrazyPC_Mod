@@ -85,3 +85,61 @@ for on in (False, True):
     save_tex(RES, sheet(on), "keyboard_v2" + ("_on" if on else ""))
     model(on)
 print("Tastatur-Entwurf fertig")
+
+
+# ---------------------------------------------------------------- Funktastatur (nur als Item, in Blockbench gleich zu öffnen)
+def wireless():
+    """Eigene Farben: helles Gehäuse, Tasten im Verlauf von Blau nach Violett, Touchfeld rechts, kleine Antenne."""
+    img = new()
+    rect(img, 0, 0, 31, 15, GRAPHITE[0])
+    for row in range(4):                                     # Tasten: Reihe 0 liegt vorn
+        y = 1 + row * 4 if row else 1
+        for col in range(10):
+            x = 1 + col * 3
+            if row == 0 and 3 <= col <= 6:
+                continue
+            c = mix(BLUE[3], VIOLET[3], (x + y) / 45)
+            rect(img, x, y, x + 1, y + 1, mix(GRAPHITE[5], c, 0.35))
+            rect(img, x, y + 2, x + 1, y + 2, mix(GRAPHITE[1], c, 0.55))
+    rect(img, 10, 1, 21, 2, mix(GRAPHITE[5], VIOLET[3], 0.35))
+    rect(img, 10, 3, 21, 3, mix(GRAPHITE[1], VIOLET[3], 0.55))
+    for x, y in ((13, 5), (10, 9), (13, 9), (16, 9)):        # WASD hervorgehoben
+        rect(img, x, y, x + 1, y + 1, BLUE[4])
+    rect(img, 0, 16, 11, 31, GRAPHITE[1])                    # Touchfeld
+    bevel(img, 0, 16, 11, 31, GRAPHITE)
+    accent(img, 1, 10, 30, BLUE[3], VIOLET[3])
+    px(img, 9, 18, BLUE[4])
+    rect(img, 16, 16, 19, 31, GRAPHITE[2])                   # Antenne mit leuchtender Spitze
+    rect(img, 16, 16, 19, 19, VIOLET[4])
+    material(img, 20, 16, 31, 31, GRAPHITE, base=4, seed=52)
+    return img
+
+
+def wireless_model():
+    import json
+    CASE, ANT = [10, 8, 16, 16], [8, 10, 10, 16]
+    def case(frm, to):
+        return box(frm, to, "#sheet", uv=list(CASE))
+    e = [
+        with_face(case((3.5, 0, 4), (15.5, 1, 11)), "up", "#sheet", (0, 0, 16, 8)),
+        with_face(case((0.5, 0, 4), (3.5, 1, 11)), "up", "#sheet", (0, 8, 6, 16)),
+        case((0.5, 0, 11), (15.5, 1.75, 12.5)),
+        with_face(box((1, 1.75, 11.25), (2, 5.5, 12.25), "#sheet", uv=ANT), "up", "#sheet", (8, 8, 10, 10)),
+        box((1, 5.5, 11.25), (2, 6.5, 12.25), "#sheet", uv=[8, 8, 10, 10]),
+    ]
+    write_model(RES, "wireless_keyboard", {"sheet": "crazypc:block/wireless_keyboard"}, e)
+    p = f"{RES}/assets/crazypc/models/block/wireless_keyboard.json"
+    m = json.load(open(p, encoding="utf-8"))
+    m["display"] = {
+        "gui": {"rotation": [50, 200, 0], "translation": [0, 2.5, 0], "scale": [0.95, 0.95, 0.95]},
+        "ground": {"translation": [0, 3, 0], "scale": [0.45, 0.45, 0.45]},
+        "fixed": {"rotation": [-90, 0, 0], "translation": [0, 0, -6], "scale": [0.9, 0.9, 0.9]},
+        "thirdperson_righthand": {"rotation": [60, 180, 0], "translation": [0, 3, 1], "scale": [0.5, 0.5, 0.5]},
+        "firstperson_righthand": {"rotation": [20, 200, 0], "translation": [1, 3.5, 0], "scale": [0.42, 0.42, 0.42]}}
+    json.dump(m, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    json.dump({"model": {"type": "minecraft:model", "model": "crazypc:block/wireless_keyboard"}}, open(f"{RES}/assets/crazypc/items/wireless_keyboard.json", "w"), indent=2)
+
+
+save_tex(RES, wireless(), "wireless_keyboard")
+wireless_model()
+print("Funktastatur fertig")

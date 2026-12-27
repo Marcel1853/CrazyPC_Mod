@@ -31,7 +31,7 @@ public final class ModTabs {
     static {
         tab("main", """
                 computer advanced_computer tower creative_computer robot robot_battery robot_radio robot_chunks robot_sensor tablet expansion_unit server_rack server_blade server_console holo_console
-                monitor advanced_monitor expandable_monitor advanced_expandable_monitor monitor_stand keyboard
+                monitor advanced_monitor expandable_monitor advanced_expandable_monitor monitor_stand keyboard wireless_keyboard
                 disk_drive floppy_array usb_hub usb_stick_1 usb_stick_2 usb_stick_3 floppy_disk manual""");
         tab("parts", """
                 cpu_2 cpu_1 cpu_3 ram_1 ram_2 ram_3 hdd ssd nvme gpu_1 gpu_2 gpu_3 sound_card_1 sound_card_2 sound_card_3

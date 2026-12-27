@@ -15,7 +15,8 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `key`, `key_up`, `char`, `paste` | Tastatur |
 | `mouse_click`, `mouse_up`, `mouse_drag` | Maus im Terminal – mit Taste, x, y, Pixel-x, Pixel-y und Spieler |
 | `mouse_scroll` | Mausrad – mit Richtung (-1 hoch, 1 runter), sonst wie oben |
-| `monitor_touch`, `monitor_drag`, `monitor_up` | Berühren, Ziehen, Loslassen auf einem erweiterten [Monitor](monitor) – mit Seite, x, y, Pixel-x, Pixel-y und Spieler |
+| `monitor_touch`, `monitor_drag`, `monitor_up` | Berühren, Ziehen, Loslassen auf einem erweiterten [Monitor](monitor) – mit Seite, x, y, Pixel-x, Pixel-y, Spieler und Maustaste (1 links, 2 rechts, 3 Mitte; ohne [Tastatur](tastatur) immer 1) |
+| `monitor_move` | Mauszeiger bewegt sich im Tippmodus einer [Tastatur](tastatur) über den Monitor – mit Seite, x, y, Pixel-x, Pixel-y und Spieler |
 | `monitor_scroll` | Schleichen + Mausrad auf dem Monitor – mit Seite, Richtung, sonst wie oben |
 | `monitor_resize` | ein Monitor hat seine Größe geändert |
 | `timer` | ein Wecker aus `os.startTimer(sekunden)` ist abgelaufen |

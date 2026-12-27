@@ -59,6 +59,8 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlockTips::add);
         de.marcel1853.crazypc.client.settings.MenuButton.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
+        TypingMouse.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
+        TypingPause.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
                     de.marcel1853.crazypc.client.music.RadioPlayer.reset();

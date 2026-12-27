@@ -15,7 +15,8 @@ With a name it waits for a specific one: `os.pullEvent("key")`.
 | `key`, `key_up`, `char`, `paste` | keyboard |
 | `mouse_click`, `mouse_up`, `mouse_drag` | mouse in the terminal – with button, x, y, pixel x, pixel y and player |
 | `mouse_scroll` | mouse wheel – with direction (-1 up, 1 down), otherwise as above |
-| `monitor_touch`, `monitor_drag`, `monitor_up` | touch, drag, release on an advanced [monitor](monitor) – with side, x, y, pixel x, pixel y and player |
+| `monitor_touch`, `monitor_drag`, `monitor_up` | touch, drag, release on an advanced [monitor](monitor) – with side, x, y, pixel x, pixel y, player and mouse button (1 left, 2 right, 3 middle; always 1 without a [keyboard](tastatur)) |
+| `monitor_move` | the mouse pointer moves across the monitor in a [keyboard's](tastatur) typing mode – with side, x, y, pixel x, pixel y and player |
 | `monitor_scroll` | sneak + mouse wheel on the monitor – with side, direction, otherwise as above |
 | `monitor_resize` | a monitor changed its size |
 | `timer` | a timer from `os.startTimer(seconds)` has run out |

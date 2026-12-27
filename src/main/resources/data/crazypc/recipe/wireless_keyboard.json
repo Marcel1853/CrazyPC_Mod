@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "K": "crazypc:small_parts",
+    "L": "minecraft:lightning_rod",
+    "k": "crazypc:keyboard"
+  },
+  "pattern": [
+    " L ",
+    "HKH",
+    "EkE"
+  ],
+  "result": {
+    "id": "crazypc:wireless_keyboard"
+  }
+}

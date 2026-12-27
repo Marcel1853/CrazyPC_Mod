@@ -45,6 +45,11 @@ public final class ClientComputer {
 
     /** Tippmodus starten (Rechtsklick auf eine Tastatur): Computer merken und die schmale Tipp-Leiste öffnen. */
     public static void startTyping(BlockPos pos, int slot) {
+        TypingPause.end();
+        if (slot == de.marcel1853.crazypc.network.KeyboardPayload.LOST) {
+            if (Minecraft.getInstance().screen instanceof KeyboardScreen) Minecraft.getInstance().setScreen(null);
+            return;
+        }
         if (current == null || !current.is(pos, slot)) current = new ClientComputer(pos, slot);
         Minecraft.getInstance().setScreen(new KeyboardScreen(current));
     }

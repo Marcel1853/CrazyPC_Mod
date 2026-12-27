@@ -1,10 +1,12 @@
 package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.computer.Pointer;
+import de.marcel1853.crazypc.keyboard.KeyboardLink;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
@@ -14,10 +16,10 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Berührungen auf erweiterten Monitoren: antippen (monitor_touch), ziehen (monitor_drag), loslassen (monitor_up)
- * und scrollen (monitor_scroll). Der Client meldet Bewegung und Loslassen; bleibt das aus, endet die Berührung von selbst.
+ * und scrollen (monitor_scroll). Aus dem Tippmodus einer Tastatur kommt monitor_move dazu. Der Client meldet Bewegung und Loslassen; bleibt das aus, endet die Berührung von selbst.
  */
 public final class MonitorTouch {
-    public static final int DRAG = 0, UP = 1, SCROLL = 2;
+    public static final int DRAG = 0, UP = 1, SCROLL = 2, TOUCH = 3, MOVE = 4;
     /** Minecraft wiederholt den Rechtsklick beim Halten alle 4 Ticks; bleibt er so lange aus, ist losgelassen. */
     private static final int TIMEOUT = 10;
 
@@ -25,6 +27,8 @@ public final class MonitorTouch {
         final GlobalPos origin;
         double x, y;
         long seen;
+        /** 1 links, 2 rechts, 3 Mitte; ohne Tastatur immer 1. */
+        int button = 1;
 
         Session(GlobalPos origin) {
             this.origin = origin;
@@ -47,11 +51,15 @@ public final class MonitorTouch {
             move(o, s, locate(m, o, hit), player);
             return;
         }
-        s = new Session(key);
-        s.seen = now;
-        double[] at = locate(m, o, hit);
+        begin(o, key, locate(m, o, hit), 1, player);
+    }
+
+    private static void begin(MonitorBlockEntity o, GlobalPos key, double[] at, int button, Player player) {
+        Session s = new Session(key);
+        s.seen = o.getLevel().getGameTime();
         s.x = at[0];
         s.y = at[1];
+        s.button = button;
         SESSIONS.put(player.getUUID(), s);
         send(o, "monitor_touch", s, player.getScoreboardName());
     }
@@ -63,12 +71,19 @@ public final class MonitorTouch {
             if (s != null) end(level, player.getUUID(), s, player.getScoreboardName());
             return;
         }
-        if (!player.canInteractWithBlock(pos, 1) || !level.isLoaded(pos)) return;
+        if (!level.isLoaded(pos)) return;
         if (!(level.getBlockEntity(pos) instanceof MonitorBlockEntity m) || !m.isAdvanced()) return;
         MonitorBlockEntity o = m.getOrigin();
         if (o == null || o.terminal == null) return;
+        boolean typing = player instanceof ServerPlayer sp && KeyboardLink.mouse(sp, o);
+        if (!typing && !player.canInteractWithBlock(pos, 1)) return;
         double[] at = locate(m, o, hit);
-        if (action == DRAG) {
+        if (typing && action == TOUCH) {
+            if (s != null) end(level, player.getUUID(), s, player.getScoreboardName());
+            begin(o, GlobalPos.of(level.dimension(), o.getBlockPos().immutable()), at, Math.max(1, Math.min(3, amount)), player);
+        } else if (typing && action == MOVE) {
+            o.eachComputer((c, side) -> c.queueEvent(Pointer.event("monitor_move", at[0], at[1], o.terminal, player.getScoreboardName(), side)));
+        } else if (action == DRAG) {
             if (s != null && s.origin.equals(GlobalPos.of(level.dimension(), o.getBlockPos()))) move(o, s, at, player);
         } else if (action == SCROLL && amount != 0) {
             o.eachComputer((c, side) -> c.queueEvent(Pointer.event("monitor_scroll", at[0], at[1], o.terminal,
@@ -102,7 +117,12 @@ public final class MonitorTouch {
     }
 
     private static void send(MonitorBlockEntity o, String name, Session s, String player) {
-        o.eachComputer((c, side) -> c.queueEvent(Pointer.event(name, s.x, s.y, o.terminal, player, side)));
+        o.eachComputer((c, side) -> {
+            Object[] ev = Pointer.event(name, s.x, s.y, o.terminal, player, side);
+            ev = java.util.Arrays.copyOf(ev, ev.length + 1);
+            ev[ev.length - 1] = (double) s.button;
+            c.queueEvent(ev);
+        });
     }
 
     /** Punkt auf der Vorderseite → Position in Zeichenfeldern ab 0 (mit Nachkommastellen) im ganzen Verbund. */

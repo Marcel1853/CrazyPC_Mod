@@ -43,6 +43,9 @@ Beide Versionen können dasselbe; nur das Regal aus Gummibaumholz fehlt in 1.21.
 
 Das ist eine **Alpha-Version**. Sichere deine Welt vorher. Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
 
+## Leistung
+Im Test liefen knapp 400 Computer, 75 Roboter und 24 Züge gleichzeitig mit 20 TPS: auf einem Ryzen 7 5700G mit 27 ms je Tick, auf einem kleinen Server mit Intel N150 mit 33 ms und kurzen Rucklern. Gemessen mit dem Entwicklungsstand für Minecraft 26.3. Alle Werte stehen im [Leistungstest](docs/LEISTUNGSTEST.md).
+
 ## Selbst bauen
 ```
 ./gradlew build

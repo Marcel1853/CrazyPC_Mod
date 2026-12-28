@@ -6,6 +6,8 @@ Stand: 28.12.2026, Version 0.0.4.
 
 ## Züge (nur auf dem Entwicklungszweig, noch in keiner Version)
 
+Im Profil „CrazyPC Züge“, nicht auf dem Testserver.
+
 - [ ] **Automatik-Lok:** auf ein Gleis mit zwei Bahnhofsschienen stellen. Fährt sie von allein, hält sie, dreht sie am Ende um? Gefallen Aussehen und Fenster?
 - [ ] **Automatik-Lok programmieren:** am PC `edit disk/train.lua` schreiben, das Medium über „Programm öffnen“ in die Lok stecken, Start drücken, Logs ansehen
 - [ ] **Lok mit Sitz:** Loren mit der Kupplung anhängen, mit W und S fahren. Passen Tempo, Bremsen und der mitgedrehte Blick in Kurven?

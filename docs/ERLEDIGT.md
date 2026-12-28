@@ -15,6 +15,7 @@ Stand: 28.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Chunk-Loader-Modul in der Lok, Position über `getTrain()` und `train.getInfo()`
 - [x] Nickelerz, Elektromagnet, Elektromotor und Stromabnehmer mit Rezepten, zwei neue Erfolge
 - [x] Programm `zug`, Blueprint-Bausteine, Wiki-Seite „Elektrische Züge“, Ausstellungsstand mit beiden Loks
+- [x] Eigenes Testprofil „CrazyPC Züge“, Paket und Server zum Zeigen bleiben auf 0.0.4
 - [x] Spieltests `zug_fahren`, `zug_strecke`, `zug_programm`, `zug_auto`
 
 ## 28.12.2026 – To-do-Liste abgearbeitet

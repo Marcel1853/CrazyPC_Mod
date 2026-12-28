@@ -1,0 +1,18 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/nickel",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:wires/copper",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "crazypc:electromagnet",
+    "count": 1
+  },
+  "time": 120
+}

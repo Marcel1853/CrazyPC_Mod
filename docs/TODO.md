@@ -5,9 +5,9 @@ Fertiges in [ERLEDIGT.md](ERLEDIGT.md).
 
 Stand: 28.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand.
 
-## Große Vorhaben (Einzelheiten in IDEEN.md)
+## Nächste Schritte
 
-- [ ] Elektrische Eisenbahn, Stufe 3 bis 6: Züge und Lok, Fahrplan, Bahnhof, Rohstoffe
+- [ ] Eigenes Testprofil mit den Zügen als Kopie des Testserver-Pakets (neuer Name, das alte Paket und der Testserver bleiben, wie sie sind)
 
 ## Wartet auf andere
 

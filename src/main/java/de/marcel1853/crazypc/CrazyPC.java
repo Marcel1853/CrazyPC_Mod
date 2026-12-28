@@ -37,6 +37,7 @@ public class CrazyPC {
         de.marcel1853.crazypc.core.init.ModResources.init();
         de.marcel1853.crazypc.core.init.ModWood.register(modEventBus);
         de.marcel1853.crazypc.core.init.ModEntities.register(modEventBus);
+        de.marcel1853.crazypc.core.init.ModTrains.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         de.marcel1853.crazypc.core.init.ModFluids.register(modEventBus);
         de.marcel1853.crazypc.core.init.ModRecipes.register(modEventBus);

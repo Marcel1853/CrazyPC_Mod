@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** setblock und fill mit „strict“ am Ende: Der Block bleibt genau so, wie er dasteht. Das kann erst ein neueres Minecraft. */
@@ -34,8 +35,11 @@ public final class StrictCommands {
         ServerLevel level = source.getLevel();
         BlockPos from = pos(source, w, 1), to = w[0].equals("fill") ? pos(source, w, 4) : from;
         try {
-            BlockState state = BlockStateParser.parseForBlock(level.holderLookup(Registries.BLOCK), w[w.length - 2], false).blockState();
-            for (BlockPos p : BlockPos.betweenClosed(from, to)) set(level, p.immutable(), state);
+            var block = BlockStateParser.parseForBlock(level.holderLookup(Registries.BLOCK), w[w.length - 2], true);
+            for (BlockPos p : BlockPos.betweenClosed(from, to)) {
+                set(level, p.immutable(), block.blockState());
+                if (block.nbt() != null && level.getBlockEntity(p) instanceof BlockEntity be) be.loadWithComponents(block.nbt(), level.registryAccess());
+            }
         } catch (CommandSyntaxException e) {
             failed.run();
         }

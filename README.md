@@ -18,6 +18,7 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **GPS** ground stations for computers, robots and tablets
 - **Keyboards** at the computer, over a cable or wireless, with mouse support for your own games
 - **Railroad**: switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program
+- **Electric trains** (in development): a locomotive to drive yourself and an automatic one that runs your own `train.lua`, with stations, timetables, train control, cart loaders and powered rails
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
 
 ![Robots](docs/veroeffentlichung/galerie/11_robots.jpg)

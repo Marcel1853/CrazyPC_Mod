@@ -1,12 +1,13 @@
 # Erze und Gummibaum
 Aus Zinn, Silber und Gummiharz entsteht alles, was in deinem Computer steckt.
 
-@items crazypc:tin_ore crazypc:silver_ore crazypc:rubber_log crazypc:resin_knife
+@items crazypc:tin_ore crazypc:silver_ore crazypc:nickel_ore crazypc:rubber_log crazypc:resin_knife
 
 ## Erze
 | Erz | Wo | Werkzeug | Wofür |
 | Zinnerz | Höhe −16 bis 96, am meisten um 40 | Steinspitzhacke | Lötzinn |
 | Silbererz | unter Höhe 32, am meisten um −16 | Eisenspitzhacke | bessere Platinen und Bauteile |
+| Nickelerz | Höhe −48 bis 48, am meisten um 0 | Eisenspitzhacke | Motoren, Stromschienen und [Züge](zuege) |
 
 Schmelze das rohe Erz im Ofen – oder mahle es zuerst im [Mahlwerk](maschinen), dann bekommst du doppelt so viel. Ein Barren lässt sich in neun **Nuggets** zerlegen und wieder zusammensetzen.
 

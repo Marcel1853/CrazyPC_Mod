@@ -8,6 +8,7 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 | 2 × Copper Dust | Raw Copper | 8 s |
 | 2 × Gold Dust | Raw Gold | 8 s |
 | 2 × Iron Dust | Raw Iron | 8 s |
+| 2 × Nickel Dust | Raw Nickel | 8 s |
 | 2 × Quartz Dust | Nether Quartz | 5 s |
 | Quartz Dust | 4 × Sand | 8 s |
 | 2 × Silver Dust | Raw Silver | 8 s |
@@ -36,6 +37,9 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 | CPU (Tier 1) | 2 × Microchip, Circuit Board (Tier 1), Solder | 8 s |
 | CPU (Tier 2) | CPU (Tier 1), 3 × Microchip, Circuit Board (Tier 2), Silver Ingot | 12 s |
 | CPU (Tier 3) | CPU (Tier 2), 4 × Microchip, Circuit Board (Tier 3), Diamond | 20 s |
+| Current Collector | Nickel Ingot, 2 × Copper Ingot, Rubber | 5 s |
+| Electric Motor | 2 × Electromagnet, 2 × Iron Plate, 2 × Small Parts, Circuit Board (Tier 1) | 10 s |
+| Electromagnet | Nickel Ingot, 4 × Copper Wire | 6 s |
 | Graphics Card (Tier 1) | 2 × Microchip, Circuit Board (Tier 1), Fan, 2 × Small Parts | 8 s |
 | Graphics Card (Tier 2) | Graphics Card (Tier 1), 3 × Microchip, Circuit Board (Tier 2), Heatsink | 12 s |
 | Graphics Card (Tier 3) | Graphics Card (Tier 2), 4 × Microchip, Circuit Board (Tier 3), Diamond | 20 s |

@@ -9,6 +9,8 @@ import os
 import random
 import sys
 
+from PIL import Image
+
 from bb_textures import textures_from
 from items_parts import COPPER, GOLD, PCB, TIER, outline, pips
 from pixel import *
@@ -16,6 +18,7 @@ from pixel import *
 RES = sys.argv[1]
 A, D, NS = "assets/crazypc/", "data/crazypc/", "crazypc:"
 TIN = [(63, 83, 88), (93, 117, 123), (127, 153, 158), (165, 189, 193), (203, 223, 224), (242, 251, 250)]
+NICKEL = [(74, 66, 44), (112, 101, 70), (150, 138, 100), (188, 176, 134), (222, 212, 172), (250, 244, 214)]
 SILVER = [(84, 84, 124), (122, 122, 164), (163, 163, 203), (201, 201, 230), (228, 228, 246), (255, 255, 255)]
 
 
@@ -82,6 +85,26 @@ for name in [*ITEMS, *DRAWN]:
     dump(A + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": NS + "item/" + name}})
 
 
+def tinted(name, ramp):
+    """Eigene Zinn-Textur in den Farben eines anderen Metalls."""
+    img = Image.open(os.path.join(RES, A + "textures/item/v2", name + ".png")).convert("RGBA")
+    out = new(16)
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = img.getpixel((x, y))
+            if a:
+                t = min(4.999, max(0, ((r + g + b) / 3 - 50) / 197 * 5))
+                px(out, x, y, mix(ramp[int(t)], ramp[int(t) + 1], t % 1), a)
+    return out
+
+
+for form in ("raw_{}", "{}_ingot", "{}_nugget", "{}_dust"):
+    name = form.format("nickel")
+    save(tinted(form.format("tin"), NICKEL), "item/v2/" + name)
+    dump(A + f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": NS + "item/v2/" + name}})
+    dump(A + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": NS + "item/" + name}})
+
+
 # ---------------- Block-Texturen (16 × 16, wie Minecraft) ----------------
 def ore(ramp, seed):
     """Erzadern auf durchsichtigem Grund, mit dunklem Schatten unten rechts."""
@@ -103,7 +126,7 @@ def ore(ramp, seed):
 
 
 # Stamm, Laub und Setzling werden in Blockbench gezeichnet (design_wood.py)
-for name, img in {"tin_ore_overlay": ore(TIN, 4), "silver_ore_overlay": ore(SILVER, 9)}.items():
+for name, img in {"tin_ore_overlay": ore(TIN, 4), "silver_ore_overlay": ore(SILVER, 9), "nickel_ore_overlay": ore(NICKEL, 17)}.items():
     save(img, "block/" + name)
 
 
@@ -120,7 +143,7 @@ def block_item(name, model=None):
 
 
 FULL = {s: {"texture": "#%s", "cullface": s} for s in ("north", "south", "east", "west", "up", "down")}
-for metal in ("tin", "silver"):
+for metal in ("tin", "silver", "nickel"):
     for prefix, stone in (("", {"*": "stone"}), ("deepslate_", {"*": "deepslate", "up": "deepslate_top", "down": "deepslate_top"})):
         name = f"{prefix}{metal}_ore"
         base = {s: {"texture": "#top" if s in ("up", "down") else "#stone", "cullface": s} for s in FULL}
@@ -185,7 +208,7 @@ def tag(path, *values):
     dump("data/" + path + ".json", {"values": have + [v for v in values if v not in have]})
 
 
-ORES = [f"crazypc:{p}{m}_ore" for m in ("tin", "silver") for p in ("", "deepslate_")]
+ORES = [f"crazypc:{p}{m}_ore" for m in ("tin", "silver", "nickel") for p in ("", "deepslate_")]
 tag("minecraft/tags/block/mineable/pickaxe", *ORES)
 tag("minecraft/tags/block/needs_stone_tool", *ORES[:2])
 tag("minecraft/tags/block/needs_iron_tool", *ORES[2:])
@@ -193,19 +216,19 @@ for kind in ("block", "item"):
     tag(f"minecraft/tags/{kind}/logs_that_burn", "#crazypc:rubber_logs")
     tag(f"minecraft/tags/{kind}/leaves", "crazypc:rubber_leaves")
     tag(f"minecraft/tags/{kind}/saplings", "crazypc:rubber_sapling")
-    for metal in ("tin", "silver"):
+    for metal in ("tin", "silver", "nickel"):
         tag(f"c/tags/{kind}/ores/{metal}", *[o for o in ORES if metal in o])
-    tag(f"c/tags/{kind}/ores", "#c:ores/tin", "#c:ores/silver")
+    tag(f"c/tags/{kind}/ores", "#c:ores/tin", "#c:ores/silver", "#c:ores/nickel")
 tag("minecraft/tags/block/overworld_natural_logs", "crazypc:rubber_log")
 tag("minecraft/tags/block/mineable/hoe", "crazypc:rubber_leaves")
-for metal in ("tin", "silver"):
+for metal in ("tin", "silver", "nickel"):
     tag(f"c/tags/item/ingots/{metal}", f"crazypc:{metal}_ingot")
     tag(f"c/tags/item/nuggets/{metal}", f"crazypc:{metal}_nugget")
     tag(f"c/tags/item/raw_materials/{metal}", f"crazypc:raw_{metal}")
-tag("c/tags/item/ingots", "#c:ingots/tin", "#c:ingots/silver")
-tag("c/tags/item/nuggets", "#c:nuggets/tin", "#c:nuggets/silver")
-tag("c/tags/item/raw_materials", "#c:raw_materials/tin", "#c:raw_materials/silver")
-for d in ("iron", "copper", "gold", "tin", "silver", "coal", "quartz"):
+tag("c/tags/item/ingots", "#c:ingots/tin", "#c:ingots/silver", "#c:ingots/nickel")
+tag("c/tags/item/nuggets", "#c:nuggets/tin", "#c:nuggets/silver", "#c:nuggets/nickel")
+tag("c/tags/item/raw_materials", "#c:raw_materials/tin", "#c:raw_materials/silver", "#c:raw_materials/nickel")
+for d in ("iron", "copper", "gold", "tin", "silver", "nickel", "coal", "quartz"):
     tag(f"c/tags/item/dusts/{d}", f"crazypc:{d}_dust")
     tag("c/tags/item/dusts", f"#c:dusts/{d}")
 tag("c/tags/item/plates/iron", "crazypc:iron_plate")
@@ -235,6 +258,7 @@ def vein(metal, size, count, low, high):
 
 vein("tin", 8, 12, -16, 96)
 vein("silver", 6, 6, -64, 32)
+vein("nickel", 6, 7, -48, 48)
 
 
 def rubber_tree(name, resin):
@@ -268,5 +292,5 @@ for name, chance, count, biomes in (("rubber_trees", 2, 5, ["#minecraft:is_fores
     dump(D + f"neoforge/biome_modifier/{name}.json", {"type": "neoforge:add_features", "biomes": f"#crazypc:has_{name}", "features": "crazypc:" + name,
                                                       "step": "vegetal_decoration"})
 dump(D + "neoforge/biome_modifier/ores.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
-                                               "features": ["crazypc:tin_ore", "crazypc:silver_ore"], "step": "underground_ores"})
+                                               "features": ["crazypc:tin_ore", "crazypc:silver_ore", "crazypc:nickel_ore"], "step": "underground_ores"})
 print("Rohstoffe fertig:", len(ITEMS) + len(DRAWN), "Items")

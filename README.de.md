@@ -18,6 +18,7 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **GPS**-Bodenstationen für Computer, Roboter und Tablets
 - **Tastaturen** am Computer, am Kabel oder per Funk, mit Maus für eigene Spiele
 - **Eisenbahn**: Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles steuert dein Programm
+- **Elektrische Züge** (in Entwicklung): eine Lok zum Selberfahren und eine Automatik-Lok, die dein eigenes `train.lua` ausführt, mit Bahnhöfen, Fahrplan, Zugleitstelle, Beladern und Stromschienen
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
 
 ![Roboter](docs/veroeffentlichung/galerie/11_robots.jpg)

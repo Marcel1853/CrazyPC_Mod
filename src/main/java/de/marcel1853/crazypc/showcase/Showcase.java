@@ -212,7 +212,7 @@ public final class Showcase {
     /** Setzt Orte, Besitzer und frische Datenträger in eine Zeile des Bauplans ein. */
     private String fill(String line) {
         if (line.indexOf('%') < 0) return line;
-        return MARK.matcher(line).replaceAll(m -> {
+        return MARK.matcher(line.replace("\\n", "\n")).replaceAll(m -> {
             String arg = m.group(2) == null ? "" : m.group(2).substring(1);
             return Matcher.quoteReplacement(switch (m.group(1)) {
                 case "P", "D", "T" -> {

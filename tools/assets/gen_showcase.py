@@ -7,6 +7,7 @@ import showcase_dimensionen
 import showcase_kuehlung
 import showcase_rechenzentrum
 import showcase_roboter
+import showcase_zug
 from showcase_texte import EN
 
 RES = "src/main/resources/"
@@ -120,6 +121,12 @@ def fass(x, z, titel, inhalt):
     text(x + .5, Y + 1.55, z + .5, titel, .9)
     for i, n in enumerate(inhalt):
         o.append(f"item replace block {at(x, Y, z)} container.{i} with {n}")
+
+
+
+def summon(art, x, y, z, nbt, name=None):
+    o.append(f"summon {art} {at(x, y, z)} {{{TAG}" + (f",{nbt}" if nbt else "") + (',CustomName:{translate:"%s"}' % tr(name) if name else "") + "}")
+
 
 # ---------------------------------------------------------------- Straße und Eingang
 fill(327, Y - 1, 282, 333, Y - 1, 402, "smooth_stone")
@@ -324,8 +331,8 @@ for i, (b, w) in enumerate((("crusher", ["crazypc:raw_tin 64"]), ("press", ["min
     for k, n in enumerate(w):
         o.append(f"item replace block {at(x + 2 + i * 4, Y, z)} container.{k} with {n}")
 fass(x + 18, z, "Material", ["crazypc:" + (n if " " in n else n + " 16") for n in "resin_knife 1,rubber_resin,rubber,raw_tin,raw_silver,tin_ingot,silver_ingot,tin_nugget,silver_nugget,iron_dust,copper_dust,gold_dust,tin_dust,silver_dust,coal_dust,quartz_dust,silicon,silicon_wafer,plastic_granulate,plastic_sheet,iron_plate,copper_wire,solder,small_parts,microchip,circuit_board_1,circuit_board_2".split(",")])
-for i, b in enumerate(("tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore")):
-    geraet(x + 22 + i * 3, z, b, st="", hoch=1.5 + i % 2 * .45)
+for i, b in enumerate(("tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "nickel_ore", "deepslate_nickel_ore")):
+    geraet(x + 21 + i * 2, z, b, st="", hoch=1.5 + i % 2 * .45)
 
 # ---------------------------------------------------------------- 1: Teile, Leitungen
 bloecke = {f[:-5] for f in os.listdir(A + "blockstates")}
@@ -371,6 +378,7 @@ put(x + 25, Y, z + 4, "rubber_sapling")
 
 showcase_roboter.bauen(Y, S, put, fill, text, kabel, stand, geraet, vorfuehrung, fass, pc_nbt)
 showcase_rechenzentrum.bauen(Y, S, put, fill, text, kabel, stand, pc_nbt)
+showcase_zug.bauen(Y, S, put, text, kabel, stand, vorfuehrung, lambda a, b, t, l: fass(a, b, t, [i.replace("%NAME%", tr("Beispiel für die Automatik-Lok")) for i in l]), summon)
 showcase_kuehlung.bauen(Y, S, put, fill, text, kabel, stand, fass)
 showcase_dimensionen.bauen(tr, pc_nbt, RES + "data/crazypc/")
 

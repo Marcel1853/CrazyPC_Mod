@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": "crazypc:electric_motor",
+    "B": "crazypc:power_cell",
+    "C": "crazypc:current_collector",
+    "F": "minecraft:furnace_minecart",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:computer"
+  },
+  "pattern": [
+    "PQP",
+    "BFB",
+    "ACA"
+  ],
+  "result": {
+    "id": "crazypc:auto_locomotive"
+  }
+}

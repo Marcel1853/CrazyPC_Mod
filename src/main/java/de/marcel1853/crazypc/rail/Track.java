@@ -23,23 +23,31 @@ public final class Track {
 
     /** Die nächste Schiene, wenn man mit dieser Richtung auf {@code at} fährt; null am Ende des Gleises. */
     public static @Nullable Step next(Level level, Step at) {
+        RailShape shape = shape(level, at);
+        Direction out = shape == null ? null : exit(shape, at.heading.getOpposite());
+        return out == null ? null : follow(level, at.pos, out, up(shape) == out);
+    }
+
+    /** So liegt das Gleis für jemanden, der mit dieser Richtung darauffährt; null = keine Schiene. */
+    public static @Nullable RailShape shape(Level level, Step at) {
         if (!level.isLoaded(at.pos)) return null;
         BlockState s = level.getBlockState(at.pos);
         if (!BaseRailBlock.isRail(s)) return null;
-        Direction from = at.heading.getOpposite();
-        RailShape shape = s.getBlock() instanceof RailSwitchBlock ? RailSwitchBlock.shapeFrom(s, from)
+        return s.getBlock() instanceof RailSwitchBlock ? RailSwitchBlock.shapeFrom(s, at.heading.getOpposite())
                 : ((BaseRailBlock) s.getBlock()).getRailDirection(s, level, at.pos, null);
-        Direction out = exit(shape, from);
-        if (out == null) return null;
-        BlockPos beside = at.pos.relative(out);
+    }
+
+    /** Die Schiene hinter dem Ausgang {@code out}; {@code up} = dort geht es hinauf. */
+    public static @Nullable Step follow(Level level, BlockPos pos, Direction out, boolean up) {
+        BlockPos beside = pos.relative(out);
         if (!level.isLoaded(beside)) return null;
-        if (up(shape) == out) beside = beside.above();
+        if (up) beside = beside.above();
         if (BaseRailBlock.isRail(level, beside)) return new Step(beside, out);
         return BaseRailBlock.isRail(level, beside.below()) ? new Step(beside.below(), out) : null;
     }
 
     /** Wo kommt man heraus, wenn man von {@code from} hineinfährt? null, wenn dort kein Gleis ankommt. */
-    static @Nullable Direction exit(RailShape shape, Direction from) {
+    public static @Nullable Direction exit(RailShape shape, Direction from) {
         Direction[] e = ends(shape);
         return e[0] == from ? e[1] : e[1] == from ? e[0] : null;
     }
@@ -55,7 +63,8 @@ public final class Track {
         };
     }
 
-    private static @Nullable Direction up(RailShape shape) {
+    /** Seite, zu der das Gleis ansteigt, sonst null. */
+    public static @Nullable Direction up(RailShape shape) {
         return switch (shape) {
             case ASCENDING_NORTH -> Direction.NORTH;
             case ASCENDING_SOUTH -> Direction.SOUTH;
@@ -66,7 +75,7 @@ public final class Track {
     }
 
     /** Alle Loren, die gerade auf dieser Schiene stehen oder fahren. */
-    static List<AbstractMinecart> carts(Level level, BlockPos rail) {
+    public static List<AbstractMinecart> carts(Level level, BlockPos rail) {
         return level.getEntitiesOfClass(AbstractMinecart.class, new AABB(rail).expandTowards(0, 1, 0),
                 c -> c.isAlive() && de.marcel1853.crazypc.port.PortUtil.railPos(c).equals(rail));
     }

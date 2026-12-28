@@ -8,7 +8,7 @@ import de.marcel1853.crazypc.lua.LuaError;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/** Ausgaben des Roboters: der Tab „Log“ und alle, die das Programm aufmacht. Nur zum Ansehen, ohne Eingabe. */
+/** Ausgaben von Roboter und Automatik-Lok: der Tab „Log“ und alle, die das Programm aufmacht. Nur zum Ansehen, ohne Eingabe. */
 public final class RobotLog {
     public static final int WIDTH = 52, HEIGHT = 17, HISTORY = 80, MAX = 6, NAME = 20;
 
@@ -29,13 +29,13 @@ public final class RobotLog {
         return tabs.getFirst().screen;
     }
 
-    void clear() {
+    public void clear() {
         while (tabs.size() > 1) tabs.removeLast();
         main().reset();
     }
 
     /** Tab mit diesem Namen; neu, wenn es ihn noch nicht gibt. */
-    synchronized Tab open(String name) {
+    public synchronized Tab open(String name) {
         if (name.isBlank() || name.length() > NAME) throw new LuaError(tr("Ein Tab-Name hat 1 bis 20 Zeichen"));
         for (Tab t : tabs) if (t.name.equals(name)) return t;
         if (tabs.size() >= MAX) throw new LuaError(tr("Mehr als 6 Tabs gehen nicht"));
@@ -44,8 +44,8 @@ public final class RobotLog {
         return t;
     }
 
-    /** Meldung des Roboters selbst, immer in eine eigene Zeile. */
-    void line(int color, String text) {
+    /** Meldung des Geräts selbst, immer in eine eigene Zeile. */
+    public void line(int color, String text) {
         Terminal t = main();
         if (t.getCursorX() > 0) newline(t);
         int before = t.getTextColor();

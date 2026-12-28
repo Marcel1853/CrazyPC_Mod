@@ -18,7 +18,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import java.util.HashMap;
@@ -53,9 +52,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     private final Map<Integer, Consumer<FsResponsePayload>> pending = new HashMap<>();
     private int nextReq = 1;
     private Dialog dialog;
-    private String toast;
-    private int toastColor;
-    private long toastUntil;
+    private final Toast toast = new Toast();
     private boolean wasRunning;
 
     final FlatButton restart, power;
@@ -133,9 +130,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
     }
 
     void toast(String text, int color) {
-        toast = text;
-        toastColor = color;
-        toastUntil = Util.getMillis() + 2500;
+        toast.show(text, color);
     }
 
     void prompt(String title, String initial, Consumer<String> onOk) {
@@ -262,7 +257,7 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
             Theme.card(g, x, top + 2, w, 13, 3, Theme.PANEL_LIGHT, Theme.WARN);
             g.text(font, s, x + 6, top + 5, Theme.WARN, false);
         }
-        drawToast(g);
+        toast.draw(g, font, left + W - 8, top + H - 26);
         if (dialog != null) {
             if (dialog.closed) dialog = null;
             else dialog.render(g, font, (int) (width / scale), (int) (height / scale), (int) (mouseX / scale), (int) (mouseY / scale));
@@ -308,15 +303,6 @@ public class DesktopScreen extends Screen implements ClientSetup.FileReceiver {
 
     private boolean noDesktop() {
         return computer.state == ClientComputer.OFF || booting();
-    }
-
-    private void drawToast(GuiGraphicsExtractor g) {
-        if (toast == null || Util.getMillis() > toastUntil) return;
-        int tw = font.width(toast) + 18;
-        int x = left + W - tw - 8, y = top + H - 26;
-        Theme.card(g, x, y, tw, 18, 4, Theme.PANEL_LIGHT, Theme.BORDER);
-        g.fill(x + 1, y + 4, x + 3, y + 14, toastColor);
-        g.text(font, toast, x + 10, y + 5, Theme.TEXT, false);
     }
 
     // ------------------------------------------------------------------ Eingabe

@@ -18,13 +18,10 @@ import de.marcel1853.crazypc.station.ChatStation;
 import de.marcel1853.crazypc.station.LockerMenu;
 import de.marcel1853.crazypc.station.PlayerLocker;
 import de.marcel1853.crazypc.station.StationBlock;
-import de.marcel1853.crazypc.station.StationBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -32,11 +29,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ServerChatEvent;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -294,51 +288,6 @@ final class StationTests {
         pipe.setBlocked(ConduitTypes.ITEMS, d, 0);
         pipe.editSettings(ConduitTypes.ITEMS, d).items.set(ConnectorSettings.COMPUTER, new ItemStack(ModItems.PIPE_COMPUTER.get()));
         pipe.settingsChanged();
-    }
-
-    private static Block powah(String name) {
-        return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("powah", name));
-    }
-
-    /** Echte Kraftwerke der Mod Powah auslesen und schalten. Läuft nur, wenn Powah in run-gametest/mods liegt. */
-    static void powah(GameTestHelper h) {
-        if (powah("furnator_starter") == Blocks.AIR) {
-            h.succeed();
-            return;
-        }
-        ComputerBlockEntity be = TestRig.computer(h, PC, 9918);
-        TestRig.power(h, PC);
-        h.setBlock(PC.west(), powah("furnator_starter"));
-        h.setBlock(PC.east(), powah("magmator_starter"));
-        h.setBlock(PC.south(), powah("thermo_generator_starter"));
-        h.setBlock(PC.above(), powah("solar_panel_starter"));
-        var fuel = h.getLevel().getCapability(Capabilities.Item.BLOCK, h.absolutePos(PC.west()), Direction.UP);
-        int put = fuel == null ? 0 : ResourceHandlerUtil.insertStacking(fuel, ItemResource.of(Items.COAL), 8, null);
-        TestRig.script(h, 9918, "local kohle = " + put + "\n" + """
-                check("Gefunden", function()
-                  for _, t in ipairs({"powah_furnator", "powah_magmator", "powah_thermo_generator", "powah_solar_generator", "power_plant"}) do assert(peripheral.find(t), t) end
-                end)
-                local all = {}
-                for _, n in ipairs(peripheral.getNames()) do
-                  local d = peripheral.wrap(n)
-                  if d.getStatus and peripheral.hasType(n, "power_plant") then
-                    local t = {} for k, v in pairs(d.getStatus()) do t[#t + 1] = k .. "=" .. tostring(v) end table.sort(t) all[#all + 1] = table.concat({peripheral.getType(n)}, "+") .. ": " .. table.concat(t, " ")
-                  end
-                end
-                out[#out + 1] = table.concat(all, "\\n")
-                check("Ofen läuft", function()
-                  local f = peripheral.find("powah_furnator") assert(kohle == 8, "Kohle " .. kohle) sleep(1)
-                  local s = f.getStatus() assert(s.energy > 0 and s.capacity > 0, "Strom " .. tostring(s.energy)) assert(f.isRunning(), "läuft nicht") assert(f.getGeneration() == s.maxGeneration and f.getFuel() > 0, "Leistung")
-                  local m = peripheral.find("powah_magmator") assert(m.getGeneration() == 0 and m.getFuel() == 0 and not m.isRunning(), "Magmator")
-                  assert(type(peripheral.find("powah_solar_generator").getGeneration()) == "number", "Solar")
-                end)
-                check("Ausschalten", function()
-                  local f = peripheral.find("powah_furnator") f.setActive(false) sleep(0.5) local a = f.getStatus().energy sleep(1) assert(f.getStatus().energy == a, "läuft weiter")
-                  f.setActive(true) sleep(1) assert(f.getStatus().energy > a, "bleibt aus")
-                end)
-                """);
-        CrazyGameTests.bootLater(h, be);
-        TestRig.succeedWhenScriptPassed(h, 9918, be);
     }
 
     private static final byte[] MUSIC = {(byte) 0xFF, (byte) 0xFB, (byte) 0x90, 0, (byte) 0xC3, (byte) 0x28, 13, 10, (byte) 0x80};

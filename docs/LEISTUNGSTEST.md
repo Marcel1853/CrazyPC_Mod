@@ -1,6 +1,8 @@
 # CrazyPC – Leistungstest
 
-Stand: 28.12.2026, Entwicklungsstand nach 0.0.4 (mit elektrischen Zügen), Minecraft 26.3, NeoForge 26.3.0.113.
+[English](PERFORMANCE.md) · **Deutsch**
+
+Stand: 28.12.2026, Entwicklungsstand nach 0.0.4 (mit elektrischen Zügen), Minecraft 26.3, NeoForge 26.3.0.113. Die Fassung für Minecraft 1.21.1 wurde nicht gemessen.
 
 **Ergebnis:** Auf dem PC laufen knapp 400 Computer, 75 Roboter und 24 Züge gleichzeitig bei vollen 20 TPS. Ein Tick dauert im Schnitt 27 von erlaubten 50 Millisekunden. Ein Mini-PC mit Intel N150 schafft denselben Aufbau als Server mit 33 Millisekunden, dort aber mit kurzen Rucklern.
 
@@ -89,6 +91,8 @@ Auf dem PC des Spielers waren es dabei 105 bis 657 FPS, denn die Rechenarbeit de
 Dauerrechner bekommen auf dem N150 weniger Rechenzeit. Sie bremsen dort den Tick nicht, werden aber langsamer fertig. Wie viel langsamer, wurde nicht gemessen.
 
 ## Selbst nachmessen
+
+Die Werkzeuge liegen im Zweig [`entwicklung`](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung/tools/leistung), weil der Aufbau die elektrischen Züge braucht.
 
 ```
 python3 tools/leistung/gen_leistung.py WELTORDNER     # flache Welt, Boden bei y = -61

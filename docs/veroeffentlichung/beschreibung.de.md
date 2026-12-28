@@ -41,6 +41,7 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - Die Maschinenrezepte stehen im Wiki im Spiel und in JEI (optional).
 - Mehrere Spieler auf einem Server sind bisher nur automatisch getestet.
 - **Internet:** Computer können Textdateien laden, wenn ein Spieler das auslöst (`import`, `pastebin`, `wget`, `http.get`). Erlaubt sind ab Werk nur Pastebin und GitHub, über https und nur lesend. CrazyPC sendet keine Nutzungsdaten. Serverbetreiber können das abschalten oder die Liste ändern.
+- **Leistung:** Im Test liefen knapp 400 Computer und 75 Roboter gleichzeitig mit 20 TPS, auf einem Ryzen 7 5700G und mit kurzen Rucklern auch auf einem kleinen Server mit Intel N150 (Entwicklungsstand für 26.3). Alle Werte: [Leistungstest](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/LEISTUNGSTEST.md).
 - **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI (Claude Opus 5.6 von Anthropic, über Claude Code) entstanden, angeleitet und getestet vom Autor.
 - Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.
 

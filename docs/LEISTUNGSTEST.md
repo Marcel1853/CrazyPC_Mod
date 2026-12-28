@@ -2,7 +2,7 @@
 
 Stand: 28.12.2026, Entwicklungsstand nach 0.0.4 (mit elektrischen Zügen), Minecraft 26.3, NeoForge 26.3.0.113.
 
-**Ergebnis:** Auf dem PC laufen knapp 400 Computer, 75 Roboter und 24 Züge gleichzeitig bei vollen 20 TPS. Ein Tick dauert im Schnitt 27 von erlaubten 50 Millisekunden.
+**Ergebnis:** Auf dem PC laufen knapp 400 Computer, 75 Roboter und 24 Züge gleichzeitig bei vollen 20 TPS. Ein Tick dauert im Schnitt 27 von erlaubten 50 Millisekunden. Ein Mini-PC mit Intel N150 schafft denselben Aufbau als Server mit 33 Millisekunden, dort aber mit kurzen Rucklern.
 
 ## Was aufgebaut ist
 
@@ -51,7 +51,42 @@ Die Aufbauten kamen nacheinander dazu. Alle Zeiten in Millisekunden je Tick, 50 
 
 ## Server auf dem Mini-PC
 
-Folgt: derselbe Aufbau auf einem Intel N150 mit 8 GB Arbeitsspeicher.
+| | |
+|---|---|
+| Prozessor | Intel N150, 4 Kerne, bis 3,6 GHz |
+| Arbeitsspeicher | 8 GB, davon 4 GB für den Server |
+| Laufwerk | SSD mit 256 GB |
+| System | Ubuntu 24.04.4, Kernel 6.8, Server in einem Container (Pelican-Panel) |
+| Java | 25 |
+| Mods | dieselben wie im Einzelspieler |
+| Nebenbei | zwei kleine Bots, zusammen etwa 1 % Last |
+
+Aufbau und Reihenfolge sind gleich. Bis auf die letzte Zeile war kein Spieler auf dem Server, die Chunks hielten nur die Chunk-Anker geladen.
+
+| Aufbau | Mittel | 95 % | schlechtester Wert (P99) | TPS | Kerne | RAM |
+|---|---|---|---|---|---|---|
+| Leere Welt | 0,63 | 0,85 | 7,6 | 20 | 0,06 | 0,9 GB |
+| + 25 Chunk-Anker | 6,25 | 7,47 | 97,5 | 20 | 0,16 | 1,2 GB |
+| + 1 Ausstellung | 10,08 | 14,5 | 34,2 | 20 | 0,8 | 1,3 GB |
+| + 6 Ausstellungen | 21,65 | 33,21 | 54,0 | 20 | 2,14 | 1,6 GB |
+| + 200 Computer | 26,81 | 42,6 | 212,1 | 20 | 2,73 | 1,6 GB |
+| + 48 Roboter | 28,28 | 46,62 | 76,2 | 20 | 2,36 | 1,6 GB |
+| + 24 Züge = **alles** | 28,56 | 44,53 | 78,2 | 20 | 2,98 | 1,6 GB |
+| alles, 1 Spieler auf dem Server, 5 Minuten | 33,17 | 51,09 | 198,0 | 20 | 2,84 | 1,7 GB |
+
+Im Schnitt hält auch der N150 die 20 TPS. Mit Spieler ist er aber nah an der Grenze: Etwa jeder zwanzigste Tick braucht länger als 50 ms, und einzelne Ruckler dauern bis zu 0,2 Sekunden. Für viele Spieler oder ein großes Modpack zusätzlich reicht die Luft dann nicht mehr. Der Prozessor wurde 69 °C warm. „Can't keep up“ kam einmal, für 2,5 Sekunden, als alle 1.024 Chunks auf einmal neu erzeugt wurden.
+
+Auf dem PC des Spielers waren es dabei 105 bis 657 FPS, denn die Rechenarbeit der Computer übernimmt der Server.
+
+## Vergleich
+
+| Alles zusammen, Dauerlauf mit einem Spieler | Ryzen 7 5700G, Einzelspieler | Intel N150, Server |
+|---|---|---|
+| Zeit je Tick im Schnitt | 27,2 ms | 33,2 ms |
+| 95 % der Ticks unter | 34,9 ms | 51,1 ms |
+| RAM | 3,2 GB (Spiel und Welt) | 1,7 GB (nur Welt) |
+
+Dauerrechner bekommen auf dem N150 weniger Rechenzeit. Sie bremsen dort den Tick nicht, werden aber langsamer fertig. Wie viel langsamer, wurde nicht gemessen.
 
 ## Selbst nachmessen
 

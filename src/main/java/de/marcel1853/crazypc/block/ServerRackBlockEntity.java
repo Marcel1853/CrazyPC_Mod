@@ -29,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import de.marcel1853.crazypc.port.ValueInput;
 import de.marcel1853.crazypc.port.ValueOutput;
@@ -220,16 +219,10 @@ public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
 
     // ------------------------------------------------------------------ Anblick (eingebaute Teile) an die Clients
 
-    private int[] computeLook() {
-        int[] out = new int[BAYS];
-        for (int i = 0; i < BAYS; i++) out[i] = device(i) != null ? RackLook.of(device(i)) : RackLook.of(units[i]);
-        return out;
-    }
-
     /** Schickt den Anblick neu, wenn sich die eingebauten Teile geändert haben. */
     private void refreshLook() {
         if (level == null || level.isClientSide() || removing || isRemoved()) return;
-        int[] now = computeLook();
+        int[] now = RackLook.all(this);
         if (Arrays.equals(now, look)) return;
         look = now;
         BlockState s = getBlockState();
@@ -244,7 +237,7 @@ public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
-        look = computeLook();
+        look = RackLook.all(this);
         tag.putIntArray("Look", look);
         return tag;
     }
@@ -284,9 +277,7 @@ public class ServerRackBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
     @Override
     public int waterBlocks() {
         if (level == null) return ownWaterBlocks();
-        int n = 0;
-        for (ServerRackBlockEntity r : ServerWall.racks(level, worldPosition)) n += r.ownWaterBlocks();
-        return n;
+        return ServerWall.racks(level, worldPosition).stream().mapToInt(ServerRackBlockEntity::ownWaterBlocks).sum();
     }
 
     @Override

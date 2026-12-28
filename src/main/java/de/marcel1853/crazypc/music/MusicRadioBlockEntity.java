@@ -21,7 +21,6 @@ import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.JukeboxSongPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import de.marcel1853.crazypc.port.ValueInput;
 import de.marcel1853.crazypc.port.ValueOutput;
@@ -341,31 +340,8 @@ public class MusicRadioBlockEntity extends de.marcel1853.crazypc.port.PortBlockE
         super.preRemoveSideEffects(pos, state);
     }
 
-    /** Zahlen fürs Fenster: Frequenz, Modus, spielt?, Quelle, Liedindex, Liederzahl, Play gedrückt?, Strom (−1 = Strom ist ausgeschaltet), Lieder vom PC möglich?, Lautstärke */
     public net.minecraft.world.inventory.ContainerData menuData() {
-        return new net.minecraft.world.inventory.ContainerData() {
-            @Override
-            public int get(int i) {
-                return switch (i) {
-                    case 0 -> frequency;
-                    case 1 -> mode;
-                    case 2 -> isPlaying() ? 1 : 0;
-                    case 3 -> sourceKind();
-                    case 4 -> index;
-                    case 5 -> sourceKind() == 1 ? 1 : playlist().size();
-                    case 6 -> wantPlay ? 1 : 0;
-                    case 9 -> volume();
-                    case 8 -> PlayerMusic.available() ? 1 : 0;
-                    default -> de.marcel1853.crazypc.config.CrazyConfig.energyEnabled() ? energy.getAmountAsInt() : -1;
-                };
-            }
-
-            @Override
-            public void set(int i, int v) { }
-
-            @Override
-            public int getCount() { return de.marcel1853.crazypc.menu.RadioMenu.DATA_COUNT; }
-        };
+        return new RadioData(this);
     }
 
     @Override

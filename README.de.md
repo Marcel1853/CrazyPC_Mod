@@ -20,8 +20,10 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **Eisenbahn**: Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles steuert dein Programm
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
 
+![Roboter](docs/veroeffentlichung/galerie/11_robots.jpg)
+
 ## Alles auf einmal sehen: die Ausstellung
-Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 22 laufenden Computern und einem Rechenzentrum:
+Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 24 laufenden Computern und einem Rechenzentrum:
 
 ```
 /crazypc showcase

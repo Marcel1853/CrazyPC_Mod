@@ -11,7 +11,6 @@ import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.expansion.ExpansionUnit;
 import de.marcel1853.crazypc.item.PartItem;
-import de.marcel1853.crazypc.network.KeyboardPayload;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import de.marcel1853.crazypc.port.ValueInput;
 import de.marcel1853.crazypc.port.ValueOutput;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -270,21 +268,7 @@ public final class ComputerUnit implements ComputerHost {
     // ------------------------------------------------------------------ Bedienung
 
     public void openTerminal(ServerPlayer player) {
-        if (program() != null) {
-            owner.openWindow(player);
-            return;
-        }
-        boolean use = Security.allowed(player, owner.ownerPos());
-        if (!use && !Security.maySee(player, owner.ownerPos())) {
-            Security.deny(player);
-            return;
-        }
-        Computer c = getComputer();
-        if (use) c.language = player.clientInformation().language();
-        if (use && !c.isOn()) c.powerOn();
-        de.marcel1853.crazypc.tablet.TabletBattery.closed(player.getUUID());   // das Tablet meldet sich gleich selbst wieder an
-        addViewer(player);
-        PacketDistributor.sendToPlayer(player, UnitStats.payload(this, true, !use));
+        viewers.openTerminal(player);
     }
 
     /** Der Computer, dessen Bildschirm man an diesem Block ansehen kann: Computer, Einschub im Rack oder Monitor. */
@@ -296,15 +280,7 @@ public final class ComputerUnit implements ComputerHost {
 
     /** Tippmodus (Tastatur): Tasten gehen an den Computer, ohne Fenster – das Bild sieht man auf dem Monitor. */
     public void openTyping(ServerPlayer player) {
-        if (program() != null) {
-            owner.openWindow(player);
-            return;
-        }
-        if (!Security.check(player, owner.ownerPos())) return;
-        getComputer().language = player.clientInformation().language();
-        if (!getComputer().isOn()) getComputer().powerOn();
-        addViewer(player);
-        PacketDistributor.sendToPlayer(player, new KeyboardPayload(owner.ownerPos(), slot), UnitStats.payload(this, false, false));
+        viewers.openTyping(player);
     }
 
     public void addViewer(Player player) {

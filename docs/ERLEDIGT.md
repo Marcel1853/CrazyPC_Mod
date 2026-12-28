@@ -6,6 +6,18 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 28.12.2026 – To-do-Liste abgearbeitet
+
+- [x] Ausstellung: zwei neue Stände am Eingang (Mikrofon, Mikrofonständer, Turmbox, Erweiterungsblock; Roboter mit Rundgang und GPS-Bodenstation), Sicherheitskarten im Fass, neue Demos `mikrofon`, `robot`, `gpssender`
+- [x] Mit echten fremden Mods geprüft: rund 1.700 Geräteblöcke aus 21 Mods des Modpacks (1.21.1) und Powah, Iron Chests, Jumbo Furnace (26.3) ausgelesen, Item-Pipe und Computer räumen in fremden Truhen. Die Tests `fremde_bloecke` und `fremde_lager` prüfen das, sobald Mods in `run-gametest/mods` liegen
+- [x] Dabei gefunden: Powah für 1.21.1 meldete bei Furnator, Magmator und Solarpanel keine Leistung (`getGeneration`, `maxGeneration`), behoben
+- [x] Jeder Spieltest hat eigene Laufwerksnummern
+- [x] GitHub baut und testet beide Versionen selbst, ohne Cache
+- [x] Rezept-Erzeuger kennt die Roboterrezepte und lässt die Holzrezepte in Ruhe
+- [x] Alle Java-Dateien haben höchstens 400 Zeilen
+- [x] Bilder von Robotern und GPS-Station für Galerie und README
+- [x] Testserver zeigt die richtige Version an
+
 ## GPS über Computer und Funkmast (Marcel, 27.12.2026)
 
 - [x] Die Station funkt nicht mehr selbst: Sie braucht einen Computer am Datenkabel, der ihr Signal mit `gps senden` über sein Funkgerät weitergibt

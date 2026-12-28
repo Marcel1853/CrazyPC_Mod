@@ -25,7 +25,7 @@ final class StorageTests {
     static void stromkabel(GameTestHelper h) {
         h.setBlock(new BlockPos(1, 1, 1), ModBlocks.CREATIVE_ENERGY.get());
         for (int x = 2; x <= 4; x++) NetTests.conduit(h, new BlockPos(x, 1, 1), ConduitTypes.POWER);
-        ComputerBlockEntity pc = TestRig.computer(h, new BlockPos(5, 1, 1), 9801);
+        ComputerBlockEntity pc = TestRig.computer(h, new BlockPos(5, 1, 1), 9109);
         h.succeedWhen(() -> h.assertTrue(pc.energy.getAmountAsInt() > 0, "Computer hat keinen Strom bekommen"));
     }
 
@@ -106,7 +106,7 @@ final class StorageTests {
     /** Kühlflüssigkeit im Tank an der Pumpe: Kreislauf kühlt × 1,5, kein Mischen mit Wasser, Fenster zeigt alles. */
     static void kuehlfluessigkeit(GameTestHelper h) {
         BlockPos pc = new BlockPos(2, 1, 2), pump = new BlockPos(5, 1, 2), tank = new BlockPos(6, 1, 2);
-        ComputerBlockEntity be = TestRig.computer(h, pc, 9731);
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9100);
         be.getParts().setItem(ComputerBlockEntity.SLOT_COOL1, TestRig.part(PartKind.WATER_BLOCK));
         NetTests.conduit(h, new BlockPos(3, 1, 2), ConduitTypes.WATER);
         NetTests.conduit(h, new BlockPos(4, 1, 2), ConduitTypes.WATER);

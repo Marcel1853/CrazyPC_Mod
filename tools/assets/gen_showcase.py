@@ -6,35 +6,14 @@ import json, os, re
 import showcase_dimensionen
 import showcase_kuehlung
 import showcase_rechenzentrum
+import showcase_roboter
+from showcase_texte import EN
 
 RES = "src/main/resources/"
 A = RES + "assets/crazypc/"
 LANG = json.load(open(A + "lang/de_de.json", encoding="utf-8"))
 nm = lambda b: next((k for k in ("block.crazypc." + b, "item.crazypc." + b) if k in LANG), None)
 OW = "%OWNER%"
-EN = {
-    "Wasser oder Kühlflüssigkeit?": "Water or coolant?", "Kreislauf mit Wasser": "Loop with water", "Kreislauf mit Kühlflüssigkeit": "Loop with coolant", "Kühlflüssigkeit und Zutaten": "Coolant and ingredients", "Kühlvergleich": "Cooling comparison", "Gleicher Computer, gleiche Last, je ein Radiator": "Same computer, same load, one radiator each", "Leerer Tank: Kühlflüssigkeit in die Hand und anklicken": "Empty tank: hold coolant and click it",
-    "Gegenstation im Nether": "Remote station in the Nether", "Gegenstation im End": "Remote station in the End", "Zurück zum Spawnpunkt": "Back to the spawn point", "Rechenzentrum": "Data center", "Leitstand": "Operations desk", "Pause, Normal oder Volllast antippen": "Tap pause, normal or full load", "Serverwand mit 16 Servern": "Server wall with 16 servers", "3 Pumpen": "3 pumps", "Tank mit Kühlflüssigkeit": "Tank with coolant", "3 lange Radiatoren": "3 long radiators", "Serverprogramm": "Server program",
-    "Zwei Solarfelder (je 10×10) versorgen das Rechenzentrum": "Two solar fields (10×10 each) power the data center", "Powercells für die Nacht": "Power cells for the night", "Endersender": "Ender Transmitter", "Grüße in Nether und End schicken": "Send greetings to the Nether and the End", "Zum Mitnehmen": "To take along", "Computer für den Nether": "Computer for the Nether", "Computer für das End": "Computer for the End", "Netherportal": "Nether portal", "Endportal": "End portal", "Drüben steht eine Gegenstation mit Rückweg": "There is a remote station with a way back on the other side",
-    "CrazyPC Ausstellung": "CrazyPC Showcase", "Links: Spiele   ·   Rechts: Programme\nGeradeaus: Technik, Eisenbahn, alle Blöcke und Teile": "Left: games   ·   Right: programs\nStraight ahead: machines, railroad, all blocks and parts", "Spiele": "Games", "Flattervogel": "Flutter Bird", "Antippen = flattern": "Tap = flap", "Vier gewinnt": "Four in a Row", "Spalte antippen, du hast Gelb": "Tap a column, you are yellow",
-    "Drehender Würfel": "Spinning cube", "Antippen ändert die Drehung": "Tap to change the spin", "Apfelmännchen": "Mandelbrot set", "Antippen vergrößert, oben links zurück": "Tap to zoom in, top left to go back",
-    "Klavier": "Piano", "Tasten antippen": "Tap the keys", "Programme zum Antippen": "Programs to tap", "Touch-Monitor": "Touch monitor", "Knopf antippen": "Tap the button",
-    "Nachrichten links": "Messages left", "Grüße an den Computer rechts schicken": "Send greetings to the computer on the right", "Nachrichten rechts": "Messages right", "Verbunden über Switch und Netzwerkspeicher": "Connected by switch and network storage",
-    "Chat-Roboter": "Chat robot", "Schreib in den Chat: !hilfe": "Write in the chat: !help", "Geheimschrift": "Secret writing", "Der Rechen-Beschleuniger verschlüsselt": "The accelerator encrypts",
-    "Türen": "Doors", "Tür mit Kartenleser": "Door with card reader", "Testkarte aus dem Fass davorhalten": "Hold up the test card from the barrel", "Tür mit Nummernpad": "Door with keypad", "Code: 1234": "Code: 1234 (demo)",
-    "Karten": "Cards", "Testkarte": "Test card", "Büro und Lager": "Office and storage", "Bilderdrucker": "Picture printer",
-    "Motiv antippen, Bild unten herausnehmen": "Tap a picture, take it out of the printer", "Drucker 2 (Fax)": "Printer 2 (fax)", "Telefon 1": "Phone 1", "Telefon 2": "Phone 2", "Spieler-Lager": "Player locker",
-    "Erst im Lager dein Inventar freigeben": "First share your inventory in the locker", "Papier und Farben": "Paper and dyes", "Messen und Schalten": "Measuring and switching", "Wetterstation": "Weather station",
-    "Liest die Sensor-Station aus": "Reads the sensor station", "Stromanzeige": "Power display", "Liest den Stromzähler aus und schaltet ihn": "Reads and switches the power meter", "Verbraucher 1": "Consumer 1", "Verbraucher 2": "Consumer 2",
-    "Fässer und Redstone": "Barrels and redstone", "Items per Item-Pipe und Mini-PC schieben, Lampe schalten": "Move items with item conduit and mini PC, switch the lamp", "Eisenbahn": "Railroad", "Leitstelle": "Control center",
-    "Weiche stellen, Abfahrt geben, Runden zählen": "Set the switch, give departure, count laps", "Hinten: zwei Gleise mit Weiche   ·   Vorne: Bahnhof mit Halteschiene und Signal": "Back: two tracks with a switch   ·   Front: station with stop rail and signal",
-    "Schienen": "Rails", "Rundfahrt": "Round trip", "Computer und Bildschirme": "Computers and screens", "Geräte": "Devices", "Netzwerk und Funk": "Network and radio", "Sendemast": "Radio mast tower", "Strom": "Power",
-    "Kohle": "Coal", "Große Powercell (2×3)": "Large power cell (2×3)", "Solarfeld (4×4) lädt eine Powercell": "Solar field (4×4) charging a power cell", "Wasser und Kühlung": "Water and cooling",
-    "Großer Tank (3×2×2)": "Large tank (3×2×2)", "Langer Radiator (3 Blöcke)": "Long radiator (3 blocks)", "Wasserleitung": "Water conduit", "Maschinen und Erze": "Machines and ores", "Material": "Materials",
-    "Alle Teile (hinschauen zeigt den Namen)": "All parts (look at one to see its name)", "Leitungen und Fassaden": "Conduits and facades", "Netzwerk": "Network", "Wasser": "Water", "Items": "Item conduit", "Redstone": "Redstone conduit",
-    "Vier im Bündel": "Four in one bundle", "ohne Fassade": "without facade", "Steinziegel": "Stone bricks", "Eichenholz": "Oak planks", "Glas": "Glass", "Leitungen": "Conduits",
-    "Gummibaumholz": "Rubber wood", "Gummibäume": "Rubber trees", "Harz: Rechtsklick mit dem Zapfmesser": "Resin: right-click with the tapping knife", "Zapfmesser": "Tapping knife",
-    "Alle Programme auf Diskette": "All programs on floppy disks", "Würfel": "Cube", "Laufwerk": "Disk drive", "Kartenleser": "Card reader", "Nummernpad": "Keypad"}
 schilder = {}
 S = "[facing=south]"
 X0, Y, Z0 = 330, 0, 396          # der Eingang; alle Zahlen unten zählen von hier, der Boden liegt bei Y - 1
@@ -195,7 +174,7 @@ for m, b, nbt, titel, hilfe in ((x + 5, "card_reader", karte, "Tür mit Kartenle
     put(m + 1, Y + 1, vorn + 1, b, S, nbt)
     text(m + .5, Y + 4.7, vorn + .5, titel, 1.3, "aqua")
     text(m + .5, Y + 4.25, vorn + .5, hilfe, .8)
-fass(x + 10, z + 4, "Karten", ['crazypc:keycard[custom_name={translate:"%s"},crazypc:card_id=%%CARD%%] 1' % tr("Testkarte") + '', "crazypc:keycard 16"])
+fass(x + 10, z + 4, "Karten", ['crazypc:keycard[custom_name={translate:"%s"},crazypc:card_id=%%CARD%%] 1' % tr("Testkarte") + '', "crazypc:keycard 16", "crazypc:security_card 8"])
 geraet(x + 24, z, "security_block", OW, True)
 geraet(x + 28, z, "card_reader", OW, label="Kartenleser")
 geraet(x + 31, z, "keypad", OW, label="Nummernpad", hoch=2)
@@ -390,6 +369,7 @@ text(x + 21.5, Y + 2.7, z + 1.5, "Harz: Rechtsklick mit dem Zapfmesser", .9)
 fass(x + 23, z + 1, "Zapfmesser", ["crazypc:resin_knife 1", "crazypc:rubber_sapling 16", "minecraft:bone_meal 64"])
 put(x + 25, Y, z + 4, "rubber_sapling")
 
+showcase_roboter.bauen(Y, S, put, fill, text, kabel, stand, geraet, vorfuehrung, fass, pc_nbt)
 showcase_rechenzentrum.bauen(Y, S, put, fill, text, kabel, stand, pc_nbt)
 showcase_kuehlung.bauen(Y, S, put, fill, text, kabel, stand, fass)
 showcase_dimensionen.bauen(tr, pc_nbt, RES + "data/crazypc/")

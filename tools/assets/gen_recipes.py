@@ -2,18 +2,15 @@
 
 Weg vom Rohstoff zum Computer: Erze und Harz → Mahlwerk, Ofen, Presse → Kleinteile und Platinen → Montageautomat → Chips und Bauteile.
 Bis zum Montageautomaten reicht die Werkbank. Ob sich alles herstellen lässt, prüft check_recipes.py.
+Die Holzrezepte (rubber_*) stammen aus Minecrafts Schwarzeiche und bleiben hier unangetastet, siehe design_wood.py.
 """
 import glob
 import json
 import os
 import sys
 
-from design_wood import recipes
-
 OUT = os.path.join(sys.argv[1], "data", "crazypc", "recipe")
 os.makedirs(OUT, exist_ok=True)
-for old in glob.glob(os.path.join(OUT, "*.json")):
-    os.remove(old)
 
 M, X = "minecraft:", "crazypc:"
 KEY = {  # Buchstaben in den Mustern unten
@@ -99,8 +96,6 @@ machine("extractor", "rubber_resin", [("#crazypc:rubber_logs", 1)], 1, 160)
 
 # ---- Zwischenteile von Hand
 shaped("resin_knife", [" I", "T "], T=M + "stick", category="equipment")
-for wood_name, wood_recipe in recipes().items():                                 # Bretter, Treppen, Türen … aus Gummibaumholz
-    write(wood_name, wood_recipe)
 shapeless("plastic_granulate", ["rubber_resin", "#c:dusts/coal"], 2)
 shapeless("small_parts", ["W", "W", "E", "R"], 4)
 shaped("circuit_board_1", ["KZK", "WWW", "EEE"], category="misc")
@@ -259,4 +254,18 @@ shaped("gps_rail", ["bCb", "bWb", "bCb"], 4)
 shaped("gps_mast", ["b b", " I ", "b b"], 8)
 shaped("gps_head", ["P3P", "pXp", "PGP"])
 shaped("gps_segment", ["PPP", "CWC"], 8)
+
+# ================ Roboter ================
+shaped("robot", ["PQP", "WTW", "S2S"], S=M + "piston", Q="computer", T=M + "chest")
+shaped("robot_battery", ["ESE", "X1X", "ESE"])
+shaped("robot_radio", ["ELE", "H1H", "ESE"])
+shaped("robot_chunks", ["EYE", "H3H", "ESE"], Y=M + "ender_eye")
+shaped("robot_sensor", ["EQE", "H1H", "ESE"], Q=M + "spyglass")
+
+# Rezepte, die es hier nicht mehr gibt, verschwinden; Holz bleibt
+for old in glob.glob(os.path.join(OUT, "*.json")):
+    name = os.path.basename(old)[:-5]
+    if name not in names and not name.startswith(("rubber_", "stripped_rubber_")):
+        os.remove(old)
+        print("entfernt:", name)
 print("Rezepte fertig:", len(names))

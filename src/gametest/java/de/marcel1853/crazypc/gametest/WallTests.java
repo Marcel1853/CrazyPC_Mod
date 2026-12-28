@@ -57,7 +57,7 @@ final class WallTests {
 
     /** Server-Konsole am Netzwerkkabel: listet PC und beide Einschübe, startet per Lua einen Einschub, sich selbst nicht. */
     static void serverKonsole(GameTestHelper h) {
-        konsole(h, 9761, false, """
+        konsole(h, 9101, false, """
                 check("starten", function() assert(k.start(blade.id) == true) end)
                 check("kein startAll", function() assert(k.startAll == nil) end)
                 """);

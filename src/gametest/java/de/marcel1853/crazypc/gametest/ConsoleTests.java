@@ -37,20 +37,20 @@ final class ConsoleTests {
         BlockPos rot1 = new BlockPos(1, 1, 1), rot2 = new BlockPos(5, 1, 5), blau = new BlockPos(1, 1, 5);
         h.setBlock(rack, ModBlocks.SERVER_RACK.get());
         ServerRackBlockEntity r = de.marcel1853.crazypc.gametest.PortTests.be(h, rack, ServerRackBlockEntity.class);
-        r.insert(0, NetTests.blade(9791));
+        r.insert(0, NetTests.blade(9102));
         h.setBlock(konsole, ModBlocks.SERVER_CONSOLE.get());
         h.setBlock(holo, ModBlocks.HOLO_CONSOLE.get());
         TestRig.power(h, konsole);
         TestRig.power(h, holo);
         // Rot an der Nordseite des Steuertischs und an der Südseite der Konsole, Blau an der Südseite des Steuertischs
-        Computer a = TestRig.computer(h, rot1, 9792).unit().getComputer();
+        Computer a = TestRig.computer(h, rot1, 9104).unit().getComputer();
         NetTests.conduit(h, new BlockPos(2, 1, 1), RED);
         NetTests.conduit(h, new BlockPos(2, 1, 2), RED);
-        Computer b = TestRig.computer(h, rot2, 9793).unit().getComputer();
+        Computer b = TestRig.computer(h, rot2, 9105).unit().getComputer();
         NetTests.conduit(h, new BlockPos(3, 1, 4), RED);
         NetTests.conduit(h, new BlockPos(3, 1, 5), RED);
         NetTests.conduit(h, new BlockPos(4, 1, 5), RED);
-        Computer c = TestRig.computer(h, blau, 9794).unit().getComputer();
+        Computer c = TestRig.computer(h, blau, 9106).unit().getComputer();
         NetTests.conduit(h, new BlockPos(2, 1, 4), BLUE);
         NetTests.conduit(h, new BlockPos(2, 1, 5), BLUE);
         h.succeedWhen(() -> {
@@ -69,8 +69,8 @@ final class ConsoleTests {
     /** Ohne Strom keine Liste, das Netz läuft trotzdem durch; mit Strom 10 bzw. 30 FE/t + 1 je Server. */
     static void strom(GameTestHelper h) {
         BlockPos konsole = new BlockPos(3, 1, 3), holo = new BlockPos(3, 1, 4), west = new BlockPos(2, 1, 3), ost = new BlockPos(4, 1, 3);
-        Computer a = TestRig.computer(h, west, 9796).unit().getComputer();
-        Computer b = TestRig.computer(h, ost, 9797).unit().getComputer();
+        Computer a = TestRig.computer(h, west, 9107).unit().getComputer();
+        Computer b = TestRig.computer(h, ost, 9108).unit().getComputer();
         h.setBlock(konsole, ModBlocks.SERVER_CONSOLE.get());
         h.setBlock(holo, ModBlocks.HOLO_CONSOLE.get());
         ServerConsoleBlockEntity k = de.marcel1853.crazypc.gametest.PortTests.be(h, konsole, ServerConsoleBlockEntity.class);

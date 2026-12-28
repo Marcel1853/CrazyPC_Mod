@@ -83,7 +83,7 @@ final class TabletTests {
 
     /** Akku des Tablets: lädt in der Powercell, wird beim Zuschauen leerer und schließt leer das Fenster. */
     static void akku(GameTestHelper h) {
-        ComputerBlockEntity be = OfficeTests.withRadio(h, PC, 9927);
+        ComputerBlockEntity be = OfficeTests.withRadio(h, PC, 9118);
         BlockPos at = h.absolutePos(PC), cellAt = new BlockPos(6, 1, 6);
         h.setBlock(cellAt, ModBlocks.POWER_CELL.get());
         h.setBlock(cellAt.above(), ModBlocks.POWER_CELL.get());

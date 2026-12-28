@@ -32,6 +32,7 @@ public final class ClientSetup {
                 (mod, parent) -> new de.marcel1853.crazypc.client.settings.SettingsScreen(parent));
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(TrainModels::registerItems));
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) ->   // Bilder der Schilder
                 e.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(ModWood.TYPE)));
         modBus.addListener(TankLiquid::registerFluids);
@@ -41,7 +42,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> BoxRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> GpsDishRenderer.registerModel(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> RobotRenderer.registerModels(e));
-        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> LocomotiveRenderer.registerModels(e));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> TrainModels.register(e));
         PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack, layer) -> layer == 0 ? 0xFF3F76E4 : -1, de.marcel1853.crazypc.core.init.ModItems.TANK.get()));   // Wasserfarbe
@@ -61,6 +62,7 @@ public final class ClientSetup {
         de.marcel1853.crazypc.client.settings.MenuButton.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         TypingMouse.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(TrainLookScreen::scroll);
         TypingPause.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -116,6 +118,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SUBWOOFER.get(), BoxRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new RubberBoatRenderer(c, false));
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.WAGON.get(), WagonRenderer::new);
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new RubberBoatRenderer(c, true));
     }
 

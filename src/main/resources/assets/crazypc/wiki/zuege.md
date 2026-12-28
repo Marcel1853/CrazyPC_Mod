@@ -1,15 +1,32 @@
 # Elektrische Züge
 Eine Lok mit Akku, die Loren zieht. Du fährst selbst oder lässt dein Programm fahren.
 
-@items crazypc:locomotive crazypc:auto_locomotive crazypc:coupler crazypc:station_rail crazypc:electric_rail crazypc:fast_rail crazypc:train_control crazypc:cart_loader crazypc:cart_unloader
+@items crazypc:locomotive crazypc:auto_locomotive crazypc:wagon crazypc:coupler crazypc:station_rail crazypc:electric_rail crazypc:fast_rail crazypc:train_control crazypc:cart_loader crazypc:cart_unloader
 
 ## Der erste Zug
 1. Lege Schienen und stelle die **Lok** darauf. Vorn ist, wohin du schaust.
-2. Stelle Loren direkt dahinter, ohne Lücke.
-3. Klicke mit der **Kupplung** auf die Lok. Bis zu 12 Loren hängen dann fest zusammen.
+2. Stelle **Waggons** oder Loren direkt dahinter, ohne Lücke.
+3. Klicke mit der **Kupplung** auf die Lok. Bis zu 12 Wagen hängen dann fest zusammen.
 4. Steig ein: **W** fährt vorwärts, **S** bremst und fährt rückwärts. Ohne Taste rollt der Zug langsam aus.
 
 Schleichen + Rechtsklick mit der Kupplung trennt den Zug: auf der Lok alles, auf einer Lore ab dieser Lore. Schleichen + Rechtsklick mit leerer Hand auf die Lok zeigt Tempo und Akku. Baust du die Lok ab, bleiben Name und Akku im Item.
+
+## Aussehen wählen
+Loks und Waggons gibt es in sechs Formen. Nimm das Item in die Hand und mach einen **Rechtsklick in die Luft**: Im Fenster klickst du eine Form an oder drückst 1 bis 6. Ohne Fenster geht es mit **Schleichen + Mausrad**. Danach stellst du das Fahrzeug wie gewohnt auf die Schiene. Beim Abbauen bleibt die Form im Item.
+
+| Lok | Waggon dazu |
+|---|---|
+| Kasten | Kastenwagen |
+| Güterlok | Containerwagen |
+| Pritschenlok | Flachwagen |
+| Dampflok | Kohlewagen |
+| Retro-Diesel | Personenwagen |
+| Schneepflug | Dienstwagen |
+
+Alle Loks fahren gleich schnell, und du darfst alles mischen.
+
+## Waggons
+Jeder Waggon hat den Laderaum einer großen Kiste, Rechtsklick öffnet ihn. Im **Personenwagen** sitzen zwei Leute: Rechtsklick steigt ein, Schleichen + Rechtsklick öffnet dort den Laderaum. Normale Loren und Kistenloren kannst du weiter anhängen.
 
 ## Strom
 Der Akku fasst 200.000 FE. Mehr Loren und mehr Tempo brauchen mehr Strom. Geladen wird auf der **Bahnhofsschiene**, an sie schließt du ein Stromkabel an.
@@ -102,9 +119,9 @@ Die Lok sucht keinen Weg. Sie folgt dem Gleis, wie die [Weichen](eisenbahn) steh
 | `train_message` | Zug, Text |
 
 ## Belader und Entlader
-Beide stehen neben dem Gleis, die Rutsche zeigt zur Kistenlore. Steht eine davor, räumen sie bis zu 40 Items je Sekunde um. Der **Belader** füllt die Lore aus seinem Vorrat, der **Entlader** leert sie. Trichter und [Item-Pipe](leitungen) passen an beide. Mit `setEnabled(false)` schaltet ein Programm sie ab.
+Beide stehen neben dem Gleis, die Rutsche zeigt zur Kistenlore oder zum Waggon. Steht einer davor, räumen sie bis zu 40 Items je Sekunde um. Der **Belader** füllt die Lore aus seinem Vorrat, der **Entlader** leert sie. Trichter und [Item-Pipe](leitungen) passen an beide. Mit `setEnabled(false)` schaltet ein Programm sie ab.
 
-Die erste Lore steht etwa anderthalb Blöcke hinter der Lok, jede weitere anderthalb Blöcke dahinter.
+Die erste Lore steht etwa anderthalb Blöcke hinter der Lok, jede weitere anderthalb Blöcke dahinter. Bei Waggons sind es jeweils knapp zwei Blöcke, gemessen von Mitte zu Mitte.
 
 ## Weite Strecken
 In nicht geladenen Gebieten steht der Zug still. Steckst du ein **Chunk-Loader-Modul** (vom [Roboter](roboter)) mit Rechtsklick in die Lok, hält sie 3 × 3 Chunks um sich geladen, solange sie unterwegs ist. Das zählt zu deiner Grenze für Chunk-Loader.

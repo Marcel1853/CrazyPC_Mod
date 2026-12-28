@@ -24,6 +24,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
@@ -51,6 +52,8 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
     private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> WAGONS = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> LIGHT = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.BOOLEAN);
+
+    private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(Locomotive.class, EntityDataSerializers.INT);
 
     /** Alle geladenen Loks je Welt; nur Server-Thread. */
     private static final Map<Level, Set<Locomotive>> ALL = new WeakHashMap<>();
@@ -88,11 +91,20 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         data.define(CHARGE, 0);
         data.define(WAGONS, "");
         data.define(LIGHT, false);
+        data.define(LOOK, 0);
     }
 
     /** Automatik-Lok: kein Sitz, dafür ein Fenster zum Losschicken. */
     public boolean automatic() {
         return getType() == ModEntities.AUTO_LOCOMOTIVE.get();
+    }
+
+    public TrainLook look() {
+        return TrainLook.at(entityData.get(LOOK));
+    }
+
+    public void setLook(TrainLook l) {
+        entityData.set(LOOK, l.ordinal());
     }
 
     private Item item() {
@@ -172,6 +184,12 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         p.setYRot(p.getYRot() + turn);
         p.setYHeadRot(p.getYHeadRot() + turn);
         turn = 0;
+    }
+
+    /** Je nach Aussehen ist der Fahrerplatz weiter hinten. */
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
+        return super.getPassengerAttachmentPoint(passenger, size, scale).add(new Vec3(0, 0, -look().seat).yRot(-getYRot() * Mth.DEG_TO_RAD));
     }
 
     void syncWagons() {
@@ -315,13 +333,13 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(item());
+        return look().put(new ItemStack(item()));
     }
 
     @Override
     protected void destroy(DamageSource source) {
         ServerLevel level = (ServerLevel) level();
-        ItemStack s = new ItemStack(item());
+        ItemStack s = getPickResult();
         if (hasCustomName()) s.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, getCustomName());
         if (energy > 0) s.set(ModComponents.TABLET_CHARGE.get(), energy);
         kill();
@@ -355,6 +373,7 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         ValueOutput out = ValueOutput.of(tag, registryAccess());
         out.putInt("Energy", energy);
         out.putBoolean("ChunkModule", chunkModule);
+        out.putString("Look", look().getSerializedName());
         if (chunks.anchor != null) out.store("Anchor", net.minecraft.core.BlockPos.CODEC, chunks.anchor);
         if (!owner.isNone()) out.store("Owner", PlayerRef.CODEC, owner);
         if (automatic()) computer.save(out);
@@ -368,6 +387,7 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         ValueInput in = ValueInput.of(tag, registryAccess());
         energy = Math.clamp(in.getIntOr("Energy", 0), 0, CAPACITY);
         coupleSoon = in.getBooleanOr("Couple", false);
+        setLook(TrainLook.byName(in.getStringOr("Look", "")));
         chunkModule = in.getBooleanOr("ChunkModule", false);
         chunks.anchor = in.read("Anchor", net.minecraft.core.BlockPos.CODEC).orElse(null);
         owner = in.read("Owner", PlayerRef.CODEC).orElse(PlayerRef.NONE);

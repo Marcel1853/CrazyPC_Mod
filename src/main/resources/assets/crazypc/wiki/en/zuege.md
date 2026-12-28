@@ -1,15 +1,32 @@
 # Electric Trains
 A battery-powered locomotive that pulls minecarts. Drive it yourself or let your program drive.
 
-@items crazypc:locomotive crazypc:auto_locomotive crazypc:coupler crazypc:station_rail crazypc:electric_rail crazypc:fast_rail crazypc:train_control crazypc:cart_loader crazypc:cart_unloader
+@items crazypc:locomotive crazypc:auto_locomotive crazypc:wagon crazypc:coupler crazypc:station_rail crazypc:electric_rail crazypc:fast_rail crazypc:train_control crazypc:cart_loader crazypc:cart_unloader
 
 ## Your first train
 1. Lay rails and place the **locomotive** on them. Its front points where you look.
-2. Place minecarts right behind it, without a gap.
-3. Click the locomotive with the **coupler**. Up to 12 minecarts are then firmly linked.
+2. Place **train cars** or minecarts right behind it, without a gap.
+3. Click the locomotive with the **coupler**. Up to 12 cars are then firmly linked.
 4. Get in: **W** drives forward, **S** brakes and drives backwards. Without a key the train slowly rolls to a stop.
 
 Sneak + right-click with the coupler splits the train: on the locomotive everything, on a minecart from that minecart on. Sneak + right-click the locomotive with an empty hand to see speed and battery. When you break the locomotive, the item keeps its name and charge.
+
+## Choosing a look
+Locomotives and train cars come in six shapes. Hold the item and **right-click the air**: click a shape in the window or press 1 to 6. Without the window, use **sneak + mouse wheel**. Then place it on the rail as usual. When you break it, the item keeps its shape.
+
+| Locomotive | Matching car |
+|---|---|
+| Box | Boxcar |
+| Freight Engine | Container Car |
+| Flatbed Engine | Flatcar |
+| Steam Engine | Coal Car |
+| Retro Diesel | Passenger Car |
+| Snowplow | Service Car |
+
+All locomotives are equally fast, and you can mix everything.
+
+## Train cars
+Every car holds as much as a large chest, right-click opens it. The **passenger car** seats two: right-click to get in, sneak + right-click to open its cargo space. You can still attach normal minecarts and chest minecarts.
 
 ## Power
 The battery holds 200,000 FE. More minecarts and more speed need more power. It charges on the **station rail**, which you connect to a power cable.
@@ -102,9 +119,9 @@ The locomotive does not search for a route. It follows the track the way the [sw
 | `train_message` | train, text |
 
 ## Cart loader and cart unloader
-Both stand next to the track with the chute facing the chest minecart. When one stops there, they move up to 40 items per second. The **cart loader** fills the minecart from its stock, the **cart unloader** empties it. Hoppers and [item pipes](leitungen) fit both. A program turns them off with `setEnabled(false)`.
+Both stand next to the track with the chute facing the chest minecart or train car. When one stops there, they move up to 40 items per second. The **cart loader** fills the minecart from its stock, the **cart unloader** empties it. Hoppers and [item pipes](leitungen) fit both. A program turns them off with `setEnabled(false)`.
 
-The first minecart stands about one and a half blocks behind the locomotive, each further one another one and a half blocks back.
+The first minecart stands about one and a half blocks behind the locomotive, each further one another one and a half blocks back. With train cars it is just under two blocks each, measured from center to center.
 
 ## Long distances
 The train stands still in areas that are not loaded. Right-click the locomotive with a **Chunk Loader Module** (from the [robot](roboter)) and it keeps 3 × 3 chunks around itself loaded while it is on its way. This counts towards your chunk loader limit.

@@ -1140,7 +1140,8 @@ summon item_frame ~-20 ~1 ~-99 {block_pos:[I;%P -20 1 -99%],Pos:[%D -20 1 -99%],
 summon item_frame ~-19 ~1 ~-99 {block_pos:[I;%P -19 1 -99%],Pos:[%D -19 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_dust",italic:false}}}}
 summon item_frame ~-18 ~1 ~-99 {block_pos:[I;%P -18 1 -99%],Pos:[%D -18 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_ingot",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_ingot",italic:false}}}}
 summon item_frame ~-17 ~1 ~-99 {block_pos:[I;%P -17 1 -99%],Pos:[%D -17 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_nugget",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_nugget",italic:false}}}}
-summon item_frame ~-16 ~1 ~-99 {block_pos:[I;%P -16 1 -99%],Pos:[%D -16 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wireless_keyboard",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wireless_keyboard",italic:false}}}}
+summon item_frame ~-16 ~1 ~-99 {block_pos:[I;%P -16 1 -99%],Pos:[%D -16 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wagon",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wagon",italic:false}}}}
+summon item_frame ~-15 ~1 ~-99 {block_pos:[I;%P -15 1 -99%],Pos:[%D -15 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wireless_keyboard",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wireless_keyboard",italic:false}}}}
 fill ~5 ~-1 ~-100 ~39 ~-1 ~-92 polished_andesite
 fill ~5 ~-1 ~-92 ~39 ~-1 ~-92 light_gray_concrete
 fill ~4 ~-1 ~-94 ~4 ~-1 ~-92 polished_andesite
@@ -2091,24 +2092,26 @@ summon text_display ~14.5 ~1.7 ~-136.5 {Tags:["crazypc_showcase"],billboard:"cen
 setblock ~32 ~-1 ~-137 crazypc:creative_energy
 setblock ~32 ~ ~-137 crazypc:station_rail[shape=east_west]{Station:"Beta",Energy:{energy:100000}} strict
 summon text_display ~32.5 ~1.7 ~-136.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.beta",color:"yellow"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
-summon crazypc:auto_locomotive ~26.5 ~0.062 ~-136.5 {Tags:["crazypc_showcase"],Rotation:[-90f,0f],Energy:100000,%OWNER%,Mode:"SHUTTLE",Stay:5}
+summon crazypc:wagon ~24.7 ~0.062 ~-136.5 {Tags:["crazypc_showcase"],Rotation:[-90f,0f],Look:"steam"}
+summon crazypc:auto_locomotive ~26.5 ~0.062 ~-136.5 {Tags:["crazypc_showcase"],Rotation:[-90f,0f],Energy:100000,Couple:1b,%OWNER%,Mode:"SHUTTLE",Stay:5,Look:"steam"}
 summon text_display ~15.5 ~3.6 ~-139.4 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.center_the_automatic_locomotive_drives_b",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
 setblock ~7 ~ ~-140 minecraft:barrel[facing=up]
 summon text_display ~7.5 ~1.55 ~-139.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.trains_and_rails",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
 item replace block ~7 ~ ~-140 container.0 with crazypc:auto_locomotive 1
 item replace block ~7 ~ ~-140 container.1 with crazypc:locomotive 1
-item replace block ~7 ~ ~-140 container.2 with crazypc:coupler 1
-item replace block ~7 ~ ~-140 container.3 with minecraft:chest_minecart 1
-item replace block ~7 ~ ~-140 container.4 with minecraft:chest_minecart 1
-item replace block ~7 ~ ~-140 container.5 with minecraft:rail 64
-item replace block ~7 ~ ~-140 container.6 with crazypc:electric_rail 64
-item replace block ~7 ~ ~-140 container.7 with crazypc:fast_rail 64
-item replace block ~7 ~ ~-140 container.8 with crazypc:station_rail 8
-item replace block ~7 ~ ~-140 container.9 with crazypc:train_control 1
-item replace block ~7 ~ ~-140 container.10 with crazypc:cart_loader 2
-item replace block ~7 ~ ~-140 container.11 with crazypc:cart_unloader 2
-item replace block ~7 ~ ~-140 container.12 with crazypc:creative_energy 2
-item replace block ~7 ~ ~-140 container.13 with crazypc:usb_stick_1[custom_name={translate:"showcase.crazypc.example_for_the_automatic_locomotive"},crazypc:drive_id=%DISK:train%] 1
+item replace block ~7 ~ ~-140 container.2 with crazypc:wagon 1
+item replace block ~7 ~ ~-140 container.3 with crazypc:wagon[crazypc:train_look=retro] 1
+item replace block ~7 ~ ~-140 container.4 with crazypc:coupler 1
+item replace block ~7 ~ ~-140 container.5 with minecraft:chest_minecart 1
+item replace block ~7 ~ ~-140 container.6 with minecraft:rail 64
+item replace block ~7 ~ ~-140 container.7 with crazypc:electric_rail 64
+item replace block ~7 ~ ~-140 container.8 with crazypc:fast_rail 64
+item replace block ~7 ~ ~-140 container.9 with crazypc:station_rail 8
+item replace block ~7 ~ ~-140 container.10 with crazypc:train_control 1
+item replace block ~7 ~ ~-140 container.11 with crazypc:cart_loader 2
+item replace block ~7 ~ ~-140 container.12 with crazypc:cart_unloader 2
+item replace block ~7 ~ ~-140 container.13 with crazypc:creative_energy 2
+item replace block ~7 ~ ~-140 container.14 with crazypc:usb_stick_1[custom_name={translate:"showcase.crazypc.example_for_the_automatic_locomotive"},crazypc:drive_id=%DISK:train%] 1
 fill ~-39 ~-1 ~-142 ~-5 ~-1 ~-134 polished_andesite
 fill ~-39 ~-1 ~-134 ~-5 ~-1 ~-134 light_blue_concrete
 fill ~-4 ~-1 ~-136 ~-4 ~-1 ~-134 polished_andesite

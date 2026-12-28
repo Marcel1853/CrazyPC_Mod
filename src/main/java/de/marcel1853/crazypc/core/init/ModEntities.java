@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.core.init;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.print.Poster;
 import de.marcel1853.crazypc.train.Locomotive;
+import de.marcel1853.crazypc.train.Wagon;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
@@ -27,6 +28,9 @@ public final class ModEntities {
             .sized(0.98f, 0.9f).passengerAttachments(0.45f).clientTrackingRange(10).updateInterval(3).build(id.toString()));
     public static final DeferredHolder<EntityType<?>, EntityType<Locomotive>> AUTO_LOCOMOTIVE = ENTITIES.register("auto_locomotive", id -> EntityType.Builder.<Locomotive>of(Locomotive::new, MobCategory.MISC)
             .sized(0.98f, 0.8f).clientTrackingRange(10).updateInterval(3).build(id.toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Wagon>> WAGON = ENTITIES.register("wagon", id -> EntityType.Builder.<Wagon>of(Wagon::new, MobCategory.MISC)
+            .sized(0.98f, 0.9f).passengerAttachments(0.45f).clientTrackingRange(10).updateInterval(3).build(id.toString()));
 
     public static final DeferredHolder<MapDecorationType, MapDecorationType> PRINT_TEXT = DECORATIONS.register("print_text",
             () -> new MapDecorationType(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "print_text"), true, -1, false, false));

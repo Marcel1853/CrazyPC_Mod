@@ -74,6 +74,10 @@ public final class ModComponents {
             COMPONENTS.registerComponentType("net_config", b -> b.persistent(de.marcel1853.crazypc.netdev.NetConfig.CODEC)
                     .networkSynchronized(de.marcel1853.crazypc.netdev.NetConfig.STREAM_CODEC));
 
+    /** Gewähltes Aussehen einer Lok oder eines Waggons; ohne Eintrag das Grundaussehen. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.train.TrainLook>> TRAIN_LOOK =
+            COMPONENTS.registerComponentType("train_look", b -> b.persistent(de.marcel1853.crazypc.train.TrainLook.CODEC).networkSynchronized(de.marcel1853.crazypc.train.TrainLook.STREAM_CODEC));
+
     /** Oberflächen von CrazyOS (Bitmaske, siehe Interfaces): auf einem Oberflächen-Stick oder in einem Server-Einschub installiert. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> INTERFACES =
             COMPONENTS.registerComponentType("interfaces", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));

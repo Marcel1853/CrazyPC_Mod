@@ -89,7 +89,7 @@ final class TrainTests {
     }
 
     /** Speichert die Lok, entfernt sie und lädt sie neu, wie beim Verlassen und Betreten der Welt. */
-    private static Locomotive reload(GameTestHelper h, Locomotive l) {
+    static Locomotive reload(GameTestHelper h, Locomotive l) {
         var tag = l.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         l.setRemoved(Entity.RemovalReason.UNLOADED_TO_CHUNK);
         Locomotive neu = Locomotive.create(h.getLevel(), l.position(), l.automatic());

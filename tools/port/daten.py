@@ -294,7 +294,8 @@ def main():
             elif rel.startswith(f"assets/{MOD}/blockstates/"):
                 write(rel, blockstate(stem, load(path)))
             elif rel.startswith(f"assets/{MOD}/items/"):
-                m = load(path)["model"]["model"]
+                m = load(path)["model"]
+                m = m.get("model") or m["fallback"]["model"]   # Auswahl nach Komponente: hier übernehmen das „overrides“ im Modell
                 if m != f"{MOD}:item/{stem}":
                     write(f"assets/{MOD}/models/item/{stem}.json", {"parent": m})
                 drop()

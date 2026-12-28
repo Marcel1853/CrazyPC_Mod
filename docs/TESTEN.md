@@ -4,6 +4,17 @@ Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claud
 
 Stand: 28.12.2026, Version 0.0.4.
 
+## Züge (nur auf dem Entwicklungszweig, noch in keiner Version)
+
+- [ ] **Automatik-Lok:** auf ein Gleis mit zwei Bahnhofsschienen stellen. Fährt sie von allein, hält sie, dreht sie am Ende um? Gefallen Aussehen und Fenster?
+- [ ] **Automatik-Lok programmieren:** am PC `edit disk/train.lua` schreiben, das Medium über „Programm öffnen“ in die Lok stecken, Start drücken, Logs ansehen
+- [ ] **Lok mit Sitz:** Loren mit der Kupplung anhängen, mit W und S fahren. Passen Tempo, Bremsen und der mitgedrehte Blick in Kurven?
+- [ ] **Bahnhof:** Belader und Entlader neben das Gleis stellen, Kistenlore davor halten lassen
+- [ ] **Zugleitstelle und Fahrplan:** Zug im Fenster losschicken, danach mit `zug plan` am Computer
+- [ ] **Strom:** Reicht der Akku? Lädt die Stromschiene unterwegs? Gefällt das Tempo der Schnellfahrschiene?
+- [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
+- [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
+
 ## Neu in 0.0.4, allein testbar
 
 - [ ] **Roboter:** am PC `edit disk/robot.lua` schreiben, das Medium in den Roboter stecken, laden und Start drücken. Laufen die Logs mit, auch mit einem zweiten Tab (`robot.tab`)? Gefallen Bewegung, Fenster und Gesichter? Eigenes Gesicht aus dem Handbuch ausprobieren, Spitzhacke links oder rechts einstecken

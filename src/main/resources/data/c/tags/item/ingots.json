@@ -1,6 +1,7 @@
 {
   "values": [
     "#c:ingots/tin",
-    "#c:ingots/silver"
+    "#c:ingots/silver",
+    "#c:ingots/nickel"
   ]
 }

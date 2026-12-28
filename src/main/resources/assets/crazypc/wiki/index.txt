@@ -59,6 +59,7 @@ tablet | Tablet | crazypc:tablet
 roboter | Roboter | crazypc:robot
 beschleuniger | Rechen-Beschleuniger | crazypc:accelerator
 eisenbahn | Eisenbahn | crazypc:rail_signal
+zuege | Elektrische Züge | crazypc:locomotive
 powah | Kraftwerke (Mod Powah) | crazypc:power_cell
 ## CrazyOS
 crazyos | Desktop und Apps | crazypc:computer

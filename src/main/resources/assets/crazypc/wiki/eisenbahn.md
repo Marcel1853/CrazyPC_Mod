@@ -1,5 +1,5 @@
 # Eisenbahn
-Weichen, Gleismelder, Halteschienen und Signale für ganz normale Schienen und Loren. Alles steuert dein Programm am Computer.
+Weichen, Gleismelder, Halteschienen und Signale für ganz normale Schienen und Loren. Alles steuert dein Programm am Computer. Für Lok und Fahrplan siehe [Elektrische Züge](zuege).
 
 @items crazypc:rail_switch crazypc:rail_sensor crazypc:rail_stop crazypc:rail_signal
 

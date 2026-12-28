@@ -44,6 +44,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> BoxRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> GpsDishRenderer.registerModel(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> RobotRenderer.registerModels(e));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> LocomotiveRenderer.registerModels(e));
         PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
@@ -101,6 +102,7 @@ public final class ClientSetup {
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
         event.register(ModMenus.LOCKER.get(), LockerScreen::new);
         event.register(ModMenus.ROBOT.get(), RobotScreen::new);
+        event.register(ModMenus.LOCOMOTIVE.get(), LocoScreen::new);
         event.register(ModMenus.EXPANSION.get(), ExpansionScreen::new);
         event.register(ModMenus.DOOR.get(), DoorScreen::new);
         event.register(ModMenus.PRINTER.get(), PrinterScreen::new);
@@ -117,6 +119,8 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SUBWOOFER.get(), BoxRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.AUTO_LOCOMOTIVE.get(), LocomotiveRenderer::new);
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
     }
 
@@ -124,7 +128,7 @@ public final class ClientSetup {
 
     private static void registerPayloads(RegisterClientPayloadHandlersEvent event) {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
-        event.register(de.marcel1853.crazypc.network.RobotLogPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.robot.RobotMenu.handle(ctx.player(), p));
+        event.register(de.marcel1853.crazypc.network.RobotLogPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.robot.LogMenu.handle(ctx.player(), p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
         event.register(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, (p, ctx) -> PhoneScreen.receive(p));

@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/nickel",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:nickel_dust",
+    "count": 2
+  },
+  "time": 160
+}

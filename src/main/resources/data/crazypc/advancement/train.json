@@ -1,0 +1,35 @@
+{
+  "parent": "crazypc:nickel",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "crazypc:locomotive",
+              "crazypc:auto_locomotive"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:locomotive"
+    },
+    "title": {
+      "translate": "advancements.crazypc.train.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.train.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

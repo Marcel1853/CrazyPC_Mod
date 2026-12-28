@@ -59,6 +59,7 @@ Als Adresse geht ein Pastebin-Code, eine GitHub-Seite oder kurz `nutzer/projekt/
 | `musik [datei]` | Musik-Player, braucht eine [Soundkarte](soundkarte) |
 | `gps`, `gps senden` | Position zeigen, Signal der [GPS-Station](gps) senden |
 | `roboter neu`, `roboter status`, `roboter steuern` | Programme, Daten und Fernsteuerung für den [Roboter](roboter) |
+| `zug`, `zug nach`, `zug plan`, `zug stop` | Züge ansehen, losschicken und Fahrpläne geben, siehe [Elektrische Züge](zuege) |
 | `tv senden <frequenz>` / `tv <frequenz>` | bewegte Bilder über Funk senden und ansehen, siehe [broadcast](broadcast) |
 | `tuer [autostart]` | steuert Kartenleser und Nummernpad, siehe [Keycard und Nummernpad](tueren) |
 | `drucken <datei> [kopien]`, `faxen <nummer> <datei>` | druckt oder faxt eine Datei, siehe [Drucker und Fax](drucker) |

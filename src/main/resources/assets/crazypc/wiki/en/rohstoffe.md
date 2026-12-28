@@ -1,12 +1,13 @@
 # Ores and Rubber Trees
 Tin, silver and rubber resin are the basis of everything inside your computer.
 
-@items crazypc:tin_ore crazypc:silver_ore crazypc:rubber_log crazypc:resin_knife
+@items crazypc:tin_ore crazypc:silver_ore crazypc:nickel_ore crazypc:rubber_log crazypc:resin_knife
 
 ## Ores
 | Ore | Where | Tool | Used for |
 | Tin Ore | height −16 to 96, most around 40 | stone pickaxe | solder |
 | Silver Ore | below height 32, most around −16 | iron pickaxe | better circuit boards and parts |
+| Nickel ore | height −48 to 48, most around 0 | iron pickaxe | motors, electric rails and [trains](zuege) |
 
 Smelt the raw ore in a furnace – or grind it in the [Crusher](maschinen) first to get twice as much. An ingot can be split into nine **nuggets** and put back together.
 

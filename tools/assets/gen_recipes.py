@@ -64,11 +64,11 @@ def machine(kind, name, items, count=1, time=100, result=None):
 
 
 # ================ Rohstoffe ================
-for m in ("tin", "silver"):
+for m in ("tin", "silver", "nickel"):
     smelt(f"{m}_ingot_from_raw", f"#c:raw_materials/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_ore", f"#c:ores/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", f"{m}_ingot")
-for m in ("tin", "silver"):                                                          # Nuggets wie bei Eisen und Gold
+for m in ("tin", "silver", "nickel"):                                                          # Nuggets wie bei Eisen und Gold
     shaped(f"{m}_ingot_from_nuggets", ["QQQ", "QQQ", "QQQ"], result=f"{m}_ingot", category="misc", Q=f"#c:nuggets/{m}")
     shapeless(f"{m}_nugget", [f"#c:ingots/{m}"], 9)
 for m in ("iron", "copper", "gold"):
@@ -77,7 +77,7 @@ smelt("silicon", "#c:dusts/quartz", "silicon")
 smelt("rubber", "rubber_resin", "rubber", 0.2, blast=False)
 
 # ---- Mahlwerk: verdoppelt Erze
-for m in ("iron", "copper", "gold", "tin", "silver"):
+for m in ("iron", "copper", "gold", "tin", "silver", "nickel"):
     machine("crusher", f"{m}_dust", [(f"#c:raw_materials/{m}", 1)], 2, 160)
 machine("crusher", "coal_dust", [(M + "coal", 1)], 2, 80)
 machine("crusher", "coal_dust_from_charcoal", [(M + "charcoal", 1)], 2, 80, "coal_dust")
@@ -203,6 +203,20 @@ shaped("rail_switch", ["KpK", "TRT", "P1P"], T=M + "rail")
 shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
 shaped("rail_stop", ["PpP", "KTK", "P1P"], T=M + "rail")
 shaped("rail_signal", ["PgP", "WHW", " I "])
+
+# ---- Elektrische Züge: brauchen Nickel
+machine("assembler", "electromagnet", [("#c:ingots/nickel", 1), ("W", 4)], 1, 120)
+machine("assembler", "electric_motor", [("electromagnet", 2), ("P", 2), ("K", 2), ("1", 1)], 1, 200)
+machine("assembler", "current_collector", [("#c:ingots/nickel", 1), (M + "copper_ingot", 2), ("U", 1)], 1, 100)
+shaped("locomotive", ["PHP", "BFB", "ACA"], B="power_cell", F=M + "furnace_minecart", A="electric_motor", C="current_collector")
+shaped("auto_locomotive", ["PQP", "BFB", "ACA"], Q="computer", B="power_cell", F=M + "furnace_minecart", A="electric_motor", C="current_collector")
+shaped("coupler", ["  P", " I ", "P  "], category="equipment")
+shaped("electric_rail", ["TTT", "WNW", "TTT"], 6, T=M + "rail", N="#c:ingots/nickel")
+shaped("fast_rail", ["TNT", "TMT", "TNT"], 4, T="electric_rail", N="#c:ingots/nickel", M="electromagnet")
+shaped("station_rail", ["PNP", "KTK", "P1P"], T="electric_rail", N="#c:ingots/nickel")
+shaped("train_control", ["PgP", "2H2", "PNP"], N="#c:ingots/nickel")
+shaped("cart_loader", ["PoP", "KMK", "P1P"], o=M + "hopper", M="electromagnet")
+shaped("cart_unloader", ["P1P", "KMK", "PoP"], o=M + "hopper", M="electromagnet")
 
 # ================ Leitungen ================
 shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)

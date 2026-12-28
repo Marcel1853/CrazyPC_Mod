@@ -317,6 +317,25 @@ getStatus()||Strom, Fächer, Blickrichtung und mit GPS der Standort|power, slots
 getNet()||Netz-ID des Funkmoduls|network ID of the radio module
 setNet(id)||andere Netz-ID; ohne Angabe wieder deine eigene|another network ID; without one your own again
 isChunkLoaded()||hält das Chunk-Loader-Modul gerade Chunks geladen?|is the chunk loader module keeping chunks loaded?
+[train]
+goTo(bahnhof [, prozent])|goTo(station [, percent])|hinfahren und warten, bis er da ist; sonst false und der Grund|drive there and wait until it arrives; otherwise false and the reason
+drive([prozent])|drive([percent])|fahren, bis das Gleis endet; minus = rückwärts, 0 = anhalten|drive until the track ends; negative = backwards, 0 = stop
+stop()||anhalten und Fahrplan löschen|stop and clear the timetable
+shuttle([sekunden] [, prozent])|shuttle([seconds] [, percent])|alle Bahnhöfe abfahren, an jedem so lange warten|visit all stations and wait this long at each
+setTimetable(liste [, prozent])|setTimetable(list [, percent])|Fahrplan im Kreis: {{station = "Mine", wait = "full"}, {station = "Lager", wait = 20}}|repeating timetable: {{station = "Mine", wait = "full"}, {station = "Storage", wait = 20}}
+getInfo()||alles auf einmal: name, x, y, z, speed, forward, energy, state, target, station, wagons|everything at once: name, x, y, z, speed, forward, energy, state, target, station, wagons
+getState()||z. B. "driving", "stopped", "waiting", "blocked", "no_power"|e.g. "driving", "stopped", "waiting", "blocked", "no_power"
+getStation()||Bahnhof, in dem sie steht, sonst nil|station it stands in, otherwise nil
+getTarget()||Ziel, sonst nil|destination, otherwise nil
+getStations()||alle Bahnhöfe: name, x, y, z, energy, train|all stations: name, x, y, z, energy, train
+getCargo()||Ladung aller Loren: {["minecraft:coal"] = 64 …}, dazu wie voll in Prozent|cargo of all minecarts: {["minecraft:coal"] = 64 …}, plus how full in percent
+getEnergy()||Strom im Akku in FE|power in the battery in FE
+getMaxEnergy()||so viel passt in den Akku|how much the battery holds
+couple()||Loren direkt dahinter ankuppeln; liefert, wie viele|couple the minecarts right behind it; returns how many
+uncouple([behalten])|uncouple([keep])|abkuppeln bis auf die ersten; liefert, wie viele|uncouple all but the first ones; returns how many
+setName(name)||Lok umbenennen, höchstens 24 Zeichen|rename the locomotive, 24 characters at most
+send(nachricht)|send(message)|Text an deine Zugleitstellen: dort Ereignis train_message|text to your train controls: event train_message there
+tab(name)||weiterer Tab in den Logs: wie term, dazu print|another tab in the logs: like term, plus print
 [enet]
 open()||Funkempfang einschalten|start receiving radio
 close()||Funkempfang ausschalten|stop receiving radio
@@ -656,6 +675,36 @@ setGreen(ja)|setGreen(yes)|true = grün, false = rot; nur Anzeige|true = green, 
 isGreen()||ist es grün?|is it green?
 isOccupied()||ist eine Lore im Abschnitt dahinter?|is a minecart in the section behind it?
 getLength()||Länge des Abschnitts in Schienen|length of the section in rails
+[@train_control]
+getTrains()||alle deine Loks: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons|all your locomotives: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons
+getTrain(zug)|getTrain(train)|eine Lok nach Name oder id; ohne Angabe die einzige|one locomotive by name or id; without it the only one
+getStations()||alle Bahnhöfe: name, x, y, z, energy, train|all stations: name, x, y, z, energy, train
+sendTo(zug, bahnhof [, prozent])|sendTo(train, station [, percent])|zu diesem Bahnhof fahren; prozent = Tempo 5 bis 100|drive to this station; percent = speed 5 to 100
+drive(zug [, "forward"/"back"] [, prozent])|drive(train [, "forward"/"back"] [, percent])|fahren, bis das Gleis endet|drive until the track ends
+stop(zug)|stop(train)|anhalten und Fahrplan löschen|stop and clear the timetable
+setTimetable(zug, liste [, prozent])|setTimetable(train, list [, percent])|Fahrplan im Kreis: {{station = "Mine", wait = "full"}, {station = "Lager", wait = 20}}|repeating timetable: {{station = "Mine", wait = "full"}, {station = "Storage", wait = 20}}
+shuttle(zug [, sekunden] [, prozent])|shuttle(train [, seconds] [, percent])|alle Bahnhöfe abfahren, an jedem so lange warten|visit all stations and wait this long at each
+send(zug, nachricht)|send(train, message)|Text an das Programm der Automatik-Lok: dort Ereignis train_message|text to the program of the automatic locomotive: event train_message there
+couple(zug)|couple(train)|Loren direkt dahinter ankuppeln; liefert, wie viele|couple the minecarts right behind it; returns how many
+uncouple(zug [, behalten])|uncouple(train [, keep])|abkuppeln bis auf die ersten; liefert, wie viele|uncouple all but the first ones; returns how many
+setName(zug, name)|setName(train, name)|Lok umbenennen, höchstens 24 Zeichen|rename the locomotive, 24 characters at most
+[@station_rail]
+getName()||Name des Bahnhofs|name of the station
+setName(name)||Bahnhof umbenennen, höchstens 24 Zeichen|rename the station, 24 characters at most
+getTrain()||Lok im Bahnhof oder nil|locomotive in the station or nil
+getCarts()||Loren auf der Schiene|minecarts on the rail
+getEnergy()||Strom im Speicher in FE|stored energy in FE
+getEnergyCapacity()||so viel passt hinein|how much fits in
+[@cart_loader]
+getCart()||Kistenlore davor oder nil: id, name, kind, items|chest minecart in front or nil: id, name, kind, items
+isBusy()||räumt er gerade um?|is it moving items right now?
+isEnabled()||ist er eingeschaltet?|is it switched on?
+setEnabled(ja)|setEnabled(yes)|ein- oder ausschalten|switch on or off
+[@cart_unloader]
+getCart()||Kistenlore davor oder nil: id, name, kind, items|chest minecart in front or nil: id, name, kind, items
+isBusy()||räumt er gerade um?|is it moving items right now?
+isEnabled()||ist er eingeschaltet?|is it switched on?
+setEnabled(ja)|setEnabled(yes)|ein- oder ausschalten|switch on or off
 [event]
 key||Taste gedrückt: Nummer|key pressed: number
 key_up||Taste losgelassen|key released
@@ -693,6 +742,10 @@ phone_end||Gespräch zu Ende: Gerät|call ended: device
 rail_cart||Lore am Gleismelder: Kennung, Name, Art, Richtung, Tempo, Gerät|minecart at the track sensor: id, name, kind, direction, speed, device
 rail_stopped||Lore hält auf der Halteschiene: Kennung, Name, Gerät|minecart waits on the stop rail: id, name, device
 rail_cart_left||Lore ist weitergefahren: Kennung, Name, Gerät|minecart has moved on: id, name, device
+train_arrived||Zug im Zielbahnhof: Zug, Bahnhof, Gerät|train at its station: train, station, device
+train_departed||Zug fährt nach Fahrplan ab: Zug, Bahnhof, Gerät|train leaves by timetable: train, station, device
+train_stuck||Gleis zu Ende, Ziel nicht gefunden: Zug, Ziel, Gerät|track ended, target not found: train, target, device
+train_message||Nachricht: an der Zugleitstelle Zug, Text, Gerät; auf der Lok nur Text|message: at the train control train, text, device; on the locomotive only text
 rail_switch||Weiche umgestellt: Abzweig?, Gerät|switch changed: branch?, device
 rail_signal||Signal hat gewechselt: grün?, Gerät|signal changed: green?, device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device

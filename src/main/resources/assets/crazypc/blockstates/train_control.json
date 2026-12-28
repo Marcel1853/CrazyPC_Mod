@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,on=false": {
+      "model": "crazypc:block/train_v1/control"
+    },
+    "facing=east,on=false": {
+      "model": "crazypc:block/train_v1/control",
+      "y": 90
+    },
+    "facing=south,on=false": {
+      "model": "crazypc:block/train_v1/control",
+      "y": 180
+    },
+    "facing=west,on=false": {
+      "model": "crazypc:block/train_v1/control",
+      "y": 270
+    },
+    "facing=north,on=true": {
+      "model": "crazypc:block/train_v1/control_on"
+    },
+    "facing=east,on=true": {
+      "model": "crazypc:block/train_v1/control_on",
+      "y": 90
+    },
+    "facing=south,on=true": {
+      "model": "crazypc:block/train_v1/control_on",
+      "y": 180
+    },
+    "facing=west,on=true": {
+      "model": "crazypc:block/train_v1/control_on",
+      "y": 270
+    }
+  }
+}

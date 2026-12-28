@@ -89,11 +89,12 @@ final class ShowcaseTests {
                         }
                     var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getIntOr("Count", 0);
                     check(h, bad.isEmpty(), bad.toString());
-                    check(h, on == 25, "Computer an: " + on);
+                    check(h, on == 26, "Computer an: " + on);
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
                     portals(h, l, at);
                     newcomers(h, l, at);
                     dataCenter(h, l, at);
+                    trains(h, l, at);
                     comparison(h, l, at);
                     stations(h, l, true);
                     remote[0] = remote(h, l, at);
@@ -140,6 +141,26 @@ final class ShowcaseTests {
         check(h, desk.isRunning() && de.marcel1853.crazypc.gps.GpsNetwork.nets(desk).contains(""), "GPS: " + desk.status() + " " + de.marcel1853.crazypc.gps.GpsNetwork.nets(desk));
         String text = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(at.offset(-36, 1, 0))).getOrigin().terminal);
         check(h, text.contains("Durchsage"), "Mikrofon: " + text);
+    }
+
+    /** Elektrische Züge: Der Kohlezug hat seine Lore und fährt nach Fahrplan, die Automatik-Lok pendelt, die Leitstelle zeigt beide. */
+    private static void trains(GameTestHelper h, ServerLevel l, BlockPos at) {
+        var all = l.getEntitiesOfClass(de.marcel1853.crazypc.train.Locomotive.class, new net.minecraft.world.phys.AABB(at.offset(5, -2, -142)).expandTowards(35, 6, 12));
+        for (var e : java.util.Map.of("Depot", new BlockPos(21, 0, -139), "Mine", new BlockPos(23, 0, -139), "Alpha", new BlockPos(14, 0, -137), "Beta", new BlockPos(32, 0, -137)).entrySet())
+            check(h, l.getBlockEntity(at.offset(e.getValue())) instanceof de.marcel1853.crazypc.train.StationRail r && r.stationName().equals(e.getKey()), "Bahnhof fehlt: " + e.getKey());
+        int wagons = 0, auto = 0;
+        for (var t : all) {
+            wagons += t.train.wagons().size();
+            if (t.automatic()) auto++;
+            check(h, List.of("driving", "waiting").contains(t.driver.state()), t.label() + ": " + t.driver.state());
+        }
+        check(h, all.size() == 2 && auto == 1 && wagons == 1, "Züge: " + all.size() + ", Automatik " + auto + ", Loren " + wagons);
+        String text = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(at.offset(25, 1, -140))).getOrigin().terminal);
+        check(h, text.contains("Zugleitstelle") && (text.contains("Mine") || text.contains("Depot")), "Leitstelle: " + text + " || " + TestRig.screen(((ComputerBlockEntity) l.getBlockEntity(at.offset(25, 0, -140))).getComputer().terminal));
+        int coal = 0;   // Belader, Entlader und Lore zusammen: nichts geht verloren, die Pipe räumt den Entlader leer
+        for (int x : new int[]{19, 21}) coal += ((de.marcel1853.crazypc.train.CartLoader) l.getBlockEntity(at.offset(x, 0, -138))).box.countItem(Items.COAL);
+        for (var t : all) for (var c : t.train.wagons()) if (c instanceof net.minecraft.world.Container box) coal += box.countItem(Items.COAL);
+        check(h, coal <= 192 && coal >= 128, "Kohle: " + coal);
     }
 
     /** Rechenzentrum: alle 16 Server laufen und bleiben kühl (die Testwelt ist eine Wüste mit 38 °C), Pumpen mit Kühlflüssigkeit, Strom kommt an. */

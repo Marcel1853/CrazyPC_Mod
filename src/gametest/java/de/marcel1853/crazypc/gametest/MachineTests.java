@@ -222,7 +222,7 @@ final class MachineTests {
         h.assertTrue(h.getBlockState(P).is(ModResources.RUBBER_LOG.get()), "Setzling wächst nicht");
         for (BlockPos b : BlockPos.betweenClosed(P.offset(-3, 0, -3), P.offset(3, 13, 3))) h.setBlock(b, Blocks.AIR);
         var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
-        for (String[] c : new String[][]{{"plains", "tin_ore"}, {"savanna", "rubber_trees_sparse"}, {"desert", "silver_ore"}, {"jungle", "rubber_trees_jungle"}, {"forest", "rubber_trees"}}) {
+        for (String[] c : new String[][]{{"plains", "tin_ore"}, {"savanna", "rubber_trees_sparse"}, {"desert", "silver_ore"}, {"swamp", "nickel_ore"}, {"jungle", "rubber_trees_jungle"}, {"forest", "rubber_trees"}}) {
             var biome = biomes.getOrThrow(ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace(c[0]))).value();
             boolean found = biome.getGenerationSettings().features().stream().flatMap(net.minecraft.core.HolderSet::stream)
                     .anyMatch(f -> f.unwrapKey().map(k -> k.identifier().toString().equals("crazypc:" + c[1])).orElse(false));
@@ -237,7 +237,7 @@ final class MachineTests {
         for (String biome : new String[]{"jungle", "forest", "plains"}) {
             var level = h.getLevel().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("crazypc", "test_" + biome)));
             h.assertTrue(level != null, "Test-Dimension fehlt");
-            int size = 7, n = size * size, tin = 0, silver = 0, logs = 0;
+            int size = 7, n = size * size, tin = 0, silver = 0, nickel = 0, logs = 0;
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
             for (int c = 0; c < n; c++) {
                 var chunk = level.getChunk(c % size, c / size);
@@ -246,14 +246,15 @@ final class MachineTests {
                         BlockState s = chunk.getBlockState(p.set(chunk.getPos().getMinBlockX() + i % 16, y, chunk.getPos().getMinBlockZ() + i / 16));
                         if (s.is(ModResources.TIN_ORE.get()) || s.is(ModResources.DEEPSLATE_TIN_ORE.get())) tin++;
                         else if (s.is(ModResources.SILVER_ORE.get()) || s.is(ModResources.DEEPSLATE_SILVER_ORE.get())) silver++;
+                        else if (s.is(ModResources.NICKEL_ORE.get()) || s.is(ModResources.DEEPSLATE_NICKEL_ORE.get())) nickel++;
                         else if (s.is(ModResources.RUBBER_LOG.get())) logs++;
                     }
                 }
             }
             // Ein Baum hat 6 bis 9 Stämme
-            String count = biome + " je Chunk: Zinn " + tin / n + ", Silber " + silver / n + "; Gummibäume in " + n + " Chunks etwa " + logs / 7;
+            String count = biome + " je Chunk: Zinn " + tin / n + ", Silber " + silver / n + ", Nickel " + nickel / n + "; Gummibäume in " + n + " Chunks etwa " + logs / 7;
             de.marcel1853.crazypc.CrazyPC.LOGGER.info("Gelände {}", count);
-            h.assertTrue(tin / n >= 20 && silver / n >= 8 && silver < tin && logs / 7 >= 3 && logs / 7 <= n * 2, count);
+            h.assertTrue(tin / n >= 20 && silver / n >= 8 && nickel / n >= 8 && nickel < tin && silver < tin && logs / 7 >= 3 && logs / 7 <= n * 2, count);
         }
         h.succeed();
     }

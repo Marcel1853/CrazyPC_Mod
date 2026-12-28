@@ -66,11 +66,11 @@ public class RailSensor extends StationBlockEntity {
     }
 
     /** Kurze Kennung, an der ein Programm dieselbe Lore wiedererkennt. */
-    static String id(AbstractMinecart c) {
+    public static String id(AbstractMinecart c) {
         return c.getUUID().toString().substring(0, 8);
     }
 
-    static String name(AbstractMinecart c) {
+    public static String name(AbstractMinecart c) {
         return c.hasCustomName() ? c.getCustomName().getString() : "";
     }
 
@@ -90,7 +90,7 @@ public class RailSensor extends StationBlockEntity {
         return Math.round(c.getDeltaMovement().horizontalDistance() * 200) / 10.0;
     }
 
-    static LuaTable describe(AbstractMinecart c) {
+    public static LuaTable describe(AbstractMinecart c) {
         LuaTable t = new LuaTable();
         t.put("id", id(c));
         t.put("name", name(c));

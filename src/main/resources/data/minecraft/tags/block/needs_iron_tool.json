@@ -1,6 +1,8 @@
 {
   "values": [
     "crazypc:silver_ore",
-    "crazypc:deepslate_silver_ore"
+    "crazypc:deepslate_silver_ore",
+    "crazypc:nickel_ore",
+    "crazypc:deepslate_nickel_ore"
   ]
 }

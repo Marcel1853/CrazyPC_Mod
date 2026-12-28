@@ -4,12 +4,12 @@
   "key": {
     "1": "crazypc:circuit_board_1",
     "E": "crazypc:plastic_sheet",
-    "G": "minecraft:spyglass",
     "H": "crazypc:microchip",
+    "Q": "minecraft:spyglass",
     "S": "#c:ingots/silver"
   },
   "pattern": [
-    "EGE",
+    "EQE",
     "H1H",
     "ESE"
   ],

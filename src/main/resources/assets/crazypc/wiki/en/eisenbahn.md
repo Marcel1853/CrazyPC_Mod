@@ -1,5 +1,5 @@
 # Railroad
-Switches, track sensors, stop rails and signals for ordinary rails and minecarts. Your program on the computer controls everything.
+Switches, track sensors, stop rails and signals for ordinary rails and minecarts. Your program on the computer controls everything. For locomotives and timetables see [Electric Trains](zuege).
 
 @items crazypc:rail_switch crazypc:rail_sensor crazypc:rail_stop crazypc:rail_signal
 

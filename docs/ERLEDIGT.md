@@ -4,7 +4,18 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 28.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 28.12.2026 – Elektrische Züge (Eisenbahn, Stufe 3 bis 6)
+
+- [x] Elektrische Lok mit Sitz: Akku mit 200.000 FE, zieht bis zu 12 Loren, fährt von Hand, zum Ziel oder nach Fahrplan (`train/Locomotive`, `Train`, `TrainDriver`)
+- [x] Automatik-Lok ohne Sitz: fährt allein alle Bahnhöfe ab, eigenes Fenster, führt `train.lua` von einem Medium aus (`train/LocoComputer`, `TrainApi`; Fenster mit Logs teilt sie sich mit dem Roboter: `robot/LogMenu`, `client/LogScreen`)
+- [x] Zug und Computer schicken sich über die Zugleitstelle Nachrichten (`train_message`)
+- [x] Kupplung, Stromschiene, Schnellfahrschiene, Bahnhofsschiene mit Ladestelle, Zugleitstelle, Belader und Entlader
+- [x] Chunk-Loader-Modul in der Lok, Position über `getTrain()` und `train.getInfo()`
+- [x] Nickelerz, Elektromagnet, Elektromotor und Stromabnehmer mit Rezepten, zwei neue Erfolge
+- [x] Programm `zug`, Blueprint-Bausteine, Wiki-Seite „Elektrische Züge“, Ausstellungsstand mit beiden Loks
+- [x] Spieltests `zug_fahren`, `zug_strecke`, `zug_programm`, `zug_auto`
 
 ## 28.12.2026 – To-do-Liste abgearbeitet
 

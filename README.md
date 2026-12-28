@@ -43,6 +43,9 @@ Both versions have the same features; only the rubber wood shelf is missing in 1
 
 This is an **alpha version**. Back up your world. Ores and rubber trees only appear in newly generated chunks.
 
+## Performance
+In a test, almost 400 computers, 75 robots and 24 trains ran at the same time at 20 TPS: 27 ms per tick on a Ryzen 7 5700G, 33 ms with short stutters on a small Intel N150 server. Measured with the development version for Minecraft 26.3. See the [performance test](docs/PERFORMANCE.md) for all numbers.
+
 ## Building
 ```
 ./gradlew build

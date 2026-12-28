@@ -41,6 +41,7 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - Machine recipes are listed in the in-game wiki and in JEI (optional).
 - Two or more players on one server have only been tested automatically so far.
 - **Internet access:** computers can download text files when a player asks for it (`import`, `pastebin`, `wget`, `http.get`). Only Pastebin and GitHub are allowed by default, over https and read-only. CrazyPC adds no telemetry. Server owners can turn this off or change the list in the config.
+- **Performance:** in a test, almost 400 computers and 75 robots ran at the same time at 20 TPS, on a Ryzen 7 5700G and, with short stutters, on a small Intel N150 server (development version for 26.3). All numbers: [performance test](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/PERFORMANCE.md).
 - **AI disclosure:** large parts of the code, textures, models and texts were created with AI (Claude Opus 5.6 by Anthropic, using Claude Code), directed and tested by the author.
 - Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.
 

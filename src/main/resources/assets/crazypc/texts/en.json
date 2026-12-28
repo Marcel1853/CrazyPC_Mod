@@ -1728,5 +1728,10 @@
   "GPS wird gesendet": "GPS is being transmitted",
   "GPS wird nicht gesendet": "GPS is not being transmitted",
   "Stationen am Kabel: ": "Stations on the cable: ",
-  "Beenden mit Strg+T.": "Quit with Ctrl+T."
+  "Beenden mit Strg+T.": "Quit with Ctrl+T.",
+  "Durchsage": "Announcement",
+  "Niemand spricht": "Nobody is talking",
+  " spricht": " is talking",
+  "Rundgang gestartet": "Patrol started",
+  "Es geht nicht weiter": "Cannot continue"
 }

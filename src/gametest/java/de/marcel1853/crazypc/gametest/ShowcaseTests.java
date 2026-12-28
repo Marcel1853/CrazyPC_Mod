@@ -89,9 +89,10 @@ final class ShowcaseTests {
                         }
                     var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getIntOr("Count", 0);
                     check(h, bad.isEmpty(), bad.toString());
-                    check(h, on == 22, "Computer an: " + on);
+                    check(h, on == 25, "Computer an: " + on);
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
                     portals(h, l, at);
+                    newcomers(h, l, at);
                     dataCenter(h, l, at);
                     comparison(h, l, at);
                     stations(h, l, true);
@@ -127,6 +128,18 @@ final class ShowcaseTests {
                 .thenExecute(() -> Showcase.start(again[0] = new Showcase(l, at, PlayerRef.NONE, true, false, (k, a) -> said.add(k))))
                 .thenWaitUntil(() -> check(h, again[0].done, "noch nicht abgeräumt"))
                 .thenExecute(() -> stations(h, l, false)).thenSucceed();
+    }
+
+    /** Neben dem Eingang: Roboter dreht Runden, GPS-Station sendet, Erweiterungsblock arbeitet am Computer mit dem Mikrofon. */
+    private static void newcomers(GameTestHelper h, ServerLevel l, BlockPos at) {
+        String log = "kein Roboter";
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(8, 0, 1), at.offset(14, 0, 4)))
+            if (l.getBlockEntity(p) instanceof de.marcel1853.crazypc.robot.RobotBlockEntity r) log = r.getComputer().isOn() ? "" : "Roboter steht still";
+        check(h, log.isEmpty() && l.getBlockState(at.offset(8, 0, 4)).isAir(), "Rundgang: " + log);
+        var desk = (de.marcel1853.crazypc.gps.GpsConsoleBlockEntity) l.getBlockEntity(at.offset(32, 0, 6));
+        check(h, desk.isRunning() && de.marcel1853.crazypc.gps.GpsNetwork.nets(desk).contains(""), "GPS: " + desk.status() + " " + de.marcel1853.crazypc.gps.GpsNetwork.nets(desk));
+        String text = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(at.offset(-36, 1, 0))).getOrigin().terminal);
+        check(h, text.contains("Durchsage"), "Mikrofon: " + text);
     }
 
     /** Rechenzentrum: alle 16 Server laufen und bleiben kühl (die Testwelt ist eine Wüste mit 38 °C), Pumpen mit Kühlflüssigkeit, Strom kommt an. */

@@ -133,14 +133,14 @@ final class RedstoneConduitTests {
 
     /** Ein Computer schaltet über die Leitung eine Lampe und einen Stromanschluss im selben Bündel; dazu das Fenster. */
     static void computer(GameTestHelper h) {
-        ComputerBlockEntity pc = TestRig.computer(h, A, 9861);
+        ComputerBlockEntity pc = TestRig.computer(h, A, 9114);
         TestRig.power(h, A);
         ConduitTests.line(h, L1, R);
         ConduitBlockEntity right = ConduitTests.line(h, L2, R, ConduitTypes.POWER);
         h.setBlock(B, Blocks.REDSTONE_LAMP);
         BlockPos source = new BlockPos(3, 2, 2), target = new BlockPos(3, 1, 3);
         h.setBlock(source, ModBlocks.CREATIVE_ENERGY.get());
-        ComputerBlockEntity other = TestRig.computer(h, target, 9862);
+        ComputerBlockEntity other = TestRig.computer(h, target, 9115);
         other.energy.set(0);
         right.editSettings(ConduitTypes.POWER, Direction.SOUTH).redstone = ConnectorSettings.Redstone.WITH_SIGNAL;
         right.settingsChanged();

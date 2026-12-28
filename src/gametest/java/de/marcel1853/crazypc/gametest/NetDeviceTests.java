@@ -189,7 +189,7 @@ final class NetDeviceTests {
         BlockPos far = new BlockPos(3, 1, 6), pc3 = new BlockPos(5, 1, 6);
         TestRig.bridge(h, far);
         NetTests.conduit(h, new BlockPos(4, 1, 6), BLUE);
-        TestRig.computer(h, pc3, 9811);
+        TestRig.computer(h, pc3, 9111);
         h.runAfterDelay(2, () -> {
             sees(h, A, 0, false, "Rack ohne Switch");
             h.assertTrue(rack.insert(0, new ItemStack(ModItems.NETWORK_SWITCH.get())), "Switch passt nicht");
@@ -202,7 +202,7 @@ final class NetDeviceTests {
             rack.device(0).tick();
             ItemStack nas = new ItemStack(ModItems.NETWORK_STORAGE.get());
             rack.insert(1, nas);
-            rack.insert(2, NetTests.blade(9812));
+            rack.insert(2, NetTests.blade(9112));
             rack.device(1).disks.setItem(0, TestRig.part(PartKind.NVME));
             var blade = WiredNetworks.view(h.getLevel(), h.absolutePos(MID), rack.unit(2).getComputer());
             h.assertTrue(blade.peripherals().keySet().stream().anyMatch(n -> n.startsWith("nas_")), "Einschub sieht Speicher nicht");

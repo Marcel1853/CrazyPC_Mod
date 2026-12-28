@@ -3,6 +3,7 @@
 Aufruf: python3 design_train.py <src/main/resources>
 Die Lok schaut nach Norden, ihre Mitte ist (8, 0, 8); sie ist 1,6 Blöcke lang.
 """
+import train_kit
 from design_rail import *   # Schienen-Bausteine, Farben, dump, tag und ROT
 
 T = "crazypc:block/train_"
@@ -84,20 +85,6 @@ dump("assets/crazypc/blockstates/station_rail.json", {"variants": var})
 
 
 # ---------------- Texturen der Lok und Geräte ----------------
-def paint(ramp, seed, stripe=None):
-    img = plate(ramp, 2, seed)
-    if stripe:
-        rect(img, 0, 12, 31, 14, stripe[3]); rect(img, 0, 15, 31, 15, stripe[1])
-    return img
-
-
-def grille():
-    img = plate(GRAPHITE, 2, 411)
-    for y in range(4, 28, 4):
-        rect(img, 3, y, 28, y + 1, GRAPHITE[0]); rect(img, 3, y + 2, 28, y + 2, GRAPHITE[4])
-    return img
-
-
 def wheel():
     img = new()
     for y in range(32):
@@ -157,79 +144,12 @@ def arrow(down):
     return img
 
 
-for n, i in {"paint": paint(BLUE, 401, YELLOW), "paint_plain": paint(BLUE, 402), "frame": plate(GRAPHITE, 1, 403), "roof": paint(ALU, 404), "grille": grille(), "wheel": wheel(),
-             "hazard": hazard(), "copper": solid(CU[3]), "screen": screen(False), "screen_on": screen(True), "lamp": lamp(YELLOW, False), "lamp_on": lamp(YELLOW, True),
-             "paint_auto": paint(ALU, 406, BLUE), "auto_plain": plate(ALU, 1, 407), "eye": solid(BLUE[1]), "eye_on": solid(BLUE[4]), "tail": solid(RED[1]), "tail_on": solid(RED[3]), "seat": plate(VIOLET, 1, 405), "plan": track_plan(), "load": arrow(True), "unload": arrow(False)}.items():
+for n, i in {**train_kit.textures(), "frame": plate(GRAPHITE, 1, 403), "wheel": wheel(), "hazard": hazard(), "copper": solid(CU[3]), "screen": screen(False), "screen_on": screen(True),
+             "lamp_on": lamp(YELLOW, True), "tail": solid(RED[1]), "tail_on": solid(RED[3]), "seat": plate(VIOLET, 1, 405), "plan": track_plan(), "load": arrow(True), "unload": arrow(False)}.items():
     save_tex(RES, i, "train_" + n)
 
 
 # ---------------- Lok ----------------
-def chassis():
-    """Rahmen, Puffer, Räder und Stromabnehmer beider Loks."""
-    e = [box((1, 3.5, -4.25), (15, 5.5, 20.25), "#frame", uv=[0, 0, 16, 4]),
-         box((2, 2, -4.75), (14, 5, -4.25), "#hazard", uv=[0, 0, 16, 4]), box((2, 2, 20.25), (14, 5, 20.75), "#hazard", uv=[0, 0, 16, 4])]
-    for z in (-2.5, 12.5):                                        # Räder und Achsen
-        for x in (2.25, 12.75):
-            e += [box((x, 0, z), (x + 1, 5, z + 5), {"west": "#wheel", "east": "#wheel", "*": "#copper"}, uv=[0, 0, 16, 16])]
-        e.append(box((3.25, 2, z + 2), (12.75, 3, z + 3), "#frame", uv=[0, 0, 10, 1]))
-    for x in (0.5, 14):                                           # Stromabnehmer an der Seite
-        e += [box((x, 1.25, 6), (x + 1.5, 3.5, 10), "#frame", uv=[0, 0, 4, 3]), box((x + 0.25, 0.75, 6.5), (x + 1.25, 1.25, 9.5), "#copper")]
-    return e
-
-
-def locomotive(on):
-    e = chassis()
-    e += [box((2.5, 5.5, -3.75), (13.5, 12.5, 3), {"up": "#plain", "*": "#paint"}),
-          box((3.5, 12.5, -2.75), (12.5, 13.25, 2), "#grille", uv=[0, 0, 16, 10]),
-          box((2.25, 6.5, -2), (2.5, 9, 2), "#grille", uv=[0, 0, 8, 5]), box((13.5, 6.5, -2), (13.75, 9, 2), "#grille", uv=[0, 0, 8, 5])]
-    for x in (3.25, 10.25):                                       # Scheinwerfer
-        e.append(with_face(box((x, 9, -4.25), (x + 2.5, 11.5, -3.75), "#frame", uv=[0, 0, 3, 3]), "north", "#lamp"))
-    e += [box((1.25, 5.5, 3), (14.75, 13.5, 4), {"up": "#plain", "*": "#paint"}), box((1.25, 5.5, 4), (2.25, 13.5, 19), {"up": "#plain", "*": "#paint"}), box((13.75, 5.5, 4), (14.75, 13.5, 19), {"up": "#plain", "*": "#paint"}),
-          box((1.25, 5.5, 19), (14.75, 13.5, 20), {"up": "#plain", "*": "#paint"}),
-          box((2.25, 5.5, 4), (13.75, 6, 19), "#frame"),
-          with_face(box((4, 13.5, 3), (12, 16, 4), "#frame"), "south", "#screen"),
-          box((3.5, 6, 13), (12.5, 8, 18), "#seat"), box((3.5, 8, 17), (12.5, 16, 18.5), "#seat")]
-    for x in (1.25, 13.75):                                       # Dachpfosten
-        for z in (3, 19):
-            e.append(box((x, 13.5, z), (x + 1, 28, z + 1), "#frame", uv=[0, 0, 1, 15]))
-    e += [box((0.5, 28, 1.75), (15.5, 29.25, 20.75), "#roof"), box((4, 29.25, 7), (12, 30, 16), "#grille", uv=[0, 0, 16, 16]),
-          with_face(box((6.5, 28.1, 1.25), (9.5, 29.1, 1.75), "#frame", uv=[0, 0, 3, 1]), "north", "#lamp")]
-    for x in (2.25, 12.25):
-        e.append(box((x, 10, 20), (x + 1.5, 11.5, 20.25), "#tail", glow=on))
-    if on:
-        for q in e:
-            if any(f["texture"] in ("#lamp", "#screen") for f in q["faces"].values()):
-                q["light_emission"] = 15
-    return e
-
-
-def automatic(on):
-    """Automatik-Lok: flach, ohne Sitz und Dach, mit leuchtendem Sensorband vorn und Bordrechner auf dem Rücken."""
-    skin = {"up": "#auto_plain", "*": "#paint_auto"}
-    e = chassis() + [
-        box((1.5, 5.5, -2.5), (14.5, 11, 19), skin), box((2.5, 5.5, -3.75), (13.5, 9.5, -2.5), skin), box((2.5, 5.5, 19), (13.5, 9.5, 20), skin),
-        box((2.5, 11, -1), (13.5, 13, 17.5), skin),
-        box((2, 9.5, -3.25), (14, 10.75, -2.5), "#eye", uv=[0, 0, 12, 1], glow=on),                        # Sensorband
-        box((1.25, 7.5, 1), (1.5, 8, 16), "#eye", glow=on), box((14.5, 7.5, 1), (14.75, 8, 16), "#eye", glow=on),
-        box((3.5, 13, 7), (12.5, 13.5, 16), "#grille", uv=[0, 0, 16, 16]),
-        box((4.5, 13, 0.5), (11.5, 14.5, 5.5), "#frame"), box((5, 14.5, 1), (11, 14.75, 5), "#screen", uv=[0, 0, 16, 16]),   # Bordrechner
-        box((7.25, 14.75, 3.25), (8.75, 15.5, 4.75), "#frame", uv=[0, 0, 2, 2]), box((7.5, 15.5, 3.5), (8.5, 16.5, 4.5), "#eye", glow=on)]
-    for x in (3.25, 10.25):
-        e.append(with_face(box((x, 6.5, -4.25), (x + 2.5, 8.5, -3.75), "#frame", uv=[0, 0, 3, 3]), "north", "#lamp"))
-        e.append(box((x, 7, 20), (x + 2.5, 8.25, 20.25), "#tail", glow=on))
-    if on:
-        for q in e:
-            if any(f["texture"] in ("#lamp", "#screen") for f in q["faces"].values()):
-                q["light_emission"] = 15
-    return e
-
-
-def train_tex(on):
-    s = "_on" if on else ""
-    return {"paint": T + "paint", "plain": T + "paint_plain", "frame": T + "frame", "hazard": T + "hazard", "wheel": T + "wheel", "copper": T + "copper", "grille": T + "grille",
-            "roof": T + "roof", "seat": T + "seat", "screen": T + "screen" + s, "lamp": T + "lamp" + s, "tail": T + "tail" + s, "paint_auto": T + "paint_auto", "auto_plain": T + "auto_plain", "eye": T + "eye" + s}
-
-
 def display(size, y=0):
     """Wie die Lok im Inventar, in der Hand und im Rahmen liegt."""
     return {"gui": {"rotation": [30, 225, 0], "translation": [0, y, 0], "scale": [size] * 3}, "ground": {"translation": [0, 3, 0], "scale": [0.25] * 3},
@@ -239,11 +159,11 @@ def display(size, y=0):
 
 
 for on in (False, True):
-    write_model(RES, "train_v1/locomotive" + ("_on" if on else ""), train_tex(on), locomotive(on), particle=T + "frame")
-    write_model(RES, "train_v1/auto" + ("_on" if on else ""), train_tex(on), automatic(on), particle=T + "frame")
+    write_model(RES, "train_v1/locomotive" + ("_on" if on else ""), train_kit.refs(on, T), train_kit.locomotive(on), particle=T + "hull")
+    write_model(RES, "train_v1/auto" + ("_on" if on else ""), train_kit.refs(on, T), train_kit.automatic(on), particle=T + "hull")
 write_model(RES, "train_v1/bar", {"metal": B + "metal", "frame": T + "frame"},
             [box((7, 3, 3.5), (9, 4.25, 12.5), "#metal", uv=[0, 0, 9, 2]), box((6.25, 2.5, 7), (9.75, 4.75, 9), "#frame", uv=[0, 0, 4, 3])], particle=B + "metal")
-dump("assets/crazypc/models/item/locomotive.json", {"parent": "crazypc:block/train_v1/locomotive_on", "display": display(0.42, -1)})
+dump("assets/crazypc/models/item/locomotive.json", {"parent": "crazypc:block/train_v1/locomotive_on", "display": display(0.5, 1)})
 dump("assets/crazypc/models/item/auto_locomotive.json", {"parent": "crazypc:block/train_v1/auto_on", "display": display(0.5, 1)})
 
 

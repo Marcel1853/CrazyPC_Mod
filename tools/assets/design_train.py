@@ -4,6 +4,9 @@ Aufruf: python3 design_train.py <src/main/resources>
 Die Lok schaut nach Norden, ihre Mitte ist (8, 0, 8); sie ist 1,6 Blöcke lang.
 """
 import train_kit
+import train_looks
+import train_parts
+import train_wagons
 from design_rail import *   # Schienen-Bausteine, Farben, dump, tag und ROT
 
 T = "crazypc:block/train_"
@@ -158,13 +161,35 @@ def display(size, y=0):
             "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.35] * 3}, "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.35] * 3}}
 
 
+def look_model(name, elements, on, at):
+    train_parts.on_sheet(elements, at)
+    used = {f["texture"][1:] for e in elements for f in e["faces"].values()}
+    refs = {**train_kit.refs(on, T), "purple": T + "purple", "hazard": T + "hazard", "sheet": T + "looks"}
+    write_model(RES, name + ("_on" if on else ""), {n: t for n, t in refs.items() if n in used}, elements, particle=T + "hull")
+
+
+looks = {}
 for on in (False, True):
     write_model(RES, "train_v1/locomotive" + ("_on" if on else ""), train_kit.refs(on, T), train_kit.locomotive(on), particle=T + "hull")
     write_model(RES, "train_v1/auto" + ("_on" if on else ""), train_kit.refs(on, T), train_kit.automatic(on), particle=T + "hull")
+    for look, build in train_looks.LOOKS.items():
+        looks["train_v1/auto_" + look, on] = train_looks.switched(build(), on)
+        looks["train_v1/locomotive_" + look, on] = train_looks.switched(build(True), on)
+for look, build in train_wagons.WAGONS.items():
+    looks["train_v1/wagon" + ("" if look == "box" else "_" + look), False] = build()
+page, places = train_parts.sheet()
+save_tex(RES, page, "train_looks")
+save_tex(RES, train_kit.flat(train_kit.LINE), "train_purple")
+for (name, on), elements in looks.items():
+    look_model(name, elements, on, places)
 write_model(RES, "train_v1/bar", {"metal": B + "metal", "frame": T + "frame"},
             [box((7, 3, 3.5), (9, 4.25, 12.5), "#metal", uv=[0, 0, 9, 2]), box((6.25, 2.5, 7), (9.75, 4.75, 9), "#frame", uv=[0, 0, 4, 3])], particle=B + "metal")
-dump("assets/crazypc/models/item/locomotive.json", {"parent": "crazypc:block/train_v1/locomotive_on", "display": display(0.5, 1)})
-dump("assets/crazypc/models/item/auto_locomotive.json", {"parent": "crazypc:block/train_v1/auto_on", "display": display(0.5, 1)})
+for item_name, model, on in (("locomotive", "locomotive", "_on"), ("auto_locomotive", "auto", "_on"), ("wagon", "wagon", "")):
+    for n in train_looks.LOOKS:
+        dump(f"assets/crazypc/models/item/{item_name}_{n}.json", {"parent": f"crazypc:block/train_v1/{model}_{n}{on}", "display": display(0.5, 1)})
+    # „overrides“ liest nur Minecraft 1.21.1, neuere Versionen nehmen items/<name>.json
+    dump(f"assets/crazypc/models/item/{item_name}.json", {"parent": f"crazypc:block/train_v1/{model}{on}", "display": display(0.5, 1),
+         "overrides": [{"predicate": {"crazypc:look": i + 1}, "model": f"crazypc:item/{item_name}_{n}"} for i, n in enumerate(train_looks.LOOKS)]})
 
 
 # ---------------- Zugleitstelle, Belader und Entlader (vorn = Norden) ----------------
@@ -264,8 +289,10 @@ def collector():
 
 for n, i in {"coupler": coupler(), "electromagnet": electromagnet(), "electric_motor": motor(), "current_collector": collector()}.items():
     item(n, i)
-for n in ("locomotive", "auto_locomotive"):
-    dump(f"assets/crazypc/items/{n}.json", {"model": {"type": "minecraft:model", "model": "crazypc:item/" + n}})
+for n in ("locomotive", "auto_locomotive", "wagon"):
+    dump(f"assets/crazypc/items/{n}.json", {"model": {"type": "minecraft:select", "property": "minecraft:component", "component": "crazypc:train_look",
+         "cases": [{"when": k, "model": {"type": "minecraft:model", "model": f"crazypc:item/{n}_{k}"}} for k in train_looks.LOOKS],
+         "fallback": {"type": "minecraft:model", "model": "crazypc:item/" + n}}})
 for n, t in (("electric_rail", "electric"), ("fast_rail", "fast"), ("station_rail", "station_on")):
     flat_item(n, T + t)
 

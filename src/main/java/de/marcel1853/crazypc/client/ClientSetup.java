@@ -44,7 +44,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> BoxRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> GpsDishRenderer.registerModel(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> RobotRenderer.registerModels(e));
-        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> LocomotiveRenderer.registerModels(e));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> TrainModels.register(e));
         PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
@@ -67,6 +67,7 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BlockTips::add);
         de.marcel1853.crazypc.client.settings.MenuButton.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(TrainLookScreen::scroll);
         TypingPause.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -121,6 +122,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new BoatRenderer(c, BOAT));
         event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
         event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.AUTO_LOCOMOTIVE.get(), LocomotiveRenderer::new);
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.WAGON.get(), WagonRenderer::new);
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new BoatRenderer(c, CHEST_BOAT));
     }
 

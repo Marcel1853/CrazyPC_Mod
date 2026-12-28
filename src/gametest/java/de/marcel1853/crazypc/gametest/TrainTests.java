@@ -92,7 +92,7 @@ final class TrainTests {
     }
 
     /** Speichert die Lok, entfernt sie und lädt sie neu, wie beim Verlassen und Betreten der Welt. */
-    private static Locomotive reload(GameTestHelper h, Locomotive l) {
+    static Locomotive reload(GameTestHelper h, Locomotive l) {
         var reg = h.getLevel().registryAccess();
         TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, reg);
         l.saveWithoutId(out);

@@ -43,8 +43,9 @@ def bauen(Y, S, put, text, kabel, stand, vorfuehrung, fass, summon):
         gleis(a, M, "east_west")
     bahnhof(x + 9, M, "Alpha")
     bahnhof(x + 27, M, "Beta")
-    summon("crazypc:auto_locomotive", x + 21.5, Y + .0625, M + .5, 'Rotation:[-90f,0f],Energy:100000,%OWNER%,Mode:"SHUTTLE",Stay:5')
+    summon("crazypc:wagon", x + 19.7, Y + .0625, M + .5, 'Rotation:[-90f,0f],Look:"steam"')
+    summon("crazypc:auto_locomotive", x + 21.5, Y + .0625, M + .5, 'Rotation:[-90f,0f],Energy:100000,Couple:1b,%OWNER%,Mode:"SHUTTLE",Stay:5,Look:"steam"')
     text(x + 10.5, Y + 3.6, z + .6, "Mitte: Die Automatik-Lok fährt allein. Rechtsklick öffnet ihr Fenster", .8)
-    fass(x + 2, z, "Züge und Schienen", ["crazypc:auto_locomotive 1", "crazypc:locomotive 1", "crazypc:coupler 1", "minecraft:chest_minecart 1", "minecraft:chest_minecart 1", "minecraft:rail 64", "crazypc:electric_rail 64", "crazypc:fast_rail 64",
+    fass(x + 2, z, "Züge und Schienen", ["crazypc:auto_locomotive 1", "crazypc:locomotive 1", "crazypc:wagon 1", "crazypc:wagon[crazypc:train_look=retro] 1", "crazypc:coupler 1", "minecraft:chest_minecart 1", "minecraft:rail 64", "crazypc:electric_rail 64", "crazypc:fast_rail 64",
                                              "crazypc:station_rail 8", "crazypc:train_control 1", "crazypc:cart_loader 2", "crazypc:cart_unloader 2", "crazypc:creative_energy 2",
                                              'crazypc:usb_stick_1[custom_name={translate:"%NAME%"},crazypc:drive_id=%DISK:train%] 1'])

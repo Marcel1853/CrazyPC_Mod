@@ -1,6 +1,48 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "crazypc:item/auto_locomotive"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "crazypc:train_look",
+    "cases": [
+      {
+        "when": "freight",
+        "model": {
+          "type": "minecraft:model",
+          "model": "crazypc:item/auto_locomotive_freight"
+        }
+      },
+      {
+        "when": "head",
+        "model": {
+          "type": "minecraft:model",
+          "model": "crazypc:item/auto_locomotive_head"
+        }
+      },
+      {
+        "when": "steam",
+        "model": {
+          "type": "minecraft:model",
+          "model": "crazypc:item/auto_locomotive_steam"
+        }
+      },
+      {
+        "when": "retro",
+        "model": {
+          "type": "minecraft:model",
+          "model": "crazypc:item/auto_locomotive_retro"
+        }
+      },
+      {
+        "when": "plough",
+        "model": {
+          "type": "minecraft:model",
+          "model": "crazypc:item/auto_locomotive_plough"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "crazypc:item/auto_locomotive"
+    }
   }
 }

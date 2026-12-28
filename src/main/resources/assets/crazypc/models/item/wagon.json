@@ -1,0 +1,124 @@
+{
+  "parent": "crazypc:block/train_v1/wagon",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "crazypc:look": 1
+      },
+      "model": "crazypc:item/wagon_freight"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 2
+      },
+      "model": "crazypc:item/wagon_head"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 3
+      },
+      "model": "crazypc:item/wagon_steam"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 4
+      },
+      "model": "crazypc:item/wagon_retro"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 5
+      },
+      "model": "crazypc:item/wagon_plough"
+    }
+  ]
+}

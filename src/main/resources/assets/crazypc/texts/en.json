@@ -1789,6 +1789,8 @@
   "Speichermedium mit der Datei train.lua": "Storage medium with the file train.lua",
   "Auf dem Medium fehlt die Datei train.lua": "The file train.lua is missing on the medium",
   "Schreib an einem Computer ein Programm und speichere es als train.lua auf ein Speichermedium. Steck es hier ein und drück Start. Solange es läuft, fährt nur noch dein Programm.": "Write a program on a computer and save it as train.lua on a storage medium. Insert it here and press Start. While it runs, only your program drives.",
+  "Aussehen wählen": "Choose a look",
+  "Schneller: Schleichen + Mausrad wechselt in der Hand": "Faster: sneak + mouse wheel switches in your hand",
   "Bahnhof nicht erreicht": "Station not reached",
   "Fahrt abgebrochen": "Trip cancelled",
   "Eine Nachricht hat höchstens 1024 Zeichen": "A message has at most 1024 characters",

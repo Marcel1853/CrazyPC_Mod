@@ -8,6 +8,7 @@ import de.marcel1853.crazypc.train.StationRail;
 import de.marcel1853.crazypc.train.StationRailBlock;
 import de.marcel1853.crazypc.train.Train;
 import de.marcel1853.crazypc.train.TrainControl;
+import de.marcel1853.crazypc.train.WagonItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -47,6 +48,7 @@ public final class ModTrains {
 
     public static final DeferredItem<Item> LOCOMOTIVE = ModItems.ITEMS.registerItem("locomotive", p -> new LocomotiveItem(p, false), p -> p.stacksTo(1));
     public static final DeferredItem<Item> AUTO_LOCOMOTIVE = ModItems.ITEMS.registerItem("auto_locomotive", p -> new LocomotiveItem(p, true), p -> p.stacksTo(1));
+    public static final DeferredItem<Item> WAGON = ModItems.ITEMS.registerItem("wagon", WagonItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<Item> COUPLER = ModItems.ITEMS.registerItem("coupler", CouplerItem::new, p -> p.stacksTo(1));
 
     static {

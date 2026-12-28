@@ -88,5 +88,37 @@
         0.35
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "crazypc:look": 1
+      },
+      "model": "crazypc:item/auto_locomotive_freight"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 2
+      },
+      "model": "crazypc:item/auto_locomotive_head"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 3
+      },
+      "model": "crazypc:item/auto_locomotive_steam"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 4
+      },
+      "model": "crazypc:item/auto_locomotive_retro"
+    },
+    {
+      "predicate": {
+        "crazypc:look": 5
+      },
+      "model": "crazypc:item/auto_locomotive_plough"
+    }
+  ]
 }

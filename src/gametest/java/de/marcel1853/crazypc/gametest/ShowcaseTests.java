@@ -154,7 +154,7 @@ final class ShowcaseTests {
             if (t.automatic()) auto++;
             check(h, List.of("driving", "waiting").contains(t.driver.state()), t.label() + ": " + t.driver.state());
         }
-        check(h, all.size() == 2 && auto == 1 && wagons == 1, "Züge: " + all.size() + ", Automatik " + auto + ", Loren " + wagons);
+        check(h, all.size() == 2 && auto == 1 && wagons == 2, "Züge: " + all.size() + ", Automatik " + auto + ", Loren " + wagons);
         String text = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(at.offset(25, 1, -140))).getOrigin().terminal);
         check(h, text.contains("Zugleitstelle") && (text.contains("Mine") || text.contains("Depot")), "Leitstelle: " + text + " || " + TestRig.screen(((ComputerBlockEntity) l.getBlockEntity(at.offset(25, 0, -140))).getComputer().terminal));
         int coal = 0;   // Belader, Entlader und Lore zusammen: nichts geht verloren, die Pipe räumt den Entlader leer

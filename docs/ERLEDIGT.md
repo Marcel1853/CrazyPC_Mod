@@ -4,7 +4,14 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 28.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 29.12.2026 – Sechs Loks zum Aussuchen und Waggons
+
+- [x] Beide Loks in sechs Formen: Kasten, Güterlok, Pritschenlok, Dampflok, Retro-Diesel, Schneepflug (`train/TrainLook`, `client/TrainModels`). Der Fahrerplatz der Lok mit Sitz ist immer offen
+- [x] Aussehen vor dem Setzen wählen: Rechtsklick in die Luft öffnet ein Fenster mit Bildern (Zahlentasten 1 bis 6), Schleichen + Mausrad wechselt ohne Fenster (`client/TrainLookScreen`). Beim Abbauen bleibt das Aussehen im Item
+- [x] Sechs passende Waggons mit je 54 Lagerplätzen: Kastenwagen, Containerwagen, Flachwagen, Kohlewagen, Personenwagen mit zwei Sitzen, Dienstwagen (`train/Wagon`)
+- [x] Rezept, Wiki, Ausstellungsstand, Spieltests `zug_waggons` und `zug_aussehen`, Blockbench-Datei `zug_aussehen.bbmodel`
 
 ## 28.12.2026 – Elektrische Züge (Eisenbahn, Stufe 3 bis 6)
 

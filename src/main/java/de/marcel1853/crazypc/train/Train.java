@@ -31,8 +31,8 @@ public final class Train {
     public static final double SPEED = 0.6, FAST = 1.2;
     static final double BRAKE = 0.03;
     public static final int MAX_WAGONS = 12;
-    /** Abstand Lok – erste Lore und Lore – Lore, von Mitte zu Mitte, dazu die halben Längen. */
-    private static final double FIRST = 1.6, NEXT = 1.45, LOCO_HALF = 0.8, CART_HALF = 0.625;
+    /** Lücke zwischen zwei Fahrzeugen und ihre halben Längen; Waggons sind so lang wie die Lok. */
+    private static final double GAP = 0.2, LOCO_HALF = 0.8, CART_HALF = 0.625;
 
     /** So weit darf der Zug über das Gleisende ragen: Die Lok hält dann genau auf der letzten Schiene, dort liegt oft ein Bahnhof. */
     private static final double OVERHANG = 0.31;
@@ -91,12 +91,23 @@ public final class Train {
         return path != null;
     }
 
+    public static double half(Entity e) {
+        return e instanceof Locomotive || e instanceof Wagon ? LOCO_HALF : CART_HALF;
+    }
+
+    /** Mitte dieses Wagens hinter der Mitte der Lok; fehlt er noch, zählt er als Lore. */
     private double offset(int wagon) {
-        return -(FIRST + wagon * NEXT);
+        double s = -LOCO_HALF - GAP;
+        for (int i = 0; i < wagon; i++) s -= 2 * halfOf(i) + GAP;
+        return s - halfOf(wagon);
+    }
+
+    private double halfOf(int wagon) {
+        return wagon < wagons.size() ? half(wagons.get(wagon)) : CART_HALF;
     }
 
     private double back() {
-        return wagons.isEmpty() ? -LOCO_HALF : offset(wagons.size() - 1) - CART_HALF;
+        return wagons.isEmpty() ? -LOCO_HALF : offset(wagons.size() - 1) - halfOf(wagons.size() - 1);
     }
 
     void reverse() {
@@ -199,7 +210,8 @@ public final class Train {
                     ahead = r;
                 }
             }
-            if (at + 0.3 > edge && foreign(level, p.pos())) halt(Stop.CART, middle - CART_HALF - 0.05 - edge);
+            double other = at + 0.3 > edge ? foreign(level, p.pos()) : 0;
+            if (other > 0) halt(Stop.CART, middle - other - 0.05 - edge);
             at += p.length();
             if (++i < known.size()) {
                 p = known.get(i);
@@ -220,9 +232,11 @@ public final class Train {
         stop = why;
     }
 
-    private boolean foreign(ServerLevel level, BlockPos rail) {
-        for (AbstractMinecart c : Track.carts(level, rail)) if (c != loco && !wagons.contains(c)) return true;
-        return false;
+    /** Halbe Länge eines fremden Fahrzeugs auf dieser Schiene, 0 = frei. */
+    private double foreign(ServerLevel level, BlockPos rail) {
+        double most = 0;
+        for (AbstractMinecart c : Track.carts(level, rail)) if (c != loco && !wagons.contains(c)) most = Math.max(most, half(c));
+        return most;
     }
 
     // ------------------------------------------------------------------ Kuppeln
@@ -241,8 +255,12 @@ public final class Train {
                 if (best == null || c.position().distanceToSqr(at) < best.position().distanceToSqr(at)) best = c;
             }
             if (best == null) break;
-            ids.add(best.getUUID());
             wagons.add(best);
+            if (!path.cover(level, pos + back(), pos + LOCO_HALF)) {   // ein langer Waggon ragt über das Gleis
+                wagons.removeLast();
+                break;
+            }
+            ids.add(best.getUUID());
             LED.put(best.getUUID(), this);
             n++;
         }

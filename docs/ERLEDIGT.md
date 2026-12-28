@@ -10,6 +10,7 @@ Stand: 28.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 
 - [x] Elektrische Lok mit Sitz: Akku mit 200.000 FE, zieht bis zu 12 Loren, fährt von Hand, zum Ziel oder nach Fahrplan (`train/Locomotive`, `Train`, `TrainDriver`)
 - [x] Automatik-Lok ohne Sitz: fährt allein alle Bahnhöfe ab, eigenes Fenster, führt `train.lua` von einem Medium aus (`train/LocoComputer`, `TrainApi`; Fenster mit Logs teilt sie sich mit dem Roboter: `robot/LogMenu`, `client/LogScreen`)
+- [x] Beide Loks im Stil des Roboters, ohne Gesicht: Schiefergrau, violette Linie, Bildschirm mit Fahrtpfeilen, Akkumodule; Lok mit Sitz ohne Dach (`tools/assets/train_kit.py`)
 - [x] Zug und Computer schicken sich über die Zugleitstelle Nachrichten (`train_message`)
 - [x] Kupplung, Stromschiene, Schnellfahrschiene, Bahnhofsschiene mit Ladestelle, Zugleitstelle, Belader und Entlader
 - [x] Chunk-Loader-Modul in der Lok, Position über `getTrain()` und `train.getInfo()`

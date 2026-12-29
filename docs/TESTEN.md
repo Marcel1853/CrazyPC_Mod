@@ -2,12 +2,11 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 28.12.2026, Version 0.0.4.
+Stand: 29.12.2026, Version 0.1.0.
 
-## Züge (nur auf dem Entwicklungszweig, noch in keiner Version)
+## Züge (Beta, neu in 0.1.0)
 
-Im Profil „CrazyPC Züge“, nicht auf dem Testserver.
-
+- [ ] **Züge abschalten:** Einstellungen, Seite „Züge (Beta)“. Verschwindet alles, was verschwinden soll?
 - [ ] **Aussehen wählen:** Lok oder Waggon in die Hand, Rechtsklick in die Luft öffnet das Fenster, Schleichen + Mausrad wechselt sofort. Passt die Bedienung?
 - [ ] **Waggons:** hinter die Lok stellen, ankuppeln, Laderaum mit Rechtsklick. In den Personenwagen zu zweit einsteigen
 - [ ] **Automatik-Lok:** auf ein Gleis mit zwei Bahnhofsschienen stellen. Fährt sie von allein, hält sie, dreht sie am Ende um? Gefallen Aussehen und Fenster?

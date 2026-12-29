@@ -17,7 +17,7 @@ final class TrainChunks {
     }
 
     void tick(ServerLevel level) {
-        boolean on = loco.chunkModule && !loco.driver.state().equals("stopped") && !loco.driver.state().equals("derailed");
+        boolean on = TrainSwitch.on() && loco.chunkModule && !loco.driver.state().equals("stopped") && !loco.driver.state().equals("derailed");
         if (!on) {
             release(level);
             return;

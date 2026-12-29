@@ -8,6 +8,7 @@ import de.marcel1853.crazypc.train.StationRail;
 import de.marcel1853.crazypc.train.StationRailBlock;
 import de.marcel1853.crazypc.train.Train;
 import de.marcel1853.crazypc.train.TrainControl;
+import de.marcel1853.crazypc.train.TrainSwitch;
 import de.marcel1853.crazypc.train.WagonItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -67,6 +68,7 @@ public final class ModTrains {
 
     /** Muss vor dem Anmelden der Register laufen. */
     public static void register(net.neoforged.bus.api.IEventBus bus) {
+        TrainSwitch.register(bus);
         bus.addListener(ModTrains::capabilities);
         NeoForge.EVENT_BUS.addListener(Train::onTick);
         NeoForge.EVENT_BUS.addListener(CouplerItem::onUse);

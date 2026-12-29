@@ -39,6 +39,7 @@ public final class NodeLibrary {
 
     public Collection<NodeDef> all() {
         List<NodeDef> l = new ArrayList<>(defs.values());
+        if (!de.marcel1853.crazypc.train.TrainSwitch.on()) l.removeIf(d -> d.id.matches("(ev|ac|da)_train.*"));
         l.addAll(custom.values());
         return l;
     }

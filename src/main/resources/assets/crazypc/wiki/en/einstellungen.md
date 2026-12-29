@@ -18,6 +18,7 @@ Applies to everyone in the world. Anyone can look at it, only server operators a
 | Music | loudness, hearing range, movement of the speakers, music from players' PCs |
 | Voice chat | on or off, only for certain players, list of players |
 | Devices | [radio devices](funk) keep chunks loaded, how many per player, station range, messages to everyone |
+| Trains (Beta) | [electric trains](zuege) on or off. Off means: no recipes, not listed anywhere, trains in the world stand still |
 | Internet | downloads allowed, largest file, allowed sites |
 
 For lists, type the name and click **Add**. The × removes an entry again.

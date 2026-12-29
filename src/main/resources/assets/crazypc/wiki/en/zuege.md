@@ -1,7 +1,9 @@
-# Electric Trains
+# Electric Trains (Beta)
 A battery-powered locomotive that pulls minecarts. Drive it yourself or let your program drive.
 
 @items crazypc:locomotive crazypc:auto_locomotive crazypc:wagon crazypc:coupler crazypc:station_rail crazypc:electric_rail crazypc:fast_rail crazypc:train_control crazypc:cart_loader crazypc:cart_unloader
+
+> Note: Trains are still in **beta** and may change. If you don't want them, switch them off in the [settings](einstellungen) under “Trains (Beta)”.
 
 ## Your first train
 1. Lay rails and place the **locomotive** on them. Its front points where you look.

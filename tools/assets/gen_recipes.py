@@ -19,13 +19,14 @@ KEY = {  # Buchstaben in den Mustern unten
     "S": "#c:ingots/silver", "P": "#c:plates/iron", "W": "#c:wires/copper", "U": X + "rubber", "E": X + "plastic_sheet", "K": X + "small_parts",
     "H": X + "microchip", "1": X + "circuit_board_1", "2": X + "circuit_board_2", "3": X + "circuit_board_3", "Z": X + "solder"}
 names = set()
+extra = {}   # kommt in jedes Rezept, z. B. Bedingungen
 
 
 def write(name, obj):
     assert name not in names, name
     names.add(name)
     with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=2)
+        json.dump({**extra, **obj}, f, indent=2)
         f.write("\n")
 
 
@@ -204,7 +205,8 @@ shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
 shaped("rail_stop", ["PpP", "KTK", "P1P"], T=M + "rail")
 shaped("rail_signal", ["PgP", "WHW", " I "])
 
-# ---- Elektrische Züge: brauchen Nickel
+# ---- Elektrische Züge: brauchen Nickel; in den Einstellungen abschaltbar
+extra = {"neoforge:conditions": [{"type": "crazypc:trains_enabled"}]}
 machine("assembler", "electromagnet", [("#c:ingots/nickel", 1), ("W", 4)], 1, 120)
 machine("assembler", "electric_motor", [("electromagnet", 2), ("P", 2), ("K", 2), ("1", 1)], 1, 200)
 machine("assembler", "current_collector", [("#c:ingots/nickel", 1), (M + "copper_ingot", 2), ("U", 1)], 1, 100)
@@ -218,6 +220,7 @@ shaped("station_rail", ["PNP", "KTK", "P1P"], T="electric_rail", N="#c:ingots/ni
 shaped("train_control", ["PgP", "2H2", "PNP"], N="#c:ingots/nickel")
 shaped("cart_loader", ["PoP", "KMK", "P1P"], o=M + "hopper", M="electromagnet")
 shaped("cart_unloader", ["P1P", "KMK", "PoP"], o=M + "hopper", M="electromagnet")
+extra = {}
 
 # ================ Leitungen ================
 shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)

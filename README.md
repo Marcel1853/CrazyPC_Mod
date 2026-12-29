@@ -18,7 +18,7 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **GPS** ground stations for computers, robots and tablets
 - **Keyboards** at the computer, over a cable or wireless, with mouse support for your own games
 - **Railroad**: switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program
-- **Electric trains** (in development): a locomotive to drive yourself and an automatic one that runs your own `train.lua`, with stations, timetables, train control, cart loaders and powered rails
+- **Electric trains** (beta, can be switched off in the settings): a locomotive to drive yourself and an automatic one that runs your own `train.lua`, in six looks with six train cars, with stations, timetables, train control, cart loaders and powered rails
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
 
 ![Robots](docs/veroeffentlichung/galerie/11_robots.jpg)
@@ -44,7 +44,7 @@ The programs are meant as examples to learn from: a flappy-bird-style game, Four
 
 Both versions have the same features; only the rubber wood shelf is missing in 1.21.1, because that Minecraft version has no shelves. Install the matching file on client and server. JEI and Simple Voice Chat are supported but optional.
 
-This is an **alpha version**. Back up your world. Ores and rubber trees only appear in newly generated chunks.
+The electric trains are still in **beta**. Back up your world before updating. Ores and rubber trees only appear in newly generated chunks.
 
 ## Performance
 In a test, almost 400 computers, 75 robots and 24 trains ran at the same time at 20 TPS: 27 ms per tick on a Ryzen 7 5700G, 33 ms with short stutters on a small Intel N150 server. Measured with the development version for Minecraft 26.3. See the [performance test](docs/PERFORMANCE.md) for all numbers.

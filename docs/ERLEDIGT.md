@@ -12,6 +12,8 @@ Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Aussehen vor dem Setzen wählen: Rechtsklick in die Luft öffnet ein Fenster mit Bildern (Zahlentasten 1 bis 6), Schleichen + Mausrad wechselt ohne Fenster (`client/TrainLookScreen`). Beim Abbauen bleibt das Aussehen im Item
 - [x] Sechs passende Waggons mit je 54 Lagerplätzen: Kastenwagen, Containerwagen, Flachwagen, Kohlewagen, Personenwagen mit zwei Sitzen, Dienstwagen (`train/Wagon`)
 - [x] Rezept, Wiki, Ausstellungsstand, Spieltests `zug_waggons` und `zug_aussehen`, Blockbench-Datei `zug_aussehen.bbmodel`
+- [x] Züge sind Beta und in den Einstellungen abschaltbar (`train/TrainSwitch`, `client/TrainListing`, Bedingung `crazypc:trains_enabled` in den Rezepten): Aus nimmt sie aus Rezepten, Kreativinventar, JEI, Wiki und Blueprint, vorhandene Züge bleiben stehen. Spieltest `zug_schalter`
+- [x] Version 0.1.0, erste normale Veröffentlichung statt Alpha
 
 ## 28.12.2026 – Elektrische Züge (Eisenbahn, Stufe 3 bis 6)
 

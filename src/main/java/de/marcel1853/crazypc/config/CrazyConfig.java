@@ -23,6 +23,7 @@ public final class CrazyConfig {
     static final ModConfigSpec.IntValue INTERNET_SIZE;
     static final ModConfigSpec.IntValue STATION_RANGE;
     static final ModConfigSpec.BooleanValue STATION_BROADCAST;
+    static final ModConfigSpec.BooleanValue TRAINS;
     static final ModConfigSpec.BooleanValue VOICE;
     static final ModConfigSpec.BooleanValue VOICE_LISTED;
     static final ModConfigSpec.BooleanValue PLAYER_MUSIC;
@@ -60,6 +61,9 @@ public final class CrazyConfig {
         b.comment("Chat-Gerät, Sensor-Station und Spieler-Lager / Chat device, sensor station and player locker").push("stations");
         STATION_RANGE = b.comment("So weit hören und sehen die Geräte Spieler, in Blöcken.", "How far the devices hear and see players, in blocks.").defineInRange("range", 64, 1, 512);
         STATION_BROADCAST = b.comment("Chat-Geräte dürfen Nachrichten an alle Spieler schicken.", "Chat devices may send messages to all players.").define("broadcast", true);
+        b.pop();
+        b.comment("Elektrische Züge (Beta) / Electric trains (beta)").push("trains");
+        TRAINS = b.comment("Aus: keine Rezepte, nirgends aufgelistet, vorhandene Züge bleiben stehen.", "Off: no recipes, not listed anywhere, existing trains stand still.").define("trainsEnabled", true);
         b.pop();
         b.comment("Simple Voice Chat, auch per Befehl: /crazypc voice / Simple Voice Chat, also by command: /crazypc voice").push("voice");
         VOICE = b.comment("Musik und Telefon über Simple Voice Chat. Aus: Musik läuft über Minecraft, Telefone nur als Text.",
@@ -137,6 +141,10 @@ public final class CrazyConfig {
 
     public static boolean stationBroadcast() {
         return get(STATION_BROADCAST, true);
+    }
+
+    public static boolean trainsEnabled() {
+        return get(TRAINS, true);
     }
 
     public static boolean voiceEnabled() {

@@ -96,6 +96,7 @@ public final class CrazyGameTests {
             add(r, "zug_strecke", TrainTests::strecke);
             add(r, "zug_programm", TrainTests::programm);
             add(r, "zug_auto", TrainTests::auto);
+            add(r, "zug_tempo", TrainTests::tempo);
             add(r, "zug_waggons", WagonTests::waggons);
             add(r, "zug_schalter", TrainSwitchTests::schalter);
             add(r, "zug_aussehen", WagonTests::aussehen);

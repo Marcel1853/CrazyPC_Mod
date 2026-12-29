@@ -141,10 +141,10 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         return take;
     }
 
-    /** Fahrstrom für einen Tick: mehr Wagen und mehr Tempo kosten mehr. */
+    /** Fahrstrom für einen Tick: mehr Wagen und mehr Tempo kosten mehr, je Block bleibt es gleich. */
     boolean pay(double want, int wagons) {
         if (!Train.powered()) return true;
-        int cost = (int) Math.ceil((10 + 5 * wagons) * Math.max(0.1, Math.min(want, Math.max(train.speed(), 0.1)) / Train.SPEED));
+        int cost = (int) Math.ceil((10 + 5 * wagons) * Math.max(0.1, Math.min(want, Math.max(train.speed(), 0.1)) / Train.FAST));
         if (energy < cost) return false;
         energy -= cost;
         return true;

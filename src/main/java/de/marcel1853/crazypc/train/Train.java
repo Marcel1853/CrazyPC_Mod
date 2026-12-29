@@ -26,9 +26,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * So bleibt der Abstand immer gleich, und in Weichen folgt jeder Wagen der Lok. Alles nur auf dem Server-Thread.
  */
 public final class Train {
-    /** Höchsttempo in Blöcken je Tick, normal und auf der Schnellfahrschiene. */
-    public static final double SPEED = 0.6, FAST = 1.2;
-    static final double BRAKE = 0.03;
+    /** Höchsttempo in Blöcken je Tick: Stromschiene und normale Gleise, Schnellfahrschiene. */
+    public static final double SPEED = 0.3, FAST = 0.6;
+    static final double BRAKE = 0.015;
     public static final int MAX_WAGONS = 12;
     /** Lücke zwischen zwei Fahrzeugen und ihre halben Längen; Waggons sind so lang wie die Lok. */
     private static final double GAP = 0.2, LOCO_HALF = 0.8, CART_HALF = 0.625;
@@ -138,10 +138,11 @@ public final class Train {
         double want = TrainSwitch.on() ? loco.driver.want(level) : 0;
         if (want > 0 && !loco.pay(want, wagons.size())) want = 0;
         look(level, speed * speed / (2 * BRAKE) + 3);
-        double top = level.getBlockState(path.railAt(pos)).is(ModTrains.FAST_RAIL.get()) ? want : Math.min(want, SPEED);
+        boolean slow = !level.getBlockState(path.railAt(pos)).is(ModTrains.FAST_RAIL.get());
+        double top = slow ? Math.min(want, SPEED) : want;
         double allowed = free < 0.005 ? 0 : Math.max(0.02, Math.sqrt(2 * BRAKE * free));
-        if (speed > top) speed = Math.max(top, speed - (loco.driver.hard() ? BRAKE : BRAKE / 3));
-        else speed = Math.min(top, speed + 0.024 / (1 + wagons.size() * 0.2));
+        if (speed > top) speed = Math.max(top, speed - (loco.driver.hard() || slow && speed > SPEED ? BRAKE : BRAKE / 3));
+        else speed = Math.min(top, speed + 0.012 / (1 + wagons.size() * 0.2));
         speed = Math.min(speed, allowed);
         double step = Math.min(speed, Math.max(0, free));
         pos += dir * step;

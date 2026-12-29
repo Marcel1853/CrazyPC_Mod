@@ -6,6 +6,12 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 29.12.2026 – Züge langsamer, zwei Tempos (nächstes Update)
+
+- [x] Stromschiene und normale Gleise: 6 Blöcke je Sekunde (22 km/h), Schnellfahrschiene: 12 (43 km/h). Vorher 12 und 24, das war zu schnell (`train/Train`)
+- [x] Hinter der Schnellfahrschiene bremst der Zug nach rund 9 Blöcken aufs normale Tempo, vorher rollte er über 50 Blöcke zu schnell weiter
+- [x] Anfahren und Bremsen sind sanfter, der Stromverbrauch je Block bleibt gleich. Spieltest `zug_tempo`
+
 ## 29.12.2026 – Sechs Loks zum Aussuchen und Waggons
 
 - [x] Beide Loks in sechs Formen: Kasten, Güterlok, Pritschenlok, Dampflok, Retro-Diesel, Schneepflug (`train/TrainLook`, `client/TrainModels`). Der Fahrerplatz der Lok mit Sitz ist immer offen

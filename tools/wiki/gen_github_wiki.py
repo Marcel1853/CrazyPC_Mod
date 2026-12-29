@@ -83,7 +83,8 @@ def model(ref):
 
 
 def icon(name):
-    m = model(json.load(open(A + f"items/{name}.json", encoding="utf-8"))["model"]["model"])
+    entry = json.load(open(A + f"items/{name}.json", encoding="utf-8"))["model"]
+    m = model(entry.get("fallback", entry)["model"])   # mehrere Formen (Züge): die Grundform zeigen
     if m is None:
         return False
     if "elements" not in m:

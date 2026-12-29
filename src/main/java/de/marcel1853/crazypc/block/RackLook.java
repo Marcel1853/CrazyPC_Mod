@@ -25,6 +25,13 @@ public final class RackLook {
         return l | 1 << 20;                                      // Merker: Einschub steckt
     }
 
+    /** Alle Schächte eines Racks. */
+    static int[] all(ServerRackBlockEntity rack) {
+        int[] out = new int[ServerRackBlockEntity.BAYS];
+        for (int i = 0; i < out.length; i++) out[i] = rack.device(i) != null ? of(rack.device(i)) : of(rack.unit(i));
+        return out;
+    }
+
     /** Netzwerkgerät im Schacht: Merker in Bit 21, Art ab Bit 22, eingebaute Festplatten ab Bit 24. */
     public static int of(de.marcel1853.crazypc.netdev.NetDevice d) {
         int l = 1 << 21 | d.kind.ordinal() << 22;

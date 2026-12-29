@@ -3,6 +3,8 @@ package de.marcel1853.crazypc.rail;
 import static de.marcel1853.crazypc.Lang.tr;
 import static de.marcel1853.crazypc.lua.Args.*;
 
+import de.marcel1853.crazypc.train.Locomotive;
+import de.marcel1853.crazypc.train.Train;
 import de.marcel1853.crazypc.world.BlockMethods;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
@@ -46,6 +48,15 @@ public class RailStop extends StationBlockEntity {
         return getBlockState().getValue(StationBlock.ON);
     }
 
+    public boolean isWaiting() {
+        return waiting != null;
+    }
+
+    /** Muss die Lok hier anhalten? */
+    public boolean blocks(Locomotive l) {
+        return stopping() && !leaving.contains(l.getUUID());
+    }
+
     private Direction.Axis axis() {
         return getBlockState().getValue(RailSensorBlock.SHAPE) == RailShape.NORTH_SOUTH ? Direction.Axis.Z : Direction.Axis.X;
     }
@@ -54,7 +65,8 @@ public class RailStop extends StationBlockEntity {
     protected void tick() {
         if (!stopping() && waiting == null && leaving.isEmpty()) return;
         List<AbstractMinecart> carts = Track.carts(level, worldPosition);
-        leaving.removeIf(id -> carts.stream().noneMatch(c -> c.getUUID().equals(id) && c.getDeltaMovement().horizontalDistance() > 1.0e-3));
+        carts.removeIf(c -> Train.of(c) != null);   // Wagen zieht die Lok weiter, nur sie selbst hält hier
+        leaving.removeIf(id -> carts.stream().noneMatch(c -> c.getUUID().equals(id) && (c instanceof Locomotive || c.getDeltaMovement().horizontalDistance() > 1.0e-3)));
         if (waiting != null && !carts.contains(waiting)) waiting = null;
         if (!stopping()) return;
         if (waiting != null) hold(waiting);
@@ -95,12 +107,16 @@ public class RailStop extends StationBlockEntity {
     }
 
     /** Schickt die wartende Lore los; ohne Richtung dorthin, wohin sie vorher fuhr. */
-    private boolean send(@Nullable Direction to) {
+    public boolean send(@Nullable Direction to) {
         AbstractMinecart c = waiting;
         if (c == null) return false;
         Direction d = to != null ? to : heading != null && heading.getAxis() == axis() ? heading : Direction.get(Direction.AxisDirection.POSITIVE, axis());
         waiting = null;
         leaving.add(c.getUUID());
+        if (c instanceof Locomotive l) {
+            l.train.turn(to);
+            return true;
+        }
         c.setDeltaMovement(d.getUnitVec3().scale(Math.max(START, speed)));
         return true;
     }

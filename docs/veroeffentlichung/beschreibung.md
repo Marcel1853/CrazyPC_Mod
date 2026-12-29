@@ -31,15 +31,16 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Office and communication:** printer, fax, phone, tablet and a chat station your programs can use.
 - **Doors and access:** card reader, keycards and keypad.
 - **Railroad:** switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program.
+- **Electric trains (beta):** a locomotive to drive yourself and an automatic one you can program, in six looks with six matching train cars, plus stations, timetables, electric rails, loaders and unloaders. They can be switched off in the settings.
 - **Serious cooling:** pumps, radiators, tanks and coolant for whole server rooms.
 - **Advancements:** more than 30 of them lead you from the first tin ore to your own data center.
 - **Showcase:** `/crazypc showcase` builds an exhibition with all blocks and running example programs (needs operator rights and an empty, flat area).
 
 ## Good to know
-- This is an **alpha version**. Back up your world.
+- The electric trains are still in **beta** and may change. Everything else is ready to use; a backup of your world before updating is still a good idea.
 - Ores and rubber trees only appear in newly generated chunks.
 - Machine recipes are listed in the in-game wiki and in JEI (optional).
-- Two or more players on one server have only been tested automatically so far.
+- Multiplayer has been tested with two players on one server so far.
 - **Internet access:** computers can download text files when a player asks for it (`import`, `pastebin`, `wget`, `http.get`). Only Pastebin and GitHub are allowed by default, over https and read-only. CrazyPC adds no telemetry. Server owners can turn this off or change the list in the config.
 - **Performance:** in a test, almost 400 computers and 75 robots ran at the same time at 20 TPS, on a Ryzen 7 5700G and, with short stutters, on a small Intel N150 server (development version for 26.3). All numbers: [performance test](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/PERFORMANCE.md).
 - **AI disclosure:** large parts of the code, textures, models and texts were created with AI (Claude Opus 5.6 by Anthropic, using Claude Code), directed and tested by the author.

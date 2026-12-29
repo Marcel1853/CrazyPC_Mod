@@ -137,7 +137,7 @@ public interface DevicePanel {
 
         /** Gesperrte Zeilen prüft der Server noch einmal selbst. */
         public static void apply(ServerPlayer sp, Action a) {
-            if (!(sp.containerMenu instanceof DeviceMenu menu) || !menu.stillValid(sp) || !(sp.level().getBlockEntity(menu.pos) instanceof DevicePanel p)) return;
+            if (!(sp.containerMenu instanceof DeviceMenu menu) || !(menu.panel(sp) instanceof DevicePanel p)) return;
             if (menu.build(p).stream().noneMatch(r -> r.id() > 0 && r.id() == a.id() && r.type().ordinal() >= Kind.SWITCH.ordinal() && !r.locked())) return;
             p.action(sp, menu, a.id(), a.value());
             menu.refresh();

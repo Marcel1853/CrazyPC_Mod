@@ -112,7 +112,8 @@ final class Powah {
             put(t, "energy", number(call(energy, "getStored")));
             put(t, "capacity", number(call(energy, "getCapacity")));
         }
-        put(t, "maxGeneration", number(call(m, "getEnergyGeneration")));
+        Object most = call(m, "getEnergyGeneration");   // heißt in Powah für 1.21.1 getGeneration
+        put(t, "maxGeneration", number(most != null ? most : call(m, "getGeneration")));
         // laufende Leistung: Reaktor und Thermogenerator kennen sie genau
         Double now = number(call(m, "calcProduction"));
         if (now != null && !Boolean.TRUE.equals(running)) now = 0.0;

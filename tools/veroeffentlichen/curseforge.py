@@ -5,6 +5,7 @@
 
 Token und Projekt-ID stehen in docs/curseforge_token.env (nie auf GitHub). Die Mod-Version kommt aus
 gradle.properties, der Text aus docs/veroeffentlichung/changelog_<version>.md. Vorher beide Fassungen bauen und testen.
+Als „release“: Projekte ohne eine solche Datei zeigt die CurseForge-App nicht an.
 """
 import hashlib
 import json
@@ -44,7 +45,7 @@ def main():
     meta = {
         "changelog": read(MAIN, "docs", "veroeffentlichung", f"changelog_{version}.md"), "changelogType": "markdown",
         "displayName": f"CrazyPC {version} for Minecraft {mc} (NeoForge)",
-        "gameVersions": VERSIONS[mc] + COMMON, "releaseType": "alpha",
+        "gameVersions": VERSIONS[mc] + COMMON, "releaseType": "release",
         "relations": {"projects": [{"slug": s, "type": "optionalDependency"} for s in OPTIONAL]},
     }
     print(os.path.basename(jar), len(data), hashlib.sha256(data).hexdigest()[:16],

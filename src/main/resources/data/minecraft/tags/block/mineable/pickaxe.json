@@ -82,6 +82,14 @@
     "crazypc:gps_mast",
     "crazypc:gps_head",
     "crazypc:gps_segment",
-    "crazypc:robot"
+    "crazypc:robot",
+    "crazypc:nickel_ore",
+    "crazypc:deepslate_nickel_ore",
+    "crazypc:electric_rail",
+    "crazypc:fast_rail",
+    "crazypc:station_rail",
+    "crazypc:train_control",
+    "crazypc:cart_loader",
+    "crazypc:cart_unloader"
   ]
 }

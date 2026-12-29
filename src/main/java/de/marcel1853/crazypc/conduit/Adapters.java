@@ -1,6 +1,9 @@
 package de.marcel1853.crazypc.conduit;
 
+import de.marcel1853.crazypc.core.init.ModItems;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Farbadapter eines Bündels, höchstens einer je Seite, gepackt in einen long: je Seite 5 Bit eigene Farbe + 1 und 5 Bit
@@ -35,5 +38,26 @@ final class Adapters {
         int to = other(be.adapters(), d);
         ConduitBlockEntity o = be.beside(d);
         return o != null && o.has(to) && own(o.adapters(), d.getOpposite()) == to && other(o.adapters(), d.getOpposite()) == type ? to : -1;
+    }
+
+    static void connect(ConduitBlockEntity be, Direction d, int own, int other) {
+        ConduitBlockEntity o = be.beside(d);
+        if (o == null || !be.has(own) || !o.has(other)) return;
+        be.adapters = with(be.adapters, d, own, other);
+        o.adapters = with(o.adapters, d.getOpposite(), other, own);
+        be.changed();
+        o.changed();
+    }
+
+    static void disconnect(ConduitBlockEntity be, Direction d, boolean drop) {
+        if (own(be.adapters, d) < 0) return;
+        be.adapters = without(be.adapters, d);
+        ConduitBlockEntity o = be.beside(d);
+        if (o != null) {
+            o.adapters = without(o.adapters, d.getOpposite());
+            o.changed();
+        }
+        if (drop && be.getLevel() != null) Block.popResource(be.getLevel(), be.getBlockPos(), new ItemStack(ModItems.CABLE_ADAPTER.get()));
+        if (!be.isRemoved()) be.changed();
     }
 }

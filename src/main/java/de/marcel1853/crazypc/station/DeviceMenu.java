@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.core.init.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -21,6 +22,8 @@ import java.util.Map;
 public class DeviceMenu extends AbstractContainerMenu {
     final BlockPos pos;   // auf dem Client unbekannt, dort zählt nur die Fensternummer
     private final @Nullable ServerPlayer player;   // nur auf dem Server
+    /** Gerät, das kein Block ist, z. B. eine Lok. */
+    private @Nullable Entity entity;
     private int tick;
     /** Eingaben, die nur dieses Fenster betreffen (z. B. der Text zum Verschlüsseln). */
     public final Map<Integer, String> memory = new HashMap<>();
@@ -37,6 +40,21 @@ public class DeviceMenu extends AbstractContainerMenu {
 
     public static void open(ServerPlayer player, BlockEntity be) {
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> new DeviceMenu(id, be.getBlockPos(), player), be.getBlockState().getBlock().getName()));
+    }
+
+    /** Fenster eines Fahrzeugs. */
+    public static <E extends Entity & DevicePanel> void open(ServerPlayer player, E entity) {
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> {
+            DeviceMenu m = new DeviceMenu(id, BlockPos.ZERO, player);
+            m.entity = entity;
+            return m;
+        }, entity.getDisplayName()));
+    }
+
+    /** Das Gerät hinter dem Fenster, solange es erreichbar ist. */
+    @Nullable DevicePanel panel(ServerPlayer p) {
+        if (entity != null) return entity.isAlive() && entity.level() == p.level() && p.distanceToSqr(entity) <= 64 * 64 ? (DevicePanel) entity : null;
+        return p.level().getBlockEntity(pos) instanceof DevicePanel d && p.distanceToSqr(Vec3.atCenterOf(pos)) <= 64 ? d : null;
     }
 
     void refresh() {
@@ -57,7 +75,7 @@ public class DeviceMenu extends AbstractContainerMenu {
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
-        if (player != null && tick++ % 10 == 0 && player.level().getBlockEntity(pos) instanceof DevicePanel p && player.connection.hasChannel(DevicePanel.State.TYPE)) {
+        if (player != null && tick++ % 10 == 0 && panel(player) instanceof DevicePanel p && player.connection.hasChannel(DevicePanel.State.TYPE)) {
             PacketDistributor.sendToPlayer(player, new DevicePanel.State(containerId, p.wikiPage(), build(p)));
         }
     }
@@ -69,6 +87,6 @@ public class DeviceMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return !(p instanceof ServerPlayer sp) || sp.level().getBlockEntity(pos) instanceof DevicePanel && p.distanceToSqr(Vec3.atCenterOf(pos)) <= 64;
+        return !(p instanceof ServerPlayer sp) || panel(sp) != null;
     }
 }

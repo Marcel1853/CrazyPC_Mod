@@ -44,7 +44,7 @@ public class ConduitBlockEntity extends BlockEntity {
     private int slots;
     private long blocked;
     private int sides;
-    private long adapters;
+    long adapters;
     private @Nullable BlockState facade;
     /** Einstellungen je Platz · 6 + Seite, nur wenn etwas eingestellt ist. */
     private final Map<Integer, ConnectorSettings> settings = new HashMap<>();
@@ -207,25 +207,12 @@ public class ConduitBlockEntity extends BlockEntity {
 
     /** Verbindet das eigene Kabel own an Seite d mit dem Kabel other im Nachbarbündel. */
     public void setAdapter(Direction d, int own, int other) {
-        ConduitBlockEntity o = beside(d);
-        if (o == null || !has(own) || !o.has(other)) return;
-        adapters = Adapters.with(adapters, d, own, other);
-        o.adapters = Adapters.with(o.adapters, d.getOpposite(), other, own);
-        changed();
-        o.changed();
+        Adapters.connect(this, d, own, other);
     }
 
     /** Nimmt den Adapter an Seite d aus beiden Bündeln; drop = als Item fallen lassen. */
     public void removeAdapter(Direction d, boolean drop) {
-        if (Adapters.own(adapters, d) < 0) return;
-        adapters = Adapters.without(adapters, d);
-        ConduitBlockEntity o = beside(d);
-        if (o != null) {
-            o.adapters = Adapters.without(o.adapters, d.getOpposite());
-            o.changed();
-        }
-        if (drop && level != null) Block.popResource(level, worldPosition, new ItemStack(ModItems.CABLE_ADAPTER.get()));
-        if (!isRemoved()) changed();
+        Adapters.disconnect(this, d, drop);
     }
 
     // ------------------------------------------------------------------ Einstellungen der Anschlüsse
@@ -292,7 +279,7 @@ public class ConduitBlockEntity extends BlockEntity {
         if (type == ConduitTypes.REDSTONE && level instanceof ServerLevel sl) RedstoneNetworks.wake(sl, worldPosition, d);
     }
 
-    private void changed() {
+    void changed() {
         setChanged();
         WiredNetworks.invalidate();
         if (level != null) {

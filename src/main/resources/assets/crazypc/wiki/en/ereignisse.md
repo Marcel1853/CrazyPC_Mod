@@ -37,6 +37,7 @@ With a name it waits for a specific one: `os.pullEvent("key")`.
 | `phone_ring`, `phone_message`, `phone_end` | the phone rings, someone writes, the call ended – see [Phone](telefon) |
 | `rail_cart`, `rail_cart_left` | a minecart drives over the track sensor or leaves it – see [Railroad](eisenbahn) |
 | `rail_stopped` | a minecart waits on the stop rail – see [Railroad](eisenbahn) |
+| `train_arrived`, `train_departed`, `train_stuck` | a train arrives, departs or cannot find its destination – see [Electric Trains](zuege) |
 | `rail_switch`, `rail_signal` | a switch or signal has changed – see [Railroad](eisenbahn) |
 | `player_enter`, `player_leave` | a player comes or leaves – see [Sensor Station](sensorstation) |
 | `terminate` | someone pressed Ctrl+T |

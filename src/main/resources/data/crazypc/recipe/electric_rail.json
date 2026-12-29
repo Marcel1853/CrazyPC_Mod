@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "N": "#c:ingots/nickel",
+    "T": "minecraft:rail",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "TTT",
+    "WNW",
+    "TTT"
+  ],
+  "result": {
+    "id": "crazypc:electric_rail",
+    "count": 6
+  }
+}

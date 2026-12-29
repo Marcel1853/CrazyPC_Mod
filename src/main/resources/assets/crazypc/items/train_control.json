@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "crazypc:block/train_v1/control"
+  }
+}

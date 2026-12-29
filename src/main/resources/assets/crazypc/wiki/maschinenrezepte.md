@@ -8,6 +8,7 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | 2 × Kupferstaub | Rohkupfer | 8 s |
 | 2 × Goldstaub | Rohgold | 8 s |
 | 2 × Eisenstaub | Roheisen | 8 s |
+| 2 × Nickelstaub | Rohnickel | 8 s |
 | 2 × Quarzstaub | Netherquarz | 5 s |
 | Quarzstaub | 4 × Sand | 8 s |
 | 2 × Silberstaub | Rohsilber | 8 s |
@@ -36,6 +37,9 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | CPU (Stufe 1) | 2 × Mikrochip, Platine (Stufe 1), Lötzinn | 8 s |
 | CPU (Stufe 2) | CPU (Stufe 1), 3 × Mikrochip, Platine (Stufe 2), Silberbarren | 12 s |
 | CPU (Stufe 3) | CPU (Stufe 2), 4 × Mikrochip, Platine (Stufe 3), Diamant | 20 s |
+| Stromabnehmer | Nickelbarren, 2 × Kupferbarren, Gummi | 5 s |
+| Elektromotor | 2 × Elektromagnet, 2 × Eisenplatte, 2 × Kleinteile, Platine (Stufe 1) | 10 s |
+| Elektromagnet | Nickelbarren, 4 × Kupferdraht | 6 s |
 | Grafikkarte (Stufe 1) | 2 × Mikrochip, Platine (Stufe 1), Lüfter, 2 × Kleinteile | 8 s |
 | Grafikkarte (Stufe 2) | Grafikkarte (Stufe 1), 3 × Mikrochip, Platine (Stufe 2), Kühlkörper | 12 s |
 | Grafikkarte (Stufe 3) | Grafikkarte (Stufe 2), 4 × Mikrochip, Platine (Stufe 3), Diamant | 20 s |

@@ -18,10 +18,13 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **GPS**-Bodenstationen für Computer, Roboter und Tablets
 - **Tastaturen** am Computer, am Kabel oder per Funk, mit Maus für eigene Spiele
 - **Eisenbahn**: Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles steuert dein Programm
+- **Elektrische Züge** (Beta, in den Einstellungen abschaltbar): eine Lok zum Selberfahren und eine Automatik-Lok, die dein eigenes `train.lua` ausführt, in sechs Formen mit sechs Waggons, mit Bahnhöfen, Fahrplan, Zugleitstelle, Beladern und Stromschienen
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
 
+![Roboter](docs/veroeffentlichung/galerie/11_robots.jpg)
+
 ## Alles auf einmal sehen: die Ausstellung
-Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 22 laufenden Computern und einem Rechenzentrum:
+Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 24 laufenden Computern und einem Rechenzentrum:
 
 ```
 /crazypc showcase
@@ -41,7 +44,7 @@ Die Programme sind Beispiele zum Abgucken: ein Spiel im Stil von Flappy Bird, Vi
 
 Beide Versionen können dasselbe; nur das Regal aus Gummibaumholz fehlt in 1.21.1, weil es dort in Minecraft noch keine Regale gibt. Installiere die passende Datei auf Client und Server. JEI und Simple Voice Chat werden unterstützt, sind aber nicht nötig.
 
-Das ist eine **Alpha-Version**. Sichere deine Welt vorher. Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
+Die elektrischen Züge sind noch **Beta**. Sichere deine Welt vor einem Update. Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
 
 ## Leistung
 Im Test liefen knapp 400 Computer, 75 Roboter und 24 Züge gleichzeitig mit 20 TPS: auf einem Ryzen 7 5700G mit 27 ms je Tick, auf einem kleinen Server mit Intel N150 mit 33 ms und kurzen Rucklern. Gemessen mit dem Entwicklungsstand für Minecraft 26.3. Alle Werte stehen im [Leistungstest](docs/LEISTUNGSTEST.md).

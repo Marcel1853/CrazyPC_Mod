@@ -157,7 +157,7 @@ public abstract class ComputerIO {
                 setPeripheral(SIDES[i], now != null && may == SecurityLevel.VIEW ? new ReadOnlyPeripheral(now) : now, fireEvents);
             }
         }
-        scanNetwork(level, fireEvents);
+        if (host.wired()) scanNetwork(level, fireEvents);
     }
 
     private void setPeripheral(String name, Peripheral now, boolean fireEvents) {

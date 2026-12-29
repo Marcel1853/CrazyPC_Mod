@@ -41,7 +41,7 @@ final class ConduitTests {
         c.energy.set(100_000);
         ConduitBlockEntity be = line(h, line, ConduitTypes.POWER);
         be.setBlocked(ConduitTypes.POWER, Direction.WEST, ConduitGeometry.NO_EXTRACT);
-        ComputerBlockEntity computer = TestRig.computer(h, pc, 9811);
+        ComputerBlockEntity computer = TestRig.computer(h, pc, 9110);
         int start = computer.energy.getAmountAsInt();
         h.runAfterDelay(10, () -> {
             h.assertTrue(c.energy.getAmountAsInt() == 100_000, "Powercell gibt trotz Sperre ab: " + c.energy.getAmountAsInt());
@@ -65,7 +65,7 @@ final class ConduitTests {
     /** Fenster: Knöpfe schalten nur die gewählte Leitung um; Schraubenschlüssel nimmt nur die angezielte Leitung heraus. */
     static void fenster(GameTestHelper h) {
         BlockPos line = new BlockPos(2, 1, 2);
-        TestRig.computer(h, new BlockPos(3, 1, 2), 9821);
+        TestRig.computer(h, new BlockPos(3, 1, 2), 9113);
         ConduitBlockEntity be = line(h, line, RED, ConduitTypes.POWER);
         Player p = h.makeMockPlayer(GameType.CREATIVE);
         Vec3 at = Vec3.atCenterOf(h.absolutePos(line));

@@ -3,15 +3,15 @@
   "category": "redstone",
   "key": {
     "2": "crazypc:circuit_board_2",
-    "C": "minecraft:chest",
     "P": "#c:plates/iron",
     "Q": "crazypc:computer",
     "S": "minecraft:piston",
+    "T": "minecraft:chest",
     "W": "#c:wires/copper"
   },
   "pattern": [
     "PQP",
-    "WCW",
+    "WTW",
     "S2S"
   ],
   "result": {

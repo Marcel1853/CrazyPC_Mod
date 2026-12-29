@@ -27,8 +27,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayDeque;
-import java.util.Iterator;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -66,10 +64,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     private @Nullable UUID owner;
     private volatile boolean chunkLoaded;
 
-    private record Mail(EnetNetwork.Message message, long expires) {
-    }
-
-    private final ArrayDeque<Mail> mailbox = new ArrayDeque<>();
+    private final RadioMail mailbox = new RadioMail();
 
     public RadioBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.RADIO.get(), pos, state);
@@ -201,7 +196,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
                 sl.setBlock(worldPosition, state.setValue(RadioBlock.ON, now), Block.UPDATE_ALL);
             }
         }
-        if (ticks % 40 == 0 && !mailbox.isEmpty()) deliverMail(sl);
+        if (ticks % 40 == 0 && mailbox.size() > 0 && isActive()) mailbox.deliver(this, sl.getGameTime());
     }
 
     private boolean take(int amount) {
@@ -227,27 +222,11 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
 
     @Override
     public void storeMail(EnetNetwork.Message m) {
-        if (level == null) return;
-        if (mailbox.size() >= MAIL_MAX) mailbox.poll();
-        mailbox.add(new Mail(m, level.getGameTime() + MAIL_TICKS));
+        if (level != null) mailbox.add(m, level.getGameTime());
     }
 
     public int mailCount() {
         return mailbox.size();
-    }
-
-    private void deliverMail(ServerLevel sl) {
-        if (!isActive()) return;
-        long now = sl.getGameTime();
-        for (Iterator<Mail> it = mailbox.iterator(); it.hasNext(); ) {
-            Mail mail = it.next();
-            if (mail.expires < now) {
-                it.remove();
-                continue;
-            }
-            // Briefe gehen immer an einen bestimmten Computer: zugestellt, sobald ihn einer bekommen hat
-            if (EnetNetwork.transmit(null, java.util.List.of(this), mail.message, false) > 0) it.remove();
-        }
     }
 
     // ------------------------------------------------------------------ Treibstoff (Ender-Sender)

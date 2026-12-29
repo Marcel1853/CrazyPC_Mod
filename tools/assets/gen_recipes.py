@@ -2,18 +2,15 @@
 
 Weg vom Rohstoff zum Computer: Erze und Harz → Mahlwerk, Ofen, Presse → Kleinteile und Platinen → Montageautomat → Chips und Bauteile.
 Bis zum Montageautomaten reicht die Werkbank. Ob sich alles herstellen lässt, prüft check_recipes.py.
+Die Holzrezepte (rubber_*) stammen aus Minecrafts Schwarzeiche und bleiben hier unangetastet, siehe design_wood.py.
 """
 import glob
 import json
 import os
 import sys
 
-from design_wood import recipes
-
 OUT = os.path.join(sys.argv[1], "data", "crazypc", "recipe")
 os.makedirs(OUT, exist_ok=True)
-for old in glob.glob(os.path.join(OUT, "*.json")):
-    os.remove(old)
 
 M, X = "minecraft:", "crazypc:"
 KEY = {  # Buchstaben in den Mustern unten
@@ -22,13 +19,14 @@ KEY = {  # Buchstaben in den Mustern unten
     "S": "#c:ingots/silver", "P": "#c:plates/iron", "W": "#c:wires/copper", "U": X + "rubber", "E": X + "plastic_sheet", "K": X + "small_parts",
     "H": X + "microchip", "1": X + "circuit_board_1", "2": X + "circuit_board_2", "3": X + "circuit_board_3", "Z": X + "solder"}
 names = set()
+extra = {}   # kommt in jedes Rezept, z. B. Bedingungen
 
 
 def write(name, obj):
     assert name not in names, name
     names.add(name)
     with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=2)
+        json.dump({**extra, **obj}, f, indent=2)
         f.write("\n")
 
 
@@ -67,11 +65,11 @@ def machine(kind, name, items, count=1, time=100, result=None):
 
 
 # ================ Rohstoffe ================
-for m in ("tin", "silver"):
+for m in ("tin", "silver", "nickel"):
     smelt(f"{m}_ingot_from_raw", f"#c:raw_materials/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_ore", f"#c:ores/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", f"{m}_ingot")
-for m in ("tin", "silver"):                                                          # Nuggets wie bei Eisen und Gold
+for m in ("tin", "silver", "nickel"):                                                          # Nuggets wie bei Eisen und Gold
     shaped(f"{m}_ingot_from_nuggets", ["QQQ", "QQQ", "QQQ"], result=f"{m}_ingot", category="misc", Q=f"#c:nuggets/{m}")
     shapeless(f"{m}_nugget", [f"#c:ingots/{m}"], 9)
 for m in ("iron", "copper", "gold"):
@@ -80,7 +78,7 @@ smelt("silicon", "#c:dusts/quartz", "silicon")
 smelt("rubber", "rubber_resin", "rubber", 0.2, blast=False)
 
 # ---- Mahlwerk: verdoppelt Erze
-for m in ("iron", "copper", "gold", "tin", "silver"):
+for m in ("iron", "copper", "gold", "tin", "silver", "nickel"):
     machine("crusher", f"{m}_dust", [(f"#c:raw_materials/{m}", 1)], 2, 160)
 machine("crusher", "coal_dust", [(M + "coal", 1)], 2, 80)
 machine("crusher", "coal_dust_from_charcoal", [(M + "charcoal", 1)], 2, 80, "coal_dust")
@@ -99,8 +97,6 @@ machine("extractor", "rubber_resin", [("#crazypc:rubber_logs", 1)], 1, 160)
 
 # ---- Zwischenteile von Hand
 shaped("resin_knife", [" I", "T "], T=M + "stick", category="equipment")
-for wood_name, wood_recipe in recipes().items():                                 # Bretter, Treppen, Türen … aus Gummibaumholz
-    write(wood_name, wood_recipe)
 shapeless("plastic_granulate", ["rubber_resin", "#c:dusts/coal"], 2)
 shapeless("small_parts", ["W", "W", "E", "R"], 4)
 shaped("circuit_board_1", ["KZK", "WWW", "EEE"], category="misc")
@@ -209,6 +205,23 @@ shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
 shaped("rail_stop", ["PpP", "KTK", "P1P"], T=M + "rail")
 shaped("rail_signal", ["PgP", "WHW", " I "])
 
+# ---- Elektrische Züge: brauchen Nickel; in den Einstellungen abschaltbar
+extra = {"neoforge:conditions": [{"type": "crazypc:trains_enabled"}]}
+machine("assembler", "electromagnet", [("#c:ingots/nickel", 1), ("W", 4)], 1, 120)
+machine("assembler", "electric_motor", [("electromagnet", 2), ("P", 2), ("K", 2), ("1", 1)], 1, 200)
+machine("assembler", "current_collector", [("#c:ingots/nickel", 1), (M + "copper_ingot", 2), ("U", 1)], 1, 100)
+shaped("locomotive", ["PHP", "BFB", "ACA"], B="power_cell", F=M + "furnace_minecart", A="electric_motor", C="current_collector")
+shaped("auto_locomotive", ["PQP", "BFB", "ACA"], Q="computer", B="power_cell", F=M + "furnace_minecart", A="electric_motor", C="current_collector")
+shaped("wagon", ["PTP", "PTP", "KFK"], T="#c:chests/wooden", F=M + "minecart")
+shaped("coupler", ["  P", " I ", "P  "], category="equipment")
+shaped("electric_rail", ["TTT", "WNW", "TTT"], 6, T=M + "rail", N="#c:ingots/nickel")
+shaped("fast_rail", ["TNT", "TMT", "TNT"], 4, T="electric_rail", N="#c:ingots/nickel", M="electromagnet")
+shaped("station_rail", ["PNP", "KTK", "P1P"], T="electric_rail", N="#c:ingots/nickel")
+shaped("train_control", ["PgP", "2H2", "PNP"], N="#c:ingots/nickel")
+shaped("cart_loader", ["PoP", "KMK", "P1P"], o=M + "hopper", M="electromagnet")
+shaped("cart_unloader", ["P1P", "KMK", "PoP"], o=M + "hopper", M="electromagnet")
+extra = {}
+
 # ================ Leitungen ================
 shaped("network_cable_white", ["UUU", "WWW", "UUU"], 8)
 shaped("power_cable", ["UUU", "CRC", "UUU"], 8)
@@ -259,4 +272,18 @@ shaped("gps_rail", ["bCb", "bWb", "bCb"], 4)
 shaped("gps_mast", ["b b", " I ", "b b"], 8)
 shaped("gps_head", ["P3P", "pXp", "PGP"])
 shaped("gps_segment", ["PPP", "CWC"], 8)
+
+# ================ Roboter ================
+shaped("robot", ["PQP", "WTW", "S2S"], S=M + "piston", Q="computer", T=M + "chest")
+shaped("robot_battery", ["ESE", "X1X", "ESE"])
+shaped("robot_radio", ["ELE", "H1H", "ESE"])
+shaped("robot_chunks", ["EYE", "H3H", "ESE"], Y=M + "ender_eye")
+shaped("robot_sensor", ["EQE", "H1H", "ESE"], Q=M + "spyglass")
+
+# Rezepte, die es hier nicht mehr gibt, verschwinden; Holz bleibt
+for old in glob.glob(os.path.join(OUT, "*.json")):
+    name = os.path.basename(old)[:-5]
+    if name not in names and not name.startswith(("rubber_", "stripped_rubber_")):
+        os.remove(old)
+        print("entfernt:", name)
 print("Rezepte fertig:", len(names))

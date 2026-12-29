@@ -38,3 +38,6 @@ verschieben.
 - `roboter_block_entwurf.bbmodel` – sechs Entwürfe für den Roboter in Blockform: Würfel, Kapsel, Rahmen, Werkzeugkiste, Mini-Tower, Zweiteiler (noch nichts davon eingebaut)
 - `roboter_block2_entwurf.bbmodel` – Roboter in Blockform im Stil der Computer: Bildschirm, Augen, Pult, Achtkant; dazu „Augen“ mit steckbaren Modulen links, rechts und hinten (noch nichts davon eingebaut)
 - `roboter.bbmodel` – **ausgewählte Form** für den Roboter: Bildschirm mit Gesicht (bereit, Arbeit, Akku fast leer, Fehler, aus; „CrazyOS“ wird nicht benutzt) und Module Funk, Chunk-Loader, Sensor, Akku; `tools/assets/design_robot.py` baut daraus die Spielmodelle (bisher Gehäuse, Gesichter und Akku-Modul). Werkzeuge sind im Spiel die echten Items
+- `zug.bbmodel` – beide Loks (mit Sitz und Automatik-Lok), Kupplungsstange, Zugleitstelle, Belader, Entlader und Schienen, erzeugt aus `design_train.py`
+- `zug_aussehen.bbmodel` – die sechs wählbaren Aussehen: Automatik-Loks, Loks mit Sitz und Waggons, erzeugt aus `design_train.py` (`train_kit.py`, `train_looks.py`, `train_wagons.py`)
+- `zug_entwurf.bbmodel` – die 21 Entwürfe, aus denen gewählt wurde (im Spiel sind A, C, E, I, Q und R), erzeugt aus `entwurf_zuege.py` und `entwurf_zuege_2.py`

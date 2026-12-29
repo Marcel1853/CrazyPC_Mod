@@ -2,7 +2,21 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 28.12.2026, Version 0.0.4.
+Stand: 29.12.2026, Version 0.1.0.
+
+## Züge (Beta, neu in 0.1.0)
+
+- [ ] **Züge abschalten:** Einstellungen, Seite „Züge (Beta)“. Verschwindet alles, was verschwinden soll?
+- [ ] **Aussehen wählen:** Lok oder Waggon in die Hand, Rechtsklick in die Luft öffnet das Fenster, Schleichen + Mausrad wechselt sofort. Passt die Bedienung?
+- [ ] **Waggons:** hinter die Lok stellen, ankuppeln, Laderaum mit Rechtsklick. In den Personenwagen zu zweit einsteigen
+- [ ] **Automatik-Lok:** auf ein Gleis mit zwei Bahnhofsschienen stellen. Fährt sie von allein, hält sie, dreht sie am Ende um? Gefallen Aussehen und Fenster?
+- [ ] **Automatik-Lok programmieren:** am PC `edit disk/train.lua` schreiben, das Medium über „Programm öffnen“ in die Lok stecken, Start drücken, Logs ansehen
+- [ ] **Lok mit Sitz:** Loren mit der Kupplung anhängen, mit W und S fahren. Passen Tempo, Bremsen und der mitgedrehte Blick in Kurven?
+- [ ] **Bahnhof:** Belader und Entlader neben das Gleis stellen, Kistenlore davor halten lassen
+- [ ] **Zugleitstelle und Fahrplan:** Zug im Fenster losschicken, danach mit `zug plan` am Computer
+- [ ] **Strom:** Reicht der Akku? Lädt die Stromschiene unterwegs? Gefällt das Tempo der Schnellfahrschiene?
+- [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
+- [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
 
 ## Neu in 0.0.4, allein testbar
 

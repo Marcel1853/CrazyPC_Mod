@@ -99,6 +99,7 @@ public final class WikiPages {
             }
             String[] parts = line.split("\\|");
             String id = parts[0].strip(), title = parts.length > 1 ? parts[1].strip() : id;
+            if (id.equals("zuege") && !de.marcel1853.crazypc.train.TrainSwitch.on()) continue;
             String icon = parts.length > 2 ? parts[2].strip() : null;
             List<String> src = read(id + ".md");
             if (src.isEmpty()) src = List.of("# " + title, tr("wiki.crazypc.missing"));

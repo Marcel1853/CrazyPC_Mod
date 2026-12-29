@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "M": "crazypc:electromagnet",
+    "N": "#c:ingots/nickel",
+    "T": "crazypc:electric_rail"
+  },
+  "pattern": [
+    "TNT",
+    "TMT",
+    "TNT"
+  ],
+  "result": {
+    "id": "crazypc:fast_rail",
+    "count": 4
+  }
+}

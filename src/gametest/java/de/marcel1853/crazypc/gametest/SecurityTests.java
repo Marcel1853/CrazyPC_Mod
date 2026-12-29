@@ -253,7 +253,7 @@ final class SecurityTests {
         boolean[] down = {false};
         h.succeedWhen(() -> {
             var meter = (de.marcel1853.crazypc.station.PowerMeter) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(4, 1, 2)));
-            if (!down[0] && meter.saveWithoutMetadata(h.getLevel().registryAccess()).toString().contains("Limit:77,")) {
+            if (!down[0] && meter.saveWithoutMetadata(h.getLevel().registryAccess()).toString().matches("(?s).*Limit:7[78],.*")) {   // die 77 steht oft nur einen Tick lang
                 down[0] = true;
                 lock.put(other, SecurityLevel.VIEW);
             }

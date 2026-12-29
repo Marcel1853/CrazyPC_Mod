@@ -209,6 +209,7 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
     }
 
     private Component status() {
+        if (!TrainSwitch.on()) return Component.translatable("message.crazypc.trains_off");
         String to = driver.target();
         Component state = Component.translatable("message.crazypc.train." + driver.state());
         int kmh = (int) Math.round(train.speed() * 72), percent = (int) (energy * 100L / CAPACITY);

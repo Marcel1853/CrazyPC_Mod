@@ -136,7 +136,7 @@ public final class Train {
             derail();
             return false;
         }
-        double want = loco.driver.want(level);
+        double want = TrainSwitch.on() ? loco.driver.want(level) : 0;
         if (want > 0 && !loco.pay(want, wagons.size())) want = 0;
         look(level, speed * speed / (2 * BRAKE) + 3);
         double top = level.getBlockState(path.railAt(pos)).is(ModTrains.FAST_RAIL.get()) ? want : Math.min(want, SPEED);

@@ -85,6 +85,8 @@ def main():
             data = {"parent": "crazypc:" + parent, **data}
         else:
             display.update(background="crazypc:block/computer_v2_pcb", show_toast=False, announce_to_chat=False)
+        if name == "train":   # in den Einstellungen abschaltbar
+            data = {"neoforge:conditions": [{"type": "crazypc:trains_enabled"}], **data}
         write(OUT + name + ".json", data)
         for t, title, text in ((texts[0], title_de, text_de), (texts[1], title_en, text_en)):
             t[key + ".title"], t[key + ".description"] = title, text

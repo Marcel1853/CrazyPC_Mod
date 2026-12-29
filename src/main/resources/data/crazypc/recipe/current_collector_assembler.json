@@ -1,4 +1,9 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
   "type": "crazypc:assembler",
   "ingredients": [
     {

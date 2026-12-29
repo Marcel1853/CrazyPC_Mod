@@ -1,7 +1,9 @@
-# Elektrische Züge
+# Elektrische Züge (Beta)
 Eine Lok mit Akku, die Loren zieht. Du fährst selbst oder lässt dein Programm fahren.
 
 @items crazypc:locomotive crazypc:auto_locomotive crazypc:wagon crazypc:coupler crazypc:station_rail crazypc:electric_rail crazypc:fast_rail crazypc:train_control crazypc:cart_loader crazypc:cart_unloader
+
+> Hinweis: Die Züge sind noch **Beta** und können sich ändern. Wer sie nicht möchte, schaltet sie in den [Einstellungen](einstellungen) unter „Züge (Beta)“ ab.
 
 ## Der erste Zug
 1. Lege Schienen und stelle die **Lok** darauf. Vorn ist, wohin du schaust.

@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.core.init;
 
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.computer.ProgramMedia;
+import de.marcel1853.crazypc.train.TrainSwitch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -55,8 +56,8 @@ public final class ModTabs {
         tab("devices", """
                 printer phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
         tab("railroad", """
-                locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader
-                rail_switch rail_sensor rail_stop rail_signal""");
+                rail_switch rail_sensor rail_stop rail_signal
+                locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader""");
         tab(REST, "crusher press assembler extractor");
     }
 
@@ -69,7 +70,7 @@ public final class ModTabs {
             CreativeModeTab.Builder b = CreativeModeTab.builder().title(Component.translatable("itemGroup.crazypc." + name))
                     .icon(() -> new ItemStack(all().get(ids.getFirst()).get()))
                     .displayItems((params, out) -> {
-                        items(name).forEach(i -> out.accept(i.get()));
+                        items(name).stream().map(i -> new ItemStack(i.get())).filter(s -> TrainSwitch.on() || !TrainSwitch.isTrainItem(s)).forEach(out::accept);
                         if (!name.equals("main")) return;
                         // Medien mit fertigen Programmen (sonst nur im Datenbunker)
                         for (String p : ProgramMedia.DEMOS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));

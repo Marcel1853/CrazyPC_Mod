@@ -59,6 +59,7 @@ The address can be a Pastebin code, a GitHub page or simply `user/project/file.l
 | `musik [file]` | music player, needs a [sound card](soundkarte) |
 | `gps`, `gps send` | show the position, transmit the signal of the [GPS station](gps) |
 | `roboter new`, `roboter status`, `roboter drive` | programs, data and remote control for the [robot](roboter) |
+| `zug`, `zug to`, `zug plan`, `zug stop` | show trains, send them off and give them timetables, see [Electric Trains](zuege) |
 | `tv senden <frequency>` / `tv <frequency>` | send and watch moving pictures by radio, see [broadcast](broadcast) |
 | `tuer [autostart]` | controls card readers and keypads, see [Keycard and Keypad](tueren) |
 | `drucken <file> [copies]`, `faxen <number> <file>` | prints or faxes a file, see [Printer and Fax](drucker) |

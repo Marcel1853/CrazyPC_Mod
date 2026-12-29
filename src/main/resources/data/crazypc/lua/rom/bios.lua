@@ -410,16 +410,19 @@ setmetatable(_G, {__index = function(_, name)
   return rawget(_G, name)
 end})
 
--- Roboter: kein CrazyOS, nur robot.lua vom Medium. Die Ausgaben bleiben danach stehen
-if robot then
-  local finish = robot.finish
-  robot.finish = nil
-  local path = "robot.lua"
+-- Roboter und Automatik-Lok: kein CrazyOS, nur robot.lua oder train.lua vom Medium. Die Ausgaben bleiben danach stehen
+if robot or train then
+  local name, api = robot and "robot" or "train", robot or train
+  local finish = api.finish
+  api.finish = nil
+  local path = name .. ".lua"
   for extension in pairs(os.languages()) do
-    if not fs.exists(path) and fs.exists("robot." .. extension) then path = "robot." .. extension end
+    if not fs.exists(path) and fs.exists(name .. "." .. extension) then path = name .. "." .. extension end
   end
   local ok = false
-  if fs.exists(path) then ok = os.run({}, path) else printError(tr("Auf dem Medium fehlt die Datei robot.lua")) end
+  if fs.exists(path) then ok = os.run({}, path)
+  elseif robot then printError(tr("Auf dem Medium fehlt die Datei robot.lua"))
+  else printError(tr("Auf dem Medium fehlt die Datei train.lua")) end
   finish(ok)
   term.setTextColor(colors.lightGray)
   if ok then print(tr("Programm beendet")) end

@@ -44,6 +44,8 @@ public final class ModMenus {
             MENUS.register("expansion_unit", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.expansion.ExpansionMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.robot.RobotMenu>> ROBOT =
             MENUS.register("robot", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.robot.RobotMenu(id, inv)));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.train.LocoMenu>> LOCOMOTIVE =
+            MENUS.register("locomotive", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.train.LocoMenu(id, inv)));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.station.LockerMenu>> LOCKER =
             MENUS.register("player_locker", () -> IMenuTypeExtension.create((id, inv, buf) -> new de.marcel1853.crazypc.station.LockerMenu(id, inv)));
     /** Einfache Gerätefenster: Chat-Gerät, Sensor-Station, Stromzähler, Rechen-Beschleuniger. */

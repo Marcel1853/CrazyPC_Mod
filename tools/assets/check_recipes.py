@@ -11,7 +11,7 @@ import sys
 
 RES = sys.argv[1]
 D = os.path.join(RES, "data")
-FOUND = {"rubber_log", "stripped_rubber_log", "rubber_leaves", "rubber_sapling", "tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "raw_tin", "raw_silver"}
+FOUND = {"rubber_log", "stripped_rubber_log", "rubber_leaves", "rubber_sapling", "tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "raw_tin", "raw_silver", "nickel_ore", "deepslate_nickel_ore", "raw_nickel"}
 NO_RECIPE = {"chunk_anchor", "creative_energy", "creative_computer", "broken_part", "printout"} | {"broken_" + k for k in ("ram", "hdd", "ssd", "nvme", "gpu", "sound_card", "fan", "heatsink", "water_block")} | {"creative_" + k for k in ("cpu", "ram", "storage", "gpu", "sound_card", "cooler")}                  # Beute, Kreativmodus, kaputtes Teil
 items = {os.path.basename(p)[:-5] for p in glob.glob(f"{RES}/assets/crazypc/items/*.json")}
 

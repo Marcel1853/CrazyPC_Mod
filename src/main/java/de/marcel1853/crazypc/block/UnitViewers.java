@@ -1,5 +1,7 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.network.KeyboardPayload;
 import de.marcel1853.crazypc.core.init.ModTriggers;
 import de.marcel1853.crazypc.network.TerminalPayload;
 import de.marcel1853.crazypc.security.Security;
@@ -35,6 +37,38 @@ final class UnitViewers {
 
     boolean isEmpty() {
         return ids.isEmpty();
+    }
+
+    /** CrazyOS öffnen; wer nur zusehen darf, bekommt es ohne Bedienung. */
+    void openTerminal(ServerPlayer player) {
+        if (unit.program() != null) {
+            unit.owner.openWindow(player);
+            return;
+        }
+        boolean use = Security.allowed(player, unit.owner.ownerPos());
+        if (!use && !Security.maySee(player, unit.owner.ownerPos())) {
+            Security.deny(player);
+            return;
+        }
+        Computer c = unit.getComputer();
+        if (use) c.language = player.clientInformation().language();
+        if (use && !c.isOn()) c.powerOn();
+        de.marcel1853.crazypc.tablet.TabletBattery.closed(player.getUUID());   // das Tablet meldet sich gleich selbst wieder an
+        add(player);
+        PacketDistributor.sendToPlayer(player, UnitStats.payload(unit, true, !use));
+    }
+
+    /** Tippmodus: ohne Fenster. */
+    void openTyping(ServerPlayer player) {
+        if (unit.program() != null) {
+            unit.owner.openWindow(player);
+            return;
+        }
+        if (!Security.check(player, unit.owner.ownerPos())) return;
+        unit.getComputer().language = player.clientInformation().language();
+        if (!unit.getComputer().isOn()) unit.getComputer().powerOn();
+        add(player);
+        PacketDistributor.sendToPlayer(player, new KeyboardPayload(unit.owner.ownerPos(), unit.slot), UnitStats.payload(unit, false, false));
     }
 
     /** Schickt allen das Bild; wer weggegangen ist, fällt aus der Liste. */

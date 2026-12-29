@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/nickel",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:copper_ingot",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:rubber",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:current_collector",
+    "count": 1
+  },
+  "time": 100
+}

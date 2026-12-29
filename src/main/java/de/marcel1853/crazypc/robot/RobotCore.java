@@ -147,7 +147,7 @@ public final class RobotCore implements ProgramHost {
     // ------------------------------------------------------------------ Programm vom Medium
 
     /** Fest eingebaut. Der Kreativ-Kühler steht für: wird nicht warm. */
-    private static final Hardware BUILT_IN = new Hardware(PartKind.CPU_1, List.of(PartKind.RAM_2), null, -1, List.of(PartKind.CREATIVE_COOLER),
+    public static final Hardware BUILT_IN = new Hardware(PartKind.CPU_1, List.of(PartKind.RAM_2), null, -1, List.of(PartKind.CREATIVE_COOLER),
             List.of(), List.of(), null, -1, List.of());
 
     @Override

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "N": "#c:ingots/nickel",
+    "P": "#c:plates/iron",
+    "T": "crazypc:electric_rail"
+  },
+  "pattern": [
+    "PNP",
+    "KTK",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:station_rail"
+  }
+}

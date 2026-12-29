@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:electromagnet",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:electric_motor",
+    "count": 1
+  },
+  "time": 200
+}

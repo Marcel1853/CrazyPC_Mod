@@ -31,15 +31,16 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **Büro und Kommunikation:** Drucker, Fax, Telefon, Tablet und ein Chat-Gerät, die deine Programme benutzen können.
 - **Türen und Zutritt:** Kartenleser, Keycards und Nummernpad.
 - **Eisenbahn:** Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles von deinem Programm gesteuert.
+- **Elektrische Züge (Beta):** eine Lok zum Selberfahren und eine programmierbare Automatik-Lok, in sechs Formen mit sechs passenden Waggons, dazu Bahnhöfe, Fahrpläne, Stromschienen, Belader und Entlader. In den Einstellungen abschaltbar.
 - **Kühlung für Große:** Pumpen, Radiatoren, Tanks und Kühlflüssigkeit für ganze Serverräume.
 - **Erfolge:** Über 30 Stück führen dich vom ersten Zinnerz bis zum eigenen Rechenzentrum.
 - **Ausstellung:** `/crazypc showcase` baut eine Ausstellung mit allen Blöcken und laufenden Beispielprogrammen (braucht Operator-Rechte und eine leere, ebene Fläche).
 
 ## Gut zu wissen
-- Das ist eine **Alpha-Version**. Sichere deine Welt vorher.
+- Die elektrischen Züge sind noch **Beta** und können sich ändern. Alles andere ist fertig nutzbar; eine Sicherung deiner Welt vor einem Update ist trotzdem sinnvoll.
 - Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
 - Die Maschinenrezepte stehen im Wiki im Spiel und in JEI (optional).
-- Mehrere Spieler auf einem Server sind bisher nur automatisch getestet.
+- Mehrspieler ist bisher mit zwei Spielern auf einem Server getestet.
 - **Internet:** Computer können Textdateien laden, wenn ein Spieler das auslöst (`import`, `pastebin`, `wget`, `http.get`). Erlaubt sind ab Werk nur Pastebin und GitHub, über https und nur lesend. CrazyPC sendet keine Nutzungsdaten. Serverbetreiber können das abschalten oder die Liste ändern.
 - **Leistung:** Im Test liefen knapp 400 Computer und 75 Roboter gleichzeitig mit 20 TPS, auf einem Ryzen 7 5700G und mit kurzen Rucklern auch auf einem kleinen Server mit Intel N150 (Entwicklungsstand für 26.3). Alle Werte: [Leistungstest](https://github.com/Marcel1853/CrazyPC_Mod/blob/master/docs/LEISTUNGSTEST.md).
 - **KI-Hinweis:** Große Teile von Code, Texturen, Modellen und Texten sind mit KI (Claude Opus 5.6 von Anthropic, über Claude Code) entstanden, angeleitet und getestet vom Autor.

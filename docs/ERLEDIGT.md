@@ -4,7 +4,41 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 27.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 29.12.2026 – Sechs Loks zum Aussuchen und Waggons
+
+- [x] Beide Loks in sechs Formen: Kasten, Güterlok, Pritschenlok, Dampflok, Retro-Diesel, Schneepflug (`train/TrainLook`, `client/TrainModels`). Der Fahrerplatz der Lok mit Sitz ist immer offen
+- [x] Aussehen vor dem Setzen wählen: Rechtsklick in die Luft öffnet ein Fenster mit Bildern (Zahlentasten 1 bis 6), Schleichen + Mausrad wechselt ohne Fenster (`client/TrainLookScreen`). Beim Abbauen bleibt das Aussehen im Item
+- [x] Sechs passende Waggons mit je 54 Lagerplätzen: Kastenwagen, Containerwagen, Flachwagen, Kohlewagen, Personenwagen mit zwei Sitzen, Dienstwagen (`train/Wagon`)
+- [x] Rezept, Wiki, Ausstellungsstand, Spieltests `zug_waggons` und `zug_aussehen`, Blockbench-Datei `zug_aussehen.bbmodel`
+- [x] Züge sind Beta und in den Einstellungen abschaltbar (`train/TrainSwitch`, `client/TrainListing`, Bedingung `crazypc:trains_enabled` in den Rezepten): Aus nimmt sie aus Rezepten, Kreativinventar, JEI, Wiki und Blueprint, vorhandene Züge bleiben stehen. Spieltest `zug_schalter`
+- [x] Version 0.1.0, erste normale Veröffentlichung statt Alpha
+
+## 28.12.2026 – Elektrische Züge (Eisenbahn, Stufe 3 bis 6)
+
+- [x] Elektrische Lok mit Sitz: Akku mit 200.000 FE, zieht bis zu 12 Loren, fährt von Hand, zum Ziel oder nach Fahrplan (`train/Locomotive`, `Train`, `TrainDriver`)
+- [x] Automatik-Lok ohne Sitz: fährt allein alle Bahnhöfe ab, eigenes Fenster, führt `train.lua` von einem Medium aus (`train/LocoComputer`, `TrainApi`; Fenster mit Logs teilt sie sich mit dem Roboter: `robot/LogMenu`, `client/LogScreen`)
+- [x] Beide Loks im Stil des Roboters, ohne Gesicht: Schiefergrau, violette Linie, Bildschirm mit Fahrtpfeilen, Akkumodule; Lok mit Sitz ohne Dach (`tools/assets/train_kit.py`)
+- [x] Zug und Computer schicken sich über die Zugleitstelle Nachrichten (`train_message`)
+- [x] Kupplung, Stromschiene, Schnellfahrschiene, Bahnhofsschiene mit Ladestelle, Zugleitstelle, Belader und Entlader
+- [x] Chunk-Loader-Modul in der Lok, Position über `getTrain()` und `train.getInfo()`
+- [x] Nickelerz, Elektromagnet, Elektromotor und Stromabnehmer mit Rezepten, zwei neue Erfolge
+- [x] Programm `zug`, Blueprint-Bausteine, Wiki-Seite „Elektrische Züge“, Ausstellungsstand mit beiden Loks
+- [x] Eigenes Testprofil „CrazyPC Züge“, Paket und Server zum Zeigen bleiben auf 0.0.4
+- [x] Spieltests `zug_fahren`, `zug_strecke`, `zug_programm`, `zug_auto`
+
+## 28.12.2026 – To-do-Liste abgearbeitet
+
+- [x] Ausstellung: zwei neue Stände am Eingang (Mikrofon, Mikrofonständer, Turmbox, Erweiterungsblock; Roboter mit Rundgang und GPS-Bodenstation), Sicherheitskarten im Fass, neue Demos `mikrofon`, `robot`, `gpssender`
+- [x] Mit echten fremden Mods geprüft: rund 1.700 Geräteblöcke aus 21 Mods des Modpacks (1.21.1) und Powah, Iron Chests, Jumbo Furnace (26.3) ausgelesen, Item-Pipe und Computer räumen in fremden Truhen. Die Tests `fremde_bloecke` und `fremde_lager` prüfen das, sobald Mods in `run-gametest/mods` liegen
+- [x] Dabei gefunden: Powah für 1.21.1 meldete bei Furnator, Magmator und Solarpanel keine Leistung (`getGeneration`, `maxGeneration`), behoben
+- [x] Jeder Spieltest hat eigene Laufwerksnummern
+- [x] GitHub baut und testet beide Versionen selbst, ohne Cache
+- [x] Rezept-Erzeuger kennt die Roboterrezepte und lässt die Holzrezepte in Ruhe
+- [x] Alle Java-Dateien haben höchstens 400 Zeilen
+- [x] Bilder von Robotern und GPS-Station für Galerie und README
+- [x] Testserver zeigt die richtige Version an
 
 ## GPS über Computer und Funkmast (Marcel, 27.12.2026)
 

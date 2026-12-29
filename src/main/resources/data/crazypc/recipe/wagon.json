@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": "minecraft:minecart",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "T": "#c:chests/wooden"
+  },
+  "pattern": [
+    "PTP",
+    "PTP",
+    "KFK"
+  ],
+  "result": {
+    "id": "crazypc:wagon"
+  }
+}

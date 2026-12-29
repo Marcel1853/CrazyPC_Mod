@@ -16,13 +16,13 @@ public final class Terminal {
     };
     public static final int WHITE = 0, BLACK = 15;
 
-    private int width, height;
-    private char[][] text;
-    private byte[][] fg, bg;
-    private int cursorX, cursorY;
-    private boolean cursorBlink;
-    private int curFg = WHITE, curBg = BLACK;
-    private boolean color;
+    int width, height;
+    char[][] text;
+    byte[][] fg, bg;
+    int cursorX, cursorY;
+    boolean cursorBlink;
+    int curFg = WHITE, curBg = BLACK;
+    boolean color;
     private boolean dirty = true;
     private int version;
     /** Pixelebene der Grafikkarte (nur wenn ein Programm Pixel zeichnet). */
@@ -274,7 +274,7 @@ public final class Terminal {
     }
 
     /** Liefert und löscht das Änderungs-Flag. */
-    private void touch() {
+    void touch() {
         dirty = true;
         version++;
     }
@@ -338,82 +338,19 @@ public final class Terminal {
     }
 
     public synchronized void writeText(FriendlyByteBuf buf) {
-        buf.writeVarInt(width);
-        buf.writeVarInt(height);
-        buf.writeVarInt(cursorX + 1);
-        buf.writeVarInt(cursorY + 1);
-        buf.writeBoolean(cursorBlink);
-        buf.writeBoolean(color);
-        buf.writeByte(curFg);
-        for (int y = 0; y < height; y++) {
-            buf.writeUtf(new String(text[y]), 4096);
-            byte[] colors = new byte[width];
-            for (int x = 0; x < width; x++) colors[x] = (byte) ((fg[y][x] << 4) | (bg[y][x] & 15));
-            buf.writeByteArray(colors);
-        }
+        TerminalData.write(this, buf);
     }
 
     public synchronized void readText(FriendlyByteBuf buf) {
-        int w = buf.readVarInt(), h = buf.readVarInt();
-        if (w != width || h != height || text == null) {
-            width = w;
-            height = h;
-            text = new char[h][w];
-            fg = new byte[h][w];
-            bg = new byte[h][w];
-        }
-        cursorX = buf.readVarInt() - 1;
-        cursorY = buf.readVarInt() - 1;
-        cursorBlink = buf.readBoolean();
-        color = buf.readBoolean();
-        curFg = buf.readByte();
-        for (int y = 0; y < h; y++) {
-            String line = buf.readUtf(4096);
-            byte[] colors = buf.readByteArray(4096);
-            for (int x = 0; x < w; x++) {
-                text[y][x] = x < line.length() ? line.charAt(x) : ' ';
-                int c = x < colors.length ? colors[x] & 0xFF : 0x0F;
-                fg[y][x] = (byte) (c >> 4);
-                bg[y][x] = (byte) (c & 15);
-            }
-        }
-        touch();
+        TerminalData.read(this, buf);
     }
 
     /** Kompakte Textform für NBT (Zeilen + Farben als Hex). */
     public synchronized String toSaveString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(width).append(',').append(height).append(',').append(color ? 1 : 0).append('\n');
-        for (int y = 0; y < height; y++) {
-            sb.append(text[y]).append('\n');
-            for (int x = 0; x < width; x++) sb.append(Character.forDigit(fg[y][x], 16)).append(Character.forDigit(bg[y][x], 16));
-            sb.append('\n');
-        }
-        return sb.toString();
+        return TerminalData.save(this);
     }
 
     public synchronized void fromSaveString(String s) {
-        try {
-            String[] lines = s.split("\n", -1);
-            String[] head = lines[0].split(",");
-            int w = Integer.parseInt(head[0]), h = Integer.parseInt(head[1]);
-            color = head[2].equals("1");
-            width = w;
-            height = h;
-            text = new char[h][w];
-            fg = new byte[h][w];
-            bg = new byte[h][w];
-            for (int y = 0; y < h; y++) {
-                String t = lines[1 + y * 2], c = lines[2 + y * 2];
-                for (int x = 0; x < w; x++) {
-                    text[y][x] = x < t.length() ? t.charAt(x) : ' ';
-                    fg[y][x] = (byte) Character.digit(c.charAt(x * 2), 16);
-                    bg[y][x] = (byte) Character.digit(c.charAt(x * 2 + 1), 16);
-                }
-            }
-            touch();
-        } catch (RuntimeException e) {
-            resize(width, height);
-        }
+        TerminalData.load(this, s);
     }
 }

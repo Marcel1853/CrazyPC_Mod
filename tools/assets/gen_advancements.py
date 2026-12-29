@@ -25,6 +25,8 @@ LIST = {
     # Rohstoffe und Maschinen
     "tin": ("root", "raw_tin", T, "Kein Dosenfutter", "Baue Zinnerz ab", "Not Canned Food", "Mine tin ore", items("raw_tin")),
     "silver": ("tin", "raw_silver", T, "Silberblick", "Baue Silbererz ab", "Silver Lining", "Mine silver ore", items("raw_silver")),
+    "nickel": ("tin", "raw_nickel", T, "Mit Nickel und Nagel", "Baue Nickelerz ab", "Nickel for Your Thoughts", "Mine nickel ore", items("raw_nickel")),
+    "train": ("nickel", "locomotive", G, "Volle Fahrt voraus", "Stelle eine elektrische Lok her", "Full Speed Ahead", "Craft an electric locomotive", items(["locomotive", "auto_locomotive"])),
     "resin": ("root", "rubber_resin", T, "Klebrige Sache", "Zapfe mit dem Zapfmesser Harz aus einem Gummibaum", "Sticky Business", "Tap resin from a rubber tree with the resin knife", items("rubber_resin")),
     "crusher": ("tin", "crusher", T, "Aus dem Staub gemacht", "Stelle ein Mahlwerk her", "Biting the Dust", "Craft a crusher", items("crusher")),
     "press": ("crusher", "press", T, "Unter Druck", "Stelle eine Presse her", "Under Pressure", "Craft a press", items("press")),
@@ -83,6 +85,8 @@ def main():
             data = {"parent": "crazypc:" + parent, **data}
         else:
             display.update(background="crazypc:block/computer_v2_pcb", show_toast=False, announce_to_chat=False)
+        if name == "train":   # in den Einstellungen abschaltbar
+            data = {"neoforge:conditions": [{"type": "crazypc:trains_enabled"}], **data}
         write(OUT + name + ".json", data)
         for t, title, text in ((texts[0], title_de, text_de), (texts[1], title_en, text_en)):
             t[key + ".title"], t[key + ".description"] = title, text

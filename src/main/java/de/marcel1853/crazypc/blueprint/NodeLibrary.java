@@ -32,12 +32,14 @@ public final class NodeLibrary {
         StationNodes.add(this);
         OfficeNodes.add(this);
         RailNodes.add(this);
+        TrainNodes.add(this);
         RobotNodes.add(this);
         lua();
     }
 
     public Collection<NodeDef> all() {
         List<NodeDef> l = new ArrayList<>(defs.values());
+        if (!de.marcel1853.crazypc.train.TrainSwitch.on()) l.removeIf(d -> d.id.matches("(ev|ac|da)_train.*"));
         l.addAll(custom.values());
         return l;
     }

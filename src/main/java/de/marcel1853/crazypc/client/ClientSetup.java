@@ -32,6 +32,7 @@ public final class ClientSetup {
                 (mod, parent) -> new de.marcel1853.crazypc.client.settings.SettingsScreen(parent));
         de.marcel1853.crazypc.Lang.setFallback(() -> net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected());
         modBus.addListener(ClientSetup::registerScreens);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(TrainModels::registerItems));
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) ->   // Bilder der Schilder
                 e.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(ModWood.TYPE)));
         modBus.addListener(TankLiquid::registerFluids);
@@ -41,12 +42,14 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> BoxRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> GpsDishRenderer.registerModel(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> RobotRenderer.registerModels(e));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> TrainModels.register(e));
         PrintRenderer.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack, layer) -> layer == 0 ? 0xFF3F76E4 : -1, de.marcel1853.crazypc.core.init.ModItems.TANK.get()));   // Wasserfarbe
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(TankLiquid.TINT, de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(ConduitView.TINT, de.marcel1853.crazypc.core.init.ModBlocks.CONDUIT.get()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> ConduitView.tick());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> TrainListing.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> de.marcel1853.crazypc.client.music.PlayerMusicFolder.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) ->
                 de.marcel1853.crazypc.client.music.RadioPlayer.tick());
@@ -60,6 +63,7 @@ public final class ClientSetup {
         de.marcel1853.crazypc.client.settings.MenuButton.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         MonitorInput.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         TypingMouse.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(TrainLookScreen::scroll);
         TypingPause.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) ->
                 {
@@ -96,6 +100,7 @@ public final class ClientSetup {
         event.register(ModMenus.CHUNK_ANCHOR.get(), ChunkAnchorScreen::new);
         event.register(ModMenus.LOCKER.get(), LockerScreen::new);
         event.register(ModMenus.ROBOT.get(), RobotScreen::new);
+        event.register(ModMenus.LOCOMOTIVE.get(), LocoScreen::new);
         event.register(ModMenus.EXPANSION.get(), ExpansionScreen::new);
         event.register(ModMenus.DOOR.get(), DoorScreen::new);
         event.register(ModMenus.PRINTER.get(), PrinterScreen::new);
@@ -107,11 +112,14 @@ public final class ClientSetup {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MONITOR.get(), MonitorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MACHINE.get(), MachineRenderer::new);
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.AUTO_LOCOMOTIVE.get(), LocomotiveRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ROBOT.get(), RobotRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GPS_HEAD.get(), GpsDishRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SUBWOOFER.get(), BoxRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new RubberBoatRenderer(c, false));
+        event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.WAGON.get(), WagonRenderer::new);
         event.registerEntityRenderer(ModWood.CHEST_BOAT.get(), c -> new RubberBoatRenderer(c, true));
     }
 
@@ -119,7 +127,7 @@ public final class ClientSetup {
 
     private static void registerPayloads(de.marcel1853.crazypc.port.ClientPayloads event) {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
-        event.register(de.marcel1853.crazypc.network.RobotLogPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.robot.RobotMenu.handle(ctx.player(), p));
+        event.register(de.marcel1853.crazypc.network.RobotLogPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.robot.LogMenu.handle(ctx.player(), p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
         event.register(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, (p, ctx) -> PhoneScreen.receive(p));

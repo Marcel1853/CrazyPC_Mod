@@ -37,7 +37,7 @@ def vanilla(pattern):
 
 
 def recipes():
-    """Name → Rezept für alle Holzbauteile (für gen_recipes.py)."""
+    """Name → Rezept für alle Holzbauteile (schreibt main nach data/crazypc/recipe)."""
     out = {}
     for n, text in vanilla(r"data/minecraft/recipe/(stripped_)?dark_oak_\w+\.json"):
         out[os.path.basename(n)[:-5].replace("dark_oak", "rubber")] = json.loads(rubber(text))
@@ -61,6 +61,9 @@ def main(res):
         dump(os.path.join(assets, n.split("/", 2)[2].replace("dark_oak", "rubber")), json.loads(rubber(text)))
     for n, text in vanilla(r"data/minecraft/loot_table/blocks/" + own + r"(stripped_)?dark_oak_\w+\.json"):
         dump(os.path.join(data, "crazypc/loot_table/blocks", os.path.basename(n).replace("dark_oak", "rubber")), json.loads(rubber(text)))
+
+    for n, recipe in recipes().items():
+        dump(os.path.join(data, "crazypc/recipe", n + ".json"), recipe)
 
     # Tags: überall, wo die Schwarzeiche steht, auch das Gummibaumholz eintragen
     for n, text in vanilla(r"data/(minecraft|c|neoforge)/tags/(block|item|entity_type)/.+\.json"):

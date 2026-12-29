@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "#c:plates/iron"
+  },
+  "pattern": [
+    "  P",
+    " I ",
+    "P  "
+  ],
+  "result": {
+    "id": "crazypc:coupler"
+  }
+}

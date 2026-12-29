@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazypc:trains_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "K": "crazypc:small_parts",
+    "M": "crazypc:electromagnet",
+    "P": "#c:plates/iron",
+    "o": "minecraft:hopper"
+  },
+  "pattern": [
+    "P1P",
+    "KMK",
+    "PoP"
+  ],
+  "result": {
+    "id": "crazypc:cart_unloader"
+  }
+}

@@ -38,6 +38,7 @@ def write_model(res, name, textures, elements, particle=None):
     tex = dict(textures)
     tex["particle"] = particle or next(iter(textures.values()))
     for e in elements:
+        assert all(-16 <= v <= 32 for v in e["from"] + e["to"]), f"{name}: Quader außerhalb von -16 bis 32, Minecraft lädt das Modell nicht: {e['from']} {e['to']}"
         clamp_uv(e)
     elements = untangle(elements)
     with open(path, "w", encoding="utf-8") as f:

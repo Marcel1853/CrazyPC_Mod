@@ -1,0 +1,52 @@
+# Baut die Mod und führt die Spieltests aus. Jeder Zweig baut seine eigene Minecraft-Version.
+# Bewusst ohne GitHub-Cache: Jeder Lauf fängt sauber von vorn an.
+name: Bauen und testen
+
+on:
+  push:
+    branches: [master, entwicklung, '1.21.1', 'entwicklung-1.21.1']
+    paths-ignore: ['docs/*.md', 'docs/veroeffentlichung/**', 'docs/blockbench/**', '*.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bauen-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Java-Version dieses Zweigs
+        id: java
+        run: echo "nummer=$(grep -oP 'JavaLanguageVersion\.of\(\K\d+' build.gradle)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ steps.java.outputs.nummer }}
+      - name: Texte, Handbuch und Rezepte prüfen
+        run: |
+          python3 -B tools/assets/check_wiki.py src/main/resources
+          python3 -B tools/assets/check_recipes.py src/main/resources
+      - name: Pillow (übersetzt Texturen für 1.21.1)
+        run: python3 -m pip install --quiet --no-cache-dir --break-system-packages pillow
+      - name: Mod bauen
+        run: ./gradlew --no-build-cache build
+      - name: Spieltests
+        run: |
+          set -o pipefail
+          ./gradlew --no-build-cache runGameTestServer | tee test.log
+          grep -E "All [0-9]+ required tests passed" test.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ github.ref_name }}-${{ github.run_number }}
+          path: |
+            build/libs/*.jar
+            build/gametest-report.xml
+          retention-days: 14

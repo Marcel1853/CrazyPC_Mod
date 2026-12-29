@@ -36,7 +36,7 @@ final class InterfaceTests {
 
     static void sticks(GameTestHelper h) {
         BlockPos pc = new BlockPos(1, 1, 1), rackPos = new BlockPos(3, 1, 1);
-        ComputerBlockEntity be = TestRig.computer(h, pc, 9871);
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9116);
         be.unit().interfaces = 0;
         h.assertTrue(Interfaces.best(0, Style.SCHREIBTISCH) == Style.KLASSISCH, "Neu: nur klassisch");
         ServerPlayer p = h.makeMockServerPlayerInLevel();
@@ -61,7 +61,7 @@ final class InterfaceTests {
         rack.insert(0, new ItemStack(ModItems.SERVER_BLADE.get()));
         ComputerUnit u = rack.unit(0);
         h.assertTrue(u.interfaces == 0, "Neuer Einschub: " + u.interfaces);
-        u.setComputerId(9872);
+        u.setComputerId(9117);
         use(h, p, stick(1), rackPos);
         h.assertTrue(u.interfaces == Interfaces.DESK, "Einschub: " + u.interfaces);
         rack.insert(1, rack.extract(0));

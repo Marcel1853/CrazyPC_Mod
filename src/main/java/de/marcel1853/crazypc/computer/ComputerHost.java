@@ -69,6 +69,11 @@ public interface ComputerHost {
         return null;
     }
 
+    /** Sieht dieser Rechner Geräte an Kabeln, die neben ihm liegen? */
+    default boolean wired() {
+        return true;
+    }
+
     /** Nur Computerblöcke haben Seiten mit Redstone und direkt angrenzender Peripherie. */
     boolean hasSides();
 }

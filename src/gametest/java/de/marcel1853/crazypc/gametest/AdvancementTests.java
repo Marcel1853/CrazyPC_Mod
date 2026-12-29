@@ -25,7 +25,7 @@ final class AdvancementTests {
     static void erfolge(GameTestHelper h) {
         List<AdvancementHolder> all = h.getLevel().getServer().getAdvancements().getAllAdvancements().stream()
                 .filter(a -> a.id().getNamespace().equals(CrazyPC.MODID)).toList();
-        h.assertTrue(all.size() == 33, "geladen: " + all.size());   // Anzahl aus tools/assets/gen_advancements.py
+        h.assertTrue(all.size() == 35, "geladen: " + all.size());   // Anzahl aus tools/assets/gen_advancements.py
         for (AdvancementHolder a : all) {
             h.assertTrue(a.value().display().isPresent(), a.id() + " ohne Anzeige");
             h.assertTrue(a.id().getPath().equals("root") == a.value().parent().isEmpty(), a.id() + ": falscher Vorgänger");

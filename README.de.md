@@ -6,6 +6,10 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 
 > **Mit KI erstellt.** Große Teile von Code, Texturen, Modellen, Texten und Vorführ-Programmen wurden mit **Claude Opus 5.6** von Anthropic über Claude Code erzeugt. Ideen, Anleitung und Testen im Spiel: Marcel1853.
 
+| Video auf Deutsch | Video auf Englisch |
+| --- | --- |
+| [![Video auf Deutsch](docs/veroeffentlichung/screenshots/video_de.jpg)](https://www.youtube.com/watch?v=2q5qIR76G6k) | [![Video auf Englisch](docs/veroeffentlichung/screenshots/video_en.jpg)](https://www.youtube.com/watch?v=n-1LTMpAe60) |
+
 ![Blöcke](docs/veroeffentlichung/screenshots/blocks.png)
 
 ## Was drin ist

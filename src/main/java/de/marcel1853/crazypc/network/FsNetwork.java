@@ -26,9 +26,17 @@ public final class FsNetwork {
         de.marcel1853.crazypc.Lang.with(() -> player.clientInformation().language(), () -> handle(p, player));
     }
 
+    /** Gehört das offene Fenster noch zu diesem Computer? Nein, wenn er abgebaut oder neu gesetzt wurde oder zu weit weg ist. */
+    public static boolean connected(ServerPlayer player, ComputerUnit unit, net.minecraft.core.BlockPos pos) {
+        return unit != null && unit.isViewer(player) && Security.maySee(player, pos);
+    }
+
     private static void handle(FsRequestPayload p, ServerPlayer player) {
         ComputerUnit be = ModNetwork.find(player, p.pos(), p.slot());
-        if (be == null || !be.isViewer(player) || !Security.maySee(player, p.pos())) return;
+        if (!connected(player, be, p.pos())) {   // nicht schweigen: sonst scheinen Öffnen und Speichern nichts zu tun
+            reply(player, p, FileSystem.sanitize(p.path()), false, tr("Keine Verbindung zum Computer. Bitte das Fenster schließen und neu öffnen."), List.of());
+            return;
+        }
         Computer c = be.getComputer();
         FileSystem fs = c.fileSystem();
         String path = FileSystem.sanitize(p.path());

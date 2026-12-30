@@ -45,6 +45,10 @@ final class BlueprintFiles {
 
     void openMenu() {
         os.request(FsRequestPayload.LIST, "", "", r -> {
+            if (!r.ok()) {
+                os.toast(r.text(), Theme.BAD);
+                return;
+            }
             List<PopupList.Item> items = new ArrayList<>();
             for (String e : r.entries()) {
                 String t = e.startsWith("r") ? e.substring(1) : e;

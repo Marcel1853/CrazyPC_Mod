@@ -90,6 +90,7 @@
     "crazypc:station_rail",
     "crazypc:train_control",
     "crazypc:cart_loader",
-    "crazypc:cart_unloader"
+    "crazypc:cart_unloader",
+    "crazypc:rail_crossing"
   ]
 }

@@ -1799,5 +1799,16 @@
   "Auf dieser Lok läuft kein Programm": "No program is running on this locomotive",
   "Angekuppelt: ": "Coupled: ",
   "Kein Bahnhof gefunden": "No station found",
-  "Angekommen, Ladung %d %%": "Arrived, cargo %d %%"
+  "Angekommen, Ladung %d %%": "Arrived, cargo %d %%",
+  "Bahnübergang": "Level crossing",
+  "Bahnübergang schließen": "Close level crossing",
+  "Ja = Schranke zu, Nein = auf. Liegt ein Redstone-Signal an, bleibt sie zu. Gerät leer = erstes gefundenes": "Yes = barrier down, no = up. It stays down while there is a redstone signal. Empty device = first one found",
+  "Schließt bei einem Redstone-Signal oder wenn ein Programm es sagt, und öffnet erst, wenn beides aus ist.": "Closes on a redstone signal or when a program says so, and only opens when both are off.",
+  "Schranke": "Barrier",
+  "geschlossen": "closed",
+  "schließt": "closing",
+  "öffnet": "opening",
+  "Redstone-Signal": "Redstone signal",
+  "Länge des Balkens": "Arm length",
+  "Glocke": "Bell"
 }

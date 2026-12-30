@@ -29,6 +29,7 @@ Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Zug und Computer schicken sich über die Zugleitstelle Nachrichten (`train_message`)
 - [x] Kupplung, Stromschiene, Schnellfahrschiene, Bahnhofsschiene mit Ladestelle, Zugleitstelle, Belader und Entlader
 - [x] Chunk-Loader-Modul in der Lok, Position über `getTrain()` und `train.getInfo()`
+- [x] Chunk-Loader-Modul der Lok lädt nur noch die Chunks unter dem Zug und das Gleis direkt davor (höchstens 3 im Test statt 9), auch wartend mit laufendem eigenem Programm. Test `zug_chunks`
 - [x] Nickelerz, Elektromagnet, Elektromotor und Stromabnehmer mit Rezepten, zwei neue Erfolge
 - [x] Programm `zug`, Blueprint-Bausteine, Wiki-Seite „Elektrische Züge“, Ausstellungsstand mit beiden Loks
 - [x] Eigenes Testprofil „CrazyPC Züge“, Paket und Server zum Zeigen bleiben auf 0.0.4
@@ -746,3 +747,10 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [x] Funktastatur: an einen Computer gebunden, 32 Blöcke weit (`keyboard/WirelessKeyboardItem`), Entwurf in `docs/blockbench/funktastatur.bbmodel`
 - [x] Maus im Tippmodus auf erweiterten Monitoren und in der Vorschau (`client/TypingMouse`), neues Ereignis `monitor_move`, Maustaste als letzter Wert
 - [x] Alt gibt die Figur kurz frei, ohne den Tippmodus zu beenden (`client/TypingPause`)
+
+## Bahnübergang (30.12.2026)
+
+- [x] Bahnübergang `crazypc:rail_crossing` (`rail/RailCrossing`): schließt nur durch Redstone oder Programm, keine Suche nach Zügen. Warnung, dann senkt sich der Balken; Länge 1 bis 6 Blöcke, Glocke abschaltbar
+- [x] Unsichtbare Sperre `rail_crossing_arm` unter dem geschlossenen Balken, nur in Luft; verschwindet mit der Schranke
+- [x] Balken und Blinklichter zeichnet `client/CrossingRenderer`, Modelle aus `tools/assets/design_crossing.py`, Entwurf in `docs/blockbench/bahnuebergang.bbmodel`
+- [x] Lua, Ereignis `rail_crossing`, Blueprint-Baustein, Wiki, Rezept, Ausstellung (Stand Eisenbahn, mit Hebel), drei Spieltests; in beiden Versionen im Spiel angesehen

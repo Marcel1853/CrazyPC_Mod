@@ -44,6 +44,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> RobotRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> TrainModels.register(e));
         PrintRenderer.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> CrossingRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack, layer) -> layer == 0 ? 0xFF3F76E4 : -1, de.marcel1853.crazypc.core.init.ModItems.TANK.get()));   // Wasserfarbe
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) -> e.register(TankLiquid.TINT, de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
@@ -116,6 +117,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.AUTO_LOCOMOTIVE.get(), LocomotiveRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ROBOT.get(), RobotRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GPS_HEAD.get(), GpsDishRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.RAIL_CROSSING.get(), CrossingRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SUBWOOFER.get(), BoxRenderer::new);
         event.registerEntityRenderer(ModWood.BOAT.get(), c -> new RubberBoatRenderer(c, false));

@@ -56,7 +56,7 @@ public final class ModTabs {
         tab("devices", """
                 printer phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
         tab("railroad", """
-                rail_switch rail_sensor rail_stop rail_signal
+                rail_switch rail_sensor rail_stop rail_signal rail_crossing
                 locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader""");
         tab(REST, "crusher press assembler extractor");
     }

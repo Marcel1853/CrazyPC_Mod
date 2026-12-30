@@ -204,6 +204,7 @@ shaped("rail_switch", ["KpK", "TRT", "P1P"], T=M + "rail")
 shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
 shaped("rail_stop", ["PpP", "KTK", "P1P"], T=M + "rail")
 shaped("rail_signal", ["PgP", "WHW", " I "])
+shaped("rail_crossing", ["g I", "HpI", "P1P"])
 
 # ---- Elektrische Züge: brauchen Nickel; in den Einstellungen abschaltbar
 extra = {"neoforge:conditions": [{"type": "crazypc:trains_enabled"}]}

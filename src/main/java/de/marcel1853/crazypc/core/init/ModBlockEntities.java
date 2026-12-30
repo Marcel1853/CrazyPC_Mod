@@ -115,6 +115,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("rail_stop", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.rail.RailStop::new, ModBlocks.RAIL_STOP.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSignal>> RAIL_SIGNAL =
             BLOCK_ENTITIES.register("rail_signal", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.rail.RailSignal::new, ModBlocks.RAIL_SIGNAL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailCrossing>> RAIL_CROSSING =
+            BLOCK_ENTITIES.register("rail_crossing", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.rail.RailCrossing::new, ModBlocks.RAIL_CROSSING.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.CardReader>> CARD_READER =
             BLOCK_ENTITIES.register("card_reader", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.door.CardReader::new, ModBlocks.CARD_READER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.Keypad>> KEYPAD =

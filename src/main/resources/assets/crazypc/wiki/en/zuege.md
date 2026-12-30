@@ -126,4 +126,4 @@ Both stand next to the track with the chute facing the chest minecart or train c
 The first minecart stands about one and a half blocks behind the locomotive, each further one another one and a half blocks back. With train cars it is just under two blocks each, measured from center to center.
 
 ## Long distances
-The train stands still in areas that are not loaded. Right-click the locomotive with a **Chunk Loader Module** (from the [robot](roboter)) and it keeps 3 × 3 chunks around itself loaded while it is on its way. This counts towards your chunk loader limit.
+The train stands still in areas that are not loaded. Right-click the locomotive with a **Chunk Loader Module** (from the [robot](roboter)) and it keeps exactly the chunks loaded that the train is in, plus the short piece of track right in front of it. The rest of the line stays unloaded, and crops and monsters rest even near the train. This lasts as long as the locomotive is on its way or its own program is running. This counts towards your chunk loader limit.

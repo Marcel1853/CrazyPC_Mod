@@ -117,6 +117,7 @@ final class BunkerTests {
         BlockPos p = new BlockPos(2, 1, 2);
         for (Block b : BuiltInRegistries.BLOCK) {
             if (!BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals("crazypc")) continue;
+            if (b == ModBlocks.RAIL_CROSSING_ARM.get()) continue;   // unsichtbare Sperre, soll man nicht anklicken können
             for (BlockState s : b.getStateDefinition().getPossibleStates()) {
                 h.assertFalse(s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty(), "ohne Umriss: " + s);
             }

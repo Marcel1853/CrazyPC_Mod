@@ -15,6 +15,7 @@ public final class Attachments {
 
     /** Liefert true, wenn der Computer vorher noch gar nicht angeschlossen war. */
     public boolean add(Computer c, String name) {
+        prune();
         List<String> now = names.merge(c, List.of(name), (a, b) -> a.contains(name) ? a
                 : java.util.stream.Stream.concat(a.stream(), b.stream()).toList());
         return now.size() == 1;
@@ -28,11 +29,17 @@ public final class Attachments {
         }) == null;
     }
 
+    /** Computer, deren Chunk entladen wurde, melden sich nie ab; beim nächsten Laden kommen sie als neue zurück. */
+    private void prune() {
+        names.keySet().removeIf(Computer::isGone);
+    }
+
     public void clear() {
         names.clear();
     }
 
     public boolean isEmpty() {
+        prune();
         return names.isEmpty();
     }
 
@@ -41,6 +48,7 @@ public final class Attachments {
     }
 
     public Set<Computer> keySet() {
+        prune();
         return names.keySet();
     }
 

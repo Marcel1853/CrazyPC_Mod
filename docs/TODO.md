@@ -3,12 +3,7 @@
 Nur, was Claude noch bauen oder prüfen soll. Was Marcel testet, steht in [TESTEN.md](TESTEN.md), große Vorhaben in [IDEEN.md](IDEEN.md),
 Fertiges in [ERLEDIGT.md](ERLEDIGT.md).
 
-Stand: 29.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand.
-
-## Züge
-
-- [ ] **Ticketschranke:** öffnet nur mit gültigem Fahrschein, dazu ein Automat, der Fahrscheine ausgibt. Mit Marcel klären: Einzelfahrt oder Zeitkarte, für einen Bahnhof oder eine ganze Linie
-- [ ] **Bezahlschranke:** öffnet gegen Bezahlung. Mit Marcel klären: womit bezahlt wird (Items oder Guthaben auf einer Karte) und wer die Einnahmen bekommt
+Stand: 30.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand.
 
 ## Wartet auf andere
 

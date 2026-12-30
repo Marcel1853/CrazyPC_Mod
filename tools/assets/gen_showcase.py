@@ -185,6 +185,13 @@ fass(x + 10, z + 4, "Karten", ['crazypc:keycard[custom_name={translate:"%s"},cra
 geraet(x + 24, z, "security_block", OW, True)
 geraet(x + 28, z, "card_reader", OW, label="Kartenleser")
 geraet(x + 31, z, "keypad", OW, label="Nummernpad", hoch=2)
+rechner(x + 28, Y, z + 4, "fahrschein")      # Automat und Schranke direkt am Computer
+put(x + 27, Y, z + 4, "ticket_machine", "[facing=south,half=lower]")
+put(x + 27, Y + 1, z + 4, "ticket_machine", "[facing=south,half=upper]")
+put(x + 29, Y, z + 4, "ticket_gate", S)
+text(x + 28.5, Y + 2.9, z + 4.5, "Fahrscheine", 1.3, "aqua")
+text(x + 28.5, Y + 2.4, z + 4.5, "Links kaufen, rechts hindurchgehen", .7)
+
 x, z = stand(6, True, "Büro und Lager", "orange")
 tinte = "Inks:[I;0,0,0,0,96,0,0,0,0,0,0,96,0,0,96,96]"
 vorfuehrung(x + 1, z, "druck", "Bilderdrucker", "Motiv antippen, Bild unten herausnehmen", "printer", '%s,%s,Items:[{Slot:0b,id:"minecraft:paper",count:64}]' % (OW, tinte))

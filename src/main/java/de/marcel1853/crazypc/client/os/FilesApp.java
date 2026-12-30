@@ -31,7 +31,7 @@ final class FilesApp extends OsApp {
         newFolder = new FlatButton(tr("Neuer Ordner"), Theme.ACCENT, false, this::createFolder);
         newFile = new FlatButton(tr("Neue Datei"), Theme.ACCENT, true, this::createFile);
         open = new FlatButton(tr("Öffnen"), Theme.ACCENT, true, () -> activate(selected));
-        run = new FlatButton(tr("Ausführen"), Theme.OK, false, () -> os.run(selected.path()));
+        run = new FlatButton(tr("Ausführen"), Theme.OK, false, () -> os.runFile(selected.path()));
         rename = new FlatButton(tr("Umbenennen"), Theme.ACCENT, false, this::renameSelected);
         toDisk = new FlatButton(tr("Alles hierher kopieren"), Theme.ACCENT, false, () -> transfer("", selected.path()));
         fromDisk = new FlatButton(tr("Auf den Computer"), Theme.ACCENT, false, () -> transfer(selected.path(), ""));
@@ -92,7 +92,7 @@ final class FilesApp extends OsApp {
 
     private void createFile() {
         String d = dir;
-        os.prompt(tr("Neue Datei in /") + d, tr("programm.lua"), name -> fsOp(FsRequestPayload.WRITE, FsCache.join(d, name), "", null));
+        os.prompt(tr("Neue Datei in /") + d, tr("programm.lua"), name -> fsOp(FsRequestPayload.CREATE, FsCache.join(d, name), "", null));
     }
 
     /** Programm von Pastebin oder GitHub in den offenen Ordner holen. */

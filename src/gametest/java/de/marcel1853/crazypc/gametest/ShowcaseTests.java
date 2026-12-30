@@ -89,7 +89,7 @@ final class ShowcaseTests {
                         }
                     var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getIntOr("Count", 0);
                     check(h, bad.isEmpty(), bad.toString());
-                    check(h, on == 26, "Computer an: " + on);
+                    check(h, on == 27, "Computer an: " + on);
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
                     portals(h, l, at);
                     newcomers(h, l, at);

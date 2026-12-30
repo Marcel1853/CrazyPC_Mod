@@ -11,9 +11,14 @@ import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.security.ReadOnlyPeripheral;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -86,10 +91,26 @@ public final class WiredNetworks {
 
     private static long cacheVersion = -1;
     private static final Map<Level, Map<Long, Net[]>> CACHE = new WeakHashMap<>();
+    /** Nachbarchunks, in die ein bekanntes Netz hineinreicht: Kommen oder gehen sie, ändern sich seine Geräte. */
+    private static final Map<Level, Set<Long>> EDGES = new WeakHashMap<>();
+
+    public static void register() {
+        NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, e -> chunkChanged(e.getLevel(), e.getChunk().getPos()));
+        NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, e -> chunkChanged(e.getLevel(), e.getChunk().getPos()));
+    }
+
+    public static void chunkChanged(LevelAccessor level, ChunkPos chunk) {
+        if (level instanceof ServerLevel sl && EDGES.getOrDefault(sl, Set.of()).contains(chunkKey(chunk.x(), chunk.z()))) invalidate();
+    }
+
+    private static long chunkKey(int x, int z) {
+        return (long) x << 32 | z & 0xFFFFFFFFL;
+    }
 
     static Net net(Level level, BlockPos start, int type) {
         if (cacheVersion != version()) {
             CACHE.clear();
+            EDGES.clear();
             cacheVersion = version();
         }
         Map<Long, Net[]> byPos = CACHE.computeIfAbsent(level, l -> new HashMap<>());
@@ -112,6 +133,8 @@ public final class WiredNetworks {
             if (c.hasController()) controllers.add(p.immutable());
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
+                int cx = n.getX() >> 4, cz = n.getZ() >> 4;
+                if (cx != p.getX() >> 4 || cz != p.getZ() >> 4) EDGES.computeIfAbsent(level, l -> new java.util.HashSet<>()).add(chunkKey(cx, cz));
                 if (!level.isLoaded(n)) continue;
                 BlockEntity be = level.getBlockEntity(n);
                 if (be instanceof ConduitBlockEntity o) {
@@ -274,6 +297,7 @@ public final class WiredNetworks {
             for (Join j : ((Net) p.net()).joins()) offer.accept(new Port(j.type(), net(level, j.pos(), j.type())), perms);
             for (BlockPos at : ((Net) p.net()).controllers()) visit.accept(at, perms);
             for (BlockPos at : ((Net) p.net()).devices()) {
+                if (!level.isLoaded(at)) continue;   // nachsehen würde den Chunk laden
                 visit.accept(at, perms);
                 if (isHub(level, at)) offer.accept(new Port(p.color(), new Hub(at, p.color())), perms);
                 if (level.getBlockEntity(at) instanceof NetDeviceHolder h) {

@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.security.Security;
 import de.marcel1853.crazypc.station.DeviceMenu;
 import de.marcel1853.crazypc.station.DevicePanel;
+import de.marcel1853.crazypc.computer.Attachments;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.NetName;
 import de.marcel1853.crazypc.computer.Peripheral;
@@ -29,7 +30,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Funkgerät des Ender-Netzes (Funkmodul, Funkantenne, Sockel des Sendemasts, Ender-Sender). Braucht Strom, meldet
@@ -42,7 +42,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
     private final RadioKind kind;
     public final SimpleEnergyHandler energy;
     private final NetName netName = new NetName();
-    private final Set<Computer> computers = ConcurrentHashMap.newKeySet();
+    private final Attachments computers = new Attachments();
 
     private volatile boolean active;
     private volatile int segments;
@@ -138,7 +138,7 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
 
     @Override
     public Set<Computer> computers() {
-        return computers;
+        return computers.keySet();
     }
 
     /** Ein Sicherheitsblock schützt das Netz dieses Geräts. */
@@ -337,12 +337,12 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
 
     @Override
     public void attach(Computer computer, String side) {
-        computers.add(computer);
+        computers.add(computer, side);
     }
 
     @Override
     public void detach(Computer computer, String side) {
-        computers.remove(computer);
+        computers.remove(computer, side);
     }
 
     // ------------------------------------------------------------------ Speichern

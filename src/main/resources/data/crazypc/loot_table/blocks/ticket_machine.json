@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:ticket_machine",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "crazypc:ticket_machine",
+            "state": {
+              "half": "lower"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "crazypc:blocks/ticket_machine"
+}

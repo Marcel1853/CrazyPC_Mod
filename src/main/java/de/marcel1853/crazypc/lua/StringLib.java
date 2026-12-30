@@ -221,19 +221,32 @@ final class StringLib {
                 while (i < fmt.length() && Character.isDigit(fmt.charAt(i))) i++;
             }
             if (i >= fmt.length()) throw new LuaError("invalid conversion to 'format'");
-            String spec = fmt.substring(start, i);
             char conv = fmt.charAt(i);
+            String spec = checkSpec(fmt.substring(start, i), conv);
             int ai = argi++;
             switch (conv) {
                 case 'd', 'i' -> {
                     double d = checkNumber(a, ai, "format");
                     if (d != Math.floor(d)) throw new LuaError("bad argument #" + (ai + 1) + " to 'format' (number has no integer representation)");
-                    sb.append(String.format(java.util.Locale.ROOT, "%" + spec.replace("#", "") + "d", (long) d));
+                    sb.append(integer(spec, Long.toString(Math.abs((long) d)), d < 0));
                 }
-                case 'u' -> sb.append(String.format(java.util.Locale.ROOT, "%" + spec + "d", (long) checkNumber(a, ai, "format")));
+                case 'u' -> sb.append(integer(spec, Long.toUnsignedString((long) checkNumber(a, ai, "format")), false));
                 case 'c' -> sb.append((char) checkInt(a, ai, "format"));
-                case 'x', 'X', 'o' -> sb.append(String.format(java.util.Locale.ROOT, "%" + spec + conv, (long) checkNumber(a, ai, "format")));
-                case 'e', 'E', 'f', 'F' -> sb.append(String.format(java.util.Locale.ROOT, "%" + spec + (conv == 'F' ? 'f' : conv), checkNumber(a, ai, "format")));
+                case 'x', 'X', 'o' -> {
+                    long v = (long) checkNumber(a, ai, "format");
+                    String digits = conv == 'o' ? Long.toOctalString(v) : Long.toHexString(v);
+                    if (spec.contains("#") && v != 0) digits = (conv == 'o' ? "0" : "0x") + digits;
+                    sb.append(integer(spec, conv == 'X' ? digits.toUpperCase(java.util.Locale.ROOT) : digits, false));
+                }
+                case 'e', 'E', 'f', 'F' -> {
+                    double d = checkNumber(a, ai, "format");
+                    int dot = spec.indexOf('.');
+                    int prec = dot >= 0 ? Integer.parseInt("0" + spec.substring(dot + 1)) : 6;
+                    boolean finite = !Double.isNaN(d) && !Double.isInfinite(d), minus = d < 0 || d == 0 && 1 / d < 0;
+                    String digits = finite ? String.format(java.util.Locale.ROOT, "%." + prec + (conv == 'F' ? 'f' : conv), Math.abs(d)) : Double.isNaN(d) ? "nan" : "inf";
+                    String wide = dot >= 0 ? spec.substring(0, dot) : spec;
+                    sb.append(integer(finite ? wide : wide.replaceFirst("^([-+ #]*)0+", "$1"), digits, minus));
+                }
                 case 'g', 'G' -> {
                     double d = checkNumber(a, ai, "format");
                     int dot = spec.indexOf('.');
@@ -283,6 +296,23 @@ final class StringLib {
         }
         L.checkStringLength(sb.length());
         return sb.toString();
+    }
+
+    /** Breite und Genauigkeit haben wie in Lua höchstens zwei Stellen, sonst fräße ein einziges Leerzeichen-Feld den Speicher des Servers. */
+    private static String checkSpec(String spec, char conv) {
+        if (!spec.matches("[-+ #0]*[0-9]{0,2}(\\.[0-9]{0,2})?")) throw new LuaError("invalid conversion '%" + spec + conv + "' to 'format'");
+        return spec;
+    }
+
+    /** Ziffern mit Vorzeichen, Mindestzahl an Stellen und Breite, wie printf in C. */
+    private static String integer(String spec, String digits, boolean minus) {
+        int dot = spec.indexOf('.');
+        String wide = dot >= 0 ? spec.substring(0, dot) : spec, flags = wide.replaceFirst("[1-9].*$", "");
+        if (dot >= 0) digits = "0".repeat(Math.max(0, Integer.parseInt("0" + spec.substring(dot + 1)) - digits.length())) + digits;
+        String sign = minus ? "-" : flags.contains("+") ? "+" : flags.contains(" ") ? " " : "";
+        int width = Integer.parseInt("0" + wide.substring(flags.length()));
+        if (flags.contains("0") && !flags.contains("-") && dot < 0) digits = "0".repeat(Math.max(0, width - sign.length() - digits.length())) + digits;
+        return pad(sign + digits, (flags.contains("-") ? "-" : "") + (width > 0 ? width : ""));
     }
 
     private static String pad(String s, String spec) {

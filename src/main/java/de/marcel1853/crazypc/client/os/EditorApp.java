@@ -99,7 +99,7 @@ final class EditorApp extends OsApp {
     }
 
     private void create(String path) {
-        os.request(FsRequestPayload.WRITE, path, "", r -> {
+        os.request(FsRequestPayload.CREATE, path, "", r -> {
             if (!r.ok()) {
                 os.toast(r.text(), Theme.BAD);
                 return;
@@ -134,8 +134,8 @@ final class EditorApp extends OsApp {
     private void runCurrent() {
         CodeView.Tab t = current;
         if (t == null || t.loading) return;
-        if (t.buf.modified) save(t, () -> os.run(t.path));
-        else os.run(t.path);
+        if (t.buf.modified) save(t, () -> os.runFile(t.path));
+        else os.runFile(t.path);
     }
 
     private void close(CodeView.Tab t) {
@@ -270,7 +270,8 @@ final class EditorApp extends OsApp {
     @Override
     public boolean keyPressed(KeyEvent e) {
         int k = e.key();
-        boolean ctrl = e.hasControlDown(), shift = e.hasShiftDown();
+        boolean ctrl = e.hasControlDown() && !e.hasAltDown(), shift = e.hasShiftDown();
+        // AltGr meldet Windows als Strg+Alt: { } [ ] \ @ sind Zeichen, keine Kürzel
         // Buchstaben-Kürzel nach Tastaturlayout (keycode), damit Strg+Z/Y auch auf QWERTZ stimmen
         char letter = Character.toLowerCase((char) e.keycode());
         if (ctrl && letter == 'n') {

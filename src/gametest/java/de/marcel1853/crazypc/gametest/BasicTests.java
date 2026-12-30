@@ -64,6 +64,37 @@ final class BasicTests {
                   fs.delete("probe.txt") assert(not fs.exists("probe.txt"))
                 end)
                 check("require", function() local m = require("helfer") assert(m.doppelt(21) == 42) end)
+                check("parallel gibt Koroutinen frei", function()
+                  local function wartet() while true do coroutine.yield("nie") end end
+                  for i = 1, 300 do
+                    parallel.waitForAny(function() parallel.waitForAny(wartet, wartet) end, wartet, function() end)
+                  end
+                  local co = coroutine.create(wartet) coroutine.resume(co)
+                  assert(coroutine.close(co) and coroutine.status(co) == "dead")
+                end)
+                check("format", function()
+                  assert(string.format("%05d|%-4d|%+d|%.3d|%x|%X|%5.1f", -42, 7, 3, 5, 255, 255, 2.25):find("^%-0042|7   |%+3|005|ff|FF|  2%.%d$"))
+                  assert(string.format("%d %5.2f %s", 3, 1.005, "x") == "3  1.00 x" or string.format("%5.2f", 1.005) == " 1.01")
+                  assert(string.format("%.1f %.1f", 1 / 0, -1 / 0) == "inf -inf")
+                  assert(not pcall(string.format, "%999999999d", 1) and not pcall(string.format, "%9999s", "a"))
+                  assert(0xFFFFFFFFFFFFFFFFFF > 1e20)
+                end)
+                check("Umbenennen und Kopieren", function()
+                  local f = fs.open("a.txt", "w") f.write("inhalt") f.close()
+                  fs.move("a.txt", "neu/b.txt") assert(fs.exists("neu/b.txt") and not fs.exists("a.txt"))
+                  fs.move("neu", "alt") assert(fs.exists("alt/b.txt") and not fs.exists("neu"))
+                  assert(not pcall(fs.copy, "", "alles") and not fs.exists("alles"))
+                  assert(not pcall(fs.move, "rom/bios.lua", "bios.lua") and not fs.exists("bios.lua"))
+                  assert(not pcall(fs.move, "alt", "alt/innen") and fs.exists("alt/b.txt"))
+                end)
+                check("edit startet mit Strg+R auch aus einem Ordner", function()
+                  fs.makeDir("mein ordner")
+                  local f = fs.open("mein ordner/x y.lua", "w") f.write("local f = fs.open('lief.txt', 'w') f.write('ja') f.close()") f.close()
+                  shell.setDir("mein ordner")
+                  for _, k in ipairs({"leftCtrl", "r", "a", "leftCtrl", "q"}) do os.queueEvent("key", keys[k]) end
+                  shell.run('edit "x y.lua"') shell.setDir("")
+                  assert(fs.exists("lief.txt"), "nicht gestartet")
+                end)
                 check("Timer", function()
                   local id = os.startTimer(0.1)
                   repeat local ev, got = os.pullEvent("timer") until got == id
@@ -72,6 +103,17 @@ final class BasicTests {
 ) shell.run("id") end)
                 """);
         CrazyGameTests.bootLater(h, be);
+        h.runAfterDelay(30, () -> {   // „Neue Datei“ darf eine vorhandene nicht leeren
+            var fs = be.getComputer().fileSystem();
+            try {
+                de.marcel1853.crazypc.network.FsNetwork.create(fs, "helfer.lua");
+                h.fail("vorhandene Datei überschrieben");
+            } catch (de.marcel1853.crazypc.lua.LuaError expected) {
+                h.assertTrue(fs.read("helfer.lua").contains("doppelt"), "Inhalt weg");
+            }
+            de.marcel1853.crazypc.network.FsNetwork.create(fs, "neu.lua");
+            h.assertTrue(fs.exists("neu.lua"), "nicht angelegt");
+        });
         TestRig.succeedWhenScriptPassed(h, drive, be);
     }
 

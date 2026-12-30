@@ -95,6 +95,9 @@ public final class CrazyGameTests {
             add(r, "bahnuebergang_redstone", CrossingTests::redstone);
             add(r, "bahnuebergang_programm", CrossingTests::programm);
             add(r, "bahnuebergang_zaehlen", CrossingTests::zaehlen);
+            add(r, "fahrschein_programm", TicketTests::programm);
+            add(r, "fahrschein_kaufen", TicketTests::kaufen);
+            add(r, "fahrschein_haelften", TicketTests::haelften);
             add(r, "zug_fahren", TrainTests::fahren);
             add(r, "zug_strecke", TrainTests::strecke);
             add(r, "zug_programm", TrainTests::programm);

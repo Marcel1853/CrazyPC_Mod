@@ -13,8 +13,11 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
@@ -71,6 +74,17 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
     public void removed() {
         if (state() != null) flush();
         super.removed();
+    }
+
+    /** Übersetzt jeden Teil einer Beschriftung (siehe DevicePanel.parts). */
+    private static String words(String text) {
+        if (text.indexOf('\u0001') < 0) return tr(text);
+        StringBuilder b = new StringBuilder();
+        for (String p : text.split("\u0001")) {
+            Identifier id = p.startsWith("item:") ? Identifier.tryParse(p.substring(5)) : null;
+            b.append(id == null ? tr(p) : BuiltInRegistries.ITEM.getOptional(id).map(i -> new ItemStack(i).getHoverName().getString()).orElse(id.toString()));
+        }
+        return b.toString();
     }
 
     private int height(Row r) {
@@ -140,7 +154,7 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
     private void row(GuiGraphicsExtractor g, Row r, int ry, int mx, int my, float a) {
         int x = leftPos + X, y = topPos + ry;
         boolean over = hit(mx, my, ry, 18);
-        String label = tr(r.label());
+        String label = words(r.label());
         if (over && r.locked()) tip = tr("Nur der Besitzer kann das ändern");
         boolean hover = over && !r.locked();
         switch (r.type()) {
@@ -150,7 +164,7 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
             }
             case INFO -> {
                 g.text(font, label, x, y + 2, Theme.MUTED, false);
-                String v = r.on() ? tr(r.value()) : r.value(), cut = font.plainSubstrByWidth(v, INNER - font.width(label) - 8);
+                String v = r.on() ? words(r.value()) : r.value(), cut = font.plainSubstrByWidth(v, INNER - font.width(label) - 8);
                 g.text(font, cut, x + INNER - font.width(cut), y + 2, Theme.TEXT, false);
                 if (cut.length() < v.length() && hit(mx, my, ry, 12)) tip = v;
             }
@@ -175,7 +189,9 @@ public class DeviceScreen extends AbstractContainerScreen<DeviceMenu> {
             }
             case BUTTON -> {
                 card(g, y, hover);
-                g.centeredText(font, label, x + INNER / 2, y + 5, r.locked() ? Theme.MUTED : Theme.TEXT);
+                String cut = font.plainSubstrByWidth(label, INNER - 10);
+                g.centeredText(font, cut, x + INNER / 2, y + 5, r.locked() ? Theme.MUTED : Theme.TEXT);
+                if (hover && (!r.value().isEmpty() || cut.length() < label.length())) tip = r.value().isEmpty() ? label : label + "\n" + tr("Gültig für") + ": " + r.value();
             }
             case GRAPH -> graph(g, r, label, x, y);
             case RESULT -> {

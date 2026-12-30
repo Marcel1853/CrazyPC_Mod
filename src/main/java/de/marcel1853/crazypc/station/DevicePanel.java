@@ -35,6 +35,11 @@ public interface DevicePanel {
         return value.matches("[+-]\\d{1,3}") ? Integer.parseInt(value) : 0;
     }
 
+    /** Beschriftung aus mehreren Teilen: Der Client übersetzt jeden für sich, „item:…“ wird zum Namen des Items. */
+    static String parts(String... p) {
+        return String.join("\u0001", p);
+    }
+
     enum Kind {TEXT, INFO, SWITCH, STEP, INPUT, BUTTON, GRAPH, RESULT}
 
     /** {@code number}: Bit 0 = an, Bit 1 = gesperrt; bei GRAPH der Höchstwert. */
@@ -102,6 +107,11 @@ public interface DevicePanel {
 
         public Rows button(int id, String label, boolean everyone) {
             return add(Kind.BUTTON, id, label, "", everyone ? 0 : lock, List.of());
+        }
+
+        /** Knopf für jeden; {@code hint} steht beim Zeigen darauf. */
+        public Rows offer(int id, String label, String hint) {
+            return add(Kind.BUTTON, id, label, hint, 0, List.of());
         }
 
         public Rows graph(String label, List<Integer> values, int max) {

@@ -32,7 +32,7 @@ final class PaintApp extends OsApp {
     private PopupList popup;
 
     private final FlatButton save = new FlatButton(tr("Speichern"), Theme.ACCENT, false, () -> save(null));
-    private final FlatButton print = new FlatButton(tr("Drucken"), Theme.OK, false, () -> save(() -> os.run("rom/programs/drucken.lua \"/" + path + "\"")));
+    private final FlatButton print = new FlatButton(tr("Drucken"), Theme.OK, false, () -> save(() -> os.run("/rom/programs/drucken.lua \"/" + path + "\"")));
     private final FlatButton menu = new FlatButton(tr("Datei"), Theme.MUTED, false, this::menu);
 
     PaintApp(DesktopScreen os) {

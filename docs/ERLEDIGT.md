@@ -754,3 +754,23 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [x] Unsichtbare Sperre `rail_crossing_arm` unter dem geschlossenen Balken, nur in Luft; verschwindet mit der Schranke
 - [x] Balken und Blinklichter zeichnet `client/CrossingRenderer`, Modelle aus `tools/assets/design_crossing.py`, Entwurf in `docs/blockbench/bahnuebergang.bbmodel`
 - [x] Lua, Ereignis `rail_crossing`, Blueprint-Baustein, Wiki, Rezept, Ausstellung (Stand Eisenbahn, mit Hebel), drei Spieltests; in beiden Versionen im Spiel angesehen
+
+## Fahrscheine (30.12.2026)
+
+- [x] Ticketautomat `crazypc:ticket_machine` und Ticketschranke `crazypc:ticket_gate` (Paket `ticket/`). Gesteuert wird nur vom angeschlossenen Computer:
+  Er legt Fahrscheine, Bereiche und Preise fest und entscheidet, was die Schranke annimmt
+- [x] Einzelfahrt und Tageskarte; die Einzelfahrt verschwindet beim Einlösen. Die Schranke nimmt auf Wunsch auch Bezahlung ohne Fahrschein
+- [x] Fenster nur für den Besitzer: Verkäufe und Einnahmen am Automaten, Durchgänge an der Schranke
+- [x] Wiki, Rezepte, Lua, Ausstellung, Programm `demos/fahrschein.lua`, Entwurf in `docs/blockbench/tickets.bbmodel`, drei Spieltests
+
+## Fehlersuche in der ganzen Mod (30.12.2026)
+
+- [x] `parallel.waitForAny` in einer Schleife endete mit „too many coroutines“; dazu neu `coroutine.close`
+- [x] „Neue Datei“ leerte eine vorhandene Datei mit demselben Namen
+- [x] Speichern von mehr als 30 000 Zeichen warf den Spieler vom Server, jetzt kommt eine Meldung
+- [x] Windows: AltGr zählte im Editor als Strg, `{` kommentierte die Zeile aus
+- [x] Programme mit Leerzeichen im Namen oder in Unterordnern starteten nicht (Schreibtisch, Dateien, `edit` mit Strg+R)
+- [x] `fs.move` und `fs.copy` prüfen ungültige Ziele, Umbenennen kopiert nicht mehr; `string.format` mit Breite, Unendlich und großen Zahlen
+- [x] Neustart und Absturz: Der alte Lauf eines Programms meldet dem neuen nichts mehr
+- [x] Geräte merken sich keine Computer aus entladenen Chunks mehr; Kabelnetze rechnen neu, wenn ein Chunk an ihrer Grenze lädt oder entlädt
+- [x] Kleinigkeiten: `ls -a`, Listen beim Kürzerwerden, `musik` bei unbekannter Länge

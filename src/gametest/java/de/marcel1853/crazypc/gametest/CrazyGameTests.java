@@ -233,6 +233,7 @@ public final class CrazyGameTests {
         add(r, "netz_rack", NetDeviceTests::rack);
         add(r, "netz_item", NetDeviceTests::item);
         add(r, "os_geraete", OsTests::geraete);
+        add(r, "os_neu_gesetzt", OsTests::neuGesetzt);
         });
     }
 

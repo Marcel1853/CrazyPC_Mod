@@ -63,4 +63,21 @@ final class OsTests {
         h.runAfterDelay(5, () -> be.getComputer().turnOn());
         TestRig.succeedWhenScriptPassed(h, 9797, be);
     }
+
+    /** Wird der Computer bei offenem Fenster neu gesetzt, gilt das alte Fenster nicht mehr als verbunden. */
+    static void neuGesetzt(GameTestHelper h) {
+        BlockPos pc = new BlockPos(3, 1, 3), at = h.absolutePos(pc);
+        ComputerBlockEntity be = TestRig.computer(h, pc, 9798);
+        var player = h.makeMockServerPlayerInLevel();
+        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(at.above()));
+        h.assertTrue(!FsNetwork.connected(player, be.unit(), at), "ohne Fenster verbunden");
+        be.unit().addViewer(player);
+        h.assertTrue(FsNetwork.connected(player, be.unit(), at), "offenes Fenster nicht verbunden");
+        h.setBlock(pc, net.minecraft.world.level.block.Blocks.AIR);
+        ComputerBlockEntity neu = TestRig.computer(h, pc, 9798);
+        h.assertTrue(!FsNetwork.connected(player, neu.unit(), at), "altes Fenster gilt am neuen Computer weiter");
+        h.assertTrue(!FsNetwork.connected(player, null, at), "ohne Computer verbunden");
+        h.getLevel().getServer().getPlayerList().remove(player);
+        h.succeed();
+    }
 }

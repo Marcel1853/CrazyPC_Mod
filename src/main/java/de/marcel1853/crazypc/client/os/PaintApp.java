@@ -142,6 +142,10 @@ final class PaintApp extends OsApp {
 
     private void openMenu() {
         os.request(FsRequestPayload.LIST, "", "", r -> {
+            if (!r.ok()) {
+                os.toast(r.text(), Theme.BAD);
+                return;
+            }
             List<PopupList.Item> items = new ArrayList<>();
             for (String e : r.entries()) {
                 String name = e.startsWith("f:") ? e.substring(2, e.lastIndexOf(':')) : "";

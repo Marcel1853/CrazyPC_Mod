@@ -6,6 +6,10 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 
 > **Made with AI.** Large parts of the code, textures, models, texts and demo programs were generated with **Claude Opus 5.6** by Anthropic, using Claude Code. Ideas, direction and testing in the game: Marcel1853.
 
+| Video in English | Video in German |
+| --- | --- |
+| [![Video in English](docs/veroeffentlichung/screenshots/video_en.jpg)](https://www.youtube.com/watch?v=n-1LTMpAe60) | [![Video in German](docs/veroeffentlichung/screenshots/video_de.jpg)](https://www.youtube.com/watch?v=2q5qIR76G6k) |
+
 ![Blocks](docs/veroeffentlichung/screenshots/blocks.png)
 
 ## What is in it

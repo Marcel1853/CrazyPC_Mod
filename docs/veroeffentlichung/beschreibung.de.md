@@ -2,6 +2,10 @@
 
 Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schließe Strom an und schalte ein. Dein Computer startet CrazyOS. Dort schreibst du Programme in Lua oder klickst sie aus Blueprint-Bausteinen zusammen.
 
+| Video auf Deutsch | Video auf Englisch |
+| --- | --- |
+| [![Video auf Deutsch](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/video_de.jpg)](https://www.youtube.com/watch?v=2q5qIR76G6k) | [![Video auf Englisch](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/video_en.jpg)](https://www.youtube.com/watch?v=n-1LTMpAe60) |
+
 ![Blöcke der Mod](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/blocks.png)
 
 | CrazyOS als Schreibtisch | CrazyOS als Kommandozentrale |

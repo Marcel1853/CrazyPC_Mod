@@ -2,6 +2,10 @@
 
 Put a processor, memory, a drive and a graphics card into a case, connect power and switch it on. Your computer starts CrazyOS, where you write Lua programs or click them together from blueprint nodes.
 
+| Video in English | Video in German |
+| --- | --- |
+| [![Video in English](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/video_en.jpg)](https://www.youtube.com/watch?v=n-1LTMpAe60) | [![Video in German](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/video_de.jpg)](https://www.youtube.com/watch?v=2q5qIR76G6k) |
+
 ![Blocks of the mod](https://raw.githubusercontent.com/Marcel1853/CrazyPC_Mod/master/docs/veroeffentlichung/screenshots/blocks.png)
 
 | CrazyOS desktop | CrazyOS command center |

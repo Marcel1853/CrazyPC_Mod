@@ -161,6 +161,11 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> RAIL_STOP = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_STOP);
     public static final DeferredItem<BlockItem> RAIL_SIGNAL = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SIGNAL);
     public static final DeferredItem<BlockItem> RAIL_CROSSING = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_CROSSING);
+    public static final DeferredItem<BlockItem> TICKET_MACHINE = ITEMS.registerSimpleBlockItem(ModBlocks.TICKET_MACHINE);
+    public static final DeferredItem<BlockItem> TICKET_GATE = ITEMS.registerSimpleBlockItem(ModBlocks.TICKET_GATE);
+    /** Fahrscheine druckt nur der Ticketautomat. */
+    public static final DeferredItem<de.marcel1853.crazypc.ticket.TicketItem> TICKET_SINGLE = ITEMS.registerItem("ticket_single", de.marcel1853.crazypc.ticket.TicketItem::new, p -> p);
+    public static final DeferredItem<de.marcel1853.crazypc.ticket.TicketItem> TICKET_DAY = ITEMS.registerItem("ticket_day", de.marcel1853.crazypc.ticket.TicketItem::new, p -> p);
     /** Tablet: Bildschirm eines gekoppelten Computers für unterwegs. */
     public static final DeferredItem<de.marcel1853.crazypc.tablet.TabletItem> TABLET = ITEMS.registerItem("tablet", de.marcel1853.crazypc.tablet.TabletItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<de.marcel1853.crazypc.keyboard.WirelessKeyboardItem> WIRELESS_KEYBOARD =

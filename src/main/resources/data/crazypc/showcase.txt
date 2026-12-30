@@ -250,6 +250,13 @@ setblock ~-11 ~ ~-28 crazypc:card_reader[facing=south]{%OWNER%}
 summon text_display ~-10.5 ~1.55 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.card_reader",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
 setblock ~-8 ~ ~-28 crazypc:keypad[facing=south]{%OWNER%}
 summon text_display ~-7.5 ~2 ~-27.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.keypad",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+setblock ~-11 ~-1 ~-24 crazypc:creative_energy
+setblock ~-11 ~ ~-24 crazypc:computer[facing=south]{On:1b,Energy:{energy:50000},Parts:[{id:"crazypc:cpu_3",count:1},{id:"crazypc:ram_2",count:1},{},{id:"crazypc:ssd",count:1,components:{"crazypc:drive_id":%DRIVE:fahrschein%}},{id:"crazypc:fan",count:1},{id:"crazypc:fan",count:1},{id:"crazypc:gpu_2",count:1},{}]}
+setblock ~-12 ~ ~-24 crazypc:ticket_machine[facing=south,half=lower]
+setblock ~-12 ~1 ~-24 crazypc:ticket_machine[facing=south,half=upper]
+setblock ~-10 ~ ~-24 crazypc:ticket_gate[facing=south]
+summon text_display ~-10.5 ~2.9 ~-23.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.tickets",color:"aqua"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f]}}
+summon text_display ~-10.5 ~2.4 ~-23.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.buy_on_the_left_walk_through_on_the_righ",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]}}
 fill ~5 ~-1 ~-30 ~39 ~-1 ~-22 polished_andesite
 fill ~5 ~-1 ~-22 ~39 ~-1 ~-22 orange_concrete
 fill ~4 ~-1 ~-24 ~4 ~-1 ~-22 polished_andesite
@@ -1141,11 +1148,13 @@ summon item_frame ~-23 ~1 ~-99 {block_pos:[I;%P -23 1 -99%],Pos:[%D -23 1 -99%],
 summon item_frame ~-22 ~1 ~-99 {block_pos:[I;%P -22 1 -99%],Pos:[%D -22 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:silver_nugget",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.silver_nugget",italic:false}}}}
 summon item_frame ~-21 ~1 ~-99 {block_pos:[I;%P -21 1 -99%],Pos:[%D -21 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:small_parts",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.small_parts",italic:false}}}}
 summon item_frame ~-20 ~1 ~-99 {block_pos:[I;%P -20 1 -99%],Pos:[%D -20 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:solder",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.solder",italic:false}}}}
-summon item_frame ~-19 ~1 ~-99 {block_pos:[I;%P -19 1 -99%],Pos:[%D -19 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_dust",italic:false}}}}
-summon item_frame ~-18 ~1 ~-99 {block_pos:[I;%P -18 1 -99%],Pos:[%D -18 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_ingot",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_ingot",italic:false}}}}
-summon item_frame ~-17 ~1 ~-99 {block_pos:[I;%P -17 1 -99%],Pos:[%D -17 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_nugget",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_nugget",italic:false}}}}
-summon item_frame ~-16 ~1 ~-99 {block_pos:[I;%P -16 1 -99%],Pos:[%D -16 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wagon",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wagon",italic:false}}}}
-summon item_frame ~-15 ~1 ~-99 {block_pos:[I;%P -15 1 -99%],Pos:[%D -15 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wireless_keyboard",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wireless_keyboard",italic:false}}}}
+summon item_frame ~-19 ~1 ~-99 {block_pos:[I;%P -19 1 -99%],Pos:[%D -19 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:ticket_day",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.ticket_day",italic:false}}}}
+summon item_frame ~-18 ~1 ~-99 {block_pos:[I;%P -18 1 -99%],Pos:[%D -18 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:ticket_single",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.ticket_single",italic:false}}}}
+summon item_frame ~-17 ~1 ~-99 {block_pos:[I;%P -17 1 -99%],Pos:[%D -17 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_dust",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_dust",italic:false}}}}
+summon item_frame ~-16 ~1 ~-99 {block_pos:[I;%P -16 1 -99%],Pos:[%D -16 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_ingot",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_ingot",italic:false}}}}
+summon item_frame ~-15 ~1 ~-99 {block_pos:[I;%P -15 1 -99%],Pos:[%D -15 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:tin_nugget",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.tin_nugget",italic:false}}}}
+summon item_frame ~-14 ~1 ~-99 {block_pos:[I;%P -14 1 -99%],Pos:[%D -14 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wagon",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wagon",italic:false}}}}
+summon item_frame ~-13 ~1 ~-99 {block_pos:[I;%P -13 1 -99%],Pos:[%D -13 1 -99%],Tags:["crazypc_showcase"],Facing:3b,Fixed:1b,Invulnerable:1b,Item:{id:"crazypc:wireless_keyboard",count:1,components:{"minecraft:custom_name":{translate:"item.crazypc.wireless_keyboard",italic:false}}}}
 fill ~5 ~-1 ~-100 ~39 ~-1 ~-92 polished_andesite
 fill ~5 ~-1 ~-92 ~39 ~-1 ~-92 light_gray_concrete
 fill ~4 ~-1 ~-94 ~4 ~-1 ~-92 polished_andesite

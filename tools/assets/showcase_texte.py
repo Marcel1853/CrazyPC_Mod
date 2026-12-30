@@ -27,4 +27,6 @@ EN = {
     "Roboter mit Spitzhacke": "Robot with pickaxe", "Roboter mit Schwert": "Robot with sword", "Roboter und Module": "Robots and modules", "GPS-Bodenstation": "GPS ground station", "Der Computer sendet das Signal, ein Tablet zeigt die Position": "The computer sends the signal, a tablet shows the position",
     "Elektrische Züge": "Electric trains", "Zugleitstelle": "Train control", "Der Kohlezug fährt nach Fahrplan, der Computer bringt die Kohle zurück": "The coal train follows its timetable, the computer returns the coal",
     "Depot": "Depot", "Mine": "Mine", "Alpha": "Alpha", "Beta": "Beta", "Kohlezug": "Coal train", "Mitte: Die Automatik-Lok fährt allein. Rechtsklick öffnet ihr Fenster": "Center: the automatic locomotive drives by itself. Right-click opens its window",
-    "Züge und Schienen": "Trains and rails", "Beispiel für die Automatik-Lok": "Example for the automatic locomotive"}
+    "Züge und Schienen": "Trains and rails", "Beispiel für die Automatik-Lok": "Example for the automatic locomotive",
+    "Fahrscheine": "Tickets", "Links kaufen, rechts hindurchgehen": "Buy on the left, walk through on the right",
+}

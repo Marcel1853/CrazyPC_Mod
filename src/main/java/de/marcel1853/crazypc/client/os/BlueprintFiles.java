@@ -152,7 +152,7 @@ final class BlueprintFiles {
     }
 
     void runProgram() {
-        save(() -> os.run(app.luaPath()));
+        save(() -> os.runFile(app.luaPath()));
     }
 
     void showLua() {

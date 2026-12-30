@@ -117,6 +117,25 @@ public final class Coroutine {
         }
     }
 
+    /**
+     * Beendet eine wartende Koroutine und gibt ihren Platz frei; ohne das zählt sie bis zum Ausschalten mit.
+     * Wartet, bis ihr Thread fertig ist, denn der zählt dabei noch die Aufruftiefe herunter.
+     */
+    void close() {
+        if (status == Status.DEAD) return;
+        if (status != Status.SUSPENDED) throw new LuaError("cannot close a " + statusName() + " coroutine");
+        int depth = L.depth;
+        kill();
+        L.coroutines.remove(this);
+        try {
+            if (thread != null) thread.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new LuaKilled();
+        }
+        L.depth = depth;
+    }
+
     void kill() {
         status = Status.DEAD;
         if (thread != null) thread.interrupt();

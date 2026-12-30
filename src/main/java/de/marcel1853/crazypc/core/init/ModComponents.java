@@ -78,6 +78,10 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.train.TrainLook>> TRAIN_LOOK =
             COMPONENTS.registerComponentType("train_look", b -> b.persistent(de.marcel1853.crazypc.train.TrainLook.CODEC).networkSynchronized(de.marcel1853.crazypc.train.TrainLook.STREAM_CODEC));
 
+    /** Aufdruck eines Fahrscheins. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.ticket.Ticket>> TICKET =
+            COMPONENTS.registerComponentType("ticket", b -> b.persistent(de.marcel1853.crazypc.ticket.Ticket.CODEC).networkSynchronized(de.marcel1853.crazypc.ticket.Ticket.STREAM_CODEC));
+
     /** Oberflächen von CrazyOS (Bitmaske, siehe Interfaces): auf einem Oberflächen-Stick oder in einem Server-Einschub installiert. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> INTERFACES =
             COMPONENTS.registerComponentType("interfaces", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));

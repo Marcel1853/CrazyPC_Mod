@@ -2,7 +2,7 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 29.12.2026, Version 0.1.0.
+Stand: 30.12.2026, Version 0.1.0.
 
 ## Züge (Beta, neu in 0.1.0)
 
@@ -17,8 +17,14 @@ Stand: 29.12.2026, Version 0.1.0.
 - [ ] **Strom:** Reicht der Akku? Lädt die Stromschiene unterwegs?
 - [ ] **Tempo (nächstes Update):** Stromschiene 22 km/h, Schnellfahrschiene 43 km/h. Passt beides, und passt der Übergang dazwischen?
 - [ ] **Bahnübergang (nächstes Update):** Sensorschienen oder Hebel anschließen, zwei Schranken gegenüber aufstellen. Gefallen Tempo, Glocke und Balkenlänge?
+- [ ] **Fahrscheine (nächstes Update):** Automat und Schranke mit Datenkabel an einen PC, Programm aus dem Handbuch übernehmen, mit einem zweiten Spieler kaufen und durchgehen. Gefallen Aussehen, Fenster und Tempo? Kommt der andere wirklich nicht an deine Einnahmen?
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
+
+## Fehlerkorrekturen (nächstes Update)
+
+- [ ] **Windows:** im Editor `{` mit AltGr+7 tippen. Die Zeile darf dabei nicht auskommentiert werden
+- [ ] **Fehler deines Bekannten:** Tritt er noch auf? Wenn ja, bitte Programm oder Fehlermeldung schicken
 
 ## Neu in 0.0.4, allein testbar
 

@@ -44,5 +44,35 @@ final class RailNodes {
         lib.def("da_rail_free", "Abschnitt frei?", Category.DATA, "Ist hinter dem Signal bis zum nächsten keine Lore? Gerät leer = erstes gefundenes")
                 .in("geraet", "Signal", PinType.TEXT, "").out("frei", "Frei", PinType.BOOL)
                 .expr((c, n, o) -> "(function(d) return d ~= nil and not d.isOccupied() end)(" + device(c, n, "geraet", "rail_signal") + ")");
+        tickets(lib);
+    }
+
+    /** Ticketautomat und Ticketschranke. */
+    private static void tickets(NodeLibrary lib) {
+        lib.def("ev_ticket_sold", "Fahrschein verkauft", Category.EVENT, "Ein Ticketautomat hat einen Fahrschein verkauft")
+                .event("ticket_sold").execOut("then", "").out("spieler", "Spieler", PinType.TEXT).out("name", "Name", PinType.TEXT).out("bereiche", "Bereiche", PinType.TEXT)
+                .gen((c, n) -> {
+                    int i = 1;
+                    for (String k : new String[]{"spieler", "name", "bereiche"}) c.line(c.var(n, k) + " = args[" + i++ + "]");
+                    c.flow(n, "then");
+                });
+        lib.def("ev_ticket_gate", "Jemand an der Ticketschranke", Category.EVENT, "Jemand geht durch eine Ticketschranke oder wird abgewiesen")
+                .event("ticket_gate").execOut("then", "").out("ok", "Durchgelassen", PinType.BOOL).out("spieler", "Spieler", PinType.TEXT).out("name", "Name", PinType.TEXT)
+                .out("bereiche", "Bereiche", PinType.TEXT).out("grund", "Grund", PinType.TEXT)
+                .gen((c, n) -> {
+                    int i = 1;
+                    for (String k : new String[]{"ok", "spieler", "name", "bereiche", "grund"}) c.line(c.var(n, k) + " = args[" + i++ + "]");
+                    c.flow(n, "then");
+                });
+        OfficeNodes.action(lib.def("ac_ticket_set", "Fahrschein anlegen", Category.ACTION, "Neue Sorte im Ticketautomaten; gibt es den Namen schon, wird sie geändert. Mehrere Bereiche mit Komma trennen, Item leer = kostenlos")
+                .execIn().in("geraet", "Ticketautomat", PinType.TEXT, "").in("name", "Name", PinType.TEXT, "Zone 1").in("bereiche", "Bereiche", PinType.TEXT, "Zone 1")
+                .in("item", "Item", PinType.TEXT, "minecraft:iron_ingot").in("anzahl", "Anzahl", PinType.NUMBER, "1").in("tag", "Tageskarte?", PinType.BOOL, "false"), "ticket_machine",
+                (c, n) -> "d.setTicket(" + c.in(n, "name") + ", " + c.in(n, "bereiche") + ", " + c.in(n, "item") + ", " + c.in(n, "anzahl") + ", " + c.in(n, "tag") + " and true or false)");
+        OfficeNodes.action(lib.def("ac_ticket_areas", "Bereiche der Schranke", Category.ACTION, "Welche Fahrscheine die Schranke annimmt, mehrere Bereiche mit Komma trennen. Leer = alle")
+                .execIn().in("geraet", "Ticketschranke", PinType.TEXT, "").in("bereiche", "Bereiche", PinType.TEXT, "Zone 1"), "ticket_gate",
+                (c, n) -> "d.setAreas(" + c.in(n, "bereiche") + ")");
+        OfficeNodes.action(lib.def("ac_ticket_lock", "Ticketschranke sperren", Category.ACTION, "Ja = niemand kommt mehr hinein, Nein = wieder normal. Hinaus geht es immer")
+                .execIn().in("geraet", "Ticketschranke", PinType.TEXT, "").in("zu", "Sperren", PinType.BOOL, "true"), "ticket_gate",
+                (c, n) -> "d.setLocked(" + c.in(n, "zu") + " and true or false)");
     }
 }

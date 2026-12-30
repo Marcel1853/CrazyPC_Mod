@@ -85,6 +85,8 @@ final class Ast {
                 throw e;
             } catch (StackOverflowError e) {
                 throw new LuaError(p.chunk + ":" + f.line + ": stack overflow", true);
+            } catch (RuntimeException e) {   // Fehler in einer Java-Funktion: das Programm kann ihn mit pcall abfangen
+                throw new LuaError(p.chunk + ":" + f.line + ": " + e, true);
             } finally {
                 L.depth--;
             }

@@ -64,6 +64,10 @@ public final class FsNetwork {
                     de.marcel1853.crazypc.core.init.ModTriggers.saved(player, path, p.arg());
                     reply(player, p, path, true, "", List.of());
                 }
+                case FsRequestPayload.CREATE -> {
+                    create(fs, path);
+                    reply(player, p, path, true, "", List.of());
+                }
                 case FsRequestPayload.MKDIR -> {
                     fs.makeDir(path);
                     reply(player, p, path, true, "", List.of());
@@ -92,6 +96,12 @@ public final class FsNetwork {
         } catch (LuaError e) {
             reply(player, p, path, false, e.getMessage(), List.of());
         }
+    }
+
+    /** Neue leere Datei. Eine vorhandene bleibt, wie sie ist: Der vorgeschlagene Name ist immer derselbe. */
+    public static void create(FileSystem fs, String path) {
+        if (fs.exists(path)) throw new LuaError(tr("Gibt es schon: ") + "/" + path);
+        fs.write(path, "", false);
     }
 
     /** Lädt im Hintergrund; gespeichert wird erst wieder auf dem Server-Thread. */

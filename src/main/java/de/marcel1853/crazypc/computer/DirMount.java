@@ -104,9 +104,19 @@ public final class DirMount implements FileSystem.Mount {
     public String read(String path) {
         onAccess.run();
         try {
-            return decode(Files.readAllBytes(real(path)));
+            return decode(load(path));
         } catch (IOException e) {
             throw new LuaError("/" + path + tr(": Lesefehler"));
+        }
+    }
+
+    /**
+     * Absichtlich kein Files.readAllBytes/write: Die brechen ab, wenn der Computer gerade ausgeschaltet wird (interrupt),
+     * und beim Schreiben bliebe eine leere Datei zurück.
+     */
+    private byte[] load(String path) throws IOException {
+        try (java.io.FileInputStream in = new java.io.FileInputStream(real(path).toFile())) {
+            return in.readAllBytes();
         }
     }
 
@@ -114,7 +124,7 @@ public final class DirMount implements FileSystem.Mount {
     public byte[] readBytes(String path) {
         onAccess.run();
         try {
-            return Files.readAllBytes(real(path));
+            return load(path);
         } catch (IOException e) {
             throw new LuaError("/" + path + tr(": Lesefehler"));
         }
@@ -166,10 +176,8 @@ public final class DirMount implements FileSystem.Mount {
         if (used() - old + newSize > capacity) throw new LuaError(tr("Nicht genug Speicherplatz"));
         try {
             Files.createDirectories(p.getParent());
-            if (append) {
-                Files.write(p, data, java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
-            } else {
-                Files.write(p, data);
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(p.toFile(), append)) {
+                out.write(data);
             }
             used = used() - old + newSize;
         } catch (IOException e) {
@@ -184,6 +192,20 @@ public final class DirMount implements FileSystem.Mount {
             Files.createDirectories(real(path));
         } catch (IOException e) {
             throw new LuaError("/" + path + tr(": Schreibfehler"));
+        }
+    }
+
+    @Override
+    public synchronized boolean rename(String from, String to) {
+        checkWrite(from);
+        onAccess.run();
+        try {
+            Path p = real(to);
+            Files.createDirectories(p.getParent());
+            Files.move(real(from), p);
+            return true;
+        } catch (IOException e) {
+            throw new LuaError("/" + to + tr(": Schreibfehler"));
         }
     }
 

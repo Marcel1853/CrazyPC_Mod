@@ -96,7 +96,7 @@ local function draw()
     write(message)
   elseif st.playing or st.paused then
     local width = w - 16
-    local done = math.floor(math.min(1, st.position / st.length) * width)
+    local done = st.length > 0 and math.floor(math.min(1, st.position / st.length) * width) or 0
     write(clock(st.position) .. " [" .. string.rep("=", done) .. string.rep("-", width - done) .. "] " .. clock(st.length))
     term.setCursorPos(1, h - 1)
     write((st.paused and "Pause" or tr("Läuft")) .. tr(" auf ") .. st.speakers .. tr(" Boxen, ") .. st.subwoofers .. tr(" Subwoofer"))

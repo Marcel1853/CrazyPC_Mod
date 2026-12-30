@@ -211,7 +211,7 @@ final class Lexer {
             int s = pos;
             while (pos < src.length() && Character.digit(src.charAt(pos), 16) >= 0) pos++;
             if (s == pos) throw error("malformed number near '" + src.substring(start, pos) + "'");
-            number = (double) Long.parseUnsignedLong(src.substring(s, pos), 16);
+            number = new java.math.BigInteger(src.substring(s, pos), 16).doubleValue();
             return;
         }
         while (pos < src.length() && (Character.isDigit(src.charAt(pos)) || src.charAt(pos) == '.')) pos++;

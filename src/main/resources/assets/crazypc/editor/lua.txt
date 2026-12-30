@@ -218,6 +218,7 @@ yield(…)||pausieren|pause
 status(co)||Zustand: "suspended", "running", "dead"|state: "suspended", "running", "dead"
 running()||laufende Koroutine|the running coroutine
 wrap(funktion)|wrap(func)|Koroutine als Funktion|coroutine as a function
+close(co)||wartende Koroutine beenden und ihren Platz freigeben|end a waiting coroutine and free its slot
 isyieldable()||darf hier pausiert werden?|can it pause here?
 [shell]
 run(programm, …)|run(program, …)|Programm starten|start a program
@@ -683,6 +684,25 @@ isDown()||ist der Balken ganz unten?|is the arm all the way down?
 getLength()||Länge des Balkens in Blöcken|length of the arm in blocks
 setLength(blöcke)|setLength(blocks)|Länge des Balkens, 1 bis 6|length of the arm, 1 to 6
 setBell(ja)|setBell(yes)|Glocke beim Schließen an oder aus|bell while closing on or off
+[@ticket_machine]
+setTicket(name[, bereiche, item, anzahl, tageskarte])|setTicket(name[, areas, item, count, day])|Sorte anlegen oder ändern; ohne Item kostenlos|add or change a kind; free without an item
+removeTicket(name)||Sorte löschen; liefert false, wenn es sie nicht gibt|delete a kind; returns false if there is none
+getTickets()||alle Sorten: name, area, item, count, day|all kinds: name, area, item, count, day
+getSold()||Zahl der Verkäufe|number of sales
+getEarnings()||Inhalt der Kasse: Item → Anzahl|contents of the till: item → count
+[@ticket_gate]
+setAreas(bereich, …)|setAreas(area, …)|gültige Bereiche, auch als Tabelle; ohne Angabe gelten alle Fahrscheine|valid areas, also as a table; without any, all tickets are valid
+getAreas()||gültige Bereiche als Tabelle|valid areas as a table
+setPrice(item[, anzahl])|setPrice(item[, count])|direkt an der Schranke bezahlen; ohne Item abgeschaltet|pay right at the gate; off without an item
+getPrice()||Item und Anzahl oder nil|item and count or nil
+open([sekunden])|open([seconds])|einmal öffnen, 1 bis 60 Sekunden|open once, 1 to 60 seconds
+setOpen(ja)|setOpen(yes)|dauerhaft öffnen|open permanently
+setLocked(ja)|setLocked(yes)|hinein für alle sperren|lock the entrance for everyone
+isOpen()||ist sie offen?|is it open?
+isLocked()||ist sie gesperrt?|is it locked?
+getCount()||hineingegangen, hinausgegangen|went in, went out
+resetCount()||beide Zähler auf 0|both counters to 0
+getEarnings()||Inhalt der Kasse: Item → Anzahl|contents of the till: item → count
 [@train_control]
 getTrains()||alle deine Loks: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons|all your locomotives: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons
 getTrain(zug)|getTrain(train)|eine Lok nach Name oder id; ohne Angabe die einzige|one locomotive by name or id; without it the only one
@@ -757,6 +777,8 @@ train_message||Nachricht: an der Zugleitstelle Zug, Text, Gerät; auf der Lok nu
 rail_switch||Weiche umgestellt: Abzweig?, Gerät|switch changed: branch?, device
 rail_signal||Signal hat gewechselt: grün?, Gerät|signal changed: green?, device
 rail_crossing||Balken ist unten oder geht wieder hoch: geschlossen?, Gerät|arm is down or goes up again: closed?, device
+ticket_sold||Fahrschein verkauft: Spieler, Name, Bereiche, Item, Anzahl, Gerät|ticket sold: player, name, areas, item, count, device
+ticket_gate||jemand an der Schranke: durchgelassen?, Spieler, Name, Bereiche, Grund, Gerät|someone at the gate: let through?, player, name, areas, reason, device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device
 player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

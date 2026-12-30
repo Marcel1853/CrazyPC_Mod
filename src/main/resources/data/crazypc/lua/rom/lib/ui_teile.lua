@@ -194,6 +194,7 @@ teile.list = part{
   end,
   draw = function(self, p, x, y, t)
     p:clear(x, y, self.w, self.h, t.panel)
+    self.first = math.max(1, math.min(#self.items - self.h + 1, self.first))   -- die Liste kann kürzer geworden sein
     for i = 0, self.h - 1 do
       local n = self.first + i
       if self.items[n] ~= nil then

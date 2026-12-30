@@ -192,6 +192,11 @@ final class TableLib {
             if (!(arg(a, 0) instanceof Coroutine co)) throw badArg(0, "status", "coroutine", arg(a, 0));
             return ret(co.statusName());
         });
+        reg(t, "close", (s, a) -> {
+            if (!(arg(a, 0) instanceof Coroutine co)) throw badArg(0, "close", "coroutine", arg(a, 0));
+            co.close();
+            return ret(Boolean.TRUE);
+        });
         reg(t, "running", (s, a) -> ret(s.current, s.current == null));
         reg(t, "isyieldable", (s, a) -> ret(s.current != null));
         reg(t, "wrap", (s, a) -> {

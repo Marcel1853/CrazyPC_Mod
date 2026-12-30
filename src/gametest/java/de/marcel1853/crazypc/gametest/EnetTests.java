@@ -40,6 +40,13 @@ final class EnetTests {
             h.setBlock(m.below(), ModBlocks.CREATIVE_ENERGY.get());
             h.setBlock(m, ModBlocks.RADIO_MODEM.get());
         }
+        // Direkt und über eine Leitung angeschlossen: Fällt eine Verbindung weg, bleibt der Empfang
+        RadioBlockEntity radio = de.marcel1853.crazypc.gametest.PortTests.be(h, a.south(), RadioBlockEntity.class);
+        radio.attach(pcA.getComputer(), "probe_1");
+        radio.attach(pcA.getComputer(), "probe_2");
+        radio.detach(pcA.getComputer(), "probe_1");
+        h.assertTrue(radio.computers().contains(pcA.getComputer()), "Empfang weg, obwohl noch eine Leitung da ist");
+        radio.detach(pcA.getComputer(), "probe_2");
         TestRig.script(h, 9901, """
                 for i = 1, 60 do if enet.isAvailable() then break end sleep(0.1) end
                 check("verfügbar", function() assert(enet.isAvailable() and enet.getRange() == 64, "Reichweite " .. enet.getRange()) end)

@@ -109,13 +109,14 @@ while true do
   if ev == "terminate" then break
   elseif ev == "key" then
     if p1 == keys.leftCtrl or p1 == keys.rightCtrl then ctrl = true
+    elseif p1 == keys.rightAlt then ctrl = false   -- AltGr kommt unter Windows als Strg+Alt
     elseif ctrl and p1 == keys.s then save()
     elseif ctrl and p1 == keys.q then break
     elseif ctrl and p1 == keys.r then
       if save() then
         term.setCursorBlink(false)
         term.clear(); term.setCursorPos(1, 1)
-        shell.run(path)
+        shell.run('"/' .. path .. '"')
         print(tr("\nZurück zum Editor mit beliebiger Taste."))
         os.pullEvent("key")
         ctrl = false

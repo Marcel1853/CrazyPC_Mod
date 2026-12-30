@@ -126,4 +126,4 @@ Beide stehen neben dem Gleis, die Rutsche zeigt zur Kistenlore oder zum Waggon. 
 Die erste Lore steht etwa anderthalb Blöcke hinter der Lok, jede weitere anderthalb Blöcke dahinter. Bei Waggons sind es jeweils knapp zwei Blöcke, gemessen von Mitte zu Mitte.
 
 ## Weite Strecken
-In nicht geladenen Gebieten steht der Zug still. Steckst du ein **Chunk-Loader-Modul** (vom [Roboter](roboter)) mit Rechtsklick in die Lok, hält sie 3 × 3 Chunks um sich geladen, solange sie unterwegs ist. Das zählt zu deiner Grenze für Chunk-Loader.
+In nicht geladenen Gebieten steht der Zug still. Steckst du ein **Chunk-Loader-Modul** (vom [Roboter](roboter)) mit Rechtsklick in die Lok, hält sie genau die Chunks geladen, in denen der Zug gerade ist, dazu das kurze Stück Gleis direkt vor ihm. Der Rest der Strecke bleibt entladen, Pflanzen und Monster ruhen auch beim Zug. Das gilt, solange die Lok unterwegs ist oder ihr eigenes Programm läuft. Das zählt zu deiner Grenze für Chunk-Loader.

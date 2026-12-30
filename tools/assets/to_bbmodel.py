@@ -73,10 +73,12 @@ for n, name in enumerate(NAMES):
             while ref.startswith("#"):
                 ref = tx[ref[1:]]
             faces[side] = {"uv": face.get("uv", DEFAULT_UV[side](f, t)), "texture": tex(ref)}
+        rot = el.get("rotation") or {"origin": [8, 8, 8], "axis": "y", "angle": 0}
         eid = uid()
         children.append(eid)
         elements.append({"name": "teil", "box_uv": False, "from": [f[0] + shift, f[1], f[2]], "to": [t[0] + shift, t[1], t[2]],
-                         "autouv": 0, "color": n % 8, "origin": [8 + shift, 8, 8], "type": "cube", "uuid": eid,
+                         "autouv": 0, "color": n % 8, "origin": [rot["origin"][0] + shift, *rot["origin"][1:]], "type": "cube", "uuid": eid,
+                         "rotation": [rot["angle"] if rot["axis"] == ax else 0 for ax in "xyz"],
                          "shade": el.get("shade", True), "light_emission": el.get("light_emission", 0), "faces": faces})
     groups.append({"name": name.replace("/", "_"), "uuid": gid, "export": True, "origin": [8 + shift, 8, 8],
                    "rotation": [0, 0, 0], "color": 0, "children": [], "visibility": True, "isOpen": False})

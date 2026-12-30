@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "H": "crazypc:microchip",
+    "I": "minecraft:iron_ingot",
+    "P": "#c:plates/iron",
+    "g": "minecraft:glass_pane",
+    "p": "minecraft:piston"
+  },
+  "pattern": [
+    "g I",
+    "HpI",
+    "P1P"
+  ],
+  "result": {
+    "id": "crazypc:rail_crossing"
+  }
+}

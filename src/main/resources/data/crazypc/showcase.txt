@@ -573,6 +573,9 @@ setblock ~26 ~-2 ~-38 crazypc:conduit{Types:16384}
 setblock ~26 ~-1 ~-38 crazypc:conduit{Types:16384}
 setblock ~26 ~ ~-38 crazypc:conduit{Types:16384}
 setblock ~27 ~ ~-38 crazypc:rail_signal[facing=west]
+setblock ~31 ~ ~-36 crazypc:rail_crossing[facing=south]
+setblock ~32 ~ ~-36 minecraft:smooth_stone
+setblock ~32 ~1 ~-36 minecraft:lever[face=floor,facing=south]
 summon minecart ~17.5 ~0.1 ~-36.5 {Tags:["crazypc_showcase"],Motion:[0.4d,0d,0d],CustomName:{translate:"showcase.crazypc.round_trip"}}
 summon text_display ~23 ~1.1 ~-38.5 {Tags:["crazypc_showcase"],billboard:"center",line_width:260,text:{translate:"showcase.crazypc.back_two_tracks_with_a_switch_front_stat",color:"white"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
 setblock ~7 ~ ~-42 minecraft:barrel[facing=up]
@@ -581,10 +584,11 @@ item replace block ~7 ~ ~-42 container.0 with crazypc:rail_switch 8
 item replace block ~7 ~ ~-42 container.1 with crazypc:rail_sensor 8
 item replace block ~7 ~ ~-42 container.2 with crazypc:rail_stop 8
 item replace block ~7 ~ ~-42 container.3 with crazypc:rail_signal 8
-item replace block ~7 ~ ~-42 container.4 with minecraft:rail 64
-item replace block ~7 ~ ~-42 container.5 with minecraft:powered_rail 32
-item replace block ~7 ~ ~-42 container.6 with minecraft:minecart 1
-item replace block ~7 ~ ~-42 container.7 with minecraft:redstone_torch 16
+item replace block ~7 ~ ~-42 container.4 with crazypc:rail_crossing 4
+item replace block ~7 ~ ~-42 container.5 with minecraft:rail 64
+item replace block ~7 ~ ~-42 container.6 with minecraft:powered_rail 32
+item replace block ~7 ~ ~-42 container.7 with minecraft:minecart 1
+item replace block ~7 ~ ~-42 container.8 with minecraft:redstone_torch 16
 fill ~-39 ~-1 ~-58 ~-5 ~-1 ~-50 polished_andesite
 fill ~-39 ~-1 ~-50 ~-5 ~-1 ~-50 blue_concrete
 fill ~-4 ~-1 ~-52 ~-4 ~-1 ~-50 polished_andesite

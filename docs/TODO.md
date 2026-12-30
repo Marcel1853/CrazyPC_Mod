@@ -9,7 +9,6 @@ Stand: 29.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoF
 
 - [ ] **Ticketschranke:** öffnet nur mit gültigem Fahrschein, dazu ein Automat, der Fahrscheine ausgibt. Mit Marcel klären: Einzelfahrt oder Zeitkarte, für einen Bahnhof oder eine ganze Linie
 - [ ] **Bezahlschranke:** öffnet gegen Bezahlung. Mit Marcel klären: womit bezahlt wird (Items oder Guthaben auf einer Karte) und wer die Einnahmen bekommt
-- [ ] Chunk-Loader-Modul: Wartet eine Lok mit eigenem Programm im Bahnhof, gilt sie als „steht“ und gibt ihre Chunks frei. Ist niemand in der Nähe, bleibt sie dann dort stehen. Solange das Programm läuft, soll sie geladen bleiben
 
 ## Wartet auf andere
 

@@ -5,7 +5,7 @@ import de.marcel1853.crazypc.blueprint.NodeDef.PinType;
 
 import static de.marcel1853.crazypc.blueprint.BlockNodes.device;
 
-/** Bausteine für die Eisenbahn: Weiche, Gleismelder, Halteschiene und Signal. */
+/** Bausteine für die Eisenbahn: Weiche, Gleismelder, Halteschiene, Signal und Bahnübergang. */
 final class RailNodes {
     private RailNodes() {
     }
@@ -25,6 +25,9 @@ final class RailNodes {
         OfficeNodes.action(lib.def("ac_rail_signal", "Signal stellen", Category.ACTION, "Ja = Grün, Nein = Rot. Nur eine Anzeige, anhalten kann die Halteschiene. Gerät leer = erstes gefundenes")
                 .execIn().in("geraet", "Signal", PinType.TEXT, "").in("gruen", "Grün", PinType.BOOL, "true"), "rail_signal",
                 (c, n) -> "d.setGreen(" + c.in(n, "gruen") + " and true or false)");
+        OfficeNodes.action(lib.def("ac_rail_crossing", "Bahnübergang schließen", Category.ACTION, "Ja = Schranke zu, Nein = auf. Liegt ein Redstone-Signal an, bleibt sie zu. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Bahnübergang", PinType.TEXT, "").in("zu", "Schließen", PinType.BOOL, "true"), "rail_crossing",
+                (c, n) -> "if " + c.in(n, "zu") + " then d.close() else d.open() end");
         lib.def("ev_rail_stopped", "Lore hält", Category.EVENT, "Eine Lore ist auf einer Halteschiene zum Stehen gekommen")
                 .event("rail_stopped").execOut("then", "").out("name", "Name", PinType.TEXT).out("geraet", "Halteschiene", PinType.TEXT)
                 .gen((c, n) -> {

@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModTrains;
 import de.marcel1853.crazypc.rail.RailStop;
 import de.marcel1853.crazypc.rail.Track;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -53,6 +54,8 @@ public final class Train {
     private int missing;
     Stop stop = Stop.FREE;
     double free;
+    /** Chunks der Schienen, die die Lok zuletzt vor sich gesehen hat. */
+    private final LongOpenHashSet view = new LongOpenHashSet();
     /** Bahnhof, vor dem die Lok gerade bremst. */
     @Nullable StationRail ahead;
 
@@ -85,6 +88,14 @@ public final class Train {
 
     public int direction() {
         return dir;
+    }
+
+    /** Alle Chunks, die der Zug zum Fahren braucht: unter ihm und bis zum Ende seines Bremswegs. */
+    LongOpenHashSet chunks() {
+        LongOpenHashSet out = new LongOpenHashSet(view);
+        out.add(TrainChunks.key(loco.blockPosition()));
+        if (path != null) for (TrainPath.Piece p : path.pieces) out.add(TrainChunks.key(p.pos()));
+        return out;
     }
 
     boolean onTrack() {
@@ -193,6 +204,7 @@ public final class Train {
     private void look(ServerLevel level, double far) {
         stop = Stop.FREE;
         free = far;
+        view.clear();
         List<TrainPath.Piece> known = new ArrayList<>(path.pieces);
         if (dir < 0) {
             java.util.Collections.reverse(known);
@@ -203,6 +215,7 @@ public final class Train {
         int i = 0;
         TrainPath.Piece p = known.getFirst();
         while (at < far + edge) {
+            view.add(TrainChunks.key(p.pos()));
             double middle = at + p.length() / 2;
             if (middle > -0.01 && middle < free) {
                 if (level.getBlockEntity(p.pos()) instanceof RailStop r && r.blocks(loco)) halt(Stop.RAIL_STOP, middle);
@@ -220,6 +233,7 @@ public final class Train {
             }
             TrainPath.Piece next = TrainPath.Piece.of(level, p.next(level));
             if (next == null) {
+                view.add(TrainChunks.key(p.pos().relative(p.out())));
                 halt(level.isLoaded(p.pos().relative(p.out())) ? Stop.END : Stop.UNLOADED, at - edge + OVERHANG);
                 return;
             }

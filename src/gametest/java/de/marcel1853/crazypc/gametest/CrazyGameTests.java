@@ -92,11 +92,15 @@ public final class CrazyGameTests {
             add(r, "eisenbahn_weiche", RailTests::weiche);
             add(r, "eisenbahn_melder", RailTests::melder);
             add(r, "eisenbahn_signal", RailTests::signal);
+            add(r, "bahnuebergang_redstone", CrossingTests::redstone);
+            add(r, "bahnuebergang_programm", CrossingTests::programm);
+            add(r, "bahnuebergang_zaehlen", CrossingTests::zaehlen);
             add(r, "zug_fahren", TrainTests::fahren);
             add(r, "zug_strecke", TrainTests::strecke);
             add(r, "zug_programm", TrainTests::programm);
             add(r, "zug_auto", TrainTests::auto);
             add(r, "zug_tempo", TrainTests::tempo);
+            add(r, "zug_chunks", TrainChunkTests::strecke);
             add(r, "zug_waggons", WagonTests::waggons);
             add(r, "zug_schalter", TrainSwitchTests::schalter);
             add(r, "zug_aussehen", WagonTests::aussehen);

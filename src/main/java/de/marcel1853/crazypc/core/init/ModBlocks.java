@@ -205,6 +205,13 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> RAIL_SIGNAL =
             BLOCKS.registerBlock("rail_signal", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.rail.RailSignal::new, false), p -> machine(p).lightLevel(s -> 4));
 
+    /** Bahnübergang und die unsichtbare Sperre unter seinem geschlossenen Balken. */
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailCrossingBlock> RAIL_CROSSING =
+            BLOCKS.registerBlock("rail_crossing", de.marcel1853.crazypc.rail.RailCrossingBlock::new, p -> machine(p).lightLevel(s -> 4));
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailCrossingArmBlock> RAIL_CROSSING_ARM =
+            BLOCKS.registerBlock("rail_crossing_arm", de.marcel1853.crazypc.rail.RailCrossingArmBlock::new, p -> p.strength(-1.0f, 3600000.0f).noOcclusion()
+                    .noLootTable().randomTicks());
+
     private static BlockBehaviour.Properties rail(BlockBehaviour.Properties p) {
         return p.noCollision().strength(0.7f).sound(SoundType.METAL);
     }

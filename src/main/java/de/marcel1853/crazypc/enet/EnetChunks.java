@@ -27,7 +27,7 @@ public final class EnetChunks {
     public static final TicketController TICKETS = new TicketController(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "enet"));
     /** Für Blöcke ohne bekannten Besitzer (z. B. per Befehl gesetzt). */
     private static final UUID NOBODY = new UUID(0, 0);
-    private static final Map<UUID, Set<GlobalPos>> CLAIMS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Set<Object>> CLAIMS = new ConcurrentHashMap<>();
 
     public static void register(RegisterTicketControllersEvent event) {
         event.register(TICKETS);
@@ -51,20 +51,37 @@ public final class EnetChunks {
         }
     }
 
+    /** Zählt einen Zug zur Grenze des Spielers, ohne selbst etwas zu laden; darf wiederholt werden. false = nicht erlaubt. */
+    public static boolean claim(UUID train, @Nullable UUID owner) {
+        return CrazyConfig.enetChunkLoading() && count(train, owner);
+    }
+
+    public static void release(UUID train, @Nullable UUID owner) {
+        uncount(train, owner);
+    }
+
+    private static boolean count(Object what, @Nullable UUID owner) {
+        Set<Object> set = CLAIMS.computeIfAbsent(owner != null ? owner : NOBODY, k -> ConcurrentHashMap.newKeySet());
+        if (!set.contains(what) && set.size() >= CrazyConfig.enetChunkLimit()) return false;
+        set.add(what);
+        return true;
+    }
+
+    private static void uncount(Object what, @Nullable UUID owner) {
+        Set<Object> set = CLAIMS.get(owner != null ? owner : NOBODY);
+        if (set != null) set.remove(what);
+    }
+
     /** Chunk laden; false = abgeschaltet oder Grenze des Spielers erreicht. */
     static boolean claim(ServerLevel level, BlockPos pos, @Nullable UUID owner) {
         if (!CrazyConfig.enetChunkLoading()) return false;
-        Set<GlobalPos> set = CLAIMS.computeIfAbsent(owner != null ? owner : NOBODY, k -> ConcurrentHashMap.newKeySet());
-        GlobalPos gp = GlobalPos.of(level.dimension(), pos.immutable());
-        if (!set.contains(gp) && set.size() >= CrazyConfig.enetChunkLimit()) return false;
-        set.add(gp);
+        if (!count(GlobalPos.of(level.dimension(), pos.immutable()), owner)) return false;
         TICKETS.forceChunk(level, pos, pos.getX() >> 4, pos.getZ() >> 4, true, true);
         return true;
     }
 
     static void release(ServerLevel level, BlockPos pos, @Nullable UUID owner) {
-        Set<GlobalPos> set = CLAIMS.get(owner != null ? owner : NOBODY);
-        if (set != null) set.remove(GlobalPos.of(level.dimension(), pos));
+        uncount(GlobalPos.of(level.dimension(), pos), owner);
         TICKETS.forceChunk(level, pos, pos.getX() >> 4, pos.getZ() >> 4, false, true);
     }
 }

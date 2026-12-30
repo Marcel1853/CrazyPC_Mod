@@ -25,7 +25,7 @@ final class RailTests {
     private RailTests() {
     }
 
-    private static void rail(GameTestHelper h, int x, int z, BlockState state) {
+    static void rail(GameTestHelper h, int x, int z, BlockState state) {
         h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         h.setBlock(new BlockPos(x, 1, z), state);
     }
@@ -34,7 +34,7 @@ final class RailTests {
         return Blocks.RAIL.defaultBlockState().setValue(RailBlock.SHAPE, shape);
     }
 
-    private static AbstractMinecart cart(GameTestHelper h, double x, double z, double vx, double vz) {
+    static AbstractMinecart cart(GameTestHelper h, double x, double z, double vx, double vz) {
         AbstractMinecart c = h.spawn(EntityTypes.MINECART, new Vec3(x, 1.0625, z));
         c.setDeltaMovement(vx, 0, vz);
         return c;
@@ -148,8 +148,9 @@ final class RailTests {
         ComputerBlockEntity be = TestRig.computer(h, pc, 9927);
         TestRig.power(h, pc);
         h.setBlock(pc.north(), ModBlocks.RAIL_SIGNAL.get().defaultBlockState().setValue(StationBlock.FACING, Direction.SOUTH));
+        h.setBlock(pc.above(), ModBlocks.RAIL_CROSSING.get().defaultBlockState());
         rail(h, 4, 5, ModBlocks.RAIL_STOP.get().defaultBlockState());
-        String want = List.of("rail_switch", "rail_sensor", "rail_stop", "rail_signal").stream().map(t -> t + " = {" + LuaLibrary.tables().get("@" + t).stream()
+        String want = List.of("rail_switch", "rail_sensor", "rail_stop", "rail_signal", "rail_crossing").stream().map(t -> t + " = {" + LuaLibrary.tables().get("@" + t).stream()
                 .map(e -> "[\"" + e.name() + "\"] = true").collect(Collectors.joining(", ")) + "}").collect(Collectors.joining(",\n"));
         TestRig.script(h, 9927, "local want = {" + want + "}\n" + """
                 for t, list in pairs(want) do

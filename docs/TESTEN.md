@@ -16,6 +16,7 @@ Stand: 29.12.2026, Version 0.1.0.
 - [ ] **Zugleitstelle und Fahrplan:** Zug im Fenster losschicken, danach mit `zug plan` am Computer
 - [ ] **Strom:** Reicht der Akku? Lädt die Stromschiene unterwegs?
 - [ ] **Tempo (nächstes Update):** Stromschiene 22 km/h, Schnellfahrschiene 43 km/h. Passt beides, und passt der Übergang dazwischen?
+- [ ] **Bahnübergang (nächstes Update):** Sensorschienen oder Hebel anschließen, zwei Schranken gegenüber aufstellen. Gefallen Tempo, Glocke und Balkenlänge?
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
 

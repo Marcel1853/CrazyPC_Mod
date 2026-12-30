@@ -245,9 +245,12 @@ for b in range(N - 1, Q):
 put(W + 15, Y - 1, Q - 1, "conduit", "", "{Types:16384}")
 put(W + 15, Y, Q - 1, "conduit", "", "{Types:16384}")
 put(W + 16, Y, Q - 1, "rail_signal", "[facing=west]")      # in Fahrtrichtung hinter der Halteschiene
+put(E - 4, Y, Q + 1, "rail_crossing", S)      # Bahnübergang zum Ausprobieren: Hebel daneben
+put(E - 3, Y, Q + 1, "minecraft:smooth_stone")
+put(E - 3, Y + 1, Q + 1, "minecraft:lever", "[face=floor,facing=south]")
 o.append(f'summon minecart {at(W + 6.5, Y + .1, Q + .5)} {{{TAG},Motion:[0.4d,0d,0d],CustomName:{{translate:"{tr("Rundfahrt")}"}}}}')
 text(W + 12, Y + 1.1, N + 2.5, "Hinten: zwei Gleise mit Weiche   ·   Vorne: Bahnhof mit Halteschiene und Signal", .8)
-fass(x + 2, z, "Schienen", ["crazypc:rail_switch 8", "crazypc:rail_sensor 8", "crazypc:rail_stop 8", "crazypc:rail_signal 8", "minecraft:rail 64", "minecraft:powered_rail 32", "minecraft:minecart 1", "minecraft:redstone_torch 16"])
+fass(x + 2, z, "Schienen", ["crazypc:rail_switch 8", "crazypc:rail_sensor 8", "crazypc:rail_stop 8", "crazypc:rail_signal 8", "crazypc:rail_crossing 4", "minecraft:rail 64", "minecraft:powered_rail 32", "minecraft:minecart 1", "minecraft:redstone_torch 16"])
 
 # ---------------------------------------------------------------- 4 bis 3: Geräte
 x, z = stand(4, False, "Computer und Bildschirme", "blue")

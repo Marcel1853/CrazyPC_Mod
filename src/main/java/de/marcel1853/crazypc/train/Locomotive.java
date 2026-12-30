@@ -63,7 +63,7 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
     private final TrainChunks chunks = new TrainChunks(this);
     private int energy;
     private PlayerRef owner = PlayerRef.NONE;
-    boolean chunkModule;
+    public boolean chunkModule;
     /** Nur Client: so weit hat sich die Lok seit dem letzten Mal gedreht. */
     private float turn, lastYaw;
     /** Aus den Daten beim Erschaffen: die Loren dahinter gleich ankuppeln (Ausstellung). */
@@ -120,6 +120,11 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
     /** Name vom Amboss oder aus dem Programm, sonst die Kennung. */
     public String label() {
         return hasCustomName() ? getCustomName().getString() : "Lok " + RailSensor.id(this).substring(0, 4);
+    }
+
+    /** So viele Chunks hält die Lok gerade selbst geladen. */
+    public int chunksHeld() {
+        return chunks.count();
     }
 
     // ------------------------------------------------------------------ Strom
@@ -367,7 +372,7 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         out.putInt("Energy", energy);
         out.putBoolean("ChunkModule", chunkModule);
         out.putString("Look", look().getSerializedName());
-        if (chunks.anchor != null) out.store("Anchor", net.minecraft.core.BlockPos.CODEC, chunks.anchor);
+        out.putIntArray("Chunks", chunks.save());
         if (!owner.isNone()) out.store("Owner", PlayerRef.CODEC, owner);
         if (automatic()) computer.save(out);
         train.save(out);
@@ -382,6 +387,7 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         setLook(TrainLook.byName(in.getStringOr("Look", "")));
         chunkModule = in.getBooleanOr("ChunkModule", false);
         chunks.anchor = in.read("Anchor", net.minecraft.core.BlockPos.CODEC).orElse(null);
+        chunks.load(in.getIntArray("Chunks").orElse(new int[0]));
         owner = in.read("Owner", PlayerRef.CODEC).orElse(PlayerRef.NONE);
         if (automatic()) computer.load(in);
         train.load(in);
@@ -393,5 +399,4 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         l.setInitialPos(at.x, at.y, at.z);
         return l;
     }
-
 }

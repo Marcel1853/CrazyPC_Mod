@@ -12,7 +12,7 @@ X,T=C.CDLL("libX11.so.6"),C.CDLL("libXtst.so.6")
 X.XOpenDisplay.restype=C.c_void_p; X.XStringToKeysym.restype=C.c_ulong; X.XStringToKeysym.argtypes=[C.c_char_p]; X.XKeysymToKeycode.argtypes=[C.c_void_p,C.c_ulong]
 NACH_V = os.environ.get("CRAZYPC_WELT") == "GPS21"   # 1.21.1 tippt beim Einfügen zusätzlich ein v
 D=C.c_void_p(X.XOpenDisplay(None))
-def pr(n,d): T.XTestFakeKeyEvent(D,X.XKeysymToKeycode(D,X.XStringToKeysym(n.encode())),d,0); X.XFlush(D); time.sleep(.06)
+def pr(n,d): T.XTestFakeKeyEvent(D,X.XKeysymToKeycode(D,X.XStringToKeysym(n.encode())),int(d),0); X.XFlush(D); time.sleep(.06)
 def key(n): pr(n,1); pr(n,0)
 def move(x,y): T.XTestFakeMotionEvent(D,-1,int(x),int(y),0); X.XFlush(D); time.sleep(.15)
 def click(x=None,y=None,b=1,n=1):

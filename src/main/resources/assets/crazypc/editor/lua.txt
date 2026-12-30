@@ -675,6 +675,14 @@ setGreen(ja)|setGreen(yes)|true = grün, false = rot; nur Anzeige|true = green, 
 isGreen()||ist es grün?|is it green?
 isOccupied()||ist eine Lore im Abschnitt dahinter?|is a minecart in the section behind it?
 getLength()||Länge des Abschnitts in Schienen|length of the section in rails
+[@rail_crossing]
+close()||Schranke schließen: erst Warnung, dann senkt sich der Balken|close the barrier: warning first, then the arm lowers
+open()||wieder öffnen; liefert false, wenn ein Redstone-Signal sie zuhält|open it again; returns false if a redstone signal keeps it closed
+isClosed()||ist sie geschlossen oder schließt gerade?|is it closed or closing?
+isDown()||ist der Balken ganz unten?|is the arm all the way down?
+getLength()||Länge des Balkens in Blöcken|length of the arm in blocks
+setLength(blöcke)|setLength(blocks)|Länge des Balkens, 1 bis 6|length of the arm, 1 to 6
+setBell(ja)|setBell(yes)|Glocke beim Schließen an oder aus|bell while closing on or off
 [@train_control]
 getTrains()||alle deine Loks: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons|all your locomotives: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons
 getTrain(zug)|getTrain(train)|eine Lok nach Name oder id; ohne Angabe die einzige|one locomotive by name or id; without it the only one
@@ -748,6 +756,7 @@ train_stuck||Gleis zu Ende, Ziel nicht gefunden: Zug, Ziel, Gerät|track ended, 
 train_message||Nachricht: an der Zugleitstelle Zug, Text, Gerät; auf der Lok nur Text|message: at the train control train, text, device; on the locomotive only text
 rail_switch||Weiche umgestellt: Abzweig?, Gerät|switch changed: branch?, device
 rail_signal||Signal hat gewechselt: grün?, Gerät|signal changed: green?, device
+rail_crossing||Balken ist unten oder geht wieder hoch: geschlossen?, Gerät|arm is down or goes up again: closed?, device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device
 player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

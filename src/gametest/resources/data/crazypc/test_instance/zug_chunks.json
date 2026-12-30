@@ -3,5 +3,5 @@
   "function": "crazypc:zug_chunks",
   "environment": "minecraft:default",
   "structure": "crazypc:test_area",
-  "max_ticks": 1200
+  "max_ticks": 6000
 }

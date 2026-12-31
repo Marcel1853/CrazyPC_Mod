@@ -30,6 +30,14 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Troll-Baupläne:** liegen im Datenbunker. Sind sie lustig, und findet man sie oft genug?
 - [ ] **Ausstellung:** Stand „Roboter und GPS“, rechts neben dem Eingang
 
+## Maschinen der Mod Create (nächstes Update, nur Minecraft 1.21.1)
+
+- [ ] Computer neben Rotationsgeschwindigkeitsregler: `peripheral.find("create_motor").setSpeed(64)` stellt ihn um
+- [ ] Filter einer Schleuse per Lua oder Blueprint setzen und leeren
+- [ ] Nixie-Röhren und Anzeigetafel zeigen Text vom Computer
+- [ ] Zug mit Lokführer: `peripheral.find("create_station").sendTrain("Ziel")` schickt ihn los
+- [ ] Wikiseite „Maschinen (Mod Create)“ verständlich?
+
 ## Fehlerkorrekturen (nächstes Update)
 
 - [ ] **Windows:** im Editor `{` mit AltGr+7 tippen. Die Zeile darf dabei nicht auskommentiert werden

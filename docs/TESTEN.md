@@ -21,6 +21,15 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
 
+## Baupläne (nächstes Update)
+
+- [ ] **Drucken:** App-Stick herstellen, `.litematic` oder `.schem` in den Bauplan-Ordner legen, am Computer auswählen und drucken
+- [ ] **Hologramm:** Bauplan in die Hand, verschieben, drehen, mit Rechtsklick festsetzen. Passt die Bedienung?
+- [ ] **Abspeichern:** eigenes Bauwerk mit Blaupausenpapier über zwei Ecken aufnehmen
+- [ ] **Roboter:** Bauplan einstecken, `roboter neu bau`, Kiste mit Material davor. Ist er langsam genug, dass sich ein eigenes Programm lohnt?
+- [ ] **Troll-Baupläne:** liegen im Datenbunker. Sind sie lustig, und findet man sie oft genug?
+- [ ] **Ausstellung:** Stand „Roboter und GPS“, rechts neben dem Eingang
+
 ## Fehlerkorrekturen (nächstes Update)
 
 - [ ] **Windows:** im Editor `{` mit AltGr+7 tippen. Die Zeile darf dabei nicht auskommentiert werden

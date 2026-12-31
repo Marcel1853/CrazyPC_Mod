@@ -58,6 +58,7 @@ final class ShowcaseTests {
         boolean[] branch = new boolean[1];
         Showcase[] again = new Showcase[1];
         BlockEntity[] remote = new BlockEntity[1];
+        var builder = new de.marcel1853.crazypc.robot.RobotCore[1];
         h.startSequence().thenWaitUntil(() -> check(h, first.done, "prüft noch"))
                 .thenExecute(() -> {
                     check(h, said.equals(List.of("ask")) && l.getBlockState(chest).is(Blocks.CHEST), "Volle Kiste nicht erkannt: " + said);
@@ -93,6 +94,8 @@ final class ShowcaseTests {
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
                     portals(h, l, at);
                     newcomers(h, l, at);
+                    builder[0] = ((de.marcel1853.crazypc.robot.RobotBlockEntity) l.getBlockEntity(at.offset(23, 0, 4))).core();
+                    builder[0].start(null);
                     dataCenter(h, l, at);
                     trains(h, l, at);
                     comparison(h, l, at);
@@ -120,6 +123,8 @@ final class ShowcaseTests {
                     boolean now = branch(l, at);
                     int right = l.getBlockEntity(at.offset(-12, 0, -41)) instanceof BarrelBlockEntity b ? b.countItem(Items.DIAMOND) : -1;
                     held.forEach(c -> l.setChunkForced(c.x(), c.z(), false));
+                    String well = TestRig.screen(builder[0].screen());
+                    check(h, well.contains("Baue: ") && !well.contains("beendet"), "Der Roboter baut keinen Brunnen: " + well);
                     check(h, now != branch[0], "Antippen der Leitstelle stellt die Weiche nicht");
                     check(h, here.contains("minecraft:blaze_rod=15=15"), "Gruß in den Nether nicht gesendet: " + here);
                     check(h, there.contains("minecraft:grass_block=15="), "keine Antwort aus dem Nether: " + there);

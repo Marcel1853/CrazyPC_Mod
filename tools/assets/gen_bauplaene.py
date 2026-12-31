@@ -1,4 +1,4 @@
-"""Baut die Scherz-Baupläne, die in den Truhen des Datenbunkers liegen.
+"""Baut die mitgelieferten Baupläne: Scherze für die Truhen des Datenbunkers und den Brunnen für die Ausstellung.
 
 Aufruf: python3 gen_bauplaene.py <src/main/resources>
 Erzeugt data/crazypc/bauplaene/<Kennung>.schem (Inhalt im Format des Konstruktionsblocks, das liest PlanReader auch).
@@ -70,9 +70,20 @@ def computer():
     return b
 
 
+def brunnen():
+    """„Brunnen“: baut der Roboter in der Ausstellung."""
+    b = {(x, 0, z): "cobblestone" for x in range(3) for z in range(3) if (x, z) != (1, 1)}
+    b.update({(x, y, z): "oak_fence" for x in (0, 2) for z in (0, 2) for y in (1, 2)})
+    b.update({(x, 3, z): "oak_slab[type=bottom,waterlogged=false]" for x in range(3) for z in range(3)})
+    b[1, 3, 1] = "oak_planks"
+    b[1, 4, 1] = "lantern[hanging=false,waterlogged=false]"
+    return b
+
+
 # Name auf dem Blatt (Englisch steht in lang/en_us.json unter crazypc.plan.<Kennung>)
 PLANS = {"Traumvilla mit Pool": villa, "Einbruchsicherer Tresor": tresor, "Automatische Diamantenfarm": farm,
          "Treppe zum Mond": treppe, "Supercomputer 9000": computer}
+AUSSTELLUNG = {"Brunnen": brunnen}
 
 
 def kennung(name):
@@ -83,10 +94,10 @@ def size(b):
     return [max(p[i] for p in b) + 1 for i in range(3)]
 
 
-def infos():
+def infos(plans=PLANS):
     """Baustein crazypc:plan für jeden Plan."""
     out = []
-    for name, make in PLANS.items():
+    for name, make in plans.items():
         b = make()
         w, h, l = size(b)
         out.append({"id": kennung(name), "name": name, "width": w, "height": h, "length": l, "blocks": len(b)})
@@ -104,7 +115,7 @@ def state(text):
 def main(res):
     folder = os.path.join(res, "data", "crazypc", "bauplaene")
     os.makedirs(folder, exist_ok=True)
-    for name, make in PLANS.items():
+    for name, make in {**PLANS, **AUSSTELLUNG}.items():
         b = make()
         names = sorted(set(b.values()))
         nbt.save(os.path.join(folder, kennung(name) + ".schem"), {

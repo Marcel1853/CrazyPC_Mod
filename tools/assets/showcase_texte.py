@@ -25,6 +25,7 @@ EN = {
     "Mikrofon und Boxen": "Microphone and speakers", "Durchsage": "Announcement", "Stell dich vor ein Mikrofon und sprich (Simple Voice Chat)": "Stand in front of a microphone and talk (Simple Voice Chat)",
     "Karten für den Block": "Cards for the unit", "Roboter und GPS": "Robots and GPS", "Rundgang": "Patrol", "Er fährt am Zaun entlang und wartet, wenn jemand im Weg steht": "Drives along the fence and waits when somebody is in the way",
     "Roboter mit Spitzhacke": "Robot with pickaxe", "Roboter mit Schwert": "Robot with sword", "Roboter und Module": "Robots and modules", "GPS-Bodenstation": "GPS ground station", "Der Computer sendet das Signal, ein Tablet zeigt die Position": "The computer sends the signal, a tablet shows the position",
+    "Bauen nach Bauplan": "Building from a plan", "Rechtsklick auf den Roboter, dann „Start“": "Right-click the robot, then “Start”", "Material": "Material",
     "Elektrische Züge": "Electric trains", "Zugleitstelle": "Train control", "Der Kohlezug fährt nach Fahrplan, der Computer bringt die Kohle zurück": "The coal train follows its timetable, the computer returns the coal",
     "Depot": "Depot", "Mine": "Mine", "Alpha": "Alpha", "Beta": "Beta", "Kohlezug": "Coal train", "Mitte: Die Automatik-Lok fährt allein. Rechtsklick öffnet ihr Fenster": "Center: the automatic locomotive drives by itself. Right-click opens its window",
     "Züge und Schienen": "Trains and rails", "Beispiel für die Automatik-Lok": "Example for the automatic locomotive",

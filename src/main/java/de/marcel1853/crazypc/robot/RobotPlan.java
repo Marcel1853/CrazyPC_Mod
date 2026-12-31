@@ -79,7 +79,7 @@ final class RobotPlan {
         if (!(open(level) instanceof Open o)) return answer(open(level));
         BlockPos p = core.be.getBlockPos().subtract(o.at);
         LuaTable t = new LuaTable();
-        t.put("name", o.info.name());
+        t.put("name", o.info.label().getString());
         t.put("width", (double) o.view.width);
         t.put("height", (double) o.view.height);
         t.put("length", (double) o.view.length);

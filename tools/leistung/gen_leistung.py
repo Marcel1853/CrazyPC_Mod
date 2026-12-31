@@ -5,7 +5,7 @@
 Die Welt muss flach sein (Boden bei y = -61). Im Spiel der Reihe nach, dazwischen mit messen.py messen:
   /function leistung:start   Gelände laden, Chunk-Anker aufstellen
   /function leistung:ausstellung1 … ausstellung6   je eine ganze Ausstellung (abwarten, bis sie steht)
-  /function leistung:rechner, leistung:roboter, leistung:zuege
+  /function leistung:rechner, leistung:roboter, leistung:zuege, leistung:neues
 """
 import glob, json, os, random, subprocess, sys, tempfile
 from collections import deque
@@ -116,6 +116,14 @@ for i in range(24):
     for k in range(6): c(f"summon chest_minecart {x0 + 12.5 - 1.5 * (k + 1)} {F + .0625} {z0}.5")
     d = platte({"train.lua": lua("zug").replace("@OVAL@", name)})
     c(f'summon crazypc:auto_locomotive {x0 + 12.5} {F + .0625} {z0}.5 {{Rotation:[-90f,0f],Energy:200000,Couple:1b,On:1b,Medium:{medium(d)},CustomName:"{name}"}}')
+
+stufe("neues")                                    # in jedem Oval ein Computer mit Bahnübergang, Ticketautomat und Ticketschranke
+for i in range(24):
+    x, z = -250 + i % 12 * 42 + 12, 130 + i // 12 * 60 + 25
+    pc(x, z, {"startup.lua": lua("tickets")})
+    sb(x + 1, F, z, "crazypc:rail_crossing[facing=north]")
+    sb(x - 1, F, z, "crazypc:ticket_machine[facing=south,half=lower]"); sb(x - 1, F + 1, z, "crazypc:ticket_machine[facing=south,half=upper]")
+    sb(x, F, z - 1, "crazypc:ticket_gate[facing=south]")
 
 P = f"{WELT}/datapacks/leistung"; os.makedirs(P + "/data/leistung/function", exist_ok=True)
 json.dump({"pack": {"description": "CrazyPC Leistungstest", "min_format": 88, "max_format": 9999}}, open(P + "/pack.mcmeta", "w"))

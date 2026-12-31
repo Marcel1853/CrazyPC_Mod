@@ -20,6 +20,7 @@ Alle Java-Pakete und Lua-Programme einmal gelesen. Spieltests dazu: `lua_sprache
 - [x] **Editor:** Volle Festplatte beim Speichern beendet `edit` nicht mehr, mehrzeiliges Einfügen geht
 - [x] **Blueprint:** Sehr verzweigte Pläne ließen das Fenster hängen, jetzt gibt es eine Grenze mit Hinweis. Lua-Wörter wie `end` als Funktionsname gehen
 - [x] **Schneller:** Rechnen und `table.sort` in Lua, Musikdateien werden stückweise gesendet statt ganz im Speicher gehalten, Bildschirme nur einmal gepackt
+- [x] Leistungstest wiederholt, mit Bahnübergang und Fahrscheinen: gleich schnell wie am 28.12. ([Bericht](LEISTUNGSTEST.md))
 
 ## 29.12.2026 – Züge langsamer, zwei Tempos (nächstes Update)
 

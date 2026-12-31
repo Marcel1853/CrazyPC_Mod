@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import de.marcel1853.crazypc.client.plan.PlanFrame;
 import de.marcel1853.crazypc.client.plan.PlanHologram;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -60,6 +61,44 @@ final class PlanRenderer {
         }
         buffers.endBatch(Sheets.translucentCullBlockSheet());
         pose.popPose();
+    }
+
+    /** Rahmen um den Bereich, den das Blaupausenpapier gerade aufnimmt. */
+    static void frame(RenderLevelStageEvent e) {
+        PlanFrame.Box box = PlanFrame.box();
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || box == null) return;
+        Vec3 eye = e.getCamera().getPosition();
+        PoseStack pose = e.getPoseStack();
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        VertexConsumer out = buffers.getBuffer(Sheets.translucentCullBlockSheet());
+        int c = box.fits() ? HologramRenderer.FREE : HologramRenderer.BLOCKED;
+        List<BakedQuad> quads = HologramRenderer.quads(Blocks.SNOW_BLOCK.defaultBlockState(), 63);
+        pose.pushPose();
+        pose.translate(box.at().getX() - eye.x, box.at().getY() - eye.y, box.at().getZ() - eye.z);
+        for (float[] b : bars(box)) {
+            pose.pushPose();
+            pose.translate(b[0], b[1], b[2]);
+            pose.scale(b[3], b[4], b[5]);
+            for (BakedQuad q : quads) {
+                out.putBulkData(pose.last(), q, (c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f, 0.88f, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            }
+            pose.popPose();
+        }
+        buffers.endBatch(Sheets.translucentCullBlockSheet());
+        pose.popPose();
+    }
+
+    /** Die zwölf Kanten als dünne Balken: Ort und Maße. */
+    private static List<float[]> bars(PlanFrame.Box box) {
+        float t = 0.08f, o = 0.02f, w = box.width() + 2 * o, h = box.height() + 2 * o, l = box.length() + 2 * o;   // knapp außen, sonst flimmert es
+        List<float[]> out = new ArrayList<>(12);
+        for (int i = 0; i < 4; i++) {
+            boolean p = (i & 1) != 0, q = (i & 2) != 0;
+            out.add(new float[]{-o, p ? h - t - o : -o, q ? l - t - o : -o, w, t, t});
+            out.add(new float[]{p ? w - t - o : -o, -o, q ? l - t - o : -o, t, h, t});
+            out.add(new float[]{p ? w - t - o : -o, q ? h - t - o : -o, -o, t, t, l});
+        }
+        return out;
     }
 
     private static List<Piece> pieces(List<PlanHologram.Ghost> ghosts) {

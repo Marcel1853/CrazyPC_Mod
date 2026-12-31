@@ -34,6 +34,15 @@ Blaupausenpapier kommt ins Papierfach. Normale Seiten druckt der Drucker nur auf
 
 Ein Bauwerk darf höchstens 256 Blöcke lang, breit und hoch sein. Der Inhalt von Kisten und Tiere kommen nicht mit.
 
+## Eigenes Bauwerk aufnehmen
+Nimm **Blaupausenpapier** in die Hand. Das geht auch ohne Computer, das Papier wird dabei nicht verbraucht.
+
+1. **Rechtsklick** auf den Block an einer Ecke. Ein Rahmen zeigt den Bereich und folgt deinem Blick
+2. **Rechtsklick** auf die Ecke gegenüber. Schleichen + Mausrad schiebt sie in Blickrichtung, zum Beispiel nach oben
+3. Noch ein **Rechtsklick**, Namen eintippen, **Speichern**
+
+Leuchtet der Rahmen rot, ist der Bereich zu groß. Die Datei liegt danach in deinem Ordner `crazypc_bauplaene`. Drucken kannst du sie in der App, und auch WorldEdit kann sie öffnen. Bei Blöcken mit eigenem Fenster, etwa Truhen, hilft Schleichen + Rechtsklick.
+
 ## Bauplan als Hologramm
 Nimm den gedruckten Bauplan in die Hand. Das Bauwerk steht dann durchsichtig dort, wo du hinschaust.
 

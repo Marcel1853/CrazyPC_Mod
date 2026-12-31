@@ -34,6 +34,15 @@ Building plan paper goes into the paper slot. Normal pages are only printed on w
 
 A build can be at most 256 blocks long, wide and high. Chest contents and animals are not included.
 
+## Capturing your own building
+Hold **Building Plan Paper** in your hand. This works without a computer, and the paper is not used up.
+
+1. **Right-click** the block at one corner. A frame shows the area and follows your view
+2. **Right-click** the opposite corner. Sneak + mouse wheel moves it in the direction you look, for example upwards
+3. **Right-click** once more, type a name, **Save**
+
+If the frame glows red, the area is too big. The file is then in your folder `crazypc_bauplaene`. You can print it in the app, and WorldEdit can open it too. For blocks with their own window, such as chests, use sneak + right-click.
+
 ## Building plan as a hologram
 Hold the printed building plan in your hand. The building then appears see-through wherever you look.
 

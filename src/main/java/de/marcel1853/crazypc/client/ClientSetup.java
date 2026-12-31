@@ -58,8 +58,13 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HologramRenderer::submit);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Hologram::click);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanRenderer::submit);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanRenderer::frame);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.client.plan.PlanFrame::scroll);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.client.plan.PlanHologram::scroll);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> de.marcel1853.crazypc.client.plan.PlanHologram.tick());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> {
+            de.marcel1853.crazypc.client.plan.PlanHologram.tick();
+            de.marcel1853.crazypc.client.plan.PlanFrame.tick();
+        });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> Hologram.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) ->
                 de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeManager()));
@@ -75,6 +80,7 @@ public final class ClientSetup {
                     de.marcel1853.crazypc.client.music.BoxPulse.reset();
                     de.marcel1853.crazypc.client.os.Recent.clear();
                     de.marcel1853.crazypc.client.plan.PlanHologram.reset();
+                    de.marcel1853.crazypc.client.plan.PlanFrame.reset();
                 });   // eigene Musik beim Verlassen stoppen
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders e) -> {
             e.register(id("conduit"), CustomUnbakedBlockStateModel.loader(ConduitModel.Unbaked.CODEC));

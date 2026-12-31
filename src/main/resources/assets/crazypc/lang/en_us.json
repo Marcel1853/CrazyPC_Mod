@@ -385,6 +385,8 @@
   "tooltip.crazypc.printout": "Right-click: stick to a wall or put into an item frame",
   "item.crazypc.building_plan": "Building plan",
   "item.crazypc.plan_paper": "Building Plan Paper",
+  "tooltip.crazypc.plan_paper.print": "For building plans in the printer",
+  "tooltip.crazypc.plan_paper.capture": "Right-click two corners to capture your own building",
   "item.crazypc.building_plan.named": "Building plan: %s",
   "tooltip.crazypc.building_plan.size": "Size: %s",
   "tooltip.crazypc.building_plan.blocks": "%s blocks",

@@ -6,6 +6,7 @@ import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.network.PlanPlacePayload;
 import de.marcel1853.crazypc.plan.BuildPlan;
 import de.marcel1853.crazypc.plan.BuildPlanItem;
+import de.marcel1853.crazypc.plan.PlanCapture;
 import de.marcel1853.crazypc.plan.PlanInfo;
 import de.marcel1853.crazypc.plan.PlanPlace;
 import de.marcel1853.crazypc.plan.PlanView;
@@ -164,7 +165,7 @@ public final class PlanHologram {
             boolean wrong = false;
             if (compare) {
                 m.move(at);
-                if (level.hasChunkAt(m)) {
+                if (PlanCapture.loaded(level, m)) {
                     BlockState is = level.getBlockState(m);
                     if (PlanView.same(want, is)) continue;
                     wrong = !is.canBeReplaced() && !is.is(want.getBlock());

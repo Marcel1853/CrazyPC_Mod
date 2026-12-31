@@ -111,6 +111,10 @@ public final class BuildPlan {
             cells[(y * length + z) * width + x] = id;
         }
 
+        boolean empty() {
+            return palette.size() == 1;
+        }
+
         void unknown(String name) {
             if (unknown.size() < 100 || unknown.containsKey(name)) unknown.merge(name, 1, Integer::sum);
         }

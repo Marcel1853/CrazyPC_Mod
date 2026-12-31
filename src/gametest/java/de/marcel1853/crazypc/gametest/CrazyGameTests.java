@@ -161,6 +161,7 @@ public final class CrazyGameTests {
             add(r, "bauplan_material", PlanTests::material);
             add(r, "bauplan_drucken", PlanTests::drucken);
             add(r, "bauplan_hologramm", PlanViewTests::hologramm);
+            add(r, "bauplan_aufnehmen", PlanViewTests::aufnehmen);
             add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
             add(r, "musik_vom_pc", PlayerMusicTests::vomPc);
             add(r, "erfolge", AdvancementTests::erfolge);

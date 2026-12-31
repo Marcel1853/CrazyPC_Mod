@@ -3,6 +3,8 @@ package de.marcel1853.crazypc.gametest;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.plan.BuildPlan;
 import de.marcel1853.crazypc.plan.BuildPlanItem;
+import de.marcel1853.crazypc.plan.PlanCapture;
+import de.marcel1853.crazypc.plan.PlanException;
 import de.marcel1853.crazypc.plan.PlanInfo;
 import de.marcel1853.crazypc.plan.PlanPlace;
 import de.marcel1853.crazypc.plan.PlanView;
@@ -19,6 +21,38 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Spieltests für das Hologramm: drehen, mit der Welt vergleichen, festsetzen. */
 final class PlanViewTests {
     private PlanViewTests() {
+    }
+
+    /** Zwei Ecken in der Welt aufnehmen: egal in welcher Reihenfolge, Luft und Leeres zählen nicht. */
+    static void aufnehmen(GameTestHelper h) {
+        BlockState stairs = Blocks.OAK_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST);
+        h.setBlock(new BlockPos(1, 2, 1), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 3, 2), stairs);
+        BlockPos a = h.absolutePos(new BlockPos(3, 2, 1)), b = h.absolutePos(new BlockPos(1, 3, 2));
+        try {
+            BuildPlan p = PlanCapture.read(h.getLevel(), a, b);
+            h.assertTrue(p.width == 3 && p.height == 2 && p.length == 2 && p.blocks() == 2, "Maße: " + p.width + ", " + p.height + ", " + p.length + ", " + p.blocks());
+            BlockPos min = BlockPos.min(a, b);
+            for (BlockPos q : BlockPos.betweenClosed(BlockPos.ZERO, new BlockPos(2, 1, 1))) {
+                h.assertTrue(p.get(q) == h.getLevel().getBlockState(min.offset(q)), "gleich bei " + q);
+            }
+        } catch (PlanException e) {
+            throw new IllegalStateException(e);
+        }
+        failed(h, a, a.above(), "In diesem Bereich steht nichts");
+        failed(h, a, a.east(256), "Das Bauwerk ist zu groß");
+        failed(h, a.east(4_000_000), a.east(4_000_010), "Ein Teil ist zu weit weg, geh näher heran");
+        h.succeed();
+    }
+
+    private static void failed(GameTestHelper h, BlockPos a, BlockPos b, String message) {
+        try {
+            PlanCapture.read(h.getLevel(), a, b);
+        } catch (PlanException e) {
+            h.assertTrue(message.equals(e.getMessage()), "Meldung: " + e.getMessage());
+            return;
+        }
+        h.fail("hätte scheitern müssen: " + message);
     }
 
     static void hologramm(GameTestHelper h) {

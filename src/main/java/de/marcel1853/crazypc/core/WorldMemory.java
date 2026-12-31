@@ -9,6 +9,7 @@ import de.marcel1853.crazypc.gps.GpsNetwork;
 import de.marcel1853.crazypc.keyboard.KeyboardLink;
 import de.marcel1853.crazypc.music.MusicBroadcast;
 import de.marcel1853.crazypc.music.MusicPlayer;
+import de.marcel1853.crazypc.plan.PlanStore;
 import de.marcel1853.crazypc.rail.RailSignal;
 import de.marcel1853.crazypc.tablet.TabletBattery;
 import de.marcel1853.crazypc.tablet.TabletItem;
@@ -50,5 +51,6 @@ public final class WorldMemory {
         Train.forgetAll();
         RailSignal.forgetAll();
         BlockPeripheral.forgetAll();
+        PlanStore.forgetAll();
     }
 }

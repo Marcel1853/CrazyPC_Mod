@@ -157,6 +157,8 @@ public final class CrazyGameTests {
             add(r, "blueprint_zeitgeber", ReviewTests::zeitgeber);
             add(r, "blueprint_gross", ReviewTests::grosserBlueprint);
             add(r, "geraet_neu_gesetzt", ReviewTests::neuGesetzt);
+            add(r, "bauplan_formate", PlanTests::formate);
+            add(r, "bauplan_material", PlanTests::material);
             add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
             add(r, "musik_vom_pc", PlayerMusicTests::vomPc);
             add(r, "erfolge", AdvancementTests::erfolge);

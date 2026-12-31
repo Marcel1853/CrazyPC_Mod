@@ -108,6 +108,6 @@ The first report said 75 robots. That was a counting mistake, there were 66 back
 
 ## Measure it yourself
 
-The tools are in the branch [`entwicklung`](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung/tools/leistung), because the setup needs the electric trains. The steps are described in the [German version](LEISTUNGSTEST.md#selbst-nachmessen).
+The tools are in both development branches: [26.3](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung/tools/leistung) and [1.21.1](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung-1.21.1/tools/leistung). All results above are from Minecraft 26.3; for 1.21.1 only the setup itself has been checked so far. The steps are described in the [German version](LEISTUNGSTEST.md#selbst-nachmessen).
 
 The numbers are valid for this one setup and one player. Like the mod, the test, its programs and the evaluation were made by Claude Opus 5.6 (Anthropic) using Claude Code.

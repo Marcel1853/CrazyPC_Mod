@@ -108,12 +108,12 @@ Der erste Bericht nannte 75 Roboter, das war falsch gezählt: Es waren auch dama
 
 ## Selbst nachmessen
 
-Die Werkzeuge liegen im Zweig [`entwicklung`](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung/tools/leistung), weil der Aufbau die elektrischen Züge braucht.
+Die Werkzeuge liegen in beiden Entwicklungszweigen: [26.3](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung/tools/leistung) und [1.21.1](https://github.com/Marcel1853/CrazyPC_Mod/tree/entwicklung-1.21.1/tools/leistung). Alle Messwerte oben stammen von Minecraft 26.3; in 1.21.1 ist bisher nur geprüft, dass der Aufbau läuft.
 
 ```
 python3 tools/leistung/gen_leistung.py WELTORDNER     # flache Welt, Boden bei y = -61
 ```
 
-Danach im Spiel der Reihe nach `/function leistung:start`, `leistung:nur_anker`, `leistung:ausstellung1` bis `ausstellung6`, dann noch einmal `leistung:anker`, weil die Ausstellungen fünf Anker überbauen, zum Schluss `leistung:rechner`, `leistung:roboter`, `leistung:zuege` und `leistung:neues`. `tools/leistung/messen.py` fragt eine Minute lang `/tick query` ab.
+Danach im Spiel der Reihe nach `/function leistung:start`, `leistung:nur_anker`, `leistung:ausstellung1` bis `ausstellung6`, dann noch einmal `leistung:anker`, weil die Ausstellungen fünf Anker überbauen, zum Schluss `leistung:rechner`, `leistung:roboter`, `leistung:zuege` und `leistung:neues`. Nach jedem `leistung:anker` etwa 20 Sekunden warten: Die Chunk-Anker arbeiten erst, wenn ihre Computer hochgefahren sind, und in nicht geladenen Chunks baut Minecraft ohne Fehlermeldung nichts. `tools/leistung/messen.py` fragt eine Minute lang `/tick query` ab.
 
 Die Werte gelten für diesen einen Aufbau und einen Spieler. Test, Programme und Auswertung stammen wie die Mod von Claude Opus 5.6 (Anthropic) über Claude Code.

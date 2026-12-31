@@ -45,7 +45,7 @@ public final class Showcase {
     public static final int SIDE = 40, NORTH = 143, SOUTH = 7, HEIGHT = 14;
     private static final int LINES = 40, FLAGS = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
     private static final String TAG = "crazypc_showcase";
-    private static final Pattern MARK = Pattern.compile("%(P|D|T|DRIVE|DISK|OWNER|CARD)([ :][^%]*)?%");
+    private static final Pattern MARK = Pattern.compile("%(P|D|T|DRIVE|DISK|OWNER|CARD|LEVEL)([ :][^%]*)?%");
     private static @Nullable Showcase job;
 
     private final ServerLevel level;
@@ -224,6 +224,7 @@ public final class Showcase {
                 case "DRIVE" -> Integer.toString(drive(arg, true));
                 case "DISK" -> Integer.toString(drive(arg, false));
                 case "CARD" -> Integer.toString(card);
+                case "LEVEL" -> level.dimension().location().toString();
                 default -> "Owner:{id:[I;" + String.join(",", Arrays.stream(UUIDUtil.uuidToIntArray(owner.id())).mapToObj(Integer::toString).toList())
                         + "],name:\"" + owner.name() + "\"}";
             });
@@ -237,7 +238,8 @@ public final class Showcase {
         Path dir = Ids.driveDir(level.getServer(), id);
         try {
             Files.createDirectories(dir);
-            ProgramMedia.install("demos", part[0], dir);   // die Demos gibt es nur hier und als Fund im Datenbunker
+            // Die Demos gibt es nur hier und als Fund im Datenbunker, Programme aus rom/roboter liest der Roboter als robot.lua
+            if (!ProgramMedia.install("demos", part[0], dir) && ProgramMedia.install("rom/roboter", part[0], dir)) Files.move(dir.resolve(part[0] + ".lua"), dir.resolve("robot.lua"));
             if (autostart) Files.writeString(dir.resolve("startup.lua"), "shell.run(\"" + String.join("\", \"", part) + "\")\n");
         } catch (IOException e) {
             CrazyPC.LOGGER.warn("Ausstellung: Programm {} konnte nicht auf das Laufwerk kopiert werden", call, e);

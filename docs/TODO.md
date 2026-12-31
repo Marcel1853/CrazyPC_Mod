@@ -15,7 +15,7 @@ Name auf Englisch „Building plan“, denn „Blueprint“ heißt in der Mod sc
 - [x] **4. Abspeichern:** eigenes Bauwerk in der Welt über zwei Ecken aufnehmen: Rechtsklick mit Blaupausenpapier, die Datei landet im Bauplan-Ordner
 - [x] **5. Roboter:** Den festgesetzten Bauplan in den Roboter stecken: Platz und Drehung stehen auf dem Blatt, daher weiß er, was wohin gehört. Was er damit macht, sagt man ihm per Code (Lua, auch als Blueprint-Baustein). Dazu ein fertiges Programm, absichtlich einfach und langsam (ein gutes soll man selbst schreiben): baut von unten nach oben, holt Nachschub aus einer Kiste, lässt fehlende Blöcke aus und meldet sie. Neu gestartet holt es sie nach; kommt es an eine Stelle nicht mehr heran, nennt es den Ort. Verbraucht echte Blöcke und Strom. Lua: Blöcke und fehlende Sachen abfragen, damit man das eigene Lager anbinden kann
 - [x] **6. Troll-Baupläne:** Scherz-Bauwerke als Fundstücke in den Truhen von Strukturen, wie die Troll-Programme
-- [ ] Danach: Wiki, Rezepte, Texte Deutsch und Englisch, Ausstellung, beide Versionen
+- [x] Danach: Wiki, Rezepte, Texte Deutsch und Englisch, Ausstellung, beide Versionen
 
 ## Wartet auf andere
 

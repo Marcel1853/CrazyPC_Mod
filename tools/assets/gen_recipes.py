@@ -151,6 +151,7 @@ shaped("usb_stick_2", ["SHS", " Q "], Q="usb_stick_1", category="misc")
 shaped("usb_stick_3", ["DHD", " Q "], Q="usb_stick_2", category="misc")
 for t in (1, 2, 3):
     machine("assembler", f"interface_stick_{t}", [(f"usb_stick_{t}", 1), ("H", t), (str(t), 1)], 1, 120 + 80 * t)
+machine("assembler", "plan_stick", [("usb_stick_3", 1), ("3", 2), ("H", 8), ("D", 4)], 1, 600)
 
 # ================ Computer und Zubehör ================
 shaped("computer", ["EEE", "EgE", "P1P"])
@@ -196,6 +197,7 @@ shaped("security_card", ["EHE", "EWE"], 4)
 shapeless("dimension_shard", ["O", M + "amethyst_shard", M + "amethyst_shard", M + "amethyst_shard"], 4)
 
 shaped("printer", ["EgE", "KpK", "P1P"])
+shaped("plan_paper", ["QQQ", "QBQ", "QQQ"], 8, category="misc", Q=M + "paper", B=M + "blue_dye")
 shaped("phone", ["ENE", "KHK", "E1E"])
 shaped("accelerator", ["HDH", "W2W", "PKP"])
 shaped("tablet", ["EgE", "WHW", "EQE"], Q="radio_modem")

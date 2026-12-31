@@ -30,12 +30,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Oberflächen-Stick: Rechtsklick auf einen Computer installiert seine Oberflächen, der Stick bleibt erhalten.
- * Zwei Sticks lassen sich im Inventar aufeinanderlegen (Rechtsklick), dann hat einer alle Oberflächen.
+ * Oberflächen- oder App-Stick: Rechtsklick auf einen Computer installiert, was darauf ist, der Stick bleibt erhalten.
+ * Zwei Sticks lassen sich im Inventar aufeinanderlegen (Rechtsklick), dann hat einer alles von beiden.
  */
 public class InterfaceItem extends de.marcel1853.crazypc.port.PortItem {
     public InterfaceItem(Properties properties) {
@@ -81,8 +82,16 @@ public class InterfaceItem extends de.marcel1853.crazypc.port.PortItem {
 
     private static Component names(int mask) {
         MutableComponent out = Component.empty();
-        List<Style> list = Interfaces.list(mask);
-        for (int i = 0; i < list.size(); i++) out.append(i == 0 ? "" : ", ").append(name(list.get(i)));
+        List<Component> list = contents(mask);
+        for (int i = 0; i < list.size(); i++) out.append(i == 0 ? "" : ", ").append(list.get(i));
+        return out;
+    }
+
+    /** Alles, was in der Maske steckt: Oberflächen, dann Apps. */
+    private static List<Component> contents(int mask) {
+        List<Component> out = new ArrayList<>();
+        for (Style s : Interfaces.list(mask)) out.add(name(s));
+        if ((mask & Interfaces.PLANS) != 0) out.add(Component.translatable("interface.crazypc.plans"));
         return out;
     }
 
@@ -105,7 +114,7 @@ public class InterfaceItem extends de.marcel1853.crazypc.port.PortItem {
         return true;
     }
 
-    /** Oberflächen von {@code from} auf {@code to} kopieren; der zweite Stick ist danach verbraucht. */
+    /** Den Inhalt von {@code from} auf {@code to} kopieren; der zweite Stick ist danach verbraucht. */
     public static boolean merge(ItemStack to, ItemStack from) {
         if (!(from.getItem() instanceof InterfaceItem) || (mask(to) | mask(from)) == mask(to)) return false;
         to.set(ModComponents.INTERFACES.get(), mask(to) | mask(from));
@@ -115,8 +124,8 @@ public class InterfaceItem extends de.marcel1853.crazypc.port.PortItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tip, TooltipFlag flag) {
-        for (Style s : Interfaces.list(mask(stack))) tip.accept(Component.literal("• ").append(name(s)).withStyle(ChatFormatting.AQUA));
+        for (Component c : contents(mask(stack))) tip.accept(Component.literal("• ").append(c).withStyle(ChatFormatting.AQUA));
         tip.accept(Component.translatable("tooltip.crazypc.interface_use").withStyle(ChatFormatting.GRAY));
-        if (mask(stack) != Interfaces.ALL) tip.accept(Component.translatable("tooltip.crazypc.interface_merge").withStyle(ChatFormatting.GRAY));
+        if (mask(stack) != Interfaces.EVERYTHING) tip.accept(Component.translatable("tooltip.crazypc.interface_merge").withStyle(ChatFormatting.GRAY));
     }
 }

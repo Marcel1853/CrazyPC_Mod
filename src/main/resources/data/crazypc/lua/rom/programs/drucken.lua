@@ -19,4 +19,4 @@ local pages, err = printer.print(order)
 if not pages then printError(err == "busy" and tr("Der Drucker hat zu viele Aufträge") or err) return end
 print(tr("Seiten: ") .. pages * math.max(1, math.min(16, order.copies)))
 local state = printer.getState()
-if state == "no_paper" then print(tr("Papier fehlt")) elseif state == "no_ink" then print(tr("Tinte fehlt")) end
+if state == "no_paper" then print(printer.getPaper() > 0 and tr("Weißes Papier fehlt") or tr("Papier fehlt")) elseif state == "no_ink" then print(tr("Tinte fehlt")) end

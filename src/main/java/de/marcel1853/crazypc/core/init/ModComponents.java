@@ -49,6 +49,10 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.print.PrintText>> PRINT_TEXT =
             COMPONENTS.registerComponentType("print_text", b -> b.persistent(de.marcel1853.crazypc.print.PrintText.CODEC).networkSynchronized(de.marcel1853.crazypc.print.PrintText.STREAM_CODEC));
 
+    /** Bauwerk auf einem Bauplan. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.plan.PlanInfo>> PLAN =
+            COMPONENTS.registerComponentType("plan", b -> b.persistent(de.marcel1853.crazypc.plan.PlanInfo.CODEC).networkSynchronized(de.marcel1853.crazypc.plan.PlanInfo.STREAM_CODEC));
+
     /** Nummer einer Keycard, vergeben beim ersten Kartenleser. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CARD_ID =
             COMPONENTS.registerComponentType("card_id", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));

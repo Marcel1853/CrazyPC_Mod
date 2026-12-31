@@ -213,7 +213,7 @@ public class ComputerBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnt
                 getParts().setItem(slot, part);
                 break;
             }
-        unit.interfaces = de.marcel1853.crazypc.computer.Interfaces.ALL;
+        unit.interfaces = de.marcel1853.crazypc.computer.Interfaces.EVERYTHING;
         energy.set(ENERGY_CAPACITY);
         setChanged();
     }

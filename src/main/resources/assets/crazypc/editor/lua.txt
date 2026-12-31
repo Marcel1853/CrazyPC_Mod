@@ -624,7 +624,7 @@ printScreen(titel, kopien)|printScreen(title, copies)|die eigene Pixelgrafik dru
 fax(nummer, text, titel)|fax(number, text, title)|faxen; ohne Text das Blatt im Scanner|send a fax; without text the sheet in the scanner
 copy(anzahl)|copy(count)|Blatt im Scanner kopieren|copy the sheet in the scanner
 getNumber()||eigene Faxnummer|own fax number
-getPaper()||Blätter im Fach|sheets in the tray
+getPaper()||Blätter im Fach, dazu die Sorte "paper" oder "plan" (Blaupausenpapier)|sheets in the tray, plus the kind "paper" or "plan" (building plan paper)
 getInk(farbe)|getInk(color)|Seiten, für die eine Farbe reicht; ohne Angabe alle als Tabelle|pages a color lasts for; without a color a table of all
 getQueue()||Seiten, die noch gedruckt werden|pages still to be printed
 getState()||"idle", "printing", "no_paper", "no_ink" (dazu die fehlende Farbe) oder "full"|"idle", "printing", "no_paper", "no_ink" (plus the missing color) or "full"

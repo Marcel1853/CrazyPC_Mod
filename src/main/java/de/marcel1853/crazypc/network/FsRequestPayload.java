@@ -21,7 +21,9 @@ public record FsRequestPayload(BlockPos pos, int slot, int req, int op, String p
             /** Umzug: alles von path auf den Datenträger arg; Antworttext „kopiert|übersprungen“. */
             TRANSFER = 10,
             /** Neue leere Datei; Fehler, wenn es den Namen schon gibt. */
-            CREATE = 11;
+            CREATE = 11,
+            /** Bauplan drucken, der vorher mit {@link PlanDataPayload} kam: path = Name des Druckers, arg = Name des Bauwerks. */
+            PRINT_PLAN = 12;
 
     public static final Type<FsRequestPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CrazyPC.MODID, "fs_request"));
     public static final StreamCodec<ByteBuf, FsRequestPayload> CODEC = StreamCodec.composite(

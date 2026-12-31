@@ -43,8 +43,9 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     final BlueprintApp blueprint = new BlueprintApp(this);
     final PaintApp paint = new PaintApp(this);
     final WikiApp wiki = new WikiApp(this);
+    final PlansApp plans = new PlansApp(this);
     final SettingsApp settings = new SettingsApp(this);
-    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, paint, wiki, settings);
+    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, paint, plans, wiki, settings);
     final DeviceList devices = new DeviceList(this);
     private Shell shell;
     private OsSettings.Style shown;

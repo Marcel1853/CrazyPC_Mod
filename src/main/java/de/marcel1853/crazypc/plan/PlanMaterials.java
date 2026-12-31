@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.plan;
 
+import net.minecraft.world.item.GameMasterBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -27,6 +28,9 @@ public final class PlanMaterials {
     /** Eigenschaften, die sagen, wie viele Stück in einem Block stecken. */
     private static final Set<String> AMOUNTS = Set.of("candles", "pickles", "eggs", "layers", "flower_amount", "segment_amount");
 
+    private static final Set<Block> CREATIVE = Set.of(Blocks.LIGHT, Blocks.BARRIER, Blocks.BEDROCK, Blocks.SPAWNER, Blocks.TRIAL_SPAWNER, Blocks.VAULT,
+            Blocks.END_PORTAL_FRAME, Blocks.REINFORCED_DEEPSLATE, Blocks.BUDDING_AMETHYST);
+
     /** Gegenstände für einen Block. Leer = kommt von selbst mit oder lässt sich nicht bauen (siehe {@link #possible}). */
     public static Map<Item, Integer> of(BlockState s) {
         if (s.isAir() || second(s)) return Map.of();
@@ -39,6 +43,9 @@ public final class PlanMaterials {
             Item plant = pot.getPotted().asItem();
             return plant == Items.AIR ? Map.of(Items.FLOWER_POT, 1) : Map.of(Items.FLOWER_POT, 1, plant, 1);
         }
+        if (b == Blocks.WATER_CAULDRON) return Map.of(Items.CAULDRON, 1, Items.WATER_BUCKET, 1);
+        if (b == Blocks.LAVA_CAULDRON) return Map.of(Items.CAULDRON, 1, Items.LAVA_BUCKET, 1);
+        if (b == Blocks.POWDER_SNOW_CAULDRON) return Map.of(Items.CAULDRON, 1, Items.POWDER_SNOW_BUCKET, 1);
         Item item = b.asItem();
         if (item == Items.AIR) return Map.of();
         int n = 1;
@@ -63,6 +70,11 @@ public final class PlanMaterials {
     /** Gibt es für diesen Block einen Gegenstand? Feuer und Portale zum Beispiel nicht. */
     public static boolean possible(BlockState s) {
         return s.isAir() || second(s) || !of(s).isEmpty();
+    }
+
+    /** Gibt es diesen Block nur im Kreativmodus, zum Beispiel Lichtblöcke und Barrieren? */
+    public static boolean creativeOnly(BlockState s) {
+        return CREATIVE.contains(s.getBlock()) || s.getBlock().asItem() instanceof GameMasterBlockItem;
     }
 
     /** Alles, was der Plan braucht, das Meiste zuerst. */

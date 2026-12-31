@@ -39,7 +39,8 @@ public final class CrazyConfig {
         HEAT = b.comment("Computer werden bei Last warm und brauchen Kühlung.", "Computers heat up under load and need cooling.").define("heatEnabled", true);
         PART_DAMAGE = b.comment("Bei Überhitzung gehen Teile kaputt (nur wenn heatEnabled = true).", "Parts break when overheated (only if heatEnabled = true).").define("partDamage", true);
         ENERGY = b.comment("Computer brauchen Energie (FE/RF).", "Computers need energy (FE/RF).").define("energyEnabled", true);
-        INTERFACES = b.comment("Neue Computer haben nur die klassische Oberfläche; weitere kommen mit den Oberflächen-Sticks.", "New computers only have the classic interface; interface sticks add more.")
+        INTERFACES = b.comment("Neue Computer haben nur die klassische Oberfläche; weitere Oberflächen und die App „Baupläne“ kommen mit Sticks.",
+                        "New computers only have the classic interface; sticks add more interfaces and the app “Building plans”.")
                 .define("unlockInterfaces", true);
         BOOT_TIME = b.comment("Hochfahren dauert je nach Laufwerk (NVMe am kürzesten, Diskette am längsten). Aus: sofort bereit.",
                 "Booting takes time depending on the drive (NVMe shortest, floppy disk longest). Off: ready at once.").define("bootTime", true);

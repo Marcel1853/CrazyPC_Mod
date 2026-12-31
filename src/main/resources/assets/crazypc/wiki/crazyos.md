@@ -18,6 +18,7 @@ CrazyOS ist die Oberfläche deines Computers. Wie sie aussieht, suchst du dir se
 Ein neuer Computer kennt nur **Klassisch**. Die anderen Oberflächen kommen mit einem **Oberflächen-Stick**: Rechtsklick damit auf den Computer, den Einschub im Rack oder einen angeschlossenen Monitor. Der Stick wird nicht verbraucht und passt für beliebig viele Computer.
 
 - **Zusammenlegen:** Nimm im Inventar einen Stick auf und klicke ihn mit der rechten Maustaste auf einen anderen. Danach hat einer alle Oberflächen von beiden.
+- Die App [Baupläne](drucker) hat ihren eigenen Stick, er funktioniert genauso.
 - Baust du einen Computer ab, ist die Installation weg. Einschübe behalten sie.
 
 Unter **Einstellungen** wählst du dann das Aussehen. Es gilt nur für dich. Fehlt deine Oberfläche auf einem Computer, siehst du die höchste, die dort installiert ist.

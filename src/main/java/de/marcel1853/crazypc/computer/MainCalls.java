@@ -47,4 +47,17 @@ final class MainCalls {
             throw new LuaError(tr("Fehler: ") + e.getCause());
         }
     }
+
+    /** Arbeitet die Aufgaben eines Computers ab. Ein Fehler darin wird gemeldet und darf nicht den ganzen Server mitnehmen. */
+    static void run(Queue<Runnable> tasks, int id) {
+        Runnable r;
+        int n = 0;
+        while (n++ < 256 && (r = tasks.poll()) != null) {
+            try {
+                r.run();
+            } catch (RuntimeException e) {
+                de.marcel1853.crazypc.CrazyPC.LOGGER.error("CrazyPC: Fehler in einer Aufgabe von Computer {}", id, e);
+            }
+        }
+    }
 }

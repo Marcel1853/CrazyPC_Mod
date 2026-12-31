@@ -162,7 +162,23 @@ end
 
 -- fn alle sec Sekunden aufrufen
 function App:every(sec, fn)
-  self.timers[os.startTimer(sec)] = {sec = sec, fn = fn}
+  self.timers[os.startTimer(sec)] = {sec = sec, fn = fn, due = os.clock() + sec}
+end
+
+local function runTimer(app, id)
+  local t = app.timers[id]
+  app.timers[id] = nil
+  app:every(t.sec, t.fn)
+  t.fn()
+end
+
+-- Hat ein onClick gewartet (sleep, read), sind Zeitgeber inzwischen unbemerkt abgelaufen: der am längsten überfällige
+local function late(app)
+  local id
+  for i, t in pairs(app.timers) do
+    if t.due < os.clock() and (not id or t.due < app.timers[id].due) then id = i end
+  end
+  return id
 end
 
 -- Beliebiges Ereignis behandeln: app:on("music_end", function(datei) ... end)
@@ -297,11 +313,7 @@ function App:event(ev, a, b, c, d, e, f, g)
   elseif ev == "monitor_scroll" and a == self.target then
     pointer(self, "scroll", {dir = b, x = c, y = d, px = e, py = f, player = g})
   elseif ev == "monitor_resize" and a == self.target then self:resize()
-  elseif ev == "timer" and self.timers[a] then
-    local t = self.timers[a]
-    self.timers[a] = nil
-    self:every(t.sec, t.fn)
-    t.fn()
+  elseif ev == "timer" and self.timers[a] then runTimer(self, a)
   elseif (ev == "char" or ev == "key" or ev == "paste") and self.focus and self.focus[ev] then
     self.focus[ev](self.focus, a)
   end
@@ -314,9 +326,12 @@ function App:run()
   local ok, err = pcall(function()
     while self.running do
       self:draw()
+      local id = late(self)
+      if id then os.queueEvent("late") end   -- damit pullEventRaw nicht wartet
       local ev = table.pack(os.pullEventRaw())
       if ev[1] == "terminate" then break end
       self:event(table.unpack(ev, 1, ev.n))
+      if id and self.timers[id] and self.running then runTimer(self, id) end
     end
   end)
   pcall(function()

@@ -5,6 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.lua.LuaError;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -52,7 +53,12 @@ public final class DirMount implements FileSystem.Mount {
     }
 
     private Path real(String path) {
-        Path p = root.resolve(path).normalize();
+        Path p;
+        try {
+            p = root.resolve(path).normalize();
+        } catch (java.nio.file.InvalidPathException e) {   // unter Windows sind nicht alle Zeichen erlaubt
+            throw new LuaError(tr("Ungültiger Pfad"));
+        }
         if (!p.startsWith(root)) throw new LuaError(tr("Ungültiger Pfad"));
         return p;
     }
@@ -69,7 +75,7 @@ public final class DirMount implements FileSystem.Mount {
                             return 0;
                         }
                     }).sum();
-                } catch (IOException e) {
+                } catch (IOException | UncheckedIOException e) {
                     used = 0;
                 }
             }
@@ -94,7 +100,7 @@ public final class DirMount implements FileSystem.Mount {
         if (!Files.isDirectory(p)) return out;
         try (Stream<Path> s = Files.list(p)) {
             s.forEach(c -> out.add(c.getFileName().toString()));
-        } catch (IOException e) {
+        } catch (IOException | UncheckedIOException e) {
             throw new LuaError(tr("Lesefehler"));
         }
         return out;
@@ -217,7 +223,7 @@ public final class DirMount implements FileSystem.Mount {
         if (p.equals(root)) throw new LuaError(tr("Zugriff verweigert"));
         try (Stream<Path> s = Files.walk(p)) {
             for (Path c : s.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(c);
-        } catch (IOException e) {
+        } catch (IOException | UncheckedIOException e) {
             throw new LuaError("/" + path + tr(": Löschen fehlgeschlagen"));
         }
         used = -1;

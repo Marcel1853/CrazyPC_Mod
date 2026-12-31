@@ -222,7 +222,7 @@ public class DeviceScreen extends de.marcel1853.crazypc.port.PortContainerScreen
             if (h > 0) g.fill(px, y + 48 - h, px + 2, y + 48, i == n - 1 ? Theme.OK : Theme.ACCENT);
         }
         g.text(font, label, x + 4, y + 3, Theme.MUTED, false);
-        String top = String.format(java.util.Locale.GERMAN, "%,d FE/t", r.number());
+        String top = String.format(de.marcel1853.crazypc.Lang.locale(), "%,d FE/t", r.number());
         g.text(font, top, x + INNER - 4 - font.width(top), y + 3, Theme.MUTED, false);
     }
 

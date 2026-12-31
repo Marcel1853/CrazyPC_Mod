@@ -147,4 +147,9 @@ public class SubwooferBlockEntity extends BoxBlockEntity implements DevicePanel 
         super.loadAdditional(in);
         bass = in.getIntOr("Bass", 2);
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        LOADED.clear();
+    }
 }

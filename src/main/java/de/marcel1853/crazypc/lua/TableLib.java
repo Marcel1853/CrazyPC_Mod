@@ -77,26 +77,32 @@ final class TableLib {
             int n = tb.length();
             Object[] arr = new Object[n];
             for (int i = 0; i < n; i++) arr[i] = tb.get(i + 1);
-            java.util.Comparator<Object> c = (x, y) -> {
-                s.step();
-                if (cmp != null) {
-                    if (Lua.isTrue(Lua.first(Lua.call(s, cmp, new Object[]{x, y})))) return -1;
-                    if (Lua.isTrue(Lua.first(Lua.call(s, cmp, new Object[]{y, x})))) return 1;
-                    return 0;
-                }
-                if (Lua.lt(s, x, y)) return -1;
-                if (Lua.lt(s, y, x)) return 1;
-                return 0;
-            };
-            try {
-                Arrays.sort(arr, c);
-            } catch (IllegalArgumentException e) {
-                throw new LuaError("invalid order function for sorting");
-            }
+            sort(s, cmp, arr, new Object[n], 0, n);
             for (int i = 0; i < n; i++) tb.set(i + 1, arr[i]);
             return Lua.NONE;
         });
         return t;
+    }
+
+    /**
+     * Mischsortieren: fragt den Vergleich nur einmal je Paar, während Arrays.sort zwei Fragen bräuchte (kleiner und größer).
+     * Ein widersprüchlicher Vergleich ergibt nur eine falsche Reihenfolge, keinen Fehler.
+     */
+    private static void sort(LuaState s, Object cmp, Object[] arr, Object[] tmp, int from, int to) {
+        if (to - from < 2) return;
+        int mid = (from + to) >>> 1;
+        sort(s, cmp, arr, tmp, from, mid);
+        sort(s, cmp, arr, tmp, mid, to);
+        if (!less(s, cmp, arr[mid], arr[mid - 1])) return;   // schon in der richtigen Reihenfolge
+        System.arraycopy(arr, from, tmp, from, mid - from);
+        int l = from, r = mid, out = from;
+        while (l < mid && r < to) arr[out++] = less(s, cmp, arr[r], tmp[l]) ? arr[r++] : tmp[l++];
+        System.arraycopy(tmp, l, arr, out, mid - l);
+    }
+
+    private static boolean less(LuaState s, Object cmp, Object x, Object y) {
+        s.step();
+        return cmp == null ? Lua.lt(s, x, y) : Lua.isTrue(Lua.first(Lua.call(s, cmp, new Object[]{x, y})));
     }
 
     // ==================================================================

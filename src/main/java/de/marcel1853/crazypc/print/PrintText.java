@@ -21,6 +21,7 @@ import java.util.WeakHashMap;
 public record PrintText(List<String> lines, int size, int color) {
     /** Bedruckbare Breite in schmalen Zeichen und Höhe in Zeilen bei Größe 1. */
     public static final int COLUMNS = 20, ROWS = 13, MAX_SIZE = 4;
+    private static final int MAX_CHARS = 100;
 
     public static final Codec<PrintText> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.string(0, 128).listOf(0, ROWS).fieldOf("lines").forGetter(PrintText::lines),
@@ -65,7 +66,7 @@ public record PrintText(List<String> lines, int size, int color) {
         int start = 0, space = -1, used = 0;
         for (int i = 0; i < line.length(); ) {
             int cp = line.codePointAt(i), w = Unicode.width(cp);
-            if (used + w > columns) {
+            if (used + w > columns || i - start >= MAX_CHARS) {   // unsichtbare Zeichen sind null Felder breit, brauchen aber Platz
                 boolean word = space > start;
                 out.add(line.substring(start, word ? space : i));
                 start = word ? space + 1 : cp == ' ' ? i + 1 : i;

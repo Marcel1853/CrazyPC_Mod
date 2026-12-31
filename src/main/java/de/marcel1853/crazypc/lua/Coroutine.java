@@ -112,7 +112,7 @@ public final class Coroutine {
             fromCo.add(new Msg(ERROR, null, e));
         } catch (StackOverflowError e) {
             fromCo.add(new Msg(ERROR, null, new LuaError("stack overflow")));
-        } catch (RuntimeException e) {
+        } catch (Throwable e) {   // auch OutOfMemoryError: Ohne Antwort würde resume ewig warten
             fromCo.add(new Msg(ERROR, null, new LuaError(tr("Java-Fehler: ") + e)));
         }
     }

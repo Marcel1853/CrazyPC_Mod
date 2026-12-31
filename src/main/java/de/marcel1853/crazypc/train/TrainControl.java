@@ -233,4 +233,9 @@ public class TrainControl extends StationBlockEntity implements DevicePanel {
         }
         return out;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        ALL.clear();
+    }
 }

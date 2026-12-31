@@ -216,4 +216,9 @@ public final class EnetNetwork {
         out.sort(null);
         return out;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        RADIOS.clear();
+    }
 }

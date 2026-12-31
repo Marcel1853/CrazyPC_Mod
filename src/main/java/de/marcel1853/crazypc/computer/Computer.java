@@ -308,9 +308,7 @@ public final class Computer extends ComputerIO {
         dayTime = level.getDayTime();
         day = (int) (dayTime / 24000L);
 
-        Runnable r;
-        int n = 0;
-        while (n++ < 256 && (r = mainTasks.poll()) != null) r.run();
+        MainCalls.run(mainTasks, getId());
         if (state != State.RUNNING) return;
         if (boot != null) {
             if (!boot.tick()) return;

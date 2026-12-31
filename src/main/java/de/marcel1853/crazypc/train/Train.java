@@ -362,4 +362,9 @@ public final class Train {
     static boolean powered() {
         return CrazyConfig.energyEnabled();
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        LED.clear();
+    }
 }

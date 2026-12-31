@@ -4,7 +4,22 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 31.12.2026 – Durchsicht des ganzen Codes (nächstes Update)
+
+Alle Java-Pakete und Lua-Programme einmal gelesen. Spieltests dazu: `lua_sprache`, `blueprint_zeitgeber`, `blueprint_gross`, `geraet_neu_gesetzt`
+
+- [x] **Lua:** `goto` und Sprungmarken, `\u{…}` in Texten, `os.time{…}` mit Datum. `error(…, 2)` nennt die richtige Zeile. `table.remove` während `pairs` und lange Warteschlangen (`t[kopf] = nil`) lösen keine Fehler mehr aus
+- [x] **Zeitgeber:** Wartet in einem Blueprint oder einer `ui`-Oberfläche ein Ablauf, blieben andere Zeitgeber für immer stehen. Sehr lange Zeitgeber feuerten sofort
+- [x] **Neu gesetzte Geräte:** Programme schrieben nach dem Ab- und Aufbau eines Monitors ins Leere (`Peripheral.identity`)
+- [x] **Rauswurf vom Server:** Zu lange Dateinamen, Beschreibungen, Fensterzeilen oder Ausdrucke konnten den Spieler vom Server trennen, sie werden jetzt gekürzt
+- [x] **Server-Abstürze:** Fehler in einer Computer-Aufgabe und unlesbare Musikordner reißen den Server nicht mehr mit
+- [x] **Laufwerksnummern:** `ids.properties` wird sicher geschrieben. Nach einem Absturz beim Speichern konnten neue Festplatten sonst alte Ordner bekommen
+- [x] **Weltwechsel im Einzelspieler:** Gemerktes aus der vorigen Welt (z. B. geladene Chunks) wird vergessen (`core/WorldMemory`)
+- [x] **Editor:** Volle Festplatte beim Speichern beendet `edit` nicht mehr, mehrzeiliges Einfügen geht
+- [x] **Blueprint:** Sehr verzweigte Pläne ließen das Fenster hängen, jetzt gibt es eine Grenze mit Hinweis. Lua-Wörter wie `end` als Funktionsname gehen
+- [x] **Schneller:** Rechnen und `table.sort` in Lua, Musikdateien werden stückweise gesendet statt ganz im Speicher gehalten, Bildschirme nur einmal gepackt
 
 ## 29.12.2026 – Züge langsamer, zwei Tempos (nächstes Update)
 

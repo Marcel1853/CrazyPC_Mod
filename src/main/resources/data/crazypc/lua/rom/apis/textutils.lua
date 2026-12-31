@@ -3,7 +3,7 @@ textutils = {}
 
 function textutils.slowWrite(text, rate)
   local delay = 1 / (rate or 20)
-  for i = 1, #text do write(text:sub(i, i)); sleep(delay) end
+  for i = 1, unicode.len(text) do write(unicode.sub(text, i, i)); sleep(delay) end
 end
 
 function textutils.slowPrint(text, rate) textutils.slowWrite(text, rate); print() end
@@ -20,7 +20,8 @@ end
 local function serializeImpl(v, indent, seen)
   local t = type(v)
   if t == "string" then return string.format("%q", v)
-  elseif t == "number" or t == "boolean" or t == "nil" then return tostring(v)
+  elseif t == "number" then return v ~= v and "0/0" or v == math.huge and "1/0" or v == -math.huge and "-1/0" or tostring(v)
+  elseif t == "boolean" or t == "nil" then return tostring(v)
   elseif t == "table" then
     if seen[v] then error(tr("Kann Tabelle mit Zyklus nicht serialisieren"), 0) end
     seen[v] = true

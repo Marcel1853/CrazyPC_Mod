@@ -43,7 +43,7 @@ final class StringLib {
             String str = checkString(a, 0, "rep");
             int n = checkInt(a, 1, "rep");
             String sep = optString(a, 2, "rep", "");
-            if (n <= 0) return ret("");
+            if (n <= 0 || str.isEmpty() && sep.isEmpty()) return ret("");
             s.checkStringLength((long) (str.length() + sep.length()) * n);
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < n; i++) {
@@ -175,6 +175,7 @@ final class StringLib {
                             else if (Character.isDigit(d)) r.append(Lua.tostringRaw(ms.getCapture(d - '1', s, e)));
                             else if (d == '%') r.append('%');
                             else throw new LuaError("invalid use of '%' in replacement string");
+                            L.checkStringLength((long) sb.length() + r.length());
                         } else {
                             r.append(c);
                         }
@@ -293,6 +294,7 @@ final class StringLib {
                 }
                 default -> throw new LuaError("invalid option '%" + conv + "' to 'format'");
             }
+            L.checkStringLength(sb.length());
         }
         L.checkStringLength(sb.length());
         return sb.toString();

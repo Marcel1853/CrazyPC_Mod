@@ -83,10 +83,13 @@ end
 
 local function save()
   if readOnly then status = tr("Datei ist schreibgeschützt."); return false end
-  local f = fs.open(path, "w")
-  if not f then status = tr("Speichern fehlgeschlagen."); return false end
-  for i, l in ipairs(lines) do f.write(l); if i < #lines then f.write("\n") end end
-  f.close()
+  -- Bei voller Festplatte darf der Editor nicht abstürzen, sonst ist der Text weg
+  local ok, err = pcall(function()
+    local f = assert(fs.open(path, "w"))
+    f.write(table.concat(lines, "\n"))
+    f.close()
+  end)
+  if not ok then status = tr("Speichern fehlgeschlagen.") .. " " .. tostring(err); return false end
   modified = false
   status = tr("Gespeichert.")
   return true
@@ -98,6 +101,21 @@ local function insert(text)
   lines[cy] = l:sub(1, cx - 1) .. text .. l:sub(cx)
   cx = cx + #text
   modified = true
+end
+
+local function paste(text)
+  if readOnly then return end
+  local first = true
+  for part in (text:gsub("\r", ""):gsub("\t", "  ") .. "\n"):gmatch("(.-)\n") do
+    if not first then
+      local l = lines[cy]
+      lines[cy] = l:sub(1, cx - 1)
+      table.insert(lines, cy + 1, l:sub(cx))
+      cy, cx = cy + 1, 1
+    end
+    first = false
+    insert(part)
+  end
 end
 
 term.clear()
@@ -169,7 +187,7 @@ while true do
     clampScroll()
     redraw()
   elseif ev == "paste" then
-    insert(p1)
+    paste(p1)
     clampScroll()
     redraw()
   elseif ev == "term_resize" then

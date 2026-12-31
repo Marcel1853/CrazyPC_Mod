@@ -84,4 +84,9 @@ public final class EnetChunks {
         uncount(GlobalPos.of(level.dimension(), pos), owner);
         TICKETS.forceChunk(level, pos, pos.getX() >> 4, pos.getZ() >> 4, false, true);
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        CLAIMS.clear();
+    }
 }

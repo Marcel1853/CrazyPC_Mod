@@ -253,7 +253,16 @@ public class MonitorBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
 
     @Override
     public @Nullable Peripheral getPeripheral(Direction side) {
-        return getOrigin();
+        MonitorBlockEntity o = getOrigin();
+        // Frisch gesetzt und noch ohne eigenen Tick: Programme sollen ihn gleich nach dem Ereignis „peripheral“ benutzen können
+        if (o != null && o.terminal == null && o.isOrigin()) o.terminal = new Terminal(termWidth(o.width, o.textScale), termHeight(o.height, o.textScale), o.isAdvanced());
+        return o;
+    }
+
+    /** Verliert der Monitor im Verbund seinen Bildschirm und bekommt später einen neuen, brauchen Programme neue Methoden. */
+    @Override
+    public @Nullable Object identity() {
+        return terminal;
     }
 
     private final de.marcel1853.crazypc.computer.NetName netName = new de.marcel1853.crazypc.computer.NetName();

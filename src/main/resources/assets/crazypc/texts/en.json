@@ -1,4 +1,6 @@
 {
+  "  -- Zeitgeber, die abgelaufen sind, während ein anderer Ablauf gewartet hat": "  -- Timers that ran out while another flow was waiting",
+  "Der Blueprint wird zu groß und ist unvollständig – lege wiederholte Teile in eigene Funktionen": "The blueprint gets too large and is incomplete – move repeated parts into their own functions",
   "Erweiterung: ": "Expansion: ",
   "Mehr Platz für Karten: Der Block gehört zu einem Computer direkt daneben oder am Netzwerkkabel. Karten zählen ab dem nächsten Einschalten.": "More room for cards: the unit belongs to one computer right next to it or on the network cable. Cards count from the next time it is switched on.",
   "Klick: anderer Computer": "Click: other computer",
@@ -166,7 +168,6 @@
   "' (Farbe erwartet, z. B. colors.red)": "' (color expected, e.g. colors.red)",
   "' lädt sich selbst (Kreis)": "' loads itself (cycle)",
   "' nicht gefunden (gesucht in ./, / und /lib)": "' not found (searched in ./, / and /lib)",
-  "'goto' wird nicht unterstützt": "'goto' is not supported",
   ", Spalte ": ", Column ",
   "-- (Ablauf führt im Kreis zurück – hier abgebrochen)": "-- (flow leads back in a circle – stopped here)",
   "-- Als Modul nutzbar: local bp = require(\"": "-- Usable as a module: local bp = require(\"",

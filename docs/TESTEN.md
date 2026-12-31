@@ -2,7 +2,7 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 30.12.2026, Version 0.1.0.
+Stand: 31.12.2026, Version 0.1.0.
 
 ## Züge (Beta, neu in 0.1.0)
 
@@ -24,6 +24,7 @@ Stand: 30.12.2026, Version 0.1.0.
 ## Fehlerkorrekturen (nächstes Update)
 
 - [ ] **Windows:** im Editor `{` mit AltGr+7 tippen. Die Zeile darf dabei nicht auskommentiert werden
+- [ ] **Blueprint mit zwei Zeitgebern:** einer mit „Warten“ darin. Laufen beide dauerhaft weiter?
 - [ ] **Fehler deines Bekannten:** Tritt er noch auf? Wenn ja, bitte Programm oder Fehlermeldung schicken
 
 ## Neu in 0.0.4, allein testbar

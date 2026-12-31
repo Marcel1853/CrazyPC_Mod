@@ -117,4 +117,9 @@ public final class KeyboardLink {
         PacketDistributor.sendToPlayer(p, new KeyboardPayload(unit, KeyboardPayload.LOST));
         p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.crazypc.keyboard_lost"), true);
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        ACTIVE.clear();
+    }
 }

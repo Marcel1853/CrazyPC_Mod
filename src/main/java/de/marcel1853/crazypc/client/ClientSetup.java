@@ -44,6 +44,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> RobotRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> TrainModels.register(e));
         PrintRenderer.register(modBus);
+        de.marcel1853.crazypc.client.suit.SuitClient.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> CrossingRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack, layer) -> layer == 0 ? 0xFF3F76E4 : -1, de.marcel1853.crazypc.core.init.ModItems.TANK.get()));   // Wasserfarbe

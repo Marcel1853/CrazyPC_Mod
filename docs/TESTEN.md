@@ -30,6 +30,18 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Troll-Baupläne:** liegen im Datenbunker. Sind sie lustig, und findet man sie oft genug?
 - [ ] **Ausstellung:** Stand „Roboter und GPS“, rechts neben dem Eingang
 
+## Technik-Rüstung (nächstes Update)
+
+- [ ] **Titan suchen:** ganz tief unten, mit Diamantspitzhacke. Ist es selten genug, aber nicht zum Verzweifeln?
+- [ ] **Preis:** Netherit-Rüstung, Panzerplatten und Technik. Zu billig, zu teuer?
+- [ ] **Tragen und laden:** Aussehen, Balken, Ladestation. Reicht der Akku lange genug?
+- [ ] **Module:** alle einmal einstecken (Rechtsklick im Inventar) und Tasten belegen. Ist Tempo zu schnell, Sprung zu hoch, Schild zu stark?
+- [ ] **Fliegen:** Elytra in die Brustplatte, gleiten, Raketen. Gefallen die ausgeklappten Flügel?
+- [ ] **Erz-Sensor:** mit echter GPS-Bodenstation. Passen Reichweite und Farben?
+- [ ] **Lager-Verbindung:** Lager von weit weg öffnen
+- [ ] **Programme:** die vier Beispiel-NVMes aus dem Kreativ-Inventar, danach ein eigenes `suit.lua`
+- [ ] **Zu zweit:** Sieht der andere Gesicht, Visier und Flügel richtig?
+
 ## Maschinen der Mod Create (nächstes Update, nur Minecraft 1.21.1)
 
 - [ ] Computer neben Rotationsgeschwindigkeitsregler: `peripheral.find("create_motor").setSpeed(64)` stellt ihn um

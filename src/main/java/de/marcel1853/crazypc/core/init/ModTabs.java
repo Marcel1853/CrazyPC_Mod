@@ -55,6 +55,7 @@ public final class ModTabs {
                 pump radiator tank coolant chunk_anchor""");
         tab("devices", """
                 printer plan_paper phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
+        tab("suit", "visor_helmet screen_helmet suit_chestplate suit_leggings suit_boots suit_charger suit_night suit_warner suit_scanner suit_magnet suit_shield suit_speed suit_jump suit_locker helmet_screen armor_plate");
         tab("railroad", """
                 rail_switch rail_sensor rail_stop rail_signal rail_crossing ticket_machine ticket_gate
                 locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader""");
@@ -71,6 +72,7 @@ public final class ModTabs {
                     .icon(() -> new ItemStack(all().get(ids.getFirst()).get()))
                     .displayItems((params, out) -> {
                         items(name).stream().map(i -> new ItemStack(i.get())).filter(s -> TrainSwitch.on() || !TrainSwitch.isTrainItem(s)).forEach(out::accept);
+                        if (name.equals("suit")) for (String p : ProgramMedia.SUIT) out.accept(ProgramMedia.with(new ItemStack(ModItems.PARTS.get(de.marcel1853.crazypc.computer.PartKind.NVME).get()), p));
                         if (!name.equals("main")) return;
                         // Medien mit fertigen Programmen (sonst nur im Datenbunker)
                         for (String p : ProgramMedia.DEMOS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));

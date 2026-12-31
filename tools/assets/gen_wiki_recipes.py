@@ -10,6 +10,7 @@ import sys
 A = os.path.join(sys.argv[1], "assets/crazypc")
 TAGS = {"#c:raw_materials/iron": ("Roheisen", "Raw Iron"), "#c:raw_materials/copper": ("Rohkupfer", "Raw Copper"), "#c:raw_materials/gold": ("Rohgold", "Raw Gold"),
         "#c:raw_materials/tin": "raw_tin", "#c:raw_materials/silver": "raw_silver", "#c:ingots/tin": "tin_ingot", "#c:ingots/silver": "silver_ingot", "#c:raw_materials/nickel": "raw_nickel", "#c:ingots/nickel": "nickel_ingot",
+        "#c:raw_materials/titanium": "raw_titanium", "#c:ingots/titanium": "titanium_ingot", "#c:plates/titanium": "titanium_plate",
         "#c:plates/iron": "iron_plate", "#c:wires/copper": "copper_wire", "#c:silicon": "silicon", "#minecraft:sand": ("Sand", "Sand"),
         "minecraft:coal": ("Kohle", "Coal"), "minecraft:charcoal": ("Holzkohle", "Charcoal"), "minecraft:quartz": ("Netherquarz", "Nether Quartz"),
         "minecraft:iron_ingot": ("Eisenbarren", "Iron Ingot"), "minecraft:copper_ingot": ("Kupferbarren", "Copper Ingot"), "minecraft:gold_ingot": ("Goldbarren", "Gold Ingot"),

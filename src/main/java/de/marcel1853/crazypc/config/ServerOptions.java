@@ -39,6 +39,7 @@ public final class ServerOptions {
         add(m, "chunkLimit", CrazyConfig.ENET_CHUNK_LIMIT, 0, 1000);
         add(m, "range", CrazyConfig.STATION_RANGE, 1, 512);
         add(m, "broadcast", CrazyConfig.STATION_BROADCAST);
+        add(m, "lockedModules", CrazyConfig.SUIT_OFF, "night|warner|scanner|magnet|shield|speed|jump|glider|locker");
         add(m, "trainsEnabled", CrazyConfig.TRAINS);
         add(m, "enabled", CrazyConfig.INTERNET);
         add(m, "maxKilobytes", CrazyConfig.INTERNET_SIZE, 1, 8192);

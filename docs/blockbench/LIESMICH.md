@@ -41,3 +41,4 @@ verschieben.
 - `zug.bbmodel` – beide Loks (mit Sitz und Automatik-Lok), Kupplungsstange, Zugleitstelle, Belader, Entlader und Schienen, erzeugt aus `design_train.py`
 - `zug_aussehen.bbmodel` – die sechs wählbaren Aussehen: Automatik-Loks, Loks mit Sitz und Waggons, erzeugt aus `design_train.py` (`train_kit.py`, `train_looks.py`, `train_wagons.py`)
 - `zug_entwurf.bbmodel` – die 21 Entwürfe, aus denen gewählt wurde (im Spiel sind A, C, E, I, Q und R), erzeugt aus `entwurf_zuege.py` und `entwurf_zuege_2.py`
+- `ruestung_entwurf.bbmodel` – Entwurf der Rüstung: Helm mit klappbarem Visier, zweiter Helm mit Bildschirm (`helm2`, Beispielgesichter daneben), Brustplatte, Hose, Stiefel (`entwurf_ruestung.py`, noch nicht eingebaut)

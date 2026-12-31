@@ -173,6 +173,28 @@ public final class ModItems {
     /** Fahrscheine druckt nur der Ticketautomat. */
     public static final DeferredItem<de.marcel1853.crazypc.ticket.TicketItem> TICKET_SINGLE = ITEMS.registerItem("ticket_single", de.marcel1853.crazypc.ticket.TicketItem::new, p -> p);
     public static final DeferredItem<de.marcel1853.crazypc.ticket.TicketItem> TICKET_DAY = ITEMS.registerItem("ticket_day", de.marcel1853.crazypc.ticket.TicketItem::new, p -> p);
+    public static final DeferredItem<BlockItem> SUIT_CHARGER = ITEMS.registerSimpleBlockItem(ModBlocks.SUIT_CHARGER);
+    /** Technik-Rüstung mit zwei Helmen zur Auswahl. */
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> VISOR_HELMET = suit("visor_helmet", net.minecraft.world.item.ArmorItem.Type.HELMET, false);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SCREEN_HELMET = suit("screen_helmet", net.minecraft.world.item.ArmorItem.Type.HELMET, true);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SUIT_CHESTPLATE = suit("suit_chestplate", net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, false);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SUIT_LEGGINGS = suit("suit_leggings", net.minecraft.world.item.ArmorItem.Type.LEGGINGS, false);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SUIT_BOOTS = suit("suit_boots", net.minecraft.world.item.ArmorItem.Type.BOOTS, false);
+
+    /** Module der Rüstung; die Elytra kommt aus Minecraft. */
+    public static final java.util.Map<de.marcel1853.crazypc.suit.SuitModule, DeferredItem<de.marcel1853.crazypc.suit.SuitModuleItem>> SUIT_MODULES = suitModules();
+
+    private static java.util.Map<de.marcel1853.crazypc.suit.SuitModule, DeferredItem<de.marcel1853.crazypc.suit.SuitModuleItem>> suitModules() {
+        var all = new java.util.EnumMap<de.marcel1853.crazypc.suit.SuitModule, DeferredItem<de.marcel1853.crazypc.suit.SuitModuleItem>>(de.marcel1853.crazypc.suit.SuitModule.class);
+        for (var m : de.marcel1853.crazypc.suit.SuitModule.ALL)
+            if (m != de.marcel1853.crazypc.suit.SuitModule.GLIDER) all.put(m, ITEMS.registerItem("suit_" + m.id, p -> new de.marcel1853.crazypc.suit.SuitModuleItem(p, m), p -> p.stacksTo(1)));
+        return all;
+    }
+
+    private static DeferredItem<de.marcel1853.crazypc.suit.SuitItem> suit(String name, net.minecraft.world.item.ArmorItem.Type type, boolean screen) {
+        return ITEMS.registerItem(name, p -> new de.marcel1853.crazypc.suit.SuitItem(p, type.getSlot(), screen), p -> de.marcel1853.crazypc.suit.Suit.properties(p, type));
+    }
+
     /** Tablet: Bildschirm eines gekoppelten Computers für unterwegs. */
     public static final DeferredItem<de.marcel1853.crazypc.tablet.TabletItem> TABLET = ITEMS.registerItem("tablet", de.marcel1853.crazypc.tablet.TabletItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<de.marcel1853.crazypc.keyboard.WirelessKeyboardItem> WIRELESS_KEYBOARD =

@@ -70,6 +70,7 @@ public class CrazyPC {
         de.marcel1853.crazypc.music.PlayerMusic.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.music.SoundMix.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.gps.GpsTablet.register(NeoForge.EVENT_BUS);
+        de.marcel1853.crazypc.suit.SuitPower.register(NeoForge.EVENT_BUS);
     }
 
     /**
@@ -103,6 +104,7 @@ public class CrazyPC {
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.AMBIENT_GENERATOR.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.POWER_METER.get(), (be, side) -> be.energy(side));
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SUIT_CHARGER.get(), (be, side) -> be.energy);
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.PLAYER_LOCKER.get(), (be, side) -> be.items);
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter

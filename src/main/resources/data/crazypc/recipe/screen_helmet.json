@@ -1,0 +1,11 @@
+{
+  "type": "crazypc:upgrade",
+  "category": "equipment",
+  "ingredients": [
+    "crazypc:visor_helmet",
+    "crazypc:helmet_screen"
+  ],
+  "result": {
+    "id": "crazypc:screen_helmet"
+  }
+}

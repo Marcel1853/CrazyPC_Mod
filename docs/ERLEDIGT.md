@@ -6,6 +6,16 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 31.12.2026 – Technik-Rüstung und Titan (nächstes Update)
+
+- [x] **Titan:** Erz tief unten, Verteilung wie Diamant, etwa siebenmal seltener, nur mit Diamantspitzhacke
+- [x] **Rüstung:** wird aus Netherit-Rüstung aufgewertet, Verzauberungen und Name bleiben. Keine Haltbarkeit, der Balken zeigt den Strom. Leer wie Eisen, geladen besser als Netherit
+- [x] **Zwei Helme:** Visier und Bildschirm zum Hochklappen, der Bildschirm zeigt bewegte Gesichter
+- [x] **Module:** Nachtsicht, Monster-Warner, Erz-Sensor (nur mit GPS), Magnet, Schild, Tempo, Sprungkraft, Lager-Verbindung; Elytra mit ausklappenden Flügeln. Server können einzelne sperren
+- [x] **Programme auf NVMe:** Lua-Befehle `suit`, sechs freie Tasten, bis zu acht Felder im Visier, Minecraft-Anzeigen ausblendbar, eigene bewegte Gesichter, vier Beispiele, neun Blueprint-Bausteine
+- [x] Ladestation, Wikiseite, drei Erfolge und ein Platz in der Ausstellung
+- [~] Zu zweit auf einem Server noch nicht angesehen
+
 ## 31.12.2026 – Mod Create auslesen und steuern (nächstes Update, nur Minecraft 1.21.1)
 
 - [x] Alle Maschinen: `getStatus()`; Drehzahl, Belastung, Kessel, Lohenbrenner

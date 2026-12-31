@@ -24,6 +24,10 @@ public final class ModRecipes {
     public static final Map<MachineKind, DeferredHolder<RecipeType<?>, RecipeType<MachineRecipe>>> TYPES = new EnumMap<>(MachineKind.class);
     public static final Map<MachineKind, DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MachineRecipe>>> SERIALIZERS = new EnumMap<>(MachineKind.class);
 
+    /** Umbau, der Verzauberungen behält (crazypc:upgrade). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<de.marcel1853.crazypc.suit.UpgradeRecipe>> UPGRADE =
+            SERIALIZER.register("upgrade", de.marcel1853.crazypc.suit.UpgradeRecipe::serializer);
+
     static {
         for (MachineKind kind : MachineKind.values()) {
             TYPES.put(kind, TYPE.register(kind.getSerializedName(), id -> RecipeType.simple(id)));

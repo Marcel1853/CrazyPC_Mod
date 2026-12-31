@@ -180,6 +180,9 @@ public final class ModBlocks {
             BLOCKS.registerBlock("sensor_station", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.SensorStation::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> POWER_METER =
             BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> SUIT_CHARGER =
+            BLOCKS.registerBlock("suit_charger", de.marcel1853.crazypc.suit.SuitChargerBlock::new,
+                    p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.station.StationBlock.ON) ? 9 : 0));
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> MICROPHONE =
             BLOCKS.registerBlock("microphone", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.microphone.MicrophoneBlockEntity::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> MICROPHONE_STAND =

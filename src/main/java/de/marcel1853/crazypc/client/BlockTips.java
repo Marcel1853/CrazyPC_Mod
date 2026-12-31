@@ -79,6 +79,8 @@ final class BlockTips {
         put("radio", MusicRadioBlockEntity.CAPACITY, 0, 0, 0, MusicRadioBlockEntity.USE);
         for (NetDeviceKind k : NetDeviceKind.values()) put(k.type, NetDeviceBlockEntity.CAPACITY, NetDeviceBlockEntity.CAPACITY / 4, 0, 0, k.usage);
         for (RadioKind k : RadioKind.values()) put(k.type, k.capacity(), k.capacity() / 20, 0, 0, k.drain);
+        put("suit_charger", de.marcel1853.crazypc.suit.SuitCharger.CAPACITY, de.marcel1853.crazypc.suit.SuitCharger.INPUT, 0, 0, "");
+        put("suit_chestplate", de.marcel1853.crazypc.suit.Suit.CAPACITY, 0, 0, 0, "1–29");
         put("power_meter", 0, PowerMeter.MAX, PowerMeter.MAX, 0, "");
         // Diese Geräte bekommen ihren Strom vom angeschlossenen Computer
         for (String s : List.of("microphone", "microphone_stand")) POWER.put(s, new ArrayList<>(List.of(line("bus", "1"))));

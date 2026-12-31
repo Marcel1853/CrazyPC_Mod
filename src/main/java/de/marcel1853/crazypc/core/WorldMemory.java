@@ -56,5 +56,6 @@ public final class WorldMemory {
         PlanStore.forgetAll();
         PlanUploads.forgetAll();
         PlanDownloads.forgetAll();
+        de.marcel1853.crazypc.suit.SuitSession.forgetAll();
     }
 }

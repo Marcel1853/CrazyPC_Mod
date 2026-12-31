@@ -89,7 +89,7 @@ final class WoodTests {
         h.assertTrue(h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, table, h.getLevel()).get().value().assemble(table, h.getLevel().registryAccess()).is(Items.CRAFTING_TABLE), "keine Werkbank");
 
         // Barren ↔ neun Nuggets
-        for (String metal : new String[]{"tin", "silver", "nickel"}) {
+        for (String metal : new String[]{"tin", "silver", "nickel", "titanium"}) {
             craft(h, 1, 1, List.of(new ItemStack(ModResources.MATERIALS.get(metal + "_ingot").get())), metal + "_nugget", 9);
             craft(h, 3, 3, java.util.Collections.nCopies(9, new ItemStack(ModResources.MATERIALS.get(metal + "_nugget").get())), metal + "_ingot", 1);
         }

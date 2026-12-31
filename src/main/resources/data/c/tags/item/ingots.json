@@ -2,6 +2,7 @@
   "values": [
     "#c:ingots/tin",
     "#c:ingots/silver",
-    "#c:ingots/nickel"
+    "#c:ingots/nickel",
+    "#c:ingots/titanium"
   ]
 }

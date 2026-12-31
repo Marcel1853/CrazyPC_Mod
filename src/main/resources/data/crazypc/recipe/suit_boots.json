@@ -1,0 +1,18 @@
+{
+  "type": "crazypc:upgrade",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:netherite_boots",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:circuit_board_1",
+    "minecraft:piston",
+    "crazypc:small_parts",
+    "crazypc:small_parts"
+  ],
+  "result": {
+    "id": "crazypc:suit_boots"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "#c:plates/titanium",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:ingots/nickel",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:plastic_sheet",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:armor_plate",
+    "count": 1
+  },
+  "time": 300
+}

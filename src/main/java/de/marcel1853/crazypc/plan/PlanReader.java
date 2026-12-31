@@ -7,6 +7,7 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -102,11 +103,20 @@ public final class PlanReader {
             List<Dynamic<Tag>> all = list(d, "palettes");
             if (!all.isEmpty()) states = all.getFirst().asList(x -> x);
         }
-        Palette palette = Palette.of(states, d.get("DataVersion").asInt(0));
+        int version = d.get("DataVersion").asInt(0);
+        Palette palette = Palette.of(states, version);
         for (Dynamic<Tag> b : list(d, "blocks")) {
             int[] at = b.get("pos").asIntStream().toArray();
             if (at.length != 3) throw new PlanException("Die Datei ist beschädigt");
-            palette.place(out, at[0], at[1], at[2], b.get("state").asInt(-1));
+            int i = b.get("state").asInt(-1);
+            if (i >= 0 && i < palette.states.length && palette.states[i] != null && palette.states[i].is(Blocks.JIGSAW)) {
+                // Verbundblock aus Dörfern und Festungen: Hier steht, was Minecraft daraus macht
+                String text = b.get("nbt").get("final_state").asString("minecraft:air");
+                BlockState s = PlanStates.Raw.parse(text).update(version, current()).find();
+                if (s != null) out.set(at[0], at[1], at[2], s);
+                continue;
+            }
+            palette.place(out, at[0], at[1], at[2], i);
         }
         return out.build();
     }

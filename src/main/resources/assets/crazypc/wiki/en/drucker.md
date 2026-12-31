@@ -34,6 +34,20 @@ Building plan paper goes into the paper slot. Normal pages are only printed on w
 
 A build can be at most 256 blocks long, wide and high. Chest contents and animals are not included.
 
+## Building plan as a hologram
+Hold the printed building plan in your hand. The building then appears see-through wherever you look.
+
+| Control | Effect |
+|---|---|
+| Sneak + mouse wheel | turns the building |
+| Right-click | pins it in place |
+| then sneak + mouse wheel | moves it in the direction you look |
+| then right-click | opens the material window |
+
+Correctly placed blocks disappear from the hologram, wrong ones glow **red**. The window shows how many blocks are done and, for each material, what you need, what you carry and what is missing. **Rotate** turns the building, **Unpin** lets you move it freely again.
+
+The position is stored on the sheet. You can put the plan away or hand it on, and the building stays where it is.
+
 ## Hanging it up
 Right-click a wall with the printout to stick it there. Another right-click turns it, hitting it takes it down. It also fits into an item frame.
 

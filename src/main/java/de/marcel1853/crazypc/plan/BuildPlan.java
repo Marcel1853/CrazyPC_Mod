@@ -99,7 +99,7 @@ public final class BuildPlan {
 
         void set(int x, int y, int z, BlockState state) throws PlanException {
             if (x < 0 || y < 0 || z < 0 || x >= width || y >= height || z >= length) throw new PlanException("Die Datei ist beschädigt");
-            if (state.isAir() || state.is(Blocks.STRUCTURE_VOID)) return;
+            if (state.isAir() || state.is(Blocks.STRUCTURE_VOID) || state.is(Blocks.STRUCTURE_BLOCK) || state.is(Blocks.JIGSAW)) return;   // nur Werkzeug
             if (state.getBlock() instanceof LiquidBlock && !state.getFluidState().isSource()) return;   // fließt von selbst wieder hin
             Short id = known.get(state);
             if (id == null) {

@@ -127,6 +127,11 @@ final class PlanTests {
         return t;
     }
 
+    /** 5 breit, 5 hoch, 1 tief: von West nach Ost Luft, Stein, Erde, Glas, Treppe. */
+    static BuildPlan example() {
+        return read(litematic(5));
+    }
+
     static void formate(GameTestHelper h) {
         BuildPlan s = read(structure());
         h.assertTrue(s.width == 3 && s.height == 2 && s.length == 1 && s.blocks() == 2, "Maße aus .nbt");
@@ -139,6 +144,16 @@ final class PlanTests {
             h.assertTrue(l.get(0, y, 0).isAir() && l.get(1, y, 0).is(Blocks.STONE) && l.get(3, y, 0).is(Blocks.GLASS) && l.get(4, y, 0).is(Blocks.OAK_STAIRS), "Reihe " + y);
         }
         h.assertTrue(l.get(4, 2, 0).getValue(BlockStateProperties.HORIZONTAL_FACING) == net.minecraft.core.Direction.WEST, "Treppe schaut nach Westen");
+
+        CompoundTag village = structure();   // Verbundblöcke werden, was Minecraft daraus macht; ohne Angabe bleibt es leer
+        ((ListTag) village.get("palette")).set(0, state("minecraft:jigsaw", "orientation", "up_north"));
+        ((ListTag) village.get("palette")).set(1, state("minecraft:jigsaw", "orientation", "up_north"));
+        CompoundTag turnsInto = new CompoundTag();
+        turnsInto.putString("final_state", "minecraft:oak_stairs[facing=west]");
+        ((CompoundTag) ((ListTag) village.get("blocks")).get(0)).put("nbt", turnsInto);
+        BuildPlan v = read(village);
+        h.assertTrue(v.blocks() == 1 && v.get(0, 0, 0).is(Blocks.OAK_STAIRS)
+                && v.get(0, 0, 0).getValue(BlockStateProperties.HORIZONTAL_FACING) == net.minecraft.core.Direction.WEST, "Verbundblock: " + v.get(0, 0, 0));
 
         CompoundTag river = structure();   // fließendes Wasser zählt nicht als Block, die Quelle schon
         ((ListTag) river.get("palette")).set(0, state("minecraft:water", "level", "0"));

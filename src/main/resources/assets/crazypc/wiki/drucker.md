@@ -34,6 +34,20 @@ Blaupausenpapier kommt ins Papierfach. Normale Seiten druckt der Drucker nur auf
 
 Ein Bauwerk darf höchstens 256 Blöcke lang, breit und hoch sein. Der Inhalt von Kisten und Tiere kommen nicht mit.
 
+## Bauplan als Hologramm
+Nimm den gedruckten Bauplan in die Hand. Das Bauwerk steht dann durchsichtig dort, wo du hinschaust.
+
+| Bedienung | Wirkung |
+|---|---|
+| Schleichen + Mausrad | dreht das Bauwerk |
+| Rechtsklick | setzt es fest |
+| danach Schleichen + Mausrad | schiebt es in Blickrichtung |
+| danach Rechtsklick | öffnet das Fenster mit dem Material |
+
+Richtig gesetzte Blöcke verschwinden aus dem Hologramm, falsche leuchten **rot**. Im Fenster steht, wie viele Blöcke fertig sind und was du je Material brauchst, dabeihast und was noch fehlt. **Drehen** dreht das Bauwerk, **Lösen** macht es wieder beweglich.
+
+Der Platz steht auf dem Blatt. Du kannst den Bauplan also weglegen oder weitergeben, das Bauwerk bleibt an seiner Stelle.
+
 ## Aufhängen
 Rechtsklick mit dem Ausdruck an eine Wand klebt ihn dort fest. Noch ein Rechtsklick dreht ihn, ein Schlag nimmt ihn wieder ab. In einen Rahmen passt er auch.
 

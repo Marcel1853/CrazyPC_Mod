@@ -57,6 +57,9 @@ public final class ClientSetup {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ConduitOutline::extract);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HologramRenderer::submit);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Hologram::click);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PlanRenderer::submit);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.client.plan.PlanHologram::scroll);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> de.marcel1853.crazypc.client.plan.PlanHologram.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> Hologram.tick());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) ->
                 de.marcel1853.crazypc.machine.MachineRecipes.setClient(e.getRecipeManager()));
@@ -71,6 +74,7 @@ public final class ClientSetup {
                     de.marcel1853.crazypc.client.music.RadioPlayer.reset();
                     de.marcel1853.crazypc.client.music.BoxPulse.reset();
                     de.marcel1853.crazypc.client.os.Recent.clear();
+                    de.marcel1853.crazypc.client.plan.PlanHologram.reset();
                 });   // eigene Musik beim Verlassen stoppen
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders e) -> {
             e.register(id("conduit"), CustomUnbakedBlockStateModel.loader(ConduitModel.Unbaked.CODEC));
@@ -129,6 +133,7 @@ public final class ClientSetup {
 
     private static void registerPayloads(de.marcel1853.crazypc.port.ClientPayloads event) {
         event.register(TerminalPayload.TYPE, (p, ctx) -> ClientComputer.handle(p));
+        event.register(de.marcel1853.crazypc.network.PlanPartPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.plan.ClientPlans.receive(p));
         event.register(de.marcel1853.crazypc.network.RobotLogPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.robot.LogMenu.handle(ctx.player(), p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));

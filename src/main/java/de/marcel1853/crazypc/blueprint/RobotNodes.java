@@ -44,6 +44,23 @@ final class RobotNodes {
                 .param("was", "Was", ParamKind.CHOICE, "put", "put", "take", "drop")
                 .param("seite", "Seite", ParamKind.CHOICE, "front", SIDES).execIn().in("anzahl", "Anzahl", PinType.NUMBER, "64"),
                 (c, n) -> n.param("was") + "(" + str(n.param("seite")) + ", " + c.in(n, "anzahl") + ")");
+        action(lib.def("ac_robot_build", "Roboter: Nach Bauplan setzen", Category.ACTION, "Setzt den Block, der laut eingestecktem Bauplan an diese Stelle gehört. Material nimmt er aus allen Fächern")
+                .param("seite", "Seite", ParamKind.CHOICE, "down", SIDES)
+                .param("weit", "Blöcke weit", ParamKind.CHOICE, "1", "1", "2").execIn(),
+                (c, n) -> "build(" + str(n.param("seite")) + ", " + n.param("weit") + ")");
+        lib.def("ac_robot_build_all", "Roboter: Ganzen Bauplan bauen", Category.ACTION, "Startet das einfache Bauprogramm: Kiste vor dem Roboter, Bauplan eingesteckt")
+                .execIn().execOut("then", "Fertig")
+                .gen((c, n) -> {
+                    c.line("dofile(\"/rom/roboter/bau.lua\")");
+                    c.flow(n, "then");
+                });
+        lib.def("da_robot_plan", "Roboter: Bauplan", Category.DATA, "Maße des Bauplans und wo der Roboter darin steht. Gezählt wird ab 1, 0 = kein Bauplan")
+                .out("x", "X", PinType.NUMBER).out("y", "Y", PinType.NUMBER).out("z", "Z", PinType.NUMBER)
+                .out("width", "Breite", PinType.NUMBER).out("height", "Höhe", PinType.NUMBER).out("length", "Länge", PinType.NUMBER)
+                .expr((c, n, o) -> "((robot.getPlan() or {})." + o + " or 0)");
+        lib.def("da_robot_layer", "Roboter: Offene Blöcke", Category.DATA, "Was in dieser Schicht des Bauplans noch fehlt. In der Liste stehen Tabellen mit x, y, z und items")
+                .in("schicht", "Schicht", PinType.NUMBER, "1").out("liste", "Liste", PinType.VALUE).out("anzahl", "Anzahl", PinType.NUMBER)
+                .expr((c, n, o) -> (o.equals("anzahl") ? "#" : "") + "(robot.getPlanLayer(" + c.in(n, "schicht") + ") or {})");
         lib.def("ac_robot_select", "Roboter: Fach wählen", Category.ACTION, "Fach 1 bis 16, für Setzen und Kisten")
                 .execIn().in("fach", "Fach", PinType.NUMBER, "1").execOut("then", "")
                 .gen((c, n) -> {

@@ -7,6 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.RandomAccessFile;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,7 +18,8 @@ import java.util.UUID;
 
 /**
  * Ablage der gedruckten Baupläne im Weltordner (crazypc/bauplaene). Der Name ist die Prüfsumme des Inhalts: Dasselbe Bauwerk
- * liegt nur einmal da, und ein Plan ändert sich nie, solange es noch ein Blatt davon gibt.
+ * liegt nur einmal da, und ein Plan ändert sich nie, solange es noch ein Blatt davon gibt. Die Scherz-Baupläne aus dem
+ * Datenbunker bringt die Mod selbst mit (tools/assets/gen_bauplaene.py); sie kommen beim ersten Gebrauch in die Ablage.
  */
 public final class PlanStore {
     private PlanStore() {
@@ -35,6 +37,29 @@ public final class PlanStore {
         return Ids.baseDir(server).resolve("bauplaene").resolve(id + ".schem");
     }
 
+    /** Liegt der Plan in der Ablage? Mitgelieferte holt er dafür aus der Mod. */
+    private static synchronized boolean present(MinecraftServer server, String id) {
+        if (!valid(id)) return false;
+        Path file = file(server, id);
+        if (Files.exists(file)) return true;
+        try (InputStream in = PlanStore.class.getResourceAsStream("/data/crazypc/bauplaene/" + id + ".schem")) {
+            if (in == null) return false;
+            write(file, in.readAllBytes());
+            return true;
+        } catch (IOException e) {
+            CrazyPC.LOGGER.warn("Bauplan {} konnte nicht abgelegt werden", id, e);
+            return false;
+        }
+    }
+
+    /** Erst daneben schreiben, damit nie ein halber Plan liegen bleibt. */
+    private static void write(Path file, byte[] data) throws IOException {
+        Files.createDirectories(file.getParent());
+        Path fresh = file.resolveSibling(file.getFileName() + ".neu");
+        Files.write(fresh, data);
+        Files.move(fresh, file, StandardCopyOption.REPLACE_EXISTING);
+    }
+
     /** Kennungen stehen auf Gegenständen und kommen auch von Spielern: nur echte lassen, nie einen Pfad. */
     public static boolean valid(String id) {
         return id.length() == 32 && id.chars().allMatch(c -> c >= '0' && c <= '9' || c >= 'a' && c <= 'f');
@@ -45,12 +70,7 @@ public final class PlanStore {
         byte[] data = PlanWriter.write(plan);
         String id = UUID.nameUUIDFromBytes(data).toString().replace("-", "");
         Path file = file(server, id);
-        if (!Files.exists(file)) {
-            Files.createDirectories(file.getParent());
-            Path fresh = file.resolveSibling(id + ".neu");   // erst daneben schreiben, damit nie ein halber Plan liegen bleibt
-            Files.write(fresh, data);
-            Files.move(fresh, file, StandardCopyOption.REPLACE_EXISTING);
-        }
+        if (!Files.exists(file)) write(file, data);
         CACHE.put(id, plan);
         return id;
     }
@@ -60,10 +80,9 @@ public final class PlanStore {
         if (!valid(id)) return null;
         BuildPlan plan = CACHE.get(id);
         if (plan != null) return plan;
-        Path file = file(server, id);
-        if (!Files.exists(file)) return null;
+        if (!present(server, id)) return null;
         try {
-            plan = PlanReader.read(Files.readAllBytes(file));
+            plan = PlanReader.read(Files.readAllBytes(file(server, id)));
             CACHE.put(id, plan);
             return plan;
         } catch (IOException | PlanException e) {
@@ -75,7 +94,7 @@ public final class PlanStore {
     /** Stück der Datei für einen Spieler; total 0 = den Plan gibt es nicht. */
     static PlanPartPayload part(MinecraftServer server, String id, int index) {
         PlanPartPayload none = new PlanPartPayload(id, index, 0, new byte[0]);
-        if (!valid(id) || !Files.exists(file(server, id))) return none;
+        if (!present(server, id)) return none;
         try (RandomAccessFile in = new RandomAccessFile(file(server, id).toFile(), "r")) {
             long from = (long) index * PlanDownloads.PART, size = in.length();
             if (from >= size || size > PlanReader.MAX_FILE) return none;

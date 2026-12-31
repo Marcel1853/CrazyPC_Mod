@@ -9,6 +9,11 @@ import de.marcel1853.crazypc.blueprint.LuaCompiler;
 import de.marcel1853.crazypc.blueprint.Node;
 import de.marcel1853.crazypc.blueprint.NodeLibrary;
 import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.plan.BuildPlan;
+import de.marcel1853.crazypc.plan.PlanInfo;
+import de.marcel1853.crazypc.plan.PlanMaterials;
+import de.marcel1853.crazypc.plan.PlanStore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -23,8 +28,15 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /** Spieltests für Chunk-Anker und Datenbunker. */
 final class BunkerTests {
@@ -149,6 +161,30 @@ final class BunkerTests {
             LootTable lt = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
                     ResourceLocation.fromNamespaceAndPath("crazypc", "chests/" + name)));
             h.assertTrue(lt != LootTable.EMPTY, "Beutetabelle fehlt: " + name);
+        }
+        h.succeed();
+    }
+
+    /** Die Scherz-Baupläne liegen in der Beute, und jeder lässt sich öffnen und mit normalen Blöcken bauen. */
+    static void plaene(GameTestHelper h) {
+        MinecraftServer server = h.getLevel().getServer();
+        LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
+        for (String name : new String[]{"bunker_vault", "bunker_storage"}) {
+            LootTable lt = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                    ResourceLocation.fromNamespaceAndPath("crazypc", "chests/" + name)));
+            Set<PlanInfo> found = new HashSet<>();
+            for (int i = 1; i <= 4000; i++) lt.getRandomItems(params, i * 7919L, s -> {
+                if (s.has(ModComponents.PLAN.get())) found.add(s.get(ModComponents.PLAN.get()));
+            });
+            h.assertTrue(found.size() == 5, name + ": " + found.size() + " Baupläne statt 5");
+            for (PlanInfo i : found) {
+                BuildPlan plan = PlanStore.load(server, i.id());
+                h.assertTrue(plan != null, "Plan fehlt: " + i.name());
+                h.assertTrue(plan.unknown.isEmpty(), i.name() + ": unbekannt " + plan.unknown);
+                h.assertTrue(plan.width == i.width() && plan.height == i.height() && plan.length == i.length() && plan.blocks() == i.blocks(),
+                        i.name() + ": Angaben auf dem Blatt stimmen nicht");
+                plan.count().keySet().forEach(b -> h.assertTrue(PlanMaterials.possible(b) && !PlanMaterials.creativeOnly(b), i.name() + ": " + b));
+            }
         }
         h.succeed();
     }

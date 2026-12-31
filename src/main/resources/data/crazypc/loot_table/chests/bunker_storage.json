@@ -502,6 +502,105 @@
           "weight": 4800
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:building_plan",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:plan": {
+                "id": "5e359da8141c9e66192a5ca799ef3d81",
+                "name": "Traumvilla mit Pool",
+                "width": 8,
+                "height": 4,
+                "length": 5,
+                "blocks": 75
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:building_plan",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:plan": {
+                "id": "4de4487d9e4bb53948a0c624564c2ee9",
+                "name": "Einbruchsicherer Tresor",
+                "width": 7,
+                "height": 5,
+                "length": 4,
+                "blocks": 46
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:building_plan",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:plan": {
+                "id": "c54622051739fa6453cd7dddcbcb361d",
+                "name": "Automatische Diamantenfarm",
+                "width": 11,
+                "height": 11,
+                "length": 1,
+                "blocks": 99
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:building_plan",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:plan": {
+                "id": "16434aa3e241c8ffa3b46d9a7baab534",
+                "name": "Treppe zum Mond",
+                "width": 1,
+                "height": 13,
+                "length": 13,
+                "blocks": 25
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "crazypc:building_plan",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "crazypc:plan": {
+                "id": "7eeeda0757e172123f61cd11c8d1a571",
+                "name": "Supercomputer 9000",
+                "width": 11,
+                "height": 10,
+                "length": 1,
+                "blocks": 94
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 480
+        }
+      ]
     }
   ],
   "random_sequence": "crazypc:chests/bunker_storage"

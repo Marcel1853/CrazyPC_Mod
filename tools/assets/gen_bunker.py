@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 
+import gen_bauplaene
 import nbt
 
 RES = sys.argv[1]
@@ -185,6 +186,13 @@ def programs(percent, names):
     return {"rolls": 1, "entries": e + [{"type": "minecraft:empty", "weight": sum(MEDIA.values()) * len(names) * (100 - percent)}]}
 
 
+def plans(percent):
+    """Topf: mit percent % Wahrscheinlichkeit einer der Scherz-Baupläne aus gen_bauplaene.py."""
+    e = [dict(item("crazypc:building_plan", percent), modifier={"type": "minecraft:set_components", "components": {"crazypc:plan": p}})
+         for p in gen_bauplaene.infos()]
+    return {"rolls": 1, "entries": e + [{"type": "minecraft:empty", "weight": len(e) * (100 - percent)}]}
+
+
 def loot():
     write(os.path.join(D, "loot_table", "chests", "bunker_vault.json"), {
         "type": "minecraft:chest",
@@ -199,7 +207,8 @@ def loot():
             {"rolls": rolls(2, 4), "entries": JUNK + [item("minecraft:ender_pearl", 6, 1, 2), item("crazypc:usb_stick_1", 5)]},
             programs(1, GOOD),
             programs(25, JOKES),
-            programs(10, DEMOS)],
+            programs(10, DEMOS),
+            plans(20)],
         "random_sequence": "crazypc:chests/bunker_vault"})
     write(os.path.join(D, "loot_table", "chests", "bunker_storage.json"), {
         "type": "minecraft:chest",
@@ -208,7 +217,8 @@ def loot():
                                                item("crazypc:heatsink", 8)]},
             {"rolls": rolls(2, 5), "entries": JUNK},
             programs(5, JOKES),
-            programs(4, DEMOS)],
+            programs(4, DEMOS),
+            plans(4)],
         "random_sequence": "crazypc:chests/bunker_storage"})
 
 

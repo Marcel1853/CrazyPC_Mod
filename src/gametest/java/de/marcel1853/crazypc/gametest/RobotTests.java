@@ -149,7 +149,7 @@ final class RobotTests {
         run.run();
         h.assertTrue(!be.getComputer().isOn() && log(core, 0).toLowerCase().contains("medium"), "ohne Medium: " + log(core, 0));
         player.getInventory().setItem(0, stick);
-        menu.quickMoveStack(player, RobotMenu.MEDIUM + 1 + 27);
+        menu.quickMoveStack(player, RobotMenu.PLAN + 1 + 27);
         h.assertTrue(!core.medium.isEmpty() && player.getInventory().getItem(0).isEmpty(), "Umschalt-Klick steckt das Medium nicht ein");
         run.run();
         h.startSequence()

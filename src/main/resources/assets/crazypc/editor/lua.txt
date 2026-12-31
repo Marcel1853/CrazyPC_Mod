@@ -295,7 +295,7 @@ turnRight()||auf der Stelle nach rechts drehen|turn right on the spot
 dig(richtung)|dig(direction)|Block vorn abbauen, auch "back", "up", "down"|mine the block in front, also "back", "up", "down"
 place(richtung)|place(direction)|Block aus dem gewählten Fach setzen|place the block from the selected slot
 put(richtung, anzahl)|put(direction, count)|gewähltes Fach in die Kiste legen; liefert die Anzahl|put the selected slot into the chest; returns the number
-take(richtung, anzahl)|take(direction, count)|aus der Kiste nehmen; liefert die Anzahl|take from the chest; returns the number
+take(richtung, anzahl [, item])|take(direction, count [, item])|aus der Kiste nehmen, auf Wunsch nur ein bestimmtes Item; liefert die Anzahl|take from the chest, optionally only one kind of item; returns the number
 drop(richtung, anzahl)|drop(direction, count)|gewähltes Fach fallen lassen|drop the selected slot
 attack(richtung)|attack(direction)|mit Schwert oder Axt auf Tier oder Monster schlagen|hit an animal or monster with sword or axe
 collect()||Items rundherum aufheben; liefert die Anzahl|pick up items all around; returns the number
@@ -318,6 +318,9 @@ getStatus()||Strom, Fächer, Blickrichtung und mit GPS der Standort|power, slots
 getNet()||Netz-ID des Funkmoduls|network ID of the radio module
 setNet(id)||andere Netz-ID; ohne Angabe wieder deine eigene|another network ID; without one your own again
 isChunkLoaded()||hält das Chunk-Loader-Modul gerade Chunks geladen?|is the chunk loader module keeping chunks loaded?
+build(richtung [, weit])|build(direction [, distance])|den Block setzen, der laut Bauplan dort hingehört, 1 oder 2 Blöcke weit; sonst false und der Grund|place the block the building plan wants there, 1 or 2 blocks away; otherwise false and the reason
+getPlan()||eingesteckter Bauplan: name, width, height, length, blocks; x, y, z = wo er darin steht; originX, originY, originZ|inserted building plan: name, width, height, length, blocks; x, y, z = where it is inside; originX, originY, originZ
+getPlanLayer(schicht)|getPlanLayer(layer)|was in dieser Schicht noch fehlt: {{x, y, z, block, items, possible} …}|what is still missing in this layer: {{x, y, z, block, items, possible} …}
 [train]
 goTo(bahnhof [, prozent])|goTo(station [, percent])|hinfahren und warten, bis er da ist; sonst false und der Grund|drive there and wait until it arrives; otherwise false and the reason
 drive([prozent])|drive([percent])|fahren, bis das Gleis endet; minus = rückwärts, 0 = anhalten|drive until the track ends; negative = backwards, 0 = stop

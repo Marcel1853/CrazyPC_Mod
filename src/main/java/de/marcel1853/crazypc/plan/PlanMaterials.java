@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -50,6 +51,7 @@ public final class PlanMaterials {
         if (item == Items.AIR) return Map.of();
         int n = 1;
         if (s.hasProperty(BlockStateProperties.SLAB_TYPE) && s.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE) n = 2;
+        if (b instanceof MultifaceBlock) n = Math.max(1, MultifaceBlock.availableFaces(s).size());   // Leuchtflechten: ein Stück je Seite
         for (Property<?> p : s.getProperties()) if (p instanceof IntegerProperty i && AMOUNTS.contains(p.getName())) n = s.getValue(i);
         return Map.of(item, n);
     }

@@ -39,6 +39,7 @@ Left and right are always seen from the robot. The window shows it from above, t
 | left and right | tool or module |
 | back | module |
 | bottom left | storage medium with `robot.lua` |
+| bottom right at the robot | [building plan](drucker) |
 | 16 slots | everything else |
 
 The tool hangs visibly at its side. Modules:
@@ -58,6 +59,7 @@ Put a medium into the drive of a computer and copy a program onto it:
 | `roboter new tunnel` | digs a tunnel, comes back and empties itself into the chest |
 | `roboter new tree` | plants saplings, fells the trees and puts the wood into the chest |
 | `roboter new radio` | can be remote-controlled and sends data back |
+| `roboter new build` | builds the inserted building plan |
 
 For the tunnel and the tree farm it stands with its back right in front of a chest. The tree needs a block of dirt in front of it. The settings are at the top of each file, for example the length of the tunnel. Of course you may change everything.
 
@@ -70,6 +72,7 @@ For the tunnel and the tree farm it stands with its back right in front of a che
 | one turn | 10 FE |
 | mining a block or attacking | 60 FE |
 | placing, picking up or using a chest | 10 FE |
+| placing from a building plan | 30 FE |
 | searching for blocks | 20 FE per block of range |
 | Robot Radio Module | 5 FE/t per module |
 | Chunk Loader Module | 10 FE/t |
@@ -116,6 +119,7 @@ if n then print("Stored " .. n) else print(reason) end
 |---|---|
 | `robot.put("front", 16)` | puts up to 16 items from the selected slot into the chest |
 | `robot.take("up", 16)` | takes up to 16 items from the chest |
+| `robot.take("up", 16, "stone")` | takes only stone |
 | `robot.drop()` | throws the selected slot onto the ground in front |
 | `robot.collect()` | picks up everything lying around it |
 
@@ -175,6 +179,30 @@ if ores and ores[1] then
 end
 ```
 With the **sensor module**, `robot.scan` finds blocks up to 8 away, the nearest first. `front`, `right` and `up` tell how many blocks it is forward, right and up, negative numbers point the other way. `robot.getEntities(16, "monster")` finds monsters, with `"animal"` it is animals and with `"item"` items lying around. It does not reveal players.
+
+## Building from a plan
+1. [Print a building plan](drucker), hold it in your hand and pin the hologram with a right-click.
+2. Put a chest with the material next to the site and the robot in front of it, facing the chest. A power cable or power cell next to it recharges it in between.
+3. Put the plan into the robot, into the blue slot at the bottom right. The sheet knows what belongs where.
+4. Copy the program onto its medium with `roboter new build` and press **Start**.
+
+The program is simple and slow on purpose. It builds layer by layer from bottom to top and fetches supplies from the chest. If material is missing, it skips those blocks and tells you at the end what was missing. Add it and start again, then it catches up. If something is already built above a gap, it tries from the sides and from below. If it cannot reach a spot at all, the position is in the tab “Problems”.
+
+Your own program can be faster:
+```lua
+local plan = robot.getPlan()
+print(plan.name, plan.width, plan.height, plan.length)
+for _, b in ipairs(robot.getPlanLayer(1)) do
+  print(b.x, b.z, b.displayName)
+end
+local ok, reason = robot.build("down")
+if not ok then print(reason) end
+```
+- `robot.getPlan()` also tells where the robot is: `x`, `y` and `z` count from 1 inside the plan. `x` grows to the east, `z` to the south.
+- `robot.getPlanLayer(1)` returns what is still missing in the lowest layer. The material is in `items`: `b.items["minecraft:stone"]`. This way you can connect your own storage.
+- `robot.build("down")` places the block that belongs there, correctly rotated, with material from all slots. `robot.build("down", 2)` reaches two blocks.
+
+It uses real material. Blocks that only exist in creative mode are skipped.
 
 ## Staying awake on the way
 With the **chunk loader module** it keeps driving where no player is around. It only works while the program runs and there is power, and counts as one device towards your chunk loader limit. If the limit is reached, the logs say so.

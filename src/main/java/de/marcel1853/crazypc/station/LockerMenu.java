@@ -36,7 +36,7 @@ public class LockerMenu extends AbstractContainerMenu {
         addDataSlots(data);
     }
 
-    static void open(ServerPlayer player, PlayerLocker l) {
+    public static void open(ServerPlayer player, PlayerLocker l) {
         boolean mine = l.owner().is(player.getUUID());
         ContainerData data = new ContainerData() {
             @Override

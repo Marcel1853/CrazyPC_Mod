@@ -71,6 +71,13 @@ public final class CrazyGameTests {
             add(r, "roboter_programme", RobotModuleTests::programme);
             add(r, "roboter_blueprint", RobotModuleTests::blueprint);
             add(r, "stationen_befehle", StationTests::befehle);
+            add(r, "ruestung", SuitTests::ruestung);
+            add(r, "ruestung_laden", SuitTests::ladestation);
+            add(r, "ruestung_umbau", SuitTests::umbau);
+        add(r, "ruestung_module", SuitModuleTests::module);
+            add(r, "ruestung_lager", SuitModuleTests::lager);
+            add(r, "ruestung_programm", SuitTests::programm);
+            add(r, "ruestung_beispiele", SuitTests::beispiele);
             add(r, "chat_geraet", StationTests::chat);
             add(r, "stromzaehler", StationTests::stromzaehler);
             add(r, "spieler_lager", StationTests::spielerLager);

@@ -38,13 +38,15 @@ public final class ModResources {
         return Identifier.fromNamespaceAndPath(CrazyPC.MODID, path);
     }
 
-    // ---- Erze (Zinn häufig und weit oben, Silber selten und tief, Nickel dazwischen)
+    // ---- Erze (Zinn häufig und weit oben, Silber selten und tief, Nickel dazwischen, Titan sehr selten und ganz unten)
     public static final DeferredBlock<Block> TIN_ORE = ore("tin_ore", Blocks.IRON_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = ore("deepslate_tin_ore", Blocks.DEEPSLATE_IRON_ORE);
     public static final DeferredBlock<Block> SILVER_ORE = ore("silver_ore", Blocks.IRON_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_SILVER_ORE = ore("deepslate_silver_ore", Blocks.DEEPSLATE_IRON_ORE);
     public static final DeferredBlock<Block> NICKEL_ORE = ore("nickel_ore", Blocks.IRON_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_NICKEL_ORE = ore("deepslate_nickel_ore", Blocks.DEEPSLATE_IRON_ORE);
+    public static final DeferredBlock<Block> TITANIUM_ORE = ore("titanium_ore", Blocks.DIAMOND_ORE);
+    public static final DeferredBlock<Block> DEEPSLATE_TITANIUM_ORE = ore("deepslate_titanium_ore", Blocks.DEEPSLATE_DIAMOND_ORE);
 
     // ---- Gummibaum
     private static final TreeGrower RUBBER_GROWER = new TreeGrower("crazypc_rubber",
@@ -70,7 +72,7 @@ public final class ModResources {
             MACHINES.put(kind, block);
             MACHINE_ITEMS.put(kind, ModItems.ITEMS.registerSimpleBlockItem(block));
         }
-        for (DeferredBlock<? extends Block> b : java.util.List.of(TIN_ORE, DEEPSLATE_TIN_ORE, SILVER_ORE, DEEPSLATE_SILVER_ORE, NICKEL_ORE, DEEPSLATE_NICKEL_ORE, RUBBER_LOG, RUBBER_LEAVES, RUBBER_SAPLING)) {
+        for (DeferredBlock<? extends Block> b : java.util.List.of(TIN_ORE, DEEPSLATE_TIN_ORE, SILVER_ORE, DEEPSLATE_SILVER_ORE, NICKEL_ORE, DEEPSLATE_NICKEL_ORE, TITANIUM_ORE, DEEPSLATE_TITANIUM_ORE, RUBBER_LOG, RUBBER_LEAVES, RUBBER_SAPLING)) {
             ModItems.ITEMS.registerSimpleBlockItem(b);
         }
     }
@@ -85,7 +87,8 @@ public final class ModResources {
         for (String name : new String[]{"rubber", "raw_tin", "raw_silver", "tin_ingot", "silver_ingot", "tin_nugget", "silver_nugget", "iron_dust", "copper_dust", "gold_dust",
                 "tin_dust", "silver_dust", "coal_dust", "quartz_dust", "silicon", "silicon_wafer", "plastic_granulate", "plastic_sheet",
                 "iron_plate", "copper_wire", "solder", "small_parts", "microchip", "circuit_board_1", "circuit_board_2", "circuit_board_3",
-                "raw_nickel", "nickel_ingot", "nickel_nugget", "nickel_dust", "electromagnet", "electric_motor", "current_collector"}) {
+                "raw_nickel", "nickel_ingot", "nickel_nugget", "nickel_dust", "electromagnet", "electric_motor", "current_collector",
+                "raw_titanium", "titanium_ingot", "titanium_nugget", "titanium_dust", "titanium_plate", "armor_plate", "helmet_screen"}) {
             MATERIALS.put(name, ModItems.ITEMS.registerSimpleItem(name));
         }
         // Der Silberbarren hieß früher „silber“ – in alten Welten bleibt er so erhalten

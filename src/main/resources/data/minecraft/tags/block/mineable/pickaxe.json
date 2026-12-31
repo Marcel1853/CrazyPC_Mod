@@ -93,6 +93,9 @@
     "crazypc:cart_unloader",
     "crazypc:rail_crossing",
     "crazypc:ticket_machine",
-    "crazypc:ticket_gate"
+    "crazypc:ticket_gate",
+    "crazypc:titanium_ore",
+    "crazypc:deepslate_titanium_ore",
+    "crazypc:suit_charger"
   ]
 }

@@ -321,6 +321,32 @@ isChunkLoaded()||hält das Chunk-Loader-Modul gerade Chunks geladen?|is the chun
 build(richtung [, weit])|build(direction [, distance])|den Block setzen, der laut Bauplan dort hingehört, 1 oder 2 Blöcke weit; sonst false und der Grund|place the block the building plan wants there, 1 or 2 blocks away; otherwise false and the reason
 getPlan()||eingesteckter Bauplan: name, width, height, length, blocks; x, y, z = wo er darin steht; originX, originY, originZ|inserted building plan: name, width, height, length, blocks; x, y, z = where it is inside; originX, originY, originZ
 getPlanLayer(schicht)|getPlanLayer(layer)|was in dieser Schicht noch fehlt: {{x, y, z, block, items, possible} …}|what is still missing in this layer: {{x, y, z, block, items, possible} …}
+[suit]
+setLine(zeile, text [, farbe])|setLine(line, text [, color])|Zeile 1 bis 10 im Visier einblenden|show line 1 to 10 in the visor
+setBar(zeile, text, anteil [, farbe])|setBar(line, text, share [, color])|Zeile mit Balken; Anteil 0 bis 1|line with a bar; share 0 to 1
+clear()||alle eigenen Zeilen ausblenden|hide all your lines
+panel(name, platz, x, y [, optionen])|panel(name, place, x, y [, options])|eigenes Feld, höchstens 8; Platz "topleft", "bottom", "center" …, Optionen width, scale, background; hat setLine, setBar, clear und remove. "main" ist das Feld mit dem Akku|own panel, at most 8; place "topleft", "bottom", "center" …, options width, scale, background; has setLine, setBar, clear and remove. "main" is the panel with the battery
+hide(anzeige, …)|hide(display, …)|Anzeigen von Minecraft ausblenden: "health", "food", "armor", "air", "experience", "hotbar", dazu "battery"|hide displays of Minecraft: "health", "food", "armor", "air", "experience", "hotbar", also "battery"
+getModules()||Tabelle der eingesteckten Module: Name → an oder aus|table of installed modules: name → on or off
+setModule(name, an)|setModule(name, on)|Modul schalten: "night", "warner", "scanner", "magnet", "shield", "speed", "jump", "glider", "locker"|switch a module: "night", "warner", "scanner", "magnet", "shield", "speed", "jump", "glider", "locker"
+getShield()||Schildpunkte, höchstens 10|shield points, at most 10
+scan()||Erze suchen wie mit der Taste; false und Grund, wenn es nicht geht|search for ores like the key does; false and reason if impossible
+show(anzeige, …)|show(display, …)|Anzeigen wieder einblenden; ohne Namen alle|show displays again; all without a name
+setFace(name)||Gesicht auf dem Bildschirmhelm: Name, "auto" oder eigenes Bild (Zeilen mit Ziffern 0–f, bis 36 × 28)|face on the screen helmet: name, "auto" or your own picture (rows of digits 0–f, up to 36 × 28)
+playFace(bilder [, sekunden])|playFace(pictures [, seconds])|Animation aus 1 bis 16 eigenen Bildern, Sekunden je Bild|animation of 1 to 16 own pictures, seconds per picture
+getFace()||Name des eingestellten Gesichts|name of the chosen face
+getFaces()||Liste aller fertigen Gesichter|list of all built-in faces
+setVisor(offen)|setVisor(open)|Visier oder Bildschirm öffnen (true) oder schließen|open (true) or close the visor or screen
+isVisorOpen()||ist das Visier offen?|is the visor open?
+getEnergy()||Strom im Akku in FE|power in the battery in FE
+getMaxEnergy()||Größe des Akkus in FE|size of the battery in FE
+getHealth()||Leben und größtes Leben des Trägers|health and maximum health of the wearer
+getFood()||Hunger des Trägers, 0 bis 20|food level of the wearer, 0 to 20
+getArmor()||Rüstungspunkte|armor points
+getName()||Name des Trägers|name of the wearer
+getPosition()||x, y, z und Fehler in Blöcken; ohne GPS nil und der Grund|x, y, z and error in blocks; nil and the reason without GPS
+getEntities([umkreis, art])|getEntities([radius, kind])|Wesen bis 16 Blöcke entfernt; Art "monster", "animal" …|creatures up to 16 blocks away; kind "monster", "animal" …
+
 [train]
 goTo(bahnhof [, prozent])|goTo(station [, percent])|hinfahren und warten, bis er da ist; sonst false und der Grund|drive there and wait until it arrives; otherwise false and the reason
 drive([prozent])|drive([percent])|fahren, bis das Gleis endet; minus = rückwärts, 0 = anhalten|drive until the track ends; negative = backwards, 0 = stop
@@ -747,6 +773,9 @@ mouse_drag||mit der Maus gezogen|mouse dragged
 mouse_scroll||Mausrad: Richtung, x, y|mouse wheel: direction, x, y
 monitor_touch||Monitor berührt: Seite, x, y|monitor touched: side, x, y
 monitor_resize||Monitor hat eine neue Größe|monitor changed size
+suit_key||Rüstung: Taste gedrückt, Nummer 1 bis 6|armor: key pressed, number 1 to 6
+suit_key_up||Rüstung: Taste losgelassen, Nummer|armor: key released, number
+suit_hurt||Rüstung: Treffer, Höhe des Schadens|armor: hit, amount of damage
 robot_done||Roboter: Bewegung fertig, Nummer, geklappt?, Grund|robot: move finished, number, success?, reason
 timer||Wecker abgelaufen: ID|timer finished: ID
 alarm||Uhrzeit aus setAlarm erreicht: ID|time from setAlarm reached: ID

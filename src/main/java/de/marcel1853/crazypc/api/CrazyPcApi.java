@@ -47,7 +47,7 @@ public final class CrazyPcApi {
             "require", "shell", "bit32", "utf8", "debug", "io", "_G", "_ENV",
             "type", "tostring", "tonumber", "next", "pairs", "ipairs", "rawget", "rawset", "rawequal", "rawlen", "setmetatable", "getmetatable", "assert", "error",
             "pcall", "xpcall", "select", "unpack", "load", "loadstring", "collectgarbage", "print", "printError", "write", "read", "sleep", "loadfile", "dofile",
-            "robot", "train", "gps", "http", "image", "unicode", "_VERSION");
+            "robot", "train", "suit", "gps", "http", "image", "unicode", "_VERSION");
 
     private CrazyPcApi() {
     }

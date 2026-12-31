@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "A": "minecraft:spyglass",
+    "B": "minecraft:ender_pearl",
+    "E": "crazypc:plastic_sheet",
+    "S": "#c:ingots/silver",
+    "T": "crazypc:titanium_plate"
+  },
+  "pattern": [
+    "TAT",
+    "B2B",
+    "ESE"
+  ],
+  "result": {
+    "id": "crazypc:suit_scanner"
+  }
+}

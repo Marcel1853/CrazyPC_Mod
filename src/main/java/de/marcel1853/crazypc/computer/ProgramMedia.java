@@ -27,6 +27,9 @@ public final class ProgramMedia {
     /** Vorführ-Programme der Ausstellung, die auch allein laufen: zufällige Funde im Datenbunker. */
     public static final List<String> DEMOS = List.of("flatter", "viergewinnt", "wuerfel", "apfel", "klavier");
 
+    /** Beispiele für die Technik-Rüstung; auf der NVMe heißen sie suit.lua, damit sie von selbst starten. */
+    public static final List<String> SUIT = List.of("suit_uebersicht", "suit_anzeige", "suit_gesichter", "suit_disko");
+
     private ProgramMedia() {
     }
 
@@ -37,13 +40,14 @@ public final class ProgramMedia {
         id = Ids.next(server, "drive");
         stack.set(ModComponents.DRIVE_ID.get(), id);
         String program = stack.get(ModComponents.PROGRAM.get());
-        if (program != null && (PROGRAMS.contains(program) || DEMOS.contains(program))) copy(program, Ids.driveDir(server, id));
+        if (program != null && (PROGRAMS.contains(program) || DEMOS.contains(program) || SUIT.contains(program))) copy(program, Ids.driveDir(server, id));
         return id;
     }
 
     private static void copy(String program, Path dir) {
         try {
-            if (!install(DEMOS.contains(program) ? "demos" : "programme", program, dir)) throw new IOException(tr("Datei fehlt in der Mod"));
+            boolean suit = SUIT.contains(program);
+            if (!install(suit ? "ruestung" : DEMOS.contains(program) ? "demos" : "programme", program, dir, suit ? "suit" : program)) throw new IOException(tr("Datei fehlt in der Mod"));
         } catch (IOException e) {
             CrazyPC.LOGGER.warn("Programm {} konnte nicht auf das Medium kopiert werden", program, e);
         }
@@ -51,10 +55,14 @@ public final class ProgramMedia {
 
     /** Kopiert lua/&lt;ordner&gt;/&lt;name&gt;.lua aus der Mod auf ein Laufwerk; false, wenn es die Datei nicht gibt. */
     public static boolean install(String folder, String program, Path dir) throws IOException {
+        return install(folder, program, dir, program);
+    }
+
+    private static boolean install(String folder, String program, Path dir, String as) throws IOException {
         try (InputStream in = ProgramMedia.class.getResourceAsStream("/data/crazypc/lua/" + folder + "/" + program + ".lua")) {
             if (in == null) return false;
             Files.createDirectories(dir);
-            Files.copy(in, dir.resolve(program + ".lua"));
+            Files.copy(in, dir.resolve(as + ".lua"));
             return true;
         }
     }

@@ -47,6 +47,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> TrainModels.register(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone e) -> CrossingRenderer.registerModels(e));
         PrintRenderer.register(modBus);
+        de.marcel1853.crazypc.client.suit.SuitClient.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->
                 e.getBlockColors().register(java.util.List.of(TankLiquid.TINT), de.marcel1853.crazypc.core.init.ModBlocks.TANK.get()));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources e) ->

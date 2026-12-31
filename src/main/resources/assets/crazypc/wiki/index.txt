@@ -57,6 +57,7 @@ drucker | Drucker und Fax | crazypc:printer
 telefon | Telefon | crazypc:phone
 tablet | Tablet | crazypc:tablet
 roboter | Roboter | crazypc:robot
+ruestung | Technik-Rüstung | crazypc:screen_helmet
 beschleuniger | Rechen-Beschleuniger | crazypc:accelerator
 eisenbahn | Eisenbahn | crazypc:rail_signal
 zuege | Elektrische Züge (Beta) | crazypc:locomotive

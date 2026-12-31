@@ -44,6 +44,7 @@ public final class Apis {
         G.put("gps", de.marcel1853.crazypc.gps.GpsApi.create(c));
         de.marcel1853.crazypc.robot.RobotApi.install(G, c);
         de.marcel1853.crazypc.train.TrainApi.install(G, c);
+        de.marcel1853.crazypc.suit.SuitApi.install(G, c);
         de.marcel1853.crazypc.world.ApiBridge.addLibraries(G, c);
     }
 

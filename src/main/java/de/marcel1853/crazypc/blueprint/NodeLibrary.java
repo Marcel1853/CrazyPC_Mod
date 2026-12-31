@@ -34,6 +34,7 @@ public final class NodeLibrary {
         RailNodes.add(this);
         TrainNodes.add(this);
         RobotNodes.add(this);
+        SuitNodes.add(this);
         lua();
     }
 

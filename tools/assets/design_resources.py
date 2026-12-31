@@ -19,6 +19,7 @@ RES = sys.argv[1]
 A, D, NS = "assets/crazypc/", "data/crazypc/", "crazypc:"
 TIN = [(63, 83, 88), (93, 117, 123), (127, 153, 158), (165, 189, 193), (203, 223, 224), (242, 251, 250)]
 NICKEL = [(74, 66, 44), (112, 101, 70), (150, 138, 100), (188, 176, 134), (222, 212, 172), (250, 244, 214)]
+TITANIUM = [(34, 40, 56), (56, 66, 88), (86, 100, 128), (122, 140, 172), (170, 188, 216), (226, 238, 252)]
 SILVER = [(84, 84, 124), (122, 122, 164), (163, 163, 203), (201, 201, 230), (228, 228, 246), (255, 255, 255)]
 
 
@@ -98,11 +99,12 @@ def tinted(name, ramp):
     return out
 
 
-for form in ("raw_{}", "{}_ingot", "{}_nugget", "{}_dust"):
-    name = form.format("nickel")
-    save(tinted(form.format("tin"), NICKEL), "item/v2/" + name)
-    dump(A + f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": NS + "item/v2/" + name}})
-    dump(A + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": NS + "item/" + name}})
+for metal, ramp in (("nickel", NICKEL), ("titanium", TITANIUM)):
+    for form in ("raw_{}", "{}_ingot", "{}_nugget", "{}_dust"):
+        name = form.format(metal)
+        save(tinted(form.format("tin"), ramp), "item/v2/" + name)
+        dump(A + f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": NS + "item/v2/" + name}})
+        dump(A + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": NS + "item/" + name}})
 
 
 # ---------------- Block-Texturen (16 × 16, wie Minecraft) ----------------
@@ -126,7 +128,8 @@ def ore(ramp, seed):
 
 
 # Stamm, Laub und Setzling werden in Blockbench gezeichnet (design_wood.py)
-for name, img in {"tin_ore_overlay": ore(TIN, 4), "silver_ore_overlay": ore(SILVER, 9), "nickel_ore_overlay": ore(NICKEL, 17)}.items():
+for name, img in {"tin_ore_overlay": ore(TIN, 4), "silver_ore_overlay": ore(SILVER, 9), "nickel_ore_overlay": ore(NICKEL, 17),
+                  "titanium_ore_overlay": ore(TITANIUM, 23)}.items():
     save(img, "block/" + name)
 
 
@@ -143,7 +146,7 @@ def block_item(name, model=None):
 
 
 FULL = {s: {"texture": "#%s", "cullface": s} for s in ("north", "south", "east", "west", "up", "down")}
-for metal in ("tin", "silver", "nickel"):
+for metal in ("tin", "silver", "nickel", "titanium"):
     for prefix, stone in (("", {"*": "stone"}), ("deepslate_", {"*": "deepslate", "up": "deepslate_top", "down": "deepslate_top"})):
         name = f"{prefix}{metal}_ore"
         base = {s: {"texture": "#top" if s in ("up", "down") else "#stone", "cullface": s} for s in FULL}
@@ -208,30 +211,32 @@ def tag(path, *values):
     dump("data/" + path + ".json", {"values": have + [v for v in values if v not in have]})
 
 
-ORES = [f"crazypc:{p}{m}_ore" for m in ("tin", "silver", "nickel") for p in ("", "deepslate_")]
+ORES = [f"crazypc:{p}{m}_ore" for m in ("tin", "silver", "nickel", "titanium") for p in ("", "deepslate_")]
 tag("minecraft/tags/block/mineable/pickaxe", *ORES)
 tag("minecraft/tags/block/needs_stone_tool", *ORES[:2])
-tag("minecraft/tags/block/needs_iron_tool", *ORES[2:])
+tag("minecraft/tags/block/needs_iron_tool", *ORES[2:6])
+tag("minecraft/tags/block/needs_diamond_tool", *ORES[6:])          # Titan steht über Diamant
 for kind in ("block", "item"):
     tag(f"minecraft/tags/{kind}/logs_that_burn", "#crazypc:rubber_logs")
     tag(f"minecraft/tags/{kind}/leaves", "crazypc:rubber_leaves")
     tag(f"minecraft/tags/{kind}/saplings", "crazypc:rubber_sapling")
-    for metal in ("tin", "silver", "nickel"):
+    for metal in ("tin", "silver", "nickel", "titanium"):
         tag(f"c/tags/{kind}/ores/{metal}", *[o for o in ORES if metal in o])
-    tag(f"c/tags/{kind}/ores", "#c:ores/tin", "#c:ores/silver", "#c:ores/nickel")
+    tag(f"c/tags/{kind}/ores", "#c:ores/tin", "#c:ores/silver", "#c:ores/nickel", "#c:ores/titanium")
 tag("minecraft/tags/block/overworld_natural_logs", "crazypc:rubber_log")
 tag("minecraft/tags/block/mineable/hoe", "crazypc:rubber_leaves")
-for metal in ("tin", "silver", "nickel"):
+for metal in ("tin", "silver", "nickel", "titanium"):
     tag(f"c/tags/item/ingots/{metal}", f"crazypc:{metal}_ingot")
     tag(f"c/tags/item/nuggets/{metal}", f"crazypc:{metal}_nugget")
     tag(f"c/tags/item/raw_materials/{metal}", f"crazypc:raw_{metal}")
-tag("c/tags/item/ingots", "#c:ingots/tin", "#c:ingots/silver", "#c:ingots/nickel")
-tag("c/tags/item/nuggets", "#c:nuggets/tin", "#c:nuggets/silver", "#c:nuggets/nickel")
-tag("c/tags/item/raw_materials", "#c:raw_materials/tin", "#c:raw_materials/silver", "#c:raw_materials/nickel")
-for d in ("iron", "copper", "gold", "tin", "silver", "nickel", "coal", "quartz"):
+tag("c/tags/item/ingots", "#c:ingots/tin", "#c:ingots/silver", "#c:ingots/nickel", "#c:ingots/titanium")
+tag("c/tags/item/nuggets", "#c:nuggets/tin", "#c:nuggets/silver", "#c:nuggets/nickel", "#c:nuggets/titanium")
+tag("c/tags/item/raw_materials", "#c:raw_materials/tin", "#c:raw_materials/silver", "#c:raw_materials/nickel", "#c:raw_materials/titanium")
+for d in ("iron", "copper", "gold", "tin", "silver", "nickel", "titanium", "coal", "quartz"):
     tag(f"c/tags/item/dusts/{d}", f"crazypc:{d}_dust")
     tag("c/tags/item/dusts", f"#c:dusts/{d}")
 tag("c/tags/item/plates/iron", "crazypc:iron_plate")
+tag("c/tags/item/plates/titanium", "crazypc:titanium_plate")
 tag("c/tags/item/wires/copper", "crazypc:copper_wire")
 tag("c/tags/item/silicon", "crazypc:silicon")
 
@@ -246,19 +251,21 @@ def height_rule(low, high, tagname):
                                                          {"predicate_type": "minecraft:tag_match", "tag": "minecraft:" + tagname}]}]}
 
 
-def vein(metal, size, count, low, high):
-    dump(D + f"worldgen/feature/{metal}_ore.json", {"type": "minecraft:ore", "discard_chance_on_air_exposure": 0.0, "size": size, "targets": [
+def vein(metal, size, count, low, high, air=0.0, base="absolute"):
+    """air: Anteil der Erze, die an der Luft wegfallen; base: Höhe absolut oder ab dem Weltboden ("above_bottom")."""
+    dump(D + f"worldgen/feature/{metal}_ore.json", {"type": "minecraft:ore", "discard_chance_on_air_exposure": air, "size": size, "targets": [
         {"state": f"crazypc:{metal}_ore", "target": height_rule(0, 2031, "stone_ore_replaceables")},
         {"state": f"crazypc:deepslate_{metal}_ore", "target": height_rule(-2032, 8, "deepslate_ore_replaceables")}]})
     dump(D + f"worldgen/placed_feature/{metal}_ore.json", {"feature": f"crazypc:{metal}_ore", "placement": [
         {"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"},
-        {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}}},
+        {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid", "min_inclusive": {base: low}, "max_inclusive": {base: high}}},
         {"type": "minecraft:biome"}]})
 
 
 vein("tin", 8, 12, -16, 96)
 vein("silver", 6, 6, -64, 32)
 vein("nickel", 6, 7, -48, 48)
+vein("titanium", 4, 4, -80, 80, 0.5, "above_bottom")          # verteilt wie Diamanten in Minecraft, aber rund siebenmal seltener
 
 
 def rubber_tree(name, resin):
@@ -292,5 +299,5 @@ for name, chance, count, biomes in (("rubber_trees", 2, 5, ["#minecraft:is_fores
     dump(D + f"neoforge/biome_modifier/{name}.json", {"type": "neoforge:add_features", "biomes": f"#crazypc:has_{name}", "features": "crazypc:" + name,
                                                       "step": "vegetal_decoration"})
 dump(D + "neoforge/biome_modifier/ores.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
-                                               "features": ["crazypc:tin_ore", "crazypc:silver_ore", "crazypc:nickel_ore"], "step": "underground_ores"})
+                                               "features": ["crazypc:tin_ore", "crazypc:silver_ore", "crazypc:nickel_ore", "crazypc:titanium_ore"], "step": "underground_ores"})
 print("Rohstoffe fertig:", len(ITEMS) + len(DRAWN), "Items")

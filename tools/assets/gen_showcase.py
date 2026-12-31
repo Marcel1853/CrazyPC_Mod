@@ -341,8 +341,16 @@ for i, (b, w) in enumerate((("crusher", ["crazypc:raw_tin 64"]), ("press", ["min
     for k, n in enumerate(w):
         o.append(f"item replace block {at(x + 2 + i * 4, Y, z)} container.{k} with {n}")
 fass(x + 18, z, "Material", ["crazypc:" + (n if " " in n else n + " 16") for n in "resin_knife 1,rubber_resin,rubber,raw_tin,raw_silver,tin_ingot,silver_ingot,tin_nugget,silver_nugget,iron_dust,copper_dust,gold_dust,tin_dust,silver_dust,coal_dust,quartz_dust,silicon,silicon_wafer,plastic_granulate,plastic_sheet,iron_plate,copper_wire,solder,small_parts,microchip,circuit_board_1,circuit_board_2".split(",")])
-for i, b in enumerate(("tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "nickel_ore", "deepslate_nickel_ore")):
+for i, b in enumerate(("tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "nickel_ore", "deepslate_nickel_ore", "titanium_ore", "deepslate_titanium_ore")):
     geraet(x + 21 + i * 2, z, b, st="", hoch=1.5 + i % 2 * .45)
+
+# Technik-Rüstung davor: zwei Ständer laden auf ihrer Station
+for a, helm, drin in ((4, "visor_helmet", ""), (9, "screen_helmet", "")):
+    geraet(x + a, z + 4, "suit_charger", strom=True, st="", hoch=2.9)
+    teile = ",".join(f'{k}:{{id:"crazypc:{n}",count:1}}' for k, n in (("head", helm), ("chest", "suit_chestplate"), ("legs", "suit_leggings"), ("feet", "suit_boots")))
+    o.append(f"summon armor_stand {at(x + a + .5, Y + .2, z + 4.5)} {{{TAG},ShowArms:1b,equipment:{{{teile}}}}}")
+fass(x + 13, z + 4, "Rüstung und Module", ["crazypc:" + n + " 1" for n in ("screen_helmet", "suit_chestplate", "suit_leggings", "suit_boots", "suit_night", "suit_warner", "suit_scanner", "suit_magnet", "suit_shield", "suit_speed", "suit_jump",
+     "suit_locker", 'nvme[crazypc:program="suit_uebersicht"]', 'nvme[crazypc:program="suit_anzeige"]', 'nvme[crazypc:program="suit_gesichter"]', 'nvme[crazypc:program="suit_disko"]')] + ["minecraft:elytra 1"])
 
 # ---------------------------------------------------------------- 1: Teile, Leitungen
 bloecke = {f[:-5] for f in os.listdir(A + "blockstates")}

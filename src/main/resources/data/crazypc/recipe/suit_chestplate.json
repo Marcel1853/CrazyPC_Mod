@@ -1,0 +1,18 @@
+{
+  "type": "crazypc:upgrade",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:netherite_chestplate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:circuit_board_3",
+    "crazypc:power_cell",
+    "crazypc:cpu_2"
+  ],
+  "result": {
+    "id": "crazypc:suit_chestplate"
+  }
+}

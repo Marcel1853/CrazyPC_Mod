@@ -24,6 +24,7 @@ public final class CrazyConfig {
     static final ModConfigSpec.IntValue STATION_RANGE;
     static final ModConfigSpec.BooleanValue STATION_BROADCAST;
     static final ModConfigSpec.BooleanValue TRAINS;
+    static final ModConfigSpec.ConfigValue<List<? extends String>> SUIT_OFF;
     static final ModConfigSpec.BooleanValue VOICE;
     static final ModConfigSpec.BooleanValue VOICE_LISTED;
     static final ModConfigSpec.BooleanValue PLAYER_MUSIC;
@@ -58,6 +59,11 @@ public final class CrazyConfig {
         INTERNET_HOSTS = b.comment("Nur von diesen Seiten. Adressen im Heimnetz sind immer gesperrt.", "Only from these sites. Addresses in the local network are always blocked.")
                 .defineListAllowEmpty("allowedHosts", DEFAULT_HOSTS, () -> "", o -> o instanceof String);
         INTERNET_SIZE = b.comment("Größte Datei in KB.", "Largest file in KB.").defineInRange("maxKilobytes", 512, 1, 8192);
+        b.pop();
+        b.comment("Technik-Rüstung / Tech armor").push("suit");
+        SUIT_OFF = b.comment("Diese Module der Rüstung sind gesperrt: night, warner, scanner, magnet, shield, speed, jump, glider, locker.",
+                "These armor modules are locked: night, warner, scanner, magnet, shield, speed, jump, glider, locker.")
+                .defineListAllowEmpty("lockedModules", List.of(), () -> "", o -> o instanceof String);
         b.pop();
         b.comment("Chat-Gerät, Sensor-Station und Spieler-Lager / Chat device, sensor station and player locker").push("stations");
         STATION_RANGE = b.comment("So weit hören und sehen die Geräte Spieler, in Blöcken.", "How far the devices hear and see players, in blocks.").defineInRange("range", 64, 1, 512);
@@ -220,6 +226,15 @@ public final class CrazyConfig {
         HEARING.set(Math.clamp(hearing, MIN_HEARING, MAX_HEARING));
         MOTION_RANGE.set(Math.clamp(motion, 0, MAX_MOTION));
         SPEC.save();
+    }
+
+    /** Darf dieses Modul der Rüstung benutzt werden? */
+    public static boolean suitModule(String id) {
+        try {
+            return !SPEC.isLoaded() || !SUIT_OFF.get().contains(id);
+        } catch (IllegalStateException e) {
+            return true;
+        }
     }
 
     public static int enetChunkLimit() {

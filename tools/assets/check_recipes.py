@@ -11,7 +11,8 @@ import sys
 
 RES = sys.argv[1]
 D = os.path.join(RES, "data")
-FOUND = {"rubber_log", "stripped_rubber_log", "rubber_leaves", "rubber_sapling", "tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "raw_tin", "raw_silver", "nickel_ore", "deepslate_nickel_ore", "raw_nickel"}
+FOUND = {"rubber_log", "stripped_rubber_log", "rubber_leaves", "rubber_sapling", "tin_ore", "deepslate_tin_ore", "silver_ore", "deepslate_silver_ore", "raw_tin", "raw_silver", "nickel_ore", "deepslate_nickel_ore", "raw_nickel",
+         "titanium_ore", "deepslate_titanium_ore", "raw_titanium"}
 NO_RECIPE = {"chunk_anchor", "creative_energy", "creative_computer", "broken_part", "printout", "building_plan", "ticket_single", "ticket_day"} | {"broken_" + k for k in ("ram", "hdd", "ssd", "nvme", "gpu", "sound_card", "fan", "heatsink", "water_block")} | {"creative_" + k for k in ("cpu", "ram", "storage", "gpu", "sound_card", "cooler")}                  # Beute, Kreativmodus, kaputtes Teil
 items = {os.path.basename(p)[:-5] for p in glob.glob(f"{RES}/assets/crazypc/items/*.json")}
 
@@ -45,7 +46,7 @@ for p in sorted(glob.glob(f"{D}/crazypc/recipe/*.json")):
         if i.startswith("crazypc:") and i[8:] not in items:
             bad.append(f"{os.path.basename(p)}: {i} gibt es nicht")
     kind = r["type"].split(":")[1]
-    recipes.append((p, set(ings), r["result"]["id"], kind if r["type"].startswith("crazypc:") else None))
+    recipes.append((p, set(ings), r["result"]["id"], kind if r["type"].startswith("crazypc:") and kind != "upgrade" else None))
 
 have = set(FOUND) | {"rubber_resin"}
 order, step = [], 0

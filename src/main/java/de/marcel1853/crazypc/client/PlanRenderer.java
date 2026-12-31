@@ -1,6 +1,7 @@
 package de.marcel1853.crazypc.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import de.marcel1853.crazypc.client.plan.PlanFrame;
 import de.marcel1853.crazypc.client.plan.PlanHologram;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -53,6 +54,40 @@ final class PlanRenderer {
             }
         });
         pose.popPose();
+    }
+
+    /** Rahmen um den Bereich, den das Blaupausenpapier gerade aufnimmt. */
+    static void frame(SubmitCustomGeometryEvent e) {
+        PlanFrame.Box box = PlanFrame.box();
+        if (box == null) return;
+        CameraRenderState camera = e.getLevelRenderState().cameraRenderState;
+        var look = HologramRenderer.look(0xE0 << 24 | (box.fits() ? HologramRenderer.FREE : HologramRenderer.BLOCKED));
+        List<BakedQuad> quads = HologramRenderer.quads(Blocks.SNOW_BLOCK.defaultBlockState(), 63);
+        PoseStack pose = e.getPoseStack();
+        pose.pushPose();
+        pose.translate(box.at().getX() - camera.pos.x, box.at().getY() - camera.pos.y, box.at().getZ() - camera.pos.z);
+        e.getSubmitNodeCollector().submitCustomGeometry(pose, Sheets.translucentBlockItemSheet(), (base, buf) -> {
+            for (float[] b : bars(box)) {
+                PoseStack.Pose m = base.copy();
+                m.translate(b[0], b[1], b[2]);
+                m.scale(b[3], b[4], b[5]);
+                for (BakedQuad q : quads) buf.putBakedQuad(m, q, look);
+            }
+        });
+        pose.popPose();
+    }
+
+    /** Die zwölf Kanten als dünne Balken: Ort und Maße. */
+    private static List<float[]> bars(PlanFrame.Box box) {
+        float t = 0.08f, o = 0.02f, w = box.width() + 2 * o, h = box.height() + 2 * o, l = box.length() + 2 * o;   // knapp außen, sonst flimmert es
+        List<float[]> out = new ArrayList<>(12);
+        for (int i = 0; i < 4; i++) {
+            boolean p = (i & 1) != 0, q = (i & 2) != 0;
+            out.add(new float[]{-o, p ? h - t - o : -o, q ? l - t - o : -o, w, t, t});
+            out.add(new float[]{p ? w - t - o : -o, -o, q ? l - t - o : -o, t, h, t});
+            out.add(new float[]{p ? w - t - o : -o, q ? h - t - o : -o, -o, t, t, l});
+        }
+        return out;
     }
 
     private static List<Piece> pieces(List<PlanHologram.Ghost> ghosts) {

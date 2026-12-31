@@ -385,6 +385,8 @@
   "tooltip.crazypc.printout": "Rechtsklick: an die Wand kleben oder in einen Rahmen hängen",
   "item.crazypc.building_plan": "Bauplan",
   "item.crazypc.plan_paper": "Blaupausenpapier",
+  "tooltip.crazypc.plan_paper.print": "Für Baupläne im Drucker",
+  "tooltip.crazypc.plan_paper.capture": "Rechtsklick auf zwei Ecken nimmt ein eigenes Bauwerk auf",
   "item.crazypc.building_plan.named": "Bauplan: %s",
   "tooltip.crazypc.building_plan.size": "Maße: %s",
   "tooltip.crazypc.building_plan.blocks": "%s Blöcke",

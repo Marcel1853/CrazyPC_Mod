@@ -6,8 +6,10 @@ import net.minecraft.client.Minecraft;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -36,6 +38,20 @@ public final class PlanFolder {
     /** Der eigene Ordner; wird bei Bedarf angelegt. */
     public static Path dir() throws IOException {
         return Files.createDirectories(base().resolve(NAME));
+    }
+
+    /** Speichert ein Bauwerk im eigenen Ordner und liefert seinen Namen. Vorhandene Dateien bleiben, dann kommt eine Zahl dahinter. */
+    static String save(String title, byte[] data) throws IOException {
+        String clean = title.replaceAll("[\\\\/:*?\"<>|§\\p{Cntrl}]", "-").strip().replaceAll("^\\.+|[. ]+$", ""), name = clean.isEmpty() ? "Bauwerk" : clean;
+        for (int i = 2; ; i++) {
+            try {
+                Files.write(dir().resolve(name + ".schem"), data, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+                return name;
+            } catch (FileAlreadyExistsException e) {
+                if (i > 999) throw e;
+                name = (clean.isEmpty() ? "Bauwerk" : clean) + " (" + i + ")";
+            }
+        }
     }
 
     /** Alle Bauwerke, nach Namen sortiert. */

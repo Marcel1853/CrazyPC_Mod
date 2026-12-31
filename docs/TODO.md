@@ -10,7 +10,7 @@ Stand: 31.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoF
 Name auf Englisch „Building plan“, denn „Blueprint“ heißt in der Mod schon das Programmieren mit Bausteinen.
 
 - [x] **1. Kern** (Paket `plan/`): `.litematic`, `.schem` und `.nbt` lesen, Materialliste, Ablage im Weltordner. Keine Kisteninhalte, keine Tiere, Höchstgröße
-- [ ] **2. Drucken:** Am Computer ein Bauwerk vom eigenen PC auswählen und mit dem Drucker ausdrucken. Jeder Bauplan gilt für genau dieses eine Bauwerk
+- [x] **2. Drucken:** Am Computer ein Bauwerk vom eigenen PC auswählen und mit dem Drucker ausdrucken. Jeder Bauplan gilt für genau dieses eine Bauwerk. Die App muss man erst freischalten: App-Stick aus dem Montageautomaten, Rechtsklick auf den Computer. Jeder Druck braucht ein Blatt Blaupausenpapier und Tinte aus allen 15 Farbtanks
 - [ ] **3. Hologramm:** Bauplan in der Hand zeigt das Bauwerk durchsichtig, verschieben, drehen, festsetzen. Fenster mit Materialliste: gebraucht, da, fehlt
 - [ ] **4. Abspeichern:** eigenes Bauwerk in der Welt über zwei Ecken aufnehmen
 - [ ] **5. Roboter:** Bauplan einstecken, fertiges Programm baut von unten nach oben, holt Nachschub aus einer Kiste und meldet, was fehlt. Verbraucht echte Blöcke und Strom. Lua: Blöcke und fehlende Sachen abfragen, damit man das eigene Lager anbinden kann

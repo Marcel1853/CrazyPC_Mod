@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.plan;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
@@ -99,6 +100,7 @@ public final class BuildPlan {
         void set(int x, int y, int z, BlockState state) throws PlanException {
             if (x < 0 || y < 0 || z < 0 || x >= width || y >= height || z >= length) throw new PlanException("Die Datei ist beschädigt");
             if (state.isAir() || state.is(Blocks.STRUCTURE_VOID)) return;
+            if (state.getBlock() instanceof LiquidBlock && !state.getFluidState().isSource()) return;   // fließt von selbst wieder hin
             Short id = known.get(state);
             if (id == null) {
                 if (palette.size() >= MAX_STATES) throw new PlanException("Das Bauwerk hat zu viele verschiedene Blöcke");

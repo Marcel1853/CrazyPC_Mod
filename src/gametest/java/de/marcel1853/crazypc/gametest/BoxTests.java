@@ -138,7 +138,7 @@ final class BoxTests {
             h.assertTrue(items.size() >= ModTabs.CONTENT.get(tab).size(), "unbekannter Gegenstand in " + tab);
             items.forEach(i -> h.assertTrue(seen.add(i.get()), "doppelt: " + i.get()));
         }
-        h.assertTrue(seen.size() == ModItems.ITEMS.getEntries().size() - 3, "fehlt in den Tabs: " + seen.size());
+        h.assertTrue(seen.size() == ModItems.ITEMS.getEntries().size() - 4, "fehlt in den Tabs: " + seen.size());
         h.succeed();
     }
 

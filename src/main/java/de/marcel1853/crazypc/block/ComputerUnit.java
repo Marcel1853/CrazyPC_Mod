@@ -369,6 +369,11 @@ public final class ComputerUnit implements ComputerHost {
         return computer != null ? computer.isOn() || resumeIn > 0 || firstTick && wasOn : wasOn;
     }
 
+    /** Oberflächen und Apps, die hier benutzbar sind; ohne Freispielen (Einstellung) sind es alle. */
+    public int installed() {
+        return de.marcel1853.crazypc.config.CrazyConfig.interfacesLocked() ? interfaces : Interfaces.EVERYTHING;
+    }
+
     public void save(ValueOutput out) {
         out.putInt("ComputerId", computerId);
         if (label != null) out.putString("Label", label);

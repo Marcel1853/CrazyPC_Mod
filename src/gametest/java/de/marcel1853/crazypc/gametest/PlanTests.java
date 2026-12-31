@@ -1,17 +1,26 @@
 package de.marcel1853.crazypc.gametest;
 
+import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.core.init.ModComponents;
+import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.plan.BuildPlan;
 import de.marcel1853.crazypc.plan.PlanException;
+import de.marcel1853.crazypc.plan.PlanInfo;
 import de.marcel1853.crazypc.plan.PlanMaterials;
 import de.marcel1853.crazypc.plan.PlanReader;
 import de.marcel1853.crazypc.plan.PlanStore;
+import de.marcel1853.crazypc.plan.PlanUploads;
 import de.marcel1853.crazypc.plan.PlanWriter;
+import de.marcel1853.crazypc.print.Printer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -19,7 +28,11 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /** Spieltests für Baupläne: Dateiformate, Materialliste, Ablage. */
 final class PlanTests {
@@ -127,6 +140,12 @@ final class PlanTests {
         }
         h.assertTrue(l.get(4, 2, 0).getValue(BlockStateProperties.HORIZONTAL_FACING) == net.minecraft.core.Direction.WEST, "Treppe schaut nach Westen");
 
+        CompoundTag river = structure();   // fließendes Wasser zählt nicht als Block, die Quelle schon
+        ((ListTag) river.get("palette")).set(0, state("minecraft:water", "level", "0"));
+        ((ListTag) river.get("palette")).set(1, state("minecraft:water", "level", "3"));
+        BuildPlan r = read(river);
+        h.assertTrue(r.blocks() == 1 && r.get(0, 0, 0).is(Blocks.WATER) && r.get(0, 1, 0).isAir(), "nur die Wasserquelle");
+
         try {   // .schem: was wir schreiben, lesen wir gleich wieder
             BuildPlan w = PlanReader.read(PlanWriter.write(l));
             for (int y = 0; y < 5; y++) for (int x = 0; x < 5; x++) h.assertTrue(w.get(x, y, 0) == l.get(x, y, 0), "gleich nach .schem: " + x + ", " + y);
@@ -164,6 +183,9 @@ final class PlanTests {
         same(h, Map.of(Items.WATER_BUCKET, 1), PlanMaterials.of(Blocks.WATER.defaultBlockState()));
         same(h, Map.of(Items.FLOWER_POT, 1, Items.DANDELION, 1), PlanMaterials.of(Blocks.POTTED_DANDELION.defaultBlockState()));
         same(h, Map.of(), PlanMaterials.of(Blocks.OAK_DOOR.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER)));
+        same(h, Map.of(Items.CAULDRON, 1, Items.WATER_BUCKET, 1), PlanMaterials.of(Blocks.WATER_CAULDRON.defaultBlockState()));
+        h.assertTrue(PlanMaterials.creativeOnly(Blocks.LIGHT.defaultBlockState()) && PlanMaterials.creativeOnly(Blocks.JIGSAW.defaultBlockState())
+                && !PlanMaterials.creativeOnly(Blocks.STONE.defaultBlockState()), "nur im Kreativmodus");
         h.assertTrue(!PlanMaterials.possible(Blocks.FIRE.defaultBlockState()) && PlanMaterials.possible(Blocks.PISTON_HEAD.defaultBlockState()), "Feuer geht nicht, Kolbenkopf kommt mit");
         same(h, Map.of(Items.STONE, 5, Items.DIRT, 5, Items.GLASS, 5, Items.OAK_STAIRS, 5), PlanMaterials.of(read(litematic(5))));
         h.succeed();
@@ -171,5 +193,74 @@ final class PlanTests {
 
     private static void same(GameTestHelper h, Map<Item, Integer> want, Map<Item, Integer> is) {
         h.assertTrue(want.equals(is), want + " erwartet, war: " + is);
+    }
+
+    private static void dye(Printer p, DyeColor c) {
+        p.box.setItem(Printer.INK, new ItemStack(Items.DYE.pick(c)));
+    }
+
+    private static void dye(GameTestHelper h, Printer p, DyeColor c) {
+        h.assertTrue(p.box.getItem(Printer.INK).isEmpty(), "Farbfach ist noch voll");
+        dye(p, c);
+    }
+
+    /** Datei in Stücken schicken, drucken, Blatt prüfen; dazu Abbruch, kaputte Datei, falsches Papier und fehlende Tinte. */
+    static void drucken(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 1, 2);
+        h.setBlock(at, ModBlocks.PRINTER.get());
+        Printer p = (Printer) h.getLevel().getBlockEntity(h.absolutePos(at));
+        p.box.setItem(Printer.PAPER, new ItemStack(Items.PAPER, 4));
+        var server = h.getLevel().getServer();
+        UUID me = UUID.randomUUID();
+        List<String> said = new ArrayList<>();
+        List<DyeColor> rest = new ArrayList<>();
+        byte[] file = PlanWriter.write(read(litematic(5)));
+        int half = file.length / 2;
+
+        PlanUploads.print(server, me, () -> p, "ohne Datei", (ok, t) -> said.add("leer " + ok));
+        PlanUploads.receive(me, 0, Arrays.copyOf(file, half));
+        PlanUploads.receive(me, 2, new byte[5]);   // ein Stück fehlt: abgebrochen
+        PlanUploads.print(server, me, () -> p, "Lücke", (ok, t) -> said.add("Lücke " + ok));
+        h.assertTrue(said.equals(List.of("leer false", "Lücke false")), "ohne vollständige Datei wird nicht gedruckt: " + said);
+
+        PlanUploads.receive(me, 0, new byte[]{1, 2, 3});
+        PlanUploads.print(server, me, () -> p, "kaputt", (ok, t) -> {
+            said.add("kaputt " + ok + " " + t);
+            PlanUploads.receive(me, 0, Arrays.copyOf(file, half));
+            PlanUploads.receive(me, 1, Arrays.copyOfRange(file, half, file.length));
+            PlanUploads.print(server, me, () -> p, "Mein§ Haus\n", (ok2, t2) -> said.add("Haus " + ok2 + " " + t2));
+        });
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(said.size() == 4, "wartet auf Antworten: " + said))
+                .thenExecute(() -> h.assertTrue(said.get(2).equals("kaputt false Die Datei ist beschädigt") && said.get(3).equals("Haus true no_paper"), "Antworten: " + said))
+                .thenExecute(() -> {
+                    h.assertTrue(p.state() == Printer.NO_PAPER && p.plan(), "Weißes Papier reicht für einen Bauplan nicht");
+                    p.box.setItem(Printer.PAPER, new ItemStack(ModItems.PLAN_PAPER.get(), 4));
+                    h.assertTrue(p.state() == Printer.NO_INK, "Blaupausenpapier liegt drin: " + p.state());
+                })
+                .thenExecute(() -> dye(p, DyeColor.BLACK))
+                .thenWaitUntil(() -> dye(h, p, DyeColor.BLUE))
+                .thenWaitUntil(() -> dye(h, p, DyeColor.RED))
+                .thenWaitUntil(() -> dye(h, p, DyeColor.YELLOW))
+                .thenWaitUntil(() -> h.assertTrue(p.box.getItem(Printer.INK).isEmpty(), "Grundfarben eingefüllt"))
+                .thenIdle(5)
+                .thenExecute(() -> h.assertTrue(p.state() == Printer.NO_INK && p.paper() == 4, "Mischen reicht für einen Bauplan nicht: " + p.state()))
+                .thenExecute(() -> rest.addAll(Arrays.stream(DyeColor.values()).filter(c -> c != DyeColor.WHITE && c != DyeColor.BLACK
+                        && c != DyeColor.BLUE && c != DyeColor.RED && c != DyeColor.YELLOW).toList()))
+                .thenWaitUntil(() -> {
+                    if (!rest.isEmpty() && p.box.getItem(Printer.INK).isEmpty()) dye(p, rest.removeFirst());
+                    h.assertTrue(rest.isEmpty(), "füllt die anderen Farben ein");
+                })
+                .thenWaitUntil(() -> h.assertTrue(p.box.getItem(Printer.OUT).is(ModItems.BUILDING_PLAN.get()), "Bauplan liegt in der Ausgabe"))
+                .thenExecute(() -> {
+                    PlanInfo i = p.box.getItem(Printer.OUT).get(ModComponents.PLAN.get());
+                    h.assertTrue(i.name().equals("Mein Haus") && i.width() == 5 && i.height() == 5 && i.length() == 1 && i.blocks() == 20, "Angaben auf dem Blatt: " + i);
+                    BuildPlan plan = PlanStore.load(server, i.id());
+                    h.assertTrue(plan != null && plan.get(1, 0, 0).is(Blocks.STONE), "Bauwerk zum Blatt");
+                    h.assertTrue(p.paper() == 3, "ein Blatt Papier verbraucht");
+                    p.add(new ItemStack(ModItems.PRINTOUT.get()), 1);
+                    h.assertTrue(p.state() == Printer.NO_PAPER && !p.plan(), "Normale Seiten gehen nicht auf Blaupausenpapier: " + p.state());
+                })
+                .thenSucceed();
     }
 }

@@ -5,10 +5,13 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.computer.FileSystem;
 import de.marcel1853.crazypc.computer.NodeScanner;
 import de.marcel1853.crazypc.computer.WebAccess;
 import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.plan.PlanUploads;
+import de.marcel1853.crazypc.print.Printer;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -92,6 +95,11 @@ public final class FsNetwork {
                 case FsRequestPayload.NODES -> reply(player, p, path, true, "", NodeScanner.scan(fs));
                 case FsRequestPayload.DEVICES -> reply(player, p, path, true, "", devices(c));
                 case FsRequestPayload.IMPORT -> download(p, player, c, path);
+                case FsRequestPayload.PRINT_PLAN -> {
+                    if ((be.installed() & Interfaces.PLANS) == 0) throw new LuaError(tr("Die App ist hier nicht installiert"));
+                    PlanUploads.print(player.level().getServer(), player.getUUID(),
+                            () -> c.getPeripherals().get(p.path()) instanceof Printer printer ? printer : null, p.arg(), (ok, text) -> reply(player, p, path, ok, text, List.of()));
+                }
                 default -> reply(player, p, path, false, tr("Unbekannte Operation"), List.of());
             }
         } catch (LuaError e) {

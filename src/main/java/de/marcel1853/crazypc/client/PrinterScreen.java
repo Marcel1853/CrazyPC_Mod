@@ -97,7 +97,7 @@ public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
     private String state() {
         return switch (menu.state()) {
             case Printer.PRINTING -> tr("druckt … ") + menu.waiting();
-            case Printer.NO_PAPER -> tr("Papier fehlt");
+            case Printer.NO_PAPER -> menu.getSlot(Printer.PAPER).hasItem() ? tr("Papier falsch") : tr("Papier fehlt");
             case Printer.NO_INK -> menu.missing() < 1 ? tr("Tinte fehlt") : color(menu.missing()) + tr(" fehlt");
             case Printer.FULL -> tr("Ausgabe voll");
             default -> tr("bereit");
@@ -111,11 +111,13 @@ public class PrinterScreen extends AbstractContainerScreen<PrinterMenu> {
         if (overToggle(mouseX, mouseY) && !menu.mine()) tip = tr("Nur der Besitzer kann das ändern");
         else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < Printer.OUT) {
             tip = switch (hoveredSlot.index) {
-                case Printer.PAPER -> tr("Papier");
+                case Printer.PAPER -> tr("Papier, für Baupläne Blaupausenpapier");
                 case Printer.INK -> tr("Tinte: Farbstoff in jeder Farbe oder Tintenbeutel, einer reicht für 8 Seiten. Weiß ist das Papier.");
                 default -> tr("Scanner: Ausdruck zum Kopieren oder Faxen");
             };
         }
+        if (menu.message() == 0 && menu.state() == Printer.NO_PAPER && mouseX >= leftPos + W - 8 - font.width(state()) && mouseX < leftPos + W - 8 && mouseY >= topPos + 51 && mouseY < topPos + 62)
+            tip = menu.plan() ? tr("Der Bauplan braucht Blaupausenpapier") : tr("Die nächste Seite braucht weißes Papier");
         int ink = Math.floorDiv(mouseX - leftPos - INK_X, 4) + 1;
         if (ink >= 1 && ink < 16 && mouseY >= topPos + INK_Y && mouseY < topPos + INK_Y + 16) tip = color(ink) + ": " + menu.ink(ink) + tr(" Seiten");
         if (tip != null) g.setTooltipForNextFrame(font, font.split(Component.literal(tip), 180), mouseX, mouseY);

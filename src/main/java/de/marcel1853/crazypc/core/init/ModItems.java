@@ -98,6 +98,11 @@ public final class ModItems {
             .mapToObj(i -> ITEMS.registerItem("interface_stick_" + (i + 1), de.marcel1853.crazypc.item.InterfaceItem::new,
                     p -> p.stacksTo(1).rarity(i == 2 ? Rarity.RARE : i == 1 ? Rarity.UNCOMMON : Rarity.COMMON)
                             .component(ModComponents.INTERFACES.get(), 1 << i))).toList();
+    /** Blaues Papier, nur darauf druckt der Drucker Baupläne. */
+    public static final DeferredItem<Item> PLAN_PAPER = ITEMS.registerSimpleItem("plan_paper");
+    /** Schaltet auf einem Computer die App „Baupläne“ frei. */
+    public static final DeferredItem<de.marcel1853.crazypc.item.InterfaceItem> PLAN_STICK = ITEMS.registerItem("plan_stick", de.marcel1853.crazypc.item.InterfaceItem::new,
+            p -> p.stacksTo(1).rarity(Rarity.EPIC).component(ModComponents.INTERFACES.get(), de.marcel1853.crazypc.computer.Interfaces.PLANS));
     public static final DeferredItem<ServerBladeItem> SERVER_BLADE = ITEMS.registerItem("server_blade", ServerBladeItem::new, p -> p.stacksTo(1));
     // Netzwerkgeräte: hinstellen oder ins Server-Rack stecken
     public static final DeferredItem<BlockItem> NETWORK_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_SWITCH, p -> p.stacksTo(16));
@@ -154,6 +159,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> PRINTER = ITEMS.registerSimpleBlockItem(ModBlocks.PRINTER);
     /** Ausdruck: Karte mit Bild und Text, für Rahmen oder direkt an die Wand. */
     public static final DeferredItem<de.marcel1853.crazypc.print.PrintoutItem> PRINTOUT = ITEMS.registerItem("printout", de.marcel1853.crazypc.print.PrintoutItem::new);
+    /** Bauplan für ein Bauwerk, kommt aus dem Drucker. */
+    public static final DeferredItem<de.marcel1853.crazypc.plan.BuildPlanItem> BUILDING_PLAN = ITEMS.registerItem("building_plan", de.marcel1853.crazypc.plan.BuildPlanItem::new);
     public static final DeferredItem<BlockItem> PHONE = ITEMS.registerSimpleBlockItem(ModBlocks.PHONE);
     public static final DeferredItem<BlockItem> ACCELERATOR = ITEMS.registerSimpleBlockItem(ModBlocks.ACCELERATOR);
     public static final DeferredItem<BlockItem> RAIL_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SWITCH);

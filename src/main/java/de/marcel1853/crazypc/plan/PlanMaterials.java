@@ -34,6 +34,7 @@ public final class PlanMaterials {
 
     /** Gegenstände für einen Block. Leer = kommt von selbst mit oder lässt sich nicht bauen (siehe {@link #possible}). */
     public static Map<Item, Integer> of(BlockState s) {
+        if (CreateParts.belt(s)) return CreateParts.beltItems(s);
         if (s.isAir() || second(s)) return Map.of();
         Block b = s.getBlock();
         if (b instanceof LiquidBlock) {
@@ -48,7 +49,7 @@ public final class PlanMaterials {
         if (b == Blocks.LAVA_CAULDRON) return Map.of(Items.CAULDRON, 1, Items.LAVA_BUCKET, 1);
         if (b == Blocks.POWDER_SNOW_CAULDRON) return Map.of(Items.CAULDRON, 1, Items.POWDER_SNOW_BUCKET, 1);
         Item item = b.asItem();
-        if (item == Items.AIR) return Map.of();
+        if (item == Items.AIR) return CreateParts.madeOf(b);
         int n = 1;
         if (s.hasProperty(BlockStateProperties.SLAB_TYPE) && s.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE) n = 2;
         if (b instanceof MultifaceBlock) n = Math.max(1, MultifaceBlock.availableFaces(s).size());   // Leuchtflechten: ein Stück je Seite
@@ -65,6 +66,7 @@ public final class PlanMaterials {
     public static boolean second(BlockState s) {
         if (s.is(Blocks.PISTON_HEAD) || s.is(Blocks.MOVING_PISTON) || s.is(Blocks.BUBBLE_COLUMN)) return true;
         if (s.getBlock() instanceof LiquidBlock) return !s.getFluidState().isSource();
+        if (CreateParts.belt(s)) return !CreateParts.beltStart(s);
         if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) return true;
         return s.hasProperty(BlockStateProperties.BED_PART) && s.getValue(BlockStateProperties.BED_PART) == BedPart.HEAD;
     }

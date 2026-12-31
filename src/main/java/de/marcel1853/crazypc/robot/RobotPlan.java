@@ -5,6 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.plan.BuildPlan;
+import de.marcel1853.crazypc.plan.CreateParts;
 import de.marcel1853.crazypc.plan.PlanInfo;
 import de.marcel1853.crazypc.plan.PlanMaterials;
 import de.marcel1853.crazypc.plan.PlanPlace;
@@ -26,6 +27,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -43,6 +47,9 @@ final class RobotPlan {
     }
 
     private record Open(PlanView view, PlanInfo info, BlockPos at) {
+        BlockState state(BlockPos in) {
+            return view.state(view.kind(in.getX(), in.getY(), in.getZ()));
+        }
     }
 
     /** Der Plan, ein Text mit dem Grund, warum es nicht geht, oder null, solange er noch geladen wird. */
@@ -109,7 +116,7 @@ final class RobotPlan {
             if (PlanMaterials.second(want) || level.isLoaded(m) && PlanView.same(want, level.getBlockState(m))) continue;
             if (names[kind] == null) {
                 names[kind] = want.getBlock().getName().getString();
-                if (possible(want)) items[kind] = items(want);
+                if (possible(want)) items[kind] = table(PlanMaterials.of(want));
             }
             LuaTable t = new LuaTable();
             t.put("x", x + 1.0);
@@ -117,8 +124,9 @@ final class RobotPlan {
             t.put("z", z + 1.0);
             t.put("block", BuiltInRegistries.BLOCK.getKey(want.getBlock()).toString());
             t.put("displayName", names[kind]);
-            t.put("possible", items[kind] != null);
-            t.put("items", items[kind] == null ? new LuaTable() : items[kind]);
+            LuaTable material = CreateParts.belt(want) ? table(material(o, new BlockPos(x, y - 1, z), want)) : items[kind];
+            t.put("possible", material != null);
+            t.put("items", material == null ? new LuaTable() : material);
             out.set(++n, t);
         }
         return new Object[]{out};
@@ -128,9 +136,20 @@ final class RobotPlan {
         return PlanMaterials.possible(s) && !PlanMaterials.creativeOnly(s);
     }
 
-    private static LuaTable items(BlockState s) {
+    /** Material für den Block an dieser Stelle, bei Förderbändern für das ganze Band; null = dem Band fehlt ein Stück. */
+    private static @Nullable Map<Item, Integer> material(Open o, BlockPos in, BlockState want) {
+        if (!CreateParts.belt(want)) return PlanMaterials.of(want);
+        List<BlockPos> chain = CreateParts.chain(o.view, in);
+        if (chain == null) return null;
+        Map<Item, Integer> all = new HashMap<>();
+        for (BlockPos p : chain) PlanMaterials.of(o.state(p)).forEach((item, n) -> all.merge(item, n, Integer::sum));
+        return all;
+    }
+
+    private static @Nullable LuaTable table(@Nullable Map<Item, Integer> material) {
+        if (material == null) return null;
         LuaTable t = new LuaTable();
-        PlanMaterials.of(s).forEach((item, n) -> t.put(BuiltInRegistries.ITEM.getKey(item).toString(), (double) n));
+        material.forEach((item, n) -> t.put(BuiltInRegistries.ITEM.getKey(item).toString(), (double) n));
         return t;
     }
 
@@ -147,17 +166,32 @@ final class RobotPlan {
         if (PlanMaterials.second(want)) return tr("Das entsteht mit der anderen Hälfte");
         if (!possible(want)) return tr("Das kann der Roboter nicht bauen: ") + want.getBlock().getName().getString();
         if (distance > 1 && !level.getBlockState(me.relative(dir)).canBeReplaced() || !is.canBeReplaced()) return tr("Da ist ein Block im Weg");
-        Map<Item, Integer> need = PlanMaterials.of(want);
+        Map<Item, Integer> need = material(o, in, want);
+        if (need == null) return tr("Dem Förderband fehlt im Bauplan ein Stück");
         for (var n : need.entrySet()) if (core.items.countItem(n.getKey()) < n.getValue()) return tr("Es fehlt: ") + new ItemStack(n.getKey()).getHoverName().getString();
         BlockState state = want.getBlock() instanceof LiquidBlock ? want : PlanPlacer.prepare(level, pos, want);
         if (state == null) return tr("Der Block hält hier nicht");
         BlockPos second = PlanPlacer.second(pos, state);
         if (second != null && (!level.isLoaded(second) || !level.getBlockState(second).canBeReplaced())) return tr("Da ist ein Block im Weg");
         if (!level.isUnobstructed(state, pos, CollisionContext.empty())) return tr("Da steht jemand im Weg");
+        // Förderbänder von Create lösen sich auf, wenn ein Stück fehlt: alle im selben Moment setzen
+        Map<BlockPos, BlockState> rest = new LinkedHashMap<>();
+        if (CreateParts.belt(want)) for (BlockPos p : CreateParts.chain(o.view, in)) {
+            BlockPos to = o.at.offset(p);
+            if (to.equals(pos)) continue;
+            if (!level.isLoaded(to)) return tr("Dort ist die Welt nicht geladen");
+            BlockState s = PlanPlacer.prepare(level, to, o.state(p));
+            if (s == null || !level.getBlockState(to).canBeReplaced()) return tr("Da ist ein Block im Weg");
+            if (!level.isUnobstructed(s, to, CollisionContext.empty())) return tr("Da steht jemand im Weg");
+            rest.put(to, s);
+        }
         Object done = RobotHand.with(level, core, dir, main(want, need), p -> {
             if (!RobotHand.mayBuild(level, p, pos, state) || second != null && !RobotHand.mayBuild(level, p, second, state)) return tr("Hier darf der Roboter nicht arbeiten");
-            if (!core.pay(ENERGY)) return tr("Zu wenig Strom");
-            return PlanPlacer.place(level, pos, state, p.getMainHandItem(), p) ? true : tr("Hier lässt sich das nicht setzen");
+            for (var r : rest.entrySet()) if (!RobotHand.mayBuild(level, p, r.getKey(), r.getValue())) return tr("Hier darf der Roboter nicht arbeiten");
+            if (!core.pay(ENERGY * (1 + rest.size()))) return tr("Zu wenig Strom");
+            if (!PlanPlacer.place(level, pos, state, p.getMainHandItem(), p)) return tr("Hier lässt sich das nicht setzen");
+            rest.forEach((to, s) -> PlanPlacer.place(level, to, s, ItemStack.EMPTY, p));
+            return true;
         });
         if (done instanceof String) return done;
         need.forEach(this::use);

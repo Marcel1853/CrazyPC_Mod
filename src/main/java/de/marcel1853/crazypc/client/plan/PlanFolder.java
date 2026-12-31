@@ -15,7 +15,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
-/** Bauwerke auf dem PC des Spielers: eigener Ordner im Minecraft-Profil, dazu die Ordner von Litematica und WorldEdit. */
+/** Bauwerke auf dem PC des Spielers: eigener Ordner im Minecraft-Profil, dazu die Ordner von Litematica, Create und WorldEdit. */
 public final class PlanFolder {
     private PlanFolder() {
     }
@@ -66,7 +66,8 @@ public final class PlanFolder {
             Path dir = base().resolve(f);
             if (!Files.isDirectory(dir)) continue;
             try (Stream<Path> s = Files.walk(dir, DEPTH)) {
-                for (Path p : (Iterable<Path>) s.filter(p -> PlanReader.isPlan(p.getFileName().toString()) && Files.isRegularFile(p)).limit(MAX_FILES - out.size())::iterator) {
+                for (Path p : (Iterable<Path>) s.filter(p -> !dir.relativize(p).startsWith("uploaded")   // Kopien, die Create beim Hochladen anlegt
+                        && PlanReader.isPlan(p.getFileName().toString()) && Files.isRegularFile(p)).limit(MAX_FILES - out.size())::iterator) {
                     out.add(new Entry(p, p.getFileName().toString(), Files.size(p)));
                 }
             } catch (IOException | UncheckedIOException e) {

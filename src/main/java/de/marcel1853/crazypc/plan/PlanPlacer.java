@@ -30,7 +30,7 @@ public final class PlanPlacer {
      */
     private static final Set<String> KEPT = Set.of("facing", "axis", "half", "type", "rotation", "hinge", "face", "part", "layers", "candles", "pickles",
             "orientation", "attachment", "flower_amount", "segment_amount", "eggs", "open", "in_wall", "hanging", "inverted", "mode", "delay", "shape",
-            "north", "east", "south", "west", "up", "down", "vertical_direction");
+            "north", "east", "south", "west", "up", "down", "vertical_direction", "slope");
 
     /** Der Zustand, der hier entstehen soll, oder null, wenn der Block hier nicht hält. */
     public static @Nullable BlockState prepare(ServerLevel level, BlockPos pos, BlockState want) {

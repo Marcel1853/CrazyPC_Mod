@@ -1517,6 +1517,8 @@
   "Probleme": "Problems",
   "Nicht gebaut, siehe Tab „Probleme“: ": "Not built, see tab “Problems”: ",
   "Bauplan, vorher in der Hand festsetzen": "Building plan, pin it in your hand first",
+  "Dem Förderband fehlt im Bauplan ein Stück": "The conveyor belt is missing a piece in the plan",
+  "Der Block verschwindet wieder: ": "The block disappears again: ",
   "Lädt neben der Kiste": "Charging next to the chest",
   "Noch nicht festgesetzt": "Not pinned yet",
   "Ein Teil ist zu weit weg": "Part of it is too far away",

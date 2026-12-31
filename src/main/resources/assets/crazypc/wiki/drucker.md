@@ -20,13 +20,13 @@ Eine Seite braucht jede Farbe, die auf ihr vorkommt. Fehlt eine, mischt der Druc
 
 Zuerst brauchst du den **App-Stick: Baupläne** aus dem Montageautomaten. Rechtsklick damit auf den Computer installiert die App. Der Stick wird nicht verbraucht und passt für beliebig viele Computer.
 
-Die App **Baupläne** in CrazyOS druckt Bauwerke von deinem eigenen PC. Leg die Dateien in den Ordner `crazypc_bauplaene` in deinem Minecraft-Profil, der Knopf **Ordner öffnen** bringt dich hin. Die Ordner von Litematica und WorldEdit zeigt die App auch.
+Die App **Baupläne** in CrazyOS druckt Bauwerke von deinem eigenen PC. Leg die Dateien in den Ordner `crazypc_bauplaene` in deinem Minecraft-Profil, der Knopf **Ordner öffnen** bringt dich hin. Die Ordner von Litematica, Create und WorldEdit zeigt die App auch.
 
 | Datei | Programm |
 |---|---|
 | `.litematic` | Litematica |
 | `.schem` | WorldEdit |
-| `.nbt` | Konstruktionsblock |
+| `.nbt` | Create (Bauplan und Feder), Konstruktionsblock |
 
 Wähl links ein Bauwerk aus. Rechts stehen Größe und Material. **Drucken** schickt es zum angeschlossenen Drucker. Das kostet ein Blatt **Blaupausenpapier** und eine Seite Tinte aus **jedem** Farbtank. Alle 15 Farben müssen da sein, gemischt wird bei Bauplänen nicht. Eine volle Runde Farbstoffe reicht für 8 Baupläne. Jeder Bauplan gilt für genau dieses Bauwerk.
 

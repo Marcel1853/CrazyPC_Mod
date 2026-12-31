@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.plan;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -24,6 +25,11 @@ public record PlanInfo(String id, String name, int width, int height, int length
 
     static PlanInfo of(String id, String name, BuildPlan p) {
         return new PlanInfo(id, title(name), p.width, p.height, p.length, p.blocks());
+    }
+
+    /** Name zum Anzeigen; die mitgelieferten Pläne haben ihn in beiden Sprachen. */
+    public Component label() {
+        return Component.translatableWithFallback("crazypc.plan." + id, name);
     }
 
     /** Name ohne Steuerzeichen und nicht zu lang. */

@@ -15,6 +15,7 @@ import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.item.Media;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.config.CrazyConfig;
+import de.marcel1853.crazypc.core.init.ModComponents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -37,7 +38,7 @@ public final class RobotCore implements ProgramHost {
     public static final int MOVE_ENERGY = 40, TURN_ENERGY = 10, DIG_ENERGY = 60, WORK_ENERGY = 10;
 
     /** Ein Auftrag aus dem Programm; die Nummer kommt im Ereignis robot_done zurück. */
-    record Order(int id, String what, @Nullable String direction, int count) {
+    record Order(int id, String what, @Nullable String direction, int count, @Nullable String item) {
         boolean moves() {
             return RobotApi.MOVES.contains(what);
         }
@@ -91,6 +92,24 @@ public final class RobotCore implements ProgramHost {
             return Media.of(stack) != Media.NONE;
         }
     };
+    /** Der Bauplan, nach dem er baut. */
+    public final SimpleContainer sheet = new SimpleContainer(1) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            be.setChanged();
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            return 1;
+        }
+
+        @Override
+        public boolean canPlaceItem(int slot, ItemStack stack) {
+            return isPlan(stack);
+        }
+    };
     public final RobotLog log = new RobotLog();
     /** Das letzte Programm endete mit einem Fehler. */
     volatile boolean failed;
@@ -106,6 +125,7 @@ public final class RobotCore implements ProgramHost {
     private int left, sinceWork = 100;
     final RobotRadio radio = new RobotRadio(this);
     final RobotChunks chunks = new RobotChunks(this);
+    final RobotPlan plan = new RobotPlan(this);
 
     RobotCore(RobotBlockEntity be) {
         this.be = be;
@@ -119,6 +139,10 @@ public final class RobotCore implements ProgramHost {
     /** Werkzeuge gehören nach links und rechts, Module passen überall. */
     public static boolean fits(int slot, ItemStack stack) {
         return stack.getItem() instanceof RobotModuleItem || slot != BACK && stack.has(DataComponents.TOOL);
+    }
+
+    static boolean isPlan(ItemStack stack) {
+        return stack.has(ModComponents.PLAN.get());
     }
 
     public int modules(RobotModule kind) {

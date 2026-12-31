@@ -3,13 +3,13 @@ local tr = os.translate
 local was, a, b = ...
 
 local function hilfe()
-  print(tr("roboter neu tunnel|baum|funk [Laufwerk] - Programm auf ein Medium legen"))
+  print(tr("roboter neu tunnel|baum|funk|bau [Laufwerk] - Programm auf ein Medium legen"))
   print(tr("roboter status [Nummer] [Schlüssel] - Strom, Fächer und Standort abfragen"))
   print(tr("roboter steuern [Nummer] [Schlüssel] - mit den Tasten fahren"))
 end
 
 if was == "neu" or was == "new" then
-  a = ({tree = "baum", radio = "funk"})[a] or a
+  a = ({tree = "baum", radio = "funk", build = "bau"})[a] or a
   local quelle, ziel = "/rom/roboter/" .. tostring(a) .. ".lua", (b or "disk") .. "/robot.lua"
   if not a or not fs.exists(quelle) then hilfe() return end
   if not fs.isDir(b or "disk") then printError(tr("Kein Medium im Laufwerk")) return end

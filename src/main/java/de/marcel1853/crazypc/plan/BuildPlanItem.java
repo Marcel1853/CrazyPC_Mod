@@ -66,7 +66,7 @@ public class BuildPlanItem extends Item {
     @Override
     public Component getName(ItemStack stack) {
         PlanInfo p = stack.get(ModComponents.PLAN.get());
-        return p == null || p.name().isEmpty() ? super.getName(stack) : Component.translatable("item.crazypc.building_plan.named", p.name());
+        return p == null || p.name().isEmpty() ? super.getName(stack) : Component.translatable("item.crazypc.building_plan.named", p.label());
     }
 
     @Override

@@ -19,10 +19,23 @@ if robot then
     end
   end
 
-  for _, name in ipairs({"forward", "back", "up", "down", "turnLeft", "turnRight", "dig", "place", "put", "take", "drop", "collect", "attack"}) do
-    robot[name] = function(direction, count) return wait(start(name, direction, count)) end
+  for _, name in ipairs({"forward", "back", "up", "down", "turnLeft", "turnRight", "dig", "place", "put", "take", "drop", "collect", "attack", "build"}) do
+    robot[name] = function(direction, count, item) return wait(start(name, direction, count, item)) end
   end
   function robot.scan(radius, block) return wait(start("scan", block, radius)) end
+
+  -- Große Baupläne lädt er im Hintergrund, darauf warten wir hier
+  for _, name in ipairs({"getPlan", "getPlanLayer"}) do
+    local ask = robot[name]
+    robot[name] = function(y)
+      while true do
+        local plan, why, later = ask(y)
+        if plan then return plan end
+        if not later then return nil, why end
+        sleep(0.2)
+      end
+    end
+  end
 
   -- Weiterer Tab in den Logs: wie term, dazu print
   local open = robot.openTab

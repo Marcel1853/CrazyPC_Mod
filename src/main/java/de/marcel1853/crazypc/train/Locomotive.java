@@ -399,4 +399,9 @@ public class Locomotive extends AbstractMinecart implements DevicePanel {
         l.setInitialPos(at.x, at.y, at.z);
         return l;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        ALL.clear();
+    }
 }

@@ -49,4 +49,9 @@ public final class RemoteConsoles {
         for (Computer c : ServerList.computers(level, console)) if (c.host.getBlockPos().equals(unitPos)) return true;
         return false;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        GRANTS.clear();
+    }
 }

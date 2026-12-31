@@ -68,7 +68,7 @@ public final class MusicFiles {
                 if (t != null) out.add(t);
                 if (out.size() >= MAX_TRACKS) break;
             }
-        } catch (IOException ignored) {
+        } catch (IOException | java.io.UncheckedIOException ignored) {
         }
         return out;
     }

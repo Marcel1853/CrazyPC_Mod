@@ -135,4 +135,9 @@ public final class MonitorTouch {
         return new double[]{(m.xIndex + along - b) / (MonitorBlockEntity.CELL_W * o.textScale),
                 (m.yIndex + 1 - (hit.y - p.getY()) - b) / (MonitorBlockEntity.CELL_H * o.textScale)};
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        SESSIONS.clear();
+    }
 }

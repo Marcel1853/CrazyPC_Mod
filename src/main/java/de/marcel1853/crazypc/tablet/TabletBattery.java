@@ -66,4 +66,9 @@ public final class TabletBattery {
         VIEWS.remove(p.getUUID());
         return false;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        VIEWS.clear();
+    }
 }

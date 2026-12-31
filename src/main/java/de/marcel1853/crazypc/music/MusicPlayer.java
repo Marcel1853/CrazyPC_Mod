@@ -352,4 +352,9 @@ public final class MusicPlayer {
     private long now() {
         return computer.host.getLevel() == null ? 0 : computer.host.getLevel().getGameTime();
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        BUSY.clear();
+    }
 }

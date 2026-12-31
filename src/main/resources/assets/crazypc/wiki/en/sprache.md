@@ -232,10 +232,10 @@ To do several things at once, `parallel.waitForAny(a, b)` is usually easier. Mor
 |---|---|
 | Numbers | only one kind; whole numbers are exact up to about 9 quadrillion |
 | Text length | `#` counts characters instead of bytes, `#"ä"` is `1`; emojis count as 2, `unicode.len` counts exactly |
-| Added from Lua 5.3 and 5.4 | `//`, bit signs, `<const>` (accepted, but not enforced) |
-| Not included | `goto`, `io`, `debug`, `utf8`, `os.execute` |
+| Added from Lua 5.2 to 5.4 | `goto`, `//`, bit signs, `<const>` (accepted, but not enforced) |
+| Not included | `io`, `debug`, `utf8`, `os.execute` |
 | Files | [fs](fs) instead of `io` |
 | Characters | [unicode](malen) instead of `utf8` |
 | Size | how large tables and texts may get depends on the [memory](ram) |
 
-> Tip: You can find many Lua examples on the internet. Most of them run here too, as long as they don't need `io`, `debug` or `goto`.
+> Tip: You can find many Lua examples on the internet. Most of them run here too, as long as they don't need `io` or `debug`.

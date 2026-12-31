@@ -92,7 +92,14 @@ public final class LuaTable {
                 return;
             }
             if (ai == arraySize + 1 && value != null) {
-                if (arraySize == array.length) array = Arrays.copyOf(array, Math.max(4, arraySize * 2));
+                if (arraySize == array.length) {
+                    if (arraySize >= 64 && sparse()) {
+                        spill();
+                        hashSet(key, value);
+                        return;
+                    }
+                    array = Arrays.copyOf(array, Math.max(4, arraySize * 2));
+                }
                 array[arraySize++] = value;
                 // Eventuell aus dem Hash-Teil nachziehen
                 if (hashCount > 0) {
@@ -103,6 +110,22 @@ public final class LuaTable {
             }
         }
         hashSet(key, value);
+    }
+
+    /** Fast leer? So sieht der Array-Teil einer Warteschlange aus, die vorn geleert und hinten gefüllt wird. */
+    private boolean sparse() {
+        int used = 0;
+        for (int i = 0; i < arraySize; i++) if (array[i] != null && ++used > arraySize / 4) return false;
+        return true;
+    }
+
+    /** Verschiebt den Array-Teil in den Hash-Teil, damit die Lücken keinen Platz mehr belegen. */
+    private void spill() {
+        Object[] old = array;
+        int n = arraySize;
+        array = EMPTY;
+        arraySize = 0;
+        for (int i = 0; i < n; i++) if (old[i] != null) hashSet((double) (i + 1), old[i]);
     }
 
     private void migrate() {
@@ -228,8 +251,9 @@ public final class LuaTable {
                 i = ai;
             } else {
                 int slot = keys.length == 0 ? -1 : findSlot(key);
-                if (slot < 0) throw new LuaError("invalid key to 'next'");
-                i = arraySize + slot + 1;
+                if (slot >= 0) i = arraySize + slot + 1;
+                else if (ai >= 1 && ai <= array.length) i = arraySize;   // während pairs mit table.remove gelöscht
+                else throw new LuaError("invalid key to 'next'");
             }
         }
         for (; i < arraySize; i++) {

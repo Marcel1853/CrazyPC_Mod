@@ -14,6 +14,11 @@ public interface Peripheral {
     /** Erzeugt die Lua-Methoden; Aufrufe laufen auf dem Lua-Thread. */
     LuaTable createMethods(Computer computer, String side);
 
+    /** Woran ein Programm merkt, dass seine gemerkten Methoden noch das richtige Gerät treffen. */
+    default @org.jspecify.annotations.Nullable Object identity() {
+        return this;
+    }
+
     default void attach(Computer computer, String side) {
     }
 

@@ -155,6 +155,10 @@ public final class CrazyGameTests {
             add(r, "internet", WebTests::internet);
             add(r, "uhr", ClockTests::uhr);
             add(r, "lua_bibliotheken", LibraryTests::bibliotheken);
+            add(r, "lua_sprache", ReviewTests::sprache);
+            add(r, "blueprint_zeitgeber", ReviewTests::zeitgeber);
+            add(r, "blueprint_gross", ReviewTests::grosserBlueprint);
+            add(r, "geraet_neu_gesetzt", ReviewTests::neuGesetzt);
             add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
             add(r, "musik_vom_pc", PlayerMusicTests::vomPc);
             add(r, "erfolge", AdvancementTests::erfolge);

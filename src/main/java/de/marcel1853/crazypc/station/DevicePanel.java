@@ -40,13 +40,16 @@ public interface DevicePanel {
         return String.join("\u0001", p);
     }
 
+    /** Mehr passt nicht in ein Paket; der Spieler würde sonst vom Server getrennt. */
+    int MAX_ROWS = 32, MAX_DATA = 120;
+
     enum Kind {TEXT, INFO, SWITCH, STEP, INPUT, BUTTON, GRAPH, RESULT}
 
     /** {@code number}: Bit 0 = an, Bit 1 = gesperrt; bei GRAPH der Höchstwert. */
     record Row(int kind, int id, String label, String value, int number, List<Integer> data) {
         static final StreamCodec<ByteBuf, Row> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Row::kind, ByteBufCodecs.VAR_INT, Row::id,
                 ByteBufCodecs.STRING_UTF8, Row::label, ByteBufCodecs.STRING_UTF8, Row::value, ByteBufCodecs.VAR_INT, Row::number,
-                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(120)), Row::data, Row::new);
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(MAX_DATA)), Row::data, Row::new);
 
         public Kind type() {
             return Kind.values()[Math.floorMod(kind, Kind.values().length)];
@@ -71,7 +74,7 @@ public interface DevicePanel {
         }
 
         private Rows add(Kind k, int id, String label, String value, int number, List<Integer> data) {
-            list.add(new Row(k.ordinal(), id, label, value, number, data));
+            if (list.size() < MAX_ROWS) list.add(new Row(k.ordinal(), id, label, value, number, data.size() > MAX_DATA ? data.subList(data.size() - MAX_DATA, data.size()) : data));
             return this;
         }
 
@@ -127,7 +130,7 @@ public interface DevicePanel {
     record State(int menu, String page, List<Row> rows) implements CustomPacketPayload {
         public static final Type<State> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CrazyPC.MODID, "device_state"));
         public static final StreamCodec<ByteBuf, State> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, State::menu, ByteBufCodecs.STRING_UTF8, State::page,
-                Row.CODEC.apply(ByteBufCodecs.list(32)), State::rows, State::new);
+                Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)), State::rows, State::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

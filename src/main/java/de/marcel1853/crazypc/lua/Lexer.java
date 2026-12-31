@@ -30,7 +30,8 @@ final class Lexer {
     Lexer(String src, String chunk) {
         this.src = src;
         this.chunk = chunk;
-        if (src.startsWith("#")) { // Shebang-Zeile überspringen
+        if (src.startsWith("\uFEFF")) pos = 1;   // unsichtbare Kennung, die manche Windows-Editoren voranstellen
+        if (src.startsWith("#", pos)) { // Shebang-Zeile überspringen
             while (pos < src.length() && src.charAt(pos) != '\n') pos++;
         }
     }
@@ -228,6 +229,16 @@ final class Lexer {
         }
     }
 
+    /** Schriftzeichen zu einer Hexadezimalzahl; -1 = keins. */
+    private static int codePoint(String hex) {
+        try {
+            int cp = Integer.parseInt(hex, 16);
+            return Character.isValidCodePoint(cp) ? cp : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     private void readString(char quote) {
         pos++;
         StringBuilder sb = new StringBuilder();
@@ -264,6 +275,13 @@ final class Lexer {
                             pos++;
                         }
                         sb.append((char) v);
+                    }
+                    case 'u' -> {
+                        int end = src.indexOf('}', pos);
+                        int cp = ch(1) == '{' && end > pos + 2 && end <= pos + 10 ? codePoint(src.substring(pos + 2, end)) : -1;
+                        if (cp < 0) throw error("invalid escape sequence '\\u'");
+                        sb.appendCodePoint(cp);
+                        pos = end + 1;
                     }
                     case 'z' -> {
                         pos++;

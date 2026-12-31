@@ -107,7 +107,7 @@ public final class PlayerMusic {
         if (!Files.exists(dir)) return;
         try (Stream<Path> s = Files.walk(dir)) {
             for (Path p : s.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(p);
-        } catch (IOException e) {
+        } catch (IOException | java.io.UncheckedIOException e) {
             CrazyPC.LOGGER.warn("Zwischenspeicher für Spielermusik nicht geleert", e);
         }
     }

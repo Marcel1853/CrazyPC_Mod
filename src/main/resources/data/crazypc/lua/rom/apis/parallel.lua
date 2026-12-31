@@ -24,6 +24,7 @@ local function runAll(fns, waitAll)
     close(cos)
   end
   local alive = #fns
+  if alive == 0 then finish() return end
   local ev = {n = 0}
   while true do
     for i, f in ipairs(fns) do

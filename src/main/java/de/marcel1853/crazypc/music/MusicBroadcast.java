@@ -101,4 +101,9 @@ public final class MusicBroadcast {
         }
         return best;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        STATIONS.clear();
+    }
 }

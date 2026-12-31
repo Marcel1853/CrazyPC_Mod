@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.network;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.FileSystem;
@@ -95,6 +96,9 @@ public final class FsNetwork {
             }
         } catch (LuaError e) {
             reply(player, p, path, false, e.getMessage(), List.of());
+        } catch (RuntimeException e) {   // sonst flöge der Spieler vom Server
+            CrazyPC.LOGGER.error("CrazyPC: Dateizugriff fehlgeschlagen: {}", path, e);
+            reply(player, p, path, false, tr("Java-Fehler: ") + e, List.of());
         }
     }
 
@@ -149,7 +153,13 @@ public final class FsNetwork {
     }
 
     private static void reply(ServerPlayer player, FsRequestPayload p, String path, boolean ok, String text, List<String> entries) {
-        String t = text == null ? "" : text;
-        PacketDistributor.sendToPlayer(player, new FsResponsePayload(p.pos(), p.slot(), p.req(), p.op(), path, ok, t, entries));
+        // Zu lange Texte lassen sich nicht senden: Der Spieler würde vom Server getrennt
+        List<String> all = entries.stream().limit(1024).map(e -> cut(e, 512)).toList();
+        PacketDistributor.sendToPlayer(player, new FsResponsePayload(p.pos(), p.slot(), p.req(), p.op(), cut(path, 256), ok,
+                cut(text == null ? "" : text, ModNetwork.MAX_FILE), all));
+    }
+
+    private static String cut(String s, int max) {
+        return s.length() > max ? s.substring(0, max) : s;
     }
 }

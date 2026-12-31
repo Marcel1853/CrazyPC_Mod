@@ -53,6 +53,9 @@ public final class ModNetwork {
         r.playToServer(de.marcel1853.crazypc.station.DevicePanel.Action.TYPE, de.marcel1853.crazypc.station.DevicePanel.Action.CODEC, de.marcel1853.crazypc.station.DevicePanel.Action::handle);
         r.playToServer(TrainLookPayload.TYPE, TrainLookPayload.CODEC, TrainLookPayload::handle);
         r.playToServer(FsRequestPayload.TYPE, FsRequestPayload.CODEC, FsNetwork::handle);
+        r.playToClient(PlanPartPayload.TYPE, PlanPartPayload.CODEC);
+        r.playToServer(PlanRequestPayload.TYPE, PlanRequestPayload.CODEC, PlanRequestPayload::handle);
+        r.playToServer(PlanPlacePayload.TYPE, PlanPlacePayload.CODEC, PlanPlacePayload::handle);
         r.playToServer(PlanDataPayload.TYPE, PlanDataPayload.CODEC, PlanDataPayload::handle);
         r.playToServer(TrackRequestPayload.TYPE, TrackRequestPayload.CODEC, TrackRequestPayload::handle);
     }

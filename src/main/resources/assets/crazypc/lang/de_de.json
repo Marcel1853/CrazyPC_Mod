@@ -389,6 +389,8 @@
   "tooltip.crazypc.building_plan.size": "Maße: %s",
   "tooltip.crazypc.building_plan.blocks": "%s Blöcke",
   "tooltip.crazypc.building_plan.empty": "Leer. Drucken in CrazyOS mit der App „Baupläne“",
+  "tooltip.crazypc.building_plan.use": "In der Hand als Hologramm, Rechtsklick setzt es fest",
+  "tooltip.crazypc.building_plan.placed": "Festgesetzt bei %s",
   "item.crazypc.wireless_keyboard": "Funktastatur",
   "tooltip.crazypc.keyboard_new": "Schleichen + Rechtsklick auf einen Computer: binden",
   "tooltip.crazypc.keyboard_link": "Gebunden an Computer #%s",

@@ -27,6 +27,10 @@ def shot(p): P.run(["import","-window","root",p],check=True)
 def wait(s): time.sleep(float(s))
 def slot(x,y,b=1): click(213+2*(125+float(x)),160+2*(4+float(y)),b)
 def shift(x,y): pr('Shift_L',1); slot(x,y); pr('Shift_L',0); time.sleep(.3)
+def rad(n):   # Schleichen + Mausrad, n > 0 nach oben
+    pr('Shift_L',1); time.sleep(.2)
+    for _ in range(abs(int(n))): click(b=4 if int(n)>0 else 5)
+    pr('Shift_L',0); time.sleep(.2)
 def gui(x,y): click(213+2*float(x),160+2*float(y))
 a=sys.argv[1:]
 while a:

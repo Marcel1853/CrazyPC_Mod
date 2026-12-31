@@ -389,6 +389,8 @@
   "tooltip.crazypc.building_plan.size": "Size: %s",
   "tooltip.crazypc.building_plan.blocks": "%s blocks",
   "tooltip.crazypc.building_plan.empty": "Empty. Print one in CrazyOS with the app “Building plans”",
+  "tooltip.crazypc.building_plan.use": "Hold it to see a hologram, right-click to pin it",
+  "tooltip.crazypc.building_plan.placed": "Pinned at %s",
   "item.crazypc.wireless_keyboard": "Wireless Keyboard",
   "tooltip.crazypc.keyboard_new": "Sneak + right-click a computer: bind",
   "tooltip.crazypc.keyboard_link": "Bound to computer #%s",

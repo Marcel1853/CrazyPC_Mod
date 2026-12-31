@@ -59,6 +59,7 @@ public class CrazyPC {
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> Computer.killAll());
         de.marcel1853.crazypc.core.WorldMemory.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.security.Security.register();
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) de.marcel1853.crazypc.compat.create.CreateCompat.register();
         de.marcel1853.crazypc.conduit.WiredNetworks.register();
         de.marcel1853.crazypc.station.ChatStation.register();
 

@@ -18,6 +18,8 @@ sourceSets {
     }
     // Zwei Namen aus KubeJS zum Kompilieren, damit niemand KubeJS herunterladen muss
     kubejsStub { java.srcDirs = ['src/kubejs-stub/java'] }
+    // Ebenso die benutzten Namen aus der Mod Create, siehe compat/create
+    createStub { java.srcDirs = ['src/create-stub/java'] }
 }
 
 neoForge {
@@ -25,6 +27,7 @@ neoForge {
     enable { version = project.neo_version; disableRecompilation = true }
     addModdingDependenciesTo(sourceSets.gametest)
     addModdingDependenciesTo(sourceSets.beispiel)
+    addModdingDependenciesTo(sourceSets.createStub)
     runs {
         client { client(); jvmArgument '-Xmx3G'; if (System.getenv('CRAZYPC_WELT')) programArguments.addAll('--quickPlaySingleplayer', System.getenv('CRAZYPC_WELT')) }
         server { server(); programArgument '--nogui' }
@@ -68,6 +71,7 @@ dependencies {
     gametestImplementation sourceSets.main.output
     beispielImplementation sourceSets.main.output
     compileOnly sourceSets.kubejsStub.output
+    compileOnly sourceSets.createStub.output
     // MP3-Decoder: wird in die Mod-Datei eingepackt (Jar-in-Jar) und läuft auf Client und Server
     jarJar(implementation('com.googlecode.soundlibs:jlayer')) { version { strictly '[1.0.1.4,1.1)'; prefer '1.0.1.4' } }   // gleiche Kennung wie Mouckivile Voice → nur eine Kopie
     additionalRuntimeClasspath 'com.googlecode.soundlibs:jlayer:1.0.1.4'   // in der Entwicklungsumgebung lädt das Spiel ihn sonst nicht

@@ -75,6 +75,13 @@ public final class CrazyGameTests {
             add(r, "item_pipe_computer", StationTests::itemPipe);
             add(r, "festplatte_umzug", StationTests::umzug);
             add(r, "powah_kraftwerke", ForeignModTests::powah);
+            add(r, "create_drehkraft", CreateTests::drehkraft);
+            add(r, "create_geraete", CreateTests::geraete);
+            add(r, "create_zug", CreateTests::zug);
+            add(r, "create_aufzug", CreateTests::aufzug);
+            add(r, "create_kessel", CreateTests::kessel);
+            add(r, "create_lager", CreateTests::lager);
+            add(r, "create_adapter", CreateTests::adapter);
             add(r, "fremde_bloecke", ForeignModTests::alleBloecke);
             add(r, "fremde_lager", ForeignModTests::lager);
             add(r, "buero_befehle", OfficeTests::befehle);

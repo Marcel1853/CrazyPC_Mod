@@ -6,6 +6,17 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 31.12.2026 – Mod Create auslesen und steuern (nächstes Update, nur Minecraft 1.21.1)
+
+- [x] Alle Maschinen: `getStatus()`; Drehzahl, Belastung, Kessel, Lohenbrenner
+- [x] Steuern: Rotationsgeschwindigkeitsregler, Kreativer Motor, Sequenzielle Gangschaltung, Lager, Kolben, Aufzug, Analoger Hebel, Schwellwert-Schalter
+- [x] Einstellfelder und Filter setzen; Filterkarten bleiben unangetastet
+- [x] Nixie-Röhren und Anzeigetafel beschriften
+- [x] Züge zusammenbauen, losschicken, Fahrplan geben; Signale und Zugbeobachter
+- [x] Lagerticker: Bestand lesen und bestellen; Verpacker packt mit Adresse
+- [x] Sechs Blueprint-Punkte „Create: …“ und eine Wikiseite, deutsch und englisch
+- [x] Create bleibt freiwillig: Spieltests laufen mit und ohne
+
 ## 31.12.2026 – Durchsicht des ganzen Codes (nächstes Update)
 
 Alle Java-Pakete und Lua-Programme einmal gelesen. Spieltests dazu: `lua_sprache`, `blueprint_zeitgeber`, `blueprint_gross`, `geraet_neu_gesetzt`

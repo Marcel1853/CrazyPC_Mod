@@ -62,6 +62,7 @@ eisenbahn | Eisenbahn | crazypc:rail_signal
 zuege | Elektrische Züge (Beta) | crazypc:locomotive
 fahrscheine | Fahrscheine | crazypc:ticket_machine
 powah | Kraftwerke (Mod Powah) | crazypc:power_cell
+create | Maschinen (Mod Create) | minecraft:clock
 ## CrazyOS
 crazyos | Desktop und Apps | crazypc:computer
 blueprint | Blueprint-Editor | crazypc:cpu_3

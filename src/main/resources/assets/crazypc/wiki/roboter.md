@@ -72,7 +72,7 @@ Beim Tunnel und bei der Baumfarm steht er mit dem Rücken direkt vor einer Kiste
 | eine Drehung | 10 FE |
 | einen Block abbauen oder zuschlagen | 60 FE |
 | setzen, aufheben oder an die Kiste gehen | 10 FE |
-| nach Bauplan setzen | 30 FE |
+| nach Bauplan setzen | 30 FE je Block |
 | Blöcke suchen | 20 FE je Block Umkreis |
 | Funkmodul | 5 FE/t je Modul |
 | Chunk-Loader-Modul | 10 FE/t |

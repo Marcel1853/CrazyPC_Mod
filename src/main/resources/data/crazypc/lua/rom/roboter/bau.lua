@@ -205,7 +205,7 @@ local gebaut, probleme, heimweg = 0, {}, nil
 zaehlen()
 print(tr("Baue: ") .. plan.name)
 for y = 1, plan.height do
-  local runde, schlecht = 1, nil
+  local runde, schlecht, fertig = 1, nil, {}
   while true do   -- noch einmal, solange etwas dazukommt: Manches hält erst mit seinen Nachbarn
     local offen, grund = robot.getPlanLayer(y)
     if not offen then print(grund) return end
@@ -213,14 +213,16 @@ for y = 1, plan.height do
     schlecht = {}
     for i, block in ipairs(offen) do
       local ok, warum = false, tr("Das kann der Roboter nicht bauen: ") .. block.displayName
-      if block.possible then
+      local stelle = block.x .. " " .. block.z
+      if fertig[stelle] then warum = tr("Der Block verschwindet wieder: ") .. block.displayName   -- nicht noch mehr Material verbrauchen
+      elseif block.possible then
         ok, heimweg = laden()
         if ok and not reicht(block) and not aussichtslos(block) then ok, heimweg = nachschub(offen, i) end
         if not ok then print(tr("Der Weg zur Kiste ist versperrt: ") .. tostring(heimweg)) return end
         if reicht(block) then
           ok, warum = setzen(block, runde == 1 and 1 or #wege)
           if ok then
-            gebaut = gebaut + 1
+            gebaut, fertig[stelle] = gebaut + 1, true
             for name, n in pairs(block.items) do vorrat[name] = vorrat[name] - n end
           else nochmal = true end
         else

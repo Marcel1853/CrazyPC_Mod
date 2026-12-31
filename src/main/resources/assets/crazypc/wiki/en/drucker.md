@@ -20,13 +20,13 @@ A page needs every color that appears on it. If one is missing, the printer mixe
 
 First you need the **App Stick: Building Plans** from the assembler. Right-click the computer with it to install the app. The stick is not used up and works for any number of computers.
 
-The app **Building plans** in CrazyOS prints builds from your own PC. Put the files into the folder `crazypc_bauplaene` in your Minecraft profile, the button **Open folder** takes you there. The app also shows the folders of Litematica and WorldEdit.
+The app **Building plans** in CrazyOS prints builds from your own PC. Put the files into the folder `crazypc_bauplaene` in your Minecraft profile, the button **Open folder** takes you there. The app also shows the folders of Litematica, Create and WorldEdit.
 
 | File | Program |
 |---|---|
 | `.litematic` | Litematica |
 | `.schem` | WorldEdit |
-| `.nbt` | Structure block |
+| `.nbt` | Create (Schematic and Quill), structure block |
 
 Pick a build on the left. Size and materials are shown on the right. **Print** sends it to the connected printer. This costs one sheet of **building plan paper** and one page of ink from **every** color tank. All 15 colors must be there, building plans don't mix colors. One round of dyes lasts for 8 building plans. Every building plan is for exactly this build.
 

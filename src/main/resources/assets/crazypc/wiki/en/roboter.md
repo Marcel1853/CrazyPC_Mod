@@ -72,7 +72,7 @@ For the tunnel and the tree farm it stands with its back right in front of a che
 | one turn | 10 FE |
 | mining a block or attacking | 60 FE |
 | placing, picking up or using a chest | 10 FE |
-| placing from a building plan | 30 FE |
+| placing from a building plan | 30 FE per block |
 | searching for blocks | 20 FE per block of range |
 | Robot Radio Module | 5 FE/t per module |
 | Chunk Loader Module | 10 FE/t |

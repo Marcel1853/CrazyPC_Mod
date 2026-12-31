@@ -15,7 +15,7 @@ import java.util.Set;
 public final class PlanView {
     /** Nur diese Eigenschaften zählen beim Vergleich: Verbindungen, Strom oder offene Türen ergeben sich im Spiel von selbst. */
     private static final Set<String> SHOWN = Set.of("facing", "axis", "half", "type", "rotation", "hinge", "face", "part", "layers", "candles", "pickles",
-            "orientation", "attachment", "flower_amount", "segment_amount");
+            "orientation", "attachment", "flower_amount", "segment_amount", "slope");
 
     public final BuildPlan plan;
     /** Vierteldrehungen, 0 bis 3. */

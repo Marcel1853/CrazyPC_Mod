@@ -88,6 +88,11 @@ machine("crusher", "coal_dust", [(M + "coal", 1)], 2, 80)
 machine("crusher", "coal_dust_from_charcoal", [(M + "charcoal", 1)], 2, 80, "coal_dust")
 machine("crusher", "quartz_dust", [(M + "quartz", 1)], 2, 100)
 machine("crusher", "quartz_dust_from_sand", [("#minecraft:sand", 4)], 1, 160, "quartz_dust")
+# Durchgebrannte Teile verwerten: etwa ein Viertel bis ein Drittel des wichtigsten Materials kommt zurück
+for part, back, n in (("part", "microchip", 1), ("ram", M + "gold_nugget", 2), ("hdd", "iron_dust", 2), ("ssd", "silicon_wafer", 1), ("nvme", "silicon_wafer", 2),
+                      ("gpu", "small_parts", 2), ("sound_card", "copper_wire", 2), ("fan", "plastic_granulate", 1), ("heatsink", "copper_dust", 2),
+                      ("water_block", "copper_dust", 3)):
+    machine("crusher", "recycle_" + part, [("broken_" + part, 1)], n, 200, back)
 
 # ---- Presse
 machine("press", "iron_plate", [(M + "iron_ingot", 1)], 1, 80)
@@ -143,6 +148,9 @@ machine("assembler", "server_blade", [("2", 1), ("P", 3), ("K", 2)], 1, 200)
 machine("assembler", "conduit_upgrade_1", [("1", 1), ("P", 1), ("U", 1)], 1, 100)
 machine("assembler", "conduit_upgrade_2", [("conduit_upgrade_1", 1), ("H", 1), ("S", 2)], 1, 160)
 machine("assembler", "conduit_upgrade_3", [("conduit_upgrade_2", 1), ("H", 2), ("D", 1)], 1, 240)
+machine("assembler", "machine_upgrade_speed", [("1", 1), ("P", 2), ("electric_motor", 1), ("R", 4)], 1, 160)
+machine("assembler", "machine_upgrade_factory", [("1", 1), ("P", 2), ("H", 1), ("K", 4)], 1, 200)
+machine("assembler", "machine_upgrade_eco", [("1", 1), ("P", 2), ("H", 1), ("S", 2)], 1, 160)
 machine("assembler", "pipe_computer", [("H", 1), ("1", 1), ("P", 1), (M + "hopper", 1)], 1, 160)
 shaped("hdd", ["PPP", "K1K", "PPP"])
 shaped("fan", ["E E", " K ", "E E"])

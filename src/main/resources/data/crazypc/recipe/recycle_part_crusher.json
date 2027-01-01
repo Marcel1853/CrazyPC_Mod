@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:broken_part",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:microchip",
+    "count": 1
+  },
+  "time": 200
+}

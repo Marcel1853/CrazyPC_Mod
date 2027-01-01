@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.core.init;
 
+import de.marcel1853.crazypc.machine.MachineUpgrade;
 import de.marcel1853.crazypc.conduit.ConduitItem;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import de.marcel1853.crazypc.item.ServerBladeItem;
@@ -230,6 +231,15 @@ public final class ModItems {
     public static final java.util.List<DeferredItem<Item>> CONDUIT_UPGRADES = java.util.stream.IntStream.rangeClosed(1, 3)
             .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
                     p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();
+
+    /** Upgrades für Mahlwerk, Presse, Harzpresse und Montageautomat. */
+    public static final Map<MachineUpgrade, DeferredItem<Item>> MACHINE_UPGRADES = new java.util.EnumMap<>(MachineUpgrade.class);
+
+    static {
+        for (MachineUpgrade u : MachineUpgrade.values()) {
+            MACHINE_UPGRADES.put(u, ITEMS.registerItem(u.id, Item::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON)));
+        }
+    }
 
     /** Mini-PC: steckt im Upgrade-Platz einer Item-Pipe und lässt Computer die Pipe steuern. */
     public static final DeferredItem<Item> PIPE_COMPUTER = ITEMS.registerItem("pipe_computer", Item::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));

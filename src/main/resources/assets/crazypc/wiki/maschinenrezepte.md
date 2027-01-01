@@ -11,8 +11,19 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | 2 × Nickelstaub | Rohnickel | 8 s |
 | 2 × Quarzstaub | Netherquarz | 5 s |
 | Quarzstaub | 4 × Sand | 8 s |
+| Plastikgranulat | Durchgebrannter Lüfter | 10 s |
+| 2 × Kleinteile | Durchgebrannte Grafikkarte | 10 s |
+| 2 × Eisenstaub | Durchgebrannte HDD | 10 s |
+| 2 × Kupferstaub | Geschmolzener Kühlkörper | 10 s |
+| 2 × Siliziumscheibe | Durchgebrannte NVMe-SSD | 10 s |
+| Mikrochip | Durchgebrannter Prozessor | 10 s |
+| 2 × Goldklumpen | Durchgebrannter Arbeitsspeicher | 10 s |
+| 2 × Kupferdraht | Durchgebrannte Soundkarte | 10 s |
+| Siliziumscheibe | Durchgebrannte SSD | 10 s |
+| 3 × Kupferstaub | Geschmolzener Wasserkühler | 10 s |
 | 2 × Silberstaub | Rohsilber | 8 s |
 | 2 × Zinnstaub | Rohzinn | 8 s |
+| 2 × Titanstaub | Rohtitan | 8 s |
 
 ## Presse
 | Ergebnis | Zutaten | Dauer |
@@ -21,6 +32,7 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | Plastikplatte | Plastikgranulat | 3 s |
 | 2 × Siliziumscheibe | Silizium | 6 s |
 | 4 × Lötzinn | Zinnbarren | 4 s |
+| Titanplatte | Titanbarren | 8 s |
 
 ## Harzpresse
 | Ergebnis | Zutaten | Dauer |
@@ -28,6 +40,7 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 
 ## Montageautomat
 | Ergebnis | Zutaten | Dauer |
+| Panzerplatte | 2 × Titanplatte, Nickelbarren, 2 × Plastikplatte, Diamant | 15 s |
 | 2 × Platine (Stufe 1) | 2 × Kleinteile, 2 × Kupferdraht, Lötzinn, 2 × Plastikplatte | 5 s |
 | Platine (Stufe 2) | Platine (Stufe 1), Mikrochip, Silberbarren, 2 × Kleinteile, Lötzinn | 8 s |
 | Platine (Stufe 3) | Platine (Stufe 2), 2 × Mikrochip, 2 × Goldbarren, Diamant, 2 × Lötzinn | 12 s |
@@ -46,6 +59,9 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | Oberflächen-Stick: Startseite | USB-Stick (512 KB), Mikrochip, Platine (Stufe 1) | 10 s |
 | Oberflächen-Stick: Schreibtisch | USB-Stick (2 MB), 2 × Mikrochip, Platine (Stufe 2) | 14 s |
 | Oberflächen-Stick: Kommandozentrale | USB-Stick (8 MB), 3 × Mikrochip, Platine (Stufe 3) | 18 s |
+| Stromspar-Upgrade | Platine (Stufe 1), 2 × Eisenplatte, Mikrochip, 2 × Silberbarren | 8 s |
+| Fabrik-Upgrade | Platine (Stufe 1), 2 × Eisenplatte, Mikrochip, 4 × Kleinteile | 10 s |
+| Tempo-Upgrade | Platine (Stufe 1), 2 × Eisenplatte, Elektromotor, 4 × Redstone-Staub | 8 s |
 | Mikrochip | Siliziumscheibe, Lötzinn, Redstone-Staub, Kupferdraht | 5 s |
 | NVMe-SSD | SSD, 3 × Mikrochip, Platine (Stufe 2), Diamant | 16 s |
 | Mini-PC für Leitungen | Mikrochip, Platine (Stufe 1), Eisenplatte, Trichter | 8 s |

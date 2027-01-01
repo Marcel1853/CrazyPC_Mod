@@ -4,14 +4,18 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
-## 1.1.2027 – Redstoneleitung mit Mini-PC (nächstes Update)
+## 1.1.2027 – Version 0.2.0
+
+- [x] Auf CurseForge, `master`, `1.21.1` und im GitHub-Wiki
+
+## 1.1.2027 – Redstoneleitung mit Mini-PC (neu in 0.2.0)
 
 - [x] **Einzeln schalten:** Ein Mini-PC im Anschluss der Redstoneleitung gehört nur dem Computer: `setOutput`, `setAnalogOutput`, `pulse`, `getInput` je Name. Anschlüsse ohne Mini-PC bleiben wie bisher. So löst in einer Reihe Crafter nur der gewünschte aus
 - [x] Gerät `redstone_conduit`, drei Blueprint-Bausteine, Editor-Hilfe, Wiki, Spieltest `redstone_mini_pc`, beide Versionen
 
-## 31.12.2026 – Technik-Rüstung und Titan (nächstes Update)
+## 31.12.2026 – Technik-Rüstung und Titan (neu in 0.2.0)
 
 - [x] **Titan:** Erz tief unten, Verteilung wie Diamant, etwa siebenmal seltener, nur mit Diamantspitzhacke
 - [x] **Rüstung:** wird aus Netherit-Rüstung aufgewertet, Verzauberungen und Name bleiben. Keine Haltbarkeit, der Balken zeigt den Strom. Leer wie Eisen, geladen besser als Netherit
@@ -19,9 +23,10 @@ Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] **Module:** Nachtsicht, Monster-Warner, Erz-Sensor (nur mit GPS), Magnet, Schild, Tempo, Sprungkraft, Lager-Verbindung; Elytra mit ausklappenden Flügeln. Server können einzelne sperren
 - [x] **Programme auf NVMe:** Lua-Befehle `suit`, sechs freie Tasten, bis zu acht Felder im Visier, Minecraft-Anzeigen ausblendbar, eigene bewegte Gesichter, vier Beispiele, neun Blueprint-Bausteine
 - [x] Ladestation, Wikiseite, drei Erfolge und ein Platz in der Ausstellung
-- [~] Zu zweit auf einem Server noch nicht angesehen
+- [x] Zu zweit auf einem Server: Gesichter angesehen (1.1.2027)
+- [x] Die Anzeige weicht der Karte von Xaero's Minimap aus (`client/suit/MinimapArea`)
 
-## 31.12.2026 – Mod Create auslesen und steuern (nächstes Update, nur Minecraft 1.21.1)
+## 31.12.2026 – Mod Create auslesen und steuern (neu in 0.2.0, nur Minecraft 1.21.1)
 
 - [x] Alle Maschinen: `getStatus()`; Drehzahl, Belastung, Kessel, Lohenbrenner
 - [x] Steuern: Rotationsgeschwindigkeitsregler, Kreativer Motor, Sequenzielle Gangschaltung, Lager, Kolben, Aufzug, Analoger Hebel, Schwellwert-Schalter
@@ -32,7 +37,7 @@ Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Sechs Blueprint-Punkte „Create: …“ und eine Wikiseite, deutsch und englisch
 - [x] Create bleibt freiwillig: Spieltests laufen mit und ohne
 
-## 31.12.2026 – Durchsicht des ganzen Codes (nächstes Update)
+## 31.12.2026 – Durchsicht des ganzen Codes (neu in 0.2.0)
 
 Alle Java-Pakete und Lua-Programme einmal gelesen. Spieltests dazu: `lua_sprache`, `blueprint_zeitgeber`, `blueprint_gross`, `geraet_neu_gesetzt`
 
@@ -48,7 +53,7 @@ Alle Java-Pakete und Lua-Programme einmal gelesen. Spieltests dazu: `lua_sprache
 - [x] **Schneller:** Rechnen und `table.sort` in Lua, Musikdateien werden stückweise gesendet statt ganz im Speicher gehalten, Bildschirme nur einmal gepackt
 - [x] Leistungstest wiederholt, mit Bahnübergang und Fahrscheinen: gleich schnell wie am 28.12. ([Bericht](LEISTUNGSTEST.md))
 
-## 29.12.2026 – Züge langsamer, zwei Tempos (nächstes Update)
+## 29.12.2026 – Züge langsamer, zwei Tempos (neu in 0.2.0)
 
 - [x] Stromschiene und normale Gleise: 6 Blöcke je Sekunde (22 km/h), Schnellfahrschiene: 12 (43 km/h). Vorher 12 und 24, das war zu schnell (`train/Train`)
 - [x] Hinter der Schnellfahrschiene bremst der Zug nach rund 9 Blöcken aufs normale Tempo, vorher rollte er über 50 Blöcke zu schnell weiter

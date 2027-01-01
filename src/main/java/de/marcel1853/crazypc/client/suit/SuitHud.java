@@ -81,6 +81,7 @@ final class SuitHud {
         float scale = at.scale() / 100f;
         // Spalte und Reihe des Platzes: 0 = links/oben, 1 = Mitte, 2 = rechts/unten
         float x = (g.guiWidth() - full * scale) * (at.anchor() % 3) / 2 + at.x(), y = (g.guiHeight() - h * scale) * (at.anchor() / 3) / 2 + at.y();
+        x = MinimapArea.beside(x, y, full * scale, h * scale, g.guiWidth(), g.guiHeight());
         g.pose().pushMatrix();
         g.pose().translate(Math.round(x), Math.round(y));
         g.pose().scale(scale, scale);

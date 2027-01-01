@@ -19,10 +19,14 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **Networks**: colored conduits, switch, router, wireless bridge, network storage, radio
 - **Devices for programs**: printer, phone, tablet, chat station, sensor station, power meter, card reader, keypad and more
 - **Robot** that drives, digs, builds and shows faces, programmed in Lua or with blueprint nodes and steered by radio
+- **Tech armor** with modules, your own programs and a screen helmet that shows faces
+- **Building plans**: print schematics, place them as a hologram, let the robot build them
 - **GPS** ground stations for computers, robots and tablets
 - **Keyboards** at the computer, over a cable or wireless, with mouse support for your own games
 - **Railroad**: switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program
 - **Electric trains** (beta, can be switched off in the settings): a locomotive to drive yourself and an automatic one that runs your own `train.lua`, in six looks with six train cars, with stations, timetables, train control, cart loaders and powered rails
+- **Level crossing and tickets**: barriers, ticket machine and ticket gate
+- **Create** (optional, only 1.21.1): read and control its machines, displays and trains
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
 
 ![Robots](docs/veroeffentlichung/galerie/11_robots.jpg)
@@ -46,7 +50,7 @@ The programs are meant as examples to learn from: a flappy-bird-style game, Four
 | **26.3** | 26.3.0.113 or newer | 25 |
 | **1.21.1** | 21.1.80 or newer | 21 |
 
-Both versions have the same features; only the rubber wood shelf is missing in 1.21.1, because that Minecraft version has no shelves. Install the matching file on client and server. JEI and Simple Voice Chat are supported but optional.
+Both versions have the same features; only the rubber wood shelf is missing in 1.21.1, because that Minecraft version has no shelves, and the support for Create exists only there. Install the matching file on client and server. JEI and Simple Voice Chat are supported but optional.
 
 The electric trains are still in **beta**. Back up your world before updating. Ores and rubber trees only appear in newly generated chunks.
 

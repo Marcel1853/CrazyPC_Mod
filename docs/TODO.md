@@ -3,7 +3,7 @@
 Nur, was Claude noch bauen oder prüfen soll. Was Marcel testet, steht in [TESTEN.md](TESTEN.md), große Vorhaben in [IDEEN.md](IDEEN.md),
 Fertiges in [ERLEDIGT.md](ERLEDIGT.md).
 
-Stand: 31.12.2026. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand.
+Stand: 1.1.2027, Version 0.2.0. Minecraft **26.3** (NeoForge 26.3.0.113) und **1.21.1** (NeoForge ab 21.1.80), beide immer auf gleichem Stand.
 
 ## Baupläne: Roboter bauen Bauwerke auf (Idee von Marcel, 31.12.2026)
 

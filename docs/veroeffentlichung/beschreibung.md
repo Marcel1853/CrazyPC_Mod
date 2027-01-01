@@ -26,6 +26,8 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Conduits:** network, energy, water, item and redstone conduits share one block.
 - **Security:** network IDs keep wireless devices private, and a security block decides per player who may listen, view or use your network.
 - **Robot:** drives, digs, builds, fills chests and shows faces. Program it in Lua or with blueprint nodes, extend it with modules and steer it by radio.
+- **Tech armor:** a computer to wear, with modules, your own programs on an NVMe and a screen helmet that shows faces.
+- **Building plans:** print schematics, place them as a hologram and let the robot build them.
 - **GPS:** build ground stations and let computers, robots and tablets find their position. The in-game wiki shows the plan as a hologram.
 - **Keyboards:** at the computer, over a network cable or wireless, with mouse support for your own games on big monitors.
 - **Music and radio:** sound cards, radios, broadcasts and twelve kinds of speakers, from shelf speaker to stage speaker. Cones move to the music, and every speaker has its own volume, bass and treble.
@@ -36,6 +38,8 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Doors and access:** card reader, keycards and keypad.
 - **Railroad:** switch, track sensor, stop rail and signal for ordinary rails, all controlled by your program.
 - **Electric trains (beta):** a locomotive to drive yourself and an automatic one you can program, in six looks with six matching train cars, plus stations, timetables, electric rails, loaders and unloaders. They can be switched off in the settings.
+- **Crossings and tickets:** level crossing with barriers, ticket machine and ticket gate.
+- **Create (optional, only 1.21.1):** read and control machines, displays and trains of the mod Create.
 - **Serious cooling:** pumps, radiators, tanks and coolant for whole server rooms.
 - **Advancements:** more than 30 of them lead you from the first tin ore to your own data center.
 - **Showcase:** `/crazypc showcase` builds an exhibition with all blocks and running example programs (needs operator rights and an empty, flat area).
@@ -56,4 +60,4 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 | 26.3 | 26.3.0.113 or newer | 25 |
 | 1.21.1 | 21.1.80 or newer | 21 |
 
-Both versions have the same features and are developed side by side. The only difference: the rubber wood shelf exists only in 26.3, because Minecraft 1.21.1 has no shelves yet. Download the file for your Minecraft version and install it on client and server.
+Both versions have the same features and are developed side by side. The only differences: the rubber wood shelf exists only in 26.3, because Minecraft 1.21.1 has no shelves yet, and the support for Create only in 1.21.1. Download the file for your Minecraft version and install it on client and server.

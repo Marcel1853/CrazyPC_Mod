@@ -26,6 +26,8 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **Leitungen:** Netzwerk, Strom, Wasser, Items und Redstone teilen sich einen Block.
 - **Sicherheit:** Netz-IDs halten Funkgeräte privat, und ein Sicherheitsblock legt je Spieler fest, wer in deinem Netz hören, ansehen oder bedienen darf.
 - **Roboter:** fährt, gräbt, baut, füllt Kisten und zeigt Gesichter. Du programmierst ihn in Lua oder mit Blueprint-Bausteinen, erweiterst ihn mit Modulen und steuerst ihn per Funk.
+- **Technik-Rüstung:** ein Computer zum Anziehen, mit Modulen, eigenen Programmen auf einer NVMe und einem Bildschirmhelm, der Gesichter zeigt.
+- **Baupläne:** Bauwerke drucken, als Hologramm hinstellen und vom Roboter aufbauen lassen.
 - **GPS:** Baue Bodenstationen, dann kennen Computer, Roboter und Tablets ihren Standort. Das Wiki im Spiel zeigt den Bauplan als Hologramm.
 - **Tastaturen:** am Computer, über Netzwerkkabel oder per Funk, mit Maus für eigene Spiele auf großen Monitoren.
 - **Musik und Radio:** Soundkarten, Radios, Sendungen und zwölf Arten von Boxen, von der Regalbox bis zur Bühnenbox. Die Membranen schwingen zur Musik, und jede Box hat eigene Regler für Lautstärke, Bass und Höhen.
@@ -36,6 +38,8 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **Türen und Zutritt:** Kartenleser, Keycards und Nummernpad.
 - **Eisenbahn:** Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles von deinem Programm gesteuert.
 - **Elektrische Züge (Beta):** eine Lok zum Selberfahren und eine programmierbare Automatik-Lok, in sechs Formen mit sechs passenden Waggons, dazu Bahnhöfe, Fahrpläne, Stromschienen, Belader und Entlader. In den Einstellungen abschaltbar.
+- **Bahnübergang und Fahrscheine:** Schranken, Ticketautomat und Ticketschranke.
+- **Create (freiwillig, nur 1.21.1):** Maschinen, Anzeigen und Züge der Mod Create auslesen und steuern.
 - **Kühlung für Große:** Pumpen, Radiatoren, Tanks und Kühlflüssigkeit für ganze Serverräume.
 - **Erfolge:** Über 30 Stück führen dich vom ersten Zinnerz bis zum eigenen Rechenzentrum.
 - **Ausstellung:** `/crazypc showcase` baut eine Ausstellung mit allen Blöcken und laufenden Beispielprogrammen (braucht Operator-Rechte und eine leere, ebene Fläche).
@@ -56,4 +60,4 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 | 26.3 | 26.3.0.113 oder neuer | 25 |
 | 1.21.1 | 21.1.80 oder neuer | 21 |
 
-Beide Versionen können dasselbe und werden gemeinsam weiterentwickelt. Einziger Unterschied: Das Regal aus Gummibaumholz gibt es nur in 26.3, weil Minecraft 1.21.1 noch keine Regale kennt. Lade die Datei für deine Minecraft-Version herunter und installiere sie auf Client und Server.
+Beide Versionen können dasselbe und werden gemeinsam weiterentwickelt. Die einzigen Unterschiede: Das Regal aus Gummibaumholz gibt es nur in 26.3, weil Minecraft 1.21.1 noch keine Regale kennt, und die Create-Anbindung nur in 1.21.1. Lade die Datei für deine Minecraft-Version herunter und installiere sie auf Client und Server.

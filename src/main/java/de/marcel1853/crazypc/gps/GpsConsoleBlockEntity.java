@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.gps;
 
+import de.marcel1853.crazypc.core.PowerGate;
 import static de.marcel1853.crazypc.lua.Args.ret;
 
 import de.marcel1853.crazypc.computer.Computer;
@@ -167,8 +168,10 @@ public class GpsConsoleBlockEntity extends StationBlockEntity implements DeviceP
         return check == null ? 0 : ports(check).stream().mapToInt(p -> p.energy.getAmountAsInt()).sum();
     }
 
+    private final PowerGate gate = new PowerGate();
+
     private boolean take(int amount) {
-        if (stored() < amount) return false;
+        if (!gate.ready(stored(), amount, (long) ports(check).size() * GpsPortBlockEntity.CAPACITY)) return false;
         for (GpsPortBlockEntity p : ports(check)) {
             int part = Math.min(amount, p.energy.getAmountAsInt());
             if (part > 0) p.energy.set(p.energy.getAmountAsInt() - part);

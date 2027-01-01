@@ -207,6 +207,8 @@ public final class CrazyGameTests {
             add(r, "generator_kohle", GeneratorTests::kohle);
             add(r, "generator_abgabe", GeneratorTests::abgabe);
             add(r, "generator_voll", GeneratorTests::voll);
+            add(r, "generator_ruhig", GeneratorTests::ruhig);
+            add(r, "strom_knapp", GeneratorTests::knapp);
             add(r, "generator_waerme", GeneratorTests::waerme);
             add(r, "generator_leere", GeneratorTests::leere);
             add(r, "monitor_einzeln", BasicTests::monitorEinzeln);

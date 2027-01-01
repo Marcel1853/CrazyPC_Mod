@@ -49,6 +49,9 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
     private @Nullable MachineRecipe recipe;
     private boolean search = true;
     private int progress;
+    /** So viele Ticks leuchtet und bewegt sie sich noch, wenn nur der Strom knapp ist; sonst flackert sie. */
+    private static final int HOLD = 40;
+    private int hold;
     /** Was gerade läuft; geht nur beim Start und bei Rezeptwechsel an den Client, der die Bewegung selbst weiterrechnet. */
     private @Nullable MachineRecipe shown;
     public ItemStack showInput = ItemStack.EMPTY, showResult = ItemStack.EMPTY;
@@ -88,13 +91,15 @@ public class MachineBlockEntity extends BaseContainerBlockEntity implements Worl
     public static void serverTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
         be.find(sl);
-        boolean run = be.recipe != null && be.fits(be.recipe) && be.energy.getAmountAsInt() >= be.kind().usage;
+        boolean ready = be.recipe != null && be.fits(be.recipe), run = ready && be.energy.getAmountAsInt() >= be.kind().usage;
         if (run) {
             be.energy.set(be.energy.getAmountAsInt() - be.kind().usage);
             if (++be.progress >= be.recipe.time()) be.finish(be.recipe);
         }
-        if (state.getValue(MachineBlock.ON) != run) sl.setBlock(pos, state.setValue(MachineBlock.ON, run), Block.UPDATE_ALL);
-        MachineRecipe now = run ? be.recipe : null;
+        be.hold = run ? HOLD : ready ? Math.max(0, be.hold - 1) : 0;
+        boolean on = be.hold > 0;
+        if (state.getValue(MachineBlock.ON) != on) sl.setBlock(pos, state.setValue(MachineBlock.ON, on), Block.UPDATE_ALL);
+        MachineRecipe now = on ? be.recipe : null;
         if (now != be.shown) {
             be.shown = now;
             if (now != null) sl.sendBlockUpdated(pos, be.getBlockState(), be.getBlockState(), Block.UPDATE_CLIENTS);

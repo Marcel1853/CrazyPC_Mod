@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.enet;
 
+import de.marcel1853.crazypc.core.PowerGate;
 import de.marcel1853.crazypc.conduit.PowerUser;
 import de.marcel1853.crazypc.security.Security;
 import de.marcel1853.crazypc.station.DeviceMenu;
@@ -199,9 +200,11 @@ public class RadioBlockEntity extends BlockEntity implements PeripheralProvider,
         if (ticks % 40 == 0 && mailbox.size() > 0 && isActive()) mailbox.deliver(this, sl.getGameTime());
     }
 
+    private final PowerGate gate = new PowerGate();
+
     private boolean take(int amount) {
         int have = energy.getAmountAsInt();
-        if (have < amount) return false;
+        if (!gate.ready(have, amount, energy.getCapacityAsInt())) return false;
         energy.set(have - amount);
         return true;
     }

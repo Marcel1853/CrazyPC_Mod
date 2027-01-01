@@ -62,7 +62,7 @@ public class SuitCharger extends StationBlockEntity implements DevicePanel {
             }
             percent = Suit.percent(chest);
         }
-        setLamp(loading);
+        setCalmLamp(loading);
     }
 
     @Override

@@ -6,6 +6,12 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 1.1.2027 – Flackernde Blöcke (nächstes Update)
+
+- [x] **Kohlegenerator:** Bei vollem Speicher ging er neben einem laufenden Mahlwerk ständig an und aus. Er läuft jetzt drei Sekunden nach, auch die Anzeige im Fenster. Spieltest `generator_ruhig`
+- [x] **Knapper Strom oder kurze Schübe:** Maschinen, Pumpe, Be- und Entlader, Rüstungs-Ladestation und Bahnsteigschiene leuchten kurz nach
+- [x] **Chunk-Anker, Funkgeräte, GPS-Station:** Nach einem Stromausfall starten sie erst mit Vorrat für fünf Sekunden, vorher luden sie Chunks ständig neu (`core/PowerGate`). Spieltest `strom_knapp`
+
 ## 1.1.2027 – Version 0.2.0
 
 - [x] Auf CurseForge, `master`, `1.21.1` und im GitHub-Wiki

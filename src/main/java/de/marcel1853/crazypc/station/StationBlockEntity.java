@@ -69,6 +69,15 @@ public abstract class StationBlockEntity extends BlockEntity implements Peripher
         return (ServerLevel) level;
     }
 
+    private long lampUntil;
+
+    /** Lampe mit drei Sekunden Nachleuchten, für Geräte, die in kurzen Schüben arbeiten: sonst flackert sie. */
+    protected void setCalmLamp(boolean on) {
+        long now = server().getGameTime();
+        if (on) lampUntil = now + 60;
+        setLamp(now < lampUntil);
+    }
+
     protected void setLamp(boolean on) {
         BlockState s = getBlockState();
         if (level != null && s.getValue(StationBlock.ON) != on) level.setBlock(worldPosition, s.setValue(StationBlock.ON, on), Block.UPDATE_CLIENTS);

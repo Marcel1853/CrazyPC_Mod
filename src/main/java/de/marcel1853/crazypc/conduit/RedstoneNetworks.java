@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
  * Redstone-Leitung: Das stärkste Signal (0–15), das an einem Anschluss mit „aufnehmen“ ankommt, liegt im ganzen Netz an
  * und wird an jedem Anschluss mit „ausgeben“ abgegeben. Damit sich ein Netz nicht selbst am Leben hält, schweigt es beim
  * Ablesen, und Signale aus Staub oder einem gewöhnlichen Block kommen um 1 schwächer an.
+ * Anschlüsse mit Mini-PC gehören nicht zum Netz, sie schaltet nur der Computer: {@link RedstoneController}.
  */
 public final class RedstoneNetworks {
     private RedstoneNetworks() {
@@ -23,6 +24,9 @@ public final class RedstoneNetworks {
 
     /** Netz, das gerade abgelesen wird: Seine Leitungen geben so lange kein Signal ab. */
     private static WiredNetworks.@Nullable Net reading;
+
+    /** Leitungsblock, dessen Eingang gerade gelesen wird. */
+    private static @Nullable ConduitBlockEntity silent;
 
     /** Arbeitet der Block von sich aus mit Redstone? Nur daran schließt sich die Leitung von selbst an. */
     static boolean usesRedstone(BlockState s) {
@@ -35,14 +39,23 @@ public final class RedstoneNetworks {
 
     /** Signal, das die Leitung an ihrer Seite d abgibt. */
     static int output(BlockGetter level, BlockPos pos, Direction d) {
-        if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity c) || c.signalPower() == 0) return 0;
-        if (reading != null && reading == c.redstoneNet) return 0;
-        boolean gives = (ConduitGeometry.blocked(c.blocked(), c.slotOf(ConduitTypes.REDSTONE), d) & ConduitGeometry.NO_INSERT) == 0;
-        return gives && c.accepted(ConduitTypes.REDSTONE, d) ? c.signalPower() : 0;
+        if (!(level.getBlockEntity(pos) instanceof ConduitBlockEntity c) || c == silent || !c.has(ConduitTypes.REDSTONE)) return 0;
+        int slot = c.slotOf(ConduitTypes.REDSTONE);
+        ConnectorSettings set = c.settings(slot, d);
+        int power = set.controller() ? set.power : reading != null && reading == c.redstoneNet ? 0 : c.signalPower();
+        boolean gives = power > 0 && (ConduitGeometry.blocked(c.blocked(), slot, d) & ConduitGeometry.NO_INSERT) == 0;
+        return gives && c.accepted(ConduitTypes.REDSTONE, d) ? power : 0;
+    }
+
+    /** Starkes Signal, das durch den Block hindurch weiterwirkt. Mit Mini-PC nicht an Redstone-Blöcken: Sonst löst ein Crafter den nächsten daneben mit aus. */
+    static int direct(BlockGetter level, BlockPos pos, Direction d) {
+        boolean only = level.getBlockEntity(pos) instanceof ConduitBlockEntity c && c.has(ConduitTypes.REDSTONE) && c.settings(c.slotOf(ConduitTypes.REDSTONE), d).controller();
+        return only && usesRedstone(level.getBlockState(pos.relative(d))) ? 0 : output(level, pos, d);
     }
 
     /** Jeden Tick je Bündel; rechnet nur, wenn sich am Netz oder an einem Nachbarn etwas geändert hat (und einmal pro Sekunde). */
     static void tick(ServerLevel level, BlockPos pos, ConduitBlockEntity c) {
+        c.redstone.tick(level);
         WiredNetworks.Net net = WiredNetworks.net(level, pos, ConduitTypes.REDSTONE);
         boolean check = net.leader() == pos.asLong() && (level.getGameTime() + pos.asLong()) % 20 == 0;
         if (net == c.redstoneNet && !c.redstoneDirty && !check) return;
@@ -84,15 +97,32 @@ public final class RedstoneNetworks {
         try {
             for (WiredNetworks.Link l : net.links()) {
                 if ((l.rights() & WiredNetworks.EXTRACT) == 0 || !level.isLoaded(l.pos())) continue;
-                BlockState s = level.getBlockState(l.pos());
-                int got = level.getSignal(l.pos(), l.side().getOpposite());
-                if (s.is(Blocks.REDSTONE_WIRE) || !s.isSignalSource()) got--;
-                best = Math.max(best, got);
+                ConduitBlockEntity c = member(level, l.conduit().asLong());
+                if (c == null || !c.settings(l.slot(), l.side().getOpposite()).controller()) best = Math.max(best, signal(level, l.pos(), l.side().getOpposite()));
             }
         } finally {
             reading = before;
         }
         return best;
+    }
+
+    /** Signal des Blocks n in Richtung d; aus Staub oder einem gewöhnlichen Block um 1 schwächer. */
+    private static int signal(ServerLevel level, BlockPos n, Direction d) {
+        BlockState s = level.getBlockState(n);
+        int got = level.getSignal(n, d);
+        return Math.max(0, s.is(Blocks.REDSTONE_WIRE) || !s.isSignalSource() ? got - 1 : got);
+    }
+
+    /** Signal, das der Block an Seite d in die Leitung gibt, ohne das eigene mitzulesen. */
+    static int input(ServerLevel level, ConduitBlockEntity c, Direction d) {
+        BlockPos n = c.getBlockPos().relative(d);
+        if (!level.isLoaded(n)) return 0;
+        silent = c;
+        try {
+            return signal(level, n, d);
+        } finally {
+            silent = null;
+        }
     }
 
     static void wakeAll(ServerLevel level, ConduitBlockEntity c) {

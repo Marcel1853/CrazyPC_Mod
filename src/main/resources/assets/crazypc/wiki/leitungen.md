@@ -64,6 +64,32 @@ Die **Redstoneleitung** bringt ein Signal beliebig weit, ohne dass es schwächer
 - Staub und gewöhnliche Blöcke geben ihr Signal um 1 schwächer an die Leitung ab. So hält es sich nicht selbst am Leben.
 - Liegt sie mit anderen Leitungen in einem Block, schaltet ihr Signal deren Anschlüsse mit *mit Signal* oder *ohne Signal*.
 
+### Einzeln schalten mit Mini-PC
+Ein **Mini-PC** im Anschluss der Redstoneleitung gehört nur dem Computer. So löst du in einer ganzen Reihe Crafter genau einen aus, alles in derselben Leitung.
+1. Leg durch denselben Leitungsblock auch ein Netzwerkkabel zum Computer.
+2. Klick mit dem Schraubenschlüssel auf den Anschluss und steck den Mini-PC in den grünen Platz.
+
+```lua
+local r = peripheral.find("redstone_conduit")
+r.setName("crafter_1", "Bretter")
+r.pulse("Bretter")               -- kurzes Signal, nur hier
+r.setOutput("redstone_lamp_1", true)  -- an, bis du es ausschaltest
+print(r.getInput("lever_1"))     -- Signal vom Block
+```
+
+| Funktion | Wirkung |
+|---|---|
+| `getPlaces()` | alle Anschlüsse: `{name, block, input, output, canInput, canOutput}` |
+| `setName("crafter_1", "Bretter")` | eigener Name |
+| `setOutput(name, an)`, `setAnalogOutput(name, stärke)` | Signal an, aus oder mit Stärke 0 bis 15 |
+| `pulse(name[, sekunden])` | kurzes Signal, ohne Angabe 0,1 Sekunden |
+| `getInput(name)`, `getAnalogInput(name)` | Signal vom Block |
+| `getOutput(name)`, `getAnalogOutput(name)` | was gerade ausgegeben wird |
+
+- Beim Schalten geht statt eines Namens auch `"*"` für alle oder eine Liste wie `{"crafter_1", "crafter_2"}`.
+- Ändert sich ein Eingang, kommt das Ereignis `redstone` mit dem Gerätenamen.
+- Anschlüsse **ohne** Mini-PC arbeiten wie immer mit dem gemeinsamen Signal der Leitung.
+
 ## Leitungen verstecken
 Eine **Fassade** lässt Leitungen wie einen normalen Block aussehen. Darauf kann man auch laufen.
 

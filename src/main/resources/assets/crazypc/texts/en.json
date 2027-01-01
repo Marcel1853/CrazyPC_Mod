@@ -2030,5 +2030,17 @@
   "Wie die Taste des Erz-Sensors. Braucht GPS-Empfang": "Like the key of the ore scanner. Needs GPS reception",
   "Rüstung: Zustand": "Armor: Status",
   "Strom und Leben in Prozent, Hunger von 20 und Schildpunkte": "Power and health in percent, food out of 20 and shield points",
-  "Leben %": "Health %"
+  "Leben %": "Health %",
+  "An dieser Redstone-Leitung gibt es keinen Anschluss mit Mini-PC namens „": "This redstone conduit has no connector with a mini PC called “",
+  "Nur der Computer schaltet": "Only the computer switches",
+  "Mini-PC: einzeln schalten": "Mini PC: switch separately",
+  "Mini-PC: Diesen Anschluss schaltet und liest nur noch der Computer. Dazu braucht es ein Netzwerkkabel im selben Block": "Mini PC: Only the computer switches and reads this connector. It needs a network cable in the same block",
+  "Redstoneleitung: schalten": "Redstone Conduit: Switch",
+  "Schaltet einen Anschluss mit Mini-PC, die anderen bleiben, wie sie sind. * = alle": "Switches one connector with a mini PC, the others stay as they are. * = all",
+  "Redstoneleitung: Impuls": "Redstone Conduit: Pulse",
+  "Kurzes Signal an einem Anschluss mit Mini-PC, zum Beispiel für einen Crafter. * = alle": "Short signal at a connector with a mini PC, for example for a crafter. * = all",
+  "Redstoneleitung: lesen": "Redstone Conduit: Read",
+  "Liegt an diesem Anschluss mit Mini-PC ein Signal an?": "Is there a signal at this connector with a mini PC?",
+  "Redstoneleitung": "Redstone Conduit",
+  "Anschluss": "Connector"
 }

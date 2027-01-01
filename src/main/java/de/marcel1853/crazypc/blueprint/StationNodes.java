@@ -99,6 +99,22 @@ final class StationNodes {
                 .in("geraet", "Item-Pipe", PinType.TEXT, "").in("item", "Gegenstand", PinType.TEXT, "*").out("zahl", "Anzahl", PinType.NUMBER)
                 .expr((c, n, o) -> "(function(d, i) return d and d.count(i) or 0 end)(" + device(c, n, "geraet", "item_pipe") + ", " + c.in(n, "item") + ")");
 
+        lib.def("ac_rsline_set", "Redstoneleitung: schalten", Category.ACTION, "Schaltet einen Anschluss mit Mini-PC, die anderen bleiben, wie sie sind. * = alle")
+                .execIn().in("geraet", "Redstoneleitung", PinType.TEXT, "").in("name", "Anschluss", PinType.TEXT, "crafter_1").in("an", "An", PinType.BOOL, "true").execOut("then", "")
+                .gen((c, n) -> {
+                    c.line("do local d = " + device(c, n, "geraet", "redstone_conduit") + " if d then d.setOutput(" + c.in(n, "name") + ", " + c.in(n, "an") + ") end end");
+                    c.flow(n, "then");
+                });
+        lib.def("ac_rsline_pulse", "Redstoneleitung: Impuls", Category.ACTION, "Kurzes Signal an einem Anschluss mit Mini-PC, zum Beispiel für einen Crafter. * = alle")
+                .execIn().in("geraet", "Redstoneleitung", PinType.TEXT, "").in("name", "Anschluss", PinType.TEXT, "crafter_1").in("sekunden", "Sekunden", PinType.NUMBER, "0.1").execOut("then", "")
+                .gen((c, n) -> {
+                    c.line("do local d = " + device(c, n, "geraet", "redstone_conduit") + " if d then d.pulse(" + c.in(n, "name") + ", " + c.in(n, "sekunden") + ") end end");
+                    c.flow(n, "then");
+                });
+        lib.def("da_rsline_get", "Redstoneleitung: lesen", Category.DATA, "Liegt an diesem Anschluss mit Mini-PC ein Signal an?")
+                .in("geraet", "Redstoneleitung", PinType.TEXT, "").in("name", "Anschluss", PinType.TEXT, "lever_1").out("an", "An", PinType.BOOL)
+                .expr((c, n, o) -> "(function(d, a) return d ~= nil and d.getInput(a) end)(" + device(c, n, "geraet", "redstone_conduit") + ", " + c.in(n, "name") + ")");
+
         lib.def("da_plant", "Kraftwerk lesen", Category.DATA, "Wert eines Kraftwerks der Mod Powah, z. B. generation, temperature, fuel oder running")
                 .in("geraet", "Kraftwerk", PinType.TEXT, "").in("wert", "Wert", PinType.TEXT, "generation").out("ergebnis", "Wert", PinType.VALUE)
                 .expr((c, n, o) -> "(function(d, w) return d and d.getStatus()[w] end)(" + device(c, n, "geraet", "power_plant") + ", " + c.in(n, "wert") + ")");

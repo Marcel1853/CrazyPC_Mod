@@ -31,6 +31,9 @@ public final class ConnectorSettings {
     public boolean deny;
     /** Auch Verzauberung, Name und Schaden müssen stimmen. */
     public boolean exact;
+    /** Redstone-Leitung mit Mini-PC: Signal, das der Computer ausgibt, Ende eines Impulses (Spielzeit, 0 = keiner) und zuletzt gelesenes Signal. */
+    int power, input = -1;
+    long until;
 
     boolean isDefault() {
         return redstone == Redstone.ALWAYS && spread == Spread.ROUND_ROBIN && !deny && !exact && items.stream().allMatch(ItemStack::isEmpty);
@@ -55,9 +58,9 @@ public final class ConnectorSettings {
         return items.get(COMPUTER).is(ModItems.PIPE_COMPUTER.get());
     }
 
-    /** Platz, in den das Item gehört: {@link #UPGRADE}, bei Item-Pipes auch {@link #COMPUTER}, sonst −1. */
+    /** Platz, in den das Item gehört: {@link #UPGRADE}, bei Items und Redstone auch {@link #COMPUTER}, sonst −1. */
     public static int partSlot(int type, ItemStack stack) {
-        return tier(stack) > 0 ? UPGRADE : type == ConduitTypes.ITEMS && stack.is(ModItems.PIPE_COMPUTER.get()) ? COMPUTER : -1;
+        return tier(stack) > 0 ? UPGRADE : (type == ConduitTypes.ITEMS || type == ConduitTypes.REDSTONE) && stack.is(ModItems.PIPE_COMPUTER.get()) ? COMPUTER : -1;
     }
 
     /** Stufe des Upgrades 1–3, 0 = keines. */
@@ -101,6 +104,7 @@ public final class ConnectorSettings {
         out.putInt("Spread", spread.ordinal());
         out.putBoolean("Deny", deny);
         out.putBoolean("Exact", exact);
+        if (power > 0 && until == 0) out.putInt("Power", power);
         de.marcel1853.crazypc.port.ContainerHelper.saveAllItems(out, items);
     }
 
@@ -110,6 +114,7 @@ public final class ConnectorSettings {
         s.spread = Spread.values()[Math.floorMod(in.getIntOr("Spread", 0), 4)];
         s.deny = in.getBooleanOr("Deny", false);
         s.exact = in.getBooleanOr("Exact", false);
+        s.power = Math.floorMod(in.getIntOr("Power", 0), 16);
         de.marcel1853.crazypc.port.ContainerHelper.loadAllItems(in, s.items);
         if (s.items.get(UPGRADE).is(ModItems.PIPE_COMPUTER.get())) s.items.set(COMPUTER, s.items.set(UPGRADE, ItemStack.EMPTY));   // bis 0.0.2 ein gemeinsamer Platz
         return s;

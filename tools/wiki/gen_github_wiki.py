@@ -1,6 +1,7 @@
 """Macht aus dem Wiki der Mod das GitHub-Wiki: Englisch und Deutsch, mit Seitenleiste und Bildern aus eigenen Texturen.
 
-Aufruf im Projektordner: python3 tools/wiki/gen_github_wiki.py <geklontes Wiki>
+Aufruf im Projektordner: python3 tools/wiki/gen_github_wiki.py <geklontes Wiki> [<Projektordner der Fassung 1.21.1>]
+Mit dem zweiten Ordner kommen auch Seiten hinein, die es nur in 1.21.1 gibt (Mod Create).
 Das Wiki klonen: git clone git@github.com:Marcel1853/CrazyPC_Mod.wiki.git
 Von Hand nichts im GitHub-Wiki ändern: Der nächste Lauf überschreibt alle Seiten. Quelle ist assets/crazypc/wiki.
 """
@@ -17,6 +18,8 @@ OUT = os.path.abspath(sys.argv[1])
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.abspath("src/main/resources")
 A = os.path.join(RES, "assets/crazypc/")
+# Inhaltsverzeichnis mit allen Seiten; was es in dieser Fassung nicht gibt, steht dort
+EXTRA = os.path.join(os.path.abspath(sys.argv[2]), "src/main/resources/assets/crazypc/") if len(sys.argv) > 2 else A
 RAW = "https://raw.githubusercontent.com/wiki/Marcel1853/CrazyPC_Mod/"
 sys.path.insert(0, os.path.abspath("tools/assets"))
 import preview_model as pm
@@ -37,7 +40,7 @@ ALERT = {"Tipp": "TIP", "Tip": "TIP", "Hinweis": "NOTE", "Note": "NOTE", "Achtun
 
 def index(t):
     cats, pages = [], {}
-    for line in open(A + "wiki/" + t["dir"] + "index.txt", encoding="utf-8"):
+    for line in open(EXTRA + "wiki/" + t["dir"] + "index.txt", encoding="utf-8"):
         line = line.strip()
         if line.startswith("## "):
             cats.append((line[3:], []))
@@ -105,6 +108,8 @@ def icon(name):
 
 
 ICONS = {}
+# Items aus Minecraft selbst, ohne Bild
+VANILLA = {"minecraft:elytra": "Elytra"}
 
 
 def items(line, lang):
@@ -114,7 +119,7 @@ def items(line, lang):
         ns, name = i.split(":")
         if ns == "crazypc" and name not in ICONS:
             ICONS[name] = icon(name)
-        title = lang.get(f"item.{ns}.{name}") or lang.get(f"block.{ns}.{name}")
+        title = lang.get(f"item.{ns}.{name}") or lang.get(f"block.{ns}.{name}") or VANILLA.get(i)
         assert title, "kein Name für " + i
         img = f'<img src="{RAW}images/{name}.png" width="48" alt=""><br>' if ICONS.get(name) else ""
         cells.append(f'<td align="center" valign="bottom">{img}<sub>{title}</sub></td>')
@@ -173,7 +178,10 @@ def build(key, t, all_names):
     partner = all_names["de" if key == "en" else "en"]
     order = list(pages)
     for i, p in enumerate(order):
-        text = open(A + "wiki/" + t["dir"] + p + ".md", encoding="utf-8").read()
+        here = os.path.exists(A + "wiki/" + t["dir"] + p + ".md")
+        text = open((A if here else EXTRA) + "wiki/" + t["dir"] + p + ".md", encoding="utf-8").read()
+        if not here:
+            text = ("> Hinweis: Diese Seite gilt nur für Minecraft 1.21.1.\n\n" if key == "de" else "> Note: This page only applies to Minecraft 1.21.1.\n\n") + text
         if p == "start":                                    # Bedienung des Ingame-Wikis passt hier nicht
             assert t["skip"] in text
             text = re.sub(re.escape(t["skip"]) + r"\n.*?(?=\n## )", "", text, flags=re.S)

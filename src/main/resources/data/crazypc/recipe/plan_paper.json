@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:blue_dye",
+    "Q": "minecraft:paper"
+  },
+  "pattern": [
+    "QQQ",
+    "QBQ",
+    "QQQ"
+  ],
+  "result": {
+    "id": "crazypc:plan_paper",
+    "count": 8
+  }
+}

@@ -103,6 +103,7 @@ Geht auch direkt am Text: `name:upper()` ist dasselbe wie `string.upper(name)`. 
 | `coroutine.status(co)` | Zustand: "suspended", "running", "dead" |
 | `coroutine.running()` | laufende Koroutine |
 | `coroutine.wrap(funktion)` | Koroutine als Funktion |
+| `coroutine.close(co)` | wartende Koroutine beenden und ihren Platz freigeben |
 | `coroutine.isyieldable()` | darf hier pausiert werden? |
 
 ## unicode – Schriftzeichen

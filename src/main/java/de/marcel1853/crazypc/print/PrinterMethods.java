@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.print;
 import static de.marcel1853.crazypc.Lang.tr;
 import static de.marcel1853.crazypc.lua.Args.*;
 
+import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.PixelBuffer;
 import de.marcel1853.crazypc.computer.Terminal;
@@ -59,7 +60,7 @@ final class PrinterMethods {
         });
         BlockMethods.main(m, c, "copy", a -> ret(p.add(scanned(p), optInt(a, 0, "copy", 1))));
         BlockMethods.main(m, c, "getNumber", a -> ret((double) p.number()));
-        BlockMethods.main(m, c, "getPaper", a -> ret((double) p.paper()));
+        BlockMethods.main(m, c, "getPaper", a -> p.paper() == 0 ? ret(0.0) : ret((double) p.paper(), p.box.getItem(Printer.PAPER).is(ModItems.PLAN_PAPER.get()) ? "plan" : "paper"));
         BlockMethods.main(m, c, "getInk", a -> {
             if (arg(a, 0) != null) {
                 int bit = checkInt(a, 0, "getInk");

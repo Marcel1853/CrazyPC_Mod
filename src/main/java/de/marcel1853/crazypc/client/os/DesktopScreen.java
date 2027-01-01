@@ -11,6 +11,7 @@ import de.marcel1853.crazypc.config.OsSettings;
 import de.marcel1853.crazypc.network.ComputerActionPayload;
 import de.marcel1853.crazypc.network.FsRequestPayload;
 import de.marcel1853.crazypc.network.FsResponsePayload;
+import de.marcel1853.crazypc.network.ModNetwork;
 import net.minecraft.client.gui.Font;
 import de.marcel1853.crazypc.port.GuiGraphicsExtractor;
 import de.marcel1853.crazypc.port.CharacterEvent;
@@ -42,8 +43,9 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     final BlueprintApp blueprint = new BlueprintApp(this);
     final PaintApp paint = new PaintApp(this);
     final WikiApp wiki = new WikiApp(this);
+    final PlansApp plans = new PlansApp(this);
     final SettingsApp settings = new SettingsApp(this);
-    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, paint, wiki, settings);
+    final List<OsApp> apps = List.of(editor, files, terminal, system, blueprint, paint, plans, wiki, settings);
     final DeviceList devices = new DeviceList(this);
     private Shell shell;
     private OsSettings.Style shown;
@@ -87,6 +89,12 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
     }
 
     void request(int op, String path, String arg, Consumer<FsResponsePayload> callback) {
+        // Was nicht ins Paket passt, würde die Verbindung zum Server trennen
+        String problem = path.length() > 256 ? tr("Der Name ist zu lang") : arg.length() > ModNetwork.MAX_FILE ? tr("Datei ist zu groß für den Editor") : null;
+        if (problem != null) {
+            callback.accept(new FsResponsePayload(computer.pos, computer.slot, 0, op, path, false, problem, List.of()));
+            return;
+        }
         int req = nextReq++;
         pending.put(req, callback);
         ClientPacketDistributor.sendToServer(new FsRequestPayload(computer.pos, computer.slot, req, op, path, arg));
@@ -112,10 +120,15 @@ public class DesktopScreen extends de.marcel1853.crazypc.port.PortScreen impleme
         else editor.open(path);
     }
 
-    /** Startet ein Programm in der Shell und zeigt das Terminal. */
-    void run(String path) {
+    /** Startet eine Datei als Programm; die Anführungszeichen erlauben Leerzeichen im Namen. */
+    void runFile(String path) {
         if (path.endsWith(".bp")) path = path.substring(0, path.length() - 3) + ".lua";
-        send(ComputerActionPayload.RUN, 0, 0, 0, "/" + path);
+        run("\"/" + path + "\"");
+    }
+
+    /** Gibt eine Befehlszeile in die Shell ein und zeigt das Terminal. */
+    void run(String command) {
+        send(ComputerActionPayload.RUN, 0, 0, 0, command);
         show(terminal);
     }
 

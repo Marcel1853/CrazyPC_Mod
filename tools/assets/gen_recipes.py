@@ -65,11 +65,15 @@ def machine(kind, name, items, count=1, time=100, result=None):
 
 
 # ================ Rohstoffe ================
+for src, xp in (("raw_materials", 1.0), ("ores", 1.0), ("dusts", 0.7)):                          # Titan schmilzt nur im Schmelzofen
+    kind = {"raw_materials": "raw", "ores": "ore", "dusts": "dust"}[src]
+    write(f"titanium_ingot_from_{kind}_blasting", {"type": M + "blasting", "cookingtime": 200, "category": "misc", "experience": xp,
+                                                   "ingredient": f"#c:{src}/titanium", "result": res("titanium_ingot", 1)})
 for m in ("tin", "silver", "nickel"):
     smelt(f"{m}_ingot_from_raw", f"#c:raw_materials/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_ore", f"#c:ores/{m}", f"{m}_ingot", 0.7)
     smelt(f"{m}_ingot_from_dust", f"#c:dusts/{m}", f"{m}_ingot")
-for m in ("tin", "silver", "nickel"):                                                          # Nuggets wie bei Eisen und Gold
+for m in ("tin", "silver", "nickel", "titanium"):                                              # Nuggets wie bei Eisen und Gold
     shaped(f"{m}_ingot_from_nuggets", ["QQQ", "QQQ", "QQQ"], result=f"{m}_ingot", category="misc", Q=f"#c:nuggets/{m}")
     shapeless(f"{m}_nugget", [f"#c:ingots/{m}"], 9)
 for m in ("iron", "copper", "gold"):
@@ -78,7 +82,7 @@ smelt("silicon", "#c:dusts/quartz", "silicon")
 smelt("rubber", "rubber_resin", "rubber", 0.2, blast=False)
 
 # ---- Mahlwerk: verdoppelt Erze
-for m in ("iron", "copper", "gold", "tin", "silver", "nickel"):
+for m in ("iron", "copper", "gold", "tin", "silver", "nickel", "titanium"):
     machine("crusher", f"{m}_dust", [(f"#c:raw_materials/{m}", 1)], 2, 160)
 machine("crusher", "coal_dust", [(M + "coal", 1)], 2, 80)
 machine("crusher", "coal_dust_from_charcoal", [(M + "charcoal", 1)], 2, 80, "coal_dust")
@@ -87,6 +91,7 @@ machine("crusher", "quartz_dust_from_sand", [("#minecraft:sand", 4)], 1, 160, "q
 
 # ---- Presse
 machine("press", "iron_plate", [(M + "iron_ingot", 1)], 1, 80)
+machine("press", "titanium_plate", [("#c:ingots/titanium", 1)], 1, 160)
 machine("press", "copper_wire", [(M + "copper_ingot", 1)], 3, 80)
 machine("press", "solder", [("#c:ingots/tin", 1)], 4, 80)
 machine("press", "plastic_sheet", [("plastic_granulate", 1)], 1, 60)
@@ -151,6 +156,7 @@ shaped("usb_stick_2", ["SHS", " Q "], Q="usb_stick_1", category="misc")
 shaped("usb_stick_3", ["DHD", " Q "], Q="usb_stick_2", category="misc")
 for t in (1, 2, 3):
     machine("assembler", f"interface_stick_{t}", [(f"usb_stick_{t}", 1), ("H", t), (str(t), 1)], 1, 120 + 80 * t)
+machine("assembler", "plan_stick", [("usb_stick_3", 1), ("3", 2), ("H", 8), ("D", 4)], 1, 600)
 
 # ================ Computer und Zubehör ================
 shaped("computer", ["EEE", "EgE", "P1P"])
@@ -196,6 +202,7 @@ shaped("security_card", ["EHE", "EWE"], 4)
 shapeless("dimension_shard", ["O", M + "amethyst_shard", M + "amethyst_shard", M + "amethyst_shard"], 4)
 
 shaped("printer", ["EgE", "KpK", "P1P"])
+shaped("plan_paper", ["QQQ", "QBQ", "QQQ"], 8, category="misc", Q=M + "paper", B=M + "blue_dye")
 shaped("phone", ["ENE", "KHK", "E1E"])
 shaped("accelerator", ["HDH", "W2W", "PKP"])
 shaped("tablet", ["EgE", "WHW", "EQE"], Q="radio_modem")
@@ -204,6 +211,9 @@ shaped("rail_switch", ["KpK", "TRT", "P1P"], T=M + "rail")
 shaped("rail_sensor", ["WgW", "KTK", "P1P"], T=M + "rail")
 shaped("rail_stop", ["PpP", "KTK", "P1P"], T=M + "rail")
 shaped("rail_signal", ["PgP", "WHW", " I "])
+shaped("rail_crossing", ["g I", "HpI", "P1P"])
+shaped("ticket_machine", ["EgE", "HTK", "P1P"], T=M + "chest")
+shaped("ticket_gate", ["H E", "gpg", "P1P"])
 
 # ---- Elektrische Züge: brauchen Nickel; in den Einstellungen abschaltbar
 extra = {"neoforge:conditions": [{"type": "crazypc:trains_enabled"}]}
@@ -279,6 +289,24 @@ shaped("robot_battery", ["ESE", "X1X", "ESE"])
 shaped("robot_radio", ["ELE", "H1H", "ESE"])
 shaped("robot_chunks", ["EYE", "H3H", "ESE"], Y=M + "ender_eye")
 shaped("robot_sensor", ["EQE", "H1H", "ESE"], Q=M + "spyglass")
+
+# ================ Rüstung: aus Netherit-Rüstung aufgewertet, dazu 17 Panzerplatten, also 34 Titan und 17 Diamanten ================
+def upgrade(name, items):
+    """Formlos; Verzauberungen und Name des Rüstungsteils bleiben. Buchstaben aus KEY oder Item-Namen."""
+    write(name, {"type": X + "upgrade", "category": "equipment", "ingredients": [full(KEY.get(i, i)) for i in items], "result": res(name, 1)})
+
+
+machine("assembler", "armor_plate", [("#c:plates/titanium", 2), ("#c:ingots/nickel", 1), ("E", 2), ("D", 1)], 1, 300)
+upgrade("visor_helmet", [M + "netherite_helmet"] + ["armor_plate"] * 3 + ["H", "g", "2", "K", "K"])
+upgrade("suit_chestplate", [M + "netherite_chestplate"] + ["armor_plate"] * 5 + ["3", "power_cell", "cpu_2"])
+upgrade("suit_leggings", [M + "netherite_leggings"] + ["armor_plate"] * 5 + ["2", "K", "K"])
+upgrade("suit_boots", [M + "netherite_boots"] + ["armor_plate"] * 4 + ["1", "p", "K", "K"])
+shaped("helmet_screen", ["PHP", "WQW", "ESE"], Q="advanced_monitor")
+upgrade("screen_helmet", ["visor_helmet", "helmet_screen"])
+for name, a, b in (("night", M + "golden_carrot", "g"), ("warner", M + "bell", "H"), ("scanner", M + "spyglass", "O"), ("magnet", M + "lodestone", "X"),
+                   ("shield", M + "shield", "D"), ("speed", M + "sugar", "p"), ("jump", M + "rabbit_foot", "p"), ("locker", M + "ender_chest", "H")):
+    shaped("suit_" + name, ["TAT", "B2B", "ESE"], T="titanium_plate", A=a, B=full(b))
+shaped("suit_charger", ["EWE", "XQX", "P2P"], Q="power_cell")
 
 # Rezepte, die es hier nicht mehr gibt, verschwinden; Holz bleibt
 for old in glob.glob(os.path.join(OUT, "*.json")):

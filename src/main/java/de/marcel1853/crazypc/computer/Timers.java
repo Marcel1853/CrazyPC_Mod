@@ -12,7 +12,7 @@ final class Timers {
 
     int start(double seconds) {
         int id = nextId.getAndIncrement();
-        left.put(id, Math.max(1, (int) Math.round(seconds * 20)));
+        left.put(id, (int) Math.clamp(Math.round(seconds * 20), 1L, (long) Integer.MAX_VALUE));
         return id;
     }
 
@@ -31,7 +31,7 @@ final class Timers {
                 left.remove(t.getKey());
                 done.accept(t.getKey());
             } else {
-                t.setValue(n);
+                left.replace(t.getKey(), t.getValue(), n);   // nicht setValue: Das würde einen gerade abgebrochenen Timer wieder eintragen
             }
         }
     }

@@ -54,7 +54,7 @@ teile.label = part{
   draw = function(self, p, x, y, t, bg)
     p:clear(x, y, self.w, self.h, bg)
     local s = tostring(self.text)
-    local dx = self.align == "center" and math.max(0, (self.w - #s) // 2) or self.align == "right" and math.max(0, self.w - #s) or 0
+    local dx = self.align == "center" and math.max(0, (self.w - unicode.width(s)) // 2) or self.align == "right" and math.max(0, self.w - unicode.width(s)) or 0
     p:text(x + dx, y, s, self.color or t.text, self.w)
   end,
 }
@@ -71,7 +71,7 @@ teile.button = part{
     local c = self.disabled and t.panel or self.down and t.line or self.color or t.raised
     p:box((x - 1) * p.cw + 1, (y - 1) * p.ch + 1, self.w * p.cw, self.h * p.ch, c, self.h > 1 and 5 or 3)
     local s = tostring(self.text)
-    p:text(x + math.max(0, (self.w - #s) // 2), y + (self.h - 1) // 2, s, self.disabled and t.muted or t.text, self.w)
+    p:text(x + math.max(0, (self.w - unicode.width(s)) // 2), y + (self.h - 1) // 2, s, self.disabled and t.muted or t.text, self.w)
   end,
   press = function(self) self:set{down = true} end,
   drag = function(self, m) self:set{down = m.inside} end,
@@ -108,7 +108,7 @@ local function slide(self, m)
   local p = self.app.painter
   local len = self.vertical and self.h * p.ch or self.w * p.cw
   local pos = self.vertical and len - 1 - m.py or m.px
-  change(self, self.min + (self.max - self.min) * math.max(0, math.min(1, (pos - 1) / (len - 3))))
+  change(self, self.min + (self.max - self.min) * math.max(0, math.min(1, (pos - 1) / math.max(1, len - 3))))
 end
 
 teile.slider = part{
@@ -178,7 +178,7 @@ teile.knob = part{
     gpu.drawLine(x1, y1, x2, y2, t.handle)
     local s = (self.text ~= "" and self.text .. " " or "") .. math.floor(self.value * 100 + 0.5) / 100
     s = s:gsub("%.0$", "")
-    p:text(x + math.max(0, (self.w - #s) // 2), y + self.h - 1, s, t.text, self.w)
+    p:text(x + math.max(0, (self.w - unicode.width(s)) // 2), y + self.h - 1, s, t.text, self.w)
   end,
   press = function(self, m) turn(self, m, false) end,
   drag = function(self, m) turn(self, m, true) end,
@@ -194,6 +194,7 @@ teile.list = part{
   end,
   draw = function(self, p, x, y, t)
     p:clear(x, y, self.w, self.h, t.panel)
+    self.first = math.max(1, math.min(#self.items - self.h + 1, self.first))   -- die Liste kann kürzer geworden sein
     for i = 0, self.h - 1 do
       local n = self.first + i
       if self.items[n] ~= nil then

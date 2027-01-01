@@ -30,10 +30,12 @@ public final class NodeLibrary {
         BlockNodes.add(this);
         WebNodes.add(this);
         StationNodes.add(this);
+        CreateNodes.add(this);
         OfficeNodes.add(this);
         RailNodes.add(this);
         TrainNodes.add(this);
         RobotNodes.add(this);
+        SuitNodes.add(this);
         lua();
     }
 

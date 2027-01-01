@@ -39,6 +39,7 @@ Links und rechts meint immer die Sicht des Roboters. Im Fenster siehst du ihn vo
 | links und rechts | Werkzeug oder Modul |
 | hinten | Modul |
 | unten links | Speichermedium mit `robot.lua` |
+| rechts unten am Roboter | [Bauplan](drucker) |
 | 16 Fächer | alles andere |
 
 Das Werkzeug hängt sichtbar an seiner Seite. Module:
@@ -58,6 +59,7 @@ Steck ein Medium ins Laufwerk eines Computers und hol dir ein Programm darauf:
 | `roboter neu tunnel` | gräbt einen Gang, kommt zurück und leert sich in die Kiste |
 | `roboter neu baum` | pflanzt Setzlinge, fällt die Bäume und legt das Holz in die Kiste |
 | `roboter neu funk` | lässt sich fernsteuern und schickt Daten zurück |
+| `roboter neu bau` | baut den eingesteckten Bauplan auf |
 
 Beim Tunnel und bei der Baumfarm steht er mit dem Rücken direkt vor einer Kiste. Der Baum braucht vor ihm einen Block Erde. Oben in jeder Datei stehen die Einstellungen, zum Beispiel die Länge des Tunnels. Ändern darfst du natürlich alles.
 
@@ -70,6 +72,7 @@ Beim Tunnel und bei der Baumfarm steht er mit dem Rücken direkt vor einer Kiste
 | eine Drehung | 10 FE |
 | einen Block abbauen oder zuschlagen | 60 FE |
 | setzen, aufheben oder an die Kiste gehen | 10 FE |
+| nach Bauplan setzen | 30 FE je Block |
 | Blöcke suchen | 20 FE je Block Umkreis |
 | Funkmodul | 5 FE/t je Modul |
 | Chunk-Loader-Modul | 10 FE/t |
@@ -116,6 +119,7 @@ if n then print(n .. " Stück abgelegt") else print(grund) end
 |---|---|
 | `robot.put("front", 16)` | legt bis zu 16 Stück aus dem gewählten Fach in die Kiste |
 | `robot.take("up", 16)` | nimmt bis zu 16 Stück aus der Kiste |
+| `robot.take("up", 16, "stone")` | nimmt nur Stein |
 | `robot.drop()` | wirft das gewählte Fach vor sich auf den Boden |
 | `robot.collect()` | hebt alles auf, was rundherum liegt |
 
@@ -175,6 +179,30 @@ if erze and erze[1] then
 end
 ```
 Mit dem **Sensor-Modul** findet `robot.scan` Blöcke bis 8 weit, die nächsten zuerst. `front`, `right` und `up` sagen, wie viele Blöcke es nach vorn, rechts und oben sind, negative Zahlen zeigen in die andere Richtung. `robot.getEntities(16, "monster")` findet Monster, mit `"animal"` sind es Tiere und mit `"item"` herumliegende Items. Spieler verrät er nicht.
+
+## Nach Bauplan bauen
+1. [Druck einen Bauplan](drucker), nimm ihn in die Hand und setz das Hologramm mit Rechtsklick fest.
+2. Stell eine Kiste mit dem Material neben den Bauplatz und den Roboter davor, mit dem Gesicht zur Kiste. Ein Stromkabel oder eine Powercell daneben lädt ihn zwischendurch auf.
+3. Steck den Bauplan in den Roboter, auf den blauen Platz rechts unten. Wo was hingehört, steht auf dem Blatt.
+4. Leg ihm mit `roboter neu bau` das Programm auf sein Medium und drück **Start**.
+
+Das Programm ist mit Absicht einfach und langsam. Es baut Schicht für Schicht von unten nach oben und holt Nachschub aus der Kiste. Fehlt Material, lässt es die Blöcke aus und sagt am Ende, was gefehlt hat. Leg es nach und starte neu, dann holt es sie nach. Ist über einer Lücke schon etwas gebaut, versucht er es von den Seiten und von unten. Kommt er gar nicht heran, steht der Ort im Tab „Probleme“.
+
+Schneller geht es mit einem eigenen Programm:
+```lua
+local plan = robot.getPlan()
+print(plan.name, plan.width, plan.height, plan.length)
+for _, b in ipairs(robot.getPlanLayer(1)) do
+  print(b.x, b.z, b.displayName)
+end
+local ok, grund = robot.build("down")
+if not ok then print(grund) end
+```
+- `robot.getPlan()` sagt auch, wo der Roboter gerade steht: `x`, `y` und `z` zählen im Bauplan ab 1. Nach Osten wird `x` größer, nach Süden `z`.
+- `robot.getPlanLayer(1)` liefert, was in der untersten Schicht noch fehlt. In `items` steht das Material: `b.items["minecraft:stone"]`. Damit kannst du auch dein eigenes Lager anbinden.
+- `robot.build("down")` setzt den Block, der dort hingehört, richtig gedreht und mit Material aus allen Fächern. Mit `robot.build("down", 2)` reicht er zwei Blöcke weit.
+
+Er verbraucht echtes Material. Blöcke, die es nur im Kreativmodus gibt, lässt er aus.
 
 ## Unterwegs wach bleiben
 Mit dem **Chunk-Loader-Modul** fährt er auch dort weiter, wo gerade kein Spieler ist. Es arbeitet nur, solange das Programm läuft und Strom da ist, und zählt wie ein Gerät zu deiner Grenze für Chunk-Loader. Ist sie erreicht, steht es in den Logs.

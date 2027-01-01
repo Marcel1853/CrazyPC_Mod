@@ -56,6 +56,11 @@ public final class FileSystem {
             throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         }
 
+        /** Benennt auf demselben Datenträger um; false = geht hier nicht, dann wird kopiert und gelöscht. */
+        default boolean rename(String from, String to) {
+            return false;
+        }
+
         default long freeSpace() {
             return 0;
         }
@@ -98,7 +103,8 @@ public final class FileSystem {
                 if (c < 32 || "\"*:<>?|".indexOf(c) >= 0) continue;
                 clean.append(c);
             }
-            if (!clean.isEmpty()) parts.add(clean.toString());
+            String c = clean.toString();
+            if (!c.isEmpty() && !c.equals(".") && !c.equals("..")) parts.add(c);
         }
         return String.join("/", parts);
     }
@@ -231,7 +237,7 @@ public final class FileSystem {
         to = sanitize(to);
         if (!exists(from)) throw new LuaError("/" + from + tr(": Datei nicht gefunden"));
         if (exists(to)) throw new LuaError("/" + to + tr(": Datei existiert bereits"));
-        if (to.equals(from) || to.startsWith(from + "/")) throw new LuaError(tr("Kann nicht in sich selbst kopieren"));
+        if (from.isEmpty() || to.equals(from) || to.startsWith(from + "/")) throw new LuaError(tr("Kann nicht in sich selbst kopieren"));
         copyRec(from, to);
     }
 
@@ -291,6 +297,11 @@ public final class FileSystem {
     }
 
     public void move(String from, String to) {
+        from = sanitize(from);
+        to = sanitize(to);
+        if (from.isEmpty() || mounts.containsKey(from) || isReadOnly(from)) throw new LuaError("/" + from + tr(": Zugriff verweigert"));
+        Resolved a = resolve(from), b = resolve(to);
+        if (a.mount == b.mount && exists(from) && !exists(to) && !to.startsWith(from + "/") && a.mount.rename(a.sub, b.sub)) return;
         copy(from, to);
         delete(from);
     }

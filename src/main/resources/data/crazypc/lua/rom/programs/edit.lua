@@ -83,10 +83,13 @@ end
 
 local function save()
   if readOnly then status = tr("Datei ist schreibgeschützt."); return false end
-  local f = fs.open(path, "w")
-  if not f then status = tr("Speichern fehlgeschlagen."); return false end
-  for i, l in ipairs(lines) do f.write(l); if i < #lines then f.write("\n") end end
-  f.close()
+  -- Bei voller Festplatte darf der Editor nicht abstürzen, sonst ist der Text weg
+  local ok, err = pcall(function()
+    local f = assert(fs.open(path, "w"))
+    f.write(table.concat(lines, "\n"))
+    f.close()
+  end)
+  if not ok then status = tr("Speichern fehlgeschlagen.") .. " " .. tostring(err); return false end
   modified = false
   status = tr("Gespeichert.")
   return true
@@ -100,6 +103,21 @@ local function insert(text)
   modified = true
 end
 
+local function paste(text)
+  if readOnly then return end
+  local first = true
+  for part in (text:gsub("\r", ""):gsub("\t", "  ") .. "\n"):gmatch("(.-)\n") do
+    if not first then
+      local l = lines[cy]
+      lines[cy] = l:sub(1, cx - 1)
+      table.insert(lines, cy + 1, l:sub(cx))
+      cy, cx = cy + 1, 1
+    end
+    first = false
+    insert(part)
+  end
+end
+
 term.clear()
 term.setCursorBlink(true)
 redraw()
@@ -109,13 +127,14 @@ while true do
   if ev == "terminate" then break
   elseif ev == "key" then
     if p1 == keys.leftCtrl or p1 == keys.rightCtrl then ctrl = true
+    elseif p1 == keys.rightAlt then ctrl = false   -- AltGr kommt unter Windows als Strg+Alt
     elseif ctrl and p1 == keys.s then save()
     elseif ctrl and p1 == keys.q then break
     elseif ctrl and p1 == keys.r then
       if save() then
         term.setCursorBlink(false)
         term.clear(); term.setCursorPos(1, 1)
-        shell.run(path)
+        shell.run('"/' .. path .. '"')
         print(tr("\nZurück zum Editor mit beliebiger Taste."))
         os.pullEvent("key")
         ctrl = false
@@ -168,7 +187,7 @@ while true do
     clampScroll()
     redraw()
   elseif ev == "paste" then
-    insert(p1)
+    paste(p1)
     clampScroll()
     redraw()
   elseif ev == "term_resize" then

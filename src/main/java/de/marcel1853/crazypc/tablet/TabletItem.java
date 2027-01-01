@@ -207,4 +207,9 @@ public class TabletItem extends de.marcel1853.crazypc.port.PortItem {
         tip.accept(Component.translatable("tooltip.crazypc.tablet_charge", (TabletBattery.get(stack) * 100L + TabletBattery.CAPACITY - 1) / TabletBattery.CAPACITY)
                 .withStyle(ChatFormatting.GRAY));
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        SEEN.clear();
+    }
 }

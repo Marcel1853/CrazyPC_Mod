@@ -74,11 +74,13 @@ final class UnitViewers {
     /** Schickt allen das Bild; wer weggegangen ist, fällt aus der Liste. */
     void send(ServerLevel level) {
         if (ids.isEmpty()) return;
-        TerminalPayload payload = UnitStats.payload(unit, false, false), look = UnitStats.payload(unit, false, true);
+        TerminalPayload[] made = new TerminalPayload[2];   // zum Bedienen und nur zum Ansehen; erst packen, wenn es jemand braucht
         ids.removeIf(id -> {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
             if (p == null || p.level() != level || !RemoteConsoles.stillWatching(p, unit.getBlockPos())) return true;
-            PacketDistributor.sendToPlayer(p, Security.allowed(p, unit.getBlockPos()) ? payload : look);
+            int look = Security.allowed(p, unit.getBlockPos()) ? 0 : 1;
+            if (made[look] == null) made[look] = UnitStats.payload(unit, false, look == 1);
+            PacketDistributor.sendToPlayer(p, made[look]);
             return false;
         });
     }

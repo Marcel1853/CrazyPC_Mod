@@ -1,0 +1,44 @@
+{
+  "parent": "crazypc:suit",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "crazypc:visor_helmet",
+              "crazypc:screen_helmet"
+            ]
+          },
+          {
+            "items": "crazypc:suit_chestplate"
+          },
+          {
+            "items": "crazypc:suit_leggings"
+          },
+          {
+            "items": "crazypc:suit_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:screen_helmet"
+    },
+    "title": {
+      "translate": "advancements.crazypc.suit_full.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.suit_full.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

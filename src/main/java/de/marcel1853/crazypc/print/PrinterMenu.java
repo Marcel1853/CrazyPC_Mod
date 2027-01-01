@@ -47,7 +47,7 @@ public class PrinterMenu extends de.marcel1853.crazypc.port.PortMenu {
             public boolean mayPlace(ItemStack stack) {
                 if (printer != null) return printer.fits(index, stack);
                 return switch (index) {   // Client: grobe Vorauswahl, der Server entscheidet
-                    case Printer.PAPER -> stack.is(net.minecraft.world.item.Items.PAPER);
+                    case Printer.PAPER -> Printer.isPaper(stack);
                     case Printer.INK -> PrintInk.color(stack) != null && PrintInk.color(stack) != net.minecraft.world.item.DyeColor.WHITE;
                     case Printer.SCAN -> stack.is(de.marcel1853.crazypc.core.init.ModItems.PRINTOUT.get());
                     default -> false;
@@ -65,7 +65,7 @@ public class PrinterMenu extends de.marcel1853.crazypc.port.PortMenu {
                     case STATE -> p.state();
                     case MISSING -> p.missing();
                     case NUMBER -> p.number();
-                    case FLAGS -> (p.faxes() ? 1 : 0) | (mine ? 2 : 0);
+                    case FLAGS -> (p.faxes() ? 1 : 0) | (mine ? 2 : 0) | (p.plan() ? 4 : 0);
                     case WAITING -> p.waiting();
                     case MESSAGE -> p.message;
                     default -> p.ink.level[i - INKS];
@@ -104,6 +104,11 @@ public class PrinterMenu extends de.marcel1853.crazypc.port.PortMenu {
 
     public boolean faxes() {
         return (data.get(FLAGS) & 1) != 0;
+    }
+
+    /** Wartet als Nächstes ein Bauplan? */
+    public boolean plan() {
+        return (data.get(FLAGS) & 4) != 0;
     }
 
     public boolean mine() {

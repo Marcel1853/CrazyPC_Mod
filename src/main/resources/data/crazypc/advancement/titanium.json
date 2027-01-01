@@ -1,0 +1,31 @@
+{
+  "parent": "crazypc:nickel",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:raw_titanium"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:raw_titanium"
+    },
+    "title": {
+      "translate": "advancements.crazypc.titanium.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.titanium.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -24,7 +24,7 @@ import java.util.Map;
 
 /** Zeichnet das {@link Hologram}: fehlende Blöcke bläulich durchsichtig, rot, wo etwas anderes im Weg steht. */
 final class HologramRenderer {
-    private static final int FREE = 0xA8E4FF, BLOCKED = 0xFF5A4D;
+    static final int FREE = 0xA8E4FF, BLOCKED = 0xFF5A4D;
 
     private HologramRenderer() {
     }
@@ -45,7 +45,7 @@ final class HologramRenderer {
             pose.translate(g.at().getX() + 0.5 - eye.x, g.at().getY() + 0.5 - eye.y, g.at().getZ() + 0.5 - eye.z);
             pose.scale(size, size, size);
             pose.translate(-0.5f, -0.5f, -0.5f);
-            for (BakedQuad q : models.computeIfAbsent(g.state(), HologramRenderer::quads)) {
+            for (BakedQuad q : models.computeIfAbsent(g.state(), s -> quads(s, 63))) {
                 out.putBulkData(pose.last(), q, (c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f, alpha, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             pose.popPose();
@@ -73,10 +73,11 @@ final class HologramRenderer {
         pose.popPose();
     }
 
-    private static List<BakedQuad> quads(BlockState state) {
+    /** Flächen eines Blocks; sides = Seiten, die zu sehen sind, als Bits. */
+    static List<BakedQuad> quads(BlockState state, int sides) {
         BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
         List<BakedQuad> out = new ArrayList<>(model.getQuads(state, null, RandomSource.create(0)));
-        for (Direction d : Direction.values()) out.addAll(model.getQuads(state, d, RandomSource.create(0)));
+        for (Direction d : Direction.values()) if ((sides >> d.ordinal() & 1) != 0) out.addAll(model.getQuads(state, d, RandomSource.create(0)));
         return out;
     }
 }

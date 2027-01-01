@@ -19,6 +19,8 @@ import java.util.Arrays;
  */
 final class PrintInk {
     static final int COLORS = 16, MAX = 512;
+    /** Bedarf eines Bauplans: jede Farbe aus ihrem eigenen Tank, Mischen gilt nicht. */
+    private static final int PURE = 1 << COLORS, PLAN = PURE | (1 << COLORS) - 2;
     /** Weniger Punkte als das sind nur Übergänge und zählen nicht. */
     private static final int MIN_DOTS = 32;
     /** Mischung je Farbe in der Reihenfolge von {@link DyeColor}; leer = Grundfarbe. */
@@ -61,6 +63,7 @@ final class PrintInk {
 
     /** Farben einer Seite als Bits. */
     static int needs(Level level, ItemStack page) {
+        if (page.has(ModComponents.PLAN.get())) return PLAN;
         int[] dots = new int[COLORS];
         MapItemSavedData data = page.has(DataComponents.MAP_ID) ? level.getMapData(page.get(DataComponents.MAP_ID)) : null;
         if (data != null) for (byte b : data.colors) {
@@ -91,6 +94,7 @@ final class PrintInk {
         for (int i = 0; i < COLORS; i++) {
             if ((needs >> i & 1) == 0) continue;
             if (left[i] > 0) left[i]--;
+            else if ((needs & PURE) != 0) return i;
             else mixed |= 1 << i;
         }
         for (int i = 0; i < COLORS; i++) if ((mixed >> i & 1) != 0 && !take(i, left)) return i;

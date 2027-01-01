@@ -38,6 +38,11 @@ public final class GpsTablet {
                 : Component.translatable("message.crazypc.gps_rough", f.x(), f.y(), f.z(), f.error());
     }
 
+    /** Position über Sender, die offen oder im eigenen Funknetz des Spielers senden; null ohne Empfang. */
+    public static GpsNetwork.@Nullable Fix fix(ServerPlayer p) {
+        return GpsNetwork.locate(p.serverLevel(), p.position(), g -> receives(p, g));
+    }
+
     /** Offen gesendet oder im eigenen Funknetz des Spielers. */
     private static boolean receives(ServerPlayer p, GpsConsoleBlockEntity g) {
         var nets = GpsNetwork.nets(g);

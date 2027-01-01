@@ -1,0 +1,18 @@
+{
+  "type": "crazypc:upgrade",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:netherite_helmet",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:armor_plate",
+    "crazypc:microchip",
+    "minecraft:glass_pane",
+    "crazypc:circuit_board_2",
+    "crazypc:small_parts",
+    "crazypc:small_parts"
+  ],
+  "result": {
+    "id": "crazypc:visor_helmet"
+  }
+}

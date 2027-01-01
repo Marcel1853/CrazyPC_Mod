@@ -56,6 +56,18 @@ public abstract class ComputerIO {
         this.host = host;
     }
 
+    /** Sein Block ist entladen; Geräte in anderen Chunks vergessen ihn dann (siehe Attachments). */
+    private volatile boolean gone;
+
+    public boolean isGone() {
+        return gone;
+    }
+
+    public void unload() {
+        gone = true;
+        ((Computer) this).killThread();
+    }
+
     public abstract boolean isOn();
 
     public abstract void queueEvent(Object... ev);

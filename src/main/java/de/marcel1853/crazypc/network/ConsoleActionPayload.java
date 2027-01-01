@@ -5,6 +5,7 @@ import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.block.RemoteConsoles;
 import de.marcel1853.crazypc.block.ServerList;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.security.Security;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -26,7 +27,7 @@ public record ConsoleActionPayload(BlockPos pos, int id, int action) implements 
     public static final int ALL = -1;
 
     static void handle(ConsoleActionPayload p, IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer player) || !RemoteConsoles.nearConsole(player, p.pos())) return;
+        if (!(ctx.player() instanceof ServerPlayer player) || !RemoteConsoles.nearConsole(player, p.pos()) || !Security.allowed(player, p.pos())) return;
         if (p.id() == ALL) {
             if (!ServerList.advanced(player.level(), p.pos()) || p.action() == ServerList.OPEN) return;
             for (Computer c : ServerList.computers(player.level(), p.pos())) ServerList.act(c, p.action());

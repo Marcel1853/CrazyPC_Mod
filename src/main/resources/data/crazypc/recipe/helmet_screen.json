@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:advanced_monitor",
+    "S": "#c:ingots/silver",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PHP",
+    "WQW",
+    "ESE"
+  ],
+  "result": {
+    "id": "crazypc:helmet_screen"
+  }
+}

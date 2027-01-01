@@ -122,8 +122,10 @@ final class GpsTests {
             h.assertTrue(GpsTablet.text(p) != null, "eigenes Netz fehlt auf dem Tablet");
             radio.setNet("");
             h.assertTrue(GpsTablet.text(p) != null, "offenes Netz fehlt auf dem Tablet");
+            h.assertTrue(SuitModuleTests.scan(p) == null, "Erz-Sensor sucht trotz Empfang nicht: " + SuitModuleTests.scan(p));
             be.getComputer().shutdown();
             h.assertTrue(GpsNetwork.nets(desk).isEmpty() && GpsTablet.text(p) == null, "Empfang ohne sendenden Computer");
+            h.assertTrue("message.crazypc.suit_no_gps".equals(SuitModuleTests.scan(p)), "Erz-Sensor ohne GPS");
             p.discard();
             // ganze Welt, egal wie weit; der Nether zählt einzeln
             Vec3 far = new Vec3(2_000_000, 64, -2_000_000);

@@ -57,10 +57,13 @@ drucker | Drucker und Fax | crazypc:printer
 telefon | Telefon | crazypc:phone
 tablet | Tablet | crazypc:tablet
 roboter | Roboter | crazypc:robot
+ruestung | Technik-Rüstung | crazypc:screen_helmet
 beschleuniger | Rechen-Beschleuniger | crazypc:accelerator
 eisenbahn | Eisenbahn | crazypc:rail_signal
 zuege | Elektrische Züge (Beta) | crazypc:locomotive
+fahrscheine | Fahrscheine | crazypc:ticket_machine
 powah | Kraftwerke (Mod Powah) | crazypc:power_cell
+create | Maschinen (Mod Create) | minecraft:clock
 ## CrazyOS
 crazyos | Desktop und Apps | crazypc:computer
 blueprint | Blueprint-Editor | crazypc:cpu_3

@@ -180,6 +180,9 @@ public final class ModBlocks {
             BLOCKS.registerBlock("sensor_station", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.SensorStation::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> POWER_METER =
             BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> SUIT_CHARGER =
+            BLOCKS.registerBlock("suit_charger", de.marcel1853.crazypc.suit.SuitChargerBlock::new,
+                    p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.station.StationBlock.ON) ? 9 : 0));
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> MICROPHONE =
             BLOCKS.registerBlock("microphone", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.microphone.MicrophoneBlockEntity::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> MICROPHONE_STAND =
@@ -204,6 +207,19 @@ public final class ModBlocks {
     public static final DeferredBlock<de.marcel1853.crazypc.rail.RailStopBlock> RAIL_STOP = BLOCKS.registerBlock("rail_stop", de.marcel1853.crazypc.rail.RailStopBlock::new, ModBlocks::rail);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> RAIL_SIGNAL =
             BLOCKS.registerBlock("rail_signal", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.rail.RailSignal::new, false), p -> machine(p).lightLevel(s -> 4));
+
+    /** Bahnübergang und die unsichtbare Sperre unter seinem geschlossenen Balken. */
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailCrossingBlock> RAIL_CROSSING =
+            BLOCKS.registerBlock("rail_crossing", de.marcel1853.crazypc.rail.RailCrossingBlock::new, p -> machine(p).lightLevel(s -> 4));
+    public static final DeferredBlock<de.marcel1853.crazypc.rail.RailCrossingArmBlock> RAIL_CROSSING_ARM =
+            BLOCKS.registerBlock("rail_crossing_arm", de.marcel1853.crazypc.rail.RailCrossingArmBlock::new, p -> p.strength(-1.0f, 3600000.0f).noOcclusion()
+                    .noLootTable().randomTicks());
+
+    /** Ticketautomat und Ticketschranke. */
+    public static final DeferredBlock<de.marcel1853.crazypc.ticket.TicketMachineBlock> TICKET_MACHINE =
+            BLOCKS.registerBlock("ticket_machine", de.marcel1853.crazypc.ticket.TicketMachineBlock::new, p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.station.StationBlock.ON) ? 6 : 0));
+    public static final DeferredBlock<de.marcel1853.crazypc.ticket.TicketGateBlock> TICKET_GATE =
+            BLOCKS.registerBlock("ticket_gate", de.marcel1853.crazypc.ticket.TicketGateBlock::new, p -> machine(p).lightLevel(s -> 4));
 
     private static BlockBehaviour.Properties rail(BlockBehaviour.Properties p) {
         return p.noCollission().strength(0.7f).sound(SoundType.METAL);

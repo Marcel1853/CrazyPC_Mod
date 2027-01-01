@@ -154,8 +154,9 @@ public final class Security {
 
     private static void onUse(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !guarded(event.getLevel().getBlockState(event.getPos()))) return;
-        // Vor einem Türschloss steht gerade jemand ohne Rechte – ob er hineindarf, entscheidet das Schloss selbst
-        if (event.getLevel().getBlockState(event.getPos()).getBlock() instanceof de.marcel1853.crazypc.door.DoorLockBlock) return;
+        // Vor Türschloss, Ticketautomat und Ticketschranke stehen gerade Leute ohne Rechte – was sie dürfen, entscheidet das Gerät selbst
+        var block = event.getLevel().getBlockState(event.getPos()).getBlock();
+        if (block instanceof de.marcel1853.crazypc.door.DoorLockBlock || block instanceof de.marcel1853.crazypc.ticket.TicketMachineBlock || block instanceof de.marcel1853.crazypc.ticket.TicketGateBlock) return;
         if (ownLock(player, event.getPos())) return;
         if (!allowed(player, event.getPos())) {
             event.setCanceled(true);
@@ -174,9 +175,10 @@ public final class Security {
 
     private static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !guarded(event.getState())) return;
-        boolean own = !(player.level().getBlockEntity(event.getPos()) instanceof SecurityBlockEntity s) || s.mayManage(player);
-        if (ownLock(player, event.getPos())) return;
-        if (own && BridgeAccess.mayBreak(player, event.getPos()) && allowed(player, event.getPos())) return;
+        BlockPos pos = de.marcel1853.crazypc.ticket.TicketMachineBlock.base(event.getState(), event.getPos());
+        boolean own = !(player.level().getBlockEntity(pos) instanceof SecurityBlockEntity s) || s.mayManage(player);
+        if (ownLock(player, pos)) return;
+        if (own && BridgeAccess.mayBreak(player, pos) && allowed(player, pos)) return;
         deny(player);
         event.setCanceled(true);
     }

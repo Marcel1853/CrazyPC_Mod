@@ -53,7 +53,26 @@ final class NetTests {
         h.assertTrue(de.marcel1853.crazypc.gametest.PortTests.be(h, new BlockPos(3, 1, 2), ConduitBlockEntity.class).slotOf(red) == 3, "Rot allein nicht auf Platz 4");
         h.assertTrue(!alone.canAdd(yellow) && !alone.add(yellow), "Gelb passt neben Limette");
         h.assertTrue(alone.add(red), "Rot passt nicht neben Limette");
+        chunkGrenze(h);
         h.succeed();
+    }
+
+    /** Leitung an der Chunkgrenze: Kommt der Nachbarchunk dazu, wird das Netz neu gesucht, bei einem fernen nicht. */
+    private static void chunkGrenze(GameTestHelper h) {
+        var level = h.getLevel();
+        BlockPos p = h.absolutePos(new BlockPos(3, 1, 3)).above(30);
+        p = new BlockPos(p.getX() | 15, p.getY(), p.getZ());
+        level.setBlockAndUpdate(p, ModBlocks.CONDUIT.get().defaultBlockState());
+        ((ConduitBlockEntity) level.getBlockEntity(p)).add(RED);
+        WiredNetworks.reachable(level, p.below(), false);
+        long before = WiredNetworks.version();
+        int cx = p.getX() >> 4, cz = p.getZ() >> 4;
+        WiredNetworks.chunkChanged(level, new net.minecraft.world.level.ChunkPos(cx + 9, cz));
+        boolean far = WiredNetworks.version() != before;
+        WiredNetworks.chunkChanged(level, new net.minecraft.world.level.ChunkPos(cx + 1, cz));
+        boolean next = WiredNetworks.version() != before;
+        level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+        h.assertTrue(!far && next, "Netz neu gesucht: ferner Chunk " + far + ", Nachbarchunk " + next);
     }
 
     /** Zwei Computer über ein rotes Kabel: Nachricht senden und empfangen, Lautsprecher am Kabel als "speaker_N" sichtbar. */

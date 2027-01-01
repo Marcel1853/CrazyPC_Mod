@@ -30,7 +30,8 @@ final class Lexer {
     Lexer(String src, String chunk) {
         this.src = src;
         this.chunk = chunk;
-        if (src.startsWith("#")) { // Shebang-Zeile überspringen
+        if (src.startsWith("\uFEFF")) pos = 1;   // unsichtbare Kennung, die manche Windows-Editoren voranstellen
+        if (src.startsWith("#", pos)) { // Shebang-Zeile überspringen
             while (pos < src.length() && src.charAt(pos) != '\n') pos++;
         }
     }
@@ -211,7 +212,7 @@ final class Lexer {
             int s = pos;
             while (pos < src.length() && Character.digit(src.charAt(pos), 16) >= 0) pos++;
             if (s == pos) throw error("malformed number near '" + src.substring(start, pos) + "'");
-            number = (double) Long.parseUnsignedLong(src.substring(s, pos), 16);
+            number = new java.math.BigInteger(src.substring(s, pos), 16).doubleValue();
             return;
         }
         while (pos < src.length() && (Character.isDigit(src.charAt(pos)) || src.charAt(pos) == '.')) pos++;
@@ -225,6 +226,16 @@ final class Lexer {
             number = Double.parseDouble(s);
         } catch (NumberFormatException e) {
             throw error("malformed number near '" + s + "'");
+        }
+    }
+
+    /** Schriftzeichen zu einer Hexadezimalzahl; -1 = keins. */
+    private static int codePoint(String hex) {
+        try {
+            int cp = Integer.parseInt(hex, 16);
+            return Character.isValidCodePoint(cp) ? cp : -1;
+        } catch (NumberFormatException e) {
+            return -1;
         }
     }
 
@@ -264,6 +275,13 @@ final class Lexer {
                             pos++;
                         }
                         sb.append((char) v);
+                    }
+                    case 'u' -> {
+                        int end = src.indexOf('}', pos);
+                        int cp = ch(1) == '{' && end > pos + 2 && end <= pos + 10 ? codePoint(src.substring(pos + 2, end)) : -1;
+                        if (cp < 0) throw error("invalid escape sequence '\\u'");
+                        sb.appendCodePoint(cp);
+                        pos = end + 1;
                     }
                     case 'z' -> {
                         pos++;

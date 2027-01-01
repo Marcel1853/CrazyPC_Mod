@@ -355,7 +355,7 @@ public final class ComputerUnit implements ComputerHost {
 
     /** Block entladen: nur den Lua-Thread beenden, der Zustand bleibt gespeichert. */
     public void unload() {
-        if (computer != null) computer.killThread();
+        if (computer != null) computer.unload();
     }
 
     /** Block abgebaut oder Einschub entnommen: herunterfahren. */
@@ -364,8 +364,14 @@ public final class ComputerUnit implements ComputerHost {
         if (computer != null) computer.killThread();
     }
 
+    /** Vor dem ersten Tick zählt der gespeicherte Stand: Ein Chunk am Rand wird oft geladen und wieder gespeichert, ohne zu ticken. */
     public boolean isOn() {
-        return computer != null ? computer.isOn() || resumeIn > 0 : wasOn;
+        return computer != null ? computer.isOn() || resumeIn > 0 || firstTick && wasOn : wasOn;
+    }
+
+    /** Oberflächen und Apps, die hier benutzbar sind; ohne Freispielen (Einstellung) sind es alle. */
+    public int installed() {
+        return de.marcel1853.crazypc.config.CrazyConfig.interfacesLocked() ? interfaces : Interfaces.EVERYTHING;
     }
 
     public void save(ValueOutput out) {

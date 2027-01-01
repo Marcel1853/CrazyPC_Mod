@@ -6,6 +6,10 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 
 > **Mit KI erstellt.** Große Teile von Code, Texturen, Modellen, Texten und Vorführ-Programmen wurden mit **Claude Opus 5.6** von Anthropic über Claude Code erzeugt. Ideen, Anleitung und Testen im Spiel: Marcel1853.
 
+| Video auf Deutsch | Video auf Englisch |
+| --- | --- |
+| [![Video auf Deutsch](docs/veroeffentlichung/screenshots/video_de.jpg)](https://www.youtube.com/watch?v=2q5qIR76G6k) | [![Video auf Englisch](docs/veroeffentlichung/screenshots/video_en.jpg)](https://www.youtube.com/watch?v=n-1LTMpAe60) |
+
 ![Blöcke](docs/veroeffentlichung/screenshots/blocks.png)
 
 ## Was drin ist
@@ -15,10 +19,14 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **Netzwerke**: farbige Leitungen, Switch, Router, Funkbrücke, Netzwerkspeicher, Funk
 - **Geräte für Programme**: Drucker, Telefon, Tablet, Chat-Gerät, Sensor-Station, Stromzähler, Kartenleser, Nummernpad und mehr
 - **Roboter**, der fährt, gräbt, baut und Gesichter zeigt, programmiert in Lua oder mit Blueprint-Bausteinen und per Funk gesteuert
+- **Technik-Rüstung** mit Modulen, eigenen Programmen und einem Bildschirmhelm, der Gesichter zeigt
+- **Baupläne**: Bauwerke drucken, als Hologramm hinstellen, vom Roboter aufbauen lassen
 - **GPS**-Bodenstationen für Computer, Roboter und Tablets
 - **Tastaturen** am Computer, am Kabel oder per Funk, mit Maus für eigene Spiele
 - **Eisenbahn**: Weiche, Gleismelder, Halteschiene und Signal für normale Schienen, alles steuert dein Programm
 - **Elektrische Züge** (Beta, in den Einstellungen abschaltbar): eine Lok zum Selberfahren und eine Automatik-Lok, die dein eigenes `train.lua` ausführt, in sechs Formen mit sechs Waggons, mit Bahnhöfen, Fahrplan, Zugleitstelle, Beladern und Stromschienen
+- **Bahnübergang und Fahrscheine**: Schranken, Ticketautomat und Ticketschranke
+- **Create** (freiwillig, nur 1.21.1): Maschinen, Anzeigen und Züge auslesen und steuern
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
 
 ![Roboter](docs/veroeffentlichung/galerie/11_robots.jpg)
@@ -42,7 +50,7 @@ Die Programme sind Beispiele zum Abgucken: ein Spiel im Stil von Flappy Bird, Vi
 | **26.3** | 26.3.0.113 oder neuer | 25 |
 | **1.21.1** | 21.1.80 oder neuer | 21 |
 
-Beide Versionen können dasselbe; nur das Regal aus Gummibaumholz fehlt in 1.21.1, weil es dort in Minecraft noch keine Regale gibt. Installiere die passende Datei auf Client und Server. JEI und Simple Voice Chat werden unterstützt, sind aber nicht nötig.
+Beide Versionen können dasselbe; nur das Regal aus Gummibaumholz fehlt in 1.21.1, weil es dort in Minecraft noch keine Regale gibt, und die Create-Anbindung gibt es nur dort. Installiere die passende Datei auf Client und Server. JEI und Simple Voice Chat werden unterstützt, sind aber nicht nötig.
 
 Die elektrischen Züge sind noch **Beta**. Sichere deine Welt vor einem Update. Erze und Gummibäume entstehen nur in neu erzeugten Chunks.
 

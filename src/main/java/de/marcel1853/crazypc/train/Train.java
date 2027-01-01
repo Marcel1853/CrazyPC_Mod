@@ -4,6 +4,7 @@ import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModTrains;
 import de.marcel1853.crazypc.rail.RailStop;
 import de.marcel1853.crazypc.rail.Track;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,9 +27,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * So bleibt der Abstand immer gleich, und in Weichen folgt jeder Wagen der Lok. Alles nur auf dem Server-Thread.
  */
 public final class Train {
-    /** Höchsttempo in Blöcken je Tick, normal und auf der Schnellfahrschiene. */
-    public static final double SPEED = 0.6, FAST = 1.2;
-    static final double BRAKE = 0.03;
+    /** Höchsttempo in Blöcken je Tick: Stromschiene und normale Gleise, Schnellfahrschiene. */
+    public static final double SPEED = 0.3, FAST = 0.6;
+    static final double BRAKE = 0.015;
     public static final int MAX_WAGONS = 12;
     /** Lücke zwischen zwei Fahrzeugen und ihre halben Längen; Waggons sind so lang wie die Lok. */
     private static final double GAP = 0.2, LOCO_HALF = 0.8, CART_HALF = 0.625;
@@ -52,6 +53,8 @@ public final class Train {
     private int missing;
     Stop stop = Stop.FREE;
     double free;
+    /** Chunks der Schienen, die die Lok zuletzt vor sich gesehen hat. */
+    private final LongOpenHashSet view = new LongOpenHashSet();
     /** Bahnhof, vor dem die Lok gerade bremst. */
     @Nullable StationRail ahead;
 
@@ -84,6 +87,14 @@ public final class Train {
 
     public int direction() {
         return dir;
+    }
+
+    /** Alle Chunks, die der Zug zum Fahren braucht: unter ihm und bis zum Ende seines Bremswegs. */
+    LongOpenHashSet chunks() {
+        LongOpenHashSet out = new LongOpenHashSet(view);
+        out.add(TrainChunks.key(loco.blockPosition()));
+        if (path != null) for (TrainPath.Piece p : path.pieces) out.add(TrainChunks.key(p.pos()));
+        return out;
     }
 
     boolean onTrack() {
@@ -138,10 +149,11 @@ public final class Train {
         double want = TrainSwitch.on() ? loco.driver.want(level) : 0;
         if (want > 0 && !loco.pay(want, wagons.size())) want = 0;
         look(level, speed * speed / (2 * BRAKE) + 3);
-        double top = level.getBlockState(path.railAt(pos)).is(ModTrains.FAST_RAIL.get()) ? want : Math.min(want, SPEED);
+        boolean slow = !level.getBlockState(path.railAt(pos)).is(ModTrains.FAST_RAIL.get());
+        double top = slow ? Math.min(want, SPEED) : want;
         double allowed = free < 0.005 ? 0 : Math.max(0.02, Math.sqrt(2 * BRAKE * free));
-        if (speed > top) speed = Math.max(top, speed - (loco.driver.hard() ? BRAKE : BRAKE / 3));
-        else speed = Math.min(top, speed + 0.024 / (1 + wagons.size() * 0.2));
+        if (speed > top) speed = Math.max(top, speed - (loco.driver.hard() || slow && speed > SPEED ? BRAKE : BRAKE / 3));
+        else speed = Math.min(top, speed + 0.012 / (1 + wagons.size() * 0.2));
         speed = Math.min(speed, allowed);
         double step = Math.min(speed, Math.max(0, free));
         pos += dir * step;
@@ -190,6 +202,7 @@ public final class Train {
     private void look(ServerLevel level, double far) {
         stop = Stop.FREE;
         free = far;
+        view.clear();
         List<TrainPath.Piece> known = new ArrayList<>(path.pieces);
         if (dir < 0) {
             java.util.Collections.reverse(known);
@@ -200,6 +213,7 @@ public final class Train {
         int i = 0;
         TrainPath.Piece p = known.getFirst();
         while (at < far + edge) {
+            view.add(TrainChunks.key(p.pos()));
             double middle = at + p.length() / 2;
             if (middle > -0.01 && middle < free) {
                 if (level.getBlockEntity(p.pos()) instanceof RailStop r && r.blocks(loco)) halt(Stop.RAIL_STOP, middle);
@@ -217,6 +231,7 @@ public final class Train {
             }
             TrainPath.Piece next = TrainPath.Piece.of(level, p.next(level));
             if (next == null) {
+                view.add(TrainChunks.key(p.pos().relative(p.out())));
                 halt(level.isLoaded(p.pos().relative(p.out())) ? Stop.END : Stop.UNLOADED, at - edge + OVERHANG);
                 return;
             }
@@ -346,5 +361,10 @@ public final class Train {
 
     static boolean powered() {
         return CrazyConfig.energyEnabled();
+    }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        LED.clear();
     }
 }

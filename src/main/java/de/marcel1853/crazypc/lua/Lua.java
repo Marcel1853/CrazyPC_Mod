@@ -229,6 +229,13 @@ public final class Lua {
     // Arithmetik
     // ------------------------------------------------------------------
 
+    /** Rest wie in Lua: hat das Vorzeichen des Teilers. */
+    static double mod(double p, double q) {
+        if (q == 0) return Double.NaN;
+        double m = p % q;
+        return m != 0 && m < 0 != q < 0 ? m + q : m;
+    }
+
     public static Object arith(LuaState L, String op, Object a, Object b) {
         Double x = toNumber(a), y = toNumber(b);
         if (x != null && y != null) {
@@ -238,12 +245,7 @@ public final class Lua {
                 case "sub": return p - q;
                 case "mul": return p * q;
                 case "div": return p / q;
-                case "mod": {
-                    if (q == 0) return Double.NaN;
-                    double m = p % q;
-                    if (m != 0 && (m < 0) != (q < 0)) m += q;
-                    return m;
-                }
+                case "mod": return mod(p, q);
                 case "pow": return Math.pow(p, q);
                 case "idiv": return Math.floor(p / q);
                 case "unm": return -p;

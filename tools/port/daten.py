@@ -48,7 +48,7 @@ def ingredient(i):
 
 
 def recipe(j):
-    if j["type"].startswith(MOD):
+    if j["type"].startswith(MOD) and j["type"] != MOD + ":upgrade":
         j["ingredients"] = [{**x, "ingredient": ingredient(x["ingredient"])} for x in j["ingredients"]]
     elif "ingredients" in j:
         j["ingredients"] = [ingredient(x) for x in j["ingredients"]]
@@ -231,6 +231,7 @@ def commands(s):
     s = re.sub(r"block_pos:\[I;%P ([^%]*)%\]", r"%T \1%", s)
     s = re.sub(r'((?:line_width:\d+,text|CustomName|"minecraft:custom_name")[:=]|\[custom_name=)(\{[^{}]*\})', text, s)
     s = s.replace('Facade:{id:', 'Facade:{Name:')
+    s = re.sub(r'equipment:\{head:(\{[^{}]*\}),chest:(\{[^{}]*\}),legs:(\{[^{}]*\}),feet:(\{[^{}]*\})\}', r'ArmorItems:[\4,\3,\2,\1]', s)
     s = s.replace('billboard:"center"', 'billboard:"center",alignment:"center"')   # sonst eine Fehlermeldung im Protokoll
     s = re.sub(r"messages:\[([^\]]*)\]", lambda m: "messages:[" + re.sub(r"()(\{[^{}]*\})", text, m[1]) + "]", s)
     return "".join(l for l in s.splitlines(True) if not any(g in l for g in GONE))

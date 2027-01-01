@@ -33,7 +33,7 @@ public final class TrainApi {
         LuaTable m = new LuaTable();
         Locomotive l = host.loco;
         BlockMethods.main(m, c, "start", a -> {
-            l.driver.goTo(checkString(a, 0, "goTo"), TrainControl.power(a, 1, "goTo"));
+            l.driver.goTo(checkString(a, 0, "start"), TrainControl.power(a, 1, "start"));
             return ret(true);
         });
         BlockMethods.main(m, c, "drive", a -> {

@@ -232,10 +232,10 @@ Willst du mehrere Dinge gleichzeitig tun, ist `parallel.waitForAny(a, b)` meist 
 |---|---|
 | Zahlen | nur eine Art; ganze Zahlen sind bis etwa 9 Billiarden genau |
 | Textlänge | `#` zählt Zeichen statt Bytes, `#"ä"` ist `1`; Emojis zählen 2, genau zählt `unicode.len` |
-| Zusätzlich aus Lua 5.3 und 5.4 | `//`, Bit-Zeichen, `<const>` (wird gelesen, aber nicht überwacht) |
-| Nicht dabei | `goto`, `io`, `debug`, `utf8`, `os.execute` |
+| Zusätzlich aus Lua 5.2 bis 5.4 | `goto`, `//`, Bit-Zeichen, `<const>` (wird gelesen, aber nicht überwacht) |
+| Nicht dabei | `io`, `debug`, `utf8`, `os.execute` |
 | Dateien | [fs](fs) statt `io` |
 | Schriftzeichen | [unicode](malen) statt `utf8` |
 | Größe | wie groß Tabellen und Texte werden dürfen, hängt vom [Arbeitsspeicher](ram) ab |
 
-> Tipp: Im Internet findest du viele Lua-Beispiele. Meist laufen sie auch hier, solange sie `io`, `debug` und `goto` nicht brauchen.
+> Tipp: Im Internet findest du viele Lua-Beispiele. Meist laufen sie auch hier, solange sie `io` und `debug` nicht brauchen.

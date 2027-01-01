@@ -1,6 +1,7 @@
 package de.marcel1853.crazypc.client;
 
 import de.marcel1853.crazypc.CrazyPC;
+import de.marcel1853.crazypc.Lang;
 import de.marcel1853.crazypc.block.*;
 import de.marcel1853.crazypc.enet.RadioKind;
 import de.marcel1853.crazypc.machine.MachineBlockEntity;
@@ -22,7 +23,6 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /** Hinweise an der Maus: Strom-Werte der Blöcke und mit gehaltener Strg-Taste eine Kurzbeschreibung. */
@@ -31,25 +31,29 @@ final class BlockTips {
     }
 
     private static final int WIDTH = 210;
-    private static final Map<String, List<Component>> POWER = new HashMap<>();
+    private static final Map<String, List<Line>> POWER = new HashMap<>();
 
     /** Speicher, Eingang, Ausgang, Erzeugung und Verbrauch; 0 = steht nicht da. */
-    private static void put(String id, int store, int in, int out, int make, String use) {
-        List<Component> l = new ArrayList<>();
-        if (store > 0) l.add(line("store", number(store)));
-        if (make > 0) l.add(line("make", number(make)));
-        if (in > 0) l.add(line("in", number(in)));
-        if (out > 0) l.add(line("out", number(out)));
-        if (!use.isEmpty()) l.add(line("use", use));
+    private static void put(String id, int store, int in, int out, int make, Object use) {
+        List<Line> l = new ArrayList<>();
+        if (store > 0) l.add(line("store", store));
+        if (make > 0) l.add(line("make", make));
+        if (in > 0) l.add(line("in", in));
+        if (out > 0) l.add(line("out", out));
+        if (!use.equals("")) l.add(line("use", use));
         POWER.put(id, l);
     }
 
-    private static String number(int n) {
-        return String.format(Locale.GERMAN, "%,d", n);
+    /** Zahlen erst beim Anzeigen schreiben: Die Sprache steht beim Laden der Klasse noch nicht fest und kann wechseln. */
+    private record Line(String key, Object value) {
+        Component text() {
+            Object v = value instanceof Integer n ? String.format(Lang.locale(), "%,d", n) : value;
+            return Component.translatable("tooltip.crazypc.power_" + key, v).withStyle(ChatFormatting.GRAY);
+        }
     }
 
-    private static Component line(String key, Object... args) {
-        return Component.translatable("tooltip.crazypc.power_" + key, args).withStyle(ChatFormatting.GRAY);
+    private static Line line(String key, Object value) {
+        return new Line(key, value);
     }
 
     static {
@@ -58,23 +62,25 @@ final class BlockTips {
         put("generator", GeneratorBlockEntity.CAPACITY, 0, GeneratorBlockEntity.OUTPUT, GeneratorBlockEntity.RATE, "");
         for (String s : List.of("heat_generator", "void_generator"))
             put(s, AmbientGeneratorBlockEntity.CAPACITY, 0, AmbientGeneratorBlockEntity.OUTPUT, AmbientGeneratorBlockEntity.MAX_RATE, "");
-        for (MachineKind k : MachineKind.values()) put(k.getSerializedName(), MachineBlockEntity.CAPACITY, MachineBlockEntity.INPUT, 0, 0, number(k.usage));
+        for (MachineKind k : MachineKind.values()) put(k.getSerializedName(), MachineBlockEntity.CAPACITY, MachineBlockEntity.INPUT, 0, 0, k.usage);
         for (String s : List.of("computer", "advanced_computer", "tower")) put(s, ComputerBlockEntity.ENERGY_CAPACITY, 2_000, 0, 0, "");
         put("robot", de.marcel1853.crazypc.robot.RobotBlockEntity.CAPACITY, 2_000, 0, 0, "");
         put("robot_battery", de.marcel1853.crazypc.robot.RobotModule.BATTERY_ENERGY, 0, 0, 0, "");
-        put("robot_radio", 0, 0, 0, 0, number(de.marcel1853.crazypc.robot.RobotRadio.USE));
-        put("robot_chunks", 0, 0, 0, 0, number(de.marcel1853.crazypc.robot.RobotModule.CHUNKS_USE));
+        put("robot_radio", 0, 0, 0, 0, de.marcel1853.crazypc.robot.RobotRadio.USE);
+        put("robot_chunks", 0, 0, 0, 0, de.marcel1853.crazypc.robot.RobotModule.CHUNKS_USE);
         put("server_rack", ServerRackBlockEntity.ENERGY_CAPACITY, 8_000, 0, 0, "");
-        put("pump", PumpBlockEntity.ENERGY_CAPACITY, 1_000, 0, 0, number(PumpBlockEntity.FE_PER_TICK));
-        put("server_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_BASIC));
-        put("holo_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, number(ServerConsoleBlockEntity.BASE_HOLO));
+        put("pump", PumpBlockEntity.ENERGY_CAPACITY, 1_000, 0, 0, PumpBlockEntity.FE_PER_TICK);
+        put("server_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, ServerConsoleBlockEntity.BASE_BASIC);
+        put("holo_console", ServerConsoleBlockEntity.CAPACITY, ServerConsoleBlockEntity.CAPACITY / 4, 0, 0, ServerConsoleBlockEntity.BASE_HOLO);
         put("chunk_anchor", ChunkAnchorBlockEntity.CAPACITY, ChunkAnchorBlockEntity.CAPACITY / 20, 0, 0, "");
         POWER.get("chunk_anchor").add(line("chunk", ChunkAnchorBlockEntity.PER_CHUNK));
         put("gps_port", de.marcel1853.crazypc.gps.GpsPortBlockEntity.CAPACITY, de.marcel1853.crazypc.gps.GpsPortBlockEntity.INPUT, 0, 0, de.marcel1853.crazypc.gps.GpsConsoleBlockEntity.RUN_USE + "–" + de.marcel1853.crazypc.gps.GpsConsoleBlockEntity.WARM_USE);
-        put("security_block", SecurityBlockEntity.CAPACITY, SecurityBlockEntity.CAPACITY / 4, 0, 0, number(SecurityBlockEntity.USAGE));
-        put("radio", MusicRadioBlockEntity.CAPACITY, 0, 0, 0, number(MusicRadioBlockEntity.USE));
-        for (NetDeviceKind k : NetDeviceKind.values()) put(k.type, NetDeviceBlockEntity.CAPACITY, NetDeviceBlockEntity.CAPACITY / 4, 0, 0, number(k.usage));
-        for (RadioKind k : RadioKind.values()) put(k.type, k.capacity(), k.capacity() / 20, 0, 0, number(k.drain));
+        put("security_block", SecurityBlockEntity.CAPACITY, SecurityBlockEntity.CAPACITY / 4, 0, 0, SecurityBlockEntity.USAGE);
+        put("radio", MusicRadioBlockEntity.CAPACITY, 0, 0, 0, MusicRadioBlockEntity.USE);
+        for (NetDeviceKind k : NetDeviceKind.values()) put(k.type, NetDeviceBlockEntity.CAPACITY, NetDeviceBlockEntity.CAPACITY / 4, 0, 0, k.usage);
+        for (RadioKind k : RadioKind.values()) put(k.type, k.capacity(), k.capacity() / 20, 0, 0, k.drain);
+        put("suit_charger", de.marcel1853.crazypc.suit.SuitCharger.CAPACITY, de.marcel1853.crazypc.suit.SuitCharger.INPUT, 0, 0, "");
+        put("suit_chestplate", de.marcel1853.crazypc.suit.Suit.CAPACITY, 0, 0, 0, "1–29");
         put("power_meter", 0, PowerMeter.MAX, PowerMeter.MAX, 0, "");
         // Diese Geräte bekommen ihren Strom vom angeschlossenen Computer
         for (String s : List.of("microphone", "microphone_stand")) POWER.put(s, new ArrayList<>(List.of(line("bus", "1"))));
@@ -96,7 +102,7 @@ final class BlockTips {
                 for (var l : mc.font.getSplitter().splitLines(I18n.get(key), WIDTH, Style.EMPTY)) tip.add(i++, Component.literal(l.getString()).withStyle(ChatFormatting.AQUA));
             }
         }
-        List<Component> power = POWER.get(id.getPath());
-        if (power != null) tip.addAll(at, power);
+        List<Line> power = POWER.get(id.getPath());
+        if (power != null) tip.addAll(at, power.stream().map(Line::text).toList());
     }
 }

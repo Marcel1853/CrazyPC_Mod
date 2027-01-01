@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lamp": "crazypc:block/crossing_lamp",
+    "particle": "crazypc:block/crossing_hull"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        18,
+        5.55
+      ],
+      "to": [
+        6.0,
+        22.5,
+        5.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamp",
+          "uv": [
+            0,
+            0,
+            9,
+            9
+          ]
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

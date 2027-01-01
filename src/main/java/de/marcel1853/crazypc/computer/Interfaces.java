@@ -5,12 +5,14 @@ import de.marcel1853.crazypc.config.OsSettings.Style;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Installierte Oberflächen eines Computers als Bitmaske. „Klassisch“ ist immer dabei und hat kein eigenes Bit. */
+/** Installierte Oberflächen und Apps eines Computers als Bitmaske. „Klassisch“ ist immer dabei und hat kein eigenes Bit. */
 public final class Interfaces {
     private Interfaces() {
     }
 
     public static final int HOME = 1, DESK = 2, COMMAND = 4, ALL = HOME | DESK | COMMAND;
+    /** Die App „Baupläne“. Sie zählt nicht zu {@link #ALL}: Auch Computer von früher brauchen dafür den Stick. */
+    public static final int PLANS = 8, EVERYTHING = ALL | PLANS;
 
     public static int bit(Style s) {
         return switch (s) {

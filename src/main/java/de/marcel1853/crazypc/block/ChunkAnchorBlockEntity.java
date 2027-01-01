@@ -137,6 +137,7 @@ public class ChunkAnchorBlockEntity extends de.marcel1853.crazypc.port.PortBlock
     public static void serverTick(Level level, BlockPos pos, BlockState state, ChunkAnchorBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
         if (be.grace > 0) be.grace--;
+        be.links.removeIf(l -> l.computer.isGone());   // Chunk des Computers entladen
         be.status = be.next();
         boolean on = be.status == Status.RUNNING || be.status == Status.PC_OUTSIDE;
         be.force(sl, on ? be.selected : 0);

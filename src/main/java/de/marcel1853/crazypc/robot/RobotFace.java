@@ -63,7 +63,7 @@ public final class RobotFace {
         String[] lines = new String[h];
         int w = 1;
         for (int y = 0; y < h; y++) {
-            lines[y] = line(rows.get(y + 1));
+            lines[y] = line(rows.get(y + 1), WIDTH);
             w = Math.max(w, lines[y].length());
         }
         if (w > WIDTH) throw size();
@@ -81,11 +81,12 @@ public final class RobotFace {
         return new RobotFace("own", new String(px), palette);
     }
 
-    private static String line(Object row) {
+    /** Eine Bildzeile als Ziffern; auch für das Gesicht der Rüstung. */
+    public static String line(Object row, int width) {
         if (row instanceof String s) return s;
         if (!(row instanceof LuaTable t)) throw new LuaError(tr("Ein Gesicht besteht aus Zeilen mit Ziffern 0–f"));
         StringBuilder out = new StringBuilder();
-        for (int x = 1; x <= Math.min(t.length(), WIDTH + 1); x++) {   // Farben wie colors.red, 0 = leer
+        for (int x = 1; x <= Math.min(t.length(), width + 1); x++) {   // Farben wie colors.red, 0 = leer
             int c = t.get(x) instanceof Number n ? n.intValue() : 0;
             out.append(c <= 0 ? ' ' : DIGITS.charAt(Math.min(15, Integer.numberOfTrailingZeros(c))));
         }

@@ -39,6 +39,10 @@ public final class ModNetwork {
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, PlayerMusicPayloads.Request.TYPE, PlayerMusicPayloads.Request.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, SettingsPayloads.State.TYPE, SettingsPayloads.State.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, RobotLogPayload.TYPE, RobotLogPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.suit.SuitPayloads.Face.TYPE, de.marcel1853.crazypc.suit.SuitPayloads.Face.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.suit.SuitPayloads.Shield.TYPE, de.marcel1853.crazypc.suit.SuitPayloads.Shield.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.suit.SuitPayloads.Ores.TYPE, de.marcel1853.crazypc.suit.SuitPayloads.Ores.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.suit.SuitPayloads.Hud.TYPE, de.marcel1853.crazypc.suit.SuitPayloads.Hud.CODEC);
         // Client → Server
         r.playToServer(SettingsPayloads.Set.TYPE, SettingsPayloads.Set.CODEC, SettingsPayloads.Set::handle);
         r.playToServer(PlayerMusicPayloads.Songs.TYPE, PlayerMusicPayloads.Songs.CODEC, PlayerMusicPayloads.Songs::handle);
@@ -51,8 +55,13 @@ public final class ModNetwork {
         r.playToServer(de.marcel1853.crazypc.door.DoorActionPayload.TYPE, de.marcel1853.crazypc.door.DoorActionPayload.CODEC, de.marcel1853.crazypc.door.DoorActionPayload::handle);
         r.playToServer(de.marcel1853.crazypc.phone.PhoneActionPayload.TYPE, de.marcel1853.crazypc.phone.PhoneActionPayload.CODEC, de.marcel1853.crazypc.phone.PhoneActionPayload::handle);
         r.playToServer(de.marcel1853.crazypc.station.DevicePanel.Action.TYPE, de.marcel1853.crazypc.station.DevicePanel.Action.CODEC, de.marcel1853.crazypc.station.DevicePanel.Action::handle);
+        r.playToServer(de.marcel1853.crazypc.suit.SuitActionPayload.TYPE, de.marcel1853.crazypc.suit.SuitActionPayload.CODEC, de.marcel1853.crazypc.suit.SuitActionPayload::handle);
         r.playToServer(TrainLookPayload.TYPE, TrainLookPayload.CODEC, TrainLookPayload::handle);
         r.playToServer(FsRequestPayload.TYPE, FsRequestPayload.CODEC, FsNetwork::handle);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, PlanPartPayload.TYPE, PlanPartPayload.CODEC);
+        r.playToServer(PlanRequestPayload.TYPE, PlanRequestPayload.CODEC, PlanRequestPayload::handle);
+        r.playToServer(PlanPlacePayload.TYPE, PlanPlacePayload.CODEC, PlanPlacePayload::handle);
+        r.playToServer(PlanDataPayload.TYPE, PlanDataPayload.CODEC, PlanDataPayload::handle);
         r.playToServer(TrackRequestPayload.TYPE, TrackRequestPayload.CODEC, TrackRequestPayload::handle);
     }
 

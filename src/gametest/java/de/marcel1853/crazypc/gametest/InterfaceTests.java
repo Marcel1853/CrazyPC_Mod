@@ -48,6 +48,13 @@ final class InterfaceTests {
         h.assertTrue(!InterfaceItem.merge(home, stick(0)), "Zusammenlegen ohne Gewinn verbraucht einen Stick");
         use(h, p, home, pc);
         h.assertTrue(be.unit().interfaces == (Interfaces.HOME | Interfaces.COMMAND), "Beide installiert: " + be.unit().interfaces);
+        // App „Baupläne“: eigener Stick, neue und alte Computer haben sie nicht
+        ItemStack plans = new ItemStack(ModItems.PLAN_STICK.get());
+        h.assertTrue((be.unit().installed() & Interfaces.PLANS) == 0 && (Interfaces.ALL & Interfaces.PLANS) == 0, "Baupläne ohne Stick");
+        use(h, p, plans, pc);
+        h.assertTrue(be.unit().installed() == (Interfaces.HOME | Interfaces.COMMAND | Interfaces.PLANS) && plans.getCount() == 1, "Baupläne: " + be.unit().installed());
+        h.assertTrue(Interfaces.best(Interfaces.PLANS, Style.SCHREIBTISCH) == Style.KLASSISCH, "Die App ist keine Oberfläche");
+        h.assertTrue(InterfaceItem.merge(plans, stick(1)) && InterfaceItem.mask(plans) == (Interfaces.PLANS | Interfaces.DESK), "App und Oberfläche zusammenlegen");
         // Speichern und Laden; ein Computer von früher (ohne den Eintrag) behält alle
         var reg = h.getLevel().registryAccess();
         var tag = be.saveWithoutMetadata(reg);

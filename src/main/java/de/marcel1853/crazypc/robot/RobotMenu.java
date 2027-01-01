@@ -15,9 +15,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** Fenster des Roboters: drei Steckplätze, 16 Fächer, das Speichermedium und die Logs. Bleibt offen, während er fährt. */
+/** Fenster des Roboters: drei Steckplätze, 16 Fächer, Speichermedium, Bauplan und die Logs. Bleibt offen, während er fährt. */
 public class RobotMenu extends LogMenu {
-    public static final int MEDIUM = RobotCore.GEAR + RobotCore.ITEMS, MEDIUM_X = 9, MEDIUM_Y = 118;
+    public static final int MEDIUM = RobotCore.GEAR + RobotCore.ITEMS, PLAN = MEDIUM + 1, MEDIUM_X = 9, MEDIUM_Y = 118;
     public static final int[][] GEAR_POS = {{12, 47}, {72, 47}, {42, 77}};
     public static final int ITEMS_X = 97, ITEMS_Y = 24, INV_Y = 150;
     private static final int DATA = 4;
@@ -26,14 +26,14 @@ public class RobotMenu extends LogMenu {
     private final ContainerData data;
 
     public RobotMenu(int id, Inventory inv) {
-        this(id, inv, null, new SimpleContainer(RobotCore.GEAR), new SimpleContainer(RobotCore.ITEMS), new SimpleContainer(1), new SimpleContainerData(DATA));
+        this(id, inv, null, new SimpleContainer(RobotCore.GEAR), new SimpleContainer(RobotCore.ITEMS), new SimpleContainer(1), new SimpleContainer(1), new SimpleContainerData(DATA));
     }
 
     RobotMenu(int id, Inventory inv, RobotCore core) {
-        this(id, inv, core, core.gear, core.items, core.medium, data(core));
+        this(id, inv, core, core.gear, core.items, core.medium, core.sheet, data(core));
     }
 
-    private RobotMenu(int id, Inventory inv, @Nullable RobotCore core, Container gear, Container items, Container medium, ContainerData data) {
+    private RobotMenu(int id, Inventory inv, @Nullable RobotCore core, Container gear, Container items, Container medium, Container sheet, ContainerData data) {
         super(ModMenus.ROBOT.get(), id, inv);
         this.core = core;
         this.data = data;
@@ -55,6 +55,17 @@ public class RobotMenu extends LogMenu {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return Media.of(stack) != Media.NONE;
+            }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
+        });
+        addSlot(new Place(sheet, 0, 72, 77) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return RobotCore.isPlan(stack);
             }
 
             @Override
@@ -122,12 +133,13 @@ public class RobotMenu extends LogMenu {
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem(), copy = stack.copy();
-        int own = MEDIUM + 1;
+        int own = PLAN + 1;
         boolean moved = false;
         if (index < own) moved = moveItemStackTo(stack, own, slots.size(), true);
         else {
             // Medium an seinen Platz, Module erst nach hinten, Werkzeuge nach links und rechts, alles andere ins Inventar
-            if (!slots.get(MEDIUM).hasItem() && Media.of(stack) != Media.NONE) moved = moveItemStackTo(stack, MEDIUM, own, false);
+            if (!slots.get(MEDIUM).hasItem() && Media.of(stack) != Media.NONE) moved = moveItemStackTo(stack, MEDIUM, PLAN, false);
+            if (!moved && !slots.get(PLAN).hasItem() && RobotCore.isPlan(stack)) moved = moveItemStackTo(stack, PLAN, own, false);
             for (int i : new int[]{RobotCore.BACK, RobotCore.LEFT, RobotCore.RIGHT})
                 if (!moved && !slots.get(i).hasItem() && RobotCore.fits(i, stack)) moved = moveItemStackTo(stack, i, i + 1, false);
             if (!moved) moved = moveItemStackTo(stack, RobotCore.GEAR, MEDIUM, false);

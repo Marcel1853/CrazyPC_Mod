@@ -76,6 +76,7 @@ final class Stdlib {
         reg(G, "rawget", (s, a) -> ret(checkTable(a, 0, "rawget").get(arg(a, 1))));
         reg(G, "rawset", (s, a) -> {
             LuaTable t = checkTable(a, 0, "rawset");
+            s.checkTableSet(t, arg(a, 1), arg(a, 2));
             t.set(arg(a, 1), arg(a, 2));
             return ret(t);
         });
@@ -113,7 +114,9 @@ final class Stdlib {
             Object v = arg(a, 0);
             int level = optInt(a, 1, "error", 1);
             // Bei Stufe 0 oder Nicht-Strings keine Position voranstellen
-            throw new LuaError(v, level <= 0 || !(v instanceof String));
+            LuaError e = new LuaError(v, level <= 0 || !(v instanceof String));
+            e.skip = Math.max(0, level - 1);
+            throw e;
         });
         reg(G, "pcall", (s, a) -> {
             if (a.length == 0) throw badArg(0, "pcall", "value", null);
@@ -130,6 +133,9 @@ final class Stdlib {
             } catch (StackOverflowError e) {
                 s.depth = depth;
                 return ret(Boolean.FALSE, "stack overflow");
+            } catch (RuntimeException e) {   // Fehler in einer direkt aufgerufenen Java-Funktion
+                s.depth = depth;
+                return ret(Boolean.FALSE, e.toString());
             }
         });
         reg(G, "xpcall", (s, a) -> {
@@ -148,6 +154,9 @@ final class Stdlib {
             } catch (StackOverflowError e) {
                 s.depth = depth;
                 return ret(Boolean.FALSE, "stack overflow");
+            } catch (RuntimeException e) {   // Fehler in einer direkt aufgerufenen Java-Funktion
+                s.depth = depth;
+                return ret(Boolean.FALSE, e.toString());
             }
         });
         reg(G, "select", (s, a) -> {

@@ -58,9 +58,9 @@ public class GeneratorScreen extends de.marcel1853.crazypc.port.PortContainerScr
     protected void extractLabels(GuiGraphicsExtractor g, int xm, int ym) {
         g.text(font, title, 8, 7, Theme.TEXT, false);
         int energy = menu.energy(), cap = menu.capacity();
-        boolean full = energy + GeneratorBlockEntity.RATE > cap;
-        String state = menu.burning() && !full ? tr("brennt") : full ? tr("voll") : tr("aus");
-        int color = menu.burning() && !full ? Theme.OK : full ? Theme.WARN : Theme.MUTED;
+        boolean on = menu.running(), full = !on && energy + GeneratorBlockEntity.RATE > cap;
+        String state = on ? tr("brennt") : full ? tr("voll") : tr("aus");
+        int color = on ? Theme.OK : full ? Theme.WARN : Theme.MUTED;
         int sw = font.width(state);
         Theme.dot(g, imageWidth - 14 - sw, 10, color);
         g.text(font, state, imageWidth - 8 - sw, 7, Theme.MUTED, false);
@@ -68,8 +68,8 @@ public class GeneratorScreen extends de.marcel1853.crazypc.port.PortContainerScr
         double fill = energy / (double) cap;
         Theme.gauge(g, font, 76, 26, 92, tr("Strom"), String.format(de.marcel1853.crazypc.Lang.locale(), "%,d FE", energy), fill,
                 fill > 0.95 ? Theme.WARN : Theme.ACCENT);
-        String rate = menu.burning() && !full ? "+" + GeneratorBlockEntity.RATE + " FE/t" : "0 FE/t";
-        g.text(font, rate, 76, 50, menu.burning() && !full ? Theme.OK : Theme.MUTED, false);
+        String rate = on ? "+" + GeneratorBlockEntity.RATE + " FE/t" : "0 FE/t";
+        g.text(font, rate, 76, 50, on ? Theme.OK : Theme.MUTED, false);
         // rechtsbündig und kurz, damit es nicht in „Brennstoff“ unter dem Steckplatz läuft
         String store = tr("von ") + String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", cap) + " FE";
         g.text(font, store, imageWidth - 8 - font.width(store), 62, Theme.MUTED, false);

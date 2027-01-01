@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.block;
 
+import de.marcel1853.crazypc.core.PowerGate;
 import de.marcel1853.crazypc.conduit.PowerUser;
 import static de.marcel1853.crazypc.Lang.tr;
 
@@ -161,9 +162,11 @@ public class ChunkAnchorBlockEntity extends de.marcel1853.crazypc.port.PortBlock
         return false;
     }
 
+    private final PowerGate gate = new PowerGate();
+
     private boolean take(int amount) {
         int have = energy.getAmountAsInt();
-        if (have < amount) return false;
+        if (!gate.ready(have, amount, energy.getCapacityAsInt())) return false;
         energy.set(have - amount);
         return true;
     }

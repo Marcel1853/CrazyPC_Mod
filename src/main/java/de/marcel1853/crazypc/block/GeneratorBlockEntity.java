@@ -38,6 +38,8 @@ import java.util.Optional;
  */
 public class GeneratorBlockEntity extends de.marcel1853.crazypc.port.PortContainerBlockEntity implements WorldlyContainer {
     public static final int RATE = 40, CAPACITY = 50_000, OUTPUT = 1_000;
+    /** So viele Ticks bleibt er bei vollem Puffer noch an. Sonst flackert er, wenn ein Gerät daneben ständig ein wenig Strom zieht. */
+    public static final int HOLD = 60;
     private static final int[] SLOTS = {0};
 
     public final SimpleEnergyHandler energy = new SimpleEnergyHandler(CAPACITY, 0, OUTPUT) {
@@ -47,9 +49,9 @@ public class GeneratorBlockEntity extends de.marcel1853.crazypc.port.PortContain
         }
     };
     private NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
-    private int burn, burnTotal;
+    private int burn, burnTotal, hold;
 
-    /** Für das Fenster: Restbrenndauer, Gesamtdauer, Strom/10, Puffer/10. */
+    /** Für das Fenster: Restbrenndauer, Gesamtdauer, Strom/10, Puffer/10, läuft. */
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int i) {
@@ -57,7 +59,8 @@ public class GeneratorBlockEntity extends de.marcel1853.crazypc.port.PortContain
                 case 0 -> burn;
                 case 1 -> burnTotal;
                 case 2 -> energy.getAmountAsInt() / 10;
-                default -> CAPACITY / 10;
+                case 3 -> CAPACITY / 10;
+                default -> hold > 0 ? 1 : 0;
             };
         }
 
@@ -88,9 +91,11 @@ public class GeneratorBlockEntity extends de.marcel1853.crazypc.port.PortContain
             be.burn--;
             be.energy.set(be.energy.getAmountAsInt() + RATE);
         }
+        be.hold = lit ? HOLD : room ? 0 : Math.max(0, be.hold - 1);   // ohne Brennstoff geht er sofort aus
         be.push(sl);
-        if (state.getValue(GeneratorBlock.ON) != lit) {
-            sl.setBlock(pos, state.setValue(GeneratorBlock.ON, lit), Block.UPDATE_ALL);
+        boolean on = be.hold > 0;
+        if (state.getValue(GeneratorBlock.ON) != on) {
+            sl.setBlock(pos, state.setValue(GeneratorBlock.ON, on), Block.UPDATE_ALL);
         }
     }
 

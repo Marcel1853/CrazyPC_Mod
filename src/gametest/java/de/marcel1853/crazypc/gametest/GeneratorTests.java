@@ -58,6 +58,52 @@ final class GeneratorTests {
         });
     }
 
+    /** Voller Puffer, ein Gerät zieht ständig ein wenig: bleibt an, ohne zu flackern, und geht danach aus. */
+    static void ruhig(GameTestHelper h) {
+        GeneratorBlockEntity be = place(h, 3);
+        be.energy.set(GeneratorBlockEntity.CAPACITY);
+        int[] tick = new int[1], changes = new int[1];
+        boolean[] last = new boolean[1];
+        h.onEachTick(() -> {
+            if (tick[0]++ < 100) be.energy.set(be.energy.getAmountAsInt() - 20);
+            boolean on = h.getBlockState(POS).getValue(GeneratorBlock.ON);
+            if (on != last[0]) changes[0]++;
+            last[0] = on;
+        });
+        h.runAfterDelay(90, () -> h.assertTrue(last[0] && changes[0] == 1, "flackert: " + changes[0] + " Wechsel"));
+        h.runAfterDelay(120 + GeneratorBlockEntity.HOLD, () -> {
+            h.assertTrue(!last[0] && changes[0] == 2, "geht nicht aus: " + changes[0] + " Wechsel");
+            h.assertTrue(be.getItem(0).getCount() == 2, "Kohle: " + be.getItem(0).getCount());
+            h.succeed();
+        });
+    }
+
+    /** Zu wenig Strom: Maschine und Funkgerät bekommen nur einen Teil und dürfen trotzdem nicht flackern. */
+    static void knapp(GameTestHelper h) {
+        BlockPos radio = POS.east(3);
+        h.setBlock(POS, de.marcel1853.crazypc.core.init.ModResources.MACHINES.get(de.marcel1853.crazypc.machine.MachineKind.CRUSHER).get());
+        var mill = (de.marcel1853.crazypc.machine.MachineBlockEntity) h.getBlockEntity(POS);
+        mill.setItem(0, new ItemStack(Items.RAW_IRON, 8));
+        h.setBlock(radio, ModBlocks.RADIO_MODEM.get());
+        var station = (de.marcel1853.crazypc.enet.RadioBlockEntity) h.getBlockEntity(radio);
+        int[] tick = new int[1], changes = new int[2];
+        boolean[] last = new boolean[2];
+        h.onEachTick(() -> {
+            mill.energy.set(mill.energy.getAmountAsInt() + mill.kind().usage / 4);
+            if (tick[0]++ % 2 == 0) station.energy.set(station.energy.getAmountAsInt() + station.drain());   // die Hälfte des Verbrauchs
+            boolean[] on = {h.getBlockState(POS).getValue(de.marcel1853.crazypc.machine.MachineBlock.ON), station.isActive()};
+            for (int i = 0; i < 2; i++) {
+                if (on[i] != last[i]) changes[i]++;
+                last[i] = on[i];
+            }
+        });
+        h.runAfterDelay(300, () -> {
+            h.assertTrue(last[0] && changes[0] == 1 && mill.progress() > 50, "Mahlwerk: " + changes[0] + " Wechsel, Fortschritt " + mill.progress());
+            h.assertTrue(changes[1] >= 1 && changes[1] <= 3, "Funkgerät: " + changes[1] + " Wechsel");
+            h.succeed();
+        });
+    }
+
     /** Wärmegenerator: Magma und Lava bringen Strom, Wasser kühlt, die Grenze hält, Strom fließt weiter. */
     static void waerme(GameTestHelper h) {
         h.assertTrue(AmbientGeneratorBlockEntity.heatRate(20) == 0 && AmbientGeneratorBlockEntity.heatRate(1_240) == 200

@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:broken_fan",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:plastic_granulate",
+    "count": 1
+  },
+  "time": 200
+}

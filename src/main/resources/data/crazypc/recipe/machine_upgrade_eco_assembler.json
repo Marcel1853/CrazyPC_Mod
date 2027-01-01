@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:ingots/silver",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:machine_upgrade_eco",
+    "count": 1
+  },
+  "time": 160
+}

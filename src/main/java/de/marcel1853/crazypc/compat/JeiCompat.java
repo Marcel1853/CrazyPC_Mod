@@ -26,6 +26,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
@@ -76,8 +77,14 @@ public class JeiCompat implements IModPlugin {
         reg.addGuiContainerHandler(MachineScreen.class, new IGuiContainerHandler<MachineScreen>() {
             @Override
             public Collection<IGuiClickableArea> getGuiClickableAreas(MachineScreen screen, double mouseX, double mouseY) {
-                return List.of(IGuiClickableArea.createBasic(MachineScreen.ARROW_X, MachineScreen.ARROW_Y, MachineScreen.ARROW_W, MachineScreen.ARROW_H,
-                        type(screen.getMenu().kind)));
+                Rect2i a = screen.arrowArea();
+                return List.of(IGuiClickableArea.createBasic(a.getX(), a.getY(), a.getWidth(), a.getHeight(), type(screen.getMenu().kind)));
+            }
+
+            /** Hier klappen die Upgrades auf, JEI rückt dafür zur Seite. */
+            @Override
+            public List<Rect2i> getGuiExtraAreas(MachineScreen screen) {
+                return List.of(screen.panelArea());
             }
         });
     }
@@ -140,7 +147,7 @@ public class JeiCompat implements IModPlugin {
 
         @Override
         public List<Slot> getInventorySlots(MachineMenu menu, RecipeHolder<MachineRecipe> recipe) {
-            return menu.slots.subList(menu.kind.inputs + 1, menu.slots.size());
+            return menu.slots.subList(menu.kind.size(), menu.slots.size());
         }
     }
 }

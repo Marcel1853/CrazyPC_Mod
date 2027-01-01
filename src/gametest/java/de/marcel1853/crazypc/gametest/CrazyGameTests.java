@@ -200,6 +200,11 @@ public final class CrazyGameTests {
             add(r, "maschine_harzpresse", MachineTests::harzpresse);
             add(r, "maschine_montage", MachineTests::montage);
             add(r, "maschine_trichter", MachineTests::trichter);
+            add(r, "maschine_reihen", MachineUpgradeTests::reihen);
+            add(r, "maschine_tempo", MachineUpgradeTests::tempo);
+            add(r, "maschine_verteilen", MachineUpgradeTests::verteilen);
+            add(r, "maschine_verwerten", MachineUpgradeTests::verwerten);
+            add(r, "maschine_fenster", MachineUpgradeTests::fenster);
             add(r, "gummibaum", MachineTests::gummibaum);
             add(r, "gummibaumholz", WoodTests::holz);
             add(r, "weltgenerierung", MachineTests::welt);

@@ -21,6 +21,13 @@ Stand: 1.1.2027, Version 0.2.0.
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
 
+## Upgrades für Maschinen (nächstes Update)
+
+- [ ] **Fenster:** Lasche rechts oben aufklappen, Upgrades einsetzen. Gefällt es, stört JEI nicht?
+- [ ] **Reihen:** Fabrik-Upgrades ins Mahlwerk, verschiedene Erze gleichzeitig, Verteilen an und aus
+- [ ] **Werte:** Passen Tempo, Strom und die Preise der Upgrades?
+- [ ] **Durchgebrannte Teile:** ins Mahlwerk legen. Kommt genug heraus, aber nicht zu viel?
+
 ## Redstoneleitung mit Mini-PC (neu in 0.2.0)
 
 - [ ] **Einzeln schalten:** Mini-PC in den Anschluss der Redstoneleitung, Netzwerkkabel mit in den Block. Am PC `peripheral.find("redstone_conduit").pulse("crafter_1")`. Löst nur dieser eine aus? Ist das Fenster verständlich?

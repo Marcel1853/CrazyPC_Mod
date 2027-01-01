@@ -2042,5 +2042,16 @@
   "Redstoneleitung: lesen": "Redstone Conduit: Read",
   "Liegt an diesem Anschluss mit Mini-PC ein Signal an?": "Is there a signal at this connector with a mini PC?",
   "Redstoneleitung": "Redstone Conduit",
-  "Anschluss": "Connector"
+  "Anschluss": "Connector",
+  "Fabrik": "Factory",
+  "Stromsparen": "Efficiency",
+  "Upgrades": "Upgrades",
+  "%s-fach": "%sx",
+  "%s Reihen": "%s rows",
+  "%s %% weniger": "%s%% less",
+  "Tempo-Upgrade: je Stück 50 % schneller, braucht entsprechend mehr Strom": "Speed Upgrade: each one 50% faster, uses more power accordingly",
+  "Fabrik-Upgrade: je Stück eine weitere Reihe, die gleichzeitig arbeitet": "Factory Upgrade: each one adds a row that works at the same time",
+  "Stromspar-Upgrade: je Stück 15 % weniger Strom": "Energy Efficiency Upgrade: each one 15% less power",
+  "Verteilen: an. Alles verteilt sich gleichmäßig auf die Reihen": "Split: on. Everything is spread evenly over the rows",
+  "Verteilen: aus. Alles bleibt in dem Platz, in den du es legst": "Split: off. Everything stays in the slot you put it in"
 }

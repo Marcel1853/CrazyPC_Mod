@@ -6,6 +6,13 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 1.1.2027 – Upgrades für Maschinen (nächstes Update)
+
+- [x] **Drei Upgrades:** Tempo (je 50 % schneller), Fabrik (je eine weitere Reihe) und Stromspar (je 15 % weniger Strom), Rezepte im Montageautomaten. Fabrik höchstens 4 im Mahlwerk und 2 in Presse und Harzpresse, weil die mehr Kraft brauchen; im Montageautomaten passt es nicht
+- [x] **Fenster:** Lasche rechts oben, das Feld klappt neben dem Fenster auf, JEI rückt zur Seite. Knopf zum Verteilen auf alle Reihen. Lämpchen vorn am Block
+- [x] **Durchgebrannte Teile verwerten:** Das Mahlwerk gibt etwa ein Viertel bis ein Drittel des wichtigsten Materials zurück
+- [x] Code: `MachineLane` (eine Reihe), `MachineSplit` (verteilen), `MachineUpgrade`. Spieltests `maschine_reihen`, `maschine_tempo`, `maschine_verteilen`, `maschine_fenster`, `maschine_verwerten`
+
 ## 1.1.2027 – Flackernde Blöcke (nächstes Update)
 
 - [x] **Kohlegenerator:** Bei vollem Speicher ging er neben einem laufenden Mahlwerk ständig an und aus. Er läuft jetzt drei Sekunden nach, auch die Anzeige im Fenster. Spieltest `generator_ruhig`

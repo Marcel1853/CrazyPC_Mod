@@ -180,7 +180,7 @@ BLOCKS = ["computer", "advanced_computer", "tower", "creative_computer", "monito
           "radio_modem", "radio_antenna", "radio_mast", "radio_mast_segment", "radio_mast_top", "ender_transmitter", "chunk_anchor", "generator", "heat_generator", "void_generator", "server_console", "holo_console", "radio"]
 ITEMS = ["creative_cpu", "creative_ram", "creative_storage", "creative_gpu", "creative_sound_card", "creative_cooler", "cpu_1", "cpu_2", "cpu_3", "gpu_1", "gpu_2", "gpu_3", "sound_card_1", "sound_card_2", "sound_card_3", "ram_1", "ram_2", "ram_3", "hdd", "ssd", "nvme", "fan", "heatsink",
          "floppy_disk", "manual", "usb_stick_1", "usb_stick_2", "usb_stick_3", "broken_part", "broken_ram", "broken_hdd", "broken_ssd", "broken_nvme", "broken_gpu", "broken_sound_card", "broken_fan", "broken_heatsink", "broken_water_block",
-         "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3", "machine_upgrade_speed", "machine_upgrade_factory", "machine_upgrade_eco", "pipe_computer", "keycard", "security_card", "dimension_shard", "facade", "tablet", "printout", "building_plan",
+         "server_blade", "water_block", "monitor_stand", "wrench", "conduit_upgrade_1", "conduit_upgrade_2", "conduit_upgrade_3", "machine_upgrade_speed", "machine_upgrade_factory", "machine_upgrade_eco", "smelter_upgrade_fuel", "smelter_upgrade_insulation", "pipe_computer", "keycard", "security_card", "dimension_shard", "facade", "tablet", "printout", "building_plan",
          "interface_stick_1", "interface_stick_2", "interface_stick_3", "plan_stick", "plan_paper"]
 
 # ---------------- Item-Definitionen ----------------

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "3": "crazypc:circuit_board_3",
+    "H": "crazypc:microchip",
+    "Q": "crazypc:smelter_core_2",
+    "T": "#c:plates/titanium",
+    "Y": "crazypc:electromagnet"
+  },
+  "pattern": [
+    "TYT",
+    "3QH",
+    "TYT"
+  ],
+  "result": {
+    "id": "crazypc:smelter_core_3"
+  }
+}

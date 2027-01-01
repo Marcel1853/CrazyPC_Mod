@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.compat;
 
 import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.client.MachineScreen;
+import de.marcel1853.crazypc.client.SmelterScreen;
 import de.marcel1853.crazypc.core.init.ModMenus;
 import de.marcel1853.crazypc.core.init.ModRecipes;
 import de.marcel1853.crazypc.core.init.ModResources;
@@ -9,8 +10,10 @@ import de.marcel1853.crazypc.machine.MachineKind;
 import de.marcel1853.crazypc.machine.MachineMenu;
 import de.marcel1853.crazypc.machine.MachineRecipe;
 import de.marcel1853.crazypc.machine.MachineRecipes;
+import de.marcel1853.crazypc.smelter.SmelterTier;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
@@ -33,6 +36,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.Collection;
@@ -65,6 +69,11 @@ public class JeiCompat implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration reg) {
         for (MachineKind kind : MachineKind.values()) reg.addCraftingStation(type(kind), ModResources.MACHINES.get(kind).get());
+        for (SmelterTier tier : SmelterTier.values()) {
+            Block core = ModResources.SMELTER.get("smelter_core_" + tier.number()).get();
+            reg.addCraftingStation(RecipeTypes.SMELTING, core);
+            if (!tier.burns()) reg.addCraftingStation(RecipeTypes.BLASTING, core);
+        }
     }
 
     @Override
@@ -84,6 +93,19 @@ public class JeiCompat implements IModPlugin {
             /** Hier klappen die Upgrades auf, JEI rückt dafür zur Seite. */
             @Override
             public List<Rect2i> getGuiExtraAreas(MachineScreen screen) {
+                return List.of(screen.panelArea());
+            }
+        });
+        reg.addGuiContainerHandler(SmelterScreen.class, new IGuiContainerHandler<SmelterScreen>() {
+            @Override
+            public Collection<IGuiClickableArea> getGuiClickableAreas(SmelterScreen screen, double mouseX, double mouseY) {
+                Rect2i a = screen.arrowArea();
+                return List.of(screen.getMenu().tier.burns() ? IGuiClickableArea.createBasic(a.getX(), a.getY(), a.getWidth(), a.getHeight(), RecipeTypes.SMELTING)
+                        : IGuiClickableArea.createBasic(a.getX(), a.getY(), a.getWidth(), a.getHeight(), RecipeTypes.SMELTING, RecipeTypes.BLASTING));
+            }
+
+            @Override
+            public List<Rect2i> getGuiExtraAreas(SmelterScreen screen) {
                 return List.of(screen.panelArea());
             }
         });

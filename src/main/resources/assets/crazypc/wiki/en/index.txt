@@ -9,6 +9,7 @@ solar | Solar Panel | crazypc:solar_panel
 umgebungsstrom | Heat and Void Generator | crazypc:heat_generator
 rohstoffe | Ores and Rubber Trees | crazypc:rubber_resin
 maschinen | Machines | crazypc:assembler
+schmelzofen | Smelter | crazypc:smelter_core_2
 maschinenrezepte | Machine Recipes | crazypc:circuit_board_2
 hitze | Heat and Cooling | crazypc:fan
 einstellungen | Settings | crazypc:manual

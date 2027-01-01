@@ -2,7 +2,6 @@ package de.marcel1853.crazypc.machine;
 
 import net.minecraft.util.StringRepresentable;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -30,7 +29,7 @@ public enum MachineKind implements StringRepresentable {
         this.usage = usage;
         this.maxFactory = maxFactory;
         this.extra = extra;
-        upgrades = Arrays.stream(MachineUpgrade.values()).filter(u -> u != MachineUpgrade.FACTORY || maxFactory > 0).toList();
+        upgrades = maxFactory > 0 ? List.of(MachineUpgrade.SPEED, MachineUpgrade.FACTORY, MachineUpgrade.ECO) : List.of(MachineUpgrade.SPEED, MachineUpgrade.ECO);
     }
 
     public boolean hasLanes() {

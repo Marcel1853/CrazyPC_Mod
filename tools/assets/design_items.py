@@ -101,6 +101,29 @@ def upgrade_eco():
     return outline(img)
 
 
+def upgrade_fuel():
+    """Flamme für den Schmelzofen."""
+    img = machine_upgrade(ORANGE)
+    for y, (a, b) in enumerate(((6, 7), (5, 7), (5, 8), (4, 8), (3, 9), (2, 10), (2, 11), (1, 11), (1, 11), (2, 11), (3, 10), (4, 9))):
+        for x in range(a, b + 1):
+            core = y > 5 and abs(x - 6.5) < (y - 3) / 2.6
+            px(img, 9 + x, 9 + y, (255, 236, 150) if core else ORANGE[4] if y > 2 and a < x < b else ORANGE[3])
+    return outline(img)
+
+
+def upgrade_insulation():
+    """Dämmung: drei Lagen Steine hinter einer Kachelwand, in der Mitte die Glut."""
+    brick = [(108, 50, 38), (150, 74, 54), (190, 104, 76), (224, 140, 104)]
+    img = machine_upgrade([brick[0], brick[1], brick[1], brick[2], brick[3]])
+    for row in range(4):
+        y = 9 + row * 3 + (row > 3)
+        for x in range(8, 24):
+            gap = (x + (3 if row % 2 else 0)) % 6 == 0
+            px(img, x, y, brick[0] if gap else brick[3]); px(img, x, y + 1, brick[0] if gap else brick[2]); px(img, x, y + 2, brick[0])
+    rect(img, 13, 12, 18, 17, (255, 176, 40)); rect(img, 14, 13, 17, 16, (255, 236, 150))
+    return outline(img)
+
+
 def pipe_computer():
     """Mini-PC: kleine Platine mit Bildschirm, darauf ein Pfeil von Kiste zu Kiste."""
     img = new()
@@ -410,6 +433,7 @@ for t in (1, 2, 3):
     ITEMS[f"sound_card_{t}"] = sound_card(t)
     ITEMS[f"interface_stick_{t}"] = interface_stick(t)
 ITEMS["machine_upgrade_speed"], ITEMS["machine_upgrade_factory"], ITEMS["machine_upgrade_eco"] = upgrade_speed(), upgrade_factory(), upgrade_eco()
+ITEMS["smelter_upgrade_fuel"], ITEMS["smelter_upgrade_insulation"] = upgrade_fuel(), upgrade_insulation()
 ITEMS["plan_stick"], ITEMS["plan_paper"] = plan_stick(), plan_paper()
 for name, img in ITEMS.items():
     save(img, name)

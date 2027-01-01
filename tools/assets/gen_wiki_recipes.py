@@ -15,15 +15,16 @@ TAGS = {"#c:raw_materials/iron": ("Roheisen", "Raw Iron"), "#c:raw_materials/cop
         "minecraft:coal": ("Kohle", "Coal"), "minecraft:charcoal": ("Holzkohle", "Charcoal"), "minecraft:quartz": ("Netherquarz", "Nether Quartz"),
         "minecraft:iron_ingot": ("Eisenbarren", "Iron Ingot"), "minecraft:copper_ingot": ("Kupferbarren", "Copper Ingot"), "minecraft:gold_ingot": ("Goldbarren", "Gold Ingot"),
         "minecraft:gold_nugget": ("Goldklumpen", "Gold Nugget"), "minecraft:diamond": ("Diamant", "Diamond"), "minecraft:redstone": ("Redstone-Staub", "Redstone Dust"),
-        "#crazypc:rubber_logs": ("Gummibaumstamm (jede Art)", "Rubberwood Log (any kind)"), "minecraft:note_block": ("Notenblock", "Note Block"), "minecraft:hopper": ("Trichter", "Hopper")}
+        "#crazypc:rubber_logs": ("Gummibaumstamm (jede Art)", "Rubberwood Log (any kind)"), "minecraft:note_block": ("Notenblock", "Note Block"), "minecraft:hopper": ("Trichter", "Hopper"), "minecraft:brick": ("Ziegel", "Brick"),
+        "minecraft:iron_bars": ("Eisengitter", "Iron Bars"), "#minecraft:wool": ("Wolle (jede Farbe)", "Wool (any color)")}
 recipes = {}
 for p in sorted(glob.glob(os.path.join(sys.argv[1], "data/crazypc/recipe/*.json"))):
     r = json.load(open(p, encoding="utf-8"))
     if r["type"].startswith("crazypc:"):
         recipes.setdefault(r["type"][8:], []).append(r)
 for i, (sub, lang, title, intro, head) in enumerate((
-        ("", "de_de", "Maschinenrezepte", "Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten ist egal.", "| Ergebnis | Zutaten | Dauer |"),
-        ("en/", "en_us", "Machine Recipes", "Everything the [machines](maschinen) make. The order of the ingredients doesn't matter.", "| Result | Ingredients | Time |"))):
+        ("", "de_de", "Maschinenrezepte", "Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten ist egal.", "| Ergebnis | Zutaten | Dauer |\n|---|---|---|"),
+        ("en/", "en_us", "Machine Recipes", "Everything the [machines](maschinen) make. The order of the ingredients doesn't matter.", "| Result | Ingredients | Time |\n|---|---|---|"))):
     names = json.load(open(f"{A}/lang/{lang}.json", encoding="utf-8"))
 
     def label(item):

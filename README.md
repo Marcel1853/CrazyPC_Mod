@@ -28,8 +28,11 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **Level crossing and tickets**: barriers, ticket machine and ticket gate
 - **Create** (optional, only 1.21.1): read and control its machines, displays and trains
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
+- **Smelter**: a 2 × 2 × 2 multiblock in three tiers, smelts up to six stacks at once
 
 ![Robots](docs/veroeffentlichung/galerie/11_robots.jpg)
+
+![Smelter tiers](docs/bilder/schmelzofen.png)
 
 ## See everything at once: the showcase
 One command builds an exhibition with all blocks, all parts, 24 running computers and a data center:

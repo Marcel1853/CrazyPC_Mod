@@ -28,6 +28,15 @@ Stand: 1.1.2027, Version 0.2.0.
 - [ ] **Werte:** Passen Tempo, Strom und die Preise der Upgrades?
 - [ ] **Durchgebrannte Teile:** ins Mahlwerk legen. Kommt genug heraus, aber nicht zu viel?
 
+## Schmelzofen (nächstes Update)
+
+- [ ] **Aufbauen:** Ofenkern unten vorn, dazu Wände und einen Anschluss. Springt er schön zusammen, auch zwei Öfen nebeneinander?
+- [ ] **Stufe 1:** Kohle hinein, Brennstoff-Upgrades einsetzen. Passt der Verbrauch?
+- [ ] **Stufe 2 und 3:** Passen Aufheizzeit, Strom und Tempo? Sind die Blöcke zu billig oder zu teuer?
+- [ ] **Anschluss:** ganzes Leitungsbündel schleichend ansetzen, Ofen mit Hebel oder Computer schalten, Mini-PC in der Itemleitung
+- [ ] **Fenster:** Verteilen, Ein und aus, Redstone-Knopf. Verständlich?
+- [ ] **Abwärme:** Wärmegenerator neben den Ofen stellen. Bei Stufe 1 kommt etwas Strom heraus und es geht mehr Kohle weg. Passt die Menge?
+
 ## Redstoneleitung mit Mini-PC (neu in 0.2.0)
 
 - [ ] **Einzeln schalten:** Mini-PC in den Anschluss der Redstoneleitung, Netzwerkkabel mit in den Block. Am PC `peripheral.find("redstone_conduit").pulse("crafter_1")`. Löst nur dieser eine aus? Ist das Fenster verständlich?

@@ -22,6 +22,8 @@ public final class ModMenus {
             MENUS.register("generator", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.menu.GeneratorMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.machine.MachineMenu>> MACHINE =
             MENUS.register("machine", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.machine.MachineMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.smelter.SmelterMenu>> SMELTER =
+            MENUS.register("smelter", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.smelter.SmelterMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.ServerConsoleMenu>> SERVER_CONSOLE =
             MENUS.register("server_console", () -> IMenuTypeExtension.create(de.marcel1853.crazypc.menu.ServerConsoleMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<de.marcel1853.crazypc.menu.StorageMenu>> STORAGE =

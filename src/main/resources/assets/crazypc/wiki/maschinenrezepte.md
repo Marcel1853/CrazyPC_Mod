@@ -3,6 +3,7 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 
 ## Mahlwerk
 | Ergebnis | Zutaten | Dauer |
+|---|---|---|
 | 2 × Kohlestaub | Kohle | 4 s |
 | 2 × Kohlestaub | Holzkohle | 4 s |
 | 2 × Kupferstaub | Rohkupfer | 8 s |
@@ -27,6 +28,7 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 
 ## Presse
 | Ergebnis | Zutaten | Dauer |
+|---|---|---|
 | 3 × Kupferdraht | Kupferbarren | 4 s |
 | Eisenplatte | Eisenbarren | 4 s |
 | Plastikplatte | Plastikgranulat | 3 s |
@@ -36,10 +38,12 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 
 ## Harzpresse
 | Ergebnis | Zutaten | Dauer |
+|---|---|---|
 | Gummiharz | Gummibaumstamm (jede Art) | 8 s |
 
 ## Montageautomat
 | Ergebnis | Zutaten | Dauer |
+|---|---|---|
 | Panzerplatte | 2 × Titanplatte, Nickelbarren, 2 × Plastikplatte, Diamant | 15 s |
 | 2 × Platine (Stufe 1) | 2 × Kleinteile, 2 × Kupferdraht, Lötzinn, 2 × Plastikplatte | 5 s |
 | Platine (Stufe 2) | Platine (Stufe 1), Mikrochip, Silberbarren, 2 × Kleinteile, Lötzinn | 8 s |
@@ -70,6 +74,8 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | RAM (Stufe 2) | RAM (Stufe 1), 2 × Mikrochip, Silberbarren, Lötzinn | 10 s |
 | RAM (Stufe 3) | RAM (Stufe 2), 4 × Mikrochip, 2 × Goldbarren, Diamant | 16 s |
 | Server-Einschub | Platine (Stufe 2), 3 × Eisenplatte, 2 × Kleinteile | 10 s |
+| Brennstoff-Upgrade | Kleinteile, 2 × Eisenplatte, 4 × Ziegel, 2 × Eisengitter | 8 s |
+| Dämm-Upgrade | 2 × Kleinteile, 2 × Eisenplatte, 4 × Wolle (jede Farbe), 2 × Plastikplatte | 8 s |
 | Soundkarte (Stufe 1) | Mikrochip, Platine (Stufe 1), Notenblock | 6 s |
 | Soundkarte (Stufe 2) | Soundkarte (Stufe 1), 2 × Mikrochip, Silberbarren, 2 × Kleinteile | 10 s |
 | Soundkarte (Stufe 3) | Soundkarte (Stufe 2), 2 × Mikrochip, Platine (Stufe 2), 2 × Goldbarren | 16 s |

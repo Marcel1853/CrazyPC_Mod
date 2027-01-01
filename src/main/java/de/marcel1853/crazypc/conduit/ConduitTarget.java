@@ -17,6 +17,11 @@ public interface ConduitTarget {
         return false;
     }
 
+    /** Lässt sich das Gerät mit Redstone schalten? Dann schließt sich die Redstone-Leitung von selbst an. */
+    default boolean connectsRedstone(BlockState state) {
+        return false;
+    }
+
     /** Strom nur an bestimmten Seiten? Dann zählt dort der Stromanschluss des Blocks wie bei anderen Mods. */
     default boolean sidedPower() {
         return false;

@@ -232,7 +232,7 @@ public final class ModItems {
             .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
                     p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();
 
-    /** Upgrades für Mahlwerk, Presse, Harzpresse und Montageautomat. */
+    /** Upgrades für Mahlwerk, Presse, Harzpresse, Montageautomat und Schmelzofen. */
     public static final Map<MachineUpgrade, DeferredItem<Item>> MACHINE_UPGRADES = new java.util.EnumMap<>(MachineUpgrade.class);
 
     static {

@@ -18,6 +18,7 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 
 ## Das kannst du machen
 - **Vom Rohstoff zum Computer:** Zinn und Silber abbauen, Harz von Gummibäumen zapfen und daraus mit Mahlwerk, Presse und Montageautomat Platinen, Chips und Bauteile machen.
+- **Schmelzofen (ab dem nächsten Update):** 2 × 2 × 2 Blöcke groß, in drei Stufen. Stufe 1 verbrennt Kohle, Stufe 2 und 3 laufen mit Strom und schmelzen auch Titan. Ein Anschlussblock nimmt Strom, Items, Redstone und Netzwerk.
 - **Computer und Server:** All-in-Ones, Tower und Server-Racks mit austauschbaren Teilen. Sie brauchen Strom (FE), werden warm und brauchen Kühlung mit Luft oder Wasser.
 - **Erweiterungsblock:** zusätzliche Plätze für Arbeitsspeicher, eine Grafikkarte, Soundkarten, ein Laufwerk und Kühlung.
 - **CrazyOS:** Editor, Dateien, Terminal, Systemmonitor, Blueprint-Editor und ein Wiki im Spiel. Es gibt vier Oberflächen; neue Computer beginnen mit der klassischen, Oberflächen-Sticks bringen die anderen.

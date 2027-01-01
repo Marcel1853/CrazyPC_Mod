@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "E": "crazypc:plastic_sheet",
+    "K": "crazypc:small_parts",
+    "Q": "crazypc:smelter_wall_2",
+    "S": "#c:ingots/silver"
+  },
+  "pattern": [
+    "QEQ",
+    "SKS",
+    "QEQ"
+  ],
+  "result": {
+    "id": "crazypc:smelter_wall_3",
+    "count": 4
+  }
+}

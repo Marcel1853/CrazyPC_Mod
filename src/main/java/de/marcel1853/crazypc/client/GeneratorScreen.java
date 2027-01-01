@@ -39,7 +39,7 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
     }
 
     /** Stilisierte Flamme aus Streifen (14 × 16), Anteil fill leuchtet. */
-    private static void flame(GuiGraphicsExtractor g, int x, int y, double fill) {
+    static void flame(GuiGraphicsExtractor g, int x, int y, double fill) {
         int[] widths = {2, 4, 6, 8, 10, 10, 12, 12, 14, 14, 14, 12, 12, 10, 8, 6};
         int lit = (int) Math.ceil(fill * widths.length);
         for (int i = 0; i < widths.length; i++) {

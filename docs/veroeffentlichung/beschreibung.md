@@ -18,6 +18,7 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 
 ## What you can do
 - **From raw materials to a computer:** mine tin and silver, tap resin from rubber trees and turn it all into circuit boards, chips and parts with crusher, press and assembler.
+- **Smelter (from the next update):** a 2 × 2 × 2 multiblock in three tiers. Tier 1 burns coal, tiers 2 and 3 run on power and smelt titanium too. One connection block takes power, items, redstone and network.
 - **Computers and servers:** all-in-ones, towers and server racks with exchangeable parts. They need energy (FE), get warm and need cooling, by air or water.
 - **Expansion unit:** extra slots for memory, a graphics card, sound cards, a drive and cooling.
 - **CrazyOS:** editor, files, terminal, system monitor, blueprint editor and an in-game wiki. Choose from four interfaces; new computers start with the classic one, interface sticks add the others.

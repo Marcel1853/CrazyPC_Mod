@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "port": "crazypc:block/smelter_v1/port_2",
+    "front": "crazypc:block/smelter_v1/2_front_on",
+    "right": "crazypc:block/smelter_v1/2_right_on",
+    "top": "crazypc:block/smelter_v1/2_top_on",
+    "particle": "crazypc:block/smelter_v1/wall_2"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            8.0,
+            0,
+            16,
+            8.0
+          ],
+          "cullface": "north"
+        },
+        "west": {
+          "texture": "#right",
+          "uv": [
+            0,
+            0,
+            8.0,
+            8.0
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            8.0,
+            8.0
+          ],
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.02,
+        3,
+        3
+      ],
+      "to": [
+        0.1,
+        13,
+        13
+      ],
+      "faces": {
+        "west": {
+          "texture": "#port",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        15.9,
+        3
+      ],
+      "to": [
+        13,
+        16.02,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#port",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

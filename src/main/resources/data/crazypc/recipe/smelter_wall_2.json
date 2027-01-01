@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "#c:ingots/nickel",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:smelter_wall_1",
+    "T": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "QTQ",
+    "PNP",
+    "QTQ"
+  ],
+  "result": {
+    "id": "crazypc:smelter_wall_2",
+    "count": 4
+  }
+}

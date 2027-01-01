@@ -6,6 +6,18 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 1.1.2027 – Schmelzofen in drei Stufen (nächstes Update)
+
+- [x] **Aufbau:** 2 × 2 × 2 aus Ofenkern, sechs Wänden und einem Anschluss, je Stufe eigene Blöcke. Stufe 1 geht auch ohne Anschluss
+- [x] **Stufen:** 2, 4 und 6 Reihen mit 10, 5 und 3 Sekunden je Stück. Stufe 1 verbrennt Kohle (ein Stück reicht für acht wie im Ofen), 2 und 3 heizen mit Strom auf und schmelzen auch Titan. Keine doppelten Barren, das bleibt Sache des Mahlwerks
+- [x] **Ein Anschluss für alle vier Leitungen**, Mini-PC in Item- und Redstoneleitung, Gerät `smelter` für Computer
+- [x] **Upgrades:** Tempo für alle, Brennstoff nur Stufe 1, Strom ab Stufe 2, Dämmung nur Stufe 3
+- [x] **Verteilen verbessert**, auch in den Maschinen: Nichts landet mehr vor einem Ausgang, in dem andere Barren liegen
+- [x] Code: Paket `smelter`, Texturen und Modelle aus `design_smelter.py`. Spieltests `ofen_bau`, `ofen_kohle`, `ofen_strom`, `ofen_verteilen`, `ofen_leitungen`, `ofen_fenster`
+- [x] Übersichtsbild in `docs/bilder/schmelzofen.png` und `_de.png`, für GitHub-Wiki, README und Galerie
+- [x] **Abwärme:** Ein Wärmegenerator daneben zieht dem Ofen Hitze ab, höchstens 20, 30 und 40 FE/t je Stufe. Nur Stufe 1 bringt ein Plus (zahlt mit Kohle), bei 2 und 3 kostet das Nachheizen immer mehr. Spieltest `generator_abwaerme`
+- [x] **Leistung:** 300 Öfen gleichzeitig kosten fast nichts. Leitungen fragen die Nachbarn nur noch nach Redstone, wenn ein Anschluss darauf achtet, und sehen gleichmäßig verteilt nach neuen Geräten
+
 ## 1.1.2027 – Upgrades für Maschinen (nächstes Update)
 
 - [x] **Drei Upgrades:** Tempo (je 50 % schneller), Fabrik (je eine weitere Reihe) und Stromspar (je 15 % weniger Strom), Rezepte im Montageautomaten. Fabrik höchstens 4 im Mahlwerk und 2 in Presse und Harzpresse, weil die mehr Kraft brauchen; im Montageautomaten passt es nicht

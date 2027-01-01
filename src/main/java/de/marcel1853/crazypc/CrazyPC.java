@@ -108,6 +108,10 @@ public class CrazyPC {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
+        // Schmelzofen: alles über den Anschluss, Gegenstände auch direkt am Ofenkern
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.SMELTER_PORT.get(), (be, side) -> be.core() == null || be.core().tier().burns() ? null : be.core().energy);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SMELTER_PORT.get(), (be, side) -> be.core() == null ? null : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be.core(), side));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.SMELTER.get(), (be, side) -> be.formed() ? new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be, side) : null);
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);

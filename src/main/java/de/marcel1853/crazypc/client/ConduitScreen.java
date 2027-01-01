@@ -145,7 +145,7 @@ public class ConduitScreen extends de.marcel1853.crazypc.port.PortContainerScree
         g.text(font, icon(type).getHoverName(), 8, 22, Theme.MUTED, false);
         boolean closed = off == ConduitGeometry.OFF, redstone = type == ConduitTypes.REDSTONE;
         if (redstone) g.text(font, tr("Signalstärke: ") + menu.signal(), 8, 82, menu.signal() > 0 ? Theme.TEXT : Theme.MUTED, false);
-        if (redstone) g.text(font, menu.controller() > 0 ? tr("Nur der Computer schaltet") : tr("Mini-PC: einzeln schalten"), 8, 103, Theme.MUTED, false);
+        if (redstone) g.text(font, menu.controller() > 0 ? tr("Nur per Computer") : tr("Einzeln schalten:"), 8, 103, Theme.MUTED, false);
         if (type == ConduitTypes.POWER) {
             g.text(font, tr("Upgrade fürs Stromnetz"), 8, 98, Theme.TEXT, false);
             g.text(font, tr("höchstens ") + String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", menu.powerLimit()) + " FE/t", 8, 109, Theme.MUTED, false);

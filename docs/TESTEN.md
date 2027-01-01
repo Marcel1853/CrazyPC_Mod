@@ -2,7 +2,7 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 31.12.2026, Version 0.1.0.
+Stand: 1.1.2027, Version 0.2.0.
 
 ## Züge (Beta, neu in 0.1.0)
 
@@ -15,13 +15,17 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Bahnhof:** Belader und Entlader neben das Gleis stellen, Kistenlore davor halten lassen
 - [ ] **Zugleitstelle und Fahrplan:** Zug im Fenster losschicken, danach mit `zug plan` am Computer
 - [ ] **Strom:** Reicht der Akku? Lädt die Stromschiene unterwegs?
-- [ ] **Tempo (nächstes Update):** Stromschiene 22 km/h, Schnellfahrschiene 43 km/h. Passt beides, und passt der Übergang dazwischen?
-- [ ] **Bahnübergang (nächstes Update):** Sensorschienen oder Hebel anschließen, zwei Schranken gegenüber aufstellen. Gefallen Tempo, Glocke und Balkenlänge?
-- [ ] **Fahrscheine (nächstes Update):** Automat und Schranke mit Datenkabel an einen PC, Programm aus dem Handbuch übernehmen, mit einem zweiten Spieler kaufen und durchgehen. Gefallen Aussehen, Fenster und Tempo? Kommt der andere wirklich nicht an deine Einnahmen?
+- [ ] **Tempo (neu in 0.2.0):** Stromschiene 22 km/h, Schnellfahrschiene 43 km/h. Passt beides, und passt der Übergang dazwischen?
+- [ ] **Bahnübergang (neu in 0.2.0):** Sensorschienen oder Hebel anschließen, zwei Schranken gegenüber aufstellen. Gefallen Tempo, Glocke und Balkenlänge?
+- [ ] **Fahrscheine (neu in 0.2.0):** Automat und Schranke mit Datenkabel an einen PC, Programm aus dem Handbuch übernehmen, mit einem zweiten Spieler kaufen und durchgehen. Gefallen Aussehen, Fenster und Tempo? Kommt der andere wirklich nicht an deine Einnahmen?
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
 
-## Baupläne (nächstes Update)
+## Redstoneleitung mit Mini-PC (neu in 0.2.0)
+
+- [ ] **Einzeln schalten:** Mini-PC in den Anschluss der Redstoneleitung, Netzwerkkabel mit in den Block. Am PC `peripheral.find("redstone_conduit").pulse("crafter_1")`. Löst nur dieser eine aus? Ist das Fenster verständlich?
+
+## Baupläne (neu in 0.2.0)
 
 - [ ] **Drucken:** App-Stick herstellen, `.litematic` oder `.schem` in den Bauplan-Ordner legen, am Computer auswählen und drucken
 - [ ] **Hologramm:** Bauplan in die Hand, verschieben, drehen, mit Rechtsklick festsetzen. Passt die Bedienung?
@@ -30,7 +34,7 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Troll-Baupläne:** liegen im Datenbunker. Sind sie lustig, und findet man sie oft genug?
 - [ ] **Ausstellung:** Stand „Roboter und GPS“, rechts neben dem Eingang
 
-## Technik-Rüstung (nächstes Update)
+## Technik-Rüstung (neu in 0.2.0)
 
 - [ ] **Titan suchen:** ganz tief unten, mit Diamantspitzhacke. Ist es selten genug, aber nicht zum Verzweifeln?
 - [ ] **Preis:** Netherit-Rüstung, Panzerplatten und Technik. Zu billig, zu teuer?
@@ -40,9 +44,10 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Erz-Sensor:** mit echter GPS-Bodenstation. Passen Reichweite und Farben?
 - [ ] **Lager-Verbindung:** Lager von weit weg öffnen
 - [ ] **Programme:** die vier Beispiel-NVMes aus dem Kreativ-Inventar, danach ein eigenes `suit.lua`
-- [ ] **Zu zweit:** Sieht der andere Gesicht, Visier und Flügel richtig?
+- [x] **Zu zweit, Gesichter:** 1.1.2027 mit dem Test-Account angesehen, geht und gefällt
+- [ ] **Zu zweit:** Sieht der andere Visier und Flügel richtig?
 
-## Maschinen der Mod Create (nächstes Update, nur Minecraft 1.21.1)
+## Maschinen der Mod Create (neu in 0.2.0, nur Minecraft 1.21.1)
 
 - [ ] Computer neben Rotationsgeschwindigkeitsregler: `peripheral.find("create_motor").setSpeed(64)` stellt ihn um
 - [ ] Filter einer Schleuse per Lua oder Blueprint setzen und leeren
@@ -50,7 +55,7 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] Zug mit Lokführer: `peripheral.find("create_station").sendTrain("Ziel")` schickt ihn los
 - [ ] Wikiseite „Maschinen (Mod Create)“ verständlich?
 
-## Fehlerkorrekturen (nächstes Update)
+## Fehlerkorrekturen (neu in 0.2.0)
 
 - [ ] **Windows:** im Editor `{` mit AltGr+7 tippen. Die Zeile darf dabei nicht auskommentiert werden
 - [ ] **Blueprint mit zwei Zeitgebern:** einer mit „Warten“ darin. Laufen beide dauerhaft weiter?

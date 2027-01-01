@@ -48,8 +48,9 @@ public class ConduitBlockEntity extends BlockEntity {
     private @Nullable BlockState facade;
     /** Einstellungen je Platz · 6 + Seite, nur wenn etwas eingestellt ist. */
     private final Map<Integer, ConnectorSettings> settings = new HashMap<>();
-    /** Steuert die Item-Pipe, solange ein Mini-PC steckt ({@link #hasController}). */
+    /** Steuern Item-Pipe und Redstone-Leitung, solange ein Mini-PC steckt ({@link #hasController}). */
     final PipeController pipes = new PipeController(this);
+    final RedstoneController redstone = new RedstoneController(this);
     private boolean signal;
     private int signalPower;
     /** Nur Server: zuletzt berechnetes Redstone-Netz, und ob ein Nachbar sich seitdem gemeldet hat. */
@@ -173,8 +174,9 @@ public class ConduitBlockEntity extends BlockEntity {
 
     /** Leitung kommt weg: Signal abschalten und die Nachbarn wecken. */
     private void silence() {
-        if (signalPower == 0) return;
+        if (signalPower == 0 && !hasController(ConduitTypes.REDSTONE)) return;
         signalPower = 0;
+        settings.values().forEach(s -> s.power = 0);
         if (level instanceof ServerLevel sl) RedstoneNetworks.wakeAll(sl, this);
     }
 
@@ -222,9 +224,9 @@ public class ConduitBlockEntity extends BlockEntity {
         return settings.getOrDefault(slot * 6 + d.ordinal(), ConnectorSettings.DEFAULT);
     }
 
-    /** Steckt an einem Anschluss der Item-Pipe ein Mini-PC? */
-    boolean hasController() {
-        return has(ConduitTypes.ITEMS) && settings.values().stream().anyMatch(ConnectorSettings::controller);
+    /** Steckt an einem Anschluss dieser Leitung ein Mini-PC? */
+    boolean hasController(int type) {
+        return has(type) && settings.entrySet().stream().anyMatch(e -> e.getKey() / 6 == slotOf(type) && e.getValue().controller());
     }
 
     /** Läuft ein Netzwerkkabel durch diesen Leitungsblock? */
@@ -241,6 +243,9 @@ public class ConduitBlockEntity extends BlockEntity {
         setChanged();
         refreshSides();
         WiredNetworks.invalidate();   // Redstone kann einen Anschluss an- oder abgeschaltet haben
+        settings.values().forEach(s -> s.power = s.controller() ? s.power : 0);
+        redstone.dirty = true;
+        if (has(ConduitTypes.REDSTONE) && level instanceof ServerLevel sl) RedstoneNetworks.wakeAll(sl, this);
     }
 
     /** Server: Hat sich das Redstone-Signal geändert und hört ein Anschluss darauf, gelten die Netze nicht mehr. */
@@ -342,6 +347,7 @@ public class ConduitBlockEntity extends BlockEntity {
         out.storeNullable("Facade", BlockState.CODEC, facade);
         settings.values().removeIf(ConnectorSettings::isDefault);
         pipes.save(out);
+        redstone.save(out.child("RedstonePc"));
         if (settings.isEmpty()) return;
         ValueOutput.ValueOutputList list = out.childrenList("Connectors");
         settings.forEach((k, v) -> {
@@ -366,6 +372,7 @@ public class ConduitBlockEntity extends BlockEntity {
         blocked = in.getLongOr("Blocked", 0);
         adapters = in.getLongOr("Adapters", 0);
         pipes.load(in);
+        redstone.load(in.childOrEmpty("RedstonePc"));
         settings.clear();
         for (ValueInput i : in.childrenListOrEmpty("Connectors")) settings.put(i.getIntOr("At", 0), ConnectorSettings.load(i));
         blocked = ConduitGeometry.withDisabled(blocked, in.getIntOr("Disabled", 0));   // Stand bis 0.1.0: ganze Seiten abgeklemmt
@@ -379,7 +386,7 @@ public class ConduitBlockEntity extends BlockEntity {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = saveWithoutMetadata(registries);
-        for (String own : new String[]{"PipeNames", "NetId", "Connectors"}) tag.remove(own);   // braucht der Client nicht
+        for (String own : new String[]{"PipeNames", "NetId", "Connectors", "RedstonePc"}) tag.remove(own);   // braucht der Client nicht
         return tag;
     }
 

@@ -645,6 +645,16 @@ find(item)||wo liegt es? {[Behälter] = Anzahl}|where is it? {[container] = coun
 move(von, nach, item, anzahl)|move(from, to, item, count)|Items verschicken, "*" = egal|send items, "*" = any
 setAuto(an)|setAuto(on)|Pipe auch von selbst arbeiten lassen|let the pipe also work on its own
 isAuto()||arbeitet die Pipe auch von selbst?|does the pipe also work on its own?
+[@redstone_conduit]
+getPlaces()||Anschlüsse mit Mini-PC: {name, block, input, output, canInput, canOutput}|connectors with a mini PC: {name, block, input, output, canInput, canOutput}
+setName(anschluss, name)|setName(connector, name)|Anschluss umbenennen|rename a connector
+setOutput(anschluss, an)|setOutput(connector, on)|nur diesen schalten; "*" = alle, auch eine Liste von Namen|switch only this one; "*" = all, a list of names works too
+setAnalogOutput(anschluss, stärke)|setAnalogOutput(connector, strength)|Signalstärke 0 bis 15|signal strength 0 to 15
+pulse(anschluss, sekunden)|pulse(connector, seconds)|kurzes Signal, geht von selbst wieder aus|short signal, switches off by itself
+getInput(anschluss)|getInput(connector)|kommt vom Block ein Signal?|does the block send a signal?
+getAnalogInput(anschluss)|getAnalogInput(connector)|Signalstärke vom Block|signal strength from the block
+getOutput(anschluss)|getOutput(connector)|wird gerade ein Signal ausgegeben?|is a signal being sent?
+getAnalogOutput(anschluss)|getAnalogOutput(connector)|ausgegebene Signalstärke|signal strength being sent
 [@printer]
 print({text, image, title, copies, size, color})||Seite drucken, liefert die Zahl der Seiten|print a page, returns the number of pages
 printText(text, titel, kopien)|printText(text, title, copies)|Text drucken|print text

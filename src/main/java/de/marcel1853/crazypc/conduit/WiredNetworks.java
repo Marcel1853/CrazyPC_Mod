@@ -130,7 +130,7 @@ public final class WiredNetworks {
             BlockPos p = queue.poll();
             if (!(level.getBlockEntity(p) instanceof ConduitBlockEntity c) || !c.has(type)) continue;
             members.add(p.asLong());
-            if (c.hasController()) controllers.add(p.immutable());
+            if (!ConduitController.of(c).isEmpty()) controllers.add(p.immutable());
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
                 int cx = n.getX() >> 4, cz = n.getZ() >> 4;
@@ -336,7 +336,7 @@ public final class WiredNetworks {
         Set<Computer> computers = new LinkedHashSet<>();   // Computer vergleichen sich über ihre Identität
         Set<Object> done = new java.util.HashSet<>();
         for (NetDevice d : own) peripherals.put(d.networkName(), d);
-        Map<Net, PipeController> pipes = new LinkedHashMap<>();   // alle Mini-PCs einer Item-Pipe sind zusammen ein Gerät
+        Map<Net, ConduitController> minis = new LinkedHashMap<>();   // alle Mini-PCs einer Leitung sind zusammen ein Gerät
         Map<BlockPos, Integer> reach = trace(level, from, true);
         Set<BlockPos> readOnly = NetGuard.readOnly(level, pos, reach);
         Map<BlockPos, Integer> looks = new LinkedHashMap<>(reach);
@@ -357,8 +357,8 @@ public final class WiredNetworks {
                 for (NetDevice d : h.netDevices()) {
                     if ((perms & (d.kind == NetDeviceKind.STORAGE ? STORAGE : DEVICES)) != 0) add.accept(d.networkName(), d);
                 }
-            } else if (!look && (perms & DEVICES) != 0 && be instanceof ConduitBlockEntity cb && PipeController.of(cb) != null) {
-                pipes.merge(net(level, p, ConduitTypes.ITEMS), cb.pipes, PipeController::lead);
+            } else if (!look && (perms & DEVICES) != 0 && be instanceof ConduitBlockEntity cb) {
+                for (ConduitController m : ConduitController.of(cb)) minis.merge(net(level, p, m.type), m, ConduitController::lead);
             } else if ((perms & DEVICES) != 0 && be instanceof MultiPeripheral mp) {
                 mp.netPeripherals().forEach(add);
             } else if ((perms & DEVICES) != 0 && be instanceof PeripheralProvider pp) {
@@ -367,7 +367,7 @@ public final class WiredNetworks {
                 if (name != null) add.accept(name, per);
             }
         }
-        for (PipeController c : pipes.values()) peripherals.putIfAbsent(c.networkName(), c);
+        for (ConduitController c : minis.values()) peripherals.putIfAbsent(c.networkName(), c);
         if (self != null) {
             computers.addAll(inside);
             computers.remove(self);

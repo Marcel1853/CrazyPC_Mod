@@ -201,6 +201,7 @@ public final class CrazyGameTests {
             add(r, "gelaende", MachineTests::gelaende);
             add(r, "redstone_stein", RedstoneConduitTests::stein);
             add(r, "redstone_computer", RedstoneConduitTests::computer);
+            add(r, "redstone_mini_pc", RedstoneConduitTests::miniPc);
             add(r, "anschluss_filter", ConnectorTests::filter);
             add(r, "datenbunker", BunkerTests::datenbunker);
             add(r, "generator_kohle", GeneratorTests::kohle);

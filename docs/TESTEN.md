@@ -21,6 +21,10 @@ Stand: 31.12.2026, Version 0.1.0.
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
 
+## Redstoneleitung mit Mini-PC (nächstes Update)
+
+- [ ] **Einzeln schalten:** Mini-PC in den Anschluss der Redstoneleitung, Netzwerkkabel mit in den Block. Am PC `peripheral.find("redstone_conduit").pulse("crafter_1")`. Löst nur dieser eine aus? Ist das Fenster verständlich?
+
 ## Baupläne (nächstes Update)
 
 - [ ] **Drucken:** App-Stick herstellen, `.litematic` oder `.schem` in den Bauplan-Ordner legen, am Computer auswählen und drucken

@@ -48,7 +48,7 @@ Alles, was die [Maschinen](maschinen) herstellen. Die Reihenfolge der Zutaten is
 | Oberflächen-Stick: Kommandozentrale | USB-Stick (8 MB), 3 × Mikrochip, Platine (Stufe 3) | 18 s |
 | Mikrochip | Siliziumscheibe, Lötzinn, Redstone-Staub, Kupferdraht | 5 s |
 | NVMe-SSD | SSD, 3 × Mikrochip, Platine (Stufe 2), Diamant | 16 s |
-| Mini-PC für Item-Pipes | Mikrochip, Platine (Stufe 1), Eisenplatte, Trichter | 8 s |
+| Mini-PC für Leitungen | Mikrochip, Platine (Stufe 1), Eisenplatte, Trichter | 8 s |
 | App-Stick: Baupläne | USB-Stick (8 MB), 2 × Platine (Stufe 3), 8 × Mikrochip, 4 × Diamant | 30 s |
 | RAM (Stufe 1) | Mikrochip, Platine (Stufe 1), 3 × Goldklumpen | 6 s |
 | RAM (Stufe 2) | RAM (Stufe 1), 2 × Mikrochip, Silberbarren, Lötzinn | 10 s |

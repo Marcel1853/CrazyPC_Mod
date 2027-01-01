@@ -145,6 +145,7 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         g.text(font, icon(type).getHoverName(), 8, 22, Theme.MUTED, false);
         boolean closed = off == ConduitGeometry.OFF, redstone = type == ConduitTypes.REDSTONE;
         if (redstone) g.text(font, tr("Signalstärke: ") + menu.signal(), 8, 82, menu.signal() > 0 ? Theme.TEXT : Theme.MUTED, false);
+        if (redstone) g.text(font, menu.controller() > 0 ? tr("Nur der Computer schaltet") : tr("Mini-PC: einzeln schalten"), 8, 103, Theme.MUTED, false);
         if (type == ConduitTypes.POWER) {
             g.text(font, tr("Upgrade fürs Stromnetz"), 8, 98, Theme.TEXT, false);
             g.text(font, tr("höchstens ") + String.format(de.marcel1853.crazypc.Lang.locale(), "%,d", menu.powerLimit()) + " FE/t", 8, 109, Theme.MUTED, false);
@@ -166,7 +167,8 @@ public class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
         else if (b != null) g.setTooltipForNextFrame(font, Component.literal(b.help), mouseX, mouseY);
         else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < ConnectorSettings.SIZE) {
             String help = hoveredSlot.index == ConnectorSettings.UPGRADE ? upgradeHelp()
-                    : hoveredSlot.index == ConnectorSettings.COMPUTER ? tr("Mini-PC: Er meldet dem Computer, was in diesem Behälter liegt. Jeder Behälter braucht einen, dazu ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)")
+                    : hoveredSlot.index == ConnectorSettings.COMPUTER ? menu.type(menu.selected()) == ConduitTypes.REDSTONE
+                    ? tr("Mini-PC: Diesen Anschluss schaltet und liest nur noch der Computer. Dazu braucht es ein Netzwerkkabel im selben Block") : tr("Mini-PC: Er meldet dem Computer, was in diesem Behälter liegt. Jeder Behälter braucht einen, dazu ein Netzwerkkabel im selben Block (Weiß bis Grau, z. B. Limette)")
                     : menu.type(menu.selected()) == ConduitTypes.WATER ? tr("Filter: mit einem vollen Eimer anklicken") : tr("Filter: mit einem Item anklicken (es wird nicht verbraucht)");
             g.setTooltipForNextFrame(font, Component.literal(help), mouseX, mouseY);
         }

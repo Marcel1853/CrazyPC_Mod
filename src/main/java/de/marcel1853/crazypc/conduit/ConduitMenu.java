@@ -55,9 +55,9 @@ public class ConduitMenu extends AbstractContainerMenu {
                 if (i == 4) return selected;
                 if (i == 5) {
                     ConnectorSettings s = be.settings(selected, side);
-                    return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0) | be.signalPower() << 6;
+                    return s.redstone.ordinal() | s.spread.ordinal() << 2 | (s.deny ? 16 : 0) | (s.exact ? 32 : 0) | (selectedType() == ConduitTypes.REDSTONE && s.controller() ? s.power : be.signalPower()) << 6;
                 }
-                if (i == 6 && selectedType() == ConduitTypes.ITEMS) return be.settings(selected, side).controller() ? be.hasNetwork() ? 2 : 1 : 0;
+                if (i == 6 && (selectedType() == ConduitTypes.ITEMS || selectedType() == ConduitTypes.REDSTONE)) return be.settings(selected, side).controller() ? be.hasNetwork() ? 2 : 1 : 0;
                 if (i == 6) return selectedType() == ConduitTypes.POWER && be.getLevel() instanceof ServerLevel sl ? PowerNetworks.limit(sl, be.getBlockPos()) / 100 : 0;
                 int type = ConduitGeometry.slotType(be.slots(), i);
                 if (type < 0 || !be.accepted(type, side)) return 0;
@@ -167,7 +167,7 @@ public class ConduitMenu extends AbstractContainerMenu {
 
     /** Zeigt der offene Reiter den Platz für den Mini-PC? */
     public boolean hasComputer() {
-        return hasFilter() && selectedType() == ConduitTypes.ITEMS;
+        return hasFilter() && selectedType() == ConduitTypes.ITEMS || selectedType() == ConduitTypes.REDSTONE;
     }
 
     /** Strom: So viel FE pro Tick schafft das Netz höchstens. */
@@ -177,7 +177,7 @@ public class ConduitMenu extends AbstractContainerMenu {
 
     /** Mini-PC in diesem Anschluss: 0 = keiner, 1 = Netzwerkkabel fehlt, 2 = bereit. */
     public int controller() {
-        return selectedType() == ConduitTypes.ITEMS ? data.get(6) : 0;
+        return selectedType() == ConduitTypes.ITEMS || selectedType() == ConduitTypes.REDSTONE ? data.get(6) : 0;
     }
 
     /** Zeigt der offene Reiter Verteilung und Filter? */
@@ -264,7 +264,7 @@ public class ConduitMenu extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
-        if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasUpgrade()) return ItemStack.EMPTY;
+        if (index < ConnectorSettings.FILTER || !slot.hasItem() || !hasUpgrade() && !hasComputer()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         int first = ConnectorSettings.SIZE;
         int part = ConnectorSettings.partSlot(selectedType(), stack);

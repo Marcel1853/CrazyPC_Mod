@@ -6,6 +6,11 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 31.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 1.1.2027 – Redstoneleitung mit Mini-PC (nächstes Update)
+
+- [x] **Einzeln schalten:** Ein Mini-PC im Anschluss der Redstoneleitung gehört nur dem Computer: `setOutput`, `setAnalogOutput`, `pulse`, `getInput` je Name. Anschlüsse ohne Mini-PC bleiben wie bisher. So löst in einer Reihe Crafter nur der gewünschte aus
+- [x] Gerät `redstone_conduit`, drei Blueprint-Bausteine, Editor-Hilfe, Wiki, Spieltest `redstone_mini_pc`, beide Versionen
+
 ## 31.12.2026 – Technik-Rüstung und Titan (nächstes Update)
 
 - [x] **Titan:** Erz tief unten, Verteilung wie Diamant, etwa siebenmal seltener, nur mit Diamantspitzhacke

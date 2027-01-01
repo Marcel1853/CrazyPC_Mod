@@ -158,9 +158,12 @@ public class MachineBlockEntity extends de.marcel1853.crazypc.port.PortContainer
         int n = laneCount();
         for (int i = n; i < lanes.length; i++) empty(level, i);
         if (split && n > 1) {
-            ItemStack[] in = new ItemStack[n];
-            for (int i = 0; i < n; i++) in[i] = items.get(i * 2);
-            if (MachineSplit.spread(in, i -> lanes[i].work > 0, s -> MachineRecipes.unit(level, kind(), s))) {
+            ItemStack[] in = new ItemStack[n], out = new ItemStack[n];
+            for (int i = 0; i < n; i++) {
+                in[i] = items.get(i * 2);
+                out[i] = items.get(i * 2 + 1);
+            }
+            if (MachineSplit.spread(in, out, i -> lanes[i].work > 0, s -> MachineRecipes.unit(level, kind(), s), s -> MachineRecipes.result(level, kind(), s))) {
                 for (int i = 0; i < n; i++) items.set(i * 2, in[i]);
                 super.setChanged();
             }

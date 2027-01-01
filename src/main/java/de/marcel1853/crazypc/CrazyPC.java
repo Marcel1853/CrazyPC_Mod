@@ -109,6 +109,10 @@ public class CrazyPC {
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), de.marcel1853.crazypc.port.WorldlyContainerWrapper::new);
+        // Schmelzofen: alles über den Anschluss, Gegenstände auch direkt am Ofenkern
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SMELTER_PORT.get(), (be, side) -> be.core() == null || be.core().tier().burns() ? null : be.core().energy);
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.SMELTER_PORT.get(), (be, side) -> be.core() == null ? null : new de.marcel1853.crazypc.port.WorldlyContainerWrapper(be.core(), side));
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.SMELTER.get(), (be, side) -> be.formed() ? new de.marcel1853.crazypc.port.WorldlyContainerWrapper(be, side) : null);
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), de.marcel1853.crazypc.port.WorldlyContainerWrapper::new);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);

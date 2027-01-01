@@ -5,7 +5,6 @@ import de.marcel1853.crazypc.menu.GeneratorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +15,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -79,7 +77,7 @@ public class GeneratorBlockEntity extends de.marcel1853.crazypc.port.PortContain
     }
 
     public static boolean isFuel(ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING) > 0;
+        return Fuel.is(stack);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, GeneratorBlockEntity be) {
@@ -103,10 +101,10 @@ public class GeneratorBlockEntity extends de.marcel1853.crazypc.port.PortContain
     private void ignite(ServerLevel level) {
         ItemStack fuel = items.get(0);
         if (fuel.isEmpty()) return;
-        int duration = fuel.getBurnTime(RecipeType.SMELTING);
+        int duration = Fuel.duration(level, this, fuel);
         if (duration <= 0) return;
         burn = burnTotal = duration;
-        ItemStack remainder = fuel.getCraftingRemainingItem();
+        ItemStack remainder = Fuel.remainder(fuel);
         fuel.shrink(1);
         if (!remainder.isEmpty()) {
             if (fuel.isEmpty()) items.set(0, remainder);

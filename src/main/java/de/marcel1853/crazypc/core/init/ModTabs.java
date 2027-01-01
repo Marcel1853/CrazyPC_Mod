@@ -59,7 +59,7 @@ public final class ModTabs {
         tab("railroad", """
                 rail_switch rail_sensor rail_stop rail_signal rail_crossing ticket_machine ticket_gate
                 locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader""");
-        tab(REST, "crusher press assembler extractor machine_upgrade_speed machine_upgrade_factory machine_upgrade_eco");
+        tab(REST, "crusher press assembler extractor smelter_core_1 smelter_wall_1 smelter_port_1 smelter_core_2 smelter_wall_2 smelter_port_2 smelter_core_3 smelter_wall_3 smelter_port_3 machine_upgrade_speed machine_upgrade_factory machine_upgrade_eco smelter_upgrade_fuel smelter_upgrade_insulation");
     }
 
     private static void tab(String name, String items) {

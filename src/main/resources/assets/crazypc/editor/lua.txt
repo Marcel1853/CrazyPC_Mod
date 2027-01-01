@@ -589,6 +589,22 @@ getWarmth()||wie warm ist die Atomuhr, in Prozent|how warm the atomic clock is, 
 getEnergy()||gespeicherter Strom in FE|stored power in FE
 getEnergyUsage()||Verbrauch in FE pro Tick|usage in FE per tick
 getMissing()||fehlende Bauteile: Block → Anzahl|missing parts: block → amount
+[@smelter]
+getTier()||Stufe des Ofens, 1–3|tier of the smelter, 1–3
+getStatus()||working, heating, idle, full, no_power, no_fuel, off, redstone, incomplete|working, heating, idle, full, no_power, no_fuel, off, redstone, incomplete
+isRunning()||heizt oder schmilzt er gerade?|is it heating or smelting right now?
+getTemperature()||Temperatur in °C|temperature in °C
+getMaxTemperature()||höchste Temperatur in °C|highest temperature in °C
+getRows()||je Reihe input, output (name, count) und progress 0–1|for each row input, output (name, count) and progress 0–1
+getUpgrades()||eingesetzte Upgrades: Sorte → Anzahl|installed upgrades: kind → amount
+getEnergy()||gespeicherter Strom in FE|stored power in FE
+getEnergyCapacity()||so viel Strom passt hinein, in FE|how much power fits, in FE
+getEnergyUsage()||Verbrauch in FE pro Tick|usage in FE per tick
+getFuel()||Brennstoff im Platz (name, count), Sekunden Restglut|fuel in the slot (name, count), seconds left on the fire
+setEnabled(an)|setEnabled(on)|ein- oder ausschalten|switch on or off
+isEnabled()||ist er eingeschaltet?|is it switched on?
+setRedstoneMode(art)|setRedstoneMode(mode)|"stop" = Signal hält an, "start" = nur mit Signal, "ignore"|"stop" = signal stops it, "start" = only with a signal, "ignore"
+getRedstoneMode()||stop, start oder ignore|stop, start or ignore
 [@chat_station]
 say(text, umkreis)|say(text, range)|an alle Spieler in der Nähe schreiben|write to all players nearby
 sayAll(text)||an alle auf dem Server, höchstens alle 5 Sekunden|to everyone on the server, at most every 5 seconds
@@ -799,6 +815,7 @@ network_message||Netzwerknachricht: Absender, Text|network message: sender, text
 enet_message||Funknachricht: Absender, Text|radio message: sender, text
 broadcast_message||Sendung empfangen|broadcast received
 music_end||Lied ist zu Ende|song has ended
+smelter||Schmelzofen: neuer Zustand, Gerät|smelter: new status, device
 gps_station||GPS-Station: läuft jetzt?, Gerät|GPS station: running now?, device
 microphone||Mikrofon: Spieler, spricht?, Gerät|microphone: player, talking?, device
 chat||Chat: Spieler, Text, geheim, Gerät|chat: player, text, secret, device

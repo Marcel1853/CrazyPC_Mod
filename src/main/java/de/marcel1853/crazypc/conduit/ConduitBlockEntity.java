@@ -136,9 +136,7 @@ public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
     }
 
     /** Seiten mit Inventar (Bits 0–5, nur mit Item-Pipe) und mit Tank (Bits 6–11, nur mit Wasserleitung), Redstone von Hand (12–17), Strom anderer Mods (18–23), Mini-PC im Anschluss (24–29). */
-    public int handlerSides() {
-        return sides;
-    }
+    public int handlerSides() { return sides; }
 
     /** Server: nachsehen, ob Inventare oder Tanks daneben hinzukamen oder wegfielen. */
     void refreshSides() {
@@ -158,9 +156,7 @@ public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
     // ------------------------------------------------------------------ Redstone
 
     /** Signal (0–15), das die Redstone-Leitung hier führt. */
-    public int signalPower() {
-        return signalPower;
-    }
+    public int signalPower() { return signalPower; }
 
     /** Setzt das Signal; true, wenn es sich geändert hat. */
     boolean setSignalPower(int power) {
@@ -249,11 +245,16 @@ public class ConduitBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
 
     /** Server: Hat sich das Redstone-Signal geändert und hört ein Anschluss darauf, gelten die Netze nicht mehr. */
     void checkSignal() {
-        if (level == null || settings.isEmpty()) return;
+        if (level == null || !watchesRedstone()) return;   // die Nachbarn abzufragen ist teuer, das hier läuft jeden Tick
         boolean now = powered(level, worldPosition);
         if (now == signal) return;
         signal = now;
-        if (settings.values().stream().anyMatch(s -> s.redstone != ConnectorSettings.Redstone.ALWAYS)) WiredNetworks.invalidate();
+        WiredNetworks.invalidate();
+    }
+
+    private boolean watchesRedstone() {
+        for (ConnectorSettings s : settings.values()) if (s.redstone != ConnectorSettings.Redstone.ALWAYS) return true;
+        return false;
     }
 
     /** Wie {@link #isOpen}, dazu muss Redstone den Anschluss gerade erlauben. Nur auf dem Server. */

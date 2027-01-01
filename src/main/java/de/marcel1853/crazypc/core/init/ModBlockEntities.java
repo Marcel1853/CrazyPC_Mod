@@ -9,6 +9,7 @@ import de.marcel1853.crazypc.block.CreativeEnergyBlockEntity;
 import de.marcel1853.crazypc.block.DiskDriveBlockEntity;
 import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.block.SpeakerBlockEntity;
+import de.marcel1853.crazypc.smelter.SmelterBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.Block;
@@ -77,6 +78,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.machine.MachineBlockEntity>> MACHINE =
             BLOCK_ENTITIES.register("machine", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.machine.MachineBlockEntity::new,
                     ModResources.MACHINES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.smelter.SmelterBlockEntity>> SMELTER =
+            BLOCK_ENTITIES.register("smelter", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.smelter.SmelterBlockEntity::new, ModResources.smelterBlocks(SmelterBlock.Part.CORE)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.smelter.SmelterPort>> SMELTER_PORT =
+            BLOCK_ENTITIES.register("smelter_port", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.smelter.SmelterPort::new, ModResources.smelterBlocks(SmelterBlock.Part.PORT)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ChunkAnchorBlockEntity>> CHUNK_ANCHOR =
             BLOCK_ENTITIES.register("chunk_anchor", () -> de.marcel1853.crazypc.port.PortUtil.blockEntity(de.marcel1853.crazypc.block.ChunkAnchorBlockEntity::new,
                     ModBlocks.CHUNK_ANCHOR.get()));

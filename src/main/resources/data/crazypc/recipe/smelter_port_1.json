@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "K": "crazypc:small_parts",
+    "Q": "crazypc:smelter_wall_1",
+    "R": "minecraft:redstone",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "WKW",
+    "KQK",
+    "WRW"
+  ],
+  "result": {
+    "id": "crazypc:smelter_port_1"
+  }
+}

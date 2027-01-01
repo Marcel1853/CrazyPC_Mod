@@ -28,8 +28,11 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **Bahnübergang und Fahrscheine**: Schranken, Ticketautomat und Ticketschranke
 - **Create** (freiwillig, nur 1.21.1): Maschinen, Anzeigen und Züge auslesen und steuern
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
+- **Schmelzofen**: 2 × 2 × 2 Blöcke groß, in drei Stufen, schmilzt bis zu sechs Stapel gleichzeitig
 
 ![Roboter](docs/veroeffentlichung/galerie/11_robots.jpg)
+
+![Stufen des Schmelzofens](docs/bilder/schmelzofen_de.png)
 
 ## Alles auf einmal sehen: die Ausstellung
 Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 24 laufenden Computern und einem Rechenzentrum:

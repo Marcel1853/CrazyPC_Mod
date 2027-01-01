@@ -3,6 +3,7 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 
 ## Crusher
 | Result | Ingredients | Time |
+|---|---|---|
 | 2 × Coal Dust | Coal | 4 s |
 | 2 × Coal Dust | Charcoal | 4 s |
 | 2 × Copper Dust | Raw Copper | 8 s |
@@ -27,6 +28,7 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 
 ## Press
 | Result | Ingredients | Time |
+|---|---|---|
 | 3 × Copper Wire | Copper Ingot | 4 s |
 | Iron Plate | Iron Ingot | 4 s |
 | Plastic Sheet | Plastic Granules | 3 s |
@@ -36,10 +38,12 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 
 ## Resin Press
 | Result | Ingredients | Time |
+|---|---|---|
 | Rubber Resin | Rubberwood Log (any kind) | 8 s |
 
 ## Assembler
 | Result | Ingredients | Time |
+|---|---|---|
 | Armor Plate | 2 × Titanium Plate, Nickel Ingot, 2 × Plastic Sheet, Diamond | 15 s |
 | 2 × Circuit Board (Tier 1) | 2 × Small Parts, 2 × Copper Wire, Solder, 2 × Plastic Sheet | 5 s |
 | Circuit Board (Tier 2) | Circuit Board (Tier 1), Microchip, Silver Ingot, 2 × Small Parts, Solder | 8 s |
@@ -70,6 +74,8 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 | RAM (Tier 2) | RAM (Tier 1), 2 × Microchip, Silver Ingot, Solder | 10 s |
 | RAM (Tier 3) | RAM (Tier 2), 4 × Microchip, 2 × Gold Ingot, Diamond | 16 s |
 | Server Blade | Circuit Board (Tier 2), 3 × Iron Plate, 2 × Small Parts | 10 s |
+| Fuel Efficiency Upgrade | Small Parts, 2 × Iron Plate, 4 × Brick, 2 × Iron Bars | 8 s |
+| Insulation Upgrade | 2 × Small Parts, 2 × Iron Plate, 4 × Wool (any color), 2 × Plastic Sheet | 8 s |
 | Sound Card (Tier 1) | Microchip, Circuit Board (Tier 1), Note Block | 6 s |
 | Sound Card (Tier 2) | Sound Card (Tier 1), 2 × Microchip, Silver Ingot, 2 × Small Parts | 10 s |
 | Sound Card (Tier 3) | Sound Card (Tier 2), 2 × Microchip, Circuit Board (Tier 2), 2 × Gold Ingot | 16 s |

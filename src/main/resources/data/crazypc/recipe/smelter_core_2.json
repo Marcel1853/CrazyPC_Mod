@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:smelter_core_1",
+    "T": "crazypc:electromagnet"
+  },
+  "pattern": [
+    "PTP",
+    "2QH",
+    "PTP"
+  ],
+  "result": {
+    "id": "crazypc:smelter_core_2"
+  }
+}

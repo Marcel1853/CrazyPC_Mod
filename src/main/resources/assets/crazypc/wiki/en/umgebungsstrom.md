@@ -19,6 +19,20 @@ It measures the temperature: the warmth of the region plus everything touching i
 
 Lava and fire are not used up.
 
+## Waste heat from the smelter
+Next to a [Smelter](schmelzofen), the Heat Generator draws heat from it and turns it into power. The smelter gets colder. Every block of the smelter counts, diagonally too.
+
+| Smelter | At most | The smelter pays with |
+|---|---|---|
+| Tier 1 | 20 FE/t | more coal |
+| Tier 2 | 30 FE/t | power for reheating |
+| Tier 3 | 40 FE/t | power for reheating |
+
+- Several generators on one smelter share its heat. Several smelters on one generator add up.
+- **Only tier 1 gives you a gain**, because its heat comes from coal. One coal yields only half as much this way as in the [Coal Generator](generator).
+- With **tiers 2 and 3**, reheating always costs more power than you get. There you can only recover the leftover heat once the smelter is done.
+- When the generator's storage is full, the smelter keeps its heat.
+
 ## Void Generator
 It needs **open void below**: there must be no block all the way down under it and the eight spots next to it. Every free column counts.
 

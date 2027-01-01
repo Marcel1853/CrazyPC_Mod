@@ -1,6 +1,9 @@
 package de.marcel1853.crazypc.block;
 
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.smelter.SmelterBlock;
+import de.marcel1853.crazypc.smelter.SmelterBlockEntity;
+import de.marcel1853.crazypc.smelter.SmelterShape;
 import de.marcel1853.crazypc.menu.AmbientGeneratorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,9 +31,12 @@ import de.marcel1853.crazypc.port.EnergyHandler;
 import de.marcel1853.crazypc.port.SimpleEnergyHandler;
 import de.marcel1853.crazypc.port.Transaction;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /**
  * Strom aus der Umgebung, ohne Brennstoff. Der Wärmegenerator misst die Temperatur rundherum, der Leere-Generator den
- * offenen Abgrund unter sich. Beide schaffen höchstens {@link #MAX_RATE} FE/t.
+ * offenen Abgrund unter sich. Schmelzöfen nebenan geben dem Wärmegenerator ihre Hitze ab und werden dabei kälter. Beide schaffen höchstens {@link #MAX_RATE} FE/t.
  */
 public class AmbientGeneratorBlockEntity extends de.marcel1853.crazypc.port.PortBlockEntity implements MenuProvider {
     public static final int MAX_RATE = 200, CAPACITY = 50_000, OUTPUT = 1_000;
@@ -49,11 +55,14 @@ public class AmbientGeneratorBlockEntity extends de.marcel1853.crazypc.port.Port
     /** Temperatur in °C oder offene Leere in Prozent. */
     private int value;
     private int rate, wait;
+    /** Schmelzöfen nebenan und was sie zuletzt zusammen gebracht haben. */
+    private final Set<SmelterBlockEntity> smelters = new LinkedHashSet<>();
+    private int waste;
 
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int i) {
-            return i == 0 ? value : i == 1 ? rate : energy.getAmountAsInt() / 10;
+            return i == 0 ? value : i == 1 ? rate + waste : i == 2 ? energy.getAmountAsInt() / 10 : waste;
         }
 
         @Override
@@ -82,6 +91,11 @@ public class AmbientGeneratorBlockEntity extends de.marcel1853.crazypc.port.Port
         return rate;
     }
 
+    /** FE/t aus Schmelzöfen nebenan. */
+    public int waste() {
+        return waste;
+    }
+
     /** FE/t bei dieser Temperatur. */
     public static int heatRate(int celsius) {
         return Mth.clamp((celsius - MIN_TEMP) * MAX_RATE / (MAX_TEMP - MIN_TEMP), 0, MAX_RATE);
@@ -99,8 +113,17 @@ public class AmbientGeneratorBlockEntity extends de.marcel1853.crazypc.port.Port
         }
         int made = Math.min(be.rate, CAPACITY - be.energy.getAmountAsInt());
         if (made > 0) be.energy.set(be.energy.getAmountAsInt() + made);
+        be.waste = 0;
+        int room = Math.min(MAX_RATE - be.rate, CAPACITY - be.energy.getAmountAsInt());   // voll: Der Ofen behält seine Hitze
+        boolean warm = false;
+        for (SmelterBlockEntity s : be.smelters) {
+            if (s.isRemoved() || !s.formed()) continue;
+            warm |= s.wasteHeat() > 0;
+            be.waste += s.drawHeat(level.getGameTime(), room - be.waste);
+        }
+        if (be.waste > 0) be.energy.set(be.energy.getAmountAsInt() + be.waste);
         be.push();
-        boolean on = be.rate > 0;
+        boolean on = be.rate > 0 || warm;
         if (state.getValue(AmbientGeneratorBlock.ON) != on) level.setBlock(pos, state.setValue(AmbientGeneratorBlock.ON, on), Block.UPDATE_ALL);
     }
 
@@ -113,12 +136,16 @@ public class AmbientGeneratorBlockEntity extends de.marcel1853.crazypc.port.Port
 
     /** Grundwärme der Gegend und alles Heiße oder Kalte in den 26 Blöcken rundherum. */
     private int temperature() {
+        smelters.clear();
         var biome = level.getBiome(worldPosition);
         boolean nether = biome.is(BiomeTags.IS_NETHER);
         double t = nether ? 200 : biome.is(BiomeTags.IS_END) ? -20 : biome.value().getBaseTemperature() * 22;
         for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-1, -1, -1), worldPosition.offset(1, 1, 1))) {
             if (p.equals(worldPosition) || !level.isLoaded(p)) continue;
-            int d = warmth(level.getBlockState(p));
+            BlockState s = level.getBlockState(p);
+            SmelterBlockEntity oven = s.getBlock() instanceof SmelterBlock ? SmelterShape.core(level, p, s) : null;
+            if (oven != null) smelters.add(oven);
+            int d = warmth(s);
             t += d > 0 && nether ? d * 1.5 : d;
         }
         return (int) Math.round(Mth.clamp(t, -100, 2_000));

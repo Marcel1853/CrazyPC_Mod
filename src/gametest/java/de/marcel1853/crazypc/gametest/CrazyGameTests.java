@@ -205,6 +205,12 @@ public final class CrazyGameTests {
             add(r, "maschine_verteilen", MachineUpgradeTests::verteilen);
             add(r, "maschine_verwerten", MachineUpgradeTests::verwerten);
             add(r, "maschine_fenster", MachineUpgradeTests::fenster);
+            add(r, "ofen_bau", SmelterTests::bau);
+            add(r, "ofen_kohle", SmelterTests::kohle);
+            add(r, "ofen_verteilen", SmelterTests::verteilen);
+            add(r, "ofen_strom", SmelterTests::strom);
+            add(r, "ofen_leitungen", SmelterTests::leitungen);
+            add(r, "ofen_fenster", SmelterTests::fenster);
             add(r, "gummibaum", MachineTests::gummibaum);
             add(r, "gummibaumholz", WoodTests::holz);
             add(r, "weltgenerierung", MachineTests::welt);
@@ -220,6 +226,7 @@ public final class CrazyGameTests {
             add(r, "generator_ruhig", GeneratorTests::ruhig);
             add(r, "strom_knapp", GeneratorTests::knapp);
             add(r, "generator_waerme", GeneratorTests::waerme);
+            add(r, "generator_abwaerme", GeneratorTests::abwaerme);
             add(r, "generator_leere", GeneratorTests::leere);
             add(r, "monitor_einzeln", BasicTests::monitorEinzeln);
             add(r, "musik_radio", MusicTests::musik);

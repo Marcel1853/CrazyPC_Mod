@@ -40,6 +40,12 @@ public final class MachineRecipes {
         return 1;
     }
 
+    /** Das wird aus diesem Gegenstand; leer, wenn kein Rezept ihn nimmt. */
+    public static ItemStack result(Level level, MachineKind kind, ItemStack stack) {
+        for (RecipeHolder<MachineRecipe> r : all(level, kind)) if (r.value().uses(stack)) return r.value().result().create();
+        return ItemStack.EMPTY;
+    }
+
     private static Collection<RecipeHolder<MachineRecipe>> all(Level level, MachineKind kind) {
         return level.getRecipeManager().getAllRecipesFor(ModRecipes.TYPES.get(kind).get());
     }

@@ -12,7 +12,7 @@ final class Ast {
     }
 
     static final Object[] NONE = new Object[0];
-    static final int NORMAL = 0, BREAK = 1, RETURN = 2;
+    static final int NORMAL = 0, BREAK = 1, RETURN = 2, GOTO = 3;
 
     // ===================================================================
     // Laufzeitstrukturen
@@ -33,6 +33,7 @@ final class Ast {
         final LuaTable env;
         Object[] varargs = NONE;
         Object[] ret = NONE;
+        String label;   // Ziel eines laufenden goto
         int line;
 
         Frame(LuaState L, int numSlots, Cell[] upvals, LuaTable env) {
@@ -80,11 +81,17 @@ final class Ast {
                 return NONE;
             } catch (LuaError e) {
                 if (!e.positioned) {
+                    if (e.skip > 0) {
+                        e.skip--;
+                        throw e;
+                    }
                     e = new LuaError(p.chunk + ":" + f.line + ": " + e.getMessage(), true);
                 }
                 throw e;
             } catch (StackOverflowError e) {
                 throw new LuaError(p.chunk + ":" + f.line + ": stack overflow", true);
+            } catch (RuntimeException e) {   // Fehler in einer Java-Funktion: das Programm kann ihn mit pcall abfangen
+                throw new LuaError(p.chunk + ":" + f.line + ": " + e, true);
             } finally {
                 L.depth--;
             }
@@ -93,13 +100,22 @@ final class Ast {
 
     static int execBlock(Frame f, Stat[] body) {
         LuaState L = f.L;
-        for (Stat s : body) {
+        for (int i = 0; i < body.length; i++) {
+            Stat s = body[i];
             f.line = s.line;
             L.step();
             int sig = s.exec(f);
-            if (sig != NORMAL) return sig;
+            if (sig == NORMAL) continue;
+            if (sig != GOTO) return sig;
+            i = labelIndex(body, f.label);
+            if (i < 0) return sig;   // die Marke steht weiter außen
         }
         return NORMAL;
+    }
+
+    private static int labelIndex(Stat[] body, String name) {
+        for (int i = 0; i < body.length; i++) if (body[i] instanceof Stats.Label l && l.name.equals(name)) return i;
+        return -1;
     }
 
     /** Wertet eine Ausdrucksliste aus; der letzte Ausdruck darf mehrere Werte liefern. */

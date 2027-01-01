@@ -8,8 +8,6 @@ import de.marcel1853.crazypc.lua.Stats.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Rekursiver Abstiegsparser für Lua 5.2 (ohne goto). */
-
 /** Basis des Parsers: Hilfen, Gültigkeitsbereiche und Ausdrücke. */
 abstract class ParserBase {
     protected final Lexer lx;
@@ -25,6 +23,10 @@ abstract class ParserBase {
     abstract Stat[] block();
 
     protected Proto finish(FuncState f) {
+        if (!f.jumps.isEmpty()) {
+            FuncState.Jump j = f.jumps.getFirst();
+            throw new LuaError(chunk + ":" + j.line + ": no visible label '" + j.label + "' for <goto>", true);
+        }
         Proto p = f.proto;
         int n = f.upNames.size();
         p.upFromLocal = new boolean[n];

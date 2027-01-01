@@ -60,7 +60,8 @@ public class MicStandBlock extends StationBlock {
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return ctx.getLevel().getBlockState(ctx.getClickedPos().above()).canBeReplaced(ctx) ? super.getStateForPlacement(ctx) : null;
+        BlockPos up = ctx.getClickedPos().above();
+        return ctx.getLevel().isInWorldBounds(up) && ctx.getLevel().getBlockState(up).canBeReplaced(ctx) ? super.getStateForPlacement(ctx) : null;
     }
 
     @Override

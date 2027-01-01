@@ -1,7 +1,7 @@
 # Railroad
-Switches, track sensors, stop rails and signals for ordinary rails and minecarts. Your program on the computer controls everything. For locomotives and timetables see [Electric Trains](zuege).
+Switches, track sensors, stop rails, signals and level crossings for ordinary rails and minecarts. Your program on the computer controls everything. For locomotives and timetables see [Electric Trains](zuege).
 
-@items crazypc:rail_switch crazypc:rail_sensor crazypc:rail_stop crazypc:rail_signal
+@items crazypc:rail_switch crazypc:rail_sensor crazypc:rail_stop crazypc:rail_signal crazypc:rail_crossing
 
 ## Connecting
 Each device stands next to the computer or hangs on a [network cable](leitungen). Without a program, minecarts simply roll through.
@@ -84,3 +84,36 @@ end
 For this, place the signal next to the stop rail.
 
 > Note: The section ends where the world is not loaded. A [chunk anchor](chunk_anker) keeps long lines awake.
+
+## Level crossing
+A barrier for roads that cross the track. Seen from the road, the arm goes to the left across the lane. Place two barriers for the two sides, each with its lights towards the road.
+
+It closes on a **redstone signal** or when a **program** says so, and only opens when both are off. First it blinks and rings, then the arm lowers. When down, it stops players and animals. It needs no power. Right-click to set the length of the arm (1 to 6 blocks) and the bell.
+
+- **Without a computer:** Minecraft's detector rail gives a signal while a train is on it. Place several in a row, from some way before to behind the crossing, and lead their signal to the barrier with redstone. With a lever or button it becomes a gate for yards and parking lots.
+- **With a computer:** The track sensor gives no redstone signal, but your program can listen to it.
+
+| Function | Effect |
+|---|---|
+| `close()`, `open()` | close, open; `open()` returns `false` if a redstone signal keeps it closed |
+| `isClosed()`, `isDown()` | closed or closing, arm all the way down |
+| `getLength()`, `setLength(blocks)` | length of the arm, 1 to 6 |
+| `setBell(yes)` | bell on or off |
+
+Place one track sensor before and one behind the crossing. The program counts along: as long as both have not seen the same number of carts, something is still in between. This works in both directions and with wagons too.
+```lua
+local barrier = peripheral.find("rail_crossing")
+local a, b = peripheral.find("rail_sensor")
+a.resetCount()
+b.resetCount()
+while true do
+  os.pullEvent("rail_cart")
+  if a.getCount() ~= b.getCount() then
+    barrier.close()
+  else
+    barrier.open()
+  end
+end
+```
+
+> Note: The arm only blocks where there is air. It simply passes over rails and other blocks.

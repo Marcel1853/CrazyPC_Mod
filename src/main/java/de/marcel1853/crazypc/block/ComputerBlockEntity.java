@@ -213,7 +213,7 @@ public class ComputerBlockEntity extends BlockEntity implements MenuProvider, Un
                 getParts().setItem(slot, part);
                 break;
             }
-        unit.interfaces = de.marcel1853.crazypc.computer.Interfaces.ALL;
+        unit.interfaces = de.marcel1853.crazypc.computer.Interfaces.EVERYTHING;
         energy.set(ENERGY_CAPACITY);
         setChanged();
     }

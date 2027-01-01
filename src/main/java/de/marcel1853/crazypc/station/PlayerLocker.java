@@ -10,6 +10,7 @@ import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.world.BlockMethods;
 import de.marcel1853.crazypc.world.ItemPlace;
+import de.marcel1853.crazypc.suit.SuitLocker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
@@ -47,7 +48,7 @@ public class PlayerLocker extends StationBlockEntity implements ItemPlace {
 
         @Override
         public boolean stillValid(Player player) {
-            return !isRemoved() && player.distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 64;
+            return !isRemoved() && (player.distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 64 || SuitLocker.linked(player, PlayerLocker.this));
         }
     };
     public final ResourceHandler<ItemResource> items = VanillaContainerWrapper.of(box);

@@ -1,0 +1,32 @@
+{
+  "parent": "crazypc:titanium",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazypc:suit_chestplate"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "crazypc:suit_chestplate"
+    },
+    "title": {
+      "translate": "advancements.crazypc.suit.title"
+    },
+    "description": {
+      "translate": "advancements.crazypc.suit.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

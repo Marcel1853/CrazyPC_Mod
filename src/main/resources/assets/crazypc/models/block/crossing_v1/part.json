@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "module": "crazypc:block/robot/module",
+    "particle": "crazypc:block/crossing_hull"
+  },
+  "elements": [
+    {
+      "from": [
+        19,
+        7.5,
+        6.5
+      ],
+      "to": [
+        24.333333333333332,
+        9.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#module",
+          "uv": [
+            2,
+            2,
+            12,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#module",
+          "uv": [
+            2,
+            2,
+            12,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#module",
+          "uv": [
+            2,
+            2,
+            12,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#module",
+          "uv": [
+            2,
+            2,
+            12,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#module",
+          "uv": [
+            2,
+            2,
+            12,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#module",
+          "uv": [
+            2,
+            2,
+            12,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

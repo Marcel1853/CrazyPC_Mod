@@ -150,4 +150,9 @@ public class StationRail extends StationBlockEntity implements DevicePanel {
         name = in.getStringOr("Station", "");
         in.child("Energy").ifPresent(energy::deserialize);
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        ALL.clear();
+    }
 }

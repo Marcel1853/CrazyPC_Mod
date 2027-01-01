@@ -53,8 +53,7 @@ public final class Computer extends ComputerIO {
 
     private volatile Boot boot;   // solange er hochfährt
     private int restartIn;            // nach einem Absturz der HDD
-    private boolean pendingReboot;
-    private boolean pendingShutdown;
+    private volatile boolean pendingReboot, pendingShutdown;
 
     /** Alle laufenden Computer (zum Beenden beim Server-Stopp). */
     private static final java.util.Set<Computer> RUNNING = ConcurrentHashMap.newKeySet();
@@ -204,15 +203,15 @@ public final class Computer extends ComputerIO {
         } catch (LuaKilled ignored) {
             // ausgeschaltet
         } catch (LuaError e) {
-            crash(e.getMessage());
+            crash(L, e.getMessage());
         } catch (Throwable t) {
-            CrazyPC.LOGGER.error("CrazyPC: Fehler im Computer {}", getId(), t);
-            crash(tr("Java-Fehler: ") + t);
+            if (!L.killed) CrazyPC.LOGGER.error("CrazyPC: Fehler im Computer {}", getId(), t);
+            crash(L, tr("Java-Fehler: ") + t);
         }
     }
 
-    private void crash(String msg) {
-        if (L != null && L.killed) return;
+    private void crash(LuaState own, String msg) {
+        if (own.killed) return;   // schon ausgeschaltet oder neu gestartet: der alte Lauf hat nichts mehr zu melden
         if (program != null) program.log(14, msg);
         else {
             terminal.setTextColor(14);
@@ -240,6 +239,7 @@ public final class Computer extends ComputerIO {
 
     /** Schaltet sofort aus (Server-Thread). */
     public void shutdown() {
+        pendingReboot = pendingShutdown = false;   // sonst schaltet eine alte Bitte des Programms ihn gleich noch einmal
         if (state == State.OFF) return;
         killThread();
         boot = null;
@@ -308,9 +308,7 @@ public final class Computer extends ComputerIO {
         dayTime = level.getOverworldClockTime();
         day = (int) (dayTime / 24000L);
 
-        Runnable r;
-        int n = 0;
-        while (n++ < 256 && (r = mainTasks.poll()) != null) r.run();
+        MainCalls.run(mainTasks, getId());
         if (state != State.RUNNING) return;
         if (boot != null) {
             if (!boot.tick()) return;

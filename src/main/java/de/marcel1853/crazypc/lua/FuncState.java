@@ -16,6 +16,21 @@ final class FuncState {
     final List<Integer> upIndex = new ArrayList<>();
     int nextSlot;
 
+    /** Sprünge, deren Marke noch fehlt; active = Zahl der lokalen Variablen, die dort gelten. */
+    static final class Jump {
+        final String label;
+        final int line;
+        int active;
+
+        Jump(String label, int line, int active) {
+            this.label = label;
+            this.line = line;
+            this.active = active;
+        }
+    }
+
+    final List<Jump> jumps = new ArrayList<>();
+
     FuncState(FuncState parent) {
         this.parent = parent;
     }

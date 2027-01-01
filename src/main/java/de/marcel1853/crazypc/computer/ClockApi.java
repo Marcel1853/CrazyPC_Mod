@@ -65,6 +65,24 @@ public final class ClockApi {
         return f.startsWith("*t") ? table(t) : text(f, t);
     }
 
+    /** Gegenstück zu date("*t"): Sekunden zu einer Tabelle mit year, month, day und wahlweise hour, min, sec. */
+    static double seconds(LuaTable t, ZoneId zone) {
+        try {
+            return java.time.LocalDateTime.of(field(t, "year", null), 1, 1, 0, 0)
+                    .plusMonths(field(t, "month", null) - 1).plusDays(field(t, "day", null) - 1)
+                    .plusHours(field(t, "hour", 12)).plusMinutes(field(t, "min", 0)).plusSeconds(field(t, "sec", 0))
+                    .atZone(zone).toEpochSecond();
+        } catch (DateTimeException | ArithmeticException e) {
+            throw new LuaError("time result cannot be represented");
+        }
+    }
+
+    private static int field(LuaTable t, String name, Integer def) {
+        Double v = Lua.toNumber(t.get(name));
+        if (v == null && def == null) throw new LuaError("field '" + name + "' missing in date table");
+        return v == null ? def : (int) Math.floor(v);
+    }
+
     private static LuaTable table(ZonedDateTime t) {
         LuaTable r = new LuaTable();
         r.put("year", (double) t.getYear());

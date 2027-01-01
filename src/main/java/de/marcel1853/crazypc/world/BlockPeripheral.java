@@ -213,4 +213,9 @@ public final class BlockPeripheral implements Peripheral, ItemPlace {
     public void detach(Computer computer, String name) {
         if (api != null) api.detach(new ApiBridge.Access(computer, name));
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        KNOWN.clear();
+    }
 }

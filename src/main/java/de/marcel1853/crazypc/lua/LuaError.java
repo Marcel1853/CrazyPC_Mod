@@ -5,6 +5,8 @@ public class LuaError extends RuntimeException {
     public final Object value;
     /** true, sobald Datei und Zeile vorangestellt wurden (oder nicht gewünscht sind). */
     public boolean positioned;
+    /** So viele Lua-Funktionen werden noch übersprungen, bevor die Zeile dazukommt: error(text, 2) meint den Aufrufer. */
+    int skip;
 
     public LuaError(Object value) {
         super(null, null, false, false);

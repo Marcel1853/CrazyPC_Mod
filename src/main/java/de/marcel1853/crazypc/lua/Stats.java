@@ -137,7 +137,7 @@ final class Stats {
                 f.L.step();
                 int sig = execBlock(f, body);
                 if (sig == BREAK) break;
-                if (sig == RETURN) return sig;
+                if (sig != NORMAL) return sig;
             }
             return NORMAL;
         }
@@ -157,7 +157,7 @@ final class Stats {
                 f.L.step();
                 int sig = execBlock(f, body);
                 if (sig == BREAK) break;
-                if (sig == RETURN) return sig;
+                if (sig != NORMAL) return sig;
             } while (!Lua.isTrue(cond.eval(f)));
             return NORMAL;
         }
@@ -205,7 +205,7 @@ final class Stats {
                 f.slots[slot] = new Cell(i);
                 int sig = execBlock(f, body);
                 if (sig == BREAK) break;
-                if (sig == RETURN) return sig;
+                if (sig != NORMAL) return sig;
             }
             return NORMAL;
         }
@@ -252,7 +252,7 @@ final class Stats {
                 for (int i = 0; i < slots.length; i++) f.slots[slots[i]] = new Cell(i < r.length ? r[i] : null);
                 int sig = execBlock(f, body);
                 if (sig == BREAK) break;
-                if (sig == RETURN) return sig;
+                if (sig != NORMAL) return sig;
             }
             return NORMAL;
         }
@@ -274,6 +274,31 @@ final class Stats {
     static final class Break extends Stat {
         int exec(Frame f) {
             return BREAK;
+        }
+    }
+
+    static final class Goto extends Stat {
+        final String label;
+
+        Goto(String label) {
+            this.label = label;
+        }
+
+        int exec(Frame f) {
+            f.label = label;
+            return GOTO;
+        }
+    }
+
+    static final class Label extends Stat {
+        final String name;
+
+        Label(String name) {
+            this.name = name;
+        }
+
+        int exec(Frame f) {
+            return NORMAL;
         }
     }
 }

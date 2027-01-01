@@ -64,6 +64,32 @@ The **redstone conduit** carries a signal any distance without losing strength. 
 - Dust and ordinary blocks pass their signal to the conduit 1 weaker. This keeps it from feeding itself.
 - If it shares a block with other lines, its signal switches their connectors set to *with signal* or *without signal*.
 
+### Switching separately with a mini PC
+A **mini PC** in the connector of the redstone conduit belongs to the computer alone. This way you trigger exactly one crafter in a whole row, all on the same conduit.
+1. Run a network cable to the computer through the same conduit block.
+2. Click the connector with the wrench and put the mini PC into the green slot.
+
+```lua
+local r = peripheral.find("redstone_conduit")
+r.setName("crafter_1", "Planks")
+r.pulse("Planks")                -- short signal, only here
+r.setOutput("redstone_lamp_1", true)  -- on until you switch it off
+print(r.getInput("lever_1"))     -- signal from the block
+```
+
+| Function | Effect |
+|---|---|
+| `getPlaces()` | all connectors: `{name, block, input, output, canInput, canOutput}` |
+| `setName("crafter_1", "Planks")` | a name of your own |
+| `setOutput(name, on)`, `setAnalogOutput(name, strength)` | signal on, off or with strength 0 to 15 |
+| `pulse(name[, seconds])` | short signal, 0.1 seconds by default |
+| `getInput(name)`, `getAnalogInput(name)` | signal from the block |
+| `getOutput(name)`, `getAnalogOutput(name)` | what is being sent right now |
+
+- When switching, `"*"` for all or a list like `{"crafter_1", "crafter_2"}` works instead of a name.
+- When an input changes, the event `redstone` arrives with the device name.
+- Connectors **without** a mini PC keep using the shared signal of the conduit.
+
 ## Hiding conduits
 A **facade** makes conduits look like a normal block. You can walk on it, too.
 

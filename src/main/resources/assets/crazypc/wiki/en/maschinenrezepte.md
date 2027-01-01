@@ -48,7 +48,8 @@ Everything the [machines](maschinen) make. The order of the ingredients doesn't 
 | Interface Stick: Command Center | USB Stick (8 MB), 3 × Microchip, Circuit Board (Tier 3) | 18 s |
 | Microchip | Silicon Wafer, Solder, Redstone Dust, Copper Wire | 5 s |
 | NVMe SSD | SSD, 3 × Microchip, Circuit Board (Tier 2), Diamond | 16 s |
-| Item Pipe Mini PC | Microchip, Circuit Board (Tier 1), Iron Plate, Hopper | 8 s |
+| Conduit Mini PC | Microchip, Circuit Board (Tier 1), Iron Plate, Hopper | 8 s |
+| App Stick: Building Plans | USB Stick (8 MB), 2 × Circuit Board (Tier 3), 8 × Microchip, 4 × Diamond | 30 s |
 | RAM (Tier 1) | Microchip, Circuit Board (Tier 1), 3 × Gold Nugget | 6 s |
 | RAM (Tier 2) | RAM (Tier 1), 2 × Microchip, Silver Ingot, Solder | 10 s |
 | RAM (Tier 3) | RAM (Tier 2), 4 × Microchip, 2 × Gold Ingot, Diamond | 16 s |

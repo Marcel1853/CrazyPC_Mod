@@ -1,7 +1,7 @@
 # Eisenbahn
-Weichen, Gleismelder, Halteschienen und Signale für ganz normale Schienen und Loren. Alles steuert dein Programm am Computer. Für Lok und Fahrplan siehe [Elektrische Züge](zuege).
+Weichen, Gleismelder, Halteschienen, Signale und Bahnübergänge für ganz normale Schienen und Loren. Alles steuert dein Programm am Computer. Für Lok und Fahrplan siehe [Elektrische Züge](zuege).
 
-@items crazypc:rail_switch crazypc:rail_sensor crazypc:rail_stop crazypc:rail_signal
+@items crazypc:rail_switch crazypc:rail_sensor crazypc:rail_stop crazypc:rail_signal crazypc:rail_crossing
 
 ## Anschließen
 Jedes Gerät steht neben dem Computer oder hängt am [Netzwerkkabel](leitungen). Ohne Programm rollen die Loren einfach durch.
@@ -84,3 +84,36 @@ end
 Stelle dafür das Signal neben die Halteschiene.
 
 > Hinweis: Der Abschnitt endet dort, wo die Welt nicht geladen ist. Ein [Chunk-Anker](chunk_anker) hält lange Strecken wach.
+
+## Bahnübergang
+Eine Schranke für Straßen, die das Gleis kreuzen. Von der Straße aus gesehen geht der Balken nach links über die Fahrbahn. Für beide Seiten stellst du zwei Schranken auf, jede mit den Lampen zur Straße.
+
+Sie schließt bei einem **Redstone-Signal** oder wenn ein **Programm** es sagt, und öffnet erst, wenn beides aus ist. Erst blinkt und läutet sie, dann senkt sich der Balken. Unten hält er Spieler und Tiere auf. Strom braucht sie nicht. Rechtsklick stellt die Länge des Balkens (1 bis 6 Blöcke) und die Glocke ein.
+
+- **Ohne Computer:** Minecrafts Sensorschiene gibt ein Signal, solange ein Zug darauf steht. Lege mehrere hintereinander, von ein Stück vor bis hinter den Übergang, und führe ihr Signal mit Redstone zur Schranke. Mit Hebel oder Knopf wird sie zur Schranke für Hof und Parkplatz.
+- **Mit Computer:** Der Gleismelder gibt kein Redstone-Signal ab, aber dein Programm kann auf ihn hören.
+
+| Funktion | Wirkung |
+|---|---|
+| `close()`, `open()` | schließen, öffnen; `open()` liefert `false`, wenn ein Redstone-Signal sie zuhält |
+| `isClosed()`, `isDown()` | geschlossen oder schließt gerade, Balken ganz unten |
+| `getLength()`, `setLength(blöcke)` | Länge des Balkens, 1 bis 6 |
+| `setBell(ja)` | Glocke an oder aus |
+
+Lege einen Gleismelder vor und einen hinter den Übergang. Das Programm zählt mit: Solange an beiden nicht gleich viele Wagen vorbei sind, ist noch etwas dazwischen. Das klappt in beide Richtungen und auch mit Waggons.
+```lua
+local schranke = peripheral.find("rail_crossing")
+local a, b = peripheral.find("rail_sensor")
+a.resetCount()
+b.resetCount()
+while true do
+  os.pullEvent("rail_cart")
+  if a.getCount() ~= b.getCount() then
+    schranke.close()
+  else
+    schranke.open()
+  end
+end
+```
+
+> Hinweis: Der Balken sperrt nur dort, wo Luft ist. Über Schienen und anderen Blöcken geht er einfach hinweg.

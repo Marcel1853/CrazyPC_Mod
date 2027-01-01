@@ -44,7 +44,10 @@ public final class CrazyPcApi {
     private static final Set<String> OWN_FILES = Set.of("lua", "bp", "img", "txt");
     private static final Set<String> RESERVED = Set.of("term", "fs", "os", "redstone", "rs", "peripheral", "hw", "gpu", "network", "music",
             "broadcast", "enet", "string", "table", "math", "coroutine", "colors", "colours", "keys", "textutils", "window", "paintutils", "vector", "settings", "parallel", "package",
-            "require", "shell", "bit32", "utf8", "debug", "io", "_G", "_ENV");
+            "require", "shell", "bit32", "utf8", "debug", "io", "_G", "_ENV",
+            "type", "tostring", "tonumber", "next", "pairs", "ipairs", "rawget", "rawset", "rawequal", "rawlen", "setmetatable", "getmetatable", "assert", "error",
+            "pcall", "xpcall", "select", "unpack", "load", "loadstring", "collectgarbage", "print", "printError", "write", "read", "sleep", "loadfile", "dofile",
+            "robot", "train", "suit", "gps", "http", "image", "unicode", "_VERSION");
 
     private CrazyPcApi() {
     }

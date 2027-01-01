@@ -5,6 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -59,12 +60,13 @@ final class RobotWorker {
         Direction dir = o.direction() == null ? core.be.getFacing() : RobotApi.direction(core.be.getFacing(), o.direction());
         BlockPos pos = core.be.getBlockPos().relative(dir);
         if (!level.isLoaded(pos)) return tr("Dort ist die Welt nicht geladen");
+        if (o.what().equals("build")) return core.plan.build(level, dir, o.count());
         if (o.what().equals("dig")) return dig(level, core, pos, dir);
         if (o.what().equals("attack")) return RobotFighter.attack(level, core, pos, dir);
         Object result = switch (o.what()) {
             case "place" -> place(level, core, pos, dir);
             case "put" -> put(level, core, pos, dir, o.count());
-            case "take" -> take(level, core, pos, dir, o.count());
+            case "take" -> take(level, core, pos, dir, o.count(), o.item());
             case "drop" -> drop(level, core, pos, dir, o.count());
             default -> collect(level, core);
         };
@@ -186,17 +188,18 @@ final class RobotWorker {
     }
 
     @SuppressWarnings("unchecked")
-    private static Object take(ServerLevel level, RobotCore core, BlockPos pos, Direction dir, int count) {
+    private static Object take(ServerLevel level, RobotCore core, BlockPos pos, Direction dir, int count, @Nullable String item) {
         Object box = box(level, core, pos, dir);
         if (box instanceof String) return box;
         ResourceHandler<ItemResource> from = (ResourceHandler<ItemResource>) box, to = VanillaContainerWrapper.of(core.items);
         int n = 0;
         boolean something = false;
         for (int i = 0; i < from.size() && n < count; i++) {
+            if (item != null && !item.equals(BuiltInRegistries.ITEM.getKey(from.getResource(i).getItem()).toString())) continue;
             something |= from.getAmountAsLong(i) > 0;
             n += BlockMethods.moveSlot(from, i, to, -1, count - n);
         }
-        return n > 0 ? n : something ? tr("Kein Platz im Inventar") : tr("Die Kiste ist leer");
+        return n > 0 ? n : something ? tr("Kein Platz im Inventar") : item != null ? tr("Das ist nicht in der Kiste") : tr("Die Kiste ist leer");
     }
 
     private static Object drop(ServerLevel level, RobotCore core, BlockPos pos, Direction dir, int count) {

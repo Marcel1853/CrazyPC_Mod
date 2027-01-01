@@ -31,6 +31,7 @@ final class SettingsPages {
                 server(tr("Musik"), "loudness", "hearingRange", "motionRange", "playerMusic"),
                 server(tr("Voice-Chat"), "voiceEnabled", "voiceOnlyListed", "voicePlayers"),
                 server(tr("Geräte"), "chunkLoading", "chunkLimit", "range", "broadcast"),
+                server(tr("Rüstung"), "lockedModules"),
                 server(tr("Züge (Beta)"), "trainsEnabled"),
                 server(tr("Internet"), "enabled", "maxKilobytes", "allowedHosts"));
     }

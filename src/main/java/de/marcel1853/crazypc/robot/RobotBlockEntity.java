@@ -100,6 +100,7 @@ public class RobotBlockEntity extends ComputerBlockEntity {
             Containers.dropContents(level, pos, core.items);
             Containers.dropContents(level, pos, core.gear);
             Containers.dropContents(level, pos, core.medium);
+            Containers.dropContents(level, pos, core.sheet);
         }
         super.preRemoveSideEffects(pos, state);
     }
@@ -126,6 +127,7 @@ public class RobotBlockEntity extends ComputerBlockEntity {
         save(out, "Items", core.items);
         save(out, "Gear", core.gear);
         save(out, "Medium", core.medium);
+        save(out, "Plan", core.sheet);
         out.putInt("Selected", core.selected);
         if (core.radio.net != null) out.putString("Net", core.radio.net);
         if (core.chunks.anchor != null) out.putLong("ChunkAnchor", core.chunks.anchor.asLong());
@@ -149,6 +151,7 @@ public class RobotBlockEntity extends ComputerBlockEntity {
         }
         load(in, "Items", core.items);
         load(in, "Medium", core.medium);
+        load(in, "Plan", core.sheet);
         load(in, "Gear", core.gear);   // vor dem Strom: Akku-Module vergrößern den Speicher
         core.selected = Math.clamp(in.getIntOr("Selected", 0), 0, RobotCore.ITEMS - 1);
         core.radio.net = in.getString("Net").orElse(null);

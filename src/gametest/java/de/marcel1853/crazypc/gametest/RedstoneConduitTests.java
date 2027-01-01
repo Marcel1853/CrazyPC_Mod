@@ -15,7 +15,16 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.RedstoneWireBlock;
+import de.marcel1853.crazypc.client.os.LuaLibrary;
+import de.marcel1853.crazypc.core.init.ModItems;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.entity.CrafterBlockEntity;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.stream.Collectors;
 
 /** Spieltests der Redstone-Leitung: Weiterleiten, Abschalten ohne Hängenbleiben, Richtung, Zusammenspiel im Bündel. */
 final class RedstoneConduitTests {
@@ -163,6 +172,68 @@ final class RedstoneConduitTests {
             h.assertTrue(menu.clickMenuButton(player, ConduitMenu.button(0, ConduitMenu.INSERT)) && menu.blocked(0) == ConduitGeometry.NO_INSERT,
                     "Schalter im Fenster wirkt nicht");
             h.succeed();
+        });
+    }
+
+    private static void mini(ConduitBlockEntity c, Direction d) {
+        c.editSettings(R, d).items.set(ConnectorSettings.COMPUTER, new ItemStack(ModItems.PIPE_COMPUTER.get()));
+        c.settingsChanged();
+    }
+
+    /** Mini-PCs: Der Computer löst von zwei Craftern Seite an Seite genau einen aus und liest einen Hebel, das Signal der Leitung bleibt aus. */
+    static void miniPc(GameTestHelper h) {
+        int net = 5;
+        ComputerBlockEntity pc = TestRig.computer(h, A, 9118);
+        TestRig.power(h, A);
+        BlockPos c1 = L1.north(), c2 = L2.north(), lever = L2.south();
+        for (BlockPos p : new BlockPos[]{c1, c2}) {
+            h.setBlock(p, Blocks.CRAFTER);
+            h.getBlockEntity(p, CrafterBlockEntity.class).setItem(0, new ItemStack(Items.OAK_LOG, 3));
+        }
+        h.setBlock(B, Blocks.REDSTONE_LAMP);
+        h.setBlock(lever.below(), Blocks.STONE);
+        h.setBlock(lever, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
+        ConduitBlockEntity left = ConduitTests.line(h, L1, R, net), right = ConduitTests.line(h, L2, R, net);
+        mini(left, Direction.NORTH);
+        mini(right, Direction.NORTH);
+        mini(right, Direction.SOUTH);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(Vec3.atCenterOf(h.absolutePos(L2)));
+        ConduitMenu menu = new ConduitMenu(1, player.getInventory(), right, Direction.NORTH, right.slotOf(R));
+        h.assertTrue(menu.hasComputer() && menu.controller() == 2 && !menu.hasUpgrade(), "Fenster zeigt den Mini-PC nicht");
+        String want = LuaLibrary.tables().get("@redstone_conduit").stream().map(e -> "[\"" + e.name() + "\"] = true").collect(Collectors.joining(", "));
+        TestRig.script(h, 9118, "local list = {" + want + "}\n" + """
+                local r = peripheral.find("redstone_conduit")
+                check("Befehle", function() for n in pairs(list) do assert(r[n], "gibt es nicht: " .. n) end for n in pairs(r) do assert(list[n], "fehlt: " .. n) end end)
+                check("Anschlüsse", function()
+                  assert(#r.getPlaces() == 3 and #{peripheral.find("redstone_conduit")} == 1, "Anschlüsse: " .. #r.getPlaces())
+                  local x = {} for _, e in ipairs(r.getPlaces()) do x[e.name] = e.block end
+                  assert(x.crafter_1 == "minecraft:crafter" and x.crafter_2 and x.lever_1, "Namen")
+                  r.setName("crafter_1", "Bretter") assert(not pcall(r.setName, "crafter_2", "Bretter"), "doppelter Name")
+                end)
+                check("Impuls", function()
+                  r.pulse("Bretter") assert(r.getOutput("Bretter") and not r.getOutput("crafter_2"), "nicht gezielt")
+                  sleep(0.6) assert(not r.getOutput("Bretter"), "Impuls endet nicht")
+                end)
+                check("Stärke", function() r.setAnalogOutput({"Bretter"}, 7) assert(r.getAnalogOutput("Bretter") == 7) r.setOutput("Bretter", false) assert(not r.getOutput("Bretter")) end)
+                check("Eingang", function()
+                  assert(not r.getInput("lever_1"), "Hebel schon an")
+                  local f = fs.open("/bereit.txt", "w") f.write("ja") f.close()
+                  local _, wer = os.pullEvent("redstone") assert(wer == peripheral.getName(r), "Ereignis von " .. tostring(wer))
+                  assert(r.getInput("lever_1") and r.getAnalogInput("lever_1") == 15, "Hebel nicht gelesen")
+                end)
+                check("Fehler", function() assert(not pcall(r.pulse, "gibt es nicht")) end)
+                """);
+        CrazyGameTests.bootLater(h, pc);
+        h.onEachTick(() -> {
+            if (TestRig.readFile(h, 9118, "bereit.txt") != null && !h.getBlockState(lever).getValue(LeverBlock.POWERED)) h.pullLever(lever);
+        });
+        h.succeedWhen(() -> {
+            String res = TestRig.readFile(h, 9118, "ergebnis.txt");
+            h.assertTrue(res != null && res.contains("FERTIG") && !res.contains("FEHLER"), "Ergebnis: " + res + " / " + TestRig.screen(pc.getComputer().terminal));
+            int a = h.getBlockEntity(c1, CrafterBlockEntity.class).getItem(0).getCount(), b = h.getBlockEntity(c2, CrafterBlockEntity.class).getItem(0).getCount();
+            h.assertTrue(Math.max(a, b) == 3 && Math.min(a, b) == 1, "Crafter: " + a + " und " + b + " statt einer unberührt und einer zweimal");
+            h.assertTrue(!lit(h, B) && right.signalPower() == 0, "Signal gelangt in die Leitung");
         });
     }
 }

@@ -131,7 +131,7 @@ final class TrainTests {
                 })
                 .thenWaitUntil(() -> check(h, way[0] > 60, "Weg " + way[0]))
                 .thenExecute(() -> {
-                    check(h, l.train.speed() > 0.5 && l.train.speed() <= Train.SPEED + 1e-6, "Tempo " + l.train.speed());
+                    check(h, l.train.speed() > 0.25 && l.train.speed() <= Train.SPEED + 1e-6, "Tempo " + l.train.speed());
                     check(h, bahnhof.energy.getAmountAsInt() < 50_000 && l.energy() > 5_000, "lädt nicht: " + l.energy());
                     l.driver.goTo(bahnhof.stationName(), 1);
                 })
@@ -201,6 +201,31 @@ final class TrainTests {
                     int fe = drop.getFirst().getItem().getOrDefault(de.marcel1853.crazypc.core.init.ModComponents.TABLET_CHARGE.get(), 0);
                     check(h, fe > 10_000, "Akku im Item: " + fe);
                     drop.getFirst().discard();
+                })
+                .thenSucceed();
+    }
+
+    /** Zwei Schienen, zwei Tempos: Schnellfahrschiene im Norden und Osten, Stromschiene im Süden und Westen. */
+    static void tempo(GameTestHelper h) {
+        loop(h, ModTrains.ELECTRIC_RAIL.get());
+        for (int i = 1; i < 7; i++) {
+            rail(h, i, 0, ModTrains.FAST_RAIL.get(), RailShape.EAST_WEST);
+            rail(h, 7, i, ModTrains.FAST_RAIL.get(), RailShape.NORTH_SOUTH);
+        }
+        rail(h, 7, 0, ModTrains.FAST_RAIL.get(), RailShape.SOUTH_WEST);
+        Locomotive l = loco(h, 2.5, 0.5, Direction.EAST, 100_000);
+        double[] top = {0, 0};
+        h.onEachTick(() -> {
+            Vec3 at = h.relativeVec(l.position());
+            if (at.x > 7 && at.z > 1) top[0] = Math.max(top[0], l.train.speed());
+            if (at.x < 1 && at.z > 1 && at.z < 3) top[1] = Math.max(top[1], l.train.speed());
+        });
+        h.startSequence()
+                .thenExecuteAfter(2, () -> l.driver.drive(true, 1))
+                .thenWaitUntil(() -> check(h, top[1] > 0, "noch keine Runde"))
+                .thenExecuteAfter(15, () -> {
+                    check(h, top[0] > 0.5 && top[0] <= Train.FAST + 1e-6, "Schnellfahrschiene: " + top[0]);
+                    check(h, top[1] > 0.25 && top[1] <= Train.SPEED + 1e-6, "Stromschiene: " + top[1]);
                 })
                 .thenSucceed();
     }

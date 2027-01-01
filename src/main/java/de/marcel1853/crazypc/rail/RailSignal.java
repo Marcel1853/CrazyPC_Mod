@@ -129,4 +129,9 @@ public class RailSignal extends StationBlockEntity {
         Set<RailSignal> s = level == null ? null : SIGNALS.get(level);
         if (s != null) s.remove(this);
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        SIGNALS.clear();
+    }
 }

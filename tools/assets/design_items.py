@@ -172,14 +172,30 @@ def usb(tier):
     return img2
 
 
-def interface_stick(tier):
-    """Oberflächen-Stick: breiter USB-Stick mit kleinem Bildschirm, der die Oberfläche zeigt."""
-    ramp = (GREEN, BLUE, VIOLET)[tier - 1]
+def screen_stick():
+    """Gehäuse der Oberflächen- und App-Sticks mit leerem Bildschirm."""
     img = new()
     rect(img, 12, 2, 19, 7, ALU[3]); bevel(img, 12, 2, 19, 7, ALU)                      # Stecker
     rect(img, 14, 4, 14, 5, GRAPHITE[0]); rect(img, 17, 4, 17, 5, GRAPHITE[0])
     rect(img, 7, 8, 24, 28, GRAPHITE[3]); bevel(img, 7, 8, 24, 28, GRAPHITE)
     rect(img, 9, 11, 22, 22, GRAPHITE[0])                                              # Bildschirm
+    return img
+
+
+def plan_stick():
+    """App-Stick „Baupläne“: Auf dem Bildschirm steht eine Blaupause mit dem Grundriss eines Hauses."""
+    img, line = screen_stick(), (226, 240, 255)
+    rect(img, 9, 11, 22, 22, BLUE[2]); bevel(img, 9, 11, 22, 22, BLUE)
+    for box in ((11, 13, 20, 13), (11, 13, 11, 20), (20, 13, 20, 20), (11, 20, 13, 20), (17, 20, 20, 20), (16, 13, 16, 16), (13, 16, 16, 16)):
+        rect(img, *box, line)
+    rect(img, 11, 25, 20, 26, BLUE[4])
+    return outline(img)
+
+
+def interface_stick(tier):
+    """Oberflächen-Stick: breiter USB-Stick mit kleinem Bildschirm, der die Oberfläche zeigt."""
+    ramp = (GREEN, BLUE, VIOLET)[tier - 1]
+    img = screen_stick()
     if tier == 1:                                                                      # Kacheln
         for i in range(6):
             x, y = 10 + i % 3 * 4, 12 + i // 3 * 5
@@ -300,6 +316,41 @@ def printout():
     return outline(img)
 
 
+def plan_paper():
+    """Blaupausenpapier: zwei leere blaue Blätter versetzt übereinander, das obere mit Millimeterraster."""
+    img = new()
+    paper = [(22, 52, 104), (30, 70, 138), (40, 90, 170), (58, 112, 196), (92, 146, 222)]
+    rect(img, 8, 3, 27, 25, paper[1]); rect(img, 8, 3, 27, 3, paper[2])
+    rect(img, 4, 6, 23, 28, paper[2]); rect(img, 4, 6, 23, 6, paper[4]); rect(img, 4, 6, 4, 28, paper[3])
+    rect(img, 23, 7, 23, 28, paper[0]); rect(img, 24, 7, 24, 25, paper[0])
+    for x in range(7, 22, 4):
+        for y in range(9, 27, 2): px(img, x, y, paper[3])
+    for y in range(10, 27, 4):
+        for x in range(7, 22, 2): px(img, x, y, paper[3])
+    return outline(img)
+
+
+def building_plan():
+    """Bauplan: blaues Blatt mit Eselsohr, darauf ein Grundriss in weißen Linien und Maßpfeile."""
+    img = new()
+    paper = [(22, 52, 104), (30, 70, 138), (40, 90, 170), (58, 112, 196), (92, 146, 222)]
+    line, soft = (232, 241, 252), (120, 166, 226)
+    for y in range(3, 29):
+        for x in range(4, 28):
+            if x - y < 19:
+                px(img, x, y, paper[2] if x < 27 and y < 28 else paper[1])
+    rect(img, 22, 4, 23, 8, paper[4]); rect(img, 22, 8, 27, 8, paper[4])
+    for i in range(6, 27, 4):                                                       # Millimeterpapier
+        for y in range(10, 28, 2): px(img, i, y, paper[3])
+    rect(img, 7, 9, 21, 9, line); rect(img, 7, 9, 7, 22, line); rect(img, 7, 22, 12, 22, line); rect(img, 17, 22, 21, 22, line)
+    rect(img, 21, 9, 21, 22, line); rect(img, 14, 9, 14, 14, line); rect(img, 7, 16, 11, 16, line)
+    for i in range(4): px(img, 13 + i, 21 - i, soft)                                # Türbogen
+    rect(img, 7, 25, 21, 25, soft)
+    for x in (7, 21): rect(img, x, 24, x, 26, soft)
+    rect(img, 7, 5, 16, 6, soft)
+    return outline(img)
+
+
 def save(img, name):
     os.makedirs(OUT, exist_ok=True)
     img.save(os.path.join(OUT, name + ".png"))
@@ -309,7 +360,7 @@ ITEMS = {"hdd": hdd(), "ssd": ssd(), "nvme": nvme(), "fan": fan(), "heatsink": h
          "water_block": water_block(), "server_blade": server_blade(), "floppy_disk": floppy(),
          "wrench": wrench(),
          "manual": manual(), "monitor_stand": monitor_stand(), "broken_part": burnt(cpu(1), 1),
-         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "security_card": security_card(), "dimension_shard": dimension_shard(), "facade": facade(), "tablet": tablet(), "printout": printout()}
+         "coolant": coolant(), "pipe_computer": pipe_computer(), "keycard": keycard(), "security_card": security_card(), "dimension_shard": dimension_shard(), "facade": facade(), "tablet": tablet(), "printout": printout(), "building_plan": building_plan()}
 for i, (n, f) in enumerate((("ram", ram(1)), ("hdd", hdd()), ("ssd", ssd()), ("nvme", nvme()), ("gpu", gpu(1)), ("sound_card", sound_card(1)),
                             ("fan", fan()), ("heatsink", heatsink()), ("water_block", water_block()))):
     ITEMS["broken_" + n] = burnt(f, i + 2)
@@ -318,6 +369,7 @@ for t in (1, 2, 3):
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)
     ITEMS[f"sound_card_{t}"] = sound_card(t)
     ITEMS[f"interface_stick_{t}"] = interface_stick(t)
+ITEMS["plan_stick"], ITEMS["plan_paper"] = plan_stick(), plan_paper()
 for name, img in ITEMS.items():
     save(img, name)
 print(len(ITEMS), "Item-Entwürfe fertig")

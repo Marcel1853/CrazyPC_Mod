@@ -112,7 +112,7 @@ public class ConduitBlock extends BaseEntityBlock {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
                                    net.minecraft.world.level.redstone.@Nullable Orientation orientation, boolean movedByPiston) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitBlockEntity be) {
-            be.redstoneDirty = true;
+            be.redstoneDirty = be.redstone.dirty = true;
             be.checkSignal();
         }
     }
@@ -135,7 +135,7 @@ public class ConduitBlock extends BaseEntityBlock {
 
     @Override
     protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return getSignal(state, level, pos, direction);
+        return RedstoneNetworks.direct(level, pos, direction.getOpposite());
     }
 
     @Override

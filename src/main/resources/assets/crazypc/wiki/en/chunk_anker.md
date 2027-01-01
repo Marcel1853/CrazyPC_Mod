@@ -32,5 +32,6 @@ An abandoned CrazyPC bunker, rare in **plains, forests, taigas and meadows** of 
 
 With some luck **(15 %) the vault chest contains the chunk anchor**, plus one or two computer parts and materials. The barrels in the storage room hold odds and ends.
 Sometimes there is a floppy disk, USB stick or HDD with a **ready-made program** among it; the item shows its name. You only find out whether it keeps its promise when you start it – it never breaks anything. There are small games and demos too, such as `flatter` or `viergewinnt`; most need a monitor on top of the computer and a graphics card. Really good programs like `radiosender` (see [ui](ui)) are extremely rare: you may never find one in your world.
+There are ready-made **building plans** too, such as a dream villa with pool. Held in your hand they show the building as a hologram, and a [robot](roboter) builds it. Better take a close look first.
 
 > Tip: Most devices in the bunker are just empty shells – you have to build useful tech yourself.

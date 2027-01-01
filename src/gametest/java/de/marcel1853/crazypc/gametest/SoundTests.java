@@ -149,13 +149,14 @@ final class SoundTests {
                 String now = before.get(o.key()), other = switch (o.kind()) {
                     case SWITCH -> now.equals("true") ? "false" : "true";
                     case NUMBER -> String.valueOf(now.equals("" + o.max()) ? o.min() : o.max());
-                    case LIST -> "Beispiel1\nBeispiel2";
+                    case LIST -> o.key().equals("lockedModules") ? "scanner\nglider" : "Beispiel1\nBeispiel2";
                 };
                 h.assertTrue(ServerOptions.set(o.key(), other) && ServerOptions.get(o).equals(other), o.key() + ": " + ServerOptions.get(o));
                 h.assertFalse(ServerOptions.set(o.key(), "a b/ä"), o.key() + " nimmt Unsinn an");
                 h.assertTrue(ServerOptions.get(o).equals(other), o.key() + " nach Unsinn geändert");
             }
             h.assertTrue(CrazyConfig.voicePlayers().size() == 2 && CrazyConfig.internetHosts().contains("beispiel2"), "Listen nicht übernommen");
+            h.assertTrue(!CrazyConfig.suitModule("scanner") && CrazyConfig.suitModule("night"), "Rüstungsmodul nicht gesperrt");
             h.assertTrue(ServerOptions.set("allowedHosts", "") && CrazyConfig.internetHosts().isEmpty(), "Liste nicht leer");
             h.assertFalse(ServerOptions.set("gibtEsNicht", "true"), "unbekannter Schlüssel");
         } finally {

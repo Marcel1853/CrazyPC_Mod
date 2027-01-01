@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:fahrschein_programm",
+  "environment": "crazypc:fahrscheine",
+  "structure": "crazypc:test_area",
+  "max_ticks": 800
+}

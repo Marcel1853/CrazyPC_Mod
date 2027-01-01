@@ -42,7 +42,7 @@ public final class ModTabs {
                 speaker shelf_speaker studio_monitor panel_speaker soundbar guitar_amp horn_speaker tower_speaker line_array stage_speaker
                 subwoofer stage_subwoofer radio microphone microphone_stand""");
         tab("network", """
-                network_router network_switch network_bridge network_storage interface_stick_1 interface_stick_2 interface_stick_3 adapter
+                network_router network_switch network_bridge network_storage interface_stick_1 interface_stick_2 interface_stick_3 plan_stick adapter
                 radio_modem radio_antenna radio_mast radio_mast_segment radio_mast_top ender_transmitter dimension_shard
                 gps_foundation gps_port gps_console gps_clock gps_amplifier
                 gps_rail gps_mast gps_head gps_segment
@@ -54,9 +54,10 @@ public final class ModTabs {
                 power_cell generator heat_generator void_generator solar_panel power_meter creative_energy
                 pump radiator tank coolant chunk_anchor""");
         tab("devices", """
-                printer phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
+                printer plan_paper phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
+        tab("suit", "visor_helmet screen_helmet suit_chestplate suit_leggings suit_boots suit_charger suit_night suit_warner suit_scanner suit_magnet suit_shield suit_speed suit_jump suit_locker helmet_screen armor_plate");
         tab("railroad", """
-                rail_switch rail_sensor rail_stop rail_signal
+                rail_switch rail_sensor rail_stop rail_signal rail_crossing ticket_machine ticket_gate
                 locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader""");
         tab(REST, "crusher press assembler extractor");
     }
@@ -71,6 +72,7 @@ public final class ModTabs {
                     .icon(() -> new ItemStack(all().get(ids.getFirst()).get()))
                     .displayItems((params, out) -> {
                         items(name).stream().map(i -> new ItemStack(i.get())).filter(s -> TrainSwitch.on() || !TrainSwitch.isTrainItem(s)).forEach(out::accept);
+                        if (name.equals("suit")) for (String p : ProgramMedia.SUIT) out.accept(ProgramMedia.with(new ItemStack(ModItems.PARTS.get(de.marcel1853.crazypc.computer.PartKind.NVME).get()), p));
                         if (!name.equals("main")) return;
                         // Medien mit fertigen Programmen (sonst nur im Datenbunker)
                         for (String p : ProgramMedia.DEMOS) out.accept(ProgramMedia.with(new ItemStack(ModItems.FLOPPY_DISK.get()), p));
@@ -83,7 +85,7 @@ public final class ModTabs {
 
     private static Map<String, Supplier<? extends Item>> all() {
         Map<String, Supplier<? extends Item>> out = new LinkedHashMap<>();
-        for (DeferredHolder<Item, ? extends Item> e : ModItems.ITEMS.getEntries()) if (e != ModItems.PRINTOUT) out.put(e.getId().getPath(), e);   // ein leerer Ausdruck nützt niemandem
+        for (DeferredHolder<Item, ? extends Item> e : ModItems.ITEMS.getEntries()) if (e != ModItems.PRINTOUT && e != ModItems.BUILDING_PLAN && e != ModItems.TICKET_SINGLE && e != ModItems.TICKET_DAY) out.put(e.getId().getPath(), e);   // leer nützen sie niemandem
         return out;
     }
 

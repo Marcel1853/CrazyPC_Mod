@@ -1,18 +1,16 @@
 package de.marcel1853.crazypc.lua;
 
-import static de.marcel1853.crazypc.Lang.tr;
-
 import de.marcel1853.crazypc.lua.Ast.*;
 import de.marcel1853.crazypc.lua.Exprs.*;
 import de.marcel1853.crazypc.lua.OpExprs.*;
 import de.marcel1853.crazypc.lua.Stats.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-/** Rekursiver Abstiegsparser für Lua 5.2 (ohne goto). */
-
-/** Rekursiver Abstiegsparser für Lua 5.2 (ohne goto): Anweisungen. Ausdrücke siehe {@link ParserBase}. */
+/** Rekursiver Abstiegsparser für Lua 5.2: Anweisungen. Ausdrücke siehe {@link ParserBase}. */
 final class Parser extends ParserBase {
 
     Parser(String src, String chunk) {
@@ -37,16 +35,46 @@ final class Parser extends ParserBase {
     Stat[] block() {
         int savedActive = fs.activeNames.size();
         int savedSlot = fs.nextSlot;
+        Stat[] body = stats(savedActive);
+        closeScope(savedActive, savedSlot);
+        return body;
+    }
+
+    /** Anweisungen bis zum Blockende; der Aufrufer schließt den Gültigkeitsbereich. */
+    private Stat[] stats(int outer) {
+        int firstJump = fs.jumps.size();
         List<Stat> stats = new ArrayList<>();
+        Map<String, Integer> labels = new HashMap<>();   // Marke → Zahl der lokalen Variablen davor
+        List<String> atEnd = new ArrayList<>();          // Marken, nach denen nichts mehr kommt
         while (!blockEnd()) {
             if (lx.is("return")) {
+                atEnd.clear();
                 stats.add(returnStat());
                 break;
             }
             Stat s = statement();
-            if (s != null) stats.add(s);
+            if (s == null) continue;
+            stats.add(s);
+            if (s instanceof Label l) {
+                if (labels.putIfAbsent(l.name, fs.activeNames.size()) != null) throw lx.error("label '" + l.name + "' already defined");
+                atEnd.add(l.name);
+            } else {
+                atEnd.clear();
+            }
         }
-        closeScope(savedActive, savedSlot);
+        if (!lx.is("until")) for (String l : atEnd) labels.put(l, outer);
+        for (var it = fs.jumps.listIterator(firstJump); it.hasNext(); ) {
+            FuncState.Jump j = it.next();
+            Integer active = labels.get(j.label);
+            if (active == null) {
+                j.active = Math.min(j.active, outer);
+                continue;
+            }
+            if (j.active < active) {
+                throw new LuaError(chunk + ":" + j.line + ": <goto " + j.label + "> jumps into the scope of local '" + fs.activeNames.get(j.active) + "'", true);
+            }
+            it.remove();
+        }
         return stats.toArray(new Stat[0]);
     }
 
@@ -92,20 +120,11 @@ final class Parser extends ParserBase {
                     lx.next();
                     int savedActive = fs.activeNames.size();
                     int savedSlot = fs.nextSlot;
-                    // Block ohne Scope-Ende, damit die Bedingung die Locals sieht
-                    List<Stat> stats = new ArrayList<>();
-                    while (!blockEnd()) {
-                        if (lx.is("return")) {
-                            stats.add(returnStat());
-                            break;
-                        }
-                        Stat st = statement();
-                        if (st != null) stats.add(st);
-                    }
+                    Stat[] body = stats(savedActive);   // ohne Scope-Ende, damit die Bedingung die Locals sieht
                     expectMatch("until", "repeat", line);
                     Expr cond = expr();
                     closeScope(savedActive, savedSlot);
-                    s = new Repeat(stats.toArray(new Stat[0]), cond);
+                    s = new Repeat(body, cond);
                 }
                 case "function" -> s = functionStat(line);
                 case "local" -> {
@@ -134,7 +153,17 @@ final class Parser extends ParserBase {
                     lx.next();
                     s = new Break();
                 }
-                case "goto", "::" -> throw lx.error(tr("'goto' wird nicht unterstützt"));
+                case "goto" -> {
+                    lx.next();
+                    String label = name();
+                    fs.jumps.add(new FuncState.Jump(label, line, fs.activeNames.size()));
+                    s = new Goto(label);
+                }
+                case "::" -> {
+                    lx.next();
+                    s = new Label(name());
+                    expect("::");
+                }
                 default -> s = exprStat();
             }
         } else {

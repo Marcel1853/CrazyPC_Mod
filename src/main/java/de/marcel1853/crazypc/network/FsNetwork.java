@@ -2,12 +2,16 @@ package de.marcel1853.crazypc.network;
 
 import static de.marcel1853.crazypc.Lang.tr;
 
+import de.marcel1853.crazypc.CrazyPC;
 import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.computer.FileSystem;
 import de.marcel1853.crazypc.computer.NodeScanner;
 import de.marcel1853.crazypc.computer.WebAccess;
 import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.plan.PlanUploads;
+import de.marcel1853.crazypc.print.Printer;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -26,9 +30,17 @@ public final class FsNetwork {
         de.marcel1853.crazypc.Lang.with(() -> player.clientInformation().language(), () -> handle(p, player));
     }
 
+    /** Gehört das offene Fenster noch zu diesem Computer? Nein, wenn er abgebaut oder neu gesetzt wurde oder zu weit weg ist. */
+    public static boolean connected(ServerPlayer player, ComputerUnit unit, net.minecraft.core.BlockPos pos) {
+        return unit != null && unit.isViewer(player) && Security.maySee(player, pos);
+    }
+
     private static void handle(FsRequestPayload p, ServerPlayer player) {
         ComputerUnit be = ModNetwork.find(player, p.pos(), p.slot());
-        if (be == null || !be.isViewer(player) || !Security.maySee(player, p.pos())) return;
+        if (!connected(player, be, p.pos())) {   // nicht schweigen: sonst scheinen Öffnen und Speichern nichts zu tun
+            reply(player, p, FileSystem.sanitize(p.path()), false, tr("Keine Verbindung zum Computer. Bitte das Fenster schließen und neu öffnen."), List.of());
+            return;
+        }
         Computer c = be.getComputer();
         FileSystem fs = c.fileSystem();
         String path = FileSystem.sanitize(p.path());
@@ -56,6 +68,10 @@ public final class FsNetwork {
                     de.marcel1853.crazypc.core.init.ModTriggers.saved(player, path, p.arg());
                     reply(player, p, path, true, "", List.of());
                 }
+                case FsRequestPayload.CREATE -> {
+                    create(fs, path);
+                    reply(player, p, path, true, "", List.of());
+                }
                 case FsRequestPayload.MKDIR -> {
                     fs.makeDir(path);
                     reply(player, p, path, true, "", List.of());
@@ -79,11 +95,25 @@ public final class FsNetwork {
                 case FsRequestPayload.NODES -> reply(player, p, path, true, "", NodeScanner.scan(fs));
                 case FsRequestPayload.DEVICES -> reply(player, p, path, true, "", devices(c));
                 case FsRequestPayload.IMPORT -> download(p, player, c, path);
+                case FsRequestPayload.PRINT_PLAN -> {
+                    if ((be.installed() & Interfaces.PLANS) == 0) throw new LuaError(tr("Die App ist hier nicht installiert"));
+                    PlanUploads.print(player.level().getServer(), player.getUUID(),
+                            () -> c.getPeripherals().get(p.path()) instanceof Printer printer ? printer : null, p.arg(), (ok, text) -> reply(player, p, path, ok, text, List.of()));
+                }
                 default -> reply(player, p, path, false, tr("Unbekannte Operation"), List.of());
             }
         } catch (LuaError e) {
             reply(player, p, path, false, e.getMessage(), List.of());
+        } catch (RuntimeException e) {   // sonst flöge der Spieler vom Server
+            CrazyPC.LOGGER.error("CrazyPC: Dateizugriff fehlgeschlagen: {}", path, e);
+            reply(player, p, path, false, tr("Java-Fehler: ") + e, List.of());
         }
+    }
+
+    /** Neue leere Datei. Eine vorhandene bleibt, wie sie ist: Der vorgeschlagene Name ist immer derselbe. */
+    public static void create(FileSystem fs, String path) {
+        if (fs.exists(path)) throw new LuaError(tr("Gibt es schon: ") + "/" + path);
+        fs.write(path, "", false);
     }
 
     /** Lädt im Hintergrund; gespeichert wird erst wieder auf dem Server-Thread. */
@@ -131,7 +161,13 @@ public final class FsNetwork {
     }
 
     private static void reply(ServerPlayer player, FsRequestPayload p, String path, boolean ok, String text, List<String> entries) {
-        String t = text == null ? "" : text;
-        PacketDistributor.sendToPlayer(player, new FsResponsePayload(p.pos(), p.slot(), p.req(), p.op(), path, ok, t, entries));
+        // Zu lange Texte lassen sich nicht senden: Der Spieler würde vom Server getrennt
+        List<String> all = entries.stream().limit(1024).map(e -> cut(e, 512)).toList();
+        PacketDistributor.sendToPlayer(player, new FsResponsePayload(p.pos(), p.slot(), p.req(), p.op(), cut(path, 256), ok,
+                cut(text == null ? "" : text, ModNetwork.MAX_FILE), all));
+    }
+
+    private static String cut(String s, int max) {
+        return s.length() > max ? s.substring(0, max) : s;
     }
 }

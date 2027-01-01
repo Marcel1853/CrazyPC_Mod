@@ -28,6 +28,9 @@ public final class LuaCompiler {
         final Set<Integer> reached = new HashSet<>();
         final List<String> warnings = new ArrayList<>();
         boolean sawReturn;
+        /** Führen Abläufe oder Werte immer wieder zusammen, verdoppelt sich der Code mit jedem Baustein. */
+        private static final int MAX_CODE = 200_000, MAX_VALUES = 20_000;
+        private int values;
 
         Ctx(Graph g) {
             this.g = g;
@@ -58,6 +61,7 @@ public final class LuaCompiler {
             Node from = g.node(l.fromNode());
             if (from == null) return "nil";
             if (!from.def.isPure()) return var(from, l.fromPin());
+            if (++values > MAX_VALUES || sb.length() > MAX_CODE) return tooBig("nil");
             if (!exprPath.add(from.id)) {
                 warn(tr("Werte-Bausteine im Kreis verbunden"));
                 return "nil";
@@ -75,6 +79,10 @@ public final class LuaCompiler {
         void chain(Node n) {
             if (n == null) return;
             if (n.def.isEvent() || n.def.isPure()) return;
+            if (sb.length() > MAX_CODE) {
+                tooBig("");
+                return;
+            }
             if (!onPath.add(n.id)) {
                 line(tr("-- (Ablauf führt im Kreis zurück – hier abgebrochen)"));
                 warn(tr("Ein Ablauf führt im Kreis zurück; nutze „Wiederholen“ für Schleifen"));
@@ -88,6 +96,11 @@ public final class LuaCompiler {
                 n.def.statement.emit(this, n);
             }
             onPath.remove(n.id);
+        }
+
+        private String tooBig(String instead) {
+            warn(tr("Der Blueprint wird zu groß und ist unvollständig – lege wiederholte Teile in eigene Funktionen"));
+            return instead;
         }
 
         public void warn(String w) {
@@ -144,11 +157,14 @@ public final class LuaCompiler {
             return b.append('"').toString();
         }
 
+        private static final Set<String> KEYWORDS = Set.of("and", "break", "do", "else", "elseif", "end", "false", "for", "function", "goto", "if", "in",
+                "local", "nil", "not", "or", "repeat", "return", "then", "true", "until", "while");
+
         /** Macht aus einem beliebigen Namen einen gültigen Lua-Bezeichner. */
         public static String ident(String s) {
             String r = s.trim().replaceAll("[^A-Za-z0-9_]", "_");
             if (r.isEmpty() || Character.isDigit(r.charAt(0))) r = "_" + r;
-            return r;
+            return KEYWORDS.contains(r) ? r + "_" : r;
         }
     }
 
@@ -214,16 +230,28 @@ public final class LuaCompiler {
             c.line("app:run()");
         } else if (anyLoop) {
             c.line("local timerFor = {}");
-            c.line("for _, it in ipairs(intervals) do timerFor[os.startTimer(it.seconds)] = it end");
+            c.line("local function start(it)");
+            c.line("  timerFor[os.startTimer(it.seconds)] = it");
+            c.line("  it.due = os.clock() + it.seconds");
+            c.line("end");
+            c.line("local function run(id)");
+            c.line("  local it = timerFor[id]");
+            c.line("  timerFor[id] = nil");
+            c.line("  start(it)");
+            c.line("  it.fn()");
+            c.line("end");
+            c.line("for _, it in ipairs(intervals) do start(it) end");
             c.line("while true do");
-            c.line("  local ev = table.pack(os.pullEvent())");
-            c.line("  local it = ev[1] == \"timer\" and timerFor[ev[2]]");
-            c.line("  if it then");
-            c.line("    timerFor[ev[2]] = nil");
-            c.line("    timerFor[os.startTimer(it.seconds)] = it");
-            c.line("    it.fn()");
+            c.line(tr("  -- Zeitgeber, die abgelaufen sind, während ein anderer Ablauf gewartet hat"));
+            c.line("  local late");
+            c.line("  for id, it in pairs(timerFor) do");
+            c.line("    if it.due < os.clock() and (not late or it.due < timerFor[late].due) then late = id end");
             c.line("  end");
+            c.line("  if late then os.queueEvent(\"late\") end");
+            c.line("  local ev = table.pack(os.pullEvent())");
+            c.line("  if ev[1] == \"timer\" and timerFor[ev[2]] then run(ev[2]) end");
             c.line("  for _, fn in ipairs(handlers[ev[1]] or {}) do fn(table.unpack(ev, 2, ev.n)) end");
+            c.line("  if late and timerFor[late] then run(late) end");
             c.line("end");
         }
         c.line("return M");

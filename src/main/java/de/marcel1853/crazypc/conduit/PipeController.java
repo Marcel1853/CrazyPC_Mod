@@ -4,15 +4,12 @@ import static de.marcel1853.crazypc.Lang.tr;
 import static de.marcel1853.crazypc.lua.Args.*;
 
 import de.marcel1853.crazypc.computer.Computer;
-import de.marcel1853.crazypc.computer.NetName;
-import de.marcel1853.crazypc.computer.Peripheral;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.station.Nearby;
 import de.marcel1853.crazypc.world.BlockMethods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.ValueInput;
@@ -21,7 +18,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -32,25 +28,20 @@ import java.util.function.Predicate;
 
 /**
  * Mini-PCs in einer Item-Pipe: Jeder meldet dem Computer den Behälter an seinem Anschluss, damit der Items gezielt hin und her schickt.
- * Durch seinen Leitungsblock muss auch ein Netzwerkkabel zum Computer laufen; Behälter ohne Mini-PC bleiben unsichtbar.
- * Alle Mini-PCs einer Pipe sind im Netzwerk zusammen ein Gerät, für das einer antwortet ({@link #lead}).
+ * Behälter ohne Mini-PC bleiben unsichtbar.
  * Einfügen/Entnehmen, Filter und Redstone der Anschlüsse gelten weiter.
  */
-public final class PipeController implements Peripheral {
+public final class PipeController extends ConduitController {
     /** Items je {@link Transport#INTERVAL} Ticks, mal Upgrade am Anschluss der Quelle. */
     public static final int SPEED = 64;
     private static final int MAX_PLACES = 256;
-    public static final String ANY = "*";
 
-    private final ConduitBlockEntity be;
-    private final NetName netName = new NetName();
-    private final Map<Long, String> names = new LinkedHashMap<>();
     private boolean auto = true;
     private long window;
     private int moved;
 
     PipeController(ConduitBlockEntity be) {
-        this.be = be;
+        super(be, ConduitTypes.ITEMS);
     }
 
     /** Ein Behälter am Netz mit allen Anschlüssen, die gerade arbeiten. */
@@ -65,74 +56,23 @@ public final class PipeController implements Peripheral {
 
     /** Lassen alle Mini-PCs dieses Netzes die Pipe auch von selbst arbeiten? */
     static boolean auto(ServerLevel level, WiredNetworks.Net net) {
-        for (BlockPos p : net.controllers()) if (level.getBlockEntity(p) instanceof ConduitBlockEntity c && !c.pipes.auto) return false;
+        for (BlockPos p : net.controllers()) if (level.getBlockEntity(p) instanceof ConduitBlockEntity c && c.hasController(ConduitTypes.ITEMS) && !c.pipes.auto) return false;
         return true;
-    }
-
-    /** Wer von beiden für die Pipe antwortet: der mit der kleineren Nummer, damit der Gerätename gleich bleibt. */
-    static PipeController lead(PipeController a, PipeController b) {
-        int x = a.netName.id(), y = b.netName.id();
-        if (x != y) return y < 0 || x >= 0 && x < y ? a : b;
-        return a.be.getBlockPos().compareTo(b.be.getBlockPos()) <= 0 ? a : b;
-    }
-
-    /** Alle Mini-PCs dieser Pipe in fester Reihenfolge, auch solche ohne Verbindung zum Computer. */
-    private List<PipeController> all(ServerLevel level) {
-        return WiredNetworks.net(level, be.getBlockPos(), ConduitTypes.ITEMS).controllers().stream().sorted()
-                .map(p -> level.getBlockEntity(p) instanceof ConduitBlockEntity c ? of(c) : null).filter(java.util.Objects::nonNull).toList();
-    }
-
-    private ServerLevel level() {
-        if (be.isRemoved() || !(be.getLevel() instanceof ServerLevel l) || !be.hasController()) throw new LuaError(tr("Der Mini-PC ist nicht mehr da"));
-        return l;
     }
 
     /** Alle Behälter mit Mini-PC, die übers Netzwerkkabel erreichbar sind; neue bekommen einen Namen wie „chest_1“, der gespeichert bleibt. */
     private Map<String, Place> places() {
         ServerLevel level = level();
         Map<String, Place> out = new TreeMap<>();
-        Map<BlockPos, Integer> reach = WiredNetworks.explore(level, List.of(be.getBlockPos()));
-        List<WiredNetworks.Link> links = new ArrayList<>();
-        for (WiredNetworks.Link l : WiredNetworks.net(level, be.getBlockPos(), ConduitTypes.ITEMS).links()) {
-            if ((reach.getOrDefault(l.conduit(), 0) & WiredNetworks.DEVICES) == 0) continue;
-            ConnectorSettings set = l.active(level);
-            if (set != null && set.controller()) links.add(l);
-        }
-        // Jeder Mini-PC merkt sich die Namen seiner Behälter; doppelte (zwei Pipes verbunden) werden neu vergeben
         Map<Long, String> known = new LinkedHashMap<>();
-        for (PipeController c : all(level)) c.names.forEach((pos, name) -> {
-            if (!known.containsValue(name)) known.putIfAbsent(pos, name);
-        });
-        // Neue Behälter vom Mini-PC aus durchzählen: der nächste bekommt die kleinste Nummer
-        if (links.stream().anyMatch(l -> !known.containsKey(l.pos().asLong())))
-            links.sort(java.util.Comparator.comparingDouble((WiredNetworks.Link l) -> l.pos().distSqr(be.getBlockPos())).thenComparing(WiredNetworks.Link::pos));
-        for (WiredNetworks.Link l : links) {
+        for (WiredNetworks.Link l : links(level, known)) {
             ConnectorSettings set = l.active(level);
             ResourceHandler<ItemResource> h = set == null ? null : level.getCapability(Capabilities.Item.BLOCK, l.pos(), l.side());
             if (h == null || out.size() >= MAX_PLACES) continue;
-            String name = name(level, l, known);
+            String name = name(level, l, known, type);
             out.computeIfAbsent(name, n -> new Place(n, l.pos(), new ArrayList<>())).ends.add(new End(l, set, h));
         }
         return out;
-    }
-
-    private static String name(ServerLevel level, WiredNetworks.Link link, Map<Long, String> known) {
-        BlockPos pos = link.pos();
-        String old = known.get(pos.asLong());
-        if (old != null) return old;
-        Identifier id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
-        String base = id.getPath().replace('/', '_');
-        int n = 1;
-        while (known.containsValue(base + "_" + n)) n++;
-        known.put(pos.asLong(), base + "_" + n);
-        store(level, link, base + "_" + n);
-        return base + "_" + n;
-    }
-
-    private static void store(ServerLevel level, WiredNetworks.Link link, String name) {
-        if (!(level.getBlockEntity(link.conduit()) instanceof ConduitBlockEntity c)) return;
-        c.pipes.names.put(link.pos().asLong(), name);
-        c.setChanged();
     }
 
     private Place place(Map<String, Place> all, String name) {
@@ -221,16 +161,6 @@ public final class PipeController implements Peripheral {
     }
 
     @Override
-    public String networkName() {
-        return netName.get(be, "item_pipe");
-    }
-
-    @Override
-    public double busPower() {
-        return 2;
-    }
-
-    @Override
     public LuaTable createMethods(Computer c, String side) {
         LuaTable m = new LuaTable();
         BlockMethods.main(m, c, "getPlaces", a -> {
@@ -249,12 +179,7 @@ public final class PipeController implements Peripheral {
         });
         BlockMethods.main(m, c, "setName", a -> {
             Place p = place(places(), checkString(a, 0, "setName"));
-            String to = checkString(a, 1, "setName").strip();
-            if (to.isEmpty() || to.length() > 32 || to.equals(ANY)) throw new LuaError(tr("Der Name braucht 1 bis 32 Zeichen"));
-            List<PipeController> all = all(level());
-            if (!to.equals(p.name) && all.stream().anyMatch(o -> o.names.containsValue(to))) throw new LuaError(tr("Den Namen gibt es schon: ") + to);
-            for (PipeController o : all) if (o.names.remove(p.pos.asLong()) != null) o.be.setChanged();
-            store(level(), p.ends.getFirst().link, to);
+            rename(p.ends.getFirst().link, p.name, checkString(a, 1, "setName").strip());
             return ret();
         });
         BlockMethods.main(m, c, "list", a -> ret(BlockMethods.list(place(places(), checkString(a, 0, "list")).ends.getFirst().items)));
@@ -288,8 +213,8 @@ public final class PipeController implements Peripheral {
         BlockMethods.main(m, c, "move", a -> ret((double) move(a)));
         BlockMethods.main(m, c, "setAuto", a -> {
             boolean on = checkBoolean(a, 0, "setAuto");
-            for (PipeController o : all(level())) {
-                o.auto = on;
+            for (ConduitController o : all(level())) {
+                ((PipeController) o).auto = on;
                 o.be.setChanged();
             }
             return ret();
@@ -298,27 +223,15 @@ public final class PipeController implements Peripheral {
         return m;
     }
 
+    @Override
     void save(ValueOutput out) {
-        netName.save(out);
+        super.save(out);
         if (!auto) out.putBoolean("PipeManual", true);
-        if (names.isEmpty()) return;
-        ValueOutput.ValueOutputList list = out.childrenList("PipeNames");
-        names.forEach((pos, name) -> {
-            ValueOutput o = list.addChild();
-            o.putLong("Pos", pos);
-            o.putString("Name", name);
-        });
     }
 
+    @Override
     void load(ValueInput in) {
-        netName.load(in);
+        super.load(in);
         auto = !in.getBooleanOr("PipeManual", false);
-        names.clear();
-        for (ValueInput i : in.childrenListOrEmpty("PipeNames")) names.put(i.getLongOr("Pos", 0), i.getStringOr("Name", "?"));
-    }
-
-    /** Als Gerät im Netzwerk, solange ein Mini-PC in diesem Leitungsblock steckt. */
-    static @Nullable PipeController of(ConduitBlockEntity c) {
-        return c.hasController() ? c.pipes : null;
     }
 }

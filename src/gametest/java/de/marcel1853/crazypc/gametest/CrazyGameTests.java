@@ -71,6 +71,13 @@ public final class CrazyGameTests {
             add(r, "roboter_programme", RobotModuleTests::programme);
             add(r, "roboter_blueprint", RobotModuleTests::blueprint);
             add(r, "stationen_befehle", StationTests::befehle);
+            add(r, "ruestung", SuitTests::ruestung);
+            add(r, "ruestung_laden", SuitTests::ladestation);
+            add(r, "ruestung_umbau", SuitTests::umbau);
+        add(r, "ruestung_module", SuitModuleTests::module);
+            add(r, "ruestung_lager", SuitModuleTests::lager);
+            add(r, "ruestung_programm", SuitTests::programm);
+            add(r, "ruestung_beispiele", SuitTests::beispiele);
             add(r, "chat_geraet", StationTests::chat);
             add(r, "stromzaehler", StationTests::stromzaehler);
             add(r, "spieler_lager", StationTests::spielerLager);
@@ -92,10 +99,18 @@ public final class CrazyGameTests {
             add(r, "eisenbahn_weiche", RailTests::weiche);
             add(r, "eisenbahn_melder", RailTests::melder);
             add(r, "eisenbahn_signal", RailTests::signal);
+            add(r, "bahnuebergang_redstone", CrossingTests::redstone);
+            add(r, "bahnuebergang_programm", CrossingTests::programm);
+            add(r, "bahnuebergang_zaehlen", CrossingTests::zaehlen);
+            add(r, "fahrschein_programm", TicketTests::programm);
+            add(r, "fahrschein_kaufen", TicketTests::kaufen);
+            add(r, "fahrschein_haelften", TicketTests::haelften);
             add(r, "zug_fahren", TrainTests::fahren);
             add(r, "zug_strecke", TrainTests::strecke);
             add(r, "zug_programm", TrainTests::programm);
             add(r, "zug_auto", TrainTests::auto);
+            add(r, "zug_tempo", TrainTests::tempo);
+            add(r, "zug_chunks", TrainChunkTests::strecke);
             add(r, "zug_waggons", WagonTests::waggons);
             add(r, "zug_schalter", TrainSwitchTests::schalter);
             add(r, "zug_aussehen", WagonTests::aussehen);
@@ -147,6 +162,17 @@ public final class CrazyGameTests {
             add(r, "internet", WebTests::internet);
             add(r, "uhr", ClockTests::uhr);
             add(r, "lua_bibliotheken", LibraryTests::bibliotheken);
+            add(r, "lua_sprache", ReviewTests::sprache);
+            add(r, "blueprint_zeitgeber", ReviewTests::zeitgeber);
+            add(r, "blueprint_gross", ReviewTests::grosserBlueprint);
+            add(r, "geraet_neu_gesetzt", ReviewTests::neuGesetzt);
+            add(r, "bauplan_formate", PlanTests::formate);
+            add(r, "bauplan_material", PlanTests::material);
+            add(r, "bauplan_drucken", PlanTests::drucken);
+            add(r, "bauplan_hologramm", PlanViewTests::hologramm);
+            add(r, "bauplan_aufnehmen", PlanViewTests::aufnehmen);
+            add(r, "roboter_bauplan", RobotPlanTests::bauen);
+            add(r, "bauplan_bunker", BunkerTests::plaene);
             add(r, "voice_erlaubnis", VoiceTests::erlaubnis);
             add(r, "musik_vom_pc", PlayerMusicTests::vomPc);
             add(r, "erfolge", AdvancementTests::erfolge);
@@ -175,6 +201,7 @@ public final class CrazyGameTests {
             add(r, "gelaende", MachineTests::gelaende);
             add(r, "redstone_stein", RedstoneConduitTests::stein);
             add(r, "redstone_computer", RedstoneConduitTests::computer);
+            add(r, "redstone_mini_pc", RedstoneConduitTests::miniPc);
             add(r, "anschluss_filter", ConnectorTests::filter);
             add(r, "datenbunker", BunkerTests::datenbunker);
             add(r, "generator_kohle", GeneratorTests::kohle);
@@ -234,6 +261,7 @@ public final class CrazyGameTests {
         add(r, "netz_rack", NetDeviceTests::rack);
         add(r, "netz_item", NetDeviceTests::item);
         add(r, "os_geraete", OsTests::geraete);
+        add(r, "os_neu_gesetzt", OsTests::neuGesetzt);
         });
     }
 

@@ -2,6 +2,7 @@ package de.marcel1853.crazypc.print;
 
 import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
+import de.marcel1853.crazypc.core.init.ModComponents;
 import de.marcel1853.crazypc.core.init.ModItems;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.station.StationBlockEntity;
@@ -41,7 +42,7 @@ public class Printer extends StationBlockEntity implements ItemPlace {
     private static final int PRINT_TICKS = 40;
     /** Zustand für Fenster und Lua. */
     public static final int IDLE = 0, PRINTING = 1, NO_PAPER = 2, NO_INK = 3, FULL = 4;
-    static final String[] STATES = {"idle", "printing", "no_paper", "no_ink", "full"};
+    public static final String[] STATES = {"idle", "printing", "no_paper", "no_ink", "full"};
 
     /** Pipes füllen Papier und Tinte nach und holen nur fertige Ausdrucke. */
     public final class Box extends SimpleContainer implements WorldlyContainer {
@@ -101,11 +102,20 @@ public class Printer extends StationBlockEntity implements ItemPlace {
 
     boolean fits(int slot, ItemStack s) {
         return switch (slot) {
-            case PAPER -> s.is(Items.PAPER);
+            case PAPER -> isPaper(s);
             case INK -> ink.accepts(s);
             case SCAN -> s.is(ModItems.PRINTOUT.get());
             default -> false;
         };
+    }
+
+    static boolean isPaper(ItemStack s) {
+        return s.is(Items.PAPER) || s.is(ModItems.PLAN_PAPER.get());
+    }
+
+    /** Ist der nächste Auftrag ein Bauplan? Der braucht Blaupausenpapier, alles andere weißes. */
+    public boolean plan() {
+        return !jobs.isEmpty() && jobs.getFirst().has(ModComponents.PLAN.get());
     }
 
     @Override
@@ -149,7 +159,7 @@ public class Printer extends StationBlockEntity implements ItemPlace {
     public int state() {
         if (progress > 0) return PRINTING;
         if (jobs.isEmpty()) return IDLE;
-        if (box.getItem(PAPER).isEmpty()) return NO_PAPER;
+        if (!box.getItem(PAPER).is(plan() ? ModItems.PLAN_PAPER.get() : Items.PAPER)) return NO_PAPER;
         if (missing() >= 0) return NO_INK;
         return target(jobs.getFirst()) < 0 ? FULL : PRINTING;
     }
@@ -159,7 +169,7 @@ public class Printer extends StationBlockEntity implements ItemPlace {
     }
 
     /** Reiht einen Ausdruck ein; false = Schlange voll. */
-    boolean add(ItemStack page, int copies) {
+    public boolean add(ItemStack page, int copies) {
         if (!hasRoom(1)) return false;
         jobs.add(page.copyWithCount(Math.clamp(copies, 1, MAX_COPIES)));
         setChanged();

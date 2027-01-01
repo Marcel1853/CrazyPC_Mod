@@ -112,9 +112,28 @@ public final class Coroutine {
             fromCo.add(new Msg(ERROR, null, e));
         } catch (StackOverflowError e) {
             fromCo.add(new Msg(ERROR, null, new LuaError("stack overflow")));
-        } catch (RuntimeException e) {
+        } catch (Throwable e) {   // auch OutOfMemoryError: Ohne Antwort würde resume ewig warten
             fromCo.add(new Msg(ERROR, null, new LuaError(tr("Java-Fehler: ") + e)));
         }
+    }
+
+    /**
+     * Beendet eine wartende Koroutine und gibt ihren Platz frei; ohne das zählt sie bis zum Ausschalten mit.
+     * Wartet, bis ihr Thread fertig ist, denn der zählt dabei noch die Aufruftiefe herunter.
+     */
+    void close() {
+        if (status == Status.DEAD) return;
+        if (status != Status.SUSPENDED) throw new LuaError("cannot close a " + statusName() + " coroutine");
+        int depth = L.depth;
+        kill();
+        L.coroutines.remove(this);
+        try {
+            if (thread != null) thread.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new LuaKilled();
+        }
+        L.depth = depth;
     }
 
     void kill() {

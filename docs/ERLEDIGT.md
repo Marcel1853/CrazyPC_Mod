@@ -4,7 +4,60 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 1.1.2027 – Version 0.2.0
+
+- [x] Auf CurseForge, `master`, `1.21.1` und im GitHub-Wiki
+
+## 1.1.2027 – Redstoneleitung mit Mini-PC (neu in 0.2.0)
+
+- [x] **Einzeln schalten:** Ein Mini-PC im Anschluss der Redstoneleitung gehört nur dem Computer: `setOutput`, `setAnalogOutput`, `pulse`, `getInput` je Name. Anschlüsse ohne Mini-PC bleiben wie bisher. So löst in einer Reihe Crafter nur der gewünschte aus
+- [x] Gerät `redstone_conduit`, drei Blueprint-Bausteine, Editor-Hilfe, Wiki, Spieltest `redstone_mini_pc`, beide Versionen
+
+## 31.12.2026 – Technik-Rüstung und Titan (neu in 0.2.0)
+
+- [x] **Titan:** Erz tief unten, Verteilung wie Diamant, etwa siebenmal seltener, nur mit Diamantspitzhacke
+- [x] **Rüstung:** wird aus Netherit-Rüstung aufgewertet, Verzauberungen und Name bleiben. Keine Haltbarkeit, der Balken zeigt den Strom. Leer wie Eisen, geladen besser als Netherit
+- [x] **Zwei Helme:** Visier und Bildschirm zum Hochklappen, der Bildschirm zeigt bewegte Gesichter
+- [x] **Module:** Nachtsicht, Monster-Warner, Erz-Sensor (nur mit GPS), Magnet, Schild, Tempo, Sprungkraft, Lager-Verbindung; Elytra mit ausklappenden Flügeln. Server können einzelne sperren
+- [x] **Programme auf NVMe:** Lua-Befehle `suit`, sechs freie Tasten, bis zu acht Felder im Visier, Minecraft-Anzeigen ausblendbar, eigene bewegte Gesichter, vier Beispiele, neun Blueprint-Bausteine
+- [x] Ladestation, Wikiseite, drei Erfolge und ein Platz in der Ausstellung
+- [x] Zu zweit auf einem Server: Gesichter angesehen (1.1.2027)
+- [x] Die Anzeige weicht der Karte von Xaero's Minimap aus (`client/suit/MinimapArea`)
+
+## 31.12.2026 – Mod Create auslesen und steuern (neu in 0.2.0, nur Minecraft 1.21.1)
+
+- [x] Alle Maschinen: `getStatus()`; Drehzahl, Belastung, Kessel, Lohenbrenner
+- [x] Steuern: Rotationsgeschwindigkeitsregler, Kreativer Motor, Sequenzielle Gangschaltung, Lager, Kolben, Aufzug, Analoger Hebel, Schwellwert-Schalter
+- [x] Einstellfelder und Filter setzen; Filterkarten bleiben unangetastet
+- [x] Nixie-Röhren und Anzeigetafel beschriften
+- [x] Züge zusammenbauen, losschicken, Fahrplan geben; Signale und Zugbeobachter
+- [x] Lagerticker: Bestand lesen und bestellen; Verpacker packt mit Adresse
+- [x] Sechs Blueprint-Punkte „Create: …“ und eine Wikiseite, deutsch und englisch
+- [x] Create bleibt freiwillig: Spieltests laufen mit und ohne
+
+## 31.12.2026 – Durchsicht des ganzen Codes (neu in 0.2.0)
+
+Alle Java-Pakete und Lua-Programme einmal gelesen. Spieltests dazu: `lua_sprache`, `blueprint_zeitgeber`, `blueprint_gross`, `geraet_neu_gesetzt`
+
+- [x] **Lua:** `goto` und Sprungmarken, `\u{…}` in Texten, `os.time{…}` mit Datum. `error(…, 2)` nennt die richtige Zeile. `table.remove` während `pairs` und lange Warteschlangen (`t[kopf] = nil`) lösen keine Fehler mehr aus
+- [x] **Zeitgeber:** Wartet in einem Blueprint oder einer `ui`-Oberfläche ein Ablauf, blieben andere Zeitgeber für immer stehen. Sehr lange Zeitgeber feuerten sofort
+- [x] **Neu gesetzte Geräte:** Programme schrieben nach dem Ab- und Aufbau eines Monitors ins Leere (`Peripheral.identity`)
+- [x] **Rauswurf vom Server:** Zu lange Dateinamen, Beschreibungen, Fensterzeilen oder Ausdrucke konnten den Spieler vom Server trennen, sie werden jetzt gekürzt
+- [x] **Server-Abstürze:** Fehler in einer Computer-Aufgabe und unlesbare Musikordner reißen den Server nicht mehr mit
+- [x] **Laufwerksnummern:** `ids.properties` wird sicher geschrieben. Nach einem Absturz beim Speichern konnten neue Festplatten sonst alte Ordner bekommen
+- [x] **Weltwechsel im Einzelspieler:** Gemerktes aus der vorigen Welt (z. B. geladene Chunks) wird vergessen (`core/WorldMemory`)
+- [x] **Editor:** Volle Festplatte beim Speichern beendet `edit` nicht mehr, mehrzeiliges Einfügen geht
+- [x] **Blueprint:** Sehr verzweigte Pläne ließen das Fenster hängen, jetzt gibt es eine Grenze mit Hinweis. Lua-Wörter wie `end` als Funktionsname gehen
+- [x] **Schneller:** Rechnen und `table.sort` in Lua, Musikdateien werden stückweise gesendet statt ganz im Speicher gehalten, Bildschirme nur einmal gepackt
+- [x] Leistungstest wiederholt, mit Bahnübergang und Fahrscheinen: gleich schnell wie am 28.12. ([Bericht](LEISTUNGSTEST.md))
+
+## 29.12.2026 – Züge langsamer, zwei Tempos (neu in 0.2.0)
+
+- [x] Stromschiene und normale Gleise: 6 Blöcke je Sekunde (22 km/h), Schnellfahrschiene: 12 (43 km/h). Vorher 12 und 24, das war zu schnell (`train/Train`)
+- [x] Hinter der Schnellfahrschiene bremst der Zug nach rund 9 Blöcken aufs normale Tempo, vorher rollte er über 50 Blöcke zu schnell weiter
+- [x] Anfahren und Bremsen sind sanfter, der Stromverbrauch je Block bleibt gleich. Spieltest `zug_tempo`
 
 ## 29.12.2026 – Sechs Loks zum Aussuchen und Waggons
 
@@ -23,6 +76,7 @@ Stand: 29.12.2026. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren
 - [x] Zug und Computer schicken sich über die Zugleitstelle Nachrichten (`train_message`)
 - [x] Kupplung, Stromschiene, Schnellfahrschiene, Bahnhofsschiene mit Ladestelle, Zugleitstelle, Belader und Entlader
 - [x] Chunk-Loader-Modul in der Lok, Position über `getTrain()` und `train.getInfo()`
+- [x] Chunk-Loader-Modul der Lok lädt nur noch die Chunks unter dem Zug und das Gleis direkt davor (höchstens 3 im Test statt 9), auch wartend mit laufendem eigenem Programm. Test `zug_chunks`
 - [x] Nickelerz, Elektromagnet, Elektromotor und Stromabnehmer mit Rezepten, zwei neue Erfolge
 - [x] Programm `zug`, Blueprint-Bausteine, Wiki-Seite „Elektrische Züge“, Ausstellungsstand mit beiden Loks
 - [x] Eigenes Testprofil „CrazyPC Züge“, Paket und Server zum Zeigen bleiben auf 0.0.4
@@ -740,3 +794,30 @@ Im Spiel angesehen und auf Testserver, Prism-Instanz und `.mrpack` verteilt, Spi
 - [x] Funktastatur: an einen Computer gebunden, 32 Blöcke weit (`keyboard/WirelessKeyboardItem`), Entwurf in `docs/blockbench/funktastatur.bbmodel`
 - [x] Maus im Tippmodus auf erweiterten Monitoren und in der Vorschau (`client/TypingMouse`), neues Ereignis `monitor_move`, Maustaste als letzter Wert
 - [x] Alt gibt die Figur kurz frei, ohne den Tippmodus zu beenden (`client/TypingPause`)
+
+## Bahnübergang (30.12.2026)
+
+- [x] Bahnübergang `crazypc:rail_crossing` (`rail/RailCrossing`): schließt nur durch Redstone oder Programm, keine Suche nach Zügen. Warnung, dann senkt sich der Balken; Länge 1 bis 6 Blöcke, Glocke abschaltbar
+- [x] Unsichtbare Sperre `rail_crossing_arm` unter dem geschlossenen Balken, nur in Luft; verschwindet mit der Schranke
+- [x] Balken und Blinklichter zeichnet `client/CrossingRenderer`, Modelle aus `tools/assets/design_crossing.py`, Entwurf in `docs/blockbench/bahnuebergang.bbmodel`
+- [x] Lua, Ereignis `rail_crossing`, Blueprint-Baustein, Wiki, Rezept, Ausstellung (Stand Eisenbahn, mit Hebel), drei Spieltests; in beiden Versionen im Spiel angesehen
+
+## Fahrscheine (30.12.2026)
+
+- [x] Ticketautomat `crazypc:ticket_machine` und Ticketschranke `crazypc:ticket_gate` (Paket `ticket/`). Gesteuert wird nur vom angeschlossenen Computer:
+  Er legt Fahrscheine, Bereiche und Preise fest und entscheidet, was die Schranke annimmt
+- [x] Einzelfahrt und Tageskarte; die Einzelfahrt verschwindet beim Einlösen. Die Schranke nimmt auf Wunsch auch Bezahlung ohne Fahrschein
+- [x] Fenster nur für den Besitzer: Verkäufe und Einnahmen am Automaten, Durchgänge an der Schranke
+- [x] Wiki, Rezepte, Lua, Ausstellung, Programm `demos/fahrschein.lua`, Entwurf in `docs/blockbench/tickets.bbmodel`, drei Spieltests
+
+## Fehlersuche in der ganzen Mod (30.12.2026)
+
+- [x] `parallel.waitForAny` in einer Schleife endete mit „too many coroutines“; dazu neu `coroutine.close`
+- [x] „Neue Datei“ leerte eine vorhandene Datei mit demselben Namen
+- [x] Speichern von mehr als 30 000 Zeichen warf den Spieler vom Server, jetzt kommt eine Meldung
+- [x] Windows: AltGr zählte im Editor als Strg, `{` kommentierte die Zeile aus
+- [x] Programme mit Leerzeichen im Namen oder in Unterordnern starteten nicht (Schreibtisch, Dateien, `edit` mit Strg+R)
+- [x] `fs.move` und `fs.copy` prüfen ungültige Ziele, Umbenennen kopiert nicht mehr; `string.format` mit Breite, Unendlich und großen Zahlen
+- [x] Neustart und Absturz: Der alte Lauf eines Programms meldet dem neuen nichts mehr
+- [x] Geräte merken sich keine Computer aus entladenen Chunks mehr; Kabelnetze rechnen neu, wenn ein Chunk an ihrer Grenze lädt oder entlädt
+- [x] Kleinigkeiten: `ls -a`, Listen beim Kürzerwerden, `musik` bei unbekannter Länge

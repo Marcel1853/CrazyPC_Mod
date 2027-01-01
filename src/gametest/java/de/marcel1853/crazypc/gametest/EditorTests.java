@@ -71,7 +71,7 @@ final class EditorTests {
                   assert(#bad == 0, name .. " " .. table.concat(bad, ", "))
                 end
                 for t, list in pairs(want) do
-                  if t ~= "global" and t ~= "robot" and t ~= "train" and t ~= "event" and t ~= "file" and t:sub(1, 1) ~= "@" then
+                  if t ~= "global" and t ~= "robot" and t ~= "train" and t ~= "suit" and t ~= "event" and t ~= "file" and t:sub(1, 1) ~= "@" then
                     check(t, function() compare(t, list, t == "shell" and shell or _G[t]) end)
                   end
                 end

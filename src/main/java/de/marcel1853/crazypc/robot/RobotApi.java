@@ -6,6 +6,7 @@ import static de.marcel1853.crazypc.lua.Args.*;
 import de.marcel1853.crazypc.block.ComputerUnit;
 import de.marcel1853.crazypc.computer.Apis;
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.enet.NetId;
 import de.marcel1853.crazypc.gps.GpsNetwork;
 import de.marcel1853.crazypc.lua.LuaError;
@@ -27,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Lua-API {@code robot}; es gibt sie nur auf Robotern. Das Warten auf das Ende einer Bewegung steht in rom/apis/robot.lua. */
 public final class RobotApi {
     static final List<String> MOVES = List.of("forward", "back", "up", "down", "turnLeft", "turnRight");
-    private static final List<String> WORK = List.of("dig", "place", "put", "take", "drop", "collect", "attack", "scan");
+    private static final List<String> WORK = List.of("dig", "place", "put", "take", "drop", "collect", "attack", "scan", "build");
     private static final List<String> SIDES = List.of("left", "right", "back");
     private static final AtomicInteger NEXT = new AtomicInteger();
 
@@ -52,13 +53,17 @@ public final class RobotApi {
                 int radius = optInt(a, 2, what, RobotSensor.MAX), id = NEXT.incrementAndGet();
                 Nearby.block(wanted);   // falschen Namen sofort melden
                 if (radius < 1 || radius > RobotSensor.MAX) throw new LuaError(tr("Umkreis der Suche: 1 bis ") + RobotSensor.MAX);
-                c.runMain(() -> core(c).order(new RobotCore.Order(id, what, wanted, radius)));
+                c.runMain(() -> core(c).order(new RobotCore.Order(id, what, wanted, radius, null)));
                 return ret((double) id);
             }
             String dir = MOVES.contains(what) || what.equals("collect") ? null : optString(a, 1, what, "front");
             if (dir != null) direction(Direction.NORTH, dir);   // falsche Richtung sofort melden
-            int count = Math.max(1, optInt(a, 2, what, 64)), id = NEXT.incrementAndGet();
-            c.runMain(() -> core(c).order(new RobotCore.Order(id, what, dir, count)));
+            boolean build = what.equals("build");
+            int count = Math.max(1, optInt(a, 2, what, build ? 1 : 64)), id = NEXT.incrementAndGet();
+            if (build && count > 2) throw new LuaError(tr("Er baut höchstens 2 Blöcke weit"));
+            String item = what.equals("take") ? optString(a, 3, what, null) : null;
+            String name = item == null || item.contains(":") ? item : "minecraft:" + item;
+            c.runMain(() -> core(c).order(new RobotCore.Order(id, what, dir, count, name)));
             return ret((double) id);
         }));
         api.put("openTab", LuaFunction.of("openTab", (s, a) -> ret(Apis.termApi(core(c).log.open(checkString(a, 0, "tab")).screen()))));
@@ -82,6 +87,8 @@ public final class RobotApi {
             Object found = RobotSensor.entities((ServerLevel) core.be.getLevel(), core, Nearby.range(optNumber(a, 0, "getEntities", RobotSensor.RANGE)), optString(a, 1, "getEntities", null));
             return found instanceof String ? ret(false, found) : ret(found);
         });
+        BlockMethods.main(api, c, "getPlan", a -> core(c).plan.info((ServerLevel) core(c).be.getLevel()));
+        BlockMethods.main(api, c, "getPlanLayer", a -> core(c).plan.layer((ServerLevel) core(c).be.getLevel(), checkInt(a, 0, "getPlanLayer")));
         BlockMethods.main(api, c, "getStatus", a -> ret(status(c)));
         BlockMethods.main(api, c, "getNet", a -> ret(core(c).radio.net()));
         BlockMethods.main(api, c, "setNet", a -> {
@@ -91,7 +98,7 @@ public final class RobotApi {
         });
         BlockMethods.main(api, c, "isChunkLoaded", a -> ret(core(c).chunks.active()));
         BlockMethods.main(api, c, "getFacing", a -> ret(core(c).be.getFacing().getName()));
-        BlockMethods.main(api, c, "getEnergy", a -> ret((double) core(c).be.getEnergyStored()));
+        BlockMethods.main(api, c, "getEnergy", a -> ret(energy(core(c))));
         BlockMethods.main(api, c, "getMaxEnergy", a -> ret((double) core(c).be.energyCapacity()));
         BlockMethods.main(api, c, "select", a -> {
             core(c).select(slot(a, 0, "select"));
@@ -118,6 +125,11 @@ public final class RobotApi {
         return api;
     }
 
+    /** Ist Strom in den Einstellungen abgeschaltet, gilt der Akku als voll; sonst warten Programme für immer. */
+    private static double energy(RobotCore core) {
+        return CrazyConfig.energyEnabled() ? core.be.getEnergyStored() : core.be.energyCapacity();
+    }
+
     /** Alles Wichtige auf einmal, z. B. zum Funken; der Standort nur mit GPS-Empfang. */
     private static LuaTable status(Computer c) {
         RobotCore core = core(c);
@@ -125,7 +137,7 @@ public final class RobotApi {
         int used = 0;
         for (int i = 0; i < RobotCore.ITEMS; i++) if (!core.items.getItem(i).isEmpty()) used++;
         t.put("id", (double) c.getId());
-        t.put("energy", (double) core.be.getEnergyStored());
+        t.put("energy", energy(core));
         t.put("maxEnergy", (double) core.be.energyCapacity());
         t.put("facing", core.be.getFacing().getName());
         t.put("usedSlots", (double) used);

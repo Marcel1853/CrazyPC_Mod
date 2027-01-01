@@ -5,6 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.lua.LuaError;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -52,7 +53,12 @@ public final class DirMount implements FileSystem.Mount {
     }
 
     private Path real(String path) {
-        Path p = root.resolve(path).normalize();
+        Path p;
+        try {
+            p = root.resolve(path).normalize();
+        } catch (java.nio.file.InvalidPathException e) {   // unter Windows sind nicht alle Zeichen erlaubt
+            throw new LuaError(tr("Ungültiger Pfad"));
+        }
         if (!p.startsWith(root)) throw new LuaError(tr("Ungültiger Pfad"));
         return p;
     }
@@ -69,7 +75,7 @@ public final class DirMount implements FileSystem.Mount {
                             return 0;
                         }
                     }).sum();
-                } catch (IOException e) {
+                } catch (IOException | UncheckedIOException e) {
                     used = 0;
                 }
             }
@@ -94,7 +100,7 @@ public final class DirMount implements FileSystem.Mount {
         if (!Files.isDirectory(p)) return out;
         try (Stream<Path> s = Files.list(p)) {
             s.forEach(c -> out.add(c.getFileName().toString()));
-        } catch (IOException e) {
+        } catch (IOException | UncheckedIOException e) {
             throw new LuaError(tr("Lesefehler"));
         }
         return out;
@@ -104,9 +110,19 @@ public final class DirMount implements FileSystem.Mount {
     public String read(String path) {
         onAccess.run();
         try {
-            return decode(Files.readAllBytes(real(path)));
+            return decode(load(path));
         } catch (IOException e) {
             throw new LuaError("/" + path + tr(": Lesefehler"));
+        }
+    }
+
+    /**
+     * Absichtlich kein Files.readAllBytes/write: Die brechen ab, wenn der Computer gerade ausgeschaltet wird (interrupt),
+     * und beim Schreiben bliebe eine leere Datei zurück.
+     */
+    private byte[] load(String path) throws IOException {
+        try (java.io.FileInputStream in = new java.io.FileInputStream(real(path).toFile())) {
+            return in.readAllBytes();
         }
     }
 
@@ -114,7 +130,7 @@ public final class DirMount implements FileSystem.Mount {
     public byte[] readBytes(String path) {
         onAccess.run();
         try {
-            return Files.readAllBytes(real(path));
+            return load(path);
         } catch (IOException e) {
             throw new LuaError("/" + path + tr(": Lesefehler"));
         }
@@ -166,10 +182,8 @@ public final class DirMount implements FileSystem.Mount {
         if (used() - old + newSize > capacity) throw new LuaError(tr("Nicht genug Speicherplatz"));
         try {
             Files.createDirectories(p.getParent());
-            if (append) {
-                Files.write(p, data, java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
-            } else {
-                Files.write(p, data);
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(p.toFile(), append)) {
+                out.write(data);
             }
             used = used() - old + newSize;
         } catch (IOException e) {
@@ -188,6 +202,20 @@ public final class DirMount implements FileSystem.Mount {
     }
 
     @Override
+    public synchronized boolean rename(String from, String to) {
+        checkWrite(from);
+        onAccess.run();
+        try {
+            Path p = real(to);
+            Files.createDirectories(p.getParent());
+            Files.move(real(from), p);
+            return true;
+        } catch (IOException e) {
+            throw new LuaError("/" + to + tr(": Schreibfehler"));
+        }
+    }
+
+    @Override
     public synchronized void delete(String path) {
         checkWrite(path);
         onAccess.run();
@@ -195,7 +223,7 @@ public final class DirMount implements FileSystem.Mount {
         if (p.equals(root)) throw new LuaError(tr("Zugriff verweigert"));
         try (Stream<Path> s = Files.walk(p)) {
             for (Path c : s.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(c);
-        } catch (IOException e) {
+        } catch (IOException | UncheckedIOException e) {
             throw new LuaError("/" + path + tr(": Löschen fehlgeschlagen"));
         }
         used = -1;

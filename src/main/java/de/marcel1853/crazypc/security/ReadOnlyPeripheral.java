@@ -23,6 +23,11 @@ public record ReadOnlyPeripheral(Peripheral of) implements Peripheral {
     }
 
     @Override
+    public @Nullable Object identity() {
+        return of.identity();
+    }
+
+    @Override
     public List<String> extraTypes() {
         return of.extraTypes();
     }

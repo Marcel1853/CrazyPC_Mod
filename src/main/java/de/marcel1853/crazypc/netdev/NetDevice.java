@@ -314,6 +314,7 @@ public final class NetDevice implements Peripheral, PowerUser {
     @Override
     public void attach(Computer c, String side) {
         String name = networkName();
+        attached.keySet().removeIf(Computer::isGone);
         if (attached.merge(c, 1, Integer::sum) == 1 && kind == NetDeviceKind.STORAGE && c.fileSystem() != null) {
             c.fileSystem().mount(name, pool);
         }

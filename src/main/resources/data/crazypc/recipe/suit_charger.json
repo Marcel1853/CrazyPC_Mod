@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "E": "crazypc:plastic_sheet",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:power_cell",
+    "W": "#c:wires/copper",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "EWE",
+    "XQX",
+    "P2P"
+  ],
+  "result": {
+    "id": "crazypc:suit_charger"
+  }
+}

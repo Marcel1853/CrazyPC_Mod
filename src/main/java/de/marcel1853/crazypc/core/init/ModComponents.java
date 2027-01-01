@@ -49,6 +49,14 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.print.PrintText>> PRINT_TEXT =
             COMPONENTS.registerComponentType("print_text", b -> b.persistent(de.marcel1853.crazypc.print.PrintText.CODEC).networkSynchronized(de.marcel1853.crazypc.print.PrintText.STREAM_CODEC));
 
+    /** Bauwerk auf einem Bauplan. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.plan.PlanInfo>> PLAN =
+            COMPONENTS.registerComponentType("plan", b -> b.persistent(de.marcel1853.crazypc.plan.PlanInfo.CODEC).networkSynchronized(de.marcel1853.crazypc.plan.PlanInfo.STREAM_CODEC));
+
+    /** Wo ein Bauplan in der Welt festgesetzt ist. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.plan.PlanPlace>> PLAN_PLACE =
+            COMPONENTS.registerComponentType("plan_place", b -> b.persistent(de.marcel1853.crazypc.plan.PlanPlace.CODEC).networkSynchronized(de.marcel1853.crazypc.plan.PlanPlace.STREAM_CODEC));
+
     /** Nummer einer Keycard, vergeben beim ersten Kartenleser. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CARD_ID =
             COMPONENTS.registerComponentType("card_id", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
@@ -69,6 +77,29 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TABLET_CHARGE =
             COMPONENTS.registerComponentType("tablet_charge", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Ladung der Technik-Brustplatte in FE; ohne Eintrag ist der Akku leer. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SUIT_CHARGE =
+            COMPONENTS.registerComponentType("suit_charge", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** NVMe in der Technik-Brustplatte. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.component.ItemContainerContents>> SUIT_DRIVE =
+            COMPONENTS.registerComponentType("suit_drive", b -> b.persistent(net.minecraft.world.item.component.ItemContainerContents.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC));
+
+    /** Eingesteckte Module eines Rüstungsteils und welche davon abgeschaltet sind (Bits). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.component.ItemContainerContents>> SUIT_MODULES =
+            COMPONENTS.registerComponentType("suit_modules", b -> b.persistent(net.minecraft.world.item.component.ItemContainerContents.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC));
+    /** Lager, an dem die Lager-Verbindung angemeldet ist. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.core.GlobalPos>> SUIT_LOCKER =
+            COMPONENTS.registerComponentType("suit_locker", b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SUIT_OFF =
+            COMPONENTS.registerComponentType("suit_off", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Helm der Technik-Rüstung: Visier oder Bildschirm hochgeklappt. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SUIT_OPEN =
+            COMPONENTS.registerComponentType("suit_open", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
     /** Einstellungen eines Netzwerkgeräts (Switch, Router, Funkbrücke, Netzwerkspeicher). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.netdev.NetConfig>> NET_CONFIG =
             COMPONENTS.registerComponentType("net_config", b -> b.persistent(de.marcel1853.crazypc.netdev.NetConfig.CODEC)
@@ -77,6 +108,10 @@ public final class ModComponents {
     /** Gewähltes Aussehen einer Lok oder eines Waggons; ohne Eintrag das Grundaussehen. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.train.TrainLook>> TRAIN_LOOK =
             COMPONENTS.registerComponentType("train_look", b -> b.persistent(de.marcel1853.crazypc.train.TrainLook.CODEC).networkSynchronized(de.marcel1853.crazypc.train.TrainLook.STREAM_CODEC));
+
+    /** Aufdruck eines Fahrscheins. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<de.marcel1853.crazypc.ticket.Ticket>> TICKET =
+            COMPONENTS.registerComponentType("ticket", b -> b.persistent(de.marcel1853.crazypc.ticket.Ticket.CODEC).networkSynchronized(de.marcel1853.crazypc.ticket.Ticket.STREAM_CODEC));
 
     /** Oberflächen von CrazyOS (Bitmaske, siehe Interfaces): auf einem Oberflächen-Stick oder in einem Server-Einschub installiert. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> INTERFACES =

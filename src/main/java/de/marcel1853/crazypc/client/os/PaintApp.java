@@ -32,7 +32,7 @@ final class PaintApp extends OsApp {
     private PopupList popup;
 
     private final FlatButton save = new FlatButton(tr("Speichern"), Theme.ACCENT, false, () -> save(null));
-    private final FlatButton print = new FlatButton(tr("Drucken"), Theme.OK, false, () -> save(() -> os.run("rom/programs/drucken.lua \"/" + path + "\"")));
+    private final FlatButton print = new FlatButton(tr("Drucken"), Theme.OK, false, () -> save(() -> os.run("/rom/programs/drucken.lua \"/" + path + "\"")));
     private final FlatButton menu = new FlatButton(tr("Datei"), Theme.MUTED, false, this::menu);
 
     PaintApp(DesktopScreen os) {
@@ -142,6 +142,10 @@ final class PaintApp extends OsApp {
 
     private void openMenu() {
         os.request(FsRequestPayload.LIST, "", "", r -> {
+            if (!r.ok()) {
+                os.toast(r.text(), Theme.BAD);
+                return;
+            }
             List<PopupList.Item> items = new ArrayList<>();
             for (String e : r.entries()) {
                 String name = e.startsWith("f:") ? e.substring(2, e.lastIndexOf(':')) : "";

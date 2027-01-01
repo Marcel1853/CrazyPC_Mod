@@ -98,6 +98,11 @@ public final class ModItems {
             .mapToObj(i -> ITEMS.registerItem("interface_stick_" + (i + 1), de.marcel1853.crazypc.item.InterfaceItem::new,
                     p -> p.stacksTo(1).rarity(i == 2 ? Rarity.RARE : i == 1 ? Rarity.UNCOMMON : Rarity.COMMON)
                             .component(ModComponents.INTERFACES.get(), 1 << i))).toList();
+    /** Blaues Papier, nur darauf druckt der Drucker Baupläne; nimmt auch Bauwerke auf. */
+    public static final DeferredItem<de.marcel1853.crazypc.plan.PlanPaperItem> PLAN_PAPER = ITEMS.registerItem("plan_paper", de.marcel1853.crazypc.plan.PlanPaperItem::new);
+    /** Schaltet auf einem Computer die App „Baupläne“ frei. */
+    public static final DeferredItem<de.marcel1853.crazypc.item.InterfaceItem> PLAN_STICK = ITEMS.registerItem("plan_stick", de.marcel1853.crazypc.item.InterfaceItem::new,
+            p -> p.stacksTo(1).rarity(Rarity.EPIC).component(ModComponents.INTERFACES.get(), de.marcel1853.crazypc.computer.Interfaces.PLANS));
     public static final DeferredItem<ServerBladeItem> SERVER_BLADE = ITEMS.registerItem("server_blade", ServerBladeItem::new, p -> p.stacksTo(1));
     // Netzwerkgeräte: hinstellen oder ins Server-Rack stecken
     public static final DeferredItem<BlockItem> NETWORK_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_SWITCH, p -> p.stacksTo(16));
@@ -154,12 +159,42 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> PRINTER = ITEMS.registerSimpleBlockItem(ModBlocks.PRINTER);
     /** Ausdruck: Karte mit Bild und Text, für Rahmen oder direkt an die Wand. */
     public static final DeferredItem<de.marcel1853.crazypc.print.PrintoutItem> PRINTOUT = ITEMS.registerItem("printout", de.marcel1853.crazypc.print.PrintoutItem::new);
+    /** Bauplan für ein Bauwerk, kommt aus dem Drucker. */
+    public static final DeferredItem<de.marcel1853.crazypc.plan.BuildPlanItem> BUILDING_PLAN = ITEMS.registerItem("building_plan", de.marcel1853.crazypc.plan.BuildPlanItem::new);
     public static final DeferredItem<BlockItem> PHONE = ITEMS.registerSimpleBlockItem(ModBlocks.PHONE);
     public static final DeferredItem<BlockItem> ACCELERATOR = ITEMS.registerSimpleBlockItem(ModBlocks.ACCELERATOR);
     public static final DeferredItem<BlockItem> RAIL_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SWITCH);
     public static final DeferredItem<BlockItem> RAIL_SENSOR = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SENSOR);
     public static final DeferredItem<BlockItem> RAIL_STOP = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_STOP);
     public static final DeferredItem<BlockItem> RAIL_SIGNAL = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_SIGNAL);
+    public static final DeferredItem<BlockItem> RAIL_CROSSING = ITEMS.registerSimpleBlockItem(ModBlocks.RAIL_CROSSING);
+    public static final DeferredItem<BlockItem> TICKET_MACHINE = ITEMS.registerSimpleBlockItem(ModBlocks.TICKET_MACHINE);
+    public static final DeferredItem<BlockItem> TICKET_GATE = ITEMS.registerSimpleBlockItem(ModBlocks.TICKET_GATE);
+    /** Fahrscheine druckt nur der Ticketautomat. */
+    public static final DeferredItem<de.marcel1853.crazypc.ticket.TicketItem> TICKET_SINGLE = ITEMS.registerItem("ticket_single", de.marcel1853.crazypc.ticket.TicketItem::new, p -> p);
+    public static final DeferredItem<de.marcel1853.crazypc.ticket.TicketItem> TICKET_DAY = ITEMS.registerItem("ticket_day", de.marcel1853.crazypc.ticket.TicketItem::new, p -> p);
+    public static final DeferredItem<BlockItem> SUIT_CHARGER = ITEMS.registerSimpleBlockItem(ModBlocks.SUIT_CHARGER);
+    /** Technik-Rüstung mit zwei Helmen zur Auswahl. */
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> VISOR_HELMET = suit("visor_helmet", net.minecraft.world.item.equipment.ArmorType.HELMET, false);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SCREEN_HELMET = suit("screen_helmet", net.minecraft.world.item.equipment.ArmorType.HELMET, true);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SUIT_CHESTPLATE = suit("suit_chestplate", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE, false);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SUIT_LEGGINGS = suit("suit_leggings", net.minecraft.world.item.equipment.ArmorType.LEGGINGS, false);
+    public static final DeferredItem<de.marcel1853.crazypc.suit.SuitItem> SUIT_BOOTS = suit("suit_boots", net.minecraft.world.item.equipment.ArmorType.BOOTS, false);
+
+    /** Module der Rüstung; die Elytra kommt aus Minecraft. */
+    public static final java.util.Map<de.marcel1853.crazypc.suit.SuitModule, DeferredItem<de.marcel1853.crazypc.suit.SuitModuleItem>> SUIT_MODULES = suitModules();
+
+    private static java.util.Map<de.marcel1853.crazypc.suit.SuitModule, DeferredItem<de.marcel1853.crazypc.suit.SuitModuleItem>> suitModules() {
+        var all = new java.util.EnumMap<de.marcel1853.crazypc.suit.SuitModule, DeferredItem<de.marcel1853.crazypc.suit.SuitModuleItem>>(de.marcel1853.crazypc.suit.SuitModule.class);
+        for (var m : de.marcel1853.crazypc.suit.SuitModule.ALL)
+            if (m != de.marcel1853.crazypc.suit.SuitModule.GLIDER) all.put(m, ITEMS.registerItem("suit_" + m.id, p -> new de.marcel1853.crazypc.suit.SuitModuleItem(p, m), p -> p.stacksTo(1)));
+        return all;
+    }
+
+    private static DeferredItem<de.marcel1853.crazypc.suit.SuitItem> suit(String name, net.minecraft.world.item.equipment.ArmorType type, boolean screen) {
+        return ITEMS.registerItem(name, p -> new de.marcel1853.crazypc.suit.SuitItem(p, type.getSlot(), screen), p -> de.marcel1853.crazypc.suit.Suit.properties(p, type));
+    }
+
     /** Tablet: Bildschirm eines gekoppelten Computers für unterwegs. */
     public static final DeferredItem<de.marcel1853.crazypc.tablet.TabletItem> TABLET = ITEMS.registerItem("tablet", de.marcel1853.crazypc.tablet.TabletItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<de.marcel1853.crazypc.keyboard.WirelessKeyboardItem> WIRELESS_KEYBOARD =

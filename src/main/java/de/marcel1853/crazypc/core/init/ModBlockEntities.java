@@ -95,6 +95,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("sensor_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.SensorStation::new, ModBlocks.SENSOR_STATION.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PowerMeter>> POWER_METER =
             BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.suit.SuitCharger>> SUIT_CHARGER =
+            BLOCK_ENTITIES.register("suit_charger", () -> new BlockEntityType<>(de.marcel1853.crazypc.suit.SuitCharger::new, ModBlocks.SUIT_CHARGER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.microphone.MicrophoneBlockEntity>> MICROPHONE =
             BLOCK_ENTITIES.register("microphone", () -> new BlockEntityType<>(de.marcel1853.crazypc.microphone.MicrophoneBlockEntity::new, ModBlocks.MICROPHONE.get(), ModBlocks.MICROPHONE_STAND.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.expansion.ExpansionUnit>> EXPANSION_UNIT =
@@ -115,6 +117,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("rail_stop", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailStop::new, ModBlocks.RAIL_STOP.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailSignal>> RAIL_SIGNAL =
             BLOCK_ENTITIES.register("rail_signal", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailSignal::new, ModBlocks.RAIL_SIGNAL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.rail.RailCrossing>> RAIL_CROSSING =
+            BLOCK_ENTITIES.register("rail_crossing", () -> new BlockEntityType<>(de.marcel1853.crazypc.rail.RailCrossing::new, ModBlocks.RAIL_CROSSING.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.ticket.TicketMachine>> TICKET_MACHINE =
+            BLOCK_ENTITIES.register("ticket_machine", () -> new BlockEntityType<>(de.marcel1853.crazypc.ticket.TicketMachine::new, ModBlocks.TICKET_MACHINE.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.ticket.TicketGate>> TICKET_GATE =
+            BLOCK_ENTITIES.register("ticket_gate", () -> new BlockEntityType<>(de.marcel1853.crazypc.ticket.TicketGate::new, ModBlocks.TICKET_GATE.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.CardReader>> CARD_READER =
             BLOCK_ENTITIES.register("card_reader", () -> new BlockEntityType<>(de.marcel1853.crazypc.door.CardReader::new, ModBlocks.CARD_READER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.door.Keypad>> KEYPAD =

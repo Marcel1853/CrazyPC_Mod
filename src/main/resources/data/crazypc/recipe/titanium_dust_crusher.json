@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/titanium",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:titanium_dust",
+    "count": 2
+  },
+  "time": 160
+}

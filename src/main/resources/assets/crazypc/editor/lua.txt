@@ -218,6 +218,7 @@ yield(…)||pausieren|pause
 status(co)||Zustand: "suspended", "running", "dead"|state: "suspended", "running", "dead"
 running()||laufende Koroutine|the running coroutine
 wrap(funktion)|wrap(func)|Koroutine als Funktion|coroutine as a function
+close(co)||wartende Koroutine beenden und ihren Platz freigeben|end a waiting coroutine and free its slot
 isyieldable()||darf hier pausiert werden?|can it pause here?
 [shell]
 run(programm, …)|run(program, …)|Programm starten|start a program
@@ -294,7 +295,7 @@ turnRight()||auf der Stelle nach rechts drehen|turn right on the spot
 dig(richtung)|dig(direction)|Block vorn abbauen, auch "back", "up", "down"|mine the block in front, also "back", "up", "down"
 place(richtung)|place(direction)|Block aus dem gewählten Fach setzen|place the block from the selected slot
 put(richtung, anzahl)|put(direction, count)|gewähltes Fach in die Kiste legen; liefert die Anzahl|put the selected slot into the chest; returns the number
-take(richtung, anzahl)|take(direction, count)|aus der Kiste nehmen; liefert die Anzahl|take from the chest; returns the number
+take(richtung, anzahl [, item])|take(direction, count [, item])|aus der Kiste nehmen, auf Wunsch nur ein bestimmtes Item; liefert die Anzahl|take from the chest, optionally only one kind of item; returns the number
 drop(richtung, anzahl)|drop(direction, count)|gewähltes Fach fallen lassen|drop the selected slot
 attack(richtung)|attack(direction)|mit Schwert oder Axt auf Tier oder Monster schlagen|hit an animal or monster with sword or axe
 collect()||Items rundherum aufheben; liefert die Anzahl|pick up items all around; returns the number
@@ -317,6 +318,35 @@ getStatus()||Strom, Fächer, Blickrichtung und mit GPS der Standort|power, slots
 getNet()||Netz-ID des Funkmoduls|network ID of the radio module
 setNet(id)||andere Netz-ID; ohne Angabe wieder deine eigene|another network ID; without one your own again
 isChunkLoaded()||hält das Chunk-Loader-Modul gerade Chunks geladen?|is the chunk loader module keeping chunks loaded?
+build(richtung [, weit])|build(direction [, distance])|den Block setzen, der laut Bauplan dort hingehört, 1 oder 2 Blöcke weit; sonst false und der Grund|place the block the building plan wants there, 1 or 2 blocks away; otherwise false and the reason
+getPlan()||eingesteckter Bauplan: name, width, height, length, blocks; x, y, z = wo er darin steht; originX, originY, originZ|inserted building plan: name, width, height, length, blocks; x, y, z = where it is inside; originX, originY, originZ
+getPlanLayer(schicht)|getPlanLayer(layer)|was in dieser Schicht noch fehlt: {{x, y, z, block, items, possible} …}|what is still missing in this layer: {{x, y, z, block, items, possible} …}
+[suit]
+setLine(zeile, text [, farbe])|setLine(line, text [, color])|Zeile 1 bis 10 im Visier einblenden|show line 1 to 10 in the visor
+setBar(zeile, text, anteil [, farbe])|setBar(line, text, share [, color])|Zeile mit Balken; Anteil 0 bis 1|line with a bar; share 0 to 1
+clear()||alle eigenen Zeilen ausblenden|hide all your lines
+panel(name, platz, x, y [, optionen])|panel(name, place, x, y [, options])|eigenes Feld, höchstens 8; Platz "topleft", "bottom", "center" …, Optionen width, scale, background; hat setLine, setBar, clear und remove. "main" ist das Feld mit dem Akku|own panel, at most 8; place "topleft", "bottom", "center" …, options width, scale, background; has setLine, setBar, clear and remove. "main" is the panel with the battery
+hide(anzeige, …)|hide(display, …)|Anzeigen von Minecraft ausblenden: "health", "food", "armor", "air", "experience", "hotbar", dazu "battery"|hide displays of Minecraft: "health", "food", "armor", "air", "experience", "hotbar", also "battery"
+getModules()||Tabelle der eingesteckten Module: Name → an oder aus|table of installed modules: name → on or off
+setModule(name, an)|setModule(name, on)|Modul schalten: "night", "warner", "scanner", "magnet", "shield", "speed", "jump", "glider", "locker"|switch a module: "night", "warner", "scanner", "magnet", "shield", "speed", "jump", "glider", "locker"
+getShield()||Schildpunkte, höchstens 10|shield points, at most 10
+scan()||Erze suchen wie mit der Taste; false und Grund, wenn es nicht geht|search for ores like the key does; false and reason if impossible
+show(anzeige, …)|show(display, …)|Anzeigen wieder einblenden; ohne Namen alle|show displays again; all without a name
+setFace(name)||Gesicht auf dem Bildschirmhelm: Name, "auto" oder eigenes Bild (Zeilen mit Ziffern 0–f, bis 36 × 28)|face on the screen helmet: name, "auto" or your own picture (rows of digits 0–f, up to 36 × 28)
+playFace(bilder [, sekunden])|playFace(pictures [, seconds])|Animation aus 1 bis 16 eigenen Bildern, Sekunden je Bild|animation of 1 to 16 own pictures, seconds per picture
+getFace()||Name des eingestellten Gesichts|name of the chosen face
+getFaces()||Liste aller fertigen Gesichter|list of all built-in faces
+setVisor(offen)|setVisor(open)|Visier oder Bildschirm öffnen (true) oder schließen|open (true) or close the visor or screen
+isVisorOpen()||ist das Visier offen?|is the visor open?
+getEnergy()||Strom im Akku in FE|power in the battery in FE
+getMaxEnergy()||Größe des Akkus in FE|size of the battery in FE
+getHealth()||Leben und größtes Leben des Trägers|health and maximum health of the wearer
+getFood()||Hunger des Trägers, 0 bis 20|food level of the wearer, 0 to 20
+getArmor()||Rüstungspunkte|armor points
+getName()||Name des Trägers|name of the wearer
+getPosition()||x, y, z und Fehler in Blöcken; ohne GPS nil und der Grund|x, y, z and error in blocks; nil and the reason without GPS
+getEntities([umkreis, art])|getEntities([radius, kind])|Wesen bis 16 Blöcke entfernt; Art "monster", "animal" …|creatures up to 16 blocks away; kind "monster", "animal" …
+
 [train]
 goTo(bahnhof [, prozent])|goTo(station [, percent])|hinfahren und warten, bis er da ist; sonst false und der Grund|drive there and wait until it arrives; otherwise false and the reason
 drive([prozent])|drive([percent])|fahren, bis das Gleis endet; minus = rückwärts, 0 = anhalten|drive until the track ends; negative = backwards, 0 = stop
@@ -615,6 +645,16 @@ find(item)||wo liegt es? {[Behälter] = Anzahl}|where is it? {[container] = coun
 move(von, nach, item, anzahl)|move(from, to, item, count)|Items verschicken, "*" = egal|send items, "*" = any
 setAuto(an)|setAuto(on)|Pipe auch von selbst arbeiten lassen|let the pipe also work on its own
 isAuto()||arbeitet die Pipe auch von selbst?|does the pipe also work on its own?
+[@redstone_conduit]
+getPlaces()||Anschlüsse mit Mini-PC: {name, block, input, output, canInput, canOutput}|connectors with a mini PC: {name, block, input, output, canInput, canOutput}
+setName(anschluss, name)|setName(connector, name)|Anschluss umbenennen|rename a connector
+setOutput(anschluss, an)|setOutput(connector, on)|nur diesen schalten; "*" = alle, auch eine Liste von Namen|switch only this one; "*" = all, a list of names works too
+setAnalogOutput(anschluss, stärke)|setAnalogOutput(connector, strength)|Signalstärke 0 bis 15|signal strength 0 to 15
+pulse(anschluss, sekunden)|pulse(connector, seconds)|kurzes Signal, geht von selbst wieder aus|short signal, switches off by itself
+getInput(anschluss)|getInput(connector)|kommt vom Block ein Signal?|does the block send a signal?
+getAnalogInput(anschluss)|getAnalogInput(connector)|Signalstärke vom Block|signal strength from the block
+getOutput(anschluss)|getOutput(connector)|wird gerade ein Signal ausgegeben?|is a signal being sent?
+getAnalogOutput(anschluss)|getAnalogOutput(connector)|ausgegebene Signalstärke|signal strength being sent
 [@printer]
 print({text, image, title, copies, size, color})||Seite drucken, liefert die Zahl der Seiten|print a page, returns the number of pages
 printText(text, titel, kopien)|printText(text, title, copies)|Text drucken|print text
@@ -623,7 +663,7 @@ printScreen(titel, kopien)|printScreen(title, copies)|die eigene Pixelgrafik dru
 fax(nummer, text, titel)|fax(number, text, title)|faxen; ohne Text das Blatt im Scanner|send a fax; without text the sheet in the scanner
 copy(anzahl)|copy(count)|Blatt im Scanner kopieren|copy the sheet in the scanner
 getNumber()||eigene Faxnummer|own fax number
-getPaper()||Blätter im Fach|sheets in the tray
+getPaper()||Blätter im Fach, dazu die Sorte "paper" oder "plan" (Blaupausenpapier)|sheets in the tray, plus the kind "paper" or "plan" (building plan paper)
 getInk(farbe)|getInk(color)|Seiten, für die eine Farbe reicht; ohne Angabe alle als Tabelle|pages a color lasts for; without a color a table of all
 getQueue()||Seiten, die noch gedruckt werden|pages still to be printed
 getState()||"idle", "printing", "no_paper", "no_ink" (dazu die fehlende Farbe) oder "full"|"idle", "printing", "no_paper", "no_ink" (plus the missing color) or "full"
@@ -675,6 +715,33 @@ setGreen(ja)|setGreen(yes)|true = grün, false = rot; nur Anzeige|true = green, 
 isGreen()||ist es grün?|is it green?
 isOccupied()||ist eine Lore im Abschnitt dahinter?|is a minecart in the section behind it?
 getLength()||Länge des Abschnitts in Schienen|length of the section in rails
+[@rail_crossing]
+close()||Schranke schließen: erst Warnung, dann senkt sich der Balken|close the barrier: warning first, then the arm lowers
+open()||wieder öffnen; liefert false, wenn ein Redstone-Signal sie zuhält|open it again; returns false if a redstone signal keeps it closed
+isClosed()||ist sie geschlossen oder schließt gerade?|is it closed or closing?
+isDown()||ist der Balken ganz unten?|is the arm all the way down?
+getLength()||Länge des Balkens in Blöcken|length of the arm in blocks
+setLength(blöcke)|setLength(blocks)|Länge des Balkens, 1 bis 6|length of the arm, 1 to 6
+setBell(ja)|setBell(yes)|Glocke beim Schließen an oder aus|bell while closing on or off
+[@ticket_machine]
+setTicket(name[, bereiche, item, anzahl, tageskarte])|setTicket(name[, areas, item, count, day])|Sorte anlegen oder ändern; ohne Item kostenlos|add or change a kind; free without an item
+removeTicket(name)||Sorte löschen; liefert false, wenn es sie nicht gibt|delete a kind; returns false if there is none
+getTickets()||alle Sorten: name, area, item, count, day|all kinds: name, area, item, count, day
+getSold()||Zahl der Verkäufe|number of sales
+getEarnings()||Inhalt der Kasse: Item → Anzahl|contents of the till: item → count
+[@ticket_gate]
+setAreas(bereich, …)|setAreas(area, …)|gültige Bereiche, auch als Tabelle; ohne Angabe gelten alle Fahrscheine|valid areas, also as a table; without any, all tickets are valid
+getAreas()||gültige Bereiche als Tabelle|valid areas as a table
+setPrice(item[, anzahl])|setPrice(item[, count])|direkt an der Schranke bezahlen; ohne Item abgeschaltet|pay right at the gate; off without an item
+getPrice()||Item und Anzahl oder nil|item and count or nil
+open([sekunden])|open([seconds])|einmal öffnen, 1 bis 60 Sekunden|open once, 1 to 60 seconds
+setOpen(ja)|setOpen(yes)|dauerhaft öffnen|open permanently
+setLocked(ja)|setLocked(yes)|hinein für alle sperren|lock the entrance for everyone
+isOpen()||ist sie offen?|is it open?
+isLocked()||ist sie gesperrt?|is it locked?
+getCount()||hineingegangen, hinausgegangen|went in, went out
+resetCount()||beide Zähler auf 0|both counters to 0
+getEarnings()||Inhalt der Kasse: Item → Anzahl|contents of the till: item → count
 [@train_control]
 getTrains()||alle deine Loks: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons|all your locomotives: id, name, x, y, z, speed, forward, energy, capacity, state, target, station, timetable, player, wagons
 getTrain(zug)|getTrain(train)|eine Lok nach Name oder id; ohne Angabe die einzige|one locomotive by name or id; without it the only one
@@ -716,6 +783,9 @@ mouse_drag||mit der Maus gezogen|mouse dragged
 mouse_scroll||Mausrad: Richtung, x, y|mouse wheel: direction, x, y
 monitor_touch||Monitor berührt: Seite, x, y|monitor touched: side, x, y
 monitor_resize||Monitor hat eine neue Größe|monitor changed size
+suit_key||Rüstung: Taste gedrückt, Nummer 1 bis 6|armor: key pressed, number 1 to 6
+suit_key_up||Rüstung: Taste losgelassen, Nummer|armor: key released, number
+suit_hurt||Rüstung: Treffer, Höhe des Schadens|armor: hit, amount of damage
 robot_done||Roboter: Bewegung fertig, Nummer, geklappt?, Grund|robot: move finished, number, success?, reason
 timer||Wecker abgelaufen: ID|timer finished: ID
 alarm||Uhrzeit aus setAlarm erreicht: ID|time from setAlarm reached: ID
@@ -748,6 +818,9 @@ train_stuck||Gleis zu Ende, Ziel nicht gefunden: Zug, Ziel, Gerät|track ended, 
 train_message||Nachricht: an der Zugleitstelle Zug, Text, Gerät; auf der Lok nur Text|message: at the train control train, text, device; on the locomotive only text
 rail_switch||Weiche umgestellt: Abzweig?, Gerät|switch changed: branch?, device
 rail_signal||Signal hat gewechselt: grün?, Gerät|signal changed: green?, device
+rail_crossing||Balken ist unten oder geht wieder hoch: geschlossen?, Gerät|arm is down or goes up again: closed?, device
+ticket_sold||Fahrschein verkauft: Spieler, Name, Bereiche, Item, Anzahl, Gerät|ticket sold: player, name, areas, item, count, device
+ticket_gate||jemand an der Schranke: durchgelassen?, Spieler, Name, Bereiche, Grund, Gerät|someone at the gate: let through?, player, name, areas, reason, device
 player_enter||Spieler kommt: Name, Gerät|player comes: name, device
 player_leave||Spieler geht: Name, Gerät|player leaves: name, device
 terminate||Strg+T gedrückt|Ctrl+T pressed

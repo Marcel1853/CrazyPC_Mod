@@ -1,10 +1,11 @@
 """Neben dem Eingang der Ausstellung: links Mikrofone, Boxen und Erweiterungsblock, rechts Roboter und GPS-Bodenstation."""
+import gen_bauplaene
 
 
-def roboter(put, x, y, z, richtung, links="", rechts="", hinten="", programm="", an=False):
+def roboter(put, x, y, z, richtung, links="", rechts="", hinten="", programm="", an=False, plan=""):
     teil = lambda n, extra="": '{id:"%s",count:1%s}' % (n if ":" in n else "crazypc:" + n, extra) if n else "{}"
     medium = teil("usb_stick_1", ',components:{"crazypc:drive_id":%%DISK:%s%%}' % programm) if programm else "{}"
-    put(x, y, z, "robot", f"[facing={richtung}]", "{Energy:{energy:100000},Gear:[%s,%s,%s],Medium:[%s]%s}" % (teil(links), teil(rechts), teil(hinten), medium, ",On:1b" if an else ""))
+    put(x, y, z, "robot", f"[facing={richtung}]", "{Energy:{energy:100000},Gear:[%s,%s,%s],Medium:[%s]%s%s}" % (teil(links), teil(rechts), teil(hinten), medium, ",On:1b" if an else "", plan and ",Plan:[%s]" % plan))
 
 
 def ton(Y, S, put, text, kabel, stand, geraet, vorfuehrung, fass):
@@ -44,6 +45,15 @@ def robots(Y, S, put, text, stand, fass, pc_nbt):
     text(x + 17.5, Y + 2, z + .5, "Roboter mit Schwert", .9)
     fass(x + 20, z, "Roboter und Module", ["crazypc:robot 2", "crazypc:robot_battery 4", "crazypc:robot_radio 2", "crazypc:robot_chunks 2", "crazypc:robot_sensor 2", "crazypc:usb_stick_1 1", "crazypc:usb_stick_1 1", "crazypc:tablet 1",
                                            "minecraft:iron_pickaxe 1", "minecraft:iron_axe 1", "minecraft:iron_sword 1"])
+    # Baut auf „Start“ einen Brunnen; der Platz dafür liegt links von ihm
+    i = gen_bauplaene.infos(gen_bauplaene.AUSSTELLUNG)[0]
+    angaben = ",".join('%s:%s' % (k, '"%s"' % v if isinstance(v, str) else v) for k, v in i.items())
+    plan = '{id:"crazypc:building_plan",count:1,components:{"crazypc:plan":{%s},"crazypc:plan_place":{at:[I;%%P %d %d %d%%],level:"%%LEVEL%%",turn:0}}}' % (angaben, x + 13 - 330, Y, z + 3 - 396)
+    put(x + 18, Y - 1, z + 4, "creative_energy")
+    fass(x + 19, z + 4, "Material", ["minecraft:cobblestone 16", "minecraft:oak_fence 16", "minecraft:oak_slab 16", "minecraft:oak_planks 2", "minecraft:lantern 2"])
+    roboter(put, x + 18, Y, z + 4, "east", hinten="robot_battery", programm="bau", plan=plan)
+    text(x + 16.5, Y + 2.9, z + 5.5, "Bauen nach Bauplan", 1.3, "aqua")
+    text(x + 16.5, Y + 2.4, z + 5.5, "Rechtsklick auf den Roboter, dann „Start“", .7)
     # GPS-Bodenstation nach dem Bauplan aus gps/GpsPlan.java, das Fundament liegt im Boden
     cx, cz = x + 27, z + 3
     for a in range(-3, 4):

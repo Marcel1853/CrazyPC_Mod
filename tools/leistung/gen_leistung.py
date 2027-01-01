@@ -5,13 +5,15 @@
 Die Welt muss flach sein (Boden bei y = -61). Im Spiel der Reihe nach, dazwischen mit messen.py messen:
   /function leistung:start   Gelände laden, Chunk-Anker aufstellen
   /function leistung:ausstellung1 … ausstellung6   je eine ganze Ausstellung (abwarten, bis sie steht)
-  /function leistung:rechner, leistung:roboter, leistung:zuege
+  /function leistung:rechner, leistung:roboter, leistung:zuege, leistung:neues
 """
 import glob, json, os, random, subprocess, sys, tempfile
 from collections import deque
 
 HIER = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.dirname(os.path.dirname(HIER))
 WELT = sys.argv[1]; F, B = -60, -61
+ALT = "minecraft_version=1.21.1" in open(MOD + "/gradle.properties", encoding="utf-8").read()   # dieselbe Datei für beide Fassungen
+REGELN = ("doMobSpawning", "doDaylightCycle", "doWeatherCycle") if ALT else ("spawn_mobs", "advance_time", "advance_weather")
 WER = '{id:[I;1,2,3,4],name:"Leistung"}'
 stufen, platten = {}, {}
 o = []
@@ -48,7 +50,7 @@ with tempfile.TemporaryDirectory() as t:
 
 VIERTEL = [(x, z) for x in (-256, 0) for z in (-256, 0)]
 stufe("start")
-for r in ("spawn_mobs false", "advance_time false", "advance_weather false"): c("gamerule " + r)
+for r in REGELN: c(f"gamerule {r} false")
 c("weather clear"); c("time set noon")
 for x, z in VIERTEL: c(f"forceload add {x} {z} {x + 255} {z + 255}")
 c("schedule function leistung:anker 100t")
@@ -59,7 +61,7 @@ for i in range(25):
     sb(x + 1, B, z, "crazypc:creative_energy")
     sb(x + 1, F, z, f"crazypc:chunk_anchor{{Selected:{(1 << 49) - 1}L,Enabled:1b,Energy:{{energy:200000}}}}")
     pc(x, z, {"startup.lua": "while true do sleep(5) end\n"})
-c('tellraw @a {text:"Leistungstest: Gelände geladen, Chunk-Anker stehen",color:"green"}')
+c('tellraw @a {"text":"Leistungstest: Gelände geladen, Chunk-Anker stehen","color":"green"}')
 stufe("nur_anker")                                # ab hier zählen nur noch die Chunk-Anker
 for x, z in VIERTEL: c(f"forceload remove {x} {z} {x + 255} {z + 255}")
 for i in range(6):
@@ -115,10 +117,19 @@ for i in range(24):
         sb(x, F, z, f'crazypc:station_rail[shape={form}]{{Station:"{name}-{nr + 1}",Energy:{{energy:100000}}}}')
     for k in range(6): c(f"summon chest_minecart {x0 + 12.5 - 1.5 * (k + 1)} {F + .0625} {z0}.5")
     d = platte({"train.lua": lua("zug").replace("@OVAL@", name)})
-    c(f'summon crazypc:auto_locomotive {x0 + 12.5} {F + .0625} {z0}.5 {{Rotation:[-90f,0f],Energy:200000,Couple:1b,On:1b,Medium:{medium(d)},CustomName:"{name}"}}')
+    schild = f"'\"{name}\"'" if ALT else f'"{name}"'
+    c(f'summon crazypc:auto_locomotive {x0 + 12.5} {F + .0625} {z0}.5 {{Rotation:[-90f,0f],Energy:200000,Couple:1b,On:1b,Medium:{medium(d)},CustomName:{schild}}}')
+
+stufe("neues")                                    # in jedem Oval ein Computer mit Bahnübergang, Ticketautomat und Ticketschranke
+for i in range(24):
+    x, z = -250 + i % 12 * 42 + 12, 130 + i // 12 * 60 + 25
+    pc(x, z, {"startup.lua": lua("tickets")})
+    sb(x + 1, F, z, "crazypc:rail_crossing[facing=north]")
+    sb(x - 1, F, z, "crazypc:ticket_machine[facing=south,half=lower]"); sb(x - 1, F + 1, z, "crazypc:ticket_machine[facing=south,half=upper]")
+    sb(x, F, z - 1, "crazypc:ticket_gate[facing=south]")
 
 P = f"{WELT}/datapacks/leistung"; os.makedirs(P + "/data/leistung/function", exist_ok=True)
-json.dump({"pack": {"description": "CrazyPC Leistungstest", "min_format": 88, "max_format": 9999}}, open(P + "/pack.mcmeta", "w"))
+json.dump({"pack": {"description": "CrazyPC Leistungstest", **({"pack_format": 48} if ALT else {"min_format": 88, "max_format": 9999})}}, open(P + "/pack.mcmeta", "w"))
 for n, zeilen in stufen.items(): open(f"{P}/data/leistung/function/{n}.mcfunction", "w", encoding="utf-8").write("\n".join(zeilen) + "\n")
 for n, dateien in platten.items():
     os.makedirs(f"{WELT}/crazypc/drives/{n}", exist_ok=True)

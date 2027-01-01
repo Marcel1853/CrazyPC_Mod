@@ -25,6 +25,7 @@ final class HandlerSides {
             Direction to = d.getOpposite();
             if (be.has(ConduitTypes.ITEMS) && sl.getCapability(Capabilities.Item.BLOCK, n, to) != null) found |= 1 << d.ordinal();
             if ((found & 1 << d.ordinal()) != 0 && be.isOpen(ConduitTypes.ITEMS, d) && be.settings(be.slotOf(ConduitTypes.ITEMS), d).controller()) found |= 1 << d.ordinal() + 24;
+            if (be.isOpen(ConduitTypes.REDSTONE, d) && !sl.isEmptyBlock(n) && be.settings(be.slotOf(ConduitTypes.REDSTONE), d).controller()) found |= 1 << d.ordinal() + 24;
             if (be.has(ConduitTypes.WATER) && sl.getCapability(Capabilities.Fluid.BLOCK, n, to) != null) found |= 1 << d.ordinal() + 6;
             if (be.has(ConduitTypes.POWER) && PowerNetworks.foreign(sl, n, to) != null) found |= 1 << d.ordinal() + 18;
         }

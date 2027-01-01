@@ -44,6 +44,7 @@ public final class Apis {
         G.put("gps", de.marcel1853.crazypc.gps.GpsApi.create(c));
         de.marcel1853.crazypc.robot.RobotApi.install(G, c);
         de.marcel1853.crazypc.train.TrainApi.install(G, c);
+        de.marcel1853.crazypc.suit.SuitApi.install(G, c);
         de.marcel1853.crazypc.world.ApiBridge.addLibraries(G, c);
     }
 
@@ -144,6 +145,7 @@ public final class Apis {
         reg(api, "getLanguage", (s, a) -> ret(de.marcel1853.crazypc.Lang.german() ? "de" : "en"));
         reg(api, "clock", (s, a) -> ret(c.getTicksRunning() * 0.05));
         reg(api, "time", (s, a) -> {
+            if (arg(a, 0) instanceof LuaTable t) return ret(ClockApi.seconds(t, java.time.ZoneId.systemDefault()));
             String kind = optString(a, 0, "time", "ingame");
             if (kind.equals("utc") || kind.equals("local")) {
                 java.time.LocalTime t = kind.equals("utc") ? java.time.LocalTime.now(java.time.ZoneOffset.UTC) : java.time.LocalTime.now();
@@ -218,12 +220,22 @@ public final class Apis {
     /** Methoden eines Geräts, die nur gehen, solange der Computer es noch benutzen darf – auch wenn das Programm sie sich gemerkt hat. */
     private static LuaTable connected(Computer c, String side, Peripheral p) {
         LuaTable all = p.createMethods(c, side), out = new LuaTable();
+        Object[] known = {p.identity(), all, p instanceof ReadOnlyPeripheral};   // Gerät und seine Methoden; nach Ab- und Aufbau steht dort ein neues
         for (Object[] e = all.next(null); e != null; e = all.next(e[0])) {
-            Object fn = e[1];
+            Object name = e[0], fn = e[1];
             out.set(e[0], !(fn instanceof LuaFunction f) ? fn : LuaFunction.of(f.name, (s, a) -> {
                 Peripheral now = c.getPeripheral(side);
                 if (now == null || now instanceof ReadOnlyPeripheral && !(p instanceof ReadOnlyPeripheral)) throw new LuaError(tr("Kein Gerät „") + side + "“");
-                return f.call(s, a);
+                Object id = now.identity(), readOnly = now instanceof ReadOnlyPeripheral;
+                if (id != known[0] || !readOnly.equals(known[2])) {
+                    if (!now.getPeripheralType().equals(p.getPeripheralType())) throw new LuaError(tr("Kein Gerät „") + side + "“");
+                    known[1] = now.createMethods(c, side);
+                    known[0] = id;
+                    known[2] = readOnly;
+                }
+                Object method = ((LuaTable) known[1]).get(name);
+                if (method == null) throw new LuaError(tr("Keine Methode ") + name);
+                return Lua.call(s, method, a);
             }));
         }
         return out;

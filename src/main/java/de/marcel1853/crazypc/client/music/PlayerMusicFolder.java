@@ -69,7 +69,7 @@ public final class PlayerMusicFolder {
                 if (out.size() >= PlayerMusic.MAX_SONGS || (bytes += len) > MAX_LIST_BYTES) break;
                 out.add(new PlayerMusicPayloads.Entry(name, Files.size(f), Files.getLastModifiedTime(f).toMillis()));
             }
-        } catch (IOException e) {
+        } catch (IOException | java.io.UncheckedIOException e) {
             CrazyPC.LOGGER.warn("Musikordner {} ist nicht lesbar", NAME, e);
         }
         return out;

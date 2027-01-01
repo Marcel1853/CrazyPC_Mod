@@ -23,7 +23,7 @@ import java.util.Map;
 
 /** Zeichnet das {@link Hologram}: fehlende Blöcke bläulich durchsichtig, rot, wo etwas anderes im Weg steht. */
 final class HologramRenderer {
-    private static final int FREE = 0xA8E4FF, BLOCKED = 0xFF5A4D;
+    static final int FREE = 0xA8E4FF, BLOCKED = 0xFF5A4D;
 
     private HologramRenderer() {
     }
@@ -36,7 +36,7 @@ final class HologramRenderer {
         QuadInstance free = look(alpha << 24 | FREE), blocked = look(alpha << 24 | BLOCKED);
         Map<BlockState, List<BakedQuad>> models = new HashMap<>();
         for (Hologram.Ghost g : Hologram.ghosts()) {
-            List<BakedQuad> quads = models.computeIfAbsent(g.state(), HologramRenderer::quads);
+            List<BakedQuad> quads = models.computeIfAbsent(g.state(), s -> quads(s, 63));
             float size = g.blocked() ? 1.02f : 0.98f;   // rot außen um den falschen Block, sonst knapp im freien Platz
             pose.pushPose();
             pose.translate(g.at().getX() + 0.5 - camera.pos.x, g.at().getY() + 0.5 - camera.pos.y, g.at().getZ() + 0.5 - camera.pos.z);
@@ -62,7 +62,7 @@ final class HologramRenderer {
         pose.popPose();
     }
 
-    private static QuadInstance look(int color) {
+    static QuadInstance look(int color) {
         QuadInstance q = new QuadInstance();
         for (int i = 0; i < 4; i++) {
             q.setColor(i, color);
@@ -71,13 +71,14 @@ final class HologramRenderer {
         return q;
     }
 
-    private static List<BakedQuad> quads(BlockState state) {
+    /** Flächen eines Blocks; sides = Seiten, die zu sehen sind, als Bits. */
+    static List<BakedQuad> quads(BlockState state, int sides) {
         List<BlockStateModelPart> parts = new ArrayList<>();
         Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state).collectParts(RandomSource.create(0), parts);
         List<BakedQuad> out = new ArrayList<>();
         for (BlockStateModelPart p : parts) {
             out.addAll(p.getQuads(null));
-            for (Direction d : Direction.values()) out.addAll(p.getQuads(d));
+            for (Direction d : Direction.values()) if ((sides >> d.ordinal() & 1) != 0) out.addAll(p.getQuads(d));
         }
         return out;
     }

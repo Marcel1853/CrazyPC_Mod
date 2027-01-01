@@ -86,4 +86,9 @@ public final class GpsNetwork {
         for (Computer c : s.connected()) if (c.isOn() && EnetState.of(c).gps) for (Radio r : EnetNetwork.radiosOf(c)) out.add(r.net());
         return out;
     }
+
+    /** Welt geschlossen, siehe {@link de.marcel1853.crazypc.core.WorldMemory}. */
+    public static void forgetAll() {
+        STATIONS.clear();
+    }
 }

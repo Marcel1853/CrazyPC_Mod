@@ -18,6 +18,7 @@ Gilt für alle in der Welt. Ansehen kann das jeder, ändern dürfen nur Betreibe
 | Musik | Lautheit, Hörweite, Bewegung der Boxen, Musik vom PC der Spieler |
 | Voice-Chat | an oder aus, nur für bestimmte Spieler, Liste der Spieler |
 | Geräte | [Funkgeräte](funk) halten Chunks geladen, wie viele je Spieler, Reichweite der Stationen, Nachrichten an alle |
+| Rüstung | gesperrte [Module](ruestung): night, warner, scanner, magnet, shield, speed, jump, glider, locker |
 | Züge (Beta) | [elektrische Züge](zuege) an oder aus. Aus heißt: keine Rezepte, nirgends aufgelistet, Züge in der Welt bleiben stehen |
 | Internet | Herunterladen erlaubt, größte Datei, erlaubte Seiten |
 

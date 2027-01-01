@@ -33,7 +33,7 @@ Jeder Waggon hat den Laderaum einer großen Kiste, Rechtsklick öffnet ihn. Im *
 ## Strom
 Der Akku fasst 200.000 FE. Mehr Loren und mehr Tempo brauchen mehr Strom. Geladen wird auf der **Bahnhofsschiene**, an sie schließt du ein Stromkabel an.
 
-Reicht eine **Stromschiene** ohne Lücke bis zu einer Bahnhofsschiene mit Strom, lädt die Lok auch während der Fahrt, bis 256 Schienen weit. Die **Schnellfahrschiene** kann das auch und erlaubt 24 statt 12 Blöcke je Sekunde. Auf normalen Schienen fährt die Lok nur mit Akku.
+Reicht eine **Stromschiene** ohne Lücke bis zu einer Bahnhofsschiene mit Strom, lädt die Lok auch während der Fahrt, bis 256 Schienen weit. Die **Schnellfahrschiene** kann das auch und erlaubt 12 statt 6 Blöcke je Sekunde (43 statt 22 km/h). Auf normalen Schienen fährt die Lok nur mit Akku.
 
 ## Bahnhof
 Rechtsklick auf die Bahnhofsschiene: Hier gibst du dem Bahnhof einen Namen. Die Lok hält mit ihrer Mitte genau auf dieser Schiene. Bahnhofsschienen liegen immer eben.
@@ -126,4 +126,4 @@ Beide stehen neben dem Gleis, die Rutsche zeigt zur Kistenlore oder zum Waggon. 
 Die erste Lore steht etwa anderthalb Blöcke hinter der Lok, jede weitere anderthalb Blöcke dahinter. Bei Waggons sind es jeweils knapp zwei Blöcke, gemessen von Mitte zu Mitte.
 
 ## Weite Strecken
-In nicht geladenen Gebieten steht der Zug still. Steckst du ein **Chunk-Loader-Modul** (vom [Roboter](roboter)) mit Rechtsklick in die Lok, hält sie 3 × 3 Chunks um sich geladen, solange sie unterwegs ist. Das zählt zu deiner Grenze für Chunk-Loader.
+In nicht geladenen Gebieten steht der Zug still. Steckst du ein **Chunk-Loader-Modul** (vom [Roboter](roboter)) mit Rechtsklick in die Lok, hält sie genau die Chunks geladen, in denen der Zug gerade ist, dazu das kurze Stück Gleis direkt vor ihm. Der Rest der Strecke bleibt entladen, Pflanzen und Monster ruhen auch beim Zug. Das gilt, solange die Lok unterwegs ist oder ihr eigenes Programm läuft. Das zählt zu deiner Grenze für Chunk-Loader.

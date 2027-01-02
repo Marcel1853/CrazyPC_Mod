@@ -4,9 +4,11 @@ Gebaut wird relativ zum Eingang (0, 0, 0) nach Norden. Platzhalter füllt Showca
 %P x y z% Blockposition, %D x y z% Mitte davon, %DRIVE:programm argument% / %DISK:programm% neue Datenträger, %OWNER%, %CARD%."""
 import json, os, re
 import showcase_dimensionen
+import showcase_hologramm
 import showcase_kuehlung
 import showcase_rechenzentrum
 import showcase_roboter
+import showcase_schmelzofen
 import showcase_zug
 from showcase_texte import EN
 
@@ -397,12 +399,14 @@ put(x + 25, Y, z + 4, "rubber_sapling")
 showcase_roboter.bauen(Y, S, put, fill, text, kabel, stand, geraet, vorfuehrung, fass, pc_nbt)
 showcase_rechenzentrum.bauen(Y, S, put, fill, text, kabel, stand, pc_nbt)
 showcase_zug.bauen(Y, S, put, text, kabel, stand, vorfuehrung, lambda a, b, t, l: fass(a, b, t, [i.replace("%NAME%", tr("Beispiel für die Automatik-Lok")) for i in l]), summon)
+showcase_hologramm.bauen(Y, S, put, text, stand, rechner, fass, 'crazypc:floppy_disk[custom_name={translate:"%s"},crazypc:drive_id=%%DISK:hologramm%%] 1' % tr("Hologramm"))
+showcase_schmelzofen.bauen(Y, S, put, text, stand, vorfuehrung, fass, lambda a, b, n, i: o.append(f"item replace block {at(a, Y, b)} container.{n} with {i}"))
 showcase_kuehlung.bauen(Y, S, put, fill, text, kabel, stand, fass)
 showcase_dimensionen.bauen(tr, pc_nbt, RES + "data/crazypc/")
 
 # ---------------------------------------------------------------- Disketten zum Mitnehmen
 disketten = []
-for n, l in ((("flatter", "Flattervogel"), ("viergewinnt", "Vier gewinnt"), ("wuerfel", "Würfel"), ("apfel", "Apfelmännchen"), ("chatbot", "Chat-Roboter"), ("geheim", "Geheimschrift"), ("wetter", "Wetterstation"), ("strom", "Stromanzeige"), ("druck", "Bilderdrucker"), ("lager", "Spieler-Lager"), ("bahn", "Leitstelle"), ("klavier", "Klavier"), ("touch", "Touch-Monitor"), ("ender", "Endersender"), ("rechenzentrum", "Leitstand"), ("arbeiter", "Serverprogramm"), ("vergleich", "Kühlvergleich"))):
+for n, l in ((("flatter", "Flattervogel"), ("viergewinnt", "Vier gewinnt"), ("wuerfel", "Würfel"), ("apfel", "Apfelmännchen"), ("chatbot", "Chat-Roboter"), ("geheim", "Geheimschrift"), ("wetter", "Wetterstation"), ("strom", "Stromanzeige"), ("druck", "Bilderdrucker"), ("lager", "Spieler-Lager"), ("bahn", "Leitstelle"), ("klavier", "Klavier"), ("touch", "Touch-Monitor"), ("ender", "Endersender"), ("rechenzentrum", "Leitstand"), ("arbeiter", "Serverprogramm"), ("vergleich", "Kühlvergleich"), ("hologramm", "Hologramm"))):
     disketten.append('crazypc:floppy_disk[custom_name={translate:"%s"},crazypc:drive_id=%%DISK:%s%%] 1' % (tr(l), n))
 fass(329, 390, "Alle Programme auf Diskette", disketten)
 geraet(331, 390, "disk_drive", label="Laufwerk", hoch=2)

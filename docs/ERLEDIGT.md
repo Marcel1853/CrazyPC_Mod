@@ -15,7 +15,15 @@ Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren E
 - [x] **Flüssiger gezeichnet:** kein Sortieren mehr, weit entfernte Kanten mit halb so vielen Flächen
 - [x] **Sparsam:** höchstens 256 Teile und 32 Kugeln, je Gerät höchstens rund 1 KB je Tick an die Spieler, der Client rechnet ein Bild nur einmal aus
 - [x] **Beispiele auf GitHub:** Sonnensystem, Uhr und Messwerte in `examples/hologram`, nicht in der Mod. Das Wiki erklärt unter „Befehle“, wie man Beispiele mit `import` holt
-- [~] Blueprint-Bausteine: nicht im Spiel ausprobiert
+- [x] **Ausstellung:** Stand „Hologramme“ mit Sonnensystem, Messwerten an der Decke, Uhr und Haus aus Blöcken. Die Ausstellung braucht jetzt 81 × 165 Blöcke
+- [x] **Ausstellung, Schmelzofen:** alle drei Stufen arbeiten, dazu Wärmegenerator, Bildschirm mit Hitze und Reihen, Fässer zum Nachbauen
+
+## 2.1.2027 – Alle Blueprint-Bausteine ausprobiert (nächstes Update)
+
+- [x] **Jeder Baustein läuft im Spieltest einmal wirklich**, mit jeder Auswahlmöglichkeit und am echten Gerät. Ein neuer Baustein ohne Probe lässt den Test `baustein_alle` durchfallen
+- [x] **Fehler behoben:** „Rechnen“ mit ^ und einer negativen Zahl hatte das falsche Vorzeichen (−2 hoch 2 ergab −4)
+- [x] **Server stürzt nicht mehr ab**, wenn ein Spieler ohne die passende Netzwerkverbindung neben einem Monitor oder Hologramm steht
+- [~] Nur nachgestellt: GPS-Position, Internet-Abrufe und die zwei Bausteine für Kraftwerke der Mod Powah. Im Blueprint-Editor selbst nicht von Hand geklickt
 
 ## 2.1.2027 – Internet für eigene Programme (nächstes Update)
 

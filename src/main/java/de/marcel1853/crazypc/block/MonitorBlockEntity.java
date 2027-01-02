@@ -27,6 +27,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -233,7 +234,11 @@ public class MonitorBlockEntity extends de.marcel1853.crazypc.port.PortBlockEnti
                 return;
             }
             byte[] bytes = be.sync.next(be.terminal);
-            if (bytes != null) PacketDistributor.sendToPlayersTrackingChunk((ServerLevel) level, chunk, new MonitorPayload(pos, bytes));
+            if (bytes == null) return;
+            MonitorPayload picture = new MonitorPayload(pos, bytes);
+            for (ServerPlayer p : ((ServerLevel) level).getChunkSource().chunkMap.getPlayers(chunk, false)) {
+                if (p.connection.hasChannel(MonitorPayload.TYPE)) PacketDistributor.sendToPlayer(p, picture);   // sonst stürzt der Server beim Senden ab
+            }
         }
     }
 

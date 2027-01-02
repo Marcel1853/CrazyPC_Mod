@@ -284,7 +284,7 @@ final class StationTests {
         return false;
     }
 
-    private static void miniPc(ConduitBlockEntity pipe, Direction d) {
+    static void miniPc(ConduitBlockEntity pipe, Direction d) {
         pipe.setBlocked(ConduitTypes.ITEMS, d, 0);
         pipe.editSettings(ConduitTypes.ITEMS, d).items.set(ConnectorSettings.COMPUTER, new ItemStack(ModItems.PIPE_COMPUTER.get()));
         pipe.settingsChanged();

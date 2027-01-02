@@ -18,7 +18,7 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 
 ## Das kannst du machen
 - **Vom Rohstoff zum Computer:** Zinn und Silber abbauen, Harz von Gummibäumen zapfen und daraus mit Mahlwerk, Presse und Montageautomat Platinen, Chips und Bauteile machen.
-- **Schmelzofen (ab dem nächsten Update):** 2 × 2 × 2 Blöcke groß, in drei Stufen. Stufe 1 verbrennt Kohle, Stufe 2 und 3 laufen mit Strom und schmelzen auch Titan. Ein Anschlussblock nimmt Strom, Items, Redstone und Netzwerk.
+- **Schmelzofen:** 2 × 2 × 2 Blöcke groß, in drei Stufen. Stufe 1 verbrennt Kohle, Stufe 2 und 3 laufen mit Strom und schmelzen auch Titan. Ein Anschlussblock nimmt Strom, Items, Redstone und Netzwerk.
 - **Computer und Server:** All-in-Ones, Tower und Server-Racks mit austauschbaren Teilen. Sie brauchen Strom (FE), werden warm und brauchen Kühlung mit Luft oder Wasser.
 - **Erweiterungsblock:** zusätzliche Plätze für Arbeitsspeicher, eine Grafikkarte, Soundkarten, ein Laufwerk und Kühlung.
 - **CrazyOS:** Editor, Dateien, Terminal, Systemmonitor, Blueprint-Editor und ein Wiki im Spiel. Es gibt vier Oberflächen; neue Computer beginnen mit der klassischen, Oberflächen-Sticks bringen die anderen.
@@ -29,6 +29,8 @@ Setze Prozessor, Arbeitsspeicher, Laufwerk und Grafikkarte in ein Gehäuse, schl
 - **Roboter:** fährt, gräbt, baut, füllt Kisten und zeigt Gesichter. Du programmierst ihn in Lua oder mit Blueprint-Bausteinen, erweiterst ihn mit Modulen und steuerst ihn per Funk.
 - **Technik-Rüstung:** ein Computer zum Anziehen, mit Modulen, eigenen Programmen auf einer NVMe und einem Bildschirmhelm, der Gesichter zeigt.
 - **Baupläne:** Bauwerke drucken, als Hologramm hinstellen und vom Roboter aufbauen lassen.
+- **Hologramme:** Tisch und Beamer zeigen 3D-Bilder bis 16 Blöcke Breite, gezeichnet von deinem eigenen Programm. Der Computer braucht eine Grafikkarte.
+- **Internet für deine Programme:** Seiten laden, Daten schicken, Verbindungen offen halten. Serverbetreiber legen fest, wer das darf.
 - **GPS:** Baue Bodenstationen, dann kennen Computer, Roboter und Tablets ihren Standort. Das Wiki im Spiel zeigt den Bauplan als Hologramm.
 - **Tastaturen:** am Computer, über Netzwerkkabel oder per Funk, mit Maus für eigene Spiele auf großen Monitoren.
 - **Musik und Radio:** Soundkarten, Radios, Sendungen und zwölf Arten von Boxen, von der Regalbox bis zur Bühnenbox. Die Membranen schwingen zur Musik, und jede Box hat eigene Regler für Lautstärke, Bass und Höhen.

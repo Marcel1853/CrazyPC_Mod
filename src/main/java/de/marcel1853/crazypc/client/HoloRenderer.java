@@ -13,7 +13,6 @@ import net.minecraft.client.gui.Font;
 import de.marcel1853.crazypc.port.model.SubmitNodeCollector;
 import de.marcel1853.crazypc.port.model.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -56,6 +55,8 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
         /** Mitte des Hologramms vom Blockmittelpunkt aus; distance = Weg von der Montagefläche bis dorthin. */
         Vec3 middle = Vec3.ZERO;
         float size, distance, lens, front, angle, glow;
+        /** Weit weg: Kanten sind nur noch ein, zwei Bildpunkte dick. */
+        boolean far;
     }
 
     public HoloRenderer(BlockEntityRendererProvider.Context context) {
@@ -119,6 +120,7 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
         s.mount = HoloProjectorBlock.mount(be.getBlockState());
         s.middle = middle(be);
         s.distance = distance(be);
+        s.far = camera.distanceToSqr(Vec3.atCenterOf(be.getBlockPos()).add(s.middle)) > 36 * s.size * s.size;
         s.front = be.getBlockState().getValue(StationBlock.FACING).toYRot();
         double time = be.getLevel() == null ? 0 : be.getLevel().getGameTime() + (double) partialTicks;
         s.angle = (float) (time * v.spin() / 20 % 360) - s.front;   // z = 8 liegt vorn
@@ -140,14 +142,16 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
                 pose.mulPose(Axis.XP.rotationDegrees(90));
             }
             pose.translate(0, -0.5f, 0);
-            out.submitCustomGeometry(pose, RenderType.dragonRays(), (m, buf) -> beam(m, buf, s.lens, s.distance - s.size * 0.25f, s.size * 0.42f));
+            out.submitCustomGeometry(pose, HoloLight.BEAM, (m, buf) -> beam(m, buf, s.lens, s.distance - s.size * 0.25f, s.size * 0.42f));
             pose.popPose();
         }
         pose.translate(s.middle.x, s.middle.y - s.size / 2, s.middle.z);
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(s.angle));
         pose.scale(unit, unit, unit);
-        if (!scene.mesh.isEmpty()) out.submitCustomGeometry(pose, RenderType.debugQuads(), (m, buf) -> scene.mesh.draw(m, buf, s.glow));
+        HoloMesh.Faces edges = s.far ? scene.mesh.farEdges : scene.mesh.edges;
+        if (!edges.isEmpty()) out.submitCustomGeometry(pose, HoloLight.EDGES, (m, buf) -> edges.draw(m, buf, s.glow));
+        if (!scene.mesh.fills.isEmpty()) out.submitCustomGeometry(pose, HoloLight.FILLS, (m, buf) -> scene.mesh.fills.draw(m, buf, s.glow));
         for (Mini b : scene.blocks) {
             pose.pushPose();
             pose.translate(b.x, b.y, b.z);
@@ -181,7 +185,7 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
             float ax = i == 0 || i == 3 ? -1 : 1, az = i < 2 ? -1 : 1, bx = i < 2 ? 1 : -1, bz = i == 0 || i == 3 ? -1 : 1;
             for (boolean back : new boolean[]{false, true}) {   // von innen und außen zu sehen
                 float px = back ? bx : ax, pz = back ? bz : az, qx = back ? ax : bx, qz = back ? az : bz;
-                // Dreiecke: dragonRays verdeckt als einzige Art nichts, was hinter dem Licht liegt
+                // Dreiecke, so verlangt es HoloLight
                 buf.addVertex(m, px * r, y0, pz * r).setColor(low);
                 buf.addVertex(m, qx * r, y0, qz * r).setColor(low);
                 buf.addVertex(m, qx * half, y1, qz * half).setColor(high);

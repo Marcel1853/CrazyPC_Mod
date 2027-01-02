@@ -6,10 +6,11 @@ Stand: 2.1.2027, Version 0.2.0.
 
 ## Hologramme (nächstes Update)
 
-- [ ] **Hologramm-Tisch und Hologramm-Beamer** neben einen Computer stellen: Dreht sich der Würfel? Gefallen dir Aussehen und Lichtkegel?
+- [ ] **Hologramm-Tisch und Hologramm-Beamer** neben einen Computer mit Grafikkarte stellen: Dreht sich der Würfel? Gefallen dir Aussehen und Lichtkegel?
 - [ ] **Beamer** an Wand und Decke setzen: Passt die Richtung, passt der Abstand?
 - [ ] **Beispiele** aus `examples/hologram` starten: Sonnensystem, Uhr, Messwerte
 - [ ] **Blueprint:** Bausteine „Hologramm: Text“ und „Hologramm: Würfel“ ausprobieren
+- [ ] **Grafikkarte:** ohne Karte bleibt das Hologramm dunkel, das Fenster zeigt, wie viel belegt ist. Passen 100, 250 und 500 Teile, oder ist das zu knapp?
 
 ## Internet für Programme (nächstes Update)
 

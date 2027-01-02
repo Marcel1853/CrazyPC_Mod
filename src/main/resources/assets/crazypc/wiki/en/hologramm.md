@@ -11,6 +11,21 @@ Show shapes, text and small blocks in mid-air. A program of yours decides what y
 | Place | floor | floor, wall or ceiling |
 | Power from the computer | 2 FE/t | 3 FE/t plus 1 FE/t per block of size |
 
+## Graphics card
+Without a [graphics card](gpu) in the computer the hologram stays dark. Every card handles a certain number of parts, shared by all holograms on this computer:
+
+| Card | Parts |
+|---|---|
+| Tier 1 | 100 |
+| Tier 2 | 250 |
+| Tier 3 | 500 |
+
+- Every cube, ball, line, text and block is **one part**.
+- Every device counts as at least 10 parts, even if it is almost empty.
+- Above **size 8** every part counts **twice**.
+
+If that is not enough, put a second card into the [expansion unit](erweiterung): both add up. The window of the device shows how much is in use.
+
 ## Connecting it
 1. Put the device right next to the computer or connect it with a [network conduit](leitungen).
 2. Once the computer runs, a cube is spinning: everything is ready.
@@ -60,7 +75,8 @@ Every function returns a **number** that you use to change the part later. Color
 | `setColor(number, color)`, `setText(number, text)` | recolor, change the writing |
 | `remove(number)`, `clear()` | remove one, remove everything |
 | `hold()`, `show()` | collect changes and show them at once, so nothing flickers |
-| `getCount()` | number of parts and the maximum |
+| `getCount()` | number of parts and the maximum per device |
+| `getLoad()` | what the graphics cards are drawing and what they can handle |
 
 ## Settings
 | Function | Effect |

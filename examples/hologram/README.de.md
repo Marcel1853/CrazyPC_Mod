@@ -12,7 +12,7 @@ Kleine Programme für den Hologramm-Tisch und den Hologramm-Beamer aus CrazyPC.
 | `uhr.lua` | eine Uhr mit Minecraft-Zeit | `import Marcel1853/CrazyPC_Mod/examples/hologram/uhr.lua` |
 | `werte.lua` | CPU, RAM, Temperatur und Strom als Säulen | `import Marcel1853/CrazyPC_Mod/examples/hologram/werte.lua` |
 
-Verbinde Tisch oder Beamer mit dem Computer, gib den Befehl im Terminal ein und starte das Programm mit seinem Namen, z. B. `sonne`. In der App **Dateien** geht es auch mit dem Knopf **Importieren**. `Strg+T` beendet ein Programm.
+Der Computer braucht eine Grafikkarte. Verbinde Tisch oder Beamer mit ihm, gib den Befehl im Terminal ein und starte das Programm mit seinem Namen, z. B. `sonne`. In der App **Dateien** geht es auch mit dem Knopf **Importieren**. `Strg+T` beendet ein Programm.
 
 Alle Funktionen erklärt das Handbuch im Spiel auf der Seite „Hologramme“.
 

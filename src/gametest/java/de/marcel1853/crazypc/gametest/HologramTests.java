@@ -2,7 +2,9 @@ package de.marcel1853.crazypc.gametest;
 
 import de.marcel1853.crazypc.block.ComputerBlockEntity;
 import de.marcel1853.crazypc.client.os.LuaLibrary;
+import de.marcel1853.crazypc.computer.PartKind;
 import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.expansion.ExpansionUnit;
 import de.marcel1853.crazypc.holo.HoloProjectorBlock;
 import de.marcel1853.crazypc.holo.HoloShape;
 import de.marcel1853.crazypc.holo.HoloView;
@@ -36,6 +38,7 @@ final class HologramTests {
     /** Alle Befehle, Grenzen und Fehlermeldungen; der Tisch wird nicht größer als ein Block. */
     static void befehle(GameTestHelper h) {
         ComputerBlockEntity be = TestRig.computer(h, PC, 9981);
+        be.getParts().setItem(ComputerBlockEntity.SLOT_GPU, TestRig.part(PartKind.GPU_3));
         TestRig.power(h, PC);
         h.setBlock(PC.west(), ModBlocks.HOLO_TABLE.get());
         String names = LuaLibrary.tables().get("@hologram").stream().map(e -> "[\"" + e.name() + "\"] = true").collect(Collectors.joining(", "));
@@ -70,6 +73,7 @@ final class HologramTests {
     /** Was beim Spieler ankommt: gesammelte Änderungen auf einmal, volles Bild passt ins Paket, ohne Computer ist es aus. */
     static void bild(GameTestHelper h) {
         ComputerBlockEntity be = TestRig.computer(h, PC, 9982);
+        be.getParts().setItem(ComputerBlockEntity.SLOT_GPU, TestRig.part(PartKind.GPU_3));
         TestRig.power(h, PC);
         h.setBlock(PC.west(), ModBlocks.HOLO_PROJECTOR.get());
         HologramBlockEntity holo = de.marcel1853.crazypc.gametest.PortTests.be(h, PC.west(), HologramBlockEntity.class);
@@ -119,5 +123,42 @@ final class HologramTests {
             check(h, Math.abs(foot) < 0.001 && Math.abs(top - 6.5 / 16) < 0.001, "Umriss falsch: " + side + " " + box);
         }
         h.succeed();
+    }
+
+    /** Ohne Grafikkarte bleibt alles dunkel; eine zweite im Erweiterungsblock verdoppelt, was geht. Zwei Geräte teilen sich die Karten. */
+    static void grafikkarte(GameTestHelper h) {
+        BlockPos plain = new BlockPos(5, 1, 5);
+        ComputerBlockEntity with = TestRig.computer(h, PC, 9983), without = TestRig.computer(h, plain, 9984);
+        with.getParts().setItem(ComputerBlockEntity.SLOT_GPU, TestRig.part(PartKind.GPU_1));
+        h.setBlock(PC.south(), ModBlocks.EXPANSION_UNIT.get());
+        ((ExpansionUnit) h.getLevel().getBlockEntity(h.absolutePos(PC.south()))).cards.setItem(ExpansionUnit.GPU, TestRig.part(PartKind.GPU_1));
+        TestRig.power(h, PC);
+        TestRig.power(h, plain);
+        for (BlockPos p : new BlockPos[]{PC.west(), PC.north(), plain.east()}) h.setBlock(p, ModBlocks.HOLO_PROJECTOR.get());
+        TestRig.script(h, 9983, """
+                local a, b = peripheral.wrap("west") or peripheral.find("hologram"), nil
+                for _, n in ipairs(peripheral.getNames()) do if peripheral.getType(n) == "hologram" then if not b then b = peripheral.wrap(n) else a = peripheral.wrap(n) end end end
+                check("zwei Karten", function()
+                  sleep(0.5) local used, max = a.getLoad() assert(used == 20 and max == 200, used .. " " .. max)
+                  for i = 1, 120 do a.line(0, 0, 0, 1, 1, 1) end for i = 1, 80 do b.line(0, 0, 0, 1, 1, 1) end
+                  local ok, e = pcall(b.line, 0, 0, 0, 1, 1, 1) assert(not ok and e:find("200"), tostring(e)) assert(a.getLoad() == 200)
+                end)
+                check("große kosten doppelt", function() assert(not pcall(a.setSize, 16)) b.clear() for i = 121, 200 do b.line(0, 0, 0, 1, 1, 1) end assert(not pcall(b.setSize, 9)) b.clear() a.clear() a.setSize(16) assert(a.getLoad() == 30, a.getLoad()) end)
+                """);
+        TestRig.script(h, 9984, """
+                local h = peripheral.find("hologram")
+                check("ohne Karte", function() local ok, e = pcall(h.box, 0, 0, 0, 1, 1, 1) assert(not ok and e:find("Grafikkarte"), tostring(e)) end)
+                """);
+        CrazyGameTests.bootLater(h, with);
+        CrazyGameTests.bootLater(h, without);
+        HologramBlockEntity lit = (HologramBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(PC.west())), dark = (HologramBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(plain.east()));
+        h.onEachTick(() -> check(h, !dark.sent().on(), "leuchtet ohne Grafikkarte"));
+        h.succeedWhen(() -> {
+            for (int id : new int[]{9983, 9984}) {
+                String res = TestRig.readFile(h, id, "ergebnis.txt");
+                check(h, res != null && res.contains("FERTIG") && !res.contains("FEHLER"), id + ": " + res);
+            }
+            check(h, lit.sent().on(), "leuchtet nicht trotz Karte");
+        });
     }
 }

@@ -23,6 +23,7 @@ public final class Gpu {
     private static final int[][] CELLS = {{6, 9}, {4, 6}, {2, 3}, {1, 1}};
 
     private final Computer computer;
+    public final HoloBudget holo = new HoloBudget();
     private @Nullable PartKind kind;
     /** Pixel pro Tick aller Karten zusammen. */
     private volatile int budget;
@@ -39,6 +40,7 @@ public final class Gpu {
 
     void reset(Hardware hw) {
         kind = hw.gpu();
+        holo.reset(hw);
         budget = Math.max(1, hw.pixelsPerTick());
         used.set(0);
         load = 0;
@@ -52,7 +54,7 @@ public final class Gpu {
     }
 
     public double load() {
-        return load;
+        return kind == null ? 0 : Math.min(1, load + holo.load());
     }
 
     /** Server-Tick: Auslastung messen, Budget erneuern, wartende Zeichenbefehle wecken. */

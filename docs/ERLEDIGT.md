@@ -11,6 +11,8 @@ Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren E
 - [x] **Zwei Geräte:** Hologramm-Tisch (bis 1 Block) und Hologramm-Beamer (bis 16 Blöcke groß, bis 12 Blöcke entfernt, mit Lichtkegel). Fenster mit an/aus, Größe, Abstand, Drehung und Leeren
 - [x] **Beamer an Boden, Wand und Decke:** die angeklickte Fläche entscheidet, der Inhalt bleibt aufrecht
 - [x] **Lua-Gerät `hologram`:** Quader, Kugeln, Linien, Schrift und kleine Minecraft-Blöcke, alles einzeln zu verschieben und umzufärben. Sechs Blueprint-Bausteine, Editor-Vorschläge, Wiki-Seite, Rezepte
+- [x] **Nur mit Grafikkarte:** 100, 250 oder 500 Teile je Karte, eine zweite im Erweiterungsblock zählt dazu
+- [x] **Flüssiger gezeichnet:** kein Sortieren mehr, weit entfernte Kanten mit halb so vielen Flächen
 - [x] **Sparsam:** höchstens 256 Teile und 32 Kugeln, je Gerät höchstens rund 1 KB je Tick an die Spieler, der Client rechnet ein Bild nur einmal aus
 - [x] **Beispiele auf GitHub:** Sonnensystem, Uhr und Messwerte in `examples/hologram`, nicht in der Mod. Das Wiki erklärt unter „Befehle“, wie man Beispiele mit `import` holt
 - [~] Blueprint-Bausteine: nicht im Spiel ausprobiert

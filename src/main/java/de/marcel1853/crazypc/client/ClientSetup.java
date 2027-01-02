@@ -44,6 +44,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> RobotRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> TrainModels.register(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.BakingCompleted e) -> HologramRenderer.forget());
+        modBus.addListener(HoloLight::register);
         PrintRenderer.register(modBus);
         de.marcel1853.crazypc.client.suit.SuitClient.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> CrossingRenderer.registerModels(e));

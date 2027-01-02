@@ -11,6 +11,21 @@ Zeig Formen, Texte und kleine Blöcke frei in der Luft. Was zu sehen ist, bestim
 | Platz | Boden | Boden, Wand oder Decke |
 | Strom vom Computer | 2 FE/t | 3 FE/t und 1 FE/t je Block Größe |
 
+## Grafikkarte
+Ohne [Grafikkarte](gpu) im Computer bleibt das Hologramm dunkel. Jede Karte schafft eine bestimmte Zahl an Teilen, zusammen für alle Hologramme an diesem Computer:
+
+| Karte | Teile |
+|---|---|
+| Stufe 1 | 100 |
+| Stufe 2 | 250 |
+| Stufe 3 | 500 |
+
+- Jeder Würfel, jede Kugel, jede Linie, jeder Text und jeder Block ist **ein Teil**.
+- Jedes Gerät zählt mindestens 10 Teile, auch wenn es fast leer ist.
+- Über **Größe 8** zählt jedes Teil **doppelt**.
+
+Reicht es nicht, steck eine zweite Karte in den [Erweiterungsblock](erweiterung): Beide zählen zusammen. Im Fenster des Geräts siehst du, wie viel schon belegt ist.
+
 ## Anschließen
 1. Stell das Gerät direkt neben den Computer oder verbinde es mit einer [Netzwerkleitung](leitungen).
 2. Läuft der Computer, dreht sich ein Würfel: Alles ist bereit.
@@ -60,7 +75,8 @@ Jede Funktion liefert eine **Nummer**, damit änderst du das Teil später. Farbe
 | `setColor(nummer, farbe)`, `setText(nummer, text)` | umfärben, Schrift ändern |
 | `remove(nummer)`, `clear()` | eins entfernen, alles entfernen |
 | `hold()`, `show()` | Änderungen sammeln und auf einmal zeigen, dann flackert nichts |
-| `getCount()` | Zahl der Teile und die Höchstzahl |
+| `getCount()` | Zahl der Teile und die Höchstzahl je Gerät |
+| `getLoad()` | was die Grafikkarten gerade zeichnen und was sie schaffen |
 
 ## Einstellen
 | Funktion | Wirkung |

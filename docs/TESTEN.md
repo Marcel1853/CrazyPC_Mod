@@ -2,7 +2,23 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 1.1.2027, Version 0.2.0.
+Stand: 2.1.2027, Version 0.2.0.
+
+## Hologramme (nächstes Update)
+
+- [ ] **Hologramm-Tisch und Hologramm-Beamer** neben einen Computer mit Grafikkarte stellen: Dreht sich der Würfel? Gefallen dir Aussehen und Lichtkegel?
+- [ ] **Beamer** an Wand und Decke setzen: Passt die Richtung, passt der Abstand?
+- [ ] **Beispiele** aus `examples/hologram` starten: Sonnensystem, Uhr, Messwerte
+- [ ] **Blueprint:** Bausteine „Hologramm: Text“ und „Hologramm: Würfel“ ausprobieren
+- [ ] **Ausstellung:** Stände „Hologramme“ und „Schmelzofen“ ganz hinten
+- [ ] **Grafikkarte:** ohne Karte bleibt das Hologramm dunkel, das Fenster zeigt, wie viel belegt ist. Passen 100, 250 und 500 Teile, oder ist das zu knapp?
+
+## Internet für Programme (nächstes Update)
+
+- [ ] **Am PC:** `web` eintippen, danach `web example.com`. Kommt Text?
+- [ ] **Beispiel „CrazyPC live“:** nach der Anleitung in `examples/web-live` starten. Klingt das Klavier im Spiel gut? Ist die Anleitung verständlich?
+- [ ] **Einstellungen**, Seite „Eigene Anfragen“: Ist alles verständlich?
+- [ ] **Zweiter Spieler:** darf er erst nach `/crazypc web add <Name>`? Läuft dein Internet-Programm weiter, wenn er an deinen PC geht, und kann er es wirklich nicht ändern?
 
 ## Züge (Beta, neu in 0.1.0)
 
@@ -20,6 +36,22 @@ Stand: 1.1.2027, Version 0.2.0.
 - [ ] **Fahrscheine (neu in 0.2.0):** Automat und Schranke mit Datenkabel an einen PC, Programm aus dem Handbuch übernehmen, mit einem zweiten Spieler kaufen und durchgehen. Gefallen Aussehen, Fenster und Tempo? Kommt der andere wirklich nicht an deine Einnahmen?
 - [ ] **Nickel:** Findest du genug Nickelerz? Passen die Rezepte?
 - [ ] **Ausstellung:** Stand „Elektrische Züge“ ganz hinten rechts
+
+## Upgrades für Maschinen (nächstes Update)
+
+- [ ] **Fenster:** Lasche rechts oben aufklappen, Upgrades einsetzen. Gefällt es, stört JEI nicht?
+- [ ] **Reihen:** Fabrik-Upgrades ins Mahlwerk, verschiedene Erze gleichzeitig, Verteilen an und aus
+- [ ] **Werte:** Passen Tempo, Strom und die Preise der Upgrades?
+- [ ] **Durchgebrannte Teile:** ins Mahlwerk legen. Kommt genug heraus, aber nicht zu viel?
+
+## Schmelzofen (nächstes Update)
+
+- [ ] **Aufbauen:** Ofenkern unten vorn, dazu Wände und einen Anschluss. Springt er schön zusammen, auch zwei Öfen nebeneinander?
+- [ ] **Stufe 1:** Kohle hinein, Brennstoff-Upgrades einsetzen. Passt der Verbrauch?
+- [ ] **Stufe 2 und 3:** Passen Aufheizzeit, Strom und Tempo? Sind die Blöcke zu billig oder zu teuer?
+- [ ] **Anschluss:** ganzes Leitungsbündel schleichend ansetzen, Ofen mit Hebel oder Computer schalten, Mini-PC in der Itemleitung
+- [ ] **Fenster:** Verteilen, Ein und aus, Redstone-Knopf. Verständlich?
+- [ ] **Abwärme:** Wärmegenerator neben den Ofen stellen. Bei Stufe 1 kommt etwas Strom heraus und es geht mehr Kohle weg. Passt die Menge?
 
 ## Redstoneleitung mit Mini-PC (neu in 0.2.0)
 

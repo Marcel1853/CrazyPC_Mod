@@ -19,6 +19,20 @@ Er misst die Temperatur: die Wärme der Gegend und dazu alles, was ihn in den **
 
 Lava und Feuer werden nicht verbraucht.
 
+## Abwärme vom Schmelzofen
+Steht der Wärmegenerator neben einem [Schmelzofen](schmelzofen), zieht er ihm Hitze ab und macht Strom daraus. Der Ofen wird dabei kälter. Es zählt jeder Block des Ofens, auch über Eck.
+
+| Ofen | Höchstens | Der Ofen zahlt mit |
+|---|---|---|
+| Stufe 1 | 20 FE/t | mehr Kohle |
+| Stufe 2 | 30 FE/t | Strom zum Nachheizen |
+| Stufe 3 | 40 FE/t | Strom zum Nachheizen |
+
+- Mehrere Generatoren am selben Ofen teilen sich die Hitze. Mehrere Öfen an einem Generator zählen zusammen.
+- **Nur Stufe 1 bringt ein Plus**, denn dort kommt die Hitze aus der Kohle. Eine Kohle bringt so aber nur halb so viel wie im [Kohlegenerator](generator).
+- Bei **Stufe 2 und 3** kostet das Nachheizen immer mehr Strom, als herauskommt. Dort holst du höchstens die Restwärme zurück, wenn der Ofen fertig ist.
+- Ist der Speicher des Generators voll, behält der Ofen seine Hitze.
+
 ## Leere-Generator
 Er braucht **offenen Abgrund unter sich**: Unter ihm und den acht Feldern daneben darf bis ganz nach unten kein Block sein. Jede freie Säule zählt.
 

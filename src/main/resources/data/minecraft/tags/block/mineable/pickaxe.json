@@ -96,6 +96,17 @@
     "crazypc:ticket_gate",
     "crazypc:titanium_ore",
     "crazypc:deepslate_titanium_ore",
-    "crazypc:suit_charger"
+    "crazypc:suit_charger",
+    "crazypc:smelter_wall_1",
+    "crazypc:smelter_core_1",
+    "crazypc:smelter_port_1",
+    "crazypc:smelter_wall_2",
+    "crazypc:smelter_core_2",
+    "crazypc:smelter_port_2",
+    "crazypc:smelter_wall_3",
+    "crazypc:smelter_core_3",
+    "crazypc:smelter_port_3",
+    "crazypc:holo_table",
+    "crazypc:holo_projector"
   ]
 }

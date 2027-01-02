@@ -55,10 +55,11 @@ public final class CrazyConfig {
                 .defineInRange("chunkLimit", 4, 0, 1000);
         b.pop();
         b.comment("Programme aus dem Internet laden (nur lesen, nur https) / Load programs from the internet (read only, https only)").push("internet");
-        INTERNET = b.comment("Computer dürfen Dateien herunterladen.", "Computers may download files.").define("enabled", true);
+        INTERNET = b.comment("Computer dürfen überhaupt ins Internet (Herunterladen und eigene Anfragen).", "Computers may use the internet at all (downloads and own requests).").define("enabled", true);
         INTERNET_HOSTS = b.comment("Nur von diesen Seiten. Adressen im Heimnetz sind immer gesperrt.", "Only from these sites. Addresses in the local network are always blocked.")
                 .defineListAllowEmpty("allowedHosts", DEFAULT_HOSTS, () -> "", o -> o instanceof String);
         INTERNET_SIZE = b.comment("Größte Datei in KB.", "Largest file in KB.").defineInRange("maxKilobytes", 512, 1, 8192);
+        WebConfig.define(b);
         b.pop();
         b.comment("Technik-Rüstung / Tech armor").push("suit");
         SUIT_OFF = b.comment("Diese Module der Rüstung sind gesperrt: night, warner, scanner, magnet, shield, speed, jump, glider, locker.",

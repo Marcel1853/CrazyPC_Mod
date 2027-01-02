@@ -17,6 +17,16 @@ Name auf Englisch „Building plan“, denn „Blueprint“ heißt in der Mod sc
 - [x] **6. Troll-Baupläne:** Scherz-Bauwerke als Fundstücke in den Truhen von Strukturen, wie die Troll-Programme
 - [x] Danach: Wiki, Rezepte, Texte Deutsch und Englisch, Ausstellung, beide Versionen
 
+## Balance (später, mit Marcel zusammen)
+
+- [ ] Stromverbrauch, Upgrades und Rezepte aller Geräte einmal im Zusammenhang durchgehen. Bis dahin bleibt alles, wie es ist
+
+## Hologramme (Idee von Marcel, 2.1.2027)
+
+Tisch und Beamer sind fertig, siehe [ERLEDIGT.md](ERLEDIGT.md).
+
+- [x] In der Ausstellung aufstellen
+
 ## Wartet auf andere
 
 - [ ] KubeJS für 26.3 testen, sobald es das gibt

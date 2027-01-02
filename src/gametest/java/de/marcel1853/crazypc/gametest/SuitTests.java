@@ -134,7 +134,7 @@ final class SuitTests {
         h.succeed();
     }
 
-    private static ServerPlayer pilot(GameTestHelper h, int drive) {
+    static ServerPlayer pilot(GameTestHelper h, int drive) {
         ServerPlayer p = h.makeMockServerPlayerInLevel();
         p.setGameMode(GameType.SURVIVAL);
         Vec3 at = h.absoluteVec(new Vec3(2.5, 1, 2.5));
@@ -149,7 +149,7 @@ final class SuitTests {
     }
 
     /** Der Testspieler tickt nicht von selbst. */
-    private static void drive(GameTestHelper h, ServerPlayer p) {
+    static void drive(GameTestHelper h, ServerPlayer p) {
         h.onEachTick(() -> {
             if (SuitSession.of(p) != null) SuitSession.tick(p);
         });

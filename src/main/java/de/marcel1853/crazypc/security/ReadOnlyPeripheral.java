@@ -78,6 +78,11 @@ public record ReadOnlyPeripheral(Peripheral of) implements Peripheral {
         }
 
         @Override
+        public @Nullable PlayerRef author(String path) {
+            return of.author(path);
+        }
+
+        @Override
         public long size(String path) {
             return of.size(path);
         }

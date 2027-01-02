@@ -72,7 +72,7 @@ public class StationRail extends StationBlockEntity implements DevicePanel {
 
     @Override
     protected void tick() {
-        if (server().getGameTime() % 10 == 0) setLamp(!Train.powered() || energy.getAmountAsInt() > 0);
+        if (server().getGameTime() % 10 == 0) setCalmLamp(!Train.powered() || energy.getAmountAsInt() > 0);
     }
 
     @Override

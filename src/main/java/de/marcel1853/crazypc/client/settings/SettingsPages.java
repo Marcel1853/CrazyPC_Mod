@@ -33,7 +33,8 @@ final class SettingsPages {
                 server(tr("Geräte"), "chunkLoading", "chunkLimit", "range", "broadcast"),
                 server(tr("Rüstung"), "lockedModules"),
                 server(tr("Züge (Beta)"), "trainsEnabled"),
-                server(tr("Internet"), "enabled", "maxKilobytes", "allowedHosts"));
+                server(tr("Internet"), "enabled", "maxKilobytes", "allowedHosts"),
+                server(tr("Eigene Anfragen"), "webEnabled", "webOnlyListed", "webPlayers", "webPerMinute", "webUploadKilobytes", "webConnections", "webOnlyHosts", "webBlockedHosts", "webLog"));
     }
 
     // ---------------- Für mich ----------------
@@ -98,6 +99,9 @@ final class SettingsPages {
             case "hearingRange" -> steps(50, 200, 10);
             case "motionRange" -> DISTANCES;
             case "chunkLimit" -> new int[]{0, 1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 50, 100, 1000};
+            case "webPerMinute" -> new int[]{5, 10, 20, 30, 60, 120, 240, 500, 1000};
+            case "webUploadKilobytes" -> new int[]{1, 4, 16, 64, 128, 256, 512, 1024, 2048};
+            case "webConnections" -> steps(0, 8, 1);
             case "range" -> new int[]{8, 16, 32, 48, 64, 96, 128, 192, 256, 384, 512};
             default -> new int[]{64, 128, 256, 512, 1024, 2048, 4096, 8192};
         };
@@ -108,7 +112,7 @@ final class SettingsPages {
             case "loudness" -> v -> "+" + v + " dB";
             case "hearingRange" -> v -> v + " %";
             case "motionRange", "range" -> SettingsPages::blocks;
-            case "maxKilobytes" -> v -> v + " KB";
+            case "maxKilobytes", "webUploadKilobytes" -> v -> v + " KB";
             default -> String::valueOf;
         };
     }

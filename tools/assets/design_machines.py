@@ -175,10 +175,14 @@ def extractor(on):
                "resin": [with_face(box((5.5, 7.7, 1), (10.5, 8.5, 3.25), "#resin", uv=[4, 4, 9, 5]), "up", "#resin", (3, 4, 13, 9))]}
 
 
+# Lämpchen vorn, je Sorte Upgrade eins
+for i, (led, kind) in enumerate((("speed", "crusher"), ("factory", "press"), ("eco", "extractor"))):
+    write_model(RES, "machines_v1/led_" + led, {"led": B + kind + "_accent"}, [box((13.2 - i * 0.9, 3, 0.2), (13.8 - i * 0.9, 4.2, 0.5), "#led", glow=True)])
+
 tag = "data/minecraft/tags/block/mineable/pickaxe.json"
 pick = json.load(open(os.path.join(RES, tag), encoding="utf-8"))
 for kind, build in (("crusher", crusher), ("press", press), ("assembler", assembler), ("extractor", extractor)):
-    var = {}
+    parts = []
     for on in (False, True):
         t = {k: B + k for k in ("case", "dark", "frame", "roller", "pcb", "hole", "resin")}
         t["log"], t["log_top"] = "crazypc:block/rubber_log", "crazypc:block/rubber_log_top"
@@ -193,8 +197,12 @@ for kind, build in (("crusher", crusher), ("press", press), ("assembler", assemb
             for part, boxes in moving.items():
                 write_model(RES, name + part, t, boxes, particle=B + "case")
         for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-            var[f"facing={facing},on={str(on).lower()}"] = {"model": f"crazypc:block/machines_v1/{kind}_" + ("on" if on else "off"), **({"y": rot} if rot else {})}
-    dump(f"assets/crazypc/blockstates/{kind}.json", {"variants": dict(sorted(var.items()))})
+            parts.append({"when": {"facing": facing, "on": str(on).lower()},
+                          "apply": {"model": f"crazypc:block/machines_v1/{kind}_" + ("on" if on else "off"), **({"y": rot} if rot else {})}})
+    dump(f"assets/crazypc/blockstates/{kind}.json", {"multipart": parts + [
+        {"when": {"facing": facing, led: "true"}, "apply": {"model": "crazypc:block/machines_v1/led_" + led, **({"y": rot} if rot else {})}}
+        for led in ("speed", "factory", "eco") if kind != "assembler" or led != "factory"
+        for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270))]})
     dump(f"assets/crazypc/items/{kind}.json", {"model": {"type": "minecraft:model", "model": f"crazypc:block/machines_v1/{kind}_item"}})
     dump(f"data/crazypc/loot_table/blocks/{kind}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "name": "crazypc:" + kind}]}],

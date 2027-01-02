@@ -88,7 +88,9 @@ final class FsApi {
         boolean[] closed = {false};
         switch (mode.replace("b", "")) {
             case "r" -> {
-                return reader(fs.read(path));
+                String text = fs.read(path);
+                c.trust.read(path, text, fs.author(path));
+                return reader(text);
             }
             case "w", "a" -> {
                 if (fs.isReadOnly(path)) throw new LuaError("/" + FileSystem.sanitize(path) + tr(": Zugriff verweigert"));

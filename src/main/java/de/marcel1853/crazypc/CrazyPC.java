@@ -66,6 +66,7 @@ public class CrazyPC {
         NeoForge.EVENT_BUS.addListener(CrazyPC::sneakUse);
         de.marcel1853.crazypc.showcase.ShowcaseCommand.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.music.VoiceCommand.register(NeoForge.EVENT_BUS);
+        de.marcel1853.crazypc.web.WebCommand.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(de.marcel1853.crazypc.music.TrackServer::tick);
         de.marcel1853.crazypc.music.PlayerMusic.register(NeoForge.EVENT_BUS);
         de.marcel1853.crazypc.music.SoundMix.register(NeoForge.EVENT_BUS);
@@ -109,6 +110,10 @@ public class CrazyPC {
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.PRINTER.get(), (be, side) -> be.items());
         // Item-Leitungen: Maschinen und Generator wie jeder andere Behälter
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.MACHINE.get(), de.marcel1853.crazypc.port.WorldlyContainerWrapper::new);
+        // Schmelzofen: alles über den Anschluss, Gegenstände auch direkt am Ofenkern
+        Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.SMELTER_PORT.get(), (be, side) -> be.core() == null || be.core().tier().burns() ? null : be.core().energy);
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.SMELTER_PORT.get(), (be, side) -> be.core() == null ? null : new de.marcel1853.crazypc.port.WorldlyContainerWrapper(be.core(), side));
+        Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.SMELTER.get(), (be, side) -> be.formed() ? new de.marcel1853.crazypc.port.WorldlyContainerWrapper(be, side) : null);
         Capabilities.register(event, Capabilities.Item.BLOCK, ModBlockEntities.GENERATOR.get(), de.marcel1853.crazypc.port.WorldlyContainerWrapper::new);
         Capabilities.register(event, Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_ENERGY.get(),
                 (be, side) -> InfiniteEnergyHandler.INSTANCE);

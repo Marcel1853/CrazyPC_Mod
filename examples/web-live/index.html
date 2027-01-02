@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrazyPC live</title>
+<style>
+:root { --accent: #3b6cff; --bg: #11151c; --panel: #1a202a; --line: #2d3644; --soft: #97a3b6; --text: #e9edf4 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, sans-serif }
+header { background: var(--accent); padding: 12px 20px; display: flex; gap: 14px; align-items: center; transition: background .3s }
+h1 { font-size: 20px; margin: 0; flex: 1 }
+#net::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: #ff6b6b }
+#net.on::before { background: #7dff8f }
+nav { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 0 12px }
+nav button { background: none; border-radius: 0; padding: 12px 14px; color: var(--soft); border-bottom: 3px solid transparent }
+nav button.on { color: var(--text); border-color: var(--accent) }
+main { padding: 18px 20px; max-width: 1100px; margin: auto }
+section { display: none } section.on { display: block }
+button, input { font: inherit; color: inherit; border-radius: 6px }
+button { background: var(--line); border: 0; padding: 9px 14px; cursor: pointer }
+button:hover { background: #3c485a } nav button:hover { background: none; color: var(--text) }
+button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 1px }
+input { flex: 1; min-width: 0; background: #0c0f15; border: 1px solid var(--line); padding: 9px 11px }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px }
+.swatch { width: 40px; height: 38px; padding: 0 } .swatch.on { outline: 3px solid #fff }
+#lamp { width: 74px; height: 74px; border-radius: 10px; background: #3a2b1f; transition: .2s } #lamp.on { background: #ffd271; box-shadow: 0 0 34px #ffb84599 }
+#said { min-height: 1.5em; color: #ffd271 }
+canvas { display: block; width: 100%; border-radius: 8px; background: #000; touch-action: none }
+#board { max-width: 760px; aspect-ratio: 24 / 21; image-rendering: pixelated; cursor: crosshair }
+#keys { display: flex; height: 220px; gap: 2px; user-select: none; touch-action: none }
+#keys button { flex: 1; padding: 0; border-radius: 0 0 5px 5px; background: #eef1f6 } #keys button.black { background: #262d39; height: 62% } #keys button.hit { background: var(--accent) }
+#temp { font-size: 54px; font-weight: 650; line-height: 1.1 }
+.days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 16px; background: var(--line) } .days div { background: var(--bg); padding: 12px 4px }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px } .charts b { float: right } .charts canvas { height: 130px; background: var(--panel); margin-top: 6px }
+.soft { color: var(--soft); font-size: 14px }
+details { max-width: 1100px; margin: 0 auto 20px; padding: 0 20px } summary { cursor: pointer; color: var(--soft) }
+#log { height: 190px; overflow: auto; font: 13px/1.5 ui-monospace, monospace; margin-top: 8px } #log p { margin: 0; padding: 2px 0; word-break: break-word } .in { color: #8fe3a0 } .out { color: #8fb8ff }
+</style>
+<header><h1>CrazyPC live</h1><span id="ping"></span><span id="net"></span></header>
+<nav id="tabs"></nav>
+<main>
+  <section id="start">
+    <div class="row"><div id="lamp"></div><button data-send='{"type":"light","on":true}' data-t="on"></button><button data-send='{"type":"light","on":false}' data-t="off"></button><span id="accents" class="row" style="margin:0"></span></div>
+    <form class="row" id="textform"><input id="text" maxlength="200" autocomplete="off"><button data-t="send"></button></form>
+    <p class="soft" data-t="from"></p><p id="said"></p>
+    <div class="row"><button data-send='{"type":"protect"}' data-t="protect"></button><span id="protected"></span></div>
+  </section>
+  <section id="draw"><div class="row" id="pens"></div><canvas id="board" width="24" height="14"></canvas><p class="soft" data-t="drawhint"></p></section>
+  <section id="piano"><div id="keys"></div><p class="soft" data-t="pianohint"></p></section>
+  <section id="weather"><form class="row" id="weatherform"><input id="place" maxlength="60" autocomplete="off"><button data-t="ask"></button></form>
+    <div id="forecast" hidden><div id="where"></div><div id="temp"></div><div id="sky" class="soft"></div><div class="days" id="days"></div></div><p id="problem"></p><p class="soft" data-t="weatherhint"></p></section>
+  <section id="stats"><div class="charts" id="charts"></div></section>
+</main>
+<details open><summary data-t="log"></summary><div id="log"></div></details>
+<script>
+const de = navigator.language.startsWith("de"), $ = id => document.getElementById(id)
+document.documentElement.lang = de ? "de" : "en"
+const T = de ? {
+  start: "Start", draw: "Malen", piano: "Klavier", weather: "Wetter", stats: "Werte", on: "Licht an", off: "Licht aus", send: "Senden", ask: "Wetter holen", clear: "Leeren",
+  text: "Text für den Monitor", place: "Ort, z. B. Köln", from: "Zuletzt aus Minecraft:", protect: "Heimnetz-Schutz prüfen", blocked: "Gesperrt, so soll es sein", open: "Offen! Das darf nicht sein",
+  drawhint: "Male hier oder in Minecraft auf dem Monitor, beide zeigen dasselbe Bild.", pianohint: "Mit einem Lautsprecher am Computer klingt es auch in Minecraft. Tasten: A bis L und W E T Z U O.",
+  weatherhint: "Das Wetter holt der Computer in Minecraft selbst, von open-meteo.com.", log: "Was gerade hin und her geht", yes: "Minecraft verbunden", no: "Warte auf Minecraft", server: "Server antwortet nicht",
+  temperature: "Temperatur", usage: "Strom", loading: "Der Computer fragt nach …"
+} : {
+  start: "Start", draw: "Draw", piano: "Piano", weather: "Weather", stats: "Stats", on: "Light on", off: "Light off", send: "Send", ask: "Get weather", clear: "Clear",
+  text: "Text for the monitor", place: "Place, e.g. London", from: "Last from Minecraft:", protect: "Check home network protection", blocked: "Blocked, as it should be", open: "Open! That must not happen",
+  drawhint: "Draw here or on the monitor in Minecraft, both show the same picture.", pianohint: "With a speaker on the computer you hear it in Minecraft too. Keys: A to L and W E T Y U O.",
+  weatherhint: "The computer in Minecraft fetches the weather itself, from open-meteo.com.", log: "What is going back and forth", yes: "Minecraft connected", no: "Waiting for Minecraft", server: "Server does not answer",
+  temperature: "Temperature", usage: "Power", loading: "The computer is asking …"
+}
+const ACCENTS = { blue: "#3b6cff", red: "#cc4c4c", green: "#3f8f3f", purple: "#8a4fc4", orange: "#d98324" }
+const INK = { 0: "#f0f0f0", 1: "#f2b233", 2: "#e57fd8", 3: "#99b2f2", 4: "#dede6c", 5: "#7fcc19", 6: "#f2b2cc", 7: "#4c4c4c", 8: "#999999", 9: "#4c99b2", a: "#b266e5", b: "#3366cc", c: "#7f664c", d: "#57a64e", e: "#cc4c4c", f: "#111111" }
+document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[e.dataset.t])
+$("text").placeholder = T.text; $("place").placeholder = T.place
+
+function log(kind, m) {
+  const p = document.createElement("p")
+  p.className = kind; p.textContent = new Date().toLocaleTimeString() + (kind === "in" ? "  Minecraft → Browser  " : "  Browser → Minecraft  ") + JSON.stringify(m).slice(0, 300)
+  $("log").prepend(p); if ($("log").children.length > 60) $("log").lastChild.remove()
+}
+async function send(m) {
+  if (m.type !== "ping") log("out", m)
+  const r = await fetch("/send", { method: "POST", body: JSON.stringify(m) }).catch(() => null)
+  if (!r || !r.ok) state(false, T.server)
+}
+function state(on, text) { $("net").className = on ? "on" : ""; $("net").textContent = text; if (!on) $("ping").textContent = "" }
+document.addEventListener("click", e => { const b = e.target.closest("[data-send]"); if (b) send(JSON.parse(b.dataset.send)) })
+
+// Seiten: Wer hier wechselt, wechselt auch auf dem Monitor
+let tab = ""
+function open(name) { if (name === tab) return; tab = name; document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === name)); document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === name)) }
+for (const name of ["start", "draw", "piano", "weather", "stats"]) {
+  const b = document.createElement("button")
+  b.textContent = T[name]; b.dataset.tab = name; b.onclick = () => { open(name); send({ type: "tab", tab: name }) }; $("tabs").append(b)
+}
+open("start")
+
+function swatch(parent, color, title, click) { const b = document.createElement("button"); b.className = "swatch"; b.style.background = color; b.title = title; b.ariaLabel = title; b.onclick = () => click(b); parent.append(b); return b }
+for (const c in ACCENTS) swatch($("accents"), ACCENTS[c], c, () => send({ type: "color", color: c }))
+$("textform").onsubmit = e => { e.preventDefault(); const t = $("text").value.trim(); if (t) send({ type: "text", text: t }); $("text").value = "" }
+$("weatherform").onsubmit = e => { e.preventDefault(); const p = $("place").value.trim(); if (!p) return; $("problem").textContent = T.loading; send({ type: "weather", place: p }) }
+
+$("place").onfocus = e => e.target.select()
+
+// Malen: Felder sammeln und gebündelt schicken
+const board = $("board").getContext("2d"); let pen = "e", down = false, last = null, cells = []
+function cell(x, y, c) { board.fillStyle = INK[c]; board.fillRect(x - 1, y - 1, 1, 1) }
+board.fillStyle = INK.f; board.fillRect(0, 0, 24, 14)
+for (const c of "e1453ba0f") { const b = swatch($("pens"), INK[c], c, b => { pen = c; document.querySelectorAll("#pens .swatch").forEach(o => o.classList.toggle("on", o === b)) }); if (c === pen) b.classList.add("on") }
+{ const b = document.createElement("button"); b.textContent = T.clear; b.onclick = () => { board.fillStyle = INK.f; board.fillRect(0, 0, 24, 14); send({ type: "clear" }) }; $("pens").append(b) }
+function stroke(e) {
+  const r = $("board").getBoundingClientRect(), x = Math.ceil((e.clientX - r.left) / r.width * 24), y = Math.ceil((e.clientY - r.top) / r.height * 14)
+  const [ox, oy] = last ?? [x, y], steps = Math.max(Math.abs(x - ox), Math.abs(y - oy))
+  if (last && !steps) return
+  for (let i = last ? 1 : 0; i <= steps; i++) {   // auch die Felder dazwischen, sonst hat ein schneller Strich Lücken
+    const cx = Math.round(ox + (x - ox) * i / (steps || 1)), cy = Math.round(oy + (y - oy) * i / (steps || 1))
+    if (cx > 0 && cy > 0 && cx < 25 && cy < 15) { cell(cx, cy, pen); cells.push([cx, cy, pen]) }
+  }
+  last = [x, y]
+}
+$("board").onpointerdown = e => { down = true; last = null; $("board").setPointerCapture(e.pointerId); stroke(e) }
+$("board").onpointermove = e => { if (down) stroke(e) }
+$("board").onpointerup = $("board").onpointercancel = () => down = false
+setInterval(() => { if (cells.length) send({ type: "draw", cells: cells.splice(0) }) }, 120)
+
+// Klavier: 25 Noten wie beim Notenblock, Note 0 ist ein tiefes Fis
+let audio
+function sound(n) {
+  audio ??= new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime
+  o.type = "triangle"; o.frequency.value = 185 * 2 ** (n / 12); g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g).connect(audio.destination); o.start(); o.stop(t + .7)
+  const k = $("keys").children[n]; k.classList.add("hit"); setTimeout(() => k.classList.remove("hit"), 180)
+}
+function play(n) { sound(n); send({ type: "note", note: n }) }
+for (let n = 0; n < 25; n++) { const b = document.createElement("button"); b.className = [0, 2, 4, 7, 9].includes(n % 12) ? "black" : ""; b.ariaLabel = "Note " + n; b.onpointerdown = () => play(n); $("keys").append(b) }
+addEventListener("keydown", e => { const n = "awsedftgzhujkolp".replace("z", de ? "z" : "y").indexOf(e.key) + 6; if (tab === "piano" && n >= 6 && !e.repeat && !e.ctrlKey) play(n) })
+
+// Messwerte als Verlauf
+const CHARTS = { cpu: ["CPU", "%", "#57c26a", 100], ram: ["RAM", "%", "#b48cff", 100], temperature: [T.temperature, "°C", "#f2a65a", 100], usage: [T.usage, "FE/t", "#ff7b7b", 50] }, past = {}
+for (const k in CHARTS) { const d = document.createElement("div"); d.innerHTML = `<span>${CHARTS[k][0]}</span><b id="v_${k}">–</b><canvas id="c_${k}" width="600" height="260"></canvas>`; $("charts").append(d); past[k] = [] }
+function chart(k, v) {
+  const a = past[k], [, unit, color, max] = CHARTS[k], g = $("c_" + k).getContext("2d")
+  a.push(v); if (a.length > 60) a.shift()
+  $("v_" + k).textContent = v + " " + unit; const top = Math.max(max, ...a) * 1.1
+  g.clearRect(0, 0, 600, 260); g.strokeStyle = color; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath()
+  a.forEach((p, i) => g.lineTo(600 - (a.length - 1 - i) * 10, 252 - 244 * p / top)); g.stroke()
+}
+
+// Nachrichten aus Minecraft
+const on = {
+  game(m) { state(m.connected, m.connected ? T.yes : T.no); if (m.connected) send({ type: "hello" }) },
+  state(m) { $("lamp").classList.toggle("on", m.light); document.documentElement.style.setProperty("--accent", ACCENTS[m.color] || ACCENTS.blue); if (!down) open(m.tab); for (const k in CHARTS) chart(k, m[k]) },
+  chat(m) { $("said").textContent = m.text },
+  protect(m) { $("protected").textContent = (m.blocked ? T.blocked : T.open) + (m.reason ? ": " + m.reason : "") },
+  canvas(m) { m.rows.forEach((r, y) => [...r].forEach((c, x) => cell(x + 1, y + 1, c))) },
+  draw(m) { m.cells.forEach(c => cell(...c)) },
+  note(m) { sound(m.note) },
+  error(m) { $("problem").textContent = m.text },
+  pong(m) { $("ping").textContent = Date.now() - m.at + " ms" },
+  weather(m) {
+    $("forecast").hidden = false; $("problem").textContent = ""; $("where").textContent = m.place; $("temp").textContent = m.temperature + " °C"; $("sky").textContent = m.sky + ", Wind " + m.wind + " km/h"
+    $("days").replaceChildren(...m.days.map(d => { const e = document.createElement("div"); e.innerText = new Date(d.date + "T12:00").toLocaleDateString([], { weekday: "long" }) + "\n" + d.min + " – " + d.max + " °C\n" + d.sky; return e }))
+  }
+}
+const events = new EventSource("/events")
+events.onerror = () => state(false, T.server)
+events.onmessage = e => { const m = JSON.parse(e.data); if (!["state", "pong", "game", "canvas"].includes(m.type)) log("in", m); if (on[m.type]) on[m.type](m) }
+setInterval(() => { if ($("net").className === "on") send({ type: "ping", at: Date.now() }) }, 3000)
+</script>
+</html>

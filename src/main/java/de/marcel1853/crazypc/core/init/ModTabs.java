@@ -54,12 +54,12 @@ public final class ModTabs {
                 power_cell generator heat_generator void_generator solar_panel power_meter creative_energy
                 pump radiator tank coolant chunk_anchor""");
         tab("devices", """
-                printer plan_paper phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
+                holo_table holo_projector printer plan_paper phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
         tab("suit", "visor_helmet screen_helmet suit_chestplate suit_leggings suit_boots suit_charger suit_night suit_warner suit_scanner suit_magnet suit_shield suit_speed suit_jump suit_locker helmet_screen armor_plate");
         tab("railroad", """
                 rail_switch rail_sensor rail_stop rail_signal rail_crossing ticket_machine ticket_gate
                 locomotive auto_locomotive wagon coupler train_control station_rail electric_rail fast_rail cart_loader cart_unloader""");
-        tab(REST, "crusher press assembler extractor");
+        tab(REST, "crusher press assembler extractor smelter_core_1 smelter_wall_1 smelter_port_1 smelter_core_2 smelter_wall_2 smelter_port_2 smelter_core_3 smelter_wall_3 smelter_port_3 machine_upgrade_speed machine_upgrade_factory machine_upgrade_eco smelter_upgrade_fuel smelter_upgrade_insulation");
     }
 
     private static void tab(String name, String items) {

@@ -10,6 +10,7 @@ import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.lua.LuaFunction;
 import de.marcel1853.crazypc.lua.LuaTable;
+import de.marcel1853.crazypc.web.WebTrust;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -147,6 +148,7 @@ public class ServerConsoleBlockEntity extends de.marcel1853.crazypc.port.PortBlo
             return c.callMain(() -> {
                 Computer t = level == null ? null : ServerList.find(level, worldPosition, id);
                 if (t == null || !t.isOn() || cmd.isBlank()) return ret(false);
+                WebTrust.pass(c, t);
                 t.queueEvent("crazyos_run", cmd.length() > 256 ? cmd.substring(0, 256) : cmd);
                 return ret(true);
             });
@@ -161,6 +163,7 @@ public class ServerConsoleBlockEntity extends de.marcel1853.crazypc.port.PortBlo
                     if (level != null && !cmd.isBlank()) {
                         for (Computer t : ServerList.computers(level, worldPosition)) {
                             if (t == c || !t.isOn()) continue;
+                            WebTrust.pass(c, t);
                             t.queueEvent("crazyos_run", cmd.length() > 256 ? cmd.substring(0, 256) : cmd);
                             n++;
                         }

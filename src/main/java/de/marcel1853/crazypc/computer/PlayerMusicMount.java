@@ -18,6 +18,12 @@ public final class PlayerMusicMount implements FileSystem.Mount {
         return i < 0 ? null : PlayerMusic.find(path.substring(0, i), path.substring(i + 1));
     }
 
+    /** Dateien von Spielern: kein Programm, dem man trauen könnte. */
+    @Override
+    public de.marcel1853.crazypc.security.PlayerRef author(String path) {
+        return de.marcel1853.crazypc.security.PlayerRef.NONE;
+    }
+
     @Override
     public boolean exists(String path) {
         return isDir(path) || song(path) != null;

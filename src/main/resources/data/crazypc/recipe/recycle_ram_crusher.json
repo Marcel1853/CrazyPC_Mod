@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:broken_ram",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_nugget",
+    "count": 2
+  },
+  "time": 200
+}

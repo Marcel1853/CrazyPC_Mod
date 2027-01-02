@@ -103,19 +103,31 @@ public final class WebAccess {
     }
 
     private static Reply request(URI u) throws IOException, InterruptedException {
-        for (InetAddress a : InetAddress.getAllByName(u.getHost())) if (!isPublic(a)) throw new IOException("private address");
+        requirePublic(u.getHost());
         HttpRequest r = HttpRequest.newBuilder(u).timeout(Duration.ofSeconds(10)).header("User-Agent", "Minecraft-Mod").GET().build();
         HttpResponse<InputStream> h = Client.HTTP.send(r, HttpResponse.BodyHandlers.ofInputStream());
         return new Reply(h.statusCode(), h.headers().firstValue("location").orElse(null), h.body());
+    }
+
+    /**
+     * Bricht ab, wenn der Name ins Heimnetz oder auf den Server selbst zeigt. Löst sich der Name kurz danach anders auf, hilft das
+     * auch nicht: Es geht nur mit https auf Port 443, und ein Gerät im Heimnetz hat kein gültiges Zertifikat für diesen Namen.
+     */
+    public static void requirePublic(String host) throws IOException {
+        for (InetAddress a : InetAddress.getAllByName(host)) {
+            if (!isPublic(a) || java.net.NetworkInterface.getByInetAddress(a) != null) throw new IOException("private address");
+        }
     }
 
     /** Keine Adresse im Heimnetz, auf dem Server selbst oder aus einem anderen besonderen Bereich. */
     public static boolean isPublic(InetAddress a) {
         if (a.isAnyLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress() || a.isMulticastAddress()) return false;
         byte[] b = a.getAddress();
-        if (a instanceof Inet6Address) return (b[0] & 0xFE) != 0xFC;   // fc00::/7
-        int first = b[0] & 0xFF, second = b[1] & 0xFF;
-        return first != 0 && first < 240 && !(first == 100 && second >= 64 && second < 128);   // 100.64.0.0/10: Anbieternetze
+        int first = b[0] & 0xFF, second = b[1] & 0xFF, third = b[2] & 0xFF;
+        // Nur 2000::/3, ohne Teredo (2001::/32) und 6to4 (2002::/16): Darin können Heimnetz-Adressen stecken
+        if (a instanceof Inet6Address) return (first & 0xE0) == 0x20 && !(first == 0x20 && (second == 2 || second == 1 && third == 0 && b[3] == 0));
+        if (first == 100 && second >= 64 && second < 128 || first == 198 && (second & 0xFE) == 18) return false;   // Anbieternetze, Messnetze
+        return first != 0 && first < 240 && !(first == 192 && second == 0 && third == 0);
     }
 
     /** Lädt im Hintergrund; der Fehler im Future ist immer ein {@link LuaError}. */

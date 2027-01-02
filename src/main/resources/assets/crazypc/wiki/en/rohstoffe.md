@@ -5,6 +5,7 @@ Tin, silver and rubber resin are the basis of everything inside your computer.
 
 ## Ores
 | Ore | Where | Tool | Used for |
+|---|---|---|---|
 | Tin Ore | height −16 to 96, most around 40 | stone pickaxe | solder |
 | Silver Ore | below height 32, most around −16 | iron pickaxe | better circuit boards and parts |
 | Nickel ore | height −48 to 48, most around 0 | iron pickaxe | motors, electric rails and [trains](zuege) |
@@ -12,7 +13,7 @@ Tin, silver and rubber resin are the basis of everything inside your computer.
 
 Titanium lies as deep as diamond but is about seven times rarer.
 
-Smelt the raw ore in a furnace – or grind it in the [Crusher](maschinen) first to get twice as much. An ingot can be split into nine **nuggets** and put back together.
+Smelt the raw ore in a furnace or, several at once, in the [Smelter](schmelzofen) – or grind it in the [Crusher](maschinen) first to get twice as much. An ingot can be split into nine **nuggets** and put back together.
 
 ## Rubber trees
 Rubber trees grow in jungles, forests, swamps, plains and savannas. About one tree in three has golden **resin spots** on its bark – which one is random.

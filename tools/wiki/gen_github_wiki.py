@@ -132,6 +132,7 @@ PHOTOS = {
     "umgebungsstrom": [(1, "waermegenerator.jpg", "Heat Generator in the Nether, surrounded by lava", "Wärmegenerator im Nether, umgeben von Lava"),
                        (2, "leere_generator.jpg", "Void Generator over the edge of the End island", "Leere-Generator über der Kante der End-Insel")],
     "speicher": [(0, "startbildschirm.jpg", "The boot screen of CrazyOS", "Der Startbildschirm von CrazyOS")],
+    "schmelzofen": [(1, "schmelzofen{}.png", "The three tiers of the smelter", "Die drei Stufen des Schmelzofens")],   # {} = Sprache
 }
 
 
@@ -139,7 +140,9 @@ def photos(text, page, german):
     """Setzt die Fotos unter die n-te Zwischenüberschrift (0 = ans Ende der Seite)."""
     for number, file, en, de in PHOTOS.get(page, []):
         os.makedirs(OUT + "/images", exist_ok=True)
-        shutil.copy(os.path.join(HERE, "fotos", file), OUT + "/images/" + file)
+        file = file.format("_de" if german else "")
+        src = os.path.join(HERE, "fotos", file)
+        shutil.copy(src if os.path.exists(src) else os.path.join(HERE, "../../docs/bilder", file), OUT + "/images/" + file)
         img = f'<img src="{RAW}images/{file}" width="640" alt="{de if german else en}">'
         if number == 0:
             text += "\n\n" + img + "\n"

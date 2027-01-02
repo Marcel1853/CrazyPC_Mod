@@ -16,7 +16,7 @@ final class ConduitTicker {
         if (be.has(ConduitTypes.REDSTONE)) RedstoneNetworks.tick(sl, pos, be);
         be.checkSignal();
         // Anschlüsse anderer Mods können auch ohne Blockänderung kommen und gehen: einmal pro Sekunde nachsehen
-        if ((sl.getGameTime() + pos.asLong()) % 20 == 0) be.refreshSides();
+        if ((sl.getGameTime() + pos.getX() + 3L * pos.getY() + 7L * pos.getZ()) % 20 == 0) be.refreshSides();   // gleichmäßig auf alle Ticks verteilt
         if (be.has(ConduitTypes.ITEMS)) Transport.items(sl, pos);
         if (be.has(ConduitTypes.WATER)) Transport.fluids(sl, pos);
     }

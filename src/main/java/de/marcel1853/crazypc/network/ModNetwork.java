@@ -25,6 +25,7 @@ public final class ModNetwork {
         // Server → Client (Handler werden im Client registriert, siehe ClientSetup)
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, TerminalPayload.TYPE, TerminalPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, MonitorPayload.TYPE, MonitorPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.holo.HoloPayload.TYPE, de.marcel1853.crazypc.holo.HoloPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, FsResponsePayload.TYPE, FsResponsePayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, KeyboardPayload.TYPE, KeyboardPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
@@ -91,6 +92,8 @@ public final class ModNetwork {
             return;
         }
         if (!be.isViewer(player) || !de.marcel1853.crazypc.security.Security.allowed(player, p.pos())) return;
+        boolean passive = p.action() == ComputerActionPayload.KEY_UP || p.action() == ComputerActionPayload.MOUSE_UP || p.action() == ComputerActionPayload.SHUTDOWN;
+        if (!passive) c.trust.operated(player);
         switch (p.action()) {
             case ComputerActionPayload.KEY -> c.queueEvent("key", (double) p.a(), p.b() == 1);
             case ComputerActionPayload.KEY_UP -> c.queueEvent("key_up", (double) p.a());

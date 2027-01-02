@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Fenster von Wärmegenerator und Leere-Generator: nur Anzeige, keine Plätze. */
 public class AmbientGeneratorMenu extends de.marcel1853.crazypc.port.PortMenu {
-    public static final int DATA_COUNT = 3;
+    public static final int DATA_COUNT = 4;
 
     private final ContainerData data;
     private final BlockPos pos;
@@ -41,6 +41,11 @@ public class AmbientGeneratorMenu extends de.marcel1853.crazypc.port.PortMenu {
 
     public int energy() {
         return data.get(2) * 10;
+    }
+
+    /** Davon kommt so viel aus Schmelzöfen nebenan. */
+    public int waste() {
+        return data.get(3);
     }
 
     @Override

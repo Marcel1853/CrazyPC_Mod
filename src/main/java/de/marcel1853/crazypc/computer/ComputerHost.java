@@ -56,6 +56,11 @@ public interface ComputerHost {
     default void hddCrashed() {
     }
 
+    /** Wer ihn gesetzt hat; mit dessen Erlaubnis geht er ins Internet. */
+    default de.marcel1853.crazypc.security.PlayerRef placedBy() {
+        return de.marcel1853.crazypc.security.PlayerRef.NONE;
+    }
+
     /** -1 = eigener Computerblock, 0–3 = Einschub im Server-Rack. */
     int hostSlot();
 

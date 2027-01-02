@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:circuit_board_1",
+      "count": 1
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 2
+    },
+    {
+      "ingredient": "crazypc:microchip",
+      "count": 1
+    },
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "crazypc:machine_upgrade_factory",
+    "count": 1
+  },
+  "time": 200
+}

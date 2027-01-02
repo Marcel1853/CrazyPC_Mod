@@ -12,6 +12,8 @@ Wer viel rechnet, wird warm – auch in Minecraft. Je mehr Wärme die Teile erze
 
 @items crazypc:broken_part crazypc:broken_ram crazypc:broken_hdd crazypc:broken_ssd crazypc:broken_nvme crazypc:broken_gpu crazypc:broken_sound_card crazypc:broken_fan crazypc:broken_heatsink crazypc:broken_water_block
 
+> Tipp: Wirf durchgebrannte Teile nicht weg. Das [Mahlwerk](maschinen) holt einen kleinen Teil des Materials wieder heraus.
+
 ## So bleibt er kühl
 - **Lüfter** kühlen kräftig, brauchen aber etwas Strom.
 - **Kühlkörper** kühlen schwächer, dafür ganz ohne Strom.

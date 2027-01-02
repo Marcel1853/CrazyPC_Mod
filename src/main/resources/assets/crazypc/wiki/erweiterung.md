@@ -7,7 +7,7 @@ Dem Computer gehen die Steckplätze aus? Der Erweiterungsblock hat Platz für si
 | Plätze | Teil | Wirkung |
 |---|---|---|
 | 2 | RAM | zählt zum Arbeitsspeicher dazu |
-| 1 | Grafikkarte | mehr Monitore und mehr Pixel pro Tick |
+| 1 | Grafikkarte | mehr Monitore, mehr Pixel pro Tick und mehr [Hologramm](hologramm)-Teile |
 | 2 | Soundkarte | mehr Lautsprecher und Subwoofer |
 | 1 | HDD, SSD oder NVMe | zweites Laufwerk, im Computer der Ordner `/platte2` |
 | 1 | Lüfter oder Kühlkörper | kühlt den Computer mit |

@@ -18,6 +18,7 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 
 ## What you can do
 - **From raw materials to a computer:** mine tin and silver, tap resin from rubber trees and turn it all into circuit boards, chips and parts with crusher, press and assembler.
+- **Smelter:** a 2 × 2 × 2 multiblock in three tiers. Tier 1 burns coal, tiers 2 and 3 run on power and smelt titanium too. One connection block takes power, items, redstone and network.
 - **Computers and servers:** all-in-ones, towers and server racks with exchangeable parts. They need energy (FE), get warm and need cooling, by air or water.
 - **Expansion unit:** extra slots for memory, a graphics card, sound cards, a drive and cooling.
 - **CrazyOS:** editor, files, terminal, system monitor, blueprint editor and an in-game wiki. Choose from four interfaces; new computers start with the classic one, interface sticks add the others.
@@ -28,6 +29,8 @@ Put a processor, memory, a drive and a graphics card into a case, connect power 
 - **Robot:** drives, digs, builds, fills chests and shows faces. Program it in Lua or with blueprint nodes, extend it with modules and steer it by radio.
 - **Tech armor:** a computer to wear, with modules, your own programs on an NVMe and a screen helmet that shows faces.
 - **Building plans:** print schematics, place them as a hologram and let the robot build them.
+- **Holograms:** a table and a projector show 3D pictures up to 16 blocks wide, drawn by your own program. The computer needs a graphics card.
+- **Internet for your programs:** load pages, send data, keep connections open. Server operators decide who may use it.
 - **GPS:** build ground stations and let computers, robots and tablets find their position. The in-game wiki shows the plan as a hologram.
 - **Keyboards:** at the computer, over a network cable or wireless, with mouse support for your own games on big monitors.
 - **Music and radio:** sound cards, radios, broadcasts and twelve kinds of speakers, from shelf speaker to stage speaker. Cones move to the music, and every speaker has its own volume, bass and treble.

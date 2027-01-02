@@ -200,6 +200,7 @@ final class Stdlib {
                 throw badArg(0, "load", "string", chunk);
             }
             try {
+                if (s.onLoad != null) s.onLoad.accept(src, env);
                 return ret(s.load(src, name, env));
             } catch (LuaError e) {
                 return ret(null, e.value);

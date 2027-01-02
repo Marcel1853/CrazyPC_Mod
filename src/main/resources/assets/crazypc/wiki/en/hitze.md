@@ -12,6 +12,8 @@ Heavy computing makes things warm – in Minecraft too. The more heat the parts 
 
 @items crazypc:broken_part crazypc:broken_ram crazypc:broken_hdd crazypc:broken_ssd crazypc:broken_nvme crazypc:broken_gpu crazypc:broken_sound_card crazypc:broken_fan crazypc:broken_heatsink crazypc:broken_water_block
 
+> Tip: Don't throw burnt-out parts away. The [Crusher](maschinen) gets a small share of the material back out.
+
 ## Keeping it cool
 - **Fans** cool strongly but need a little power.
 - **Heatsinks** cool less, but without any power at all.

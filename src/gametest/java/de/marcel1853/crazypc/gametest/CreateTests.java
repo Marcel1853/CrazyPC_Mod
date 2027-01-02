@@ -16,7 +16,7 @@ final class CreateTests {
 
     private static final BlockPos PC = new BlockPos(3, 1, 3);
 
-    private static void put(GameTestHelper h, BlockPos pos, String state) {
+    static void put(GameTestHelper h, BlockPos pos, String state) {
         try {
             h.setBlock(pos, BlockStateParser.parseForBlock(h.getLevel().holderLookup(net.minecraft.core.registries.Registries.BLOCK), state, false).blockState());
         } catch (CommandSyntaxException e) {
@@ -24,7 +24,7 @@ final class CreateTests {
         }
     }
 
-    private static boolean missing(GameTestHelper h) {
+    static boolean missing(GameTestHelper h) {
         if (ModList.get().isLoaded("create")) return false;
         h.succeed();
         return true;
@@ -112,14 +112,14 @@ final class CreateTests {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), what + " " + at.getX() + " " + at.getY() + " " + at.getZ() + " " + rest);
     }
 
-    private static void run(GameTestHelper h, BlockPos pc, int drive, String script) {
+    static void run(GameTestHelper h, BlockPos pc, int drive, String script) {
         ComputerBlockEntity be = TestRig.computer(h, pc, drive);
         TestRig.power(h, pc);
         TestRig.script(h, drive, script);
         CrazyGameTests.bootLater(h, be);
     }
 
-    private static void succeedWhenAll(GameTestHelper h, int... drives) {
+    static void succeedWhenAll(GameTestHelper h, int... drives) {
         h.succeedWhen(() -> {
             for (int d : drives) {
                 String res = TestRig.readFile(h, d, "ergebnis.txt");
@@ -128,7 +128,7 @@ final class CreateTests {
         });
     }
 
-    private static final String WAIT = """
+    static final String WAIT = """
             local function warte(was, sekunden, fn) for i = 1, sekunden * 5 do local ok, v = pcall(fn) if ok and v then return v end sleep(0.2) end error(was .. " dauert zu lange") end
             """;
 
@@ -142,13 +142,13 @@ final class CreateTests {
         put(h, new BlockPos(3, 3, 4), "create:controls[facing=west]");
         put(h, new BlockPos(2, 3, 4), "create:blaze_burner[blaze=smouldering]");
         command(h, "summon create:super_glue", new BlockPos(2, 2, 4), "{From:[-1.5d,0d,-0.5d],To:[1.5d,2d,0.5d]}");
-        run(h, new BlockPos(1, 1, 0), 9933, WAIT + """
+        run(h, new BlockPos(1, 1, 0), 9933, WAIT + NodeRig.START + """
                 check("Abfahrt", function()
                   local b = warte("Bahnhof", 5, function() return peripheral.find("create_station") end) b.setStationName("Eins") sleep(2)
                   assert(not pcall(b.sendTrain, "Zwei"), "fährt ohne Zug") assert(b.assembleTrain(), "baut nicht zusammen") assert(b.isTrainPresent(), "kein Zug")
-                  local s = b.getStatus() assert(s.hasDriver and not s.hasSchedule and s.station == "Eins", "Status") b.sendTrain("Zwei") warte("Abfahrt", 5, function() return not b.isTrainPresent() end)
+                  local s = b.getStatus() assert(s.hasDriver and not s.hasSchedule and s.station == "Eins", "Status")
                 end)
-                """);
+                """ + NodeRig.cases(NodeCreateTests.TRAIN));
         run(h, new BlockPos(4, 1, 0), 9934, WAIT + """
                 check("Unterwegs", function()
                   local d = warte("Sensor", 5, function() return peripheral.find("create_observer") end)

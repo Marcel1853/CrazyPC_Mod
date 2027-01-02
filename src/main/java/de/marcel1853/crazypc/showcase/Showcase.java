@@ -42,7 +42,7 @@ import java.util.regex.Pattern;
  */
 public final class Showcase {
     /** Fläche ab dem Eingang: links/rechts, nach Norden, nach Süden, Höhe. */
-    public static final int SIDE = 40, NORTH = 143, SOUTH = 7, HEIGHT = 14;
+    public static final int SIDE = 40, NORTH = 157, SOUTH = 7, HEIGHT = 14;
     private static final int LINES = 40, FLAGS = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
     private static final String TAG = "crazypc_showcase";
     private static final Pattern MARK = Pattern.compile("%(P|D|T|DRIVE|DISK|OWNER|CARD|LEVEL)([ :][^%]*)?%");

@@ -24,6 +24,10 @@ final class StationNodes {
         });
     }
 
+    private static String spot(LuaCompiler.Ctx c, Node n) {
+        return c.in(n, "x") + ", " + c.in(n, "y") + ", " + c.in(n, "z");
+    }
+
     /** Aktion, die eine Zahl zurückgibt (bewegte Items). */
     private static void counting(NodeDef d, String type, Call call) {
         d.execOut("then", "").out("bewegt", "Bewegt", PinType.NUMBER).gen((c, n) -> {
@@ -83,6 +87,27 @@ final class StationNodes {
         action(lib.def("ac_meter_on", "Strom schalten", Category.ACTION, "Lässt den Strom am Stromzähler durch oder sperrt ihn. Gerät leer = erstes gefundenes")
                 .execIn().in("geraet", "Stromzähler", PinType.TEXT, "").in("an", "An", PinType.BOOL, "true"), "power_meter",
                 (c, n) -> "setEnabled(" + c.in(n, "an") + ")");
+
+        action(lib.def("ac_holo_text", "Hologramm: Text", Category.ACTION, "Schreibt Text in ein Hologramm. X und Z von -8 bis 8, Y von 0 (unten) bis 16. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Hologramm", PinType.TEXT, "").in("text", "Text", PinType.VALUE, "Hallo").in("x", "X", PinType.NUMBER, "0").in("y", "Y", PinType.NUMBER, "8")
+                .in("z", "Z", PinType.NUMBER, "0").in("groesse", "Größe", PinType.NUMBER, "2"), "hologram",
+                (c, n) -> "text(" + spot(c, n) + ", tostring(" + c.in(n, "text") + "), nil, " + c.in(n, "groesse") + ")");
+        action(lib.def("ac_holo_box", "Hologramm: Würfel", Category.ACTION, "Setzt einen Würfel in ein Hologramm, angegeben ist seine Mitte. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Hologramm", PinType.TEXT, "").in("x", "X", PinType.NUMBER, "0").in("y", "Y", PinType.NUMBER, "8").in("z", "Z", PinType.NUMBER, "0")
+                .in("groesse", "Größe", PinType.NUMBER, "6").in("voll", "Gefüllt", PinType.BOOL, "true"), "hologram",
+                (c, n) -> "box(" + spot(c, n) + ", " + (c.in(n, "groesse") + ", ").repeat(3) + "nil, " + c.in(n, "voll") + ")");
+        action(lib.def("ac_holo_ball", "Hologramm: Kugel", Category.ACTION, "Setzt eine Kugel in ein Hologramm. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Hologramm", PinType.TEXT, "").in("x", "X", PinType.NUMBER, "0").in("y", "Y", PinType.NUMBER, "8").in("z", "Z", PinType.NUMBER, "0")
+                .in("radius", "Radius", PinType.NUMBER, "5").in("voll", "Gefüllt", PinType.BOOL, "true"), "hologram",
+                (c, n) -> "ball(" + spot(c, n) + ", " + c.in(n, "radius") + ", nil, " + c.in(n, "voll") + ")");
+        action(lib.def("ac_holo_block", "Hologramm: Block", Category.ACTION, "Zeigt einen Minecraft-Block klein im Hologramm. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Hologramm", PinType.TEXT, "").in("block", "Block", PinType.TEXT, "minecraft:grass_block").in("x", "X", PinType.NUMBER, "0").in("y", "Y", PinType.NUMBER, "8")
+                .in("z", "Z", PinType.NUMBER, "0").in("groesse", "Größe", PinType.NUMBER, "6"), "hologram",
+                (c, n) -> "block(" + spot(c, n) + ", " + c.in(n, "block") + ", " + c.in(n, "groesse") + ")");
+        action(lib.def("ac_holo_clear", "Hologramm leeren", Category.ACTION, "Entfernt alles aus dem Hologramm. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Hologramm", PinType.TEXT, ""), "hologram", (c, n) -> "clear()");
+        action(lib.def("ac_holo_spin", "Hologramm drehen", Category.ACTION, "Grad je Sekunde, 0 = steht still. Gerät leer = erstes gefundenes")
+                .execIn().in("geraet", "Hologramm", PinType.TEXT, "").in("grad", "Grad/s", PinType.NUMBER, "20"), "hologram", (c, n) -> "setSpin(" + c.in(n, "grad") + ")");
 
         counting(lib.def("ac_locker_give", "Items ins Inventar legen", Category.ACTION, "Aus dem Spieler-Lager in das Inventar des Besitzers. Er muss es freigegeben haben")
                 .execIn().in("geraet", "Spieler-Lager", PinType.TEXT, "").in("item", "Gegenstand", PinType.TEXT, "minecraft:torch").in("anzahl", "Höchstens", PinType.NUMBER, "64"),

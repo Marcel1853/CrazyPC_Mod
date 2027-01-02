@@ -4,7 +4,61 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 2.1.2027 – Hologramme (0.3.0)
+
+- [x] **Zwei Geräte:** Hologramm-Tisch (bis 1 Block) und Hologramm-Beamer (bis 16 Blöcke groß, bis 12 Blöcke entfernt, mit Lichtkegel). Fenster mit an/aus, Größe, Abstand, Drehung und Leeren
+- [x] **Beamer an Boden, Wand und Decke:** die angeklickte Fläche entscheidet, der Inhalt bleibt aufrecht
+- [x] **Lua-Gerät `hologram`:** Quader, Kugeln, Linien, Schrift und kleine Minecraft-Blöcke, alles einzeln zu verschieben und umzufärben. Sechs Blueprint-Bausteine, Editor-Vorschläge, Wiki-Seite, Rezepte
+- [x] **Nur mit Grafikkarte:** 100, 250 oder 500 Teile je Karte, eine zweite im Erweiterungsblock zählt dazu
+- [x] **Flüssiger gezeichnet:** kein Sortieren mehr, weit entfernte Kanten mit halb so vielen Flächen
+- [x] **Sparsam:** höchstens 256 Teile und 32 Kugeln, je Gerät höchstens rund 1 KB je Tick an die Spieler, der Client rechnet ein Bild nur einmal aus
+- [x] **Beispiele auf GitHub:** Sonnensystem, Uhr und Messwerte in `examples/hologram`, nicht in der Mod. Das Wiki erklärt unter „Befehle“, wie man Beispiele mit `import` holt
+- [x] **Ausstellung:** Stand „Hologramme“ mit Sonnensystem, Messwerten an der Decke, Uhr und Haus aus Blöcken. Die Ausstellung braucht jetzt 81 × 165 Blöcke
+- [x] **Ausstellung, Schmelzofen:** alle drei Stufen arbeiten, dazu Wärmegenerator, Bildschirm mit Hitze und Reihen, Fässer zum Nachbauen
+
+## 2.1.2027 – Alle Blueprint-Bausteine ausprobiert (0.3.0)
+
+- [x] **Jeder Baustein läuft im Spieltest einmal wirklich**, mit jeder Auswahlmöglichkeit und am echten Gerät. Ein neuer Baustein ohne Probe lässt den Test `baustein_alle` durchfallen
+- [x] **Fehler behoben:** „Rechnen“ mit ^ und einer negativen Zahl hatte das falsche Vorzeichen (−2 hoch 2 ergab −4)
+- [x] **Server stürzt nicht mehr ab**, wenn ein Spieler ohne die passende Netzwerkverbindung neben einem Monitor oder Hologramm steht
+- [~] Nur nachgestellt: GPS-Position, Internet-Abrufe und die zwei Bausteine für Kraftwerke der Mod Powah. Im Blueprint-Editor selbst nicht von Hand geklickt
+
+## 2.1.2027 – Internet für eigene Programme (0.3.0)
+
+- [x] **Lua-API `web`:** Seiten abrufen, Daten schicken, als Datei speichern, mehrere Anfragen gleichzeitig, Dauerverbindungen (WebSocket). Dazu Befehl `web`, zwei Blueprint-Knoten, Editor-Vorschläge, Wiki-Seite
+- [x] **Wer darf:** anfangs nur Betreiber und der Einzelspieler, weitere Spieler über eine Liste. Es zählt, wer den Computer gesetzt hat, egal wer gerade tippt (auch ein Betreiber ändert daran nichts)
+- [x] **Gäste am Computer:** Sie machen nichts kaputt und bekommen nichts. Sobald ein Programm im Internet war, sind Programme und Autostart für sie schreibgeschützt, und ihre eigenen starten dort nicht. Vorher sperrt ein Gastprogramm das Internet bis zum Neustart. Dafür merkt sich jedes Laufwerk, wer eine Datei zuletzt geschrieben hat (`crazypc/authors/`)
+- [x] **Schutz:** nur https und wss, Heimnetz und eigener Server immer gesperrt (auch nach Weiterleitung), Grenzen für Zahl, Größe und Zeit, Kopffelder gehen nie an eine fremde Seite
+- [x] **Einstellungen** Seite „Eigene Anfragen“ und `/crazypc web off|on|listed|everyone|add|remove`
+- [x] **Beispiel „CrazyPC live“** (`examples/web-live`): Browserseite, kleiner Server mit Schlüssel und Tunnel, Lua-Programm. Lampen, Text, Malen, Klavier, Wetter, Messwerte; im Wiki und in beiden READMEs erwähnt. In beiden Versionen im Spiel geprüft, auch ohne Monitor
+- [~] Einstellungsseite und Meldungen des Befehls noch nicht im Spiel angesehen
+
+## 1.1.2027 – Schmelzofen in drei Stufen (0.3.0)
+
+- [x] **Aufbau:** 2 × 2 × 2 aus Ofenkern, sechs Wänden und einem Anschluss, je Stufe eigene Blöcke. Stufe 1 geht auch ohne Anschluss
+- [x] **Stufen:** 2, 4 und 6 Reihen mit 10, 5 und 3 Sekunden je Stück. Stufe 1 verbrennt Kohle (ein Stück reicht für acht wie im Ofen), 2 und 3 heizen mit Strom auf und schmelzen auch Titan. Keine doppelten Barren, das bleibt Sache des Mahlwerks
+- [x] **Ein Anschluss für alle vier Leitungen**, Mini-PC in Item- und Redstoneleitung, Gerät `smelter` für Computer
+- [x] **Upgrades:** Tempo für alle, Brennstoff nur Stufe 1, Strom ab Stufe 2, Dämmung nur Stufe 3
+- [x] **Verteilen verbessert**, auch in den Maschinen: Nichts landet mehr vor einem Ausgang, in dem andere Barren liegen
+- [x] Code: Paket `smelter`, Texturen und Modelle aus `design_smelter.py`. Spieltests `ofen_bau`, `ofen_kohle`, `ofen_strom`, `ofen_verteilen`, `ofen_leitungen`, `ofen_fenster`
+- [x] Übersichtsbild in `docs/bilder/schmelzofen.png` und `_de.png`, für GitHub-Wiki, README und Galerie
+- [x] **Abwärme:** Ein Wärmegenerator daneben zieht dem Ofen Hitze ab, höchstens 20, 30 und 40 FE/t je Stufe. Nur Stufe 1 bringt ein Plus (zahlt mit Kohle), bei 2 und 3 kostet das Nachheizen immer mehr. Spieltest `generator_abwaerme`
+- [x] **Leistung:** 300 Öfen gleichzeitig kosten fast nichts. Leitungen fragen die Nachbarn nur noch nach Redstone, wenn ein Anschluss darauf achtet, und sehen gleichmäßig verteilt nach neuen Geräten
+
+## 1.1.2027 – Upgrades für Maschinen (0.3.0)
+
+- [x] **Drei Upgrades:** Tempo (je 50 % schneller), Fabrik (je eine weitere Reihe) und Stromspar (je 15 % weniger Strom), Rezepte im Montageautomaten. Fabrik höchstens 4 im Mahlwerk und 2 in Presse und Harzpresse, weil die mehr Kraft brauchen; im Montageautomaten passt es nicht
+- [x] **Fenster:** Lasche rechts oben, das Feld klappt neben dem Fenster auf, JEI rückt zur Seite. Knopf zum Verteilen auf alle Reihen. Lämpchen vorn am Block
+- [x] **Durchgebrannte Teile verwerten:** Das Mahlwerk gibt etwa ein Viertel bis ein Drittel des wichtigsten Materials zurück
+- [x] Code: `MachineLane` (eine Reihe), `MachineSplit` (verteilen), `MachineUpgrade`. Spieltests `maschine_reihen`, `maschine_tempo`, `maschine_verteilen`, `maschine_fenster`, `maschine_verwerten`
+
+## 1.1.2027 – Flackernde Blöcke (0.3.0)
+
+- [x] **Kohlegenerator:** Bei vollem Speicher ging er neben einem laufenden Mahlwerk ständig an und aus. Er läuft jetzt drei Sekunden nach, auch die Anzeige im Fenster. Spieltest `generator_ruhig`
+- [x] **Knapper Strom oder kurze Schübe:** Maschinen, Pumpe, Be- und Entlader, Rüstungs-Ladestation und Bahnsteigschiene leuchten kurz nach
+- [x] **Chunk-Anker, Funkgeräte, GPS-Station:** Nach einem Stromausfall starten sie erst mit Vorrat für fünf Sekunden, vorher luden sie Chunks ständig neu (`core/PowerGate`). Spieltest `strom_knapp`
 
 ## 1.1.2027 – Version 0.2.0
 

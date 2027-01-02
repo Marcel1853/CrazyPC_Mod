@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "F": "minecraft:furnace",
+    "K": "crazypc:small_parts",
+    "P": "#c:plates/iron",
+    "T": "minecraft:smooth_stone",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PgP",
+    "1FK",
+    "PTP"
+  ],
+  "result": {
+    "id": "crazypc:smelter_core_1"
+  }
+}

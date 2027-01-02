@@ -6,6 +6,7 @@ import de.marcel1853.crazypc.block.*;
 import de.marcel1853.crazypc.enet.RadioKind;
 import de.marcel1853.crazypc.machine.MachineBlockEntity;
 import de.marcel1853.crazypc.machine.MachineKind;
+import de.marcel1853.crazypc.smelter.SmelterTier;
 import de.marcel1853.crazypc.music.MusicRadioBlockEntity;
 import de.marcel1853.crazypc.netdev.NetDeviceBlockEntity;
 import de.marcel1853.crazypc.netdev.NetDeviceKind;
@@ -63,6 +64,7 @@ final class BlockTips {
         for (String s : List.of("heat_generator", "void_generator"))
             put(s, AmbientGeneratorBlockEntity.CAPACITY, 0, AmbientGeneratorBlockEntity.OUTPUT, AmbientGeneratorBlockEntity.MAX_RATE, "");
         for (MachineKind k : MachineKind.values()) put(k.getSerializedName(), MachineBlockEntity.CAPACITY, MachineBlockEntity.INPUT, 0, 0, k.usage);
+        for (SmelterTier t : SmelterTier.values()) if (!t.burns()) put("smelter_port_" + t.number(), SmelterTier.CAPACITY, SmelterTier.INPUT, 0, 0, t.use + "–" + t.rows * t.use);
         for (String s : List.of("computer", "advanced_computer", "tower")) put(s, ComputerBlockEntity.ENERGY_CAPACITY, 2_000, 0, 0, "");
         put("robot", de.marcel1853.crazypc.robot.RobotBlockEntity.CAPACITY, 2_000, 0, 0, "");
         put("robot_battery", de.marcel1853.crazypc.robot.RobotModule.BATTERY_ENERGY, 0, 0, 0, "");
@@ -84,6 +86,8 @@ final class BlockTips {
         put("power_meter", 0, PowerMeter.MAX, PowerMeter.MAX, 0, "");
         // Diese Geräte bekommen ihren Strom vom angeschlossenen Computer
         for (String s : List.of("microphone", "microphone_stand")) POWER.put(s, new ArrayList<>(List.of(line("bus", "1"))));
+        POWER.put("holo_table", new ArrayList<>(List.of(line("bus", "2"))));
+        POWER.put("holo_projector", new ArrayList<>(List.of(line("bus", "4–19"))));
         Map.of("chat_station", "2", "sensor_station", "3", "player_locker", "1", "expansion_unit", "1", "printer", "1–8", "accelerator", "2–40", "card_reader", "1", "keypad", "1")
                 .forEach((id, use) -> POWER.put(id, new ArrayList<>(List.of(line("bus", use)))));
     }

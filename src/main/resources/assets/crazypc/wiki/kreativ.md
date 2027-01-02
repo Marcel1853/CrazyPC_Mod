@@ -24,7 +24,7 @@ Hinstellen, Rechtsklick, loslegen: Der Kreativ-Computer hat schon alle Teile und
 Die Teile passen auch in jeden anderen Computer und in Server. Sie brauchen selbst keinen Strom, erzeugen keine Wärme und brennen nie durch. Baust du den Kreativ-Computer ab, bleibt sein Speicher mit deinen Dateien liegen. Im Überlebensmodus lässt er sich benutzen, aber nicht abbauen oder ausschlachten.
 
 ## Ausstellung
-`/crazypc showcase` baut eine Ausstellung mit allen Blöcken, Teilen und laufenden Vorführ-Programmen auf. Stell dich dafür auf eine ebene Fläche, am besten in einer Flachwelt: Sie braucht 81 × 151 Blöcke und geht von dir aus nach Norden. **Was dort steht, wird ersetzt.** Nur vor vollen Kisten und Geräten aus Mods fragt der Befehl vorher. Mit `/crazypc showcase force` baut er ohne Nachfrage.
+`/crazypc showcase` baut eine Ausstellung mit allen Blöcken, Teilen und laufenden Vorführ-Programmen auf. Stell dich dafür auf eine ebene Fläche, am besten in einer Flachwelt: Sie braucht 81 × 165 Blöcke und geht von dir aus nach Norden. **Was dort steht, wird ersetzt.** Nur vor vollen Kisten und Geräten aus Mods fragt der Befehl vorher. Mit `/crazypc showcase force` baut er ohne Nachfrage.
 
 Abräumen mit `/crazypc showcase remove confirm`. Dabei verschwindet auch alles, was du dort gebaut hast.
 

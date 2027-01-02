@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -28,18 +27,20 @@ import org.jspecify.annotations.Nullable;
 /** Maschine zur Herstellung von Bauteilen (siehe {@link MachineBlockEntity}); Rechtsklick öffnet das Fenster. */
 public class MachineBlock extends FacingEntityBlock implements ConduitTarget {
     public static final BooleanProperty ON = BooleanProperty.create("on");
+    /** Lämpchen vorn: welche Upgrades stecken drin? */
+    public static final BooleanProperty SPEED = BooleanProperty.create("speed"), FACTORY = BooleanProperty.create("factory"), ECO = BooleanProperty.create("eco");
     public final MachineKind kind;
 
     public MachineBlock(Properties properties, MachineKind kind) {
         super(properties);
         this.kind = kind;
-        registerDefaultState(defaultBlockState().setValue(ON, false));
+        registerDefaultState(defaultBlockState().setValue(ON, false).setValue(SPEED, false).setValue(FACTORY, false).setValue(ECO, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(ON);
+        builder.add(ON, SPEED, FACTORY, ECO);
     }
 
     @Override
@@ -73,10 +74,10 @@ public class MachineBlock extends FacingEntityBlock implements ConduitTarget {
         return true;
     }
 
-    /** Komparator: Füllstand der Plätze, wie bei Truhe und Ofen. */
+    /** Komparator: Füllstand der Plätze, wie bei Truhe und Ofen; Upgrades zählen nicht mit. */
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
-        return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+        return level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be.signal() : 0;
     }
 
     @Override

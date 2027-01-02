@@ -1,0 +1,26 @@
+{
+  "type": "crazypc:assembler",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:small_parts",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:plates/iron",
+      "count": 2
+    },
+    {
+      "ingredient": "#minecraft:wool",
+      "count": 4
+    },
+    {
+      "ingredient": "crazypc:plastic_sheet",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "crazypc:smelter_upgrade_insulation",
+    "count": 1
+  },
+  "time": 160
+}

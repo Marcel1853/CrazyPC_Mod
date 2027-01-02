@@ -4,6 +4,13 @@ Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claud
 
 Stand: 2.1.2027, Version 0.2.0.
 
+## Hologramme (nächstes Update)
+
+- [ ] **Hologramm-Tisch und Hologramm-Beamer** neben einen Computer stellen: Dreht sich der Würfel? Gefallen dir Aussehen und Lichtkegel?
+- [ ] **Beamer** an Wand und Decke setzen: Passt die Richtung, passt der Abstand?
+- [ ] **Beispiele** aus `examples/hologram` starten: Sonnensystem, Uhr, Messwerte
+- [ ] **Blueprint:** Bausteine „Hologramm: Text“ und „Hologramm: Würfel“ ausprobieren
+
 ## Internet für Programme (nächstes Update)
 
 - [ ] **Am PC:** `web` eintippen, danach `web example.com`. Kommt Text?

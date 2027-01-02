@@ -53,6 +53,7 @@ tueren | Keycard and Keypad | crazypc:keycard
 chatgeraet | Chat Device | crazypc:chat_station
 sensorstation | Sensor Station | crazypc:sensor_station
 stromzaehler | Power Meter | crazypc:power_meter
+hologramm | Holograms | crazypc:holo_projector
 lager | Automatic Storage | crazypc:player_locker
 drucker | Printer and Fax | crazypc:printer
 telefon | Phone | crazypc:phone

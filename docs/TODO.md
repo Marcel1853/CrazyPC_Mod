@@ -19,11 +19,10 @@ Name auf Englisch „Building plan“, denn „Blueprint“ heißt in der Mod sc
 
 ## Hologramme (Idee von Marcel, 2.1.2027)
 
-Erst dran, wenn das Beispiel „CrazyPC live“ fertig ist. Vorher mit Marcel klären, welche Form es wird.
+Tisch und Beamer sind fertig, siehe [ERLEDIGT.md](ERLEDIGT.md).
 
-- [ ] Gerät, das Hologramme in die Luft zeichnet: Hologrammtisch oder Hologramm-Beamer, vielleicht beides
-- [ ] Per Programm steuerbar (Lua und Blueprint): Formen, Text, Farben, drehen
-- [ ] Danach auch im Beispiel „CrazyPC live“ zeigen
+- [ ] Auch im Beispiel „CrazyPC live“ zeigen: im Browser malen, in Minecraft schwebt es
+- [ ] In der Ausstellung aufstellen
 
 ## Wartet auf andere
 

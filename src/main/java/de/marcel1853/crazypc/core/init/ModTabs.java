@@ -54,7 +54,7 @@ public final class ModTabs {
                 power_cell generator heat_generator void_generator solar_panel power_meter creative_energy
                 pump radiator tank coolant chunk_anchor""");
         tab("devices", """
-                printer plan_paper phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
+                holo_table holo_projector printer plan_paper phone accelerator chat_station sensor_station player_locker security_block security_card card_reader keypad keycard""");
         tab("suit", "visor_helmet screen_helmet suit_chestplate suit_leggings suit_boots suit_charger suit_night suit_warner suit_scanner suit_magnet suit_shield suit_speed suit_jump suit_locker helmet_screen armor_plate");
         tab("railroad", """
                 rail_switch rail_sensor rail_stop rail_signal rail_crossing ticket_machine ticket_gate

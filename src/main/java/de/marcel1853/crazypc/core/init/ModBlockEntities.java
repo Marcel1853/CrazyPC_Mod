@@ -98,6 +98,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("chat_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.ChatStation::new, ModBlocks.CHAT_STATION.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.SensorStation>> SENSOR_STATION =
             BLOCK_ENTITIES.register("sensor_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.SensorStation::new, ModBlocks.SENSOR_STATION.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.holo.HologramBlockEntity>> HOLOGRAM =
+            BLOCK_ENTITIES.register("hologram", () -> new BlockEntityType<>(de.marcel1853.crazypc.holo.HologramBlockEntity::new, ModBlocks.HOLO_TABLE.get(), ModBlocks.HOLO_PROJECTOR.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PowerMeter>> POWER_METER =
             BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.suit.SuitCharger>> SUIT_CHARGER =

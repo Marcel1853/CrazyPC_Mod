@@ -62,6 +62,23 @@ final class HologramRenderer {
         pose.popPose();
     }
 
+    private static final QuadInstance MINI = look(0xD8FFFFFF);
+    private static final Map<BlockState, List<BakedQuad>> MINIS = new HashMap<>();
+
+    /** Ein Block in einem Hologramm-Gerät, leicht durchsichtig und immer hell. Ohne festes Modell (Truhe, Wasser) ein Würfel. */
+    static void mini(PoseStack pose, SubmitNodeCollector out, BlockState state) {
+        List<BakedQuad> quads = MINIS.computeIfAbsent(state, s -> {
+            List<BakedQuad> q = quads(s, 63);
+            return q.isEmpty() ? quads(net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), 63) : q;
+        });
+        out.submitCustomGeometry(pose, Sheets.translucentBlockItemSheet(), (m, buf) -> quads.forEach(q -> buf.putBakedQuad(m, q, MINI)));
+    }
+
+    /** Neue Texturen: gemerkte Flächen verwerfen. */
+    static void forget() {
+        MINIS.clear();
+    }
+
     static QuadInstance look(int color) {
         QuadInstance q = new QuadInstance();
         for (int i = 0; i < 4; i++) {

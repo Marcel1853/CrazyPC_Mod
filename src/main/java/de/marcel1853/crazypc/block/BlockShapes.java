@@ -80,6 +80,8 @@ public final class BlockShapes {
         add("sensor_station", 3, 0, 3, 13, 1.5, 13, 4, 1.5, 3.25, 12, 8, 12.5, 3.5, 8, 3.5, 12.5, 8.75, 12.5, 7.25, 8.75, 7.25, 8.75, 14, 8.75,
                 2, 12, 7.6, 14, 12.75, 8.4, 7.6, 12, 2, 8.4, 12.75, 14, 0.75, 11.4, 7, 2.75, 13.4, 9, 13.25, 11.4, 7, 15.25, 13.4, 9,
                 7, 11.4, 0.75, 9, 13.4, 2.75, 7, 11.4, 13.25, 9, 13.4, 15.25, 6.5, 14, 6.5, 9.5, 15.5, 9.5, 10, 8.75, 10, 11, 11, 11);
+        add("holo_table", 2, 0, 2, 14, 1.5, 14, 5, 1.5, 5, 11, 10, 11, 0, 10, 0, 16, 13.5, 16);
+        add("holo_projector", 2, 0, 2, 14, 1, 14, 2.5, 1, 2.5, 13.5, 4.5, 13.5, 4.5, 4.5, 4.5, 11.5, 6.5, 11.5, 1.5, 1.5, 4, 14.5, 4, 12, 7, 1.5, 13.5, 9, 3.5, 14.5);
         add("power_meter", 2.5, 0, 2.5, 13.5, 2, 13.5, 3, 2, 3, 13, 11, 13, 3.5, 11, 3.5, 12.5, 12, 12.5, 4.5, 4.5, 0, 11.5, 11, 16, 12, 11, 12, 13, 12.75, 13);
         add("microphone", 3.75, 0, 4.25, 12.25, 1.5, 12.75, 7.25, 1.5, 9.25, 8.75, 6.5, 10.75, 5.25, 6.5, 6.25, 10.75, 7, 11.75, 6.5, 7, 7.5, 9.5, 15, 10.5,
                 5.5, 9.75, 4.9, 10.5, 14.75, 5.1, 7.8, 4.6, 4.8, 8.2, 9.75, 5.2, 7.8, 4.6, 5.2, 8.2, 5, 9.5);
@@ -183,7 +185,27 @@ public final class BlockShapes {
 
     /** Umriss eines Blocks nach Name und Blickrichtung; ohne Eintrag ein voller Block. */
     public static VoxelShape of(BlockState state) {
-        return get(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath(), facing(state));
+        String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        if (!state.hasProperty(BlockStateProperties.ATTACH_FACE)) return get(name, facing(state));
+        return switch (state.getValue(BlockStateProperties.ATTACH_FACE)) {
+            case FLOOR -> get(name, facing(state));
+            case WALL -> get(name + WALL, facing(state));
+            case CEILING -> get(name + CEILING, facing(state).getOpposite());   // kopfüber zeigt vorn nach hinten
+        };
+    }
+
+    private static final String WALL = "/wand", CEILING = "/decke";
+
+    /** Kästen eines Blocks; an der Wand einmal nach vorn gekippt, an der Decke zweimal. */
+    private static double[] boxes(String name) {
+        int cut = name.indexOf('/');
+        double[] b = BOXES.get(cut < 0 ? name : name.substring(0, cut));
+        if (cut < 0 || b == null) return b;
+        double[] out = b.clone();
+        for (int turns = name.endsWith(CEILING) ? 2 : 1; turns > 0; turns--) {
+            for (int i = 0; i < out.length; i += 3) System.arraycopy(turn(out[i], out[i + 1], out[i + 2], Direction.DOWN), 0, out, i, 3);
+        }
+        return out;
     }
 
     static Direction facing(BlockState state) {
@@ -194,7 +216,7 @@ public final class BlockShapes {
     public static VoxelShape get(String name, Direction facing) {
         return CACHE.computeIfAbsent(name, n -> {
             Map<Direction, VoxelShape> all = new EnumMap<>(Direction.class);
-            for (Direction d : Direction.values()) all.put(d, build(BOXES.get(n), d));
+            for (Direction d : Direction.values()) all.put(d, build(boxes(n), d));
             return all;
         }).get(facing);
     }

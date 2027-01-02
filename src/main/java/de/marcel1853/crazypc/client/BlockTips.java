@@ -86,6 +86,8 @@ final class BlockTips {
         put("power_meter", 0, PowerMeter.MAX, PowerMeter.MAX, 0, "");
         // Diese Geräte bekommen ihren Strom vom angeschlossenen Computer
         for (String s : List.of("microphone", "microphone_stand")) POWER.put(s, new ArrayList<>(List.of(line("bus", "1"))));
+        POWER.put("holo_table", new ArrayList<>(List.of(line("bus", "2"))));
+        POWER.put("holo_projector", new ArrayList<>(List.of(line("bus", "4–19"))));
         Map.of("chat_station", "2", "sensor_station", "3", "player_locker", "1", "expansion_unit", "1", "printer", "1–8", "accelerator", "2–40", "card_reader", "1", "keypad", "1")
                 .forEach((id, use) -> POWER.put(id, new ArrayList<>(List.of(line("bus", use)))));
     }

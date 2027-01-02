@@ -25,6 +25,7 @@ public final class ModNetwork {
         // Server → Client (Handler werden im Client registriert, siehe ClientSetup)
         r.playToClient(TerminalPayload.TYPE, TerminalPayload.CODEC);
         r.playToClient(MonitorPayload.TYPE, MonitorPayload.CODEC);
+        r.playToClient(de.marcel1853.crazypc.holo.HoloPayload.TYPE, de.marcel1853.crazypc.holo.HoloPayload.CODEC);
         r.playToClient(FsResponsePayload.TYPE, FsResponsePayload.CODEC);
         r.playToClient(KeyboardPayload.TYPE, KeyboardPayload.CODEC);
         r.playToClient(ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);

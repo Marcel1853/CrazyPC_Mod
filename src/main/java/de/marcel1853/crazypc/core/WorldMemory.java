@@ -20,6 +20,7 @@ import de.marcel1853.crazypc.train.StationRail;
 import de.marcel1853.crazypc.train.Train;
 import de.marcel1853.crazypc.train.TrainControl;
 import de.marcel1853.crazypc.world.BlockPeripheral;
+import de.marcel1853.crazypc.web.WebRules;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
@@ -54,6 +55,8 @@ public final class WorldMemory {
         RailSignal.forgetAll();
         BlockPeripheral.forgetAll();
         PlanStore.forgetAll();
+        WebRules.forgetAll();
+        de.marcel1853.crazypc.computer.FileAuthors.forgetAll();
         PlanUploads.forgetAll();
         PlanDownloads.forgetAll();
         de.marcel1853.crazypc.suit.SuitSession.forgetAll();

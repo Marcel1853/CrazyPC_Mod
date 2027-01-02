@@ -35,6 +35,9 @@ public abstract class ComputerIO {
     /** Musik über angeschlossene Boxen. */
     public final de.marcel1853.crazypc.music.MusicPlayer music = new de.marcel1853.crazypc.music.MusicPlayer((Computer) this);
 
+    /** Wessen Programme hier laufen und ob sie ins Internet dürfen. */
+    public final de.marcel1853.crazypc.web.WebTrust trust = new de.marcel1853.crazypc.web.WebTrust((Computer) this);
+
     /** Alle Geräte an den Seiten und am Kabel. */
     public java.util.Collection<Peripheral> attachedPeripherals() {
         return peripherals.values();

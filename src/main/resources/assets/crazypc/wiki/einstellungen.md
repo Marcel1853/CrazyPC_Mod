@@ -20,7 +20,8 @@ Gilt für alle in der Welt. Ansehen kann das jeder, ändern dürfen nur Betreibe
 | Geräte | [Funkgeräte](funk) halten Chunks geladen, wie viele je Spieler, Reichweite der Stationen, Nachrichten an alle |
 | Rüstung | gesperrte [Module](ruestung): night, warner, scanner, magnet, shield, speed, jump, glider, locker |
 | Züge (Beta) | [elektrische Züge](zuege) an oder aus. Aus heißt: keine Rezepte, nirgends aufgelistet, Züge in der Welt bleiben stehen |
-| Internet | Herunterladen erlaubt, größte Datei, erlaubte Seiten |
+| Internet | Internet erlaubt, größte Datei, erlaubte Seiten zum Herunterladen |
+| Eigene Anfragen | wer mit Programmen [ins Internet](web) darf, wohin und wie oft |
 
 Bei Listen tippst du den Namen ein und klickst auf **Hinzufügen**. Das × nimmt einen Eintrag wieder heraus.
 

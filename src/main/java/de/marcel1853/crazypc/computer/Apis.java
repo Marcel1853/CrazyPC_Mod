@@ -37,6 +37,8 @@ public final class Apis {
         G.put("gpu", GpuApi.create(c));
         G.put("network", NetworkApi.create(c));
         G.put("http", HttpApi.create(c));
+        L.onLoad = c.trust::load;
+        G.put("web", de.marcel1853.crazypc.web.WebApi.create(c));
         G.put("music", MusicApi.create(c));
         G.put("unicode", Unicode.create());
         G.put("broadcast", de.marcel1853.crazypc.enet.BroadcastApi.create(c));

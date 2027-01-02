@@ -53,6 +53,7 @@ public final class FsNetwork {
             reply(player, p, path, false, tr("Der Computer ist aus."), List.of());
             return;
         }
+        if (!reads) c.trust.operated(player);
         try {
             switch (p.op()) {
                 case FsRequestPayload.LIST -> reply(player, p, path, true, "", list(fs, path));
@@ -130,7 +131,10 @@ public final class FsNetwork {
                     FileSystem fs = c.fileSystem();
                     if (problem == null && (!c.isOn() || fs == null)) problem = tr("Der Computer ist aus.");
                     if (problem == null && fs.exists(target)) problem = tr("Gibt es schon: ") + "/" + target;
-                    if (problem == null) fs.write(target, text, false);
+                    if (problem == null) {
+                        c.trust.operated(player);
+                        fs.write(target, text, false);
+                    }
                 } catch (LuaError e) {
                     problem = e.getMessage();
                 }

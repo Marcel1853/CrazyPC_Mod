@@ -167,6 +167,11 @@ public final class LocoComputer implements ComputerHost, ProgramHost {
     // ------------------------------------------------------------------ Rechner
 
     @Override
+    public de.marcel1853.crazypc.security.PlayerRef placedBy() {
+        return loco.owner();
+    }
+
+    @Override
     public ProgramHost program() {
         return this;
     }

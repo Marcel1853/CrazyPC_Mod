@@ -103,6 +103,9 @@ public class LuaState {
     // Laden von Quelltext
     // ------------------------------------------------------------------
 
+    /** Prüft Programmtexte, die ein Programm laden will; ein Fehler verhindert das Laden. */
+    public java.util.function.@org.jspecify.annotations.Nullable BiConsumer<String, LuaTable> onLoad;
+
     public LuaFunction load(String source, String chunkName, LuaTable env) {
         Ast.Proto p = new Parser(source, chunkName).parseChunk();
         return new Ast.Closure(p, new Ast.Cell[0], env != null ? env : globals);

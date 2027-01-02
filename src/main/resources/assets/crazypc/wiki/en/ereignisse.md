@@ -28,6 +28,7 @@ With a name it waits for a specific one: `os.pullEvent("key")`.
 | `network_message` | a [message](network) arrived – with sender, message, protocol and whether it was encrypted |
 | `enet_message` | a [radio message](enet) arrived – with sender, message and protocol |
 | `broadcast_message` | a [broadcast](broadcast) arrived – with frequency, data, signal and sender |
+| `web_answer`, `web_message`, `web_open`, `web_closed` | answer or message from the [internet](web) |
 | `music_end` | a song has ended – with the file name, see [music](music) |
 | `music_signal` | the song changed while receiving – with frequency and title (`nil` = no station), see [music](music) |
 | `chat` | a player nearby has written something – with player, text and whether it was secret, see [Chat Device](chatgeraet) |

@@ -91,6 +91,8 @@ public final class ModNetwork {
             return;
         }
         if (!be.isViewer(player) || !de.marcel1853.crazypc.security.Security.allowed(player, p.pos())) return;
+        boolean passive = p.action() == ComputerActionPayload.KEY_UP || p.action() == ComputerActionPayload.MOUSE_UP || p.action() == ComputerActionPayload.SHUTDOWN;
+        if (!passive) c.trust.operated(player);
         switch (p.action()) {
             case ComputerActionPayload.KEY -> c.queueEvent("key", (double) p.a(), p.b() == 1);
             case ComputerActionPayload.KEY_UP -> c.queueEvent("key_up", (double) p.a());

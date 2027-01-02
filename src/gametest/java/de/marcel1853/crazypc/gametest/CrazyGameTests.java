@@ -165,6 +165,11 @@ public final class CrazyGameTests {
             add(r, "kreativ_computer", BootTests::kreativ);
             add(r, "farbadapter", ConnectorTests::adapter);
             add(r, "internet", WebTests::internet);
+            add(r, "web_regeln", WebRequestTests::rules);
+            add(r, "web_anfragen", WebRequestTests::requests);
+            add(r, "web_befehl", WebUserTests::command);
+            add(r, "web_gast", WebUserTests::guest);
+            add(r, "web_fremd", WebUserTests::foreign);
             add(r, "uhr", ClockTests::uhr);
             add(r, "lua_bibliotheken", LibraryTests::bibliotheken);
             add(r, "lua_sprache", ReviewTests::sprache);
@@ -269,6 +274,7 @@ public final class CrazyGameTests {
         add(r, "programm_demos", ProgramMediaTests::demos);
         add(r, "programm_scherze", ProgramMediaTests::scherze);
         add(r, "internet_echt", WebTests::real);
+        add(r, "web_echt", WebRequestTests::real);
         add(r, "leistung", LoadTest::run);
         add(r, "leistung_wand", WallLoadTest::run);
         add(r, "monitor_sync", MonitorSyncTests::sync);

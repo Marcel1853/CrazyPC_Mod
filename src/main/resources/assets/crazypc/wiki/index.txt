@@ -77,6 +77,7 @@ term | term – Bildschirm | crazypc:monitor
 fs | fs – Dateien | crazypc:usb_stick_2
 ereignisse | Ereignisse | crazypc:keyboard
 peripherie | Peripherie | crazypc:speaker
+web | web – Internet | crazypc:radio_modem
 network | network – Nachrichten | crazypc:network_cable_blue
 enet | enet – Funknachrichten | crazypc:radio_modem
 broadcast | broadcast – Bilder und Daten | crazypc:radio_antenna

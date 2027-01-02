@@ -28,6 +28,7 @@ Mit einem Namen wartet es gezielt: `os.pullEvent("key")`.
 | `network_message` | eine [Nachricht](network) ist angekommen – mit Absender, Nachricht, Protokoll und ob sie verschlüsselt war |
 | `enet_message` | eine [Funknachricht](enet) ist angekommen – mit Absender, Nachricht und Protokoll |
 | `broadcast_message` | eine [Sendung](broadcast) ist angekommen – mit Frequenz, Daten, Signal und Absender |
+| `web_answer`, `web_message`, `web_open`, `web_closed` | Antwort oder Nachricht aus dem [Internet](web) |
 | `music_end` | ein Lied ist zu Ende – mit dem Dateinamen, siehe [music](music) |
 | `music_signal` | beim Empfang hat das Lied gewechselt – mit Frequenz und Titel (`nil` = kein Sender), siehe [music](music) |
 | `chat` | ein Spieler hat in der Nähe geschrieben – mit Spieler, Text und ob es geheim war, siehe [Chat-Gerät](chatgeraet) |

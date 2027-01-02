@@ -5,6 +5,7 @@ import static de.marcel1853.crazypc.Lang.tr;
 import de.marcel1853.crazypc.computer.DirMount;
 import de.marcel1853.crazypc.computer.FileSystem;
 import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.security.PlayerRef;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -80,6 +81,19 @@ public final class PoolMount implements FileSystem.Mount {
     public synchronized java.nio.file.@Nullable Path realPath(String path) {
         DirMount d = holder(path);
         return d == null ? null : d.realPath(path);
+    }
+
+    @Override
+    public synchronized @Nullable PlayerRef author(String path) {
+        DirMount d = holder(path);
+        return d == null ? null : d.author(path);
+    }
+
+    /** Vor dem Schreiben gibt es die Datei noch nicht: Dann bekommen alle Platten den Vermerk. */
+    @Override
+    public synchronized void setAuthor(String path, PlayerRef who) {
+        DirMount at = holder(path);
+        for (DirMount d : at == null ? disks : List.of(at)) d.setAuthor(path, who);
     }
 
     @Override

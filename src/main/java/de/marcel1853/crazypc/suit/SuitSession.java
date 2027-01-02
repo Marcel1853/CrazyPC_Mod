@@ -227,6 +227,11 @@ public final class SuitSession implements ComputerHost, ProgramHost {
     // ------------------------------------------------------------------ ProgramHost
 
     @Override
+    public de.marcel1853.crazypc.security.PlayerRef placedBy() {
+        return de.marcel1853.crazypc.security.PlayerRef.of(player);
+    }
+
+    @Override
     public Terminal screen() {
         return screen;
     }

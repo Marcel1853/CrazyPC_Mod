@@ -38,6 +38,8 @@ Add-on mods can bring more languages. CrazyOS tells them apart by the **file ext
 
 The address can be a Pastebin code, a GitHub page or simply `user/project/file.lua`. In the **Files** app the **Import** button does the same. Lua has `http.get(address)`; it returns a handle with `readAll()` and `readLine()`, or `nil` and the reason.
 
+Your own programs can also ask any website, see [web](web).
+
 > Note: Programs from others only run on your computer in the game, but can change files there. Programs that need parts of CC:Tweaked that don't exist here won't run. Whoever runs the server sets the allowed sites in the configuration.
 
 ## System

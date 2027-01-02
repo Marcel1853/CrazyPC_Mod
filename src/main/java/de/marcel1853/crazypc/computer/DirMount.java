@@ -48,6 +48,20 @@ public final class DirMount implements FileSystem.Mount {
         return real(path);
     }
 
+    FileAuthors authors() {
+        return FileAuthors.of(root);
+    }
+
+    @Override
+    public de.marcel1853.crazypc.security.@org.jspecify.annotations.Nullable PlayerRef author(String path) {
+        return readOnly ? null : authors().get(path);
+    }
+
+    @Override
+    public void setAuthor(String path, de.marcel1853.crazypc.security.PlayerRef who) {
+        if (!readOnly) authors().set(path, who);
+    }
+
     private void checkWrite(String path) {
         if (readOnly) throw new LuaError("/" + path + tr(": Nur lesbar"));
     }
@@ -209,6 +223,7 @@ public final class DirMount implements FileSystem.Mount {
             Path p = real(to);
             Files.createDirectories(p.getParent());
             Files.move(real(from), p);
+            authors().move(from, to);
             return true;
         } catch (IOException e) {
             throw new LuaError("/" + to + tr(": Schreibfehler"));
@@ -227,6 +242,7 @@ public final class DirMount implements FileSystem.Mount {
             throw new LuaError("/" + path + tr(": Löschen fehlgeschlagen"));
         }
         used = -1;
+        authors().remove(path);
     }
 
     @Override

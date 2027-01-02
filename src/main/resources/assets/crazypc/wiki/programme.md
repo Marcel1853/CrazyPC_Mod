@@ -38,6 +38,8 @@ Zusatzmods können weitere Sprachen mitbringen. Welche es ist, erkennt CrazyOS a
 
 Als Adresse geht ein Pastebin-Code, eine GitHub-Seite oder kurz `nutzer/projekt/datei.lua`. In der App **Dateien** macht der Knopf **Importieren** dasselbe. In Lua gibt es `http.get(adresse)`; zurück kommt ein Griff mit `readAll()` und `readLine()` oder `nil` und der Grund.
 
+Eigene Programme können auch beliebige Internetseiten fragen, siehe [web](web).
+
 > Hinweis: Fremde Programme laufen nur auf deinem Computer im Spiel, können dort aber Dateien ändern. Programme, die Teile von CC:Tweaked brauchen, die es hier nicht gibt, laufen nicht. Wer den Server betreibt, legt in der Konfiguration fest, welche Seiten erlaubt sind.
 
 ## System

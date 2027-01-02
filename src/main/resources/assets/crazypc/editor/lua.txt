@@ -409,6 +409,18 @@ getMaxSpeakers()||so viele Lautsprecher schafft die Karte|speakers this card can
 get(adresse)|get(address)|Text aus dem Internet holen|fetch text from the internet
 checkURL(adresse)|checkURL(address)|ist die Adresse erlaubt?|is the address allowed?
 resolve(adresse)|resolve(address)|Adresse des Rohtexts finden|find the address of the raw text
+[web]
+get(adresse, einstellungen)|get(address, options)|Internetseite abrufen: Antwort mit ok, code, text, headers, json()|call a website: answer with ok, code, text, headers, json()
+send(adresse, daten, einstellungen)|send(address, data, options)|Daten schicken, Tabellen als JSON|send data, tables as JSON
+save(adresse, datei)|save(address, file)|Antwort als Datei speichern|save the answer as a file
+start(adresse, einstellungen)|start(address, options)|anfragen ohne zu warten, danach Ereignis web_answer|ask without waiting, then event web_answer
+answer(nummer)|answer(id)|Antwort abholen, false = noch unterwegs|collect an answer, false = still on its way
+connect(adresse, kopffelder)|connect(address, headers)|Dauerverbindung: send, receive, isOpen, close|permanent connection: send, receive, isOpen, close
+allowed(adresse)|allowed(address)|darf dieser Computer das? sonst der Grund|may this computer do that? otherwise the reason
+guest()||Name des Spielers ohne Erlaubnis, der gerade tippt, sonst nil|name of the player without permission who is typing, otherwise nil
+left()||freie Anfragen in dieser Minute|requests left in this minute
+link(adresse, werte)|link(address, values)|Werte an eine Adresse hängen|add values to an address
+encode(text)||Text für eine Adresse umschreiben|encode text for an address
 [unicode]
 width(text)||Breite in Feldern, Emojis zählen doppelt|width in cells, emojis count twice
 len(text)||Zahl der Zeichen|number of characters
@@ -799,6 +811,10 @@ mouse_drag||mit der Maus gezogen|mouse dragged
 mouse_scroll||Mausrad: Richtung, x, y|mouse wheel: direction, x, y
 monitor_touch||Monitor berührt: Seite, x, y|monitor touched: side, x, y
 monitor_resize||Monitor hat eine neue Größe|monitor changed size
+web_answer||Antwort aus dem Internet: Nummer, geklappt?|answer from the internet: number, success?
+web_message||Dauerverbindung: Nachricht da, Nummer|permanent connection: message there, number
+web_open||Dauerverbindung steht: Nummer|permanent connection is open: number
+web_closed||Dauerverbindung ist zu: Nummer, Grund|permanent connection closed: number, reason
 suit_key||Rüstung: Taste gedrückt, Nummer 1 bis 6|armor: key pressed, number 1 to 6
 suit_key_up||Rüstung: Taste losgelassen, Nummer|armor: key released, number
 suit_hurt||Rüstung: Treffer, Höhe des Schadens|armor: hit, amount of damage

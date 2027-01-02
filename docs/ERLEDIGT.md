@@ -4,7 +4,16 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 > Legende: [x] fertig · [~] eingebaut und meist automatisch getestet, aber nicht jede Einzelheit im Spiel angesehen
 
-Stand: 1.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
+
+## 2.1.2027 – Internet für eigene Programme (nächstes Update)
+
+- [x] **Lua-API `web`:** Seiten abrufen, Daten schicken, als Datei speichern, mehrere Anfragen gleichzeitig, Dauerverbindungen (WebSocket). Dazu Befehl `web`, zwei Blueprint-Knoten, Editor-Vorschläge, Wiki-Seite
+- [x] **Wer darf:** anfangs nur Betreiber und der Einzelspieler, weitere Spieler über eine Liste. Es zählt, wer den Computer gesetzt hat, egal wer gerade tippt (auch ein Betreiber ändert daran nichts)
+- [x] **Gäste am Computer:** Sie machen nichts kaputt und bekommen nichts. Sobald ein Programm im Internet war, sind Programme und Autostart für sie schreibgeschützt, und ihre eigenen starten dort nicht. Vorher sperrt ein Gastprogramm das Internet bis zum Neustart. Dafür merkt sich jedes Laufwerk, wer eine Datei zuletzt geschrieben hat (`crazypc/authors/`)
+- [x] **Schutz:** nur https und wss, Heimnetz und eigener Server immer gesperrt (auch nach Weiterleitung), Grenzen für Zahl, Größe und Zeit, Kopffelder gehen nie an eine fremde Seite
+- [x] **Einstellungen** Seite „Eigene Anfragen“ und `/crazypc web off|on|listed|everyone|add|remove`
+- [~] Einstellungsseite und Meldungen des Befehls noch nicht im Spiel angesehen
 
 ## 1.1.2027 – Schmelzofen in drei Stufen (nächstes Update)
 

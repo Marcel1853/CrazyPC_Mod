@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "crazypc:web_gast",
+  "environment": "crazypc:web",
+  "structure": "crazypc:test_area",
+  "max_ticks": 12000
+}

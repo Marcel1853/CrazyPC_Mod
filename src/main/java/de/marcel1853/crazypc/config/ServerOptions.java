@@ -11,6 +11,7 @@ import java.util.Map;
 /** Alle Spielregeln aus {@link CrazyConfig}, die ein Betreiber im Einstellungsfenster ändern kann. Werte reisen als Text. */
 public final class ServerOptions {
     private static final int MAX_LINES = 200;
+    private static final String HOST = "[A-Za-z0-9]([A-Za-z0-9.-]{0,98}[A-Za-z0-9])?";
 
     public enum Kind { SWITCH, NUMBER, LIST }
 
@@ -43,7 +44,16 @@ public final class ServerOptions {
         add(m, "trainsEnabled", CrazyConfig.TRAINS);
         add(m, "enabled", CrazyConfig.INTERNET);
         add(m, "maxKilobytes", CrazyConfig.INTERNET_SIZE, 1, 8192);
-        add(m, "allowedHosts", CrazyConfig.INTERNET_HOSTS, "[A-Za-z0-9]([A-Za-z0-9.-]{0,98}[A-Za-z0-9])?");
+        add(m, "allowedHosts", CrazyConfig.INTERNET_HOSTS, HOST);
+        add(m, "webEnabled", WebConfig.ENABLED);
+        add(m, "webOnlyListed", WebConfig.LISTED);
+        add(m, "webPlayers", WebConfig.PLAYERS, "[A-Za-z0-9_]{1,16}");
+        add(m, "webPerMinute", WebConfig.PER_MINUTE, 1, 1000);
+        add(m, "webUploadKilobytes", WebConfig.UPLOAD, 1, 2048);
+        add(m, "webConnections", WebConfig.LINKS, 0, 8);
+        add(m, "webOnlyHosts", WebConfig.ONLY, HOST);
+        add(m, "webBlockedHosts", WebConfig.BLOCKED, HOST);
+        add(m, "webLog", WebConfig.LOG);
         ALL = Collections.unmodifiableMap(m);
     }
 

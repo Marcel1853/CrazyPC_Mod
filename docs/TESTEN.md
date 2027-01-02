@@ -2,7 +2,13 @@
 
 Zum Abhaken beim Spielen. Fällt etwas auf, einfach darunterschreiben oder Claude sagen; daraus wird ein Punkt in [TODO.md](TODO.md).
 
-Stand: 1.1.2027, Version 0.2.0.
+Stand: 2.1.2027, Version 0.2.0.
+
+## Internet für Programme (nächstes Update)
+
+- [ ] **Am PC:** `web` eintippen, danach `web example.com`. Kommt Text?
+- [ ] **Einstellungen**, Seite „Eigene Anfragen“: Ist alles verständlich?
+- [ ] **Zweiter Spieler:** darf er erst nach `/crazypc web add <Name>`? Läuft dein Internet-Programm weiter, wenn er an deinen PC geht, und kann er es wirklich nicht ändern?
 
 ## Züge (Beta, neu in 0.1.0)
 

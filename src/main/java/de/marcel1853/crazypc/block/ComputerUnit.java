@@ -8,9 +8,11 @@ import de.marcel1853.crazypc.computer.Hardware;
 import de.marcel1853.crazypc.computer.Interfaces;
 import de.marcel1853.crazypc.computer.Ids;
 import de.marcel1853.crazypc.computer.PartKind;
+import de.marcel1853.crazypc.conduit.WiredNetworks;
 import de.marcel1853.crazypc.config.CrazyConfig;
 import de.marcel1853.crazypc.expansion.ExpansionUnit;
 import de.marcel1853.crazypc.item.PartItem;
+import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.security.Security;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -99,33 +101,28 @@ public final class ComputerUnit implements ComputerHost {
     }
 
     @Override
-    public @Nullable Level getLevel() {
-        return owner.ownerLevel();
+    public PlayerRef placedBy() {
+        return owner instanceof WiredNetworks.ComputerContainer cc ? cc.netOwner() : PlayerRef.NONE;
     }
 
     @Override
-    public BlockPos getBlockPos() {
-        return owner.ownerPos();
-    }
+    public @Nullable Level getLevel() { return owner.ownerLevel(); }
 
     @Override
-    public Direction getFacing() {
-        return owner.ownerFacing();
-    }
+    public BlockPos getBlockPos() { return owner.ownerPos(); }
 
     @Override
-    public int getComputerId() {
-        return computerId;
-    }
+    public Direction getFacing() { return owner.ownerFacing(); }
+
+    @Override
+    public int getComputerId() { return computerId; }
 
     public void setComputerId(int id) {
         computerId = id;
     }
 
     @Override
-    public @Nullable String getLabel() {
-        return label;
-    }
+    public @Nullable String getLabel() { return label; }
 
     @Override
     public void setLabel(@Nullable String label) {
@@ -139,18 +136,14 @@ public final class ComputerUnit implements ComputerHost {
     }
 
     @Override
-    public double getTemperature() {
-        return temperature;
-    }
+    public double getTemperature() { return temperature; }
 
     public void setTemperature(double celsius) {
         temperature = celsius;
     }
 
     @Override
-    public int getEnergyStored() {
-        return owner.energy().getAmountAsInt();
-    }
+    public int getEnergyStored() { return owner.energy().getAmountAsInt(); }
 
     @Override
     public int getEnergyCapacity() {

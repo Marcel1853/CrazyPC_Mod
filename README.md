@@ -69,5 +69,8 @@ The mod file ends up in `build/libs`. Each Minecraft version has its own branch;
 ## For mod developers
 Other mods can add programming languages, Lua libraries, programs and commands for any block, modpacks can use KubeJS scripts. See the [guide](docs/MOD_API.md) and the [example mod](docs/beispiel-mod).
 
+## Example: connect Minecraft and your browser
+[CrazyPC live](examples/web-live/README.md) shows what programs can do with the internet: switch lamps from the browser, draw together, play the piano, fetch the weather. The internet feature arrives with the next version after 0.2.0.
+
 ## License
 All rights reserved, see [LICENSE](LICENSE). Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.

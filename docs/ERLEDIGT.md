@@ -13,6 +13,7 @@ Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren E
 - [x] **Gäste am Computer:** Sie machen nichts kaputt und bekommen nichts. Sobald ein Programm im Internet war, sind Programme und Autostart für sie schreibgeschützt, und ihre eigenen starten dort nicht. Vorher sperrt ein Gastprogramm das Internet bis zum Neustart. Dafür merkt sich jedes Laufwerk, wer eine Datei zuletzt geschrieben hat (`crazypc/authors/`)
 - [x] **Schutz:** nur https und wss, Heimnetz und eigener Server immer gesperrt (auch nach Weiterleitung), Grenzen für Zahl, Größe und Zeit, Kopffelder gehen nie an eine fremde Seite
 - [x] **Einstellungen** Seite „Eigene Anfragen“ und `/crazypc web off|on|listed|everyone|add|remove`
+- [x] **Beispiel „CrazyPC live“** (`examples/web-live`): Browserseite, kleiner Server mit Schlüssel und Tunnel, Lua-Programm. Lampen, Text, Malen, Klavier, Wetter, Messwerte; im Wiki und in beiden READMEs erwähnt. In beiden Versionen im Spiel geprüft, auch ohne Monitor
 - [~] Einstellungsseite und Meldungen des Befehls noch nicht im Spiel angesehen
 
 ## 1.1.2027 – Schmelzofen in drei Stufen (nächstes Update)

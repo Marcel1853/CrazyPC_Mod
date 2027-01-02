@@ -7,6 +7,7 @@ Stand: 2.1.2027, Version 0.2.0.
 ## Internet für Programme (nächstes Update)
 
 - [ ] **Am PC:** `web` eintippen, danach `web example.com`. Kommt Text?
+- [ ] **Beispiel „CrazyPC live“:** nach der Anleitung in `examples/web-live` starten. Klingt das Klavier im Spiel gut? Ist die Anleitung verständlich?
 - [ ] **Einstellungen**, Seite „Eigene Anfragen“: Ist alles verständlich?
 - [ ] **Zweiter Spieler:** darf er erst nach `/crazypc web add <Name>`? Läuft dein Internet-Programm weiter, wenn er an deinen PC geht, und kann er es wirklich nicht ändern?
 

@@ -6,7 +6,7 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
-## 2.1.2027 – Hologramme (nächstes Update)
+## 2.1.2027 – Hologramme (0.3.0)
 
 - [x] **Zwei Geräte:** Hologramm-Tisch (bis 1 Block) und Hologramm-Beamer (bis 16 Blöcke groß, bis 12 Blöcke entfernt, mit Lichtkegel). Fenster mit an/aus, Größe, Abstand, Drehung und Leeren
 - [x] **Beamer an Boden, Wand und Decke:** die angeklickte Fläche entscheidet, der Inhalt bleibt aufrecht
@@ -18,14 +18,14 @@ Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren E
 - [x] **Ausstellung:** Stand „Hologramme“ mit Sonnensystem, Messwerten an der Decke, Uhr und Haus aus Blöcken. Die Ausstellung braucht jetzt 81 × 165 Blöcke
 - [x] **Ausstellung, Schmelzofen:** alle drei Stufen arbeiten, dazu Wärmegenerator, Bildschirm mit Hitze und Reihen, Fässer zum Nachbauen
 
-## 2.1.2027 – Alle Blueprint-Bausteine ausprobiert (nächstes Update)
+## 2.1.2027 – Alle Blueprint-Bausteine ausprobiert (0.3.0)
 
 - [x] **Jeder Baustein läuft im Spieltest einmal wirklich**, mit jeder Auswahlmöglichkeit und am echten Gerät. Ein neuer Baustein ohne Probe lässt den Test `baustein_alle` durchfallen
 - [x] **Fehler behoben:** „Rechnen“ mit ^ und einer negativen Zahl hatte das falsche Vorzeichen (−2 hoch 2 ergab −4)
 - [x] **Server stürzt nicht mehr ab**, wenn ein Spieler ohne die passende Netzwerkverbindung neben einem Monitor oder Hologramm steht
 - [~] Nur nachgestellt: GPS-Position, Internet-Abrufe und die zwei Bausteine für Kraftwerke der Mod Powah. Im Blueprint-Editor selbst nicht von Hand geklickt
 
-## 2.1.2027 – Internet für eigene Programme (nächstes Update)
+## 2.1.2027 – Internet für eigene Programme (0.3.0)
 
 - [x] **Lua-API `web`:** Seiten abrufen, Daten schicken, als Datei speichern, mehrere Anfragen gleichzeitig, Dauerverbindungen (WebSocket). Dazu Befehl `web`, zwei Blueprint-Knoten, Editor-Vorschläge, Wiki-Seite
 - [x] **Wer darf:** anfangs nur Betreiber und der Einzelspieler, weitere Spieler über eine Liste. Es zählt, wer den Computer gesetzt hat, egal wer gerade tippt (auch ein Betreiber ändert daran nichts)
@@ -35,7 +35,7 @@ Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren E
 - [x] **Beispiel „CrazyPC live“** (`examples/web-live`): Browserseite, kleiner Server mit Schlüssel und Tunnel, Lua-Programm. Lampen, Text, Malen, Klavier, Wetter, Messwerte; im Wiki und in beiden READMEs erwähnt. In beiden Versionen im Spiel geprüft, auch ohne Monitor
 - [~] Einstellungsseite und Meldungen des Befehls noch nicht im Spiel angesehen
 
-## 1.1.2027 – Schmelzofen in drei Stufen (nächstes Update)
+## 1.1.2027 – Schmelzofen in drei Stufen (0.3.0)
 
 - [x] **Aufbau:** 2 × 2 × 2 aus Ofenkern, sechs Wänden und einem Anschluss, je Stufe eigene Blöcke. Stufe 1 geht auch ohne Anschluss
 - [x] **Stufen:** 2, 4 und 6 Reihen mit 10, 5 und 3 Sekunden je Stück. Stufe 1 verbrennt Kohle (ein Stück reicht für acht wie im Ofen), 2 und 3 heizen mit Strom auf und schmelzen auch Titan. Keine doppelten Barren, das bleibt Sache des Mahlwerks
@@ -47,14 +47,14 @@ Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren E
 - [x] **Abwärme:** Ein Wärmegenerator daneben zieht dem Ofen Hitze ab, höchstens 20, 30 und 40 FE/t je Stufe. Nur Stufe 1 bringt ein Plus (zahlt mit Kohle), bei 2 und 3 kostet das Nachheizen immer mehr. Spieltest `generator_abwaerme`
 - [x] **Leistung:** 300 Öfen gleichzeitig kosten fast nichts. Leitungen fragen die Nachbarn nur noch nach Redstone, wenn ein Anschluss darauf achtet, und sehen gleichmäßig verteilt nach neuen Geräten
 
-## 1.1.2027 – Upgrades für Maschinen (nächstes Update)
+## 1.1.2027 – Upgrades für Maschinen (0.3.0)
 
 - [x] **Drei Upgrades:** Tempo (je 50 % schneller), Fabrik (je eine weitere Reihe) und Stromspar (je 15 % weniger Strom), Rezepte im Montageautomaten. Fabrik höchstens 4 im Mahlwerk und 2 in Presse und Harzpresse, weil die mehr Kraft brauchen; im Montageautomaten passt es nicht
 - [x] **Fenster:** Lasche rechts oben, das Feld klappt neben dem Fenster auf, JEI rückt zur Seite. Knopf zum Verteilen auf alle Reihen. Lämpchen vorn am Block
 - [x] **Durchgebrannte Teile verwerten:** Das Mahlwerk gibt etwa ein Viertel bis ein Drittel des wichtigsten Materials zurück
 - [x] Code: `MachineLane` (eine Reihe), `MachineSplit` (verteilen), `MachineUpgrade`. Spieltests `maschine_reihen`, `maschine_tempo`, `maschine_verteilen`, `maschine_fenster`, `maschine_verwerten`
 
-## 1.1.2027 – Flackernde Blöcke (nächstes Update)
+## 1.1.2027 – Flackernde Blöcke (0.3.0)
 
 - [x] **Kohlegenerator:** Bei vollem Speicher ging er neben einem laufenden Mahlwerk ständig an und aus. Er läuft jetzt drei Sekunden nach, auch die Anzeige im Fenster. Spieltest `generator_ruhig`
 - [x] **Knapper Strom oder kurze Schübe:** Maschinen, Pumpe, Be- und Entlader, Rüstungs-Ladestation und Bahnsteigschiene leuchten kurz nach

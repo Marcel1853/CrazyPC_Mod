@@ -61,6 +61,69 @@ def conduit_upgrade(tier):
     return outline(img)
 
 
+def machine_upgrade(ramp):
+    """Einschub für Maschinen: Stahlrahmen mit Griff, dunkles Feld, farbiger Streifen und Kontakte; das Zeichen kommt dazu."""
+    img = new()
+    rect(img, 10, 1, 21, 2, ALU[4]); rect(img, 10, 3, 11, 5, ALU[2]); rect(img, 20, 3, 21, 5, ALU[1])
+    rect(img, 4, 5, 27, 27, ALU[2]); bevel(img, 4, 5, 27, 27, ALU)
+    rect(img, 7, 8, 24, 22, GRAPHITE[0]); bevel(img, 7, 8, 24, 22, GRAPHITE, inset=True)
+    rect(img, 7, 24, 24, 24, ramp[4]); rect(img, 7, 25, 24, 25, ramp[3])
+    for x in range(8, 24, 3):                                               # Kontakte
+        rect(img, x, 28, x + 1, 29, (220, 176, 60))
+    return img
+
+
+def upgrade_speed():
+    """Zwei Pfeile nach rechts."""
+    img = machine_upgrade(ORANGE)
+    for left in (9, 16):
+        for k in range(6):
+            for y in (15 - k, 15 + k):
+                for d in range(3):
+                    px(img, left + 5 - k + d, y, ORANGE[4] if d == 2 else ORANGE[3])
+    return outline(img)
+
+
+def upgrade_factory():
+    """Drei Werkstücke hintereinander."""
+    img = machine_upgrade(BLUE)
+    for n, (x, y) in enumerate(((9, 10), (12, 12), (15, 14))):
+        rect(img, x, y, x + 7, y + 6, BLUE[1 + n]); rect(img, x, y, x + 7, y, BLUE[2 + n]); rect(img, x, y, x, y + 6, BLUE[2 + n])
+    return outline(img)
+
+
+def upgrade_eco():
+    """Grüner Blitz."""
+    img = machine_upgrade(GREEN)
+    for y, (a, b) in enumerate(((4, 8), (3, 7), (3, 6), (2, 6), (2, 8), (1, 7), (4, 6), (3, 5), (3, 4), (2, 3), (2, 2))):
+        for x in range(a, b + 1):
+            px(img, 11 + x, 10 + y, GREEN[4] if y < 5 and x < 6 else GREEN[3])
+    return outline(img)
+
+
+def upgrade_fuel():
+    """Flamme für den Schmelzofen."""
+    img = machine_upgrade(ORANGE)
+    for y, (a, b) in enumerate(((6, 7), (5, 7), (5, 8), (4, 8), (3, 9), (2, 10), (2, 11), (1, 11), (1, 11), (2, 11), (3, 10), (4, 9))):
+        for x in range(a, b + 1):
+            core = y > 5 and abs(x - 6.5) < (y - 3) / 2.6
+            px(img, 9 + x, 9 + y, (255, 236, 150) if core else ORANGE[4] if y > 2 and a < x < b else ORANGE[3])
+    return outline(img)
+
+
+def upgrade_insulation():
+    """Dämmung: drei Lagen Steine hinter einer Kachelwand, in der Mitte die Glut."""
+    brick = [(108, 50, 38), (150, 74, 54), (190, 104, 76), (224, 140, 104)]
+    img = machine_upgrade([brick[0], brick[1], brick[1], brick[2], brick[3]])
+    for row in range(4):
+        y = 9 + row * 3 + (row > 3)
+        for x in range(8, 24):
+            gap = (x + (3 if row % 2 else 0)) % 6 == 0
+            px(img, x, y, brick[0] if gap else brick[3]); px(img, x, y + 1, brick[0] if gap else brick[2]); px(img, x, y + 2, brick[0])
+    rect(img, 13, 12, 18, 17, (255, 176, 40)); rect(img, 14, 13, 17, 16, (255, 236, 150))
+    return outline(img)
+
+
 def pipe_computer():
     """Mini-PC: kleine Platine mit Bildschirm, darauf ein Pfeil von Kiste zu Kiste."""
     img = new()
@@ -369,6 +432,8 @@ for t in (1, 2, 3):
     ITEMS[f"cpu_{t}"], ITEMS[f"gpu_{t}"], ITEMS[f"ram_{t}"], ITEMS[f"usb_stick_{t}"] = cpu(t), gpu(t), ram(t), usb(t)
     ITEMS[f"sound_card_{t}"] = sound_card(t)
     ITEMS[f"interface_stick_{t}"] = interface_stick(t)
+ITEMS["machine_upgrade_speed"], ITEMS["machine_upgrade_factory"], ITEMS["machine_upgrade_eco"] = upgrade_speed(), upgrade_factory(), upgrade_eco()
+ITEMS["smelter_upgrade_fuel"], ITEMS["smelter_upgrade_insulation"] = upgrade_fuel(), upgrade_insulation()
 ITEMS["plan_stick"], ITEMS["plan_paper"] = plan_stick(), plan_paper()
 for name, img in ITEMS.items():
     save(img, name)

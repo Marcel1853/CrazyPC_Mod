@@ -9,6 +9,7 @@ solar | Solar Panel | crazypc:solar_panel
 umgebungsstrom | Heat and Void Generator | crazypc:heat_generator
 rohstoffe | Ores and Rubber Trees | crazypc:rubber_resin
 maschinen | Machines | crazypc:assembler
+schmelzofen | Smelter | crazypc:smelter_core_2
 maschinenrezepte | Machine Recipes | crazypc:circuit_board_2
 hitze | Heat and Cooling | crazypc:fan
 einstellungen | Settings | crazypc:manual
@@ -52,6 +53,7 @@ tueren | Keycard and Keypad | crazypc:keycard
 chatgeraet | Chat Device | crazypc:chat_station
 sensorstation | Sensor Station | crazypc:sensor_station
 stromzaehler | Power Meter | crazypc:power_meter
+hologramm | Holograms | crazypc:holo_projector
 lager | Automatic Storage | crazypc:player_locker
 drucker | Printer and Fax | crazypc:printer
 telefon | Phone | crazypc:phone
@@ -75,6 +77,7 @@ term | term – Screen | crazypc:monitor
 fs | fs – Files | crazypc:usb_stick_2
 ereignisse | Events | crazypc:keyboard
 peripherie | Peripherals | crazypc:speaker
+web | web – Internet | crazypc:radio_modem
 network | network – Messages | crazypc:network_cable_blue
 enet | enet – Radio Messages | crazypc:radio_modem
 broadcast | broadcast – Pictures and data | crazypc:radio_antenna

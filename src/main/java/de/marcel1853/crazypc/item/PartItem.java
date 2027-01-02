@@ -47,6 +47,7 @@ public class PartItem extends Item {
                 tip.accept(Component.translatable("tooltip.crazypc.gpu_pixels", kind.cellW, kind.cellH).withStyle(g));
                 tip.accept(Component.translatable("tooltip.crazypc.gpu_colors", kind.tier >= 3 ? 255 : 16).withStyle(g));
                 tip.accept(Component.translatable("tooltip.crazypc.gpu_monitors", kind.maxMonitors).withStyle(g));
+                tip.accept(Component.translatable("tooltip.crazypc.gpu_holo", kind.holoParts).withStyle(g));
                 tip.accept(Component.translatable("tooltip.crazypc.energy_range", fmt(kind.feIdle), fmt(kind.feIdle + kind.feLoad)).withStyle(g));
                 tip.accept(Component.translatable("tooltip.crazypc.heat", fmt(kind.heat)).withStyle(g));
             }

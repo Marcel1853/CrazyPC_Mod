@@ -25,6 +25,7 @@ public final class ModNetwork {
         // Server → Client (Handler werden im Client registriert, siehe ClientSetup)
         r.playToClient(TerminalPayload.TYPE, TerminalPayload.CODEC);
         r.playToClient(MonitorPayload.TYPE, MonitorPayload.CODEC);
+        r.playToClient(de.marcel1853.crazypc.holo.HoloPayload.TYPE, de.marcel1853.crazypc.holo.HoloPayload.CODEC);
         r.playToClient(FsResponsePayload.TYPE, FsResponsePayload.CODEC);
         r.playToClient(KeyboardPayload.TYPE, KeyboardPayload.CODEC);
         r.playToClient(ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);
@@ -91,6 +92,8 @@ public final class ModNetwork {
             return;
         }
         if (!be.isViewer(player) || !de.marcel1853.crazypc.security.Security.allowed(player, p.pos())) return;
+        boolean passive = p.action() == ComputerActionPayload.KEY_UP || p.action() == ComputerActionPayload.MOUSE_UP || p.action() == ComputerActionPayload.SHUTDOWN;
+        if (!passive) c.trust.operated(player);
         switch (p.action()) {
             case ComputerActionPayload.KEY -> c.queueEvent("key", (double) p.a(), p.b() == 1);
             case ComputerActionPayload.KEY_UP -> c.queueEvent("key_up", (double) p.a());

@@ -59,6 +59,9 @@ public class PumpBlockEntity extends BlockEntity implements PowerUser {
     private boolean pumping;
     private Fluid source = Fluids.EMPTY;   // Flüssigkeit direkt daneben
 
+    /** Nur fürs Aussehen: So lange dreht sie nach einer kurzen Pause weiter, sonst flackert sie. */
+    private static final int HOLD = 40;
+    private int hold;
     private boolean running, hasWater, hasConsumers, coolant;
     private int tick;
 
@@ -154,7 +157,9 @@ public class PumpBlockEntity extends BlockEntity implements PowerUser {
             be.running = run;
             be.setChanged();
         }
-        if (state.getValue(PumpBlock.RUNNING) != run) level.setBlock(pos, state.setValue(PumpBlock.RUNNING, run), Block.UPDATE_CLIENTS);
+        be.hold = run ? HOLD : Math.max(0, be.hold - 1);
+        boolean on = be.hold > 0;
+        if (state.getValue(PumpBlock.RUNNING) != on) level.setBlock(pos, state.setValue(PumpBlock.RUNNING, on), Block.UPDATE_CLIENTS);
     }
 
     /** Fürs Fenster: Wasser da?, etwas zu kühlen?, Kühlflüssigkeit statt Wasser? */

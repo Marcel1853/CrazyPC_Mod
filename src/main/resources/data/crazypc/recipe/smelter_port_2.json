@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": "crazypc:circuit_board_1",
+    "P": "#c:plates/iron",
+    "Q": "crazypc:smelter_port_1",
+    "U": "crazypc:rubber",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    "PWP",
+    "1QU",
+    "PWP"
+  ],
+  "result": {
+    "id": "crazypc:smelter_port_2"
+  }
+}

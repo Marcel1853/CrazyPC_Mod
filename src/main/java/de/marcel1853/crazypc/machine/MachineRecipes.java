@@ -32,9 +32,25 @@ public final class MachineRecipes {
 
     /** Kommt der Gegenstand in irgendeinem Rezept dieser Maschine vor? */
     public static boolean accepts(Level level, MachineKind kind, ItemStack stack) {
-        Collection<RecipeHolder<MachineRecipe>> all = level instanceof ServerLevel sl
-                ? sl.recipeAccess().recipeMap().byType(ModRecipes.TYPES.get(kind).get()) : onClient(kind);
-        for (RecipeHolder<MachineRecipe> r : all) if (r.value().uses(stack)) return true;
+        for (RecipeHolder<MachineRecipe> r : all(level, kind)) if (r.value().uses(stack)) return true;
         return false;
+    }
+
+    /** So viel von diesem Gegenstand braucht ein Durchgang. */
+    public static int unit(Level level, MachineKind kind, ItemStack stack) {
+        for (RecipeHolder<MachineRecipe> r : all(level, kind)) {
+            for (var in : r.value().ingredients()) if (in.ingredient().test(stack)) return in.count();
+        }
+        return 1;
+    }
+
+    /** Das wird aus diesem Gegenstand; leer, wenn kein Rezept ihn nimmt. */
+    public static ItemStack result(Level level, MachineKind kind, ItemStack stack) {
+        for (RecipeHolder<MachineRecipe> r : all(level, kind)) if (r.value().uses(stack)) return r.value().result().create();
+        return ItemStack.EMPTY;
+    }
+
+    private static Collection<RecipeHolder<MachineRecipe>> all(Level level, MachineKind kind) {
+        return level instanceof ServerLevel sl ? sl.recipeAccess().recipeMap().byType(ModRecipes.TYPES.get(kind).get()) : onClient(kind);
     }
 }

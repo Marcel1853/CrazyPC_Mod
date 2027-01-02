@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Fenster des Kohlegenerators: ein Brennstoffplatz, Flamme und Ladebalken. */
 public class GeneratorMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 4;
+    public static final int DATA_COUNT = 5;
     public static final int FUEL_X = 44, FUEL_Y = 42;
 
     private final Container container;
@@ -50,6 +50,11 @@ public class GeneratorMenu extends AbstractContainerMenu {
 
     public boolean burning() {
         return data.get(0) > 0;
+    }
+
+    /** Erzeugt gerade Strom, kurze Pausen bei vollem Puffer zählen mit. */
+    public boolean running() {
+        return data.get(4) > 0;
     }
 
     public int energy() {

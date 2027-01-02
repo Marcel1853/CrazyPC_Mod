@@ -24,7 +24,7 @@ Place it, right-click, go: the Creative Computer already has all parts and all i
 The parts also fit into any other computer and into servers. They need no power themselves, make no heat and never burn out. When you break the Creative Computer, its storage with your files drops. In survival mode it can be used, but not broken or stripped for parts.
 
 ## Showcase
-`/crazypc showcase` builds an exhibition with all blocks, parts and running demo programs. Stand on flat ground for it, ideally in a superflat world: it needs 81 × 151 blocks and goes north from you. **Whatever stands there is replaced.** The command only asks first if there are filled chests or devices from mods. With `/crazypc showcase force` it builds without asking.
+`/crazypc showcase` builds an exhibition with all blocks, parts and running demo programs. Stand on flat ground for it, ideally in a superflat world: it needs 81 × 165 blocks and goes north from you. **Whatever stands there is replaced.** The command only asks first if there are filled chests or devices from mods. With `/crazypc showcase force` it builds without asking.
 
 Remove it with `/crazypc showcase remove confirm`. This also deletes everything you built there.
 

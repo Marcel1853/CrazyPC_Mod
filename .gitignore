@@ -11,3 +11,6 @@ __pycache__/
 
 # Zugangsdaten
 *.env
+
+# Schlüssel des Beispiels
+/examples/web-live/key.txt

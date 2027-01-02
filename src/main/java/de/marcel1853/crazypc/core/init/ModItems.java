@@ -1,5 +1,6 @@
 package de.marcel1853.crazypc.core.init;
 
+import de.marcel1853.crazypc.machine.MachineUpgrade;
 import de.marcel1853.crazypc.conduit.ConduitItem;
 import de.marcel1853.crazypc.conduit.ConduitTypes;
 import de.marcel1853.crazypc.item.ServerBladeItem;
@@ -150,6 +151,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GPS_SEGMENT = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_SEGMENT);
     public static final DeferredItem<BlockItem> CHAT_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.CHAT_STATION);
     public static final DeferredItem<BlockItem> SENSOR_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.SENSOR_STATION);
+    public static final DeferredItem<BlockItem> HOLO_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_TABLE);
+    public static final DeferredItem<BlockItem> HOLO_PROJECTOR = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_PROJECTOR);
     public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);
     public static final DeferredItem<BlockItem> MICROPHONE = ITEMS.registerSimpleBlockItem(ModBlocks.MICROPHONE);
     public static final DeferredItem<BlockItem> MICROPHONE_STAND = ITEMS.registerSimpleBlockItem(ModBlocks.MICROPHONE_STAND);
@@ -230,6 +233,15 @@ public final class ModItems {
     public static final java.util.List<DeferredItem<Item>> CONDUIT_UPGRADES = java.util.stream.IntStream.rangeClosed(1, 3)
             .mapToObj(i -> ITEMS.registerItem("conduit_upgrade_" + i, Item::new,
                     p -> p.stacksTo(16).rarity(i == 3 ? Rarity.RARE : i == 2 ? Rarity.UNCOMMON : Rarity.COMMON))).toList();
+
+    /** Upgrades für Mahlwerk, Presse, Harzpresse, Montageautomat und Schmelzofen. */
+    public static final Map<MachineUpgrade, DeferredItem<Item>> MACHINE_UPGRADES = new java.util.EnumMap<>(MachineUpgrade.class);
+
+    static {
+        for (MachineUpgrade u : MachineUpgrade.values()) {
+            MACHINE_UPGRADES.put(u, ITEMS.registerItem(u.id, Item::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON)));
+        }
+    }
 
     /** Mini-PC: steckt im Upgrade-Platz einer Item-Pipe und lässt Computer die Pipe steuern. */
     public static final DeferredItem<Item> PIPE_COMPUTER = ITEMS.registerItem("pipe_computer", Item::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));

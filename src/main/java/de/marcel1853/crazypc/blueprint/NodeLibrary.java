@@ -271,7 +271,7 @@ public final class NodeLibrary {
         def("da_math", "Rechnen", Category.DATA, "Rechnet mit zwei Zahlen")
                 .param("op", "Rechenart", ParamKind.CHOICE, "+", "+", "-", "*", "/", "%", "^")
                 .in("a", "A", PinType.NUMBER, "0").in("b", "B", PinType.NUMBER, "0").out("ergebnis", "Ergebnis", PinType.NUMBER)
-                .expr((c, n, o) -> "(" + c.in(n, "a") + " " + n.param("op") + " " + c.in(n, "b") + ")");
+                .expr((c, n, o) -> "((" + c.in(n, "a") + ") " + n.param("op") + " (" + c.in(n, "b") + "))");   // Klammern: -2 ^ 2 wäre sonst -4
         def("da_compare", "Vergleichen", Category.DATA, "Vergleicht zwei Werte")
                 .param("op", "Vergleich", ParamKind.CHOICE, "==", "==", "~=", "<", ">", "<=", ">=")
                 .in("a", "A", PinType.VALUE, "0").in("b", "B", PinType.VALUE, "0").out("ergebnis", "Ergebnis", PinType.BOOL)

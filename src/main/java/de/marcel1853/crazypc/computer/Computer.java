@@ -143,6 +143,7 @@ public final class Computer extends ComputerIO {
         budget.reset(hw.stepsPerTick());
         fs = createFileSystem(hw, ((ServerLevel) host.getLevel()).getServer());
         if (program != null) fs.mount("", program.medium(((ServerLevel) host.getLevel()).getServer()));
+        trust.start(fs);
         events.clear();
         timers.clear();
         alarms.clear();
@@ -277,6 +278,7 @@ public final class Computer extends ComputerIO {
         budget.wake();
         thread = null;
         L = null;
+        de.marcel1853.crazypc.web.WebSession.end(this);
     }
 
     /** Vom Lua-Thread: Herunterfahren / Neustart anfordern. */

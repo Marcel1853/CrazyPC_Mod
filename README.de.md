@@ -28,8 +28,11 @@ Echte Computer für Minecraft: Setze Prozessor, Arbeitsspeicher, Laufwerk und Gr
 - **Bahnübergang und Fahrscheine**: Schranken, Ticketautomat und Ticketschranke
 - **Create** (freiwillig, nur 1.21.1): Maschinen, Anzeigen und Züge auslesen und steuern
 - **Vom Erz zum Computer**: Zinn, Silber, Gummibäume, Mahlwerk, Presse und Montageautomat
+- **Schmelzofen**: 2 × 2 × 2 Blöcke groß, in drei Stufen, schmilzt bis zu sechs Stapel gleichzeitig
 
 ![Roboter](docs/veroeffentlichung/galerie/11_robots.jpg)
+
+![Stufen des Schmelzofens](docs/bilder/schmelzofen_de.png)
 
 ## Alles auf einmal sehen: die Ausstellung
 Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 24 laufenden Computern und einem Rechenzentrum:
@@ -38,7 +41,7 @@ Ein Befehl baut eine Ausstellung mit allen Blöcken, allen Teilen, 24 laufenden 
 /crazypc showcase
 ```
 
-- Stell dich vorher auf eine ebene Fläche. **Was dort steht, wird ersetzt**, nur vor vollen Kisten und Geräten aus Mods fragt der Befehl erst. Gebraucht werden 81 × 151 Blöcke, von dir aus nach **Norden**. Ideal ist eine Flachwelt im Kreativmodus.
+- Stell dich vorher auf eine ebene Fläche. **Was dort steht, wird ersetzt**, nur vor vollen Kisten und Geräten aus Mods fragt der Befehl erst. Gebraucht werden 81 × 165 Blöcke, von dir aus nach **Norden**. Ideal ist eine Flachwelt im Kreativmodus.
 - Du brauchst Cheats oder Operator-Rechte.
 - `/crazypc showcase remove confirm` räumt sie wieder ab, **samt allem, was du dort gebaut oder hineingelegt hast**.
 
@@ -65,6 +68,11 @@ Die Mod-Datei liegt danach in `build/libs`. Jede Minecraft-Version hat ihren eig
 
 ## Für Mod-Entwickler
 Andere Mods können Programmiersprachen, Lua-Bibliotheken, Programme und Befehle für beliebige Blöcke mitbringen, Modpacks nehmen dafür KubeJS-Skripte. Siehe [Anleitung](docs/MOD_API.de.md) und [Beispiel-Mod](docs/beispiel-mod).
+
+## Beispiel: Minecraft und Browser verbinden
+[CrazyPC live](examples/web-live/README.de.md) zeigt, was Programme mit dem Internet machen können: Lampen vom Browser aus schalten, zusammen malen, Klavier spielen, Wetter holen. Die Internet-Funktion gibt es ab Version 0.3.0.
+
+[Beispiele für Hologramme](examples/hologram/README.de.md) sind kleine Programme für Hologramm-Tisch und Hologramm-Beamer: Sonnensystem, Uhr und Messwerte. Auch sie brauchen Version 0.3.0.
 
 ## Lizenz
 Alle Rechte vorbehalten, siehe [LICENSE](LICENSE). Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.

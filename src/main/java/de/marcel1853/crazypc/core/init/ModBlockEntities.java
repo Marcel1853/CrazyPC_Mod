@@ -9,6 +9,7 @@ import de.marcel1853.crazypc.block.CreativeEnergyBlockEntity;
 import de.marcel1853.crazypc.block.DiskDriveBlockEntity;
 import de.marcel1853.crazypc.block.MonitorBlockEntity;
 import de.marcel1853.crazypc.block.SpeakerBlockEntity;
+import de.marcel1853.crazypc.smelter.SmelterBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.Block;
@@ -77,6 +78,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.machine.MachineBlockEntity>> MACHINE =
             BLOCK_ENTITIES.register("machine", () -> new BlockEntityType<>(de.marcel1853.crazypc.machine.MachineBlockEntity::new,
                     ModResources.MACHINES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.smelter.SmelterBlockEntity>> SMELTER =
+            BLOCK_ENTITIES.register("smelter", () -> new BlockEntityType<>(de.marcel1853.crazypc.smelter.SmelterBlockEntity::new, ModResources.smelterBlocks(SmelterBlock.Part.CORE)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.smelter.SmelterPort>> SMELTER_PORT =
+            BLOCK_ENTITIES.register("smelter_port", () -> new BlockEntityType<>(de.marcel1853.crazypc.smelter.SmelterPort::new, ModResources.smelterBlocks(SmelterBlock.Part.PORT)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.block.ChunkAnchorBlockEntity>> CHUNK_ANCHOR =
             BLOCK_ENTITIES.register("chunk_anchor", () -> new BlockEntityType<>(de.marcel1853.crazypc.block.ChunkAnchorBlockEntity::new,
                     ModBlocks.CHUNK_ANCHOR.get()));
@@ -93,6 +98,8 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("chat_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.ChatStation::new, ModBlocks.CHAT_STATION.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.SensorStation>> SENSOR_STATION =
             BLOCK_ENTITIES.register("sensor_station", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.SensorStation::new, ModBlocks.SENSOR_STATION.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.holo.HologramBlockEntity>> HOLOGRAM =
+            BLOCK_ENTITIES.register("hologram", () -> new BlockEntityType<>(de.marcel1853.crazypc.holo.HologramBlockEntity::new, ModBlocks.HOLO_TABLE.get(), ModBlocks.HOLO_PROJECTOR.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.station.PowerMeter>> POWER_METER =
             BLOCK_ENTITIES.register("power_meter", () -> new BlockEntityType<>(de.marcel1853.crazypc.station.PowerMeter::new, ModBlocks.POWER_METER.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<de.marcel1853.crazypc.suit.SuitCharger>> SUIT_CHARGER =

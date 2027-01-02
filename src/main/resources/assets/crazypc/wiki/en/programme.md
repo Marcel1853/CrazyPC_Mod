@@ -38,6 +38,18 @@ Add-on mods can bring more languages. CrazyOS tells them apart by the **file ext
 
 The address can be a Pastebin code, a GitHub page or simply `user/project/file.lua`. In the **Files** app the **Import** button does the same. Lua has `http.get(address)`; it returns a handle with `readAll()` and `readLine()`, or `nil` and the reason.
 
+### Trying out examples
+Ready-made example programs are not part of the mod, they are [on GitHub](https://github.com/Marcel1853/CrazyPC_Mod/tree/master/examples). Get them with `import` and the address of the file:
+
+| Address | What it is |
+|---|---|
+| `Marcel1853/CrazyPC_Mod/examples/hologram/sonne.lua` | solar system as a [hologram](hologramm) |
+| `Marcel1853/CrazyPC_Mod/examples/hologram/uhr.lua` | clock as a hologram |
+| `Marcel1853/CrazyPC_Mod/examples/hologram/werte.lua` | readings as a hologram |
+| `Marcel1853/CrazyPC_Mod/examples/web-live/live.lua` | connect computer and browser, see [web](web) |
+
+Your own programs can also ask any website, see [web](web).
+
 > Note: Programs from others only run on your computer in the game, but can change files there. Programs that need parts of CC:Tweaked that don't exist here won't run. Whoever runs the server sets the allowed sites in the configuration.
 
 ## System

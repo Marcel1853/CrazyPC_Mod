@@ -38,7 +38,7 @@ public class AmbientGeneratorScreen extends AbstractContainerScreen<AmbientGener
         Theme.gauge(g, font, 8, 50, w, tr("Leistung"), rate + " / " + max + " FE/t", rate / (double) max, rate >= max ? Theme.OK : Theme.ACCENT);
         Theme.gauge(g, font, 8, 76, w, tr("Strom"), String.format(Lang.locale(), "%,d FE", energy), energy / (double) AmbientGeneratorBlockEntity.CAPACITY,
                 full ? Theme.WARN : Theme.ACCENT);
-        String tip = rate >= max ? tr("Mehr geht nicht: Grenze erreicht") : menu.heat ? tr("Mehr Lava rundherum = mehr Strom") : tr("Mehr Abgrund darunter = mehr Strom");
+        String tip = rate >= max ? tr("Mehr geht nicht: Grenze erreicht") : menu.waste() > 0 ? tr("Vom Schmelzofen: ") + menu.waste() + " FE/t" : menu.heat ? tr("Mehr Lava rundherum = mehr Strom") : tr("Mehr Abgrund darunter = mehr Strom");
         g.text(font, tip, 8, 106, Theme.MUTED, false);
     }
 }

@@ -42,3 +42,7 @@ verschieben.
 - `zug_aussehen.bbmodel` – die sechs wählbaren Aussehen: Automatik-Loks, Loks mit Sitz und Waggons, erzeugt aus `design_train.py` (`train_kit.py`, `train_looks.py`, `train_wagons.py`)
 - `zug_entwurf.bbmodel` – die 21 Entwürfe, aus denen gewählt wurde (im Spiel sind A, C, E, I, Q und R), erzeugt aus `entwurf_zuege.py` und `entwurf_zuege_2.py`
 - `ruestung_entwurf.bbmodel` – Entwurf der Rüstung: Helm mit klappbarem Visier, zweiter Helm mit Bildschirm (`helm2`, Beispielgesichter daneben), Brustplatte, Hose, Stiefel (`entwurf_ruestung.py`, noch nicht eingebaut)
+- `maschinen_upgrades_entwurf.bbmodel` – Entwurf der Maschinen-Upgrades Tempo, Fabrik und Stromspar, dazu das Mahlwerk ohne und mit Lämpchen (`design_items.py`, `design_machines.py`)
+- `schmelzofen_entwurf.bbmodel` – Entwurf des Schmelzofens (2 × 2 × 2): Ofenwand, Ofenkern, lose und gestapelte Blöcke, fertiger Ofen aus und an (verworfen)
+- `schmelzofen_entwurf_2.bbmodel` – zweite Runde für den Schmelzofen: gemauert, Kupferkessel, offener Tiegel, glatter Würfel, Turm, dazu die Anschlüsse mit Kabeln (verworfen)
+- `schmelzofen_entwurf_3.bbmodel` – **ausgewählte Form** des Schmelzofens in drei Stufen: je Ofenwand, Ofenkern, Anschluss für alle vier Leitungen, aufgebaut, fertig an und aus (im Spiel aus `design_smelter.py`)

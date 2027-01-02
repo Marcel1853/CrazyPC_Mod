@@ -31,6 +31,7 @@ public final class RedstoneNetworks {
     /** Arbeitet der Block von sich aus mit Redstone? Nur daran schließt sich die Leitung von selbst an. */
     static boolean usesRedstone(BlockState s) {
         if (s.getBlock() instanceof ConduitBlock) return false;
+        if (s.getBlock() instanceof ConduitTarget t && t.connectsRedstone(s)) return true;
         // Staub meldet sich, während er rechnet, nicht als Signalquelle – darum einzeln
         return s.isSignalSource() || s.is(Blocks.REDSTONE_WIRE) || s.hasProperty(BlockStateProperties.POWERED) || s.hasProperty(BlockStateProperties.TRIGGERED)
                 || s.hasProperty(BlockStateProperties.EXTENDED) || s.hasProperty(BlockStateProperties.ENABLED)

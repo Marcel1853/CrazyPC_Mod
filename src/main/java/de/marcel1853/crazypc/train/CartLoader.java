@@ -74,7 +74,7 @@ public class CartLoader extends StationBlockEntity implements ItemPlace {
         if (server().getGameTime() % EVERY != 0) return;
         AbstractMinecart c = enabled ? cart() : null;
         busy = c != null && (loads ? move(box, (Container) c) : move((Container) c, box));
-        setLamp(busy);
+        setCalmLamp(busy);
     }
 
     private static boolean move(Container from, Container to) {

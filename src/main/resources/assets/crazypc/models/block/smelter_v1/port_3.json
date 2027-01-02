@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "port": "crazypc:block/smelter_v1/port_3",
+    "particle": "crazypc:block/smelter_v1/port_3"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#port",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#port",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#port",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#port",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#port",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

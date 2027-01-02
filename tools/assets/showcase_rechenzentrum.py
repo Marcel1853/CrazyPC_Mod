@@ -2,10 +2,10 @@
 
 
 def bauen(Y, S, put, fill, text, kabel, stand, pc_nbt):
-    fill(327, Y - 1, 254, 333, Y - 1, 281, "smooth_stone")
+    fill(327, Y - 1, 240, 333, Y - 1, 281, "smooth_stone")
     for a in (326, 334):
-        fill(a, Y - 1, 254, a, Y - 1, 281, "gray_concrete")
-    for b in (257, 264, 270, 277):
+        fill(a, Y - 1, 240, a, Y - 1, 281, "gray_concrete")
+    for b in (243, 250, 257, 264, 270, 277):
         put(330, Y - 1, b, "minecraft:sea_lantern")
     x, z = stand(-1, False, "Rechenzentrum", "cyan")
     BUND = 1 << 5 | 1 << 16 | 1 << 17                 # Netzwerk (Limette), Wasser, Strom in einem Block

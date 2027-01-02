@@ -180,6 +180,16 @@ public final class ModBlocks {
             BLOCKS.registerBlock("sensor_station", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.SensorStation::new, false), ModBlocks::machine);
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> POWER_METER =
             BLOCKS.registerBlock("power_meter", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.station.PowerMeter::new, true), ModBlocks::machine);
+    public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> HOLO_TABLE =
+            hologram("holo_table", p -> new de.marcel1853.crazypc.station.StationBlock(p, de.marcel1853.crazypc.holo.HologramBlockEntity::new, false)),
+            HOLO_PROJECTOR = hologram("holo_projector", de.marcel1853.crazypc.holo.HoloProjectorBlock::new);
+
+    private static DeferredBlock<de.marcel1853.crazypc.station.StationBlock> hologram(String id,
+            java.util.function.Function<net.minecraft.world.level.block.state.BlockBehaviour.Properties, de.marcel1853.crazypc.station.StationBlock> make) {
+        return BLOCKS.registerBlock(id, make,
+                p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.station.StationBlock.ON) ? 8 : 0));
+    }
+
     public static final DeferredBlock<de.marcel1853.crazypc.station.StationBlock> SUIT_CHARGER =
             BLOCKS.registerBlock("suit_charger", de.marcel1853.crazypc.suit.SuitChargerBlock::new,
                     p -> machine(p).lightLevel(s -> s.getValue(de.marcel1853.crazypc.station.StationBlock.ON) ? 9 : 0));

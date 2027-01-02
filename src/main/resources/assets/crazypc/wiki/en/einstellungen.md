@@ -20,7 +20,8 @@ Applies to everyone in the world. Anyone can look at it, only server operators a
 | Devices | [radio devices](funk) keep chunks loaded, how many per player, station range, messages to everyone |
 | Armor | locked [modules](ruestung): night, warner, scanner, magnet, shield, speed, jump, glider, locker |
 | Trains (Beta) | [electric trains](zuege) on or off. Off means: no recipes, not listed anywhere, trains in the world stand still |
-| Internet | downloads allowed, largest file, allowed sites |
+| Internet | internet allowed, largest file, sites allowed for downloads |
+| Own requests | who may use the [internet](web) with programs, where and how often |
 
 For lists, type the name and click **Add**. The × removes an entry again.
 

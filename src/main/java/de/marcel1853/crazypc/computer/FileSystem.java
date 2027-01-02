@@ -3,6 +3,8 @@ package de.marcel1853.crazypc.computer;
 import static de.marcel1853.crazypc.Lang.tr;
 
 import de.marcel1853.crazypc.lua.LuaError;
+import de.marcel1853.crazypc.security.PlayerRef;
+import de.marcel1853.crazypc.web.WebTrust;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,6 +58,14 @@ public final class FileSystem {
             throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         }
 
+        /** Wer die Datei zuletzt geschrieben hat; null = nicht vermerkt, gilt als eigene. */
+        default @org.jspecify.annotations.Nullable PlayerRef author(String path) {
+            return null;
+        }
+
+        default void setAuthor(String path, PlayerRef who) {
+        }
+
         /** Benennt auf demselben Datenträger um; false = geht hier nicht, dann wird kopiert und gelöscht. */
         default boolean rename(String from, String to) {
             return false;
@@ -71,6 +81,28 @@ public final class FileSystem {
     }
 
     private final Map<String, Mount> mounts = new ConcurrentHashMap<>();
+    /** Wer hier schreibt und was er darf; gesetzt beim Start des Computers. */
+    public WebTrust trust;
+
+    /** Vermerke der eigenen Festplatte oder null. */
+    public @org.jspecify.annotations.Nullable FileAuthors mainAuthors() {
+        return mounts.get("") instanceof DirMount d ? d.authors() : null;
+    }
+
+    private void change(Resolved r) {
+        if (trust != null) trust.change(r.mount, r.sub, r.mountName.isEmpty());
+    }
+
+    private void write(Resolved r, boolean append, Runnable action) {
+        change(r);
+        if (trust == null) action.run();
+        else trust.write(r.mount, r.sub, append, action);
+    }
+
+    public @org.jspecify.annotations.Nullable PlayerRef author(String path) {
+        Resolved r = resolve(path);
+        return r.mount.author(r.sub);
+    }
 
     public void mount(String name, Mount m) {
         mounts.put(name, m);
@@ -207,16 +239,18 @@ public final class FileSystem {
     public void write(String path, String content, boolean append) {
         Resolved r = resolve(path);
         if (r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Ist ein Verzeichnis"));
-        String dir = getDir(r.sub);
-        if (!dir.isEmpty() && !r.mount.isDir(dir)) r.mount.makeDir(dir);
-        r.mount.write(r.sub, content, append);
+        write(r, append, () -> {
+            String dir = getDir(r.sub);
+            if (!dir.isEmpty() && !r.mount.isDir(dir)) r.mount.makeDir(dir);
+            r.mount.write(r.sub, content, append);
+        });
     }
 
     /** Schreibt rohe Bytes, z. B. Ton. */
     public void writeBytes(String path, byte[] data) {
         Resolved r = resolve(path);
         if (r.mount.isDir(r.sub)) throw new LuaError("/" + sanitize(path) + tr(": Ist ein Verzeichnis"));
-        r.mount.writeBytes(r.sub, data);
+        write(r, false, () -> r.mount.writeBytes(r.sub, data));
     }
 
     public void makeDir(String path) {
@@ -229,6 +263,7 @@ public final class FileSystem {
         path = sanitize(path);
         if (path.isEmpty() || mounts.containsKey(path)) throw new LuaError("/" + path + tr(": Zugriff verweigert"));
         Resolved r = resolve(path);
+        change(r);
         if (r.mount.exists(r.sub)) r.mount.delete(r.sub);
     }
 
@@ -279,12 +314,10 @@ public final class FileSystem {
 
     private void copyFile(Mount from, String path, String to) {
         byte[] data = from.readBytes(path);
-        if (data == null) {
-            write(to, from.read(path), false);
-            return;
-        }
         Resolved r = resolve(to);
-        r.mount.writeBytes(r.sub, data);
+        if (data == null) write(to, from.read(path), false);
+        else write(r, false, () -> r.mount.writeBytes(r.sub, data));
+        if (trust != null) trust.copied(from, path, r.mount, r.sub);
     }
 
     /** Nur dieser Datenträger, keine anderen, die darin eingehängt sind. */
@@ -301,7 +334,12 @@ public final class FileSystem {
         to = sanitize(to);
         if (from.isEmpty() || mounts.containsKey(from) || isReadOnly(from)) throw new LuaError("/" + from + tr(": Zugriff verweigert"));
         Resolved a = resolve(from), b = resolve(to);
-        if (a.mount == b.mount && exists(from) && !exists(to) && !to.startsWith(from + "/") && a.mount.rename(a.sub, b.sub)) return;
+        change(a);
+        change(b);
+        if (a.mount == b.mount && exists(from) && !exists(to) && !to.startsWith(from + "/") && a.mount.rename(a.sub, b.sub)) {
+            if (trust != null) trust.renamed(b.mount, b.sub);
+            return;
+        }
         copy(from, to);
         delete(from);
     }

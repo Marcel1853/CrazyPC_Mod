@@ -5,6 +5,7 @@ Aus Zinn, Silber und Gummiharz entsteht alles, was in deinem Computer steckt.
 
 ## Erze
 | Erz | Wo | Werkzeug | Wofür |
+|---|---|---|---|
 | Zinnerz | Höhe −16 bis 96, am meisten um 40 | Steinspitzhacke | Lötzinn |
 | Silbererz | unter Höhe 32, am meisten um −16 | Eisenspitzhacke | bessere Platinen und Bauteile |
 | Nickelerz | Höhe −48 bis 48, am meisten um 0 | Eisenspitzhacke | Motoren, Stromschienen und [Züge](zuege) |
@@ -12,7 +13,7 @@ Aus Zinn, Silber und Gummiharz entsteht alles, was in deinem Computer steckt.
 
 Titan liegt so tief wie Diamant, ist aber etwa siebenmal seltener.
 
-Schmelze das rohe Erz im Ofen – oder mahle es zuerst im [Mahlwerk](maschinen), dann bekommst du doppelt so viel. Ein Barren lässt sich in neun **Nuggets** zerlegen und wieder zusammensetzen.
+Schmelze das rohe Erz im Ofen oder, gleich mehrere auf einmal, im [Schmelzofen](schmelzofen) – oder mahle es zuerst im [Mahlwerk](maschinen), dann bekommst du doppelt so viel. Ein Barren lässt sich in neun **Nuggets** zerlegen und wieder zusammensetzen.
 
 ## Gummibaum
 Gummibäume wachsen in Dschungeln, Wäldern, Sümpfen, Ebenen und Savannen. Etwa jeder dritte Baum hat goldgelbe **Harzstellen** an der Rinde – welcher, ist Zufall.

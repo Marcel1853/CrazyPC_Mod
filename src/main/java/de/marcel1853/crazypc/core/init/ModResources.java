@@ -5,6 +5,8 @@ import de.marcel1853.crazypc.machine.MachineBlock;
 import de.marcel1853.crazypc.machine.MachineKind;
 import de.marcel1853.crazypc.nature.ResinKnifeItem;
 import de.marcel1853.crazypc.nature.RubberLogBlock;
+import de.marcel1853.crazypc.smelter.SmelterBlock;
+import de.marcel1853.crazypc.smelter.SmelterTier;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -62,6 +64,8 @@ public final class ModResources {
 
     // ---- Maschinen
     public static final Map<MachineKind, DeferredBlock<MachineBlock>> MACHINES = new EnumMap<>(MachineKind.class);
+    /** Schmelzofen: smelter_wall_1 bis smelter_port_3. */
+    public static final Map<String, DeferredBlock<SmelterBlock>> SMELTER = new LinkedHashMap<>();
     public static final Map<MachineKind, DeferredItem<BlockItem>> MACHINE_ITEMS = new EnumMap<>(MachineKind.class);
 
     static {
@@ -71,6 +75,13 @@ public final class ModResources {
                             .lightLevel(s -> s.getValue(MachineBlock.ON) ? 6 : 0));
             MACHINES.put(kind, block);
             MACHINE_ITEMS.put(kind, ModItems.ITEMS.registerSimpleBlockItem(block));
+        }
+        for (SmelterTier tier : SmelterTier.values()) for (SmelterBlock.Part part : SmelterBlock.Part.values()) {
+            DeferredBlock<SmelterBlock> block = ModBlocks.BLOCKS.registerBlock("smelter_" + part.name().toLowerCase(java.util.Locale.ROOT) + "_" + tier.number(), p -> new SmelterBlock(p, tier, part),
+                    p -> p.mapColor(tier == SmelterTier.COMPUTER ? MapColor.COLOR_BLACK : MapColor.STONE).strength(3.0f, 6.0f).sound(tier == SmelterTier.FURNACE ? SoundType.STONE : SoundType.METAL)
+                            .requiresCorrectToolForDrops().lightLevel(s -> s.getValue(SmelterBlock.ON) ? 13 : 0));
+            SMELTER.put(block.getId().getPath(), block);
+            ModItems.ITEMS.registerSimpleBlockItem(block);
         }
         for (DeferredBlock<? extends Block> b : java.util.List.of(TIN_ORE, DEEPSLATE_TIN_ORE, SILVER_ORE, DEEPSLATE_SILVER_ORE, NICKEL_ORE, DEEPSLATE_NICKEL_ORE, TITANIUM_ORE, DEEPSLATE_TITANIUM_ORE, RUBBER_LOG, RUBBER_LEAVES, RUBBER_SAPLING)) {
             ModItems.ITEMS.registerSimpleBlockItem(b);
@@ -97,6 +108,10 @@ public final class ModResources {
 
     private static DeferredBlock<Block> ore(String name, Block like) {
         return ModBlocks.BLOCKS.registerBlock(name, p -> new DropExperienceBlock(ConstantInt.of(0), p), p -> BlockBehaviour.Properties.ofFullCopy(like));
+    }
+
+    static Block[] smelterBlocks(SmelterBlock.Part part) {
+        return SMELTER.values().stream().map(DeferredBlock::get).filter(b -> b.part == part).toArray(Block[]::new);
     }
 
     /** Lädt die Klasse, damit alles vor dem Registrieren angemeldet ist. */

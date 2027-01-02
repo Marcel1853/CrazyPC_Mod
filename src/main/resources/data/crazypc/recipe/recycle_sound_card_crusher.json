@@ -1,0 +1,14 @@
+{
+  "type": "crazypc:crusher",
+  "ingredients": [
+    {
+      "ingredient": "crazypc:broken_sound_card",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "crazypc:copper_wire",
+    "count": 2
+  },
+  "time": 200
+}

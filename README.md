@@ -28,8 +28,11 @@ Real computers for Minecraft: put a processor, memory, a drive and a graphics ca
 - **Level crossing and tickets**: barriers, ticket machine and ticket gate
 - **Create** (optional, only 1.21.1): read and control its machines, displays and trains
 - **From ore to computer**: tin, silver, rubber trees, crusher, press and assembler
+- **Smelter**: a 2 × 2 × 2 multiblock in three tiers, smelts up to six stacks at once
 
 ![Robots](docs/veroeffentlichung/galerie/11_robots.jpg)
+
+![Smelter tiers](docs/bilder/schmelzofen.png)
 
 ## See everything at once: the showcase
 One command builds an exhibition with all blocks, all parts, 24 running computers and a data center:
@@ -38,7 +41,7 @@ One command builds an exhibition with all blocks, all parts, 24 running computer
 /crazypc showcase
 ```
 
-- Stand on flat ground first. **Whatever stands there is replaced**; the command only asks first if there are filled chests or devices from mods. It needs 81 × 151 blocks and goes **north** from you. A superflat creative world is ideal.
+- Stand on flat ground first. **Whatever stands there is replaced**; the command only asks first if there are filled chests or devices from mods. It needs 81 × 165 blocks and goes **north** from you. A superflat creative world is ideal.
 - You need cheats or operator rights.
 - `/crazypc showcase remove confirm` removes it again, **including everything you built or stored there**.
 
@@ -65,6 +68,11 @@ The mod file ends up in `build/libs`. Each Minecraft version has its own branch;
 
 ## For mod developers
 Other mods can add programming languages, Lua libraries, programs and commands for any block, modpacks can use KubeJS scripts. See the [guide](docs/MOD_API.md) and the [example mod](docs/beispiel-mod).
+
+## Example: connect Minecraft and your browser
+[CrazyPC live](examples/web-live/README.md) shows what programs can do with the internet: switch lamps from the browser, draw together, play the piano, fetch the weather. The internet feature is available from version 0.3.0.
+
+[Hologram examples](examples/hologram/README.md) are small programs for the Hologram Table and Hologram Projector: a solar system, a clock and live readings. They also need version 0.3.0.
 
 ## License
 All rights reserved, see [LICENSE](LICENSE). Contains the MP3 decoder JLayer (LGPL) as a separate, unmodified library.

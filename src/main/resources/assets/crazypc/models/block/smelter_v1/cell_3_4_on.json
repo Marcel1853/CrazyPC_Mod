@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "crazypc:block/smelter_v1/3_front_on",
+    "left": "crazypc:block/smelter_v1/3_left_on",
+    "top": "crazypc:block/smelter_v1/3_top_on",
+    "particle": "crazypc:block/smelter_v1/wall_3"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            8.0,
+            8.0
+          ],
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#left",
+          "uv": [
+            8.0,
+            0,
+            16,
+            8.0
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            8.0,
+            0,
+            16,
+            8.0
+          ],
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

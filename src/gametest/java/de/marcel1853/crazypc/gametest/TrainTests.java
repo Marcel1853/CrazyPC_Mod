@@ -41,7 +41,7 @@ final class TrainTests {
         if (!ok) throw h.assertionException(Component.literal(text));
     }
 
-    private static void rail(GameTestHelper h, int x, int z, Block block, RailShape shape) {
+    static void rail(GameTestHelper h, int x, int z, Block block, RailShape shape) {
         h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         BlockState s = block.defaultBlockState();
         h.setBlock(new BlockPos(x, 1, z), s.hasProperty(RailBlock.SHAPE) ? s.setValue(RailBlock.SHAPE, shape) : s.setValue(de.marcel1853.crazypc.rail.RailSensorBlock.SHAPE, shape));
@@ -61,7 +61,7 @@ final class TrainTests {
         rail(h, 0, 7, block, RailShape.NORTH_EAST);
     }
 
-    private static Locomotive loco(GameTestHelper h, double x, double z, Direction look, int energy) {
+    static Locomotive loco(GameTestHelper h, double x, double z, Direction look, int energy) {
         return loco(h, x, z, look, energy, false);
     }
 
@@ -79,7 +79,7 @@ final class TrainTests {
         return h.spawn(type, new Vec3(x, 1.0625, z));
     }
 
-    private static StationRail station(GameTestHelper h, int x, int z, RailShape shape, String name, int energy) {
+    static StationRail station(GameTestHelper h, int x, int z, RailShape shape, String name, int energy) {
         rail(h, x, z, ModTrains.STATION_RAIL.get(), shape);
         StationRail r = (StationRail) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(x, 1, z)));
         r.energy.set(energy);

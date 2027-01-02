@@ -67,6 +67,11 @@ public final class ProgramRunner {
             LuaTable env = a.length > 2 && a[2] instanceof LuaTable t ? t : s.globals;
             ProgramLanguage language = CrazyPcApi.isProgram(path) ? CrazyPcApi.languageOf(path) : null;
             if (language == null) return ret((Object) null);
+            try {
+                c.trust.load(source, env);
+            } catch (LuaError e) {
+                return ret((Object) null);   // gleich danach lehnt load den Text mit dem Grund ab
+            }
             String name = path.substring(path.lastIndexOf('/') + 1);
             return ret(LuaFunction.of(name, (state, args) -> {
                 Context context = new Context(state, env, args, path, source, new ApiBridge.Access(c, ""));

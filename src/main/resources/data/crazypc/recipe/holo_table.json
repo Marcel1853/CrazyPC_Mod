@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "2": "crazypc:circuit_board_2",
+    "G": "minecraft:gold_ingot",
+    "H": "crazypc:microchip",
+    "P": "#c:plates/iron",
+    "g": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "ggg",
+    "GHG",
+    "P2P"
+  ],
+  "result": {
+    "id": "crazypc:holo_table"
+  }
+}

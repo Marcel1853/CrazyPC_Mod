@@ -14,3 +14,4 @@
 | `10_printer.jpg` | Printer and phones | Print pages, send faxes and call other players over your network. |
 | `11_robots.jpg` | Robots | They drive, dig, build and fight, and show any face you program. |
 | `12_gps.jpg` | GPS ground station | Build stations and let computers, robots and tablets find their position. |
+| `13_smelter.jpg` | Smelter | Three tiers, built from eight blocks: coal first, then power, up to six stacks at once. |

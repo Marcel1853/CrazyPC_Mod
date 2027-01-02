@@ -6,6 +6,15 @@ Hier steht alles, was eingebaut wurde, mit Datum und Begründung zum Nachschlage
 
 Stand: 2.1.2027. „Kabel“, „Item-Pipe“ und „Stromkabel“ in älteren Einträgen heißen heute Netzwerk-, Item- und Stromleitung.
 
+## 2.1.2027 – Hologramme (nächstes Update)
+
+- [x] **Zwei Geräte:** Hologramm-Tisch (bis 1 Block) und Hologramm-Beamer (bis 16 Blöcke groß, bis 12 Blöcke entfernt, mit Lichtkegel). Fenster mit an/aus, Größe, Abstand, Drehung und Leeren
+- [x] **Beamer an Boden, Wand und Decke:** die angeklickte Fläche entscheidet, der Inhalt bleibt aufrecht
+- [x] **Lua-Gerät `hologram`:** Quader, Kugeln, Linien, Schrift und kleine Minecraft-Blöcke, alles einzeln zu verschieben und umzufärben. Sechs Blueprint-Bausteine, Editor-Vorschläge, Wiki-Seite, Rezepte
+- [x] **Sparsam:** höchstens 256 Teile und 32 Kugeln, je Gerät höchstens rund 1 KB je Tick an die Spieler, der Client rechnet ein Bild nur einmal aus
+- [x] **Beispiele auf GitHub:** Sonnensystem, Uhr und Messwerte in `examples/hologram`, nicht in der Mod. Das Wiki erklärt unter „Befehle“, wie man Beispiele mit `import` holt
+- [~] Blueprint-Bausteine: nicht im Spiel ausprobiert
+
 ## 2.1.2027 – Internet für eigene Programme (nächstes Update)
 
 - [x] **Lua-API `web`:** Seiten abrufen, Daten schicken, als Datei speichern, mehrere Anfragen gleichzeitig, Dauerverbindungen (WebSocket). Dazu Befehl `web`, zwei Blueprint-Knoten, Editor-Vorschläge, Wiki-Seite

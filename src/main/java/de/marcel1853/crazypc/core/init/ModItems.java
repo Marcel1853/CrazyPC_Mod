@@ -151,6 +151,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GPS_SEGMENT = ITEMS.registerSimpleBlockItem(ModBlocks.GPS_SEGMENT);
     public static final DeferredItem<BlockItem> CHAT_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.CHAT_STATION);
     public static final DeferredItem<BlockItem> SENSOR_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.SENSOR_STATION);
+    public static final DeferredItem<BlockItem> HOLO_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_TABLE);
+    public static final DeferredItem<BlockItem> HOLO_PROJECTOR = ITEMS.registerSimpleBlockItem(ModBlocks.HOLO_PROJECTOR);
     public static final DeferredItem<BlockItem> POWER_METER = ITEMS.registerSimpleBlockItem(ModBlocks.POWER_METER);
     public static final DeferredItem<BlockItem> MICROPHONE = ITEMS.registerSimpleBlockItem(ModBlocks.MICROPHONE);
     public static final DeferredItem<BlockItem> MICROPHONE_STAND = ITEMS.registerSimpleBlockItem(ModBlocks.MICROPHONE_STAND);

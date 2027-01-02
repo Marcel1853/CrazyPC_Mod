@@ -648,6 +648,28 @@ getLimit()||Grenze in FE/t, nil = keine|limit in FE/t, nil = none
 setLimit(menge)|setLimit(amount)|Grenze in FE/t, nil = keine|limit in FE/t, nil = none
 setEnabled(an)|setEnabled(on)|Strom durchlassen oder sperren|let power through or block it
 isEnabled()||lässt er Strom durch?|does it let power through?
+[@hologram]
+box(x, y, z, breite, höhe, tiefe, farbe, gefüllt)|box(x, y, z, width, height, depth, color, filled)|Quader, x y z ist die Mitte; liefert seine Nummer|cuboid, x y z is its center; returns its number
+ball(x, y, z, radius, farbe, gefüllt)|ball(x, y, z, radius, color, filled)|Kugel; liefert ihre Nummer|ball; returns its number
+line(x1, y1, z1, x2, y2, z2, farbe)|line(x1, y1, z1, x2, y2, z2, color)|Linie; liefert ihre Nummer|line; returns its number
+text(x, y, z, text, farbe, größe)|text(x, y, z, text, color, size)|Schrift, schaut immer zum Betrachter|writing, always faces the viewer
+block(x, y, z, name, größe)|block(x, y, z, name, size)|kleiner Minecraft-Block, z. B. "minecraft:stone"|small Minecraft block, e.g. "minecraft:stone"
+move(nummer, x, y, z)|move(number, x, y, z)|ein Teil verschieben|move a part
+setColor(nummer, farbe)|setColor(number, color)|ein Teil umfärben|recolor a part
+setText(nummer, text)|setText(number, text)|Schrift ändern|change the writing
+remove(nummer)|remove(number)|ein Teil entfernen|remove a part
+clear()||alles entfernen|remove everything
+getCount()||Zahl der Teile, dazu die Höchstzahl|number of parts, plus the maximum
+hold()||Änderungen sammeln und noch nicht zeigen|collect changes without showing them yet
+show()||Gesammeltes auf einmal zeigen|show everything collected at once
+setSize(blöcke)|setSize(blocks)|Größe: Tisch 0.5–1, Beamer 1–16|size: table 0.5–1, projector 1–16
+getSize()||Größe in Blöcken, dazu die Höchstgröße|size in blocks, plus the maximum size
+setHeight(blöcke)|setHeight(blocks)|Abstand zum Gerät, nur beim Beamer (0–12)|distance to the device, projector only (0–12)
+getHeight()||Abstand zum Gerät, dazu der Höchstwert|distance to the device, plus the maximum
+setSpin(grad)|setSpin(degrees)|Drehung in Grad je Sekunde, 0 = steht still|rotation in degrees per second, 0 = stands still
+getSpin()||Drehung in Grad je Sekunde|rotation in degrees per second
+setOn(an)|setOn(on)|ein- oder ausschalten|switch on or off
+isOn()||ist es eingeschaltet?|is it switched on?
 [@expansion]
 getComputer()||Nummer des Computers, zu dem der Block gehört|number of the computer the unit belongs to
 isActive()||benutzt der Computer die Karten gerade?|is the computer using the cards right now?

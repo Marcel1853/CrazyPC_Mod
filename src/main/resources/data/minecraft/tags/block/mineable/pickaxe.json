@@ -105,6 +105,8 @@
     "crazypc:smelter_port_2",
     "crazypc:smelter_wall_3",
     "crazypc:smelter_core_3",
-    "crazypc:smelter_port_3"
+    "crazypc:smelter_port_3",
+    "crazypc:holo_table",
+    "crazypc:holo_projector"
   ]
 }

@@ -43,6 +43,7 @@ public final class ClientSetup {
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> GpsDishRenderer.registerModel(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> RobotRenderer.registerModels(e));
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> TrainModels.register(e));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.BakingCompleted e) -> HologramRenderer.forget());
         PrintRenderer.register(modBus);
         de.marcel1853.crazypc.client.suit.SuitClient.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> CrossingRenderer.registerModels(e));
@@ -128,6 +129,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.LOCOMOTIVE.get(), LocomotiveRenderer::new);
         event.registerEntityRenderer(de.marcel1853.crazypc.core.init.ModEntities.AUTO_LOCOMOTIVE.get(), LocomotiveRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ROBOT.get(), RobotRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM.get(), HoloRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GPS_HEAD.get(), GpsDishRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RAIL_CROSSING.get(), CrossingRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SPEAKER.get(), BoxRenderer::new);
@@ -144,6 +146,10 @@ public final class ClientSetup {
         event.register(de.marcel1853.crazypc.network.PlanPartPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.client.plan.ClientPlans.receive(p));
         event.register(de.marcel1853.crazypc.network.RobotLogPayload.TYPE, (p, ctx) -> de.marcel1853.crazypc.robot.LogMenu.handle(ctx.player(), p));
         event.register(MonitorPayload.TYPE, ClientSetup::handleMonitor);
+        event.register(de.marcel1853.crazypc.holo.HoloPayload.TYPE, (p, ctx) -> {
+            var level = Minecraft.getInstance().level;
+            if (level != null && level.isLoaded(p.pos()) && level.getBlockEntity(p.pos()) instanceof de.marcel1853.crazypc.holo.HologramBlockEntity h) h.receive(p.view());
+        });
         event.register(KeyboardPayload.TYPE, (p, ctx) -> ClientComputer.startTyping(p.pos(), p.slot()));
         event.register(de.marcel1853.crazypc.phone.PhoneStatePayload.TYPE, (p, ctx) -> PhoneScreen.receive(p));
         event.register(de.marcel1853.crazypc.station.DevicePanel.State.TYPE, (p, ctx) -> DeviceScreen.receive(p));

@@ -25,6 +25,7 @@ public final class ModNetwork {
         // Server → Client (Handler werden im Client registriert, siehe ClientSetup)
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, TerminalPayload.TYPE, TerminalPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, MonitorPayload.TYPE, MonitorPayload.CODEC);
+        de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, de.marcel1853.crazypc.holo.HoloPayload.TYPE, de.marcel1853.crazypc.holo.HoloPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, FsResponsePayload.TYPE, FsResponsePayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, KeyboardPayload.TYPE, KeyboardPayload.CODEC);
         de.marcel1853.crazypc.port.ClientPayloads.playToClient(r, ConsoleListPayload.TYPE, ConsoleListPayload.CODEC);

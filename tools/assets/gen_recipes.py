@@ -211,6 +211,8 @@ shaped("adapter", ["KWK", "P1P", "KWK"])
 shaped("chat_station", ["EgE", "KHK", "P1P"])
 shaped("sensor_station", [" L ", "gHg", "P1P"])
 shaped("power_meter", ["PgP", "WHW", "P1P"])
+shaped("holo_projector", [" g ", "GHG", "P2P"])
+shaped("holo_table", ["ggg", "GHG", "P2P"])
 shaped("player_locker", ["PTP", "g1g", "PHP"], T=M + "chest")
 
 shaped("expansion_unit", ["PEP", "121", "PWP"])

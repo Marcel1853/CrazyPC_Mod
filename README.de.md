@@ -72,5 +72,7 @@ Andere Mods können Programmiersprachen, Lua-Bibliotheken, Programme und Befehle
 ## Beispiel: Minecraft und Browser verbinden
 [CrazyPC live](examples/web-live/README.de.md) zeigt, was Programme mit dem Internet machen können: Lampen vom Browser aus schalten, zusammen malen, Klavier spielen, Wetter holen. Die Internet-Funktion gibt es ab der nächsten Version nach 0.2.0.
 
+[Beispiele für Hologramme](examples/hologram/README.de.md) sind kleine Programme für Hologramm-Tisch und Hologramm-Beamer: Sonnensystem, Uhr und Messwerte. Auch sie brauchen die nächste Version.
+
 ## Lizenz
 Alle Rechte vorbehalten, siehe [LICENSE](LICENSE). Enthält den MP3-Decoder JLayer (LGPL) als eigene, unveränderte Bibliothek.

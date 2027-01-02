@@ -83,6 +83,7 @@ public final class CrazyGameTests {
             add(r, "hologramm_befehle", HologramTests::befehle);
             add(r, "hologramm_bild", HologramTests::bild);
             add(r, "hologramm_montage", HologramTests::montage);
+            add(r, "hologramm_grafikkarte", HologramTests::grafikkarte);
             add(r, "spieler_lager", StationTests::spielerLager);
             add(r, "item_pipe_computer", StationTests::itemPipe);
             add(r, "festplatte_umzug", StationTests::umzug);

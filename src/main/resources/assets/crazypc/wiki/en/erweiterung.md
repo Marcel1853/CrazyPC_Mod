@@ -7,7 +7,7 @@ Is your computer running out of slots? The expansion unit has room for seven mor
 | Slots | Part | Effect |
 |---|---|---|
 | 2 | RAM | adds to the memory |
-| 1 | Graphics card | more monitors and more pixels per tick |
+| 1 | Graphics card | more monitors, more pixels per tick and more [hologram](hologramm) parts |
 | 2 | Sound card | more speakers and subwoofers |
 | 1 | HDD, SSD or NVMe | second drive, the folder `/platte2` on the computer |
 | 1 | Fan or heatsink | helps cool the computer |

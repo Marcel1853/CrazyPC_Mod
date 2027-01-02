@@ -3,6 +3,7 @@ package de.marcel1853.crazypc.holo;
 import static de.marcel1853.crazypc.Lang.tr;
 import static de.marcel1853.crazypc.lua.Args.*;
 
+import de.marcel1853.crazypc.computer.Computer;
 import de.marcel1853.crazypc.computer.Terminal;
 import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaFunction;
@@ -58,20 +59,25 @@ final class HoloApi {
         return id.toString();
     }
 
-    static LuaTable create(HologramBlockEntity be) {
+    private static double put(HologramBlockEntity be, Computer c, HoloShape shape) {
+        be.require(c, be.scene.size() + 1, be.size());
+        return be.scene.add(shape);
+    }
+
+    static LuaTable create(HologramBlockEntity be, Computer c) {
         HoloScene s = be.scene;
         HoloKind kind = be.kind();
         LuaTable m = new LuaTable();
-        add(m, "box", a -> ret((double) s.add(shape(a, "box", optBoolean(a, 7, false) ? HoloShape.BOX : HoloShape.FRAME,
+        add(m, "box", a -> ret(put(be, c, shape(a, "box", optBoolean(a, 7, false) ? HoloShape.BOX : HoloShape.FRAME,
                 number(a, 3, "box", 0, 16), number(a, 4, "box", 0, 16), number(a, 5, "box", 0, 16), color(a, 6, "box"), ""))));
-        add(m, "ball", a -> ret((double) s.add(shape(a, "ball", optBoolean(a, 5, false) ? HoloShape.BALL : HoloShape.RING, number(a, 3, "ball", 0, 8), 0, 0, color(a, 4, "ball"), ""))));
+        add(m, "ball", a -> ret(put(be, c, shape(a, "ball", optBoolean(a, 5, false) ? HoloShape.BALL : HoloShape.RING, number(a, 3, "ball", 0, 8), 0, 0, color(a, 4, "ball"), ""))));
         add(m, "line", a -> {
             HoloShape from = shape(a, "line", HoloShape.LINE, 0, 0, 0, color(a, 6, "line"), "");
-            return ret((double) s.add(new HoloShape(HoloShape.LINE, from.x(), from.y(), from.z(), number(a, 3, "line", -8, 8) - from.x(),
+            return ret(put(be, c, new HoloShape(HoloShape.LINE, from.x(), from.y(), from.z(), number(a, 3, "line", -8, 8) - from.x(),
                     number(a, 4, "line", 0, 16) - from.y(), number(a, 5, "line", -8, 8) - from.z(), from.color(), "")));
         });
-        add(m, "text", a -> ret((double) s.add(shape(a, "text", HoloShape.TEXT, number(a, 5, "text", 0.5, 8, 2), 0, 0, color(a, 4, "text"), text(a, 3, "text")))));
-        add(m, "block", a -> ret((double) s.add(shape(a, "block", HoloShape.BLOCK, number(a, 4, "block", 0.5, 16, 4), 0, 0, 0xFFFFFF, block(a, 3)))));
+        add(m, "text", a -> ret(put(be, c, shape(a, "text", HoloShape.TEXT, number(a, 5, "text", 0.5, 8, 2), 0, 0, color(a, 4, "text"), text(a, 3, "text")))));
+        add(m, "block", a -> ret(put(be, c, shape(a, "block", HoloShape.BLOCK, number(a, 4, "block", 0.5, 16, 4), 0, 0, 0xFFFFFF, block(a, 3)))));
         add(m, "move", a -> ret(s.change(checkInt(a, 0, "move"), o -> o.at(number(a, 1, "move", -8, 8), number(a, 2, "move", 0, 16), number(a, 3, "move", -8, 8)))));
         add(m, "setColor", a -> ret(s.change(checkInt(a, 0, "setColor"), o -> o.colored(color(a, 1, "setColor")))));
         add(m, "setText", a -> ret(s.change(checkInt(a, 0, "setText"), o -> {
@@ -84,6 +90,7 @@ final class HoloApi {
             return ret();
         });
         add(m, "getCount", a -> ret((double) s.size(), (double) HoloScene.MAX));
+        add(m, "getLoad", a -> ret((double) be.card(c).used(), (double) be.card(c).max()));
         add(m, "hold", a -> {
             s.hold(true);
             return ret();
@@ -93,7 +100,9 @@ final class HoloApi {
             return ret();
         });
         add(m, "setSize", a -> {
-            be.setSize(number(a, 0, "setSize", kind.minSize, kind.maxSize));
+            float size = number(a, 0, "setSize", kind.minSize, kind.maxSize);
+            be.require(c, s.size(), size);
+            be.setSize(size);
             return ret();
         });
         add(m, "getSize", a -> ret((double) be.size(), (double) kind.maxSize));

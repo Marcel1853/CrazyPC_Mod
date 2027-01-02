@@ -23,10 +23,10 @@ public enum PartKind {
     SSD(Slot.STORAGE, 2) {{ storage(1024L * 1024, 1, 60, 0.01); }},
     NVME(Slot.STORAGE, 3) {{ storage(4L * 1024 * 1024, 2, 10, 0.08); }},
 
-    // ---- Grafikkarte: Pixel pro Textzelle, Pixel pro Tick, max. Monitore, Strom leer/Volllast, Wärme bei Volllast ----
-    GPU_1(Slot.GPU, 1) {{ gpu(2, 3, 20_000, 2, 1, 4, 0.15); }},
-    GPU_2(Slot.GPU, 2) {{ gpu(4, 6, 80_000, 4, 2, 10, 0.35); }},
-    GPU_3(Slot.GPU, 3) {{ gpu(6, 9, 250_000, 8, 4, 20, 0.70); }},
+    // ---- Grafikkarte: Pixel pro Textzelle, Pixel pro Tick, max. Monitore, Hologramm-Teile, Strom leer/Volllast, Wärme bei Volllast ----
+    GPU_1(Slot.GPU, 1) {{ gpu(2, 3, 20_000, 2, 100, 1, 4, 0.15); }},
+    GPU_2(Slot.GPU, 2) {{ gpu(4, 6, 80_000, 4, 250, 2, 10, 0.35); }},
+    GPU_3(Slot.GPU, 3) {{ gpu(6, 9, 250_000, 8, 500, 4, 20, 0.70); }},
 
     // ---- Soundkarte: max. Boxen, max. Subwoofer, Strom leer / je spielender Box, Wärme beim Abspielen ----
     SOUND_CARD_1(Slot.SOUND, 1) {{ sound(2, 0, 0.5, 0.5, 0.05); }},
@@ -43,7 +43,7 @@ public enum PartKind {
     CREATIVE_CPU(Slot.CPU, 3) {{ cpu(60_000, 0, 0, 0); }},
     CREATIVE_RAM(Slot.RAM, 3) {{ ram(524_288, 8 * 1024 * 1024, 256, 0); }},
     CREATIVE_STORAGE(Slot.STORAGE, 3) {{ storage(64L * 1024 * 1024, 0, 1, 0); }},
-    CREATIVE_GPU(Slot.GPU, 3) {{ gpu(6, 9, 1_000_000, 32, 0, 0, 0); }},
+    CREATIVE_GPU(Slot.GPU, 3) {{ gpu(6, 9, 1_000_000, 32, 10_000, 0, 0, 0); }},
     CREATIVE_SOUND_CARD(Slot.SOUND, 3) {{ sound(32, 8, 0, 0, 0); }},
     CREATIVE_COOLER(Slot.COOLING, 3) {{ cooler(50, 0); }};
 
@@ -62,7 +62,7 @@ public enum PartKind {
     // Kühlung
     public double cooling;
     // Grafikkarte
-    public int cellW, cellH, pixelsPerTick, maxMonitors;
+    public int cellW, cellH, pixelsPerTick, maxMonitors, holoParts;
     // Soundkarte
     public int maxSpeakers, maxSubwoofers;
 
@@ -96,11 +96,12 @@ public enum PartKind {
         this.heat = heat;
     }
 
-    void gpu(int cellW, int cellH, int pixelsPerTick, int maxMonitors, double feIdle, double feLoad, double heat) {
+    void gpu(int cellW, int cellH, int pixelsPerTick, int maxMonitors, int holoParts, double feIdle, double feLoad, double heat) {
         this.cellW = cellW;
         this.cellH = cellH;
         this.pixelsPerTick = pixelsPerTick;
         this.maxMonitors = maxMonitors;
+        this.holoParts = holoParts;
         this.feIdle = feIdle;
         this.feLoad = feLoad;
         this.heat = heat;

@@ -1,8 +1,12 @@
 package de.marcel1853.crazypc.holo;
 
+import static de.marcel1853.crazypc.Lang.tr;
+
 import de.marcel1853.crazypc.computer.Computer;
+import de.marcel1853.crazypc.computer.HoloBudget;
 import de.marcel1853.crazypc.core.init.ModBlockEntities;
 import de.marcel1853.crazypc.core.init.ModBlocks;
+import de.marcel1853.crazypc.lua.LuaError;
 import de.marcel1853.crazypc.lua.LuaTable;
 import de.marcel1853.crazypc.station.DeviceMenu;
 import de.marcel1853.crazypc.station.DevicePanel;
@@ -40,6 +44,9 @@ public class HologramBlockEntity extends StationBlockEntity implements DevicePan
     private volatile boolean on = true;
     private volatile float size, height, spin = 20;
     private boolean shown;
+    /** Der Computer, dessen Grafikkarte dieses Hologramm zeichnet: der mit den stärksten Karten. */
+    private volatile @Nullable Computer host;
+    private boolean granted;
     private int alone;
     private long sendAt;
     private HoloView sent = HoloView.OFF;
@@ -64,7 +71,9 @@ public class HologramBlockEntity extends StationBlockEntity implements DevicePan
             scene.hold(false);
             scene.clear();
         }
-        boolean show = on && alone < FORGET && (shown || alone == 0);
+        if (alone == 0) granted = askCard();
+        else if (alone == FORGET) leaveHost();
+        boolean show = on && granted && alone < FORGET && (shown || alone == 0);
         if (show != shown) {
             shown = show;
             setLamp(show);
@@ -79,6 +88,43 @@ public class HologramBlockEntity extends StationBlockEntity implements DevicePan
         byte[] data = sent.pack();
         sendAt = now + 1 + data.length / BYTES;
         PacketDistributor.sendToPlayersTrackingChunk(server(), ChunkPos.containing(worldPosition), new HoloPayload(worldPosition, data));
+    }
+
+    private boolean askCard() {
+        Computer best = host != null && computers.containsKey(host) ? host : null;
+        for (Computer c : computers.keySet()) if (best == null || c.gpu.holo.max() > best.gpu.holo.max()) best = c;
+        if (best != host) leaveHost();
+        host = best;
+        return best != null && best.gpu.holo.use(this, () -> on ? load(scene.size(), size) : 0);
+    }
+
+    private void leaveHost() {
+        Computer h = host;
+        if (h != null) h.gpu.holo.remove(this);
+        host = null;
+    }
+
+    /** So viele Teile der Grafikkarte kostet ein Hologramm: mindestens 10, über Größe 8 doppelt. */
+    static int load(int parts, float size) {
+        return Math.max(10, parts) * (size > 8 ? 2 : 1);
+    }
+
+    HoloBudget card(Computer c) {
+        Computer h = host;
+        return (h == null ? c : h).gpu.holo;
+    }
+
+    /** Für Programme: klare Meldung, statt dass das Hologramm wortlos dunkel bleibt. */
+    void require(Computer c, int parts, float newSize) {
+        HoloBudget card = card(c);
+        if (card.max() == 0) throw new LuaError(tr("Hologramme brauchen eine Grafikkarte im Computer"));
+        if (on && !card.fits(this, load(parts, newSize))) throw new LuaError(tr("Die Grafikkarte schafft nicht mehr Hologramm-Teile, höchstens: ") + card.max());
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        leaveHost();
     }
 
     /** Was die Spieler gerade sehen. */
@@ -139,7 +185,7 @@ public class HologramBlockEntity extends StationBlockEntity implements DevicePan
 
     @Override
     public LuaTable createMethods(Computer c, String side) {
-        return HoloApi.create(this);
+        return HoloApi.create(this, c);
     }
 
     // ---------------- Fenster ----------------
@@ -167,7 +213,13 @@ public class HologramBlockEntity extends StationBlockEntity implements DevicePan
         r.info("Teile", scene.size() + " / " + HoloScene.MAX);
         r.button(CLEAR, "Leeren", false);
         computerRow(r);
-        r.text("Was zu sehen ist, bestimmt ein Programm auf dem angeschlossenen Computer. Beispiele stehen im Handbuch.");
+        Computer h = host;
+        int max = h == null ? 0 : h.gpu.holo.max();
+        if (h == null || max == 0) r.word("Grafikkarte", h == null ? "keine" : "fehlt");
+        else r.info("Grafikkarte", h.gpu.holo.used() + " / " + max);
+        if (h != null && max == 0) r.text("Ohne Grafikkarte im Computer bleibt das Hologramm dunkel.");
+        else if (h != null && on && !granted) r.text("Zu viel für die Grafikkarte. Nimm eine bessere, steck eine zweite in den Erweiterungsblock oder zeig weniger Teile.");
+        else r.text("Was zu sehen ist, bestimmt ein Programm auf dem angeschlossenen Computer. Beispiele stehen im Handbuch.");
     }
 
     @Override

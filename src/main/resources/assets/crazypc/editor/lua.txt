@@ -660,6 +660,7 @@ setText(nummer, text)|setText(number, text)|Schrift ändern|change the writing
 remove(nummer)|remove(number)|ein Teil entfernen|remove a part
 clear()||alles entfernen|remove everything
 getCount()||Zahl der Teile, dazu die Höchstzahl|number of parts, plus the maximum
+getLoad()||was die Grafikkarten gerade zeichnen, dazu was sie höchstens schaffen|what the graphics cards are drawing, plus the most they can handle
 hold()||Änderungen sammeln und noch nicht zeigen|collect changes without showing them yet
 show()||Gesammeltes auf einmal zeigen|show everything collected at once
 setSize(blöcke)|setSize(blocks)|Größe: Tisch 0.5–1, Beamer 1–16|size: table 0.5–1, projector 1–16

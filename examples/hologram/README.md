@@ -12,7 +12,7 @@ Small programs for the Hologram Table and the Hologram Projector from CrazyPC.
 | `uhr.lua` | a clock with Minecraft time | `import Marcel1853/CrazyPC_Mod/examples/hologram/uhr.lua` |
 | `werte.lua` | CPU, RAM, temperature and power as columns | `import Marcel1853/CrazyPC_Mod/examples/hologram/werte.lua` |
 
-Connect the table or projector to the computer, type the command in the terminal and start the program by its name, e.g. `sonne`. You can also use the **Import** button in the **Files** app. `Ctrl+T` stops a program.
+The computer needs a graphics card. Connect the table or projector to it, type the command in the terminal and start the program by its name, e.g. `sonne`. You can also use the **Import** button in the **Files** app. `Ctrl+T` stops a program.
 
 All functions are explained in the in-game manual on the page “Holograms”.
 

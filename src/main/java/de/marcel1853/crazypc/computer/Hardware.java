@@ -26,6 +26,10 @@ public record Hardware(PartKind cpu, List<PartKind> ram, PartKind storage, int s
         return gpus.stream().mapToInt(g -> g.pixelsPerTick).sum();
     }
 
+    public int holoParts() {
+        return gpus.stream().mapToInt(g -> g.holoParts).sum();
+    }
+
     public int maxSpeakers() {
         return sounds.stream().mapToInt(k -> k.maxSpeakers).sum();
     }

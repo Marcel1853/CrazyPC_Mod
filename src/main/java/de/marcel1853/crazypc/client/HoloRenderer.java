@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,6 +58,8 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
         /** Mitte des Hologramms vom Blockmittelpunkt aus; distance = Weg von der Montagefläche bis dorthin. */
         Vec3 middle = Vec3.ZERO;
         float size, distance, lens, front, angle, glow;
+        /** Weit weg: Kanten sind nur noch ein, zwei Bildpunkte dick. */
+        boolean far;
     }
 
     public HoloRenderer(BlockEntityRendererProvider.Context context) {
@@ -122,6 +123,7 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
         s.mount = HoloProjectorBlock.mount(be.getBlockState());
         s.middle = middle(be);
         s.distance = distance(be);
+        s.far = camera.distanceToSqr(Vec3.atCenterOf(be.getBlockPos()).add(s.middle)) > 36 * s.size * s.size;
         s.front = be.getBlockState().getValue(StationBlock.FACING).toYRot();
         double time = be.getLevel() == null ? 0 : be.getLevel().getGameTime() + (double) partialTicks;
         s.angle = (float) (time * v.spin() / 20 % 360) - s.front;   // z = 8 liegt vorn
@@ -143,14 +145,16 @@ public class HoloRenderer implements BlockEntityRenderer<HologramBlockEntity, Ho
                 pose.rotateDegrees(Axis.XP, 90);
             }
             pose.translate(0, -0.5f, 0);
-            out.submitCustomGeometry(pose, HoloLight.TYPE, (m, buf) -> beam(m, buf, s.lens, s.distance - s.size * 0.25f, s.size * 0.42f));
+            out.submitCustomGeometry(pose, HoloLight.BEAM, (m, buf) -> beam(m, buf, s.lens, s.distance - s.size * 0.25f, s.size * 0.42f));
             pose.popPose();
         }
         pose.translate(s.middle.x, s.middle.y - s.size / 2, s.middle.z);
         pose.pushPose();
         pose.rotateDegrees(Axis.YP, s.angle);
         pose.scale(unit, unit, unit);
-        if (!scene.mesh.isEmpty()) out.submitCustomGeometry(pose, RenderTypes.debugQuads(), (m, buf) -> scene.mesh.draw(m, buf, s.glow));
+        HoloMesh.Faces edges = s.far ? scene.mesh.farEdges : scene.mesh.edges;
+        if (!edges.isEmpty()) out.submitCustomGeometry(pose, HoloLight.EDGES, (m, buf) -> edges.draw(m, buf, s.glow));
+        if (!scene.mesh.fills.isEmpty()) out.submitCustomGeometry(pose, HoloLight.FILLS, (m, buf) -> scene.mesh.fills.draw(m, buf, s.glow));
         for (Mini b : scene.blocks) {
             pose.pushPose();
             pose.translate(b.x, b.y, b.z);

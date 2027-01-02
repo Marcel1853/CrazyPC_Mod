@@ -175,7 +175,7 @@ final class RedstoneConduitTests {
         });
     }
 
-    private static void mini(ConduitBlockEntity c, Direction d) {
+    static void mini(ConduitBlockEntity c, Direction d) {
         c.editSettings(R, d).items.set(ConnectorSettings.COMPUTER, new ItemStack(ModItems.PIPE_COMPUTER.get()));
         c.settingsChanged();
     }

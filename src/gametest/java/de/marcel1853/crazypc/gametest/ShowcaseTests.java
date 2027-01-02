@@ -12,6 +12,7 @@ import de.marcel1853.crazypc.rail.RailStopBlock;
 import de.marcel1853.crazypc.rail.RailSwitch;
 import de.marcel1853.crazypc.security.PlayerRef;
 import de.marcel1853.crazypc.showcase.Showcase;
+import de.marcel1853.crazypc.smelter.SmelterStatus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -75,14 +76,14 @@ final class ShowcaseTests {
                 // Nach dem Bauen entlädt das Gebiet, wenn niemand da ist. Danach müssen die Computer von selbst weiterlaufen.
                 .thenWaitUntil(() -> check(h, !l.isLoaded(sensor), "noch geladen"))
                 .thenExecute(() -> {
-                    ChunkPos.rangeClosed(ChunkPos.containing(at.offset(-40, 0, -143)), ChunkPos.containing(at.offset(40, 0, 7))).forEach(c -> {
+                    ChunkPos.rangeClosed(ChunkPos.containing(at.offset(-40, 0, -157)), ChunkPos.containing(at.offset(40, 0, 7))).forEach(c -> {
                         if (l.setChunkForced(c.x(), c.z(), true)) held.add(c);
                     });
                 })
                 .thenExecuteAfter(500, () -> {
                     int on = 0;
                     StringBuilder bad = new StringBuilder();
-                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-40, 0, -143), at.offset(40, 2, 7)))
+                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-40, 0, -157), at.offset(40, 2, 7)))
                         if (l.getBlockEntity(p) instanceof ComputerBlockEntity be && be.getComputer().isOn()) {
                             on++;
                             String text = TestRig.screen(be.getComputer().terminal);
@@ -90,7 +91,7 @@ final class ShowcaseTests {
                         }
                     var count = l.getBlockEntity(sensor).saveWithoutMetadata(l.registryAccess()).getIntOr("Count", 0);
                     check(h, bad.isEmpty(), bad.toString());
-                    check(h, on == 27, "Computer an: " + on);
+                    check(h, on == 32, "Computer an: " + on);
                     check(h, l.getBlockState(at.offset(26, 0, -37)).getBlock() instanceof RailStopBlock && count >= 1, "Runden: " + count);
                     portals(h, l, at);
                     newcomers(h, l, at);
@@ -99,6 +100,8 @@ final class ShowcaseTests {
                     dataCenter(h, l, at);
                     trains(h, l, at);
                     comparison(h, l, at);
+                    holograms(h, l, at);
+                    smelters(h, l, at);
                     stations(h, l, true);
                     remote[0] = remote(h, l, at);
                     // Der Bildschirm der Bahn hängt doppelt am Computer (oben drauf und über die Leitung): Antippen muss trotzdem gehen
@@ -194,6 +197,24 @@ final class ShowcaseTests {
         String left = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(water.above())).getOrigin().terminal);
         String right = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(cool.above())).getOrigin().terminal);
         check(h, left.contains("Mit Wasser") && right.contains("Mit Kühlflüssigkeit"), "Bildschirme: " + left + " || " + right);
+    }
+
+    /** Die vier Hologramme der Ausstellung leuchten: Sonnensystem, Messwerte an der Decke, Uhr und Haus. */
+    private static void holograms(GameTestHelper h, ServerLevel l, BlockPos at) {
+        for (BlockPos p : new BlockPos[]{at.offset(-33, 0, -151), at.offset(-23, 5, -154), at.offset(-17, 0, -154), at.offset(-12, 0, -154)}) {
+            var view = ((de.marcel1853.crazypc.holo.HologramBlockEntity) l.getBlockEntity(p)).sent();
+            check(h, view.on() && view.shapes().size() > 5, "Hologramm " + p.subtract(at) + ": " + view.on() + " " + view.shapes().size());
+        }
+    }
+
+    /** Alle drei Schmelzöfen haben sich zusammengebaut und arbeiten, der Bildschirm zeigt die dritte Stufe. */
+    private static void smelters(GameTestHelper h, ServerLevel l, BlockPos at) {
+        for (int x : new int[]{9, 16, 23}) {
+            var s = ((de.marcel1853.crazypc.smelter.SmelterBlockEntity) l.getBlockEntity(at.offset(x, 0, -153))).status();
+            check(h, s == SmelterStatus.WORKING || s == SmelterStatus.HEATING, "Schmelzofen bei " + x + ": " + s);
+        }
+        String text = TestRig.screen(((MonitorBlockEntity) l.getBlockEntity(at.offset(25, 1, -153))).getOrigin().terminal);
+        check(h, text.contains("Heizt auf") || text.contains("Schmilzt"), "Bildschirm am Schmelzofen: " + text);
     }
 
     /** Gegenstationen in Nether (am Zielportal) und End: Sender, Computer und Chunk-Anker laufen, ohne dass jemand dort ist. */

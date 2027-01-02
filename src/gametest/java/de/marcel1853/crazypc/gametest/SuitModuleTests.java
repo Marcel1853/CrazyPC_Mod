@@ -35,7 +35,7 @@ final class SuitModuleTests {
     private SuitModuleTests() {
     }
 
-    private static ItemStack item(SuitModule m) {
+    static ItemStack item(SuitModule m) {
         return new ItemStack(m == SuitModule.GLIDER ? Items.ELYTRA : ModItems.SUIT_MODULES.get(m).get());
     }
 

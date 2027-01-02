@@ -10,6 +10,7 @@ Stand: 2.1.2027, Version 0.2.0.
 - [ ] **Beamer** an Wand und Decke setzen: Passt die Richtung, passt der Abstand?
 - [ ] **Beispiele** aus `examples/hologram` starten: Sonnensystem, Uhr, Messwerte
 - [ ] **Blueprint:** Bausteine „Hologramm: Text“ und „Hologramm: Würfel“ ausprobieren
+- [ ] **Ausstellung:** Stände „Hologramme“ und „Schmelzofen“ ganz hinten
 - [ ] **Grafikkarte:** ohne Karte bleibt das Hologramm dunkel, das Fenster zeigt, wie viel belegt ist. Passen 100, 250 und 500 Teile, oder ist das zu knapp?
 
 ## Internet für Programme (nächstes Update)

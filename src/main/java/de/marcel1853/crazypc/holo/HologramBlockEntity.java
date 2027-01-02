@@ -87,7 +87,10 @@ public class HologramBlockEntity extends StationBlockEntity implements DevicePan
         setChanged();
         byte[] data = sent.pack();
         sendAt = now + 1 + data.length / BYTES;
-        PacketDistributor.sendToPlayersTrackingChunk(server(), ChunkPos.containing(worldPosition), new HoloPayload(worldPosition, data));
+        HoloPayload picture = new HoloPayload(worldPosition, data);
+        for (ServerPlayer p : server().getChunkSource().chunkMap.getPlayers(ChunkPos.containing(worldPosition), false)) {
+            if (p.connection.hasChannel(HoloPayload.TYPE)) PacketDistributor.sendToPlayer(p, picture);   // sonst stürzt der Server beim Senden ab
+        }
     }
 
     private boolean askCard() {

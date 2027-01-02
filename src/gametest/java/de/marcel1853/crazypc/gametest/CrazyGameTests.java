@@ -84,6 +84,16 @@ public final class CrazyGameTests {
             add(r, "hologramm_bild", HologramTests::bild);
             add(r, "hologramm_montage", HologramTests::montage);
             add(r, "hologramm_grafikkarte", HologramTests::grafikkarte);
+            add(r, "baustein_grund", NodeTests::grund);
+            add(r, "baustein_oberflaeche", NodeTests::oberflaeche);
+            add(r, "baustein_alle", NodeTests::alle);
+            add(r, "baustein_geraete", NodeDeviceTests::geraete);
+            add(r, "baustein_bloecke", NodeDeviceTests::bloecke);
+            add(r, "baustein_sicherheit", NodeDeviceTests::sicherheit);
+            add(r, "baustein_leitungen", NodeDeviceTests::leitungen);
+            add(r, "baustein_bahn", NodeDeviceTests::bahn);
+            add(r, "baustein_roboter", NodeRobotTests::roboter);
+            add(r, "baustein_ruestung", NodeRobotTests::ruestung);
             add(r, "spieler_lager", StationTests::spielerLager);
             add(r, "item_pipe_computer", StationTests::itemPipe);
             add(r, "festplatte_umzug", StationTests::umzug);

@@ -69,6 +69,15 @@ leitung.close()
 
 `receive()` ohne Zahl wartet beliebig lange. Kommt nichts oder ist die Verbindung zu, liefert es `nil` und den Grund. Dazu gibt es die [Ereignisse](ereignisse) `web_message`, `web_open` und `web_closed`.
 
+## Ausprobieren: CrazyPC live
+Ein fertiges Beispiel verbindet einen Computer mit einer Seite in deinem Browser. Beide Seiten steuern sich gegenseitig: Lampen schalten, Texte schicken, zusammen malen, Klavier spielen, Wetter holen und Messwerte ansehen.
+
+1. Lade den Ordner `web-live` [auf GitHub](https://github.com/Marcel1853/CrazyPC_Mod/tree/master/examples/web-live) herunter und starte darin `python3 server.py --tunnel`.
+2. Hol das Programm in Minecraft: `import Marcel1853/CrazyPC_Mod/examples/web-live/live.lua`
+3. Gib den Befehl ein, den der Server anzeigt, und öffne `http://localhost:8137` im Browser.
+
+Alles ist zum Abschauen und Umbauen gedacht. Was du brauchst und was der Tunnel macht, steht in der Anleitung im Ordner.
+
 ## Grenzen und Schutz
 - Nur verschlüsselte Seiten (`https` und `wss`). Das Heimnetz und der Server selbst sind **immer** gesperrt, auch über Umwege.
 - Je Computer vier Anfragen gleichzeitig, je Spieler 60 pro Minute. Nachrichten haben höchstens 64 KB.

@@ -17,6 +17,14 @@ Name auf Englisch „Building plan“, denn „Blueprint“ heißt in der Mod sc
 - [x] **6. Troll-Baupläne:** Scherz-Bauwerke als Fundstücke in den Truhen von Strukturen, wie die Troll-Programme
 - [x] Danach: Wiki, Rezepte, Texte Deutsch und Englisch, Ausstellung, beide Versionen
 
+## Hologramme (Idee von Marcel, 2.1.2027)
+
+Erst dran, wenn das Beispiel „CrazyPC live“ fertig ist. Vorher mit Marcel klären, welche Form es wird.
+
+- [ ] Gerät, das Hologramme in die Luft zeichnet: Hologrammtisch oder Hologramm-Beamer, vielleicht beides
+- [ ] Per Programm steuerbar (Lua und Blueprint): Formen, Text, Farben, drehen
+- [ ] Danach auch im Beispiel „CrazyPC live“ zeigen
+
 ## Wartet auf andere
 
 - [ ] KubeJS für 26.3 testen, sobald es das gibt

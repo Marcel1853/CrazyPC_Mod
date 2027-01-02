@@ -69,6 +69,15 @@ line.close()
 
 `receive()` without a number waits as long as it takes. If nothing arrives or the connection is closed, it returns `nil` and the reason. There are also the [events](ereignisse) `web_message`, `web_open` and `web_closed`.
 
+## Try it: CrazyPC live
+A ready-made example connects a computer with a page in your browser. Both sides control each other: switch lamps, send text, draw together, play the piano, fetch the weather and watch measurements.
+
+1. Download the folder `web-live` [from GitHub](https://github.com/Marcel1853/CrazyPC_Mod/tree/master/examples/web-live) and run `python3 server.py --tunnel` in it.
+2. Get the program in Minecraft: `import Marcel1853/CrazyPC_Mod/examples/web-live/live.lua`
+3. Type the command the server prints, and open `http://localhost:8137` in your browser.
+
+Everything is meant to be read and rebuilt. What you need and what the tunnel does is explained in the guide in that folder.
+
 ## Limits and protection
 - Encrypted sites only (`https` and `wss`). The local network and the server itself are **always** blocked, even by detours.
 - Four requests at a time per computer, 60 per minute per player. Messages have 64 KB at most.
